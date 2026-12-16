@@ -1,67 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420011;
-	b=4YOUWtnPaV5uHGVQ/MYz6zhrDhBuuwb9ReGkF5VgBJONk5qNfkihapiX8iFY5bUdOANO
-	 t93qcrrq7T37Rug6nBv5dcRL0McYdsv5g37T+2dMEDZbuN/YlFgaH2645/qFYYCBILXl2
-	 fISg2jLSOkeL705Q1Xh0iisc7o16pmxnBQZ+Mw7wxxUE73ClYqf2NIQTHammOSn26N2iC
-	 Mb2cxLsaHCZXOyDLgEXN8IZTa/4wUEziEiEZ5X0SF5LgOKaYfIQN6AR53ySr9hnwhUHdt
-	 XnjAiLU1izUzDEVPf7oZ2Cv2z2AiqPvncB/c478vAKKaQSKAgRAAl5yuK77mw6YOcGw==
+	t=1797420166;
+	b=BVvyKSaq9GXnOBrNTjY40Sn+qzR0spy+rPcL91yq6G960OKXuZPbD7WvRmVN+X710WC7
+	 DZJfnFw2SUlLktqfI2ysBJth9etsmpiW21HxombUpT4pV7dliwv2GR/s7gKCLgz1yUMdj
+	 nSlO94FLvHb+CsjaYeXZSRWwFOgJPw1vS3botRbDJSfQeOG0TeTlKdG3SkBNp2atY1uKW
+	 ISCcDetEbmbnatMh4EBjmj+Ix9iz9SHafSZs4Twv5eJ4i3oH/hN1Yu446Qv44gpoe5JL9
+	 KdPdWZVjrO6wR85c4d0mZL9ANSVTUfaM4yuPK198aq2h7VVbnGYFlWi69sfkSk9m8VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420011;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=6aSlqEB21B4T62K8RGIVFTtolPqnn2GFEuMsWSaVdRs=;
-	b=MF6zYVy5wSRgF6BmWb1DMp1Kbo5Ykw9bYMRTvRd7ICrVYI+HiNK7DbrN8JqTwkYWiC0/
-	 b8owA0cCwxl61yTww3jB9Fxx0ySNLo0c4QI9F1KQ1iUDaGMMgL0/taj3DjjoFKfVvGkwP
-	 1DeI8o3DwIgFXAIF8XBulQD0k0tF2hLY6xqmTj4bf7OXZUJ+gmcHMjXBJavYGxqx5VunT
-	 bcPo8LsIgzHlHNobzSoraeqELoKzhUs/NyA5uml28aLZaJ2r3lq+q2vJU8n5h4KXBJgaN
-	 OsX+SYjopjUlJ4ds77iOc1qLoP/P6FbpEHJIjgMxhsG0IazWtnmaYF+dHiDN7SWusfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420166;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZTO+bn/CeFl9j1ZjzZ5N+ieWKSOqbHDGZXXxwtUOQHQ=;
+	b=EySPxApHD7dUDILVZNYkcUx27tF7oOoTzVKoaSlk2bOXJQMUtn1yUQT3G6cQvCh1JDDa
+	 cvHlAGoM9+16OATVx6WwliHBRKx+XrnNTEDSCZH5ahHWy8Goae4FCX+2Dj3jmVjP8+9jh
+	 tE0RJy67sIC3D1zBjZXTYSqycRS+QeMXWVJUDJ3GZO7YHxxanGbBF6Mj4405Tr2+BVhit
+	 k6vFpewhBgd6KWjumCsQWzozG3iJj5D14IcnB9ZtLuasFJYPkVNBDi6d3HRZAkgFYl3AW
+	 bcZ2oNcj6tteeGd9eB1hQxupsUompyo4Bx/StrVGVY8qQXaKDkROUOdDrwHwjhWBDYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="XHpRw/Ph";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUxRK00D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCD1606A322
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 11:20:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCD1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3C2606A33F;
+	Wed, 16 Dec 2026 11:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XHpRw/Ph
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797420009;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=6aSlqEB21B4T62K8RGIVFTtolPqnn2GFEuMsWSaVdRs=;
-	b=XHpRw/PhPBb3m05LWmn+ZvS7f9cAbahVFx7L48qFX6qjjorQVDFrFC4ZkbFxTNp20GOrQO
-	uDnCIs7nFw98p8+X4i9OlG94Qh0J55EwgCj6IIEzBmmMvq2d2vumjKGrYBi83IVHc/WzlW
-	ScJblTUmHDKpcxSKIjcVhQ6ztamKamQ=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-179-bBfFrpvON66zyCBHGpF3Kg-1; Wed,
- 16 Dec 2026 11:20:04 +0000
-X-MC-Unique: bBfFrpvON66zyCBHGpF3Kg-1
-X-Mimecast-MFC-AGG-ID: bBfFrpvON66zyCBHGpF3Kg_1797420001
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8C44F1954B12;
-	Wed, 16 Dec 2026 11:20:01 +0000 (UTC)
-Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 246FA436;
-	Wed, 16 Dec 2026 11:19:55 +0000 (UTC)
-Message-ID: <e9da059b-c047-45c0-8642-93965105f269@redhat.com>
-Date: Wed, 16 Dec 2026 12:19:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUxRK00D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21A3E1F00936;
+	Wed, 16 Dec 2026 11:22:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797420166;
+	bh=ZTO+bn/CeFl9j1ZjzZ5N+ieWKSOqbHDGZXXxwtUOQHQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OUxRK00DaZiVsIroJFAkY0lZMOMX4ngv38kbm9rEMyX2zVBJ/TQ0WFJG7HLr3kRoK
+	 RC59NsW4fyaFYTvbJpHFZHqfpKC2aThXHZFm+D2IWdGV6xeHAvUbPD8irl9FbJftWu
+	 87rT8WKI2bUDoKLuM9NFcpAxseMdBr+bLZ4FhxjG6HN/+2W6ysF7Ns9JzYE1JSx5KF
+	 oljBgTfc4+Eo0+4nYHwKBjkpgcPYtOtS3F+o17CDFC5nTQ+vwJVWvFkjVLREIgJdkt
+	 Apfuciq2Q1Ya1yT+VNS6PNZFqJ9VMcYkC0Ww+jlKrpFa3jLwRHlZi4hpufB5xomH40
+	 t3ptChWlCabPg==
+Date: Wed, 16 Dec 2026 11:22:35 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
+	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
+	linux-doc@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 0/4] mm: yet further AI fixes
+Message-ID: <ayJwZ_lXFziZ-a6L@gremlin>
+References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+ <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,177 +66,100 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v7 10/14] selftests: dpll: add pin frequency test
-To: netdev-bot+sashiko@kernel.org, poros@redhat.com
-Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- shuah@kernel.org, rdunlap@infradead.org, jani.nikula@intel.com,
- vadim.fedorenko@linux.dev, arkadiusz.kubalewski@intel.com, jiri@resnulli.us,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-References: <20261207120849.1074905-11-poros@redhat.com>
- <179686146207.3148.7786584475096319274@kernel.org>
-Content-Language: en-US
-From: Ivan Vecera <ivecera@redhat.com>
-Autocrypt: addr=ivecera@redhat.com; keydata=
- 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
-In-Reply-To: <179686146207.3148.7786584475096319274@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
 
-On 12/10/26 01:11, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in case
-> you want to address the nit picks below when you respin.
-> 
-> Low priority / nit picks for your consideration:
-> 
-> - [Low] test_pin_frequency_set_get (dpll_features.sh:597-603) implements
->    the commit message's claim that 'the pins of zl3073x are left alone…
-> 
-> Pre-existing issues:
-> - [Medium] This problem wasn't introduced by this patch, but the zl3073x
->    driver reports a frequency set as successful when it programmed…
-> 
-> --
-> 
-> selftests: dpll: add pin frequency test
-> 
-> This adds test_pin_frequency_set_get() to dpll_features.sh. The test picks
-> a supported frequency other than the current one for a spare input pin,
-> sets it, reads it back and restores the original value. It skips pins of
-> zl3073x and of built-in drivers, and it adds a dpll_pin_set_frequency()
-> helper to dpll_lib.sh.
-> 
->> diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
->> index bbfbd6305fdb9..c2d6b5e9428d7 100755
->> --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
->> +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> 
-> [ ... ]
-> 
->> @@ -570,6 +571,177 @@ test_pin_state_transitions()
->>   	log_test "DPLL pin state transitions"
->>   }
->>   
->> +test_pin_frequency_set_get()
->> +{
-> 
-> [ ... ]
-> 
->> +	# zl3073x lists the current frequency of a reference whether or not
->> +	# it can program it back, and reports the restore of one it cannot
->> +	# as done, the pin would be left at the target with no way back.
->> +	# Nothing in the dump tells such a pin beforehand, so the pins of
->> +	# that driver are left alone, and those of a driver that is built
->> +	# in, which reports the module name kernel and cannot be told from
->> +	# it.
->> +	case "$DPLL_MODULE_NAME" in
->> +	zl3073x|kernel)
->> +		log_test_skip "DPLL pin frequency set/get" \
->> +		    "the driver may not restore the frequency"
->> +		return
->> +		;;
->> +	esac
-> 
-> [Severity: Low]
-> Does this check look at the right module? DPLL_MODULE_NAME holds the
-> module of the DPLL device under test, which comes from
-> dpll_device_get_module "$DPLL_DEV_ID". The frequency set is not sent to
-> that device's driver, though. It goes to the ops of the pin's owner:
-> 
-> dpll_pin_freq_set()
->      ref = dpll_pin_own_dpll_ref_first(pin);
-> 
-> drivers/dpll/dpll_core.c:dpll_pin_own_dpll_ref_first() {
-> 	xa_for_each(&pin->dpll_refs, i, ref) {
-> 		if (ref->dpll->module == pin->module &&
-> 		    ref->dpll->clock_id == pin->clock_id)
-> 			return ref;
-> 	}
-> }
-> 
-> PIN_TUNE_ID can be any spare input listed under the tested device, and
-> that includes pins owned by another driver. ice already does this. It gets
-> the external DPLL's fwnode pins (zl3073x on E825) with
-> fwnode_dpll_pin_find() and registers them on its TSPLL and TXC DPLLs.
-> 
-> With such an ice device under test, DPLL_MODULE_NAME is "ice" and the
-> exclusion does not fire. The target and restore writes would then reach
-> zl3073x_dpll_input_pin_frequency_set(). The "kernel" case has the same
-> mismatch.
-> 
-> Right now an unrelated check hides this. ice_dpll_tspll_in_ops and
-> ice_dpll_txclk_ops have no prio_get, so pin_ranks_below_refs() returns 1
-> and the test skips before it writes anything. A cross-registered zl3073x
-> or built-in pin that does report a prio on the foreign device would still
-> be retuned.
-> 
-> The pin dump includes the pin's own module-name. Could the check use that
-> value, so it matches the commit message's statement that "The pins of
-> zl3073x are left alone altogether"?
-> 
->> +	pin_tune_spare "DPLL pin frequency set/get" || return
-> 
-> [ ... ]
-> 
->> +	# A refused restore is taken like in the state test, the deferred
->> +	# one tries again. A driver may also report a restore as done
->> +	# without doing it, as zl3073x does for a frequency it cannot
->> +	# factorize back into a base and a multiplier, see above. The pin
->> +	# is left at the target then, which the readback reports and the
->> +	# interface cannot undo.
-> 
-> [Severity: Medium]
-> This isn't a bug introduced by this patch, but the zl3073x behaviour
-> described here looks like a driver regression. Should it be fixed in the
-> driver rather than worked around in the test?
-Yes, I will fix this on zl3073x side (in net) and in net-next I will extend
-factorization to cover M/N accordingly.
+On Tue, Dec 15, 2026 at 11:40:20AM -0800, Andrew Morton wrote:
+> On Tue, 15 Dec 2026 15:47:34 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+>
+> > The usual deal - some more fixes found by our algorithmic overlords,
+> > filtered and beat into shape for your viewing pleasure.
+> >
+> > I filtered 11 patches down to 4 (!), and we're left with:
+> >
+> > * mlock (~medium priority) - per-CPU mlock batching could race in such
+> >   a way that folios are left mlock()'d even after being munlock()'d.
+> >
+> > * mlock (low priority) - don't mlock ZONE_DEVICE folios, which nothing
+> >   ever munlocks, leaving the Mlocked count too high.
+> >
+> > * madvise (low priority) - don't hold zapped pages while waiting for
+> >   uffd.
+> >
+> > * madvise (low priority) - stop MADV_GUARD_INSTALL on a fatal signal.
+> >
+> > None really need to be prioritised for 7.4, can send all for the 7.5 merge
+> > window.
+>
+> Sure.  I'll scoop these into mm-new - I'm accumulating a little pile in
+> there for the next cycle.  I expect I'll be retransmitting many of
+> these to others once various trees are set up, we'll see.
 
-Thanks,
-Ivan
+Ack, though fixes sent this week would ideally go in the PR for 7.5, OTOH if we
+want some more time in -next, can send as hotfixes in 7.5-rc1!
 
+>
+> This makes things (much) more convenient for me and for others when
+> preparing new material, poking at things, testing, trying fixups, etc.
+
+Ack yeah, we will need to figure out what tree means what at some point
+though. I guess 'rough cut of everything' is still useful in general.
+
+>
+>
+>
+> Claude isn't very happy with [1/4], so I did a quick runtime test:
+>
+> : 1) The direct path takes the lruvec lock once per folio where the batch
+> : took it once per 31 folios, and that hurts when several processes mlock
+> : the same file.
+> :
+> : Test: a 64 CPU KVM guest with one NUMA node.  One process keeps a 64MB
+> : memfd mlocked.  N more processes map the same memfd and loop, either
+> : mlock() + munlock() of pages which are already mapped, or mmap() +
+> : mlock() + munmap() so that mlock() faults the pages in.  Millions of
+> : pages mlocked per second, median of three 10 second runs:
+> :
+> :                              before    after
+> :     mapped,    1 process      11.56    10.85     94%
+> :     mapped,   16 processes    25.53     5.68     22%
+> :     mapped,   64 processes    22.48     3.32     15%
+> :     faulting,  1 process       7.07     7.04    100%
+> :     faulting, 64 processes    15.15     2.67     18%
+> :
+> : With 64 processes the time spent in mlock() goes from 1.5us to 18.6us
+> : per page.  I don't have a profile, but the lruvec lock is the obvious
+> : suspect.
+>
+> A 6x slowdown is a lot.  Many processes mlocking the same file is the
+> case which Hugh's mlock rework was written for (ebcbc6ea7d8a
+> "mm/munlock: delete page_mlock() and all its works").  He said "We have
+> recommended some applications to mlock their userspace" so presumably
+> real-world workloads care about this.
+
+Ack I'll take a look at it.
+
+>
+> : 2) A batched mlock cannot tell "my munlock has already run" from "this
+> : is a second mapping".  If two mlocks of one small folio are both queued
+> : before either batch is drained, mlock_count now ends up as 1.  That
+> : needs no race and no second CPU:
+> :
+> : - map 8 pages of a memfd twice, mlock2(MLOCK_ONFAULT) both mappings
+> : - touch the pages through the first mapping, then through the second
+> : - munmap() the first mapping
+> :
+> : nr_mlock then drops by 8 pages although the second mapping is still
+> : VM_LOCKED.  Without the patch it stays where it was.  Reclaim will mlock
+> : the folios again when it finds them, and mm/mlock.c already allows
+> : mlock_count to undercount, but until now that needed the folio to be off
+> : the LRU at the wrong moment.
+>
+> I haven't got my head around this at all yet, but it seems minor.
+> Shall poke at it between eggnogs.
+
+OK let me investigate, wonder if it's similar to what Gregory mentioned?
+
+--
+Cheers, Lorenzo
