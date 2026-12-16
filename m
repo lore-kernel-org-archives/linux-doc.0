@@ -1,67 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427320;
-	b=zQwLRRHZ84m4fVUEHJiXs6TxfWGRi2g0V/qRPG9L+6VbPWzzuGMmc0b5rXAlb0yJkdx1
-	 UCioG9QCw4enIxaq/MxnBGpuB/Cn3vEWHLlPggkQgraqmVz1GeqAJGYv0p9s+z9e3/Dkp
-	 UuG3t1+qbxMkY/GQDyqsy98di3DykRu/nhQj/6BTGvhJA05TWpGco/psoWtPbg0vxApQK
-	 +gw/eNw5Vz7eaQzVR0Ficef0ag5fmIlPBvdaZxMw82hZPol/LMXADDVCucwCYdYwfVs1/
-	 EKmdyo5LR6oDzWVVl9SbjRB+TH+cXKrTcw1CuoQU53IS6/VpupcC9RbQOvcOhAiqq0A==
+	t=1797427435;
+	b=ilNkJTUr+8phU2hU0UG7HuHNfr6A1X83oFXj/J2YktkGaq6Mp0jR96PspaSKLG4yfLYg
+	 eICCe9q0b4+LR5Yjmqg/MO23WopRKhi+5aoolEPbcPefZaSK5fASAViTeUjWOqnHNRVfk
+	 1JKxOXlZ3uBE1/kYbTbtixdptbg8dtIAZiS3NBCaQQYliZZOecMKrD5OWoqiKLyR3vSqr
+	 LK1LS+mhQmm3FPwUoQZm2WtY6E5eXTXLHES/tx/cDnrvaWRyboVc1ZvOkNcXcSgEAP02V
+	 IsLCEPVuz+6R6HLJ5WtOnMoktGrAcMUcMWU92LCd1s3b8moUbSlikzRV5M7bwmUvSjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427320;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B8nQtNcYmHWf+xOQKYNREjpEOOqDokorvsPQySll2Ro=;
-	b=3W8q8SSF7M3gHBWr8bc64C+cp67s/d1DtNAb8JvpydfiI7+8nIxYqK1OMSCs1d4h14fB
-	 cV3YFdP6lj4WdCrVqbHWYr2fZvL+bbrjZvE2UqMUbM+iQM73SbQQbbBJF4hDY/DxGwT5y
-	 ZHftwWgUsKEznoqyXvBTCdShhAyfCUhgR6e0UOjhai46SKxqQc1m0GLmZ5a2YnP0z5An3
-	 nXlHkU2yq8HcvsqGqAZhAX/vRErgWJAQmIDNr8c971V6QirWWxelJdLqSvvZvIxBYX8M8
-	 5B67m13LvpTchYER5pHBPSckwLipfO1lqAma7X9p6ZS1r2wq3RiL5AjR3YTc1dE5niQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427435;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=73vcGw30uxYA7jGcu5cGkWN7hPP9OD6jnQNQ+HRHDVA=;
+	b=VaP54B1yMomnnx94YPmLblw4+pGA+UVtTe+1TE6TdQlEtVZNHcZgmmT/d2GwIDGJOX/o
+	 gQ5N3JeS9w+moupwTLYwAXHnT6vPcO3Q9IDvqLLcZ1AnmnFVFbDknwmCGkInGOmbDit45
+	 cPQMJ+bDrwJ3G2kTxSc60ds8VP3kbbp5QUlOVJ2bnNClso/lFh83j8v8aU1LEiGvjMER2
+	 gtGXEO5/s+I2g3/B2T+ZF7RXAIP5udC06BPBwxtx21Mk+NhcmJmiEV11JHuxmfBakxxfo
+	 Af+i8N3fC1HQ7vNcjYjL//4E/XEa89C3IbQ9EldisQnTZ1iOiT/Xyc9nkKRbIahUqUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZhlj9NI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=gF1+ZFGy;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 57B77606A320;
-	Wed, 16 Dec 2026 13:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0295B606A320;
+	Wed, 16 Dec 2026 13:23:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0295B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZhlj9NI
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9E9291F00936;
-	Wed, 16 Dec 2026 13:21:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797427319;
-	bh=B8nQtNcYmHWf+xOQKYNREjpEOOqDokorvsPQySll2Ro=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nZhlj9NI42FNna8QIB7eGVUiPJyFoLlfGqNhg8bxJCuTrSd2ZX26878I4Hp/I8+83
-	 5qV5u9r89OcIls2RtZpHQXr9sS+viMeElWZJ78dMmOy6SASclsLYUIVCybyldesZud
-	 b823YXpQw+zq/bZzk/OKSWyV/Th1qm4gWbLe/EtM7NSYmrLq4WGmHX1ZESFbYDTGms
-	 ZsTiA4VvOED+7w8Hc2oGhlB2oPLvT8N9YF+sEz/wQpYe0T1CNvi1l3oPAsH9DjNMb3
-	 eFVY7wvdKB3VhE9BPl+h9YjEji9LwHciBs3f27EyY4xMK0Lzz+ApUouRcsFNxwsc8y
-	 gO95yaWosFsxQ==
-Date: Wed, 16 Dec 2026 14:21:55 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Vinod Koul <vkoul@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	"David S. Miller" <davem@davemloft.net>, Udit Tiwari <quic_utiwari@quicinc.com>, 
-	Md Sadre Alam <mdalam@qti.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Stephan Gerhold <stephan.gerhold@linaro.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>, 
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Peter Ujfalusi <peter.ujfalusi@gmail.com>, Michal Simek <michal.simek@amd.com>, 
-	Frank Li <Frank.Li@kernel.org>, Andy Gross <agross@codeaurora.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Vignesh Raghavendra <vigneshr@ti.com>, dmaengine@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
-Subject: Re: [PATCH v25 03/11] dmaengine: qcom: bam_dma: add support for BAM
- locking
-Message-ID: <b26oaf37z3nfb3soenljxbljyybfgw73pr47kd6l7ivgjcpw53@yqjsma4kdb5o>
-References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
- <20261209-qcom-qce-cmd-descr-v25-3-06fa78ed43f7@oss.qualcomm.com>
- <ayGXfVPLFWGWc62s@lizhi-Precision-Tower-5810>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=gF1+ZFGy
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=73vcGw30uxYA7jGcu5cGkWN7hPP9OD6jnQNQ+HRHDVA=; b=gF1+ZFGy6+uDW0gL1SvOFNr6XS
+	5zsWbkttn4chFXcXHEUFaHbK7MkIFTAeeJP8a8eS+6Z0jkezCtR7I0g+QxGmtERvbV+3mADM+v/W3
+	YblPG7qhqfHdMhC2ks7pfGBfZZ3Fb/fZSTtYVG/QjlT107Ma/gb/s56FIC3S6yg7aW8Y=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdoyl-005UjY-4r; Wed, 16 Dec 2026 14:23:35 +0100
+Date: Wed, 16 Dec 2026 14:23:35 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v7 2/3] ethtool: document PHY-dependent receive
+ counter coverage
+Message-ID: <2d96ae6c-8e91-43b0-9a20-1d5887273737@lunn.ch>
+References: <20261210-submit-acx00-phy-stats-v1-v7-0-d32bb6de5669@gmail.com>
+ <20261210-submit-acx00-phy-stats-v1-v7-2-d32bb6de5669@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,68 +74,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayGXfVPLFWGWc62s@lizhi-Precision-Tower-5810>
+In-Reply-To: <20261210-submit-acx00-phy-stats-v1-v7-2-d32bb6de5669@gmail.com>
 
-On Tue, Dec 15, 2026 at 02:39:41PM -0500, Frank Li wrote:
-> On Wed, Dec 09, 2026 at 04:08:35PM +0100, Bartosz Golaszewski wrote:
-> > Add support for BAM pipe locking. To that end: when starting DMA on a TX
-> > channel (DMA_MEM_TO_DEV) - prepend the existing queue of issued
-> > descriptors with an additional "dummy" command descriptor with the LOCK
-> > bit set. Once the transaction is done (no more issued descriptors),
-> > issue one more dummy descriptor with the UNLOCK bit.
-> >
-> > We *must* wait until the transaction is signalled as done because we
-> > must not perform any writes into config registers while the engine is
-> > busy.
-> >
-> > The dummy writes must be issued into a scratchpad register of the client
-> > so provide a mechanism to communicate the right address via slave
-> > config.
-> >
-> > Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
-> > [Stephan: came up with the solution to write lock/unlock descriptors
-> > directly into the FIFO]
-> > Co-developed-by: Stephan Gerhold <stephan.gerhold@linaro.org>
-> > Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
-> > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > ---
+On Thu, Dec 10, 2026 at 05:17:56PM -0700, James Hilliard wrote:
+> A PHY can count a frame with a bad FCS in its receive frame, byte and
+> error counters. In particular, a frame error count does not tell us how
+> many bytes were in the damaged frames. Describing both rx_packets and
+> rx_bytes as successful traffic implies a guarantee that these hardware
+> counters cannot provide directly.
 > 
-> ...
-> >
-> > +/**
-> > + * struct bam_config - BAM DMA peripheral config.
-> > + *
-> > + * @lock_scratchpad_addr: Peripheral-local register address to use for dummy
-> > + *                        write operations when queuing command descriptors
-> > + *                        with LOCK/UNLOCK bits set. This is not a system
-> > + *                        physical address: BAM command descriptors only
-> > + *                        encode a 24-bit address relative to the peripheral.
-> > + */
-> > +struct bam_config {
-> > +	u32 lock_scratchpad_addr;
-> > +};
-> > +
+> Document that RxFrames and RxOctets may include errored traffic and that
+> RxErrors can overlap RxFrames. This also covers PHYs that count only
+> successful frames, without changing the values their drivers report.
 > 
-> Sorry, I don't understand overall picture for this. Do you want to DMA
-> write data to lock_scratchpad_addr?
-> 
-> if that, why not use
-> 
-> config()
-> prep_sg()
-> submit()
-> config()     //switch FIFO to this lock_scratchpad_addr
-> sbumit()
-> 
-> issue_transfer()
->
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
-Hi Frank!
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 
-No, this is the address we put into the command descriptors used to tell
-the BAM to take the lock. As the kerneldoc says: we need to do a dummy
-write to the QCE registers and this is where we write to. But we need to
-transfer that address to the BAM driver. Vinod agreed that the
-peripheral config is the best (or rather: least bad) option.
-
-Bart
+    Andrew
