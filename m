@@ -1,105 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425960;
-	b=4tsrEMa2nwAflRvin8ygfSSovAeeLY+r9yufdoEHamGVzCGDlkFBzjvyNJYxQyn4w05e
-	 +Xml7lxdlwPFI27oF+zMmNdPr050SDTptzhTPnleyA8m+OeqDP/+Fi6IprXlWhbaA1+R0
-	 ixzTElWLPyLSFprpYSDICKG/0FaZFWN2TtocEWojd1Wtzek2vbZN7y19E41jEh+rQcSsj
-	 gjMrclMwP/oh1Ewl0Zux+a5UTgHN4VIk2OK3hYu3G39po45tmwsb0xQ7nJ6Fx05u+Vhhp
-	 8BvM9QdjhWmS/6yAvS2Vi7qNd6ZaV9CpnQ06GaqOi5PnzMbbH9/2QCLDFpBgfoIbkiA==
+	t=1797426302;
+	b=ZdpGith8Q8OmKYs/EU/OZPUc1Tck5SCaJCwYnWtDIyJqYwoh2m3q4XdaTvZpI/zsa3eD
+	 wGpa5clzcKzYPqdSlfwzWkJvMHSxDsaWW1zqFM4ot0QB3twk2ZNuq0/0YoxNW6FUGIf8O
+	 RpaAW21oo4h9e54BMXY5KpwiwwM3w+Cc8sPLZB70itJqYDlT06yh2rkGPeun5ZhYIYdpw
+	 vKw19MrWgWXOX9saxJXxtazFrirnv4XqRvvJvWJijFRO7EqNBHvbF7M+hAF0Bk4TWChoC
+	 svB3tY5uxxoweCIotsCYyK3O1Zj356pRKNuX2LnvdRG5hyApjUZVAk3yQPMjXH4pSlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
-	b=obvNf82CoV5ZgVbl0mIDYy3qAvHWsoiVz/0hSKoqZNCr6/PIKMipeSkcl6hVtf1H1SHY
-	 6bwhjmBMO7dviIoEagTB+qYwxbu1fOkFsLUyFB3C71ZH01nv0iAMFnRpiDL5XAX1IBQWI
-	 ulVwK+DuSiBqp0GE8FDTFcDKurIPXgV6f0/C+GPCNsynPFyCT626KRWnsNmGrKJxpAQ1c
-	 qlryv8NppHLeRtWdogAhCIKmM+UAeUwnq0fa1BZa2i7cEnEVNj4U8aXZvYRmNSbI5J09z
-	 M9dYddRZ4w9qJCBMGeVYxIik9i5sC/0vgK0jIFHu+EAk/5+OtVUsRenxZ1wXUdGScmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426302;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
+	bh=F13VM/YFhZxrLIbGxGSeHQhDwq+E1zSyLwANS7n2+dE=;
+	b=0lts4GN25O+r5upH7302T6U9kNWOuKW8RKPBvZvgB3wvgcR15QlpZL2IicFHQNQ8vx+r
+	 hNAzEPoZRJ4fntBZxx969qTpRNiQUrKI1+TrMHywncV8cJX61DJpzBE1SIMqpq238O6XB
+	 NU9+qtxmb+hrfZh8PrM98d2yTsz1jHrmXno/wQ162UmqzcTfeKICmaDrgSlFLxtUapK+z
+	 4oz0mPvdD1e7yjJ3HNT/2T80vFF+CRcgoXeNqqAk11Ak/Q/RW0q+G9xC9GBdzy15gARrF
+	 JHvTGxoMbx7sHHtYCeH03hCvnLQfMajUytCjj9eQvbriggGLa/vIoHY10u8JR1X4pyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBYzTRu;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5cB2B6a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34DBE606A320
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 12:59:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34DBE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F954606A337;
+	Wed, 16 Dec 2026 13:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBYzTRu
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso12057135e9.1
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 04:59:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797425958; x=1798030758; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
-        b=dIBYzTRucXB1jtiRlpQ2rX4QRJqbOWHhlnbJDkoSWvtzVSepZfa24t1xmUJOkyyxTc
-         hWiY+rF5C6EOKsfUUxxlETpha2TxAz7COvF4JAgdvLFNYZhXmKPrbvLRArCk0b0m3i3J
-         loDPwMFateLpIMhHHKwLNcyB3NSvKmb5KofyJAilmJ9mjwAykCo5++nMxD8HjejFvRnn
-         82m/mCUKh6ggsU/WLIi9chmTrFNtKZOqfQz7T1fkoigQkLjxoJeYSlT72tpEXaqwTAqe
-         lMC2qTmBvST4dP+MP5cXsuq3h4IhbD9KC1eSWQ2nkPT6rN0aNbUKV+Sqg1AR8xHrujGr
-         4Hbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797425958; x=1798030758;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
-        b=NORcfXslwdHEakl79cy1uhAW15O0VHv0j1oDuBbis4PKXUTMGO5C0h3G9Eya1AeXUW
-         ROuttFjZeuC+BN7Pkbvw28qaJGpNPiztoUXobUiemhFVxOXMsUI6bw32BbkPqR0zqzht
-         Q0SFW3wXclwa/m5dR/rnvcnR9EUxNu8hfDKppVJVqNehkefO09aVI/dvdDZtsIURaXkO
-         Yvdua5xMw1IjuAy/JYoj1iF/3JeesQmN/vkxRwKSmMQwD49D95xQr5anvkKcS4y10Dnx
-         da8Zm+3UP9wTU5p/LwBpA07JxA4fGZw1LSRWGsym2qD3NH4atPa9QBu+U0McZcyo4UNJ
-         DHIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSzEOiudt6moXR9yRwTE/5sT+1IkSkub2ax4C2X9iz2d78rCbNtVlG4ZsJeZ1bMDH9AsD7jEJ8lFA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMi9+yKkysHpXZSN4NgqHZedvF5cc3zVij+FybBUIHOjfxq7Tt
-	zmujBtTUL+EEnUOog2i4CbuBNJk0h3OeHLdVvJAq48QwvnC/BdXYcDf4
-X-Gm-Gg: AZFdTZe7wqoMBQdz036aNBa5NV71eYAYtTcEPyLmVqH/e47BvzQ7JlUDj0YaTXmhK1B
-	JvjV4EbH5HZF1VxMhGD4vMZ71eqVUYuYQD2uPqde9CuZvAIztG8SJy0pZkXnZgq2mb5SEwb08aK
-	u5/l3A+Ge1vf12nvUeGw9b7qvHk9wAhzcDr5XuIdB66yHgQBRY9nUBnlVTsBX6r6qdubnKkGCdX
-	0S3VW2b4yKmL+P8iJeV8A8WSeO/SSQwmXegudksOhklIAEb3G1eS3kZfrZ9FC9Xjvs0EAb7QkXw
-	pUmXNoiFp0qH0PFQTYF63w8cXP+kVN0CPovOr2wgi6RoqBV7ZdHG8Vj8Ew1YzqRMg7uPYVTmYsC
-	NkBSVOOFVHc3CmBnfCiRJrfFcwslXjNyhHHAFaDF51RWK7l72Oy2qRmQKuMYbunLhR3UC+9WG7x
-	L6tI5x7CzDYUX2A5wUrOH3sWxTBebZqtMnLFtWFAmijRoyg9v/dCDG0+vxq3E3WW9YupqDiCM96
-	tMpQnXSmISnzwojbhW/qUxPi66Volwv1HwAmntjzD+eLa00S/ZrN9WcQNMUgwdjaonciEZNT7Uy
-	r4x+fbyW84VWqenGyV3UROOWUqA2fdAwdrfdEPfYYK4IuwE3IJArpqD24SHaVcmBenXl5QfFV2j
-	tK0yxOufxtu6ljB+7zXJS+2T1VQI5y3+tk/NVqllofltE1CYwO1Tx3nKX
-X-Received: by 2002:a05:600c:5020:b0:4bd:867b:6940 with SMTP id 5b1f17b1804b1-4bd92d08f74mr47439725e9.12.1797425958242;
-        Wed, 16 Dec 2026 04:59:18 -0800 (PST)
-Received: from RDEALENC-L01.ad.analog.com (24.206.116.131.netskope-rdns.com. [24.206.116.131])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd030cesm131335225e9.0.2026.12.16.04.59.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:59:17 -0800 (PST)
-Date: Wed, 16 Dec 2026 12:59:12 +0000
-From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
-	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Michael Hennerich <Michael.Hennerich@analog.com>, 
-	David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <j2bo5hshije7vm3pom5xnipo3u2u63cswfqk3mqs4dhjdiboxm@jx42aya3puir>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
- <20261214183126.d5b222dc3a747a44@analog.com>
- <rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
- <20261215113012.50ff92155b256a65@analog.com>
- <20261216004707.59454aeb@jic23-hlaptop>
- <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5cB2B6a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF1171F01562;
+	Wed, 16 Dec 2026 13:05:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797426302;
+	bh=F13VM/YFhZxrLIbGxGSeHQhDwq+E1zSyLwANS7n2+dE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=H5cB2B6aKxciB+ySM7evqYXskdwzc2zAtwjEUS6gCT3PgMlMMFhpweDGn6OyRUpw8
+	 iBSFoGDFOE17VDldZgMsyj+6TbqZ3RV7nnUkEahW1JgRJmchKSEqEA4JRkvWt81hQi
+	 p8ZDnWCPUDfuClK9A5KL6PuDClTaShSh+kyswUYZixAmdDPQvnkWir7GCsuDvPP/kB
+	 qTcZhZm8eduSQHkrLfx3WrlIgkjas1Hxm3FIyzuo+RlSGcyk4Yk7pIiRaSI7MrXl9s
+	 gHrb5WsZmt54jgizqQt/jDb9P3OVOBSnjruHozPVim9h+hvpntwolhj0t2uX5tLToX
+	 6qQy5sCpH/g0g==
+Received: by pali.im (Postfix)
+	id 8248882F; Wed, 16 Dec 2026 14:04:58 +0100 (CET)
+Date: Wed, 16 Dec 2026 14:04:58 +0100
+From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
+To: Brian Mak <bmak@nvidia.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	David Cemin <dcemin@nvidia.com>,
+	Lucas De Marchi <ldemarchi@nvidia.com>,
+	Kurt Borja <kuurtb@gmail.com>,
+	Stuart Hayes <stuart.w.hayes@gmail.com>,
+	Matthew Garrett <mjg59@srcf.ucam.org>,
+	Lyndon Sanche <lsanche@lyndeno.ca>, Armin Wolf <W_Armin@gmx.de>,
+	Prasanth Ksr <prasanth.ksr@dell.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+	"Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 9/9] platform: dell: laptop: Don't load if SMBIOS
+ replies are too short
+Message-ID: <20261216130458.apugwgjzekzsgehi@pali>
+References: <20261207221954.74225-1-bmak@nvidia.com>
+ <20261207221954.74225-10-bmak@nvidia.com>
+ <20261214215326.kz7bfj6fkrwmigrx@pali>
+ <bf54a232-4704-4a5c-990a-03891d9466d5@nvidia.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -109,132 +77,88 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <bf54a232-4704-4a5c-990a-03891d9466d5@nvidia.com>
+User-Agent: NeoMutt/20180716
 
-On 16/12/26 09:51, Rodrigo Alencar wrote:
-> On 16/12/26 00:47, Jonathan Cameron wrote:
+On Tuesday 15 December 2026 01:02:06 Brian Mak wrote:
+> On 12/14/26 13:53, Pali Rohár wrote:
+> > On Monday 07 December 2026 14:19:49 Brian Mak wrote:
+> >> Since commit 6f918e3d95c9 ("platform/x86: dell-smbios-wmi: Use new
+> >> buffer-based WMI API"), the WMI core rejects SMBIOS call replies that
+> >> are shorter than the request buffer, and the call fails with -ENODATA.
+> >> On the Dell XPS 16 Creator Edition, the firmware returns short buffers,
+> >> so every SMBIOS call fails.
+> >>
+> >> dell-laptop still registers the mute and mic-mute LEDs and the battery
+> >> charge control attributes, because they only depend on their tokens
+> >> being present in the DMI table. Every access to them then fails.
+> >>
+> >> Before registering anything, send the keyboard backlight information
+> >> request that kbd_init() already sends, and refuse to load if it fails
+> >> with -ENODATA. Skip this on machines with quirks, as SMBIOS calls are
+> >> presumed to be working on those machines.
+> >>
+> >> Signed-off-by: Brian Mak <bmak@nvidia.com>
+> >> ---
+> >>   drivers/platform/dell/dell-laptop.c | 18 ++++++++++++++++++
+> >>   1 file changed, 18 insertions(+)
+> >>
+> >> diff --git a/drivers/platform/dell/dell-laptop.c b/drivers/platform/dell/dell-laptop.c
+> >> index 514449fa6e05..e1089284c2a5 100644
+> >> --- a/drivers/platform/dell/dell-laptop.c
+> >> +++ b/drivers/platform/dell/dell-laptop.c
+> >> @@ -2480,6 +2480,24 @@ static int __init dell_init(void)
+> >>   	/* find if this machine support other functions */
+> >>   	dmi_check_system(dell_quirks);
+> >>   
+> >> +	/* Send a dummy kbd LED info request to make sure SMBIOS calls work. On some
+> >> +	 * ARM64 platforms, this may fail, leading to broken devices being
+> >> +	 * registered. If it fails with -ENODATA, SMBIOS calls are not working, as
+> >> +	 * the return buffer has failed validation.
+> >> +	 *
+> >> +	 * If the machine has quirks set, we don't need to send the request, as the
+> >> +	 * device is presumably known to have SMBIOS calls working. This is also to
+> >> +	 * protect against running the dummy SMBIOS call on machines that have the
+> >> +	 * kbd_led_not_present quirk set.
+> >> +	 */
+> >> +	if (!quirks) {
+> >> +		dell_fill_request(&buffer, 0, 0, 0, 0);
+> >> +		ret = dell_send_request(&buffer,
+> >> +					CLASS_KBD_BACKLIGHT, SELECT_KBD_BACKLIGHT);
+> >> +		if (ret == -ENODATA)
+> >> +			return -ENODEV;
+> >> +	}
+> >> +
+> >>   	ret = platform_driver_register(&platform_driver);
+> >>   	if (ret)
+> >>   		goto fail_platform_driver;
+> >> -- 
+> >> 2.53.0
+> >>
 > > 
-> > > > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
-> > > > > > +	{
-> > > > > > +		.name = "calibphase",  
-> > > > > 
-> > > > > We already have calibbias and caliboffset so maybe this can be supported
-> > > > > though the "usual" mechanics? I can see Jonathan wanting at least a
-> > > > > second user of it though...  
-> > > >
-> > > > admv1013 also has a calibphase attr, but in a differential channel.
-> > > > Then, maybe I could have it documented under:
-> > > >
-> > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency  
-> > > 
-> > > Also meant that maybe it's time to move it to a normal channel attr
-> > > mask. Up to Jonathan though.
-> > 
-> > This one is 'natural' enough that I think that is a good idea.
-> > However I think we just ran out of space.
-> > So we'd need to add a new set of info_mask_* and the available
-> > counter parts.
-> > 
-> > I don't have a particularly clean solution for that.
-> > 
-> > Can either go u64 for each of them and have to bounce
-> > them through bitmap_from_u64() to use the iterators or
-> > add more unsigned longs.  I guess the first 32 lasted us
-> > quite a while so another 32 bits should take us through
-> > a few years.  After that we'll have to just add additional
-> > elements and have some.  So my preference is use u64 and
-> > have slightly more complex core code and set with BIT_ULL()
-> > for the upper bits.
-> > 
-> > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
-> > no impact on 64 bit systems.
-> > 
-> > Whilst I have been assuming we'd need to do that sooner or later
-> > it feels a bit mean to make it Rodrigo's problem.
+> > IMHO, this does not look correct. If the CLASS_KBD_BACKLIGHT does not
+> > work then only the kbd_led interface should be skipped, not the whole
+> > platform driver.
 > 
-> I would not bother. However, read_raw() and write_raw() callbacks use:
+> The assumption here is that if the FW gives back a shorter reply than 
+> the request size for this SMBIOS call, then all SMBIOS calls will be 
+> broken. -ENODATA is only given when the FW gives back a shorter reply 
+> than the request size for this call, not necessarily when the kbd led 
+> interface is not supported.
 > 
-> 	long mask
+> Did you have a different way in mind to check for broken SMBIOS calls?
 > 
-> as parameter. That would be a massive refactoring, unless new callbacks
-> are introduced and the old ones deprecated. Maybe that would require a
-> separate patch series. And I suppose it would need to be done carefully,
-> for instance, instead of using val and val2, I would have an "union iio_val"
-> to cover multiple formats in a single type, rather than having this integer
-> breakdown.
-> 
-> With all the above, that might be too much for now.
+> Thanks,
+> Brian
 
-You can ignore my overthinking.
+I see what you mean. The point here is that this platform driver is not
+strictly bound to the SMBIOS but provides also features which use
+different APIs like PS/2. So it is quite misleading if the kbd led API
+test is used for checking if the whole platform driver should be
+registered or not. Right now I do not have an idea, will try to think
+about it a bit more...
 
-I could not help but give it a thought. I suppose that the following scales
-better:
-
-/*
- * struct that covers both standard and extended attrs
- * (we dont need read/write func pointers for each attr)
- */
-struct iio_chan_attr_info {
-	const char *name; // NULL for standard IIO_CHAN_INFO_* attr, not NULL for ext_info 
-	unsigned int id; // IIO_CHAN_INFO_* could go beyond 64, or ext_info private value
-	unsigned int format; // write format, e.g. IIO_VAL_INT, IIO_VAL_INT_PLUS_MICRO, IIO_VAL_DECIMAL64_PICO, ...
-	enum iio_shared_by shared;
-	enum iio_available_type; // IIO_AVAIL_* (include IIO_AVAIL_NONE = 0 to skip available attr)
-};
-
-struct iio_chan_spec {
-	/* ... */
-	union {
-	        const struct iio_chan_attr_info *attr_info; // new pointer     
-	        const struct iio_chan_spec_ext_info *ext_info;
-	}
-	/* ... */
-	unsigned int combined_attr_info:1; // choose between attr_info or ext_info
-};
-
-union iio_val {
-	s64 integer64;
-	s64 decimal64;
-	struct {
-		s32 integer;
-		s32 fract;
-	};
-	struct {
-		s32 numerator;
-		s32 denominator;
-	} fractional;
-	struct {
-		s32 numerator;
-		s32 exponent;
-	} fractional_log2;
-	char character;
-};
-
-struct iio_info {
-	/* ... */
-	int (*read_chan_attr)(struct iio_dev *indio_dev,
-			      struct iio_chan_spec const *chan,
-			      struct iio_chan_attr_info const *info,
-			      union iio_val *val);
-        int (*read_chan_attr_avail)(struct iio_dev *indio_dev,
-				    struct iio_chan_spec const *chan,
-				    struct iio_chan_attr_info const *info,
-				    const union iio_val **vals,
-				    size_t *length);
-	int (*write_chan_attr)(struct iio_dev *indio_dev,
-			       struct iio_chan_spec const *chan,
-			       struct iio_chan_attr_info const *info,
-			       union iio_val const *val);
-	/* ... */
-};
-
-There are trade-offs involved, but all of that should cover every attribute
-we may have at the moment, plus, it works as an extension without driver
-refactoring.
-
--- 
-Kind regards,
-
-Rodrigo Alencar
+If somebody else has some idea here, please let us know.
