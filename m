@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402079;
-	b=MVRuIYl8P3HtzQa06Ew2vgxDGWv1lNsx+62yJZGHDtGkaGUUZfmQpWBm/OjE9LC0LuSZ
-	 buMjnXidfc99umz1VcSndVYUrNJkGeaLdXNN/4yPU/y7WVtX7ieImDlzNcPJSx0k5Tde7
-	 kcexixU7PzyLh5B/9IoFLkSA9c/z/8qu4VR4+QuK7oA83Q4V4vKhcSASjBjn9RR3OoMwk
-	 i11kNKKEHkLw0XwmyKQkrwrkbhO6VxE5XAKwzs9EA7/cnNA42Q8bpBV0R5K6xoOCKUBPG
-	 Y2BI3qCeso93NFhkqPd3i5gFpWHxoUnjb5hQdAgD0LLMMdoiJqmY0crrbDJ3gTdIZrg==
+	t=1797402082;
+	b=ROPj0EwG1GZVYq/xB2iZaBquF1vQtfsLw9XhHkHK3cYUNPRP6lbQ1bj36fXcLYyJW3gG
+	 RoB9lBKmo3G5hg/Q2/WnsECiJyo04xKJ39OClb/4cnnRszqN6guw147Q4TZAomRAFbbmF
+	 PKpYPeA4RP//O4m3mtCbe4Citt7W5G5RQ+c4DYE8CZlBqG6IN7HMux4EYTU9SVKxxwpA9
+	 hycrRIrL5HgdaTHoLFPtkJkeknnmgpvRReVIylSAp+TQ7lVv4uiw9gzoYDciyO4d5LnEU
+	 DN3lQFb8oqTXxYbvNSelZUeHEO97KvNJnR0xHRNTlIk06c1/R9+TYduCjX5eZ8QUcNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402082;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UmxgPj3TPeQ+tN07Hua+/YzdKUDhChDUQNr4tVGCNtI=;
-	b=Rg9SFfdp2I22ZGH94sGnPm/YK68zal+xAkRMd5aTQEjRzLHzdrVyDKrVBJpAfCqpe7Rz
-	 rwBRUuoONtDuZZZo3/bSkvbgZ9OEh6vGk9ADXNzUAPhpl+5i5+a5LDQmLmZSkypC6BuU5
-	 3qpLWb1mJLhE8djrjaP7Zh+/lxXswAsedhj83DbhrRp6jnuT0KB3t0omsWkxbnQ/UKwQw
-	 qjFjvizGiP+9yDrNQG3EFv1a2j3XMJO2q4LdWZ7+P9tRH6R14ZDd8+hg+oq0Ph4g0JcnJ
-	 xTq5cMzIIJvSFIsglBgy9oBT1HxiJb+DBFP4NKMWwjGce5YGTsT0Qu5mH+syBYlpatg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ar1voU5cUerQVz+1pCNH2fmKM1ijnnslT2hqjTRsER0=;
+	b=vI61Mffzh1WJfzc0G/fPdUfcu94C7l8IMqsv/hXljlqNGE/5RWMGy/ZQcmpuCNmknm2H
+	 /cZEx3ptIhSyYAd6UEYKk9eX52RwTV96ho6QWfPGQNCxMyDOM+EwKYxjbsdVIkjR9BUjG
+	 lkfLrDvrjbtGeXRsRgVdRMjbhedXMmBwZhgVxNFo3Hv4+nrIpjQSJkQoclaqxLNHliv4L
+	 a2XotzOEo/mld1NImSUjqTurDtIr0EZiYvCtQsMZfmT/zBPrOnLOjIe/aIeUbGfxqJ5hc
+	 7nR91QOtctt3q357VhclOcNMET+pmhUMHwX9Y21L0YKhLPhLr5zNBxsDEOuAcOqInFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6doQJu6;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r0HM6UiC;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435AD606A31D
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 06:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 435AD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C940C606A321
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 06:21:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C940C606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6doQJu6
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8dfd7870927so900451b3a.1
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 22:21:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r0HM6UiC
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b439e37813so1004029a91.3
+        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 22:21:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797402078; x=1798006878; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UmxgPj3TPeQ+tN07Hua+/YzdKUDhChDUQNr4tVGCNtI=;
-        b=w6doQJu6gkXzCEvFZQvtolLzx97NGvkWe4XlUr1HFoFloJyCoeV+KO1ZoVvM8bxSyk
-         2L6SPGBNz2D0UR45u1sZB8RX1E7yGP0NZOKPW4LdTlJZfC0dIsIneCnm3qIN5tm2wd8/
-         xNdc/XCs6cZuTODZQLvDbrMmA8HmXEQB3OlhFRrSCfq/OJKhI/ykeg41SGVdKF6SPcqp
-         TNYzb6PgOxSylimppou23FpIbF2usCIwLIy5mTtlvljVCz7jdBc7F5eIkV2rZ76G5s00
-         2Jal9bl9Nzb409lIO86STBx0BTzgj1QU6AJsc0I5jpSJQl4NXsG171hlekfZGSWN+ug2
-         WJYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797402078; x=1798006878;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797402081; x=1798006881; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UmxgPj3TPeQ+tN07Hua+/YzdKUDhChDUQNr4tVGCNtI=;
-        b=eUPIDOu/e9lWKtiJYzWGzi6aF38zAHsOM0lXXlEf4UMklnkDJCYS0MQ7Uj526rLE61
-         M5SZufz706JRSYBomDBYMvpbYhNh7/2fqHWJ1v1JWCJHoMcQNBN7biQ45c2lODlsxaRn
-         DCe9/U5uSSTZB9/nIeEpwRY40W4YhBZlkkOgOXkXjQuSud1ZHy2gWK5ssh8yfq7nlTfM
-         Jla0oI4u/hypB4ZM1pZIvEWi7IQG66i6SUYT4eG9lc2GoFSztivPZQYMYbAcS/ryDj3x
-         SdvEixFASbjDeEk5/PIGHkjmR2s9dElEn7iuymnD+pwI+Oa+pw8EerFshnZWE+LGNz+y
-         O5pQ==
-X-Forwarded-Encrypted: i=1; AL+hErHuRDKTSbxbRTwmwN1ybrPwp3CSf7seXx+LtgngERg+Cnk2W6XduspdU7nayMDPO2CtbGToEZ1LzGw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENKlkkNGl8GOzEn6rsbGwSFcA1JYqK9yZMP/nnFDWNQbSwgRrn
-	g5cMeo5YZkrqRP4NzZvnJzuwgx+6KaO0s4WaDoLe7FXwJNX10ZmDhGC9
-X-Gm-Gg: AZFdTZfBL5ZKYo9s7ooAcZmKs9PEXunGuCkwXaaKDlrYFJLJQz7ThraSKq89Nvahxgj
-	k5F9/SZSpHucV4X3wtdgFezt04vjhZU9yrbdlgeC8dYBurHvQy+Cv7maPeiyv/DwIvvMVweTUwW
-	oteIv8uMTSKk8nyOw0Rq2z2cCJde/ndVLIH7/nnHeJZvbF9v5/OsiUz/oObGuIdkT1vAlZGvMmZ
-	XA2WE9FOEcpUOPZxYOnElgMVOecYWFTb/4v+1emOHKY9xqbRJm5jB2NFHQo31106BbPomoVOtoi
-	XUK9/DM1uH57+HeiAjgcSxpog5H61DErUxJhwisMAL29X1E/AQDiUhxhGBKa9ODaC1BYVt033Wi
-	spq7T/sieZnp7nFJsDOaZrlNm8X6bn0jnFcb4B+m584oHej4vv/wWoNPxAEVdPl3YjiY2AWz0Ok
-	vQcrgZKCgDf9LWjZXsPGKJ1Zwt99w23s39JMcgt6dyn6lFcMEb68VRrlDJNe+3nCDFARA8qbBqe
-	lQsuAQBXjEKQmuvp4TEkcCmXzfbUkCmoDaXRAaKdF8DkRwZzZVRToND8J9BDmOO5hE6GM6epPLW
-	f0R2Iz+xb95UteSNd88ISlujQlCOyFPgF5sgmbv3uM3KR2ZNlXgHY3csh1vPP9l9IELGtKXwjEJ
-	u7gBA7AkIO1EbnXVxcdSIaIotZFCj0A==
-X-Received: by 2002:a05:6a00:2992:b0:8e4:6e7d:3555 with SMTP id d2e1a72fcca58-8f08d2e1ab4mr1315150b3a.32.1797402078486;
-        Tue, 15 Dec 2026 22:21:18 -0800 (PST)
+        bh=ar1voU5cUerQVz+1pCNH2fmKM1ijnnslT2hqjTRsER0=;
+        b=r0HM6UiCrtTI2f+VjU2KmE2K5orhwbg6xKb+MjXlz8lWHBs2MVXxzgfPuwsNfpB3xc
+         7ts8RxsoDjRQqQnkm5cYgrlyUHHgzAF3sQjjc+8wJ3pTDy1iYdRUZ7cCxxRJwGwQ5HT2
+         xRBUauFQHWUSgzEPOi5xTHBNyzkmxuoVtQdhq3vswFhaiewZSFMcp5ZkCfo/7FjxbHWY
+         mDKMn6H9PJvRRYxZosWPu4PKHTT23QVXGY8pU3TOZhVMS+VrFqcBGF7kXszgxfEyfpuW
+         +LxqJfs//CZnFI9GqrfPPYx5Q0W//rv3LP7s73Q8gaQO06Cb9XeRakRCN9eggU8WP5Kr
+         29zQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797402081; x=1798006881;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ar1voU5cUerQVz+1pCNH2fmKM1ijnnslT2hqjTRsER0=;
+        b=nwLnA6ev3c4bjaLhC06xFp1Qleqo6EnDFh8dR2CmvV0qI32kJQzMG67wcTGLehXez9
+         dmqZjfJfBMhkyKymd5sB3PQ8uY68iaVa1XlN05WT0CzYdmArweG7Aqf53630/Eb1zLeI
+         k5NjCCoHqgXgWYXlAQFfwcNhRiXsw1Y6JVATgQkHhRJurDFWJ0GBDhvsiAIrjC0jHPPk
+         MmeWm4FBpNOWRQDjXXfvDVR07vErcnPgeDA9mP7kRHaJTQsSgpeWlXO4lq7+1xgBFq6k
+         EMxSTAfxyfIQ22gzdPNrEEGd87nvrXNDulOSEBYNzwSUdBk/+KBjOkYpBn7JjE7BFrWP
+         edfQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcj4QicVf+a8cs86v7sHmZlxxTL5R/qQrpZc8WUC9DW57O+enlGN47FIAsgAqKemV41Mf3A41yp/g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdFS+nUM9lYKAhsIKf1VVcRnO7dz7zZSL9zekj1Val4VSppkLf
+	1ru/L5G9oLmtzLIL/qOJS4GN/xSRnra+OVIKo/NtNHiKU4isEvZGjf28
+X-Gm-Gg: AZFdTZfyt2ficq5hXzXPwtVQ0x38uXDQjat4rZJ7t0fTEZrdHG3i5VjCQeT0BB/6QMw
+	bOQUsvphYIBDsj6lzIyLbaZYI5fSPa4t+fLBQsb57zOz2CDdSNFRaQGOAP96e0av/Qf7eJgvtcM
+	im4suz+RMMo/0vVvO42bkxr0+eIDQQFO+QI7SlC/yT+aQmZegJTCndHkZaZYCGLt9KMFaLJ73/R
+	sliucZpczp/6vCQaR/QPX/qn1l+t/D2jPnJkuYTzrf6TAartJDLiO0/+wZ/86WKq/FEFXhsx+HQ
+	qOua+GioYf9jNTd8D637/1P3TyR2KP2pWCbxTulBNxcEdXH/7bNxQUvxbeGwgDTY0J3Pfz7G/bX
+	TT4JWOhs8MSgwYQ2DYvCHZ2A06+2MTtWy7GlqiZzQRmFI7jRnnbrazDIAz/fOpRv8T6nzUCckSc
+	7Tlq1QcTWG01kgqSrbEA0AKaF2PjIg03xm4UGTO9C1HW6mfzOERCaQDm2sRqvBKDKOidud1fo8R
+	fDZK3o9ZgBUYYYmUTgI1QltMd6yFTqfhhwvZtNZysFjO5z3Cq0EEFldfu5vVIrBFUWjf0tzy9Hv
+	mSCHBbDnj/4cXOyHsXDXqgYfLQfkD6C6DTmWRFz1+xsu0zfBqxrQras66nfqyvQ6kjuDaffIUFq
+	uir328I/c
+X-Received: by 2002:a17:90a:1596:b0:3b9:461a:788a with SMTP id 98e67ed59e1d1-3b9461a7c4fmr1224929a91.41.1797402080944;
+        Tue, 15 Dec 2026 22:21:20 -0800 (PST)
 Received: from localhost.localdomain ([2001:e68:82c4:9c00:d8:9b5:ffe9:bbe0])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a0b9a42sm3903719b3a.34.2026.12.15.22.21.16
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a0b9a42sm3903719b3a.34.2026.12.15.22.21.18
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 22:21:18 -0800 (PST)
+        Tue, 15 Dec 2026 22:21:20 -0800 (PST)
 From: Daniel Syauqi <syauqicode@gmail.com>
 To: Jonathan Corbet <corbet@lwn.net>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
@@ -85,10 +86,12 @@ Cc: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/4] docs: kdoc: fix crashes in error paths and duplicated tests
-Date: Wed, 16 Dec 2026 14:21:08 +0800
-Message-ID: <20261216062112.72213-1-syauqicode@gmail.com>
+Subject: [PATCH 1/4] docs: kdoc: parse_data_structs: fix undefined name in exception messages
+Date: Wed, 16 Dec 2026 14:21:09 +0800
+Message-ID: <20261216062112.72213-2-syauqicode@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261216062112.72213-1-syauqicode@gmail.com>
+References: <20261216062112.72213-1-syauqicode@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -100,39 +103,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Some of kernel-doc's error paths crash before they can report the
-problem. The first patch matters most: when a .rst.exceptions file
-names a symbol that its uAPI header no longer defines,
-parse-headers.py and the kernel-include Sphinx extension raise
-NameError instead of printing the "can't find" warning. The second
-patch fixes a similar crash in CTokenArgs. The last two remove
-duplicated definitions in the unit tests: an incomplete copy of
-test_struct_kcov that never ran, and a repeated dictionary key.
+apply_exceptions() reports problems with the exceptions file as
+"{name}:{ln}: ...", but name is a local variable of read_exceptions().
+Since the two stages were split, any of these messages raises
+NameError instead of being printed.
 
-With the series applied on docs-next, parse-headers.py prints the
-warning or error for a bad exceptions file instead of crashing, and
-all eight header/exceptions pairs used by the documentation produce
-the same output as before. test_cmatch and test_kdoc_parser pass at
-each patch.
+This also affects the warning for a replace rule whose symbol is not
+found in the header. Instead of printing the warning and continuing,
+parse-headers.py and the kernel-include Sphinx extension crash, for
+example when a uAPI header stops defining a symbol that its
+.rst.exceptions file still names.
 
-I used Claude Code to find these bugs, draft the fixes and commit
-messages, and run the tests.
+Keep the exceptions file name on the parser and use it in
+apply_exceptions().
 
-Daniel Syauqi (4):
-  docs: kdoc: parse_data_structs: fix undefined name in exception
-    messages
-  docs: c_lex: fix error report for bracket back-references
-  unittests: test_cmatch: drop incomplete duplicate test_struct_kcov
-  unittests: test_kdoc_parser: drop duplicated sections_start_lines key
+Fixes: 9e4173432eec ("tools: docs: parse_data_structs: make process_exceptions two stages")
+Signed-off-by: Daniel Syauqi <syauqicode@gmail.com>
+---
+ tools/lib/python/kdoc/parse_data_structs.py | 4 ++++
+ 1 file changed, 4 insertions(+)
 
- tools/lib/python/kdoc/c_lex.py              |  2 +-
- tools/lib/python/kdoc/parse_data_structs.py |  4 ++++
- tools/unittests/test_cmatch.py              | 23 ---------------------
- tools/unittests/test_kdoc_parser.py         |  5 -----
- 4 files changed, 5 insertions(+), 29 deletions(-)
-
-
-base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
+diff --git a/tools/lib/python/kdoc/parse_data_structs.py b/tools/lib/python/kdoc/parse_data_structs.py
+index 9941cd19032..7d10088d741 100755
+--- a/tools/lib/python/kdoc/parse_data_structs.py
++++ b/tools/lib/python/kdoc/parse_data_structs.py
+@@ -157,6 +157,7 @@ class ParseDataStructs:
+         self.namespace = None
+         self.ignore = []
+         self.replace = []
++        self.exceptions_name = None
+ 
+         for symbol_type in self.DEF_SYMBOL_TYPES:
+             self.symbols[symbol_type] = {}
+@@ -170,6 +171,7 @@ class ParseDataStructs:
+             return
+ 
+         name = os.path.basename(fname)
++        self.exceptions_name = name
+ 
+         with open(fname, "r", encoding="utf-8", errors="backslashreplace") as f:
+             for ln, line in enumerate(f):
+@@ -204,6 +206,8 @@ class ParseDataStructs:
+         Process exceptions file with rules to ignore or replace references.
+         """
+ 
++        name = self.exceptions_name
++
+         # Handle ignore rules
+         for ln, c_type, symbol in self.ignore:
+             if c_type not in self.DEF_SYMBOL_TYPES:
 -- 
 2.47.3
 
