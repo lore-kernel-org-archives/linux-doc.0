@@ -1,68 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426823;
-	b=XlYNEQKx+1LyuD+SoS42FU4QYuUWy46nwQdkNW0EHHotj7MwoDlGAXX36mn9ZkP3ojN0
-	 KZxYnqMj1RVk/l+JGXWwxWB+DzxslGCcXulvqkoUw15OZBspMf/pFwbzOQiyq5/AqjjZE
-	 t0L+ioYM0DcEOQFqii3nOnlnjriHDLQHlYRb5bJxz41UlMDFnm+3mtV0XqcbTnMXIGOk0
-	 IILih7HHF/qIqEU91Zjk0qxd24fJ1xAXfmm+Erm4kLCw18eIiuUA8iJ/gJ31oN+g2rIsq
-	 PTKYWnwFLMpf9OdJwCFHUq7GDaAuIY7beHsnsJ3m+g6B93zWwvLL06sdlP9yphjij7g==
+	t=1797427320;
+	b=zQwLRRHZ84m4fVUEHJiXs6TxfWGRi2g0V/qRPG9L+6VbPWzzuGMmc0b5rXAlb0yJkdx1
+	 UCioG9QCw4enIxaq/MxnBGpuB/Cn3vEWHLlPggkQgraqmVz1GeqAJGYv0p9s+z9e3/Dkp
+	 UuG3t1+qbxMkY/GQDyqsy98di3DykRu/nhQj/6BTGvhJA05TWpGco/psoWtPbg0vxApQK
+	 +gw/eNw5Vz7eaQzVR0Ficef0ag5fmIlPBvdaZxMw82hZPol/LMXADDVCucwCYdYwfVs1/
+	 EKmdyo5LR6oDzWVVl9SbjRB+TH+cXKrTcw1CuoQU53IS6/VpupcC9RbQOvcOhAiqq0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427320;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZNND4K2/7JIgZC6Fn78R4PumQn1a6RrZ/RKfbMO1GmA=;
-	b=RRomhDMvAhW8qk6WnDz/QOApRnBYpZS3tyYI7q3WKGkTSGAJNFi4Wd6sH4HADZBYy6n5
-	 0TVOiIamY1tGCkGdJEhNq3iletvFJ2BK/h+9uLbkfOtwj6HOQD5Qnts6duVHNNZzQ2URL
-	 zcWdKXnOJNdftIQ/X66CfZFJ2A2fUK8hfIrANiOBaZKVnSvDsWODVyJQ1AgGQOZRzKH8n
-	 0QEPP2np5h1ucn0l9nlDrMr3GvCQAKVFPmnvKWzXEF/ep5PoA+VHpf6D7PfWqkT5miLBR
-	 AgWT4W+CLe7d7EvqFHsIzhEErGjyhxi3NG+SuEzvSHuDzDEhp2dVyyS0wB/cR4MoyEQ==
+	bh=B8nQtNcYmHWf+xOQKYNREjpEOOqDokorvsPQySll2Ro=;
+	b=3W8q8SSF7M3gHBWr8bc64C+cp67s/d1DtNAb8JvpydfiI7+8nIxYqK1OMSCs1d4h14fB
+	 cV3YFdP6lj4WdCrVqbHWYr2fZvL+bbrjZvE2UqMUbM+iQM73SbQQbbBJF4hDY/DxGwT5y
+	 ZHftwWgUsKEznoqyXvBTCdShhAyfCUhgR6e0UOjhai46SKxqQc1m0GLmZ5a2YnP0z5An3
+	 nXlHkU2yq8HcvsqGqAZhAX/vRErgWJAQmIDNr8c971V6QirWWxelJdLqSvvZvIxBYX8M8
+	 5B67m13LvpTchYER5pHBPSckwLipfO1lqAma7X9p6ZS1r2wq3RiL5AjR3YTc1dE5niQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCNSIlIA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZhlj9NI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B50A606A33C;
-	Wed, 16 Dec 2026 13:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 57B77606A320;
+	Wed, 16 Dec 2026 13:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CCNSIlIA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2609A1F01568;
-	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZhlj9NI
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9E9291F00936;
+	Wed, 16 Dec 2026 13:21:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426823;
-	bh=ZNND4K2/7JIgZC6Fn78R4PumQn1a6RrZ/RKfbMO1GmA=;
+	s=k20260515; t=1797427319;
+	bh=B8nQtNcYmHWf+xOQKYNREjpEOOqDokorvsPQySll2Ro=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CCNSIlIA5dtWmaaxNDbFgreBMiOzxjYn8HXG1yNbS5fRYtKm5jrz4JPxdYsVRYheg
-	 qy5JpbK6eZNh4JVNawWP4VLpHMXvfi871MVH9lgC21WCcBI+zfWMJKlQz5kKDtONPH
-	 jk4WLP96NVmw9ZF+T6KGessQ8M4N97tIx6OcN74Za5CwkBfYVQxwoeGyrs++5b87K4
-	 tHk49fIEmjp/uNY0nOfCxZdeODKpRmmpJ/Jz/DJEEGk0AzEXD+qZEVOmi/oNBYPFHm
-	 FVKNY1SbncRsPsUfG8dMF+SQznSMoyRQt2ZDiBQFsy8KGWV6YW2FAIib1w6qohtNSw
-	 bImn+H91dJQqA==
-Date: Wed, 16 Dec 2026 13:13:34 +0000
-From: Will Deacon <will@kernel.org>
-To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	Kohei Enju <enju.kohei@fujitsu.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Subject: Re: [PATCH v4 2/5] arm64: tlb: Add tlbi workaround for
- FUJITSU-MONAKA Erratum E#030001
-Message-ID: <ayKOftiBboFbiEgj@willie-the-truck>
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
- <20261127-monaka-fix-for-upstream-v4-2-3395c415bbe4@fujitsu.com>
+	b=nZhlj9NI42FNna8QIB7eGVUiPJyFoLlfGqNhg8bxJCuTrSd2ZX26878I4Hp/I8+83
+	 5qV5u9r89OcIls2RtZpHQXr9sS+viMeElWZJ78dMmOy6SASclsLYUIVCybyldesZud
+	 b823YXpQw+zq/bZzk/OKSWyV/Th1qm4gWbLe/EtM7NSYmrLq4WGmHX1ZESFbYDTGms
+	 ZsTiA4VvOED+7w8Hc2oGhlB2oPLvT8N9YF+sEz/wQpYe0T1CNvi1l3oPAsH9DjNMb3
+	 eFVY7wvdKB3VhE9BPl+h9YjEji9LwHciBs3f27EyY4xMK0Lzz+ApUouRcsFNxwsc8y
+	 gO95yaWosFsxQ==
+Date: Wed, 16 Dec 2026 14:21:55 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Vinod Koul <vkoul@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, Udit Tiwari <quic_utiwari@quicinc.com>, 
+	Md Sadre Alam <mdalam@qti.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Stephan Gerhold <stephan.gerhold@linaro.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>, 
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Peter Ujfalusi <peter.ujfalusi@gmail.com>, Michal Simek <michal.simek@amd.com>, 
+	Frank Li <Frank.Li@kernel.org>, Andy Gross <agross@codeaurora.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Vignesh Raghavendra <vigneshr@ti.com>, dmaengine@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
+Subject: Re: [PATCH v25 03/11] dmaengine: qcom: bam_dma: add support for BAM
+ locking
+Message-ID: <b26oaf37z3nfb3soenljxbljyybfgw73pr47kd6l7ivgjcpw53@yqjsma4kdb5o>
+References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
+ <20261209-qcom-qce-cmd-descr-v25-3-06fa78ed43f7@oss.qualcomm.com>
+ <ayGXfVPLFWGWc62s@lizhi-Precision-Tower-5810>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,68 +73,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-monaka-fix-for-upstream-v4-2-3395c415bbe4@fujitsu.com>
+In-Reply-To: <ayGXfVPLFWGWc62s@lizhi-Precision-Tower-5810>
 
-On Fri, Nov 27, 2026 at 02:36:31PM +0900, Tomohiro Misono wrote:
-> FUJITSU-MONAKA Erratum E#030001 affects FUJITSU-MONAKA CPU
-> when using TLBI range operations.
+On Tue, Dec 15, 2026 at 02:39:41PM -0500, Frank Li wrote:
+> On Wed, Dec 09, 2026 at 04:08:35PM +0100, Bartosz Golaszewski wrote:
+> > Add support for BAM pipe locking. To that end: when starting DMA on a TX
+> > channel (DMA_MEM_TO_DEV) - prepend the existing queue of issued
+> > descriptors with an additional "dummy" command descriptor with the LOCK
+> > bit set. Once the transaction is done (no more issued descriptors),
+> > issue one more dummy descriptor with the UNLOCK bit.
+> >
+> > We *must* wait until the transaction is signalled as done because we
+> > must not perform any writes into config registers while the engine is
+> > busy.
+> >
+> > The dummy writes must be issued into a scratchpad register of the client
+> > so provide a mechanism to communicate the right address via slave
+> > config.
+> >
+> > Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
+> > [Stephan: came up with the solution to write lock/unlock descriptors
+> > directly into the FIFO]
+> > Co-developed-by: Stephan Gerhold <stephan.gerhold@linaro.org>
+> > Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
+> > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> > ---
 > 
-> On affected FUJITSU-MONAKA CPUs, range-based TLBI operations
-> targeting a VA or IPA may fail to invalidate TLB entries when
-> addr[34:29] == all 1 && addr[28:0] == 0 for 512MB mappings.
-> The affected instructions are:
->   RVA[L]E{1,2,3}*, RVAA[L]E1*, and RIPAS2[L]E1*.
+> ...
+> >
+> > +/**
+> > + * struct bam_config - BAM DMA peripheral config.
+> > + *
+> > + * @lock_scratchpad_addr: Peripheral-local register address to use for dummy
+> > + *                        write operations when queuing command descriptors
+> > + *                        with LOCK/UNLOCK bits set. This is not a system
+> > + *                        physical address: BAM command descriptors only
+> > + *                        encode a 24-bit address relative to the peripheral.
+> > + */
+> > +struct bam_config {
+> > +	u32 lock_scratchpad_addr;
+> > +};
+> > +
 > 
-> Work around the erratum by dropping TLB range capability from
-> ID_AA64ISAR0_EL1 before detecting system capability. This means
-> TLB range operations are disabled on both host and guest.
+> Sorry, I don't understand overall picture for this. Do you want to DMA
+> write data to lock_scratchpad_addr?
 > 
-> Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+> if that, why not use
 > 
-> ---
-> Changes in v4:
->  - rework patch to drop TLB range capability from ID_AA64ISAR0_EL1
->    before detecting system capability so that both KVM/pKVM sees
->    the sanitized reg value
-> Changes in v3:
->  - disable TLB range operations on both host and guest
->  - use ERRATA_MIDR_ALL_VERSIONS macro
-> ---
->  Documentation/arch/arm64/silicon-errata.rst |  2 ++
->  arch/arm64/Kconfig                          | 18 ++++++++++++++++++
->  arch/arm64/include/asm/cpucaps.h            |  2 ++
->  arch/arm64/kernel/cpu_errata.c              |  7 +++++++
->  arch/arm64/kernel/cpufeature.c              | 17 +++++++++++++++++
->  arch/arm64/tools/cpucaps                    |  1 +
->  6 files changed, 47 insertions(+)
+> config()
+> prep_sg()
+> submit()
+> config()     //switch FIFO to this lock_scratchpad_addr
+> sbumit()
+> 
+> issue_transfer()
+>
 
-[...]
+Hi Frank!
 
-> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-> index a8a1a73ba1b8..caeb72935f2c 100644
-> --- a/arch/arm64/kernel/cpufeature.c
-> +++ b/arch/arm64/kernel/cpufeature.c
-> @@ -3998,8 +3998,25 @@ void __init setup_boot_cpu_features(void)
->  	setup_boot_cpu_capabilities();
->  }
->  
-> +static void __init apply_fujitsu_030001_workaround(void)
-> +{
-> +	struct arm64_ftr_reg *regp;
-> +	u64 val;
-> +
-> +	if (!cpus_have_cap(ARM64_WORKAROUND_FUJITSU_030001))
-> +		return;
-> +
-> +	regp = get_arm64_ftr_reg(SYS_ID_AA64ISAR0_EL1);
-> +	/* disable TLBI range operation */
-> +	val = regp->sys_val & ~ID_AA64ISAR0_EL1_TLB_MASK;
-> +	val |= SYS_FIELD_PREP_ENUM(ID_AA64ISAR0_EL1, TLB, OS);
-> +	update_cpu_ftr_reg(regp, val);
-> +}
+No, this is the address we put into the command descriptors used to tell
+the BAM to take the lock. As the kerneldoc says: we need to do a dummy
+write to the QCE registers and this is where we write to. But we need to
+transfer that address to the BAM driver. Vinod agreed that the
+peripheral config is the best (or rather: least bad) option.
 
-I think we should do this with an erratum entry that is checked when
-probing for range invalidation support. See how has_useable_cnp() checks
-for ARM64_WORKAROUND_DISABLE_CNP.
-
-Will
+Bart
