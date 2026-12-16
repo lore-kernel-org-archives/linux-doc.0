@@ -1,97 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402089;
-	b=NyV5cCjj+XS6AuTldkn83HfCEjOA/7RfkKX4KOCVw1V2skiYuD5L6ZvxKpwlNC/25l0j
-	 IVyFgGZB+fHlZQgFs6th1AoYYIJNobl0c7hmY4Y4KyRzYhN2PSbhCo87tOi6ZJMB+Qsa0
-	 QsDPNGdDzFc9wHUqhFJzUJngyTLq0WH9CqPQOHOJCiB1PwaU7D5wKZbjnIxahrwna2o3E
-	 SyX2Af3uK5a3lrnn5dTok/6MNreTnoZklxjwRLaL5IgmsBLZb3C1TqOoV80SKKH3BnAES
-	 eQosqhLAj3L7GS1hIfTH1V5iTjZvbh9jWjlzXjVc9rIeTlD/wtwdJAgDhffbAocwFfQ==
+	t=1797402292;
+	b=mQEUyQI2cfB8IzLP19shJBgWbA41KZmeXQ3cH4cTFdqQSoej2Xd9yVb9zUQ3Otah8yju
+	 y24xZ3qcDY+UzeFlsutrk3VC6tiAAVb3sjc599uBcX3hrL9oTzvwrphWWjrd8DTuhD1Ki
+	 w3eqxZ9S/T7i8lepiuLKPJrpx4JNg0EjY3nYOxv0a7KZkFr124A28t+ATGTLPCsgIN14y
+	 ejfvhtC6arkn12G7vs9sEmXaiRdXsGxjkT6NXvgRJ8HlJS2A5j4nQANwt+aS66xt7su+B
+	 uKyN+vySleAQwhH2LOVLJ7qtTSfdN9rrT9Bc2/I/HZsJe9wb6Xg3jn3eE/bDmnAjXgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402089;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DkHA5KtuSOZvTxNkxOucTy75qz871T7drziBP0yVrTk=;
-	b=0wWA4yzAV47HG9JrqKlfVUc/5BiItVJkTiq13VHq4sS7GBHE5bjqcsqw+Q91UyJZEHSA
-	 sDDvLNIhNMUskdKydxdGMR3a1uyfcrEOdhsHvJEGWQnbPujD/Xe0P6hg4kKEkl3gmEe2f
-	 uXMLHvCbRgfchMS9xDIfYu07j5d1vD58nIOrSaqXlhV2jyrfqAEF/MWOjM8EOyDnB5m9x
-	 jd9CDmDduZ8TQfFogxWB1S/WJ256PuN0Y0zovsZPoJqGVX4EgwEU3fmIoXXYQkNdO/IIa
-	 LJg+qyerhtWND18pT1/nx8l/k0b61ue1HkpEhpgkbJoHPQX9ANhzFcvSzm0/fA8ppbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402292;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=5SJj+53LF6LsqqOkMT7wimjPtVFJ+H7ndAuQpFniyGQ=;
+	b=jTPjEmZNmRgRJR8j2MtPM/q5vNuEiR2BuuJ0kBuSw47gBZXOzETBizlktpKsObR3/kEF
+	 8ADVBTP2TqH5sqJAM4PNAzczTs/bkRhe3SwqS2v75t2Ty+sKX3WHExJeYupKpqUR0eAif
+	 iHSn0o+i3SzSxOQPkayorYC73voh9o95vlcDFzMcYBEYrmOIWYuVTMrR6RorwHQO3j6xL
+	 1JPSB3vtY9anFD6GOOo0w6u7QsEpTlFs21YDGegKTaMZ8ngBeJYWcuiIHhnV6k3coV85K
+	 Y9JOMRdMKf9eSB020T0KNTsrem9Xg/DPNR2wJvJNHA5OfxNpWxtVTtt0f/c9ECnTm+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOeS4WHN;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRwlgnnY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32218606A31D
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 06:21:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32218606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D27606A31D;
+	Wed, 16 Dec 2026 06:24:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOeS4WHN
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so691103b3a.2
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 22:21:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797402088; x=1798006888; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DkHA5KtuSOZvTxNkxOucTy75qz871T7drziBP0yVrTk=;
-        b=DOeS4WHNkODpRzEECuVSYTVw5Xo8pgCNSnUnWuESCz7IqPbQGFhM6YBTB73t2pOTYR
-         xZhhEVUUhKCxrm21iPAPipkItPZeVIOr1fBD0Y255KJC8wRh5Z/JXdP95NhCl/ye6dKE
-         xR8JpJoPzws2XGWxe0bRpgvSrKW/pvWLdgBg0aZXlhSMIL3KVsBHxz12WEOzFoitckkO
-         Gs4F0rONooW1F4Y6dF3h46VA3S+mp8cnsnXNtfBBfC2CWMo2M/TWHOFNIxM4NrabBTzk
-         omyRFrnBl5pHTD3LW/pvyBBwh/n4a+25+noVES6iZblx2DMfJNY2zkYdy9YwUtqtgbJB
-         nhDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797402088; x=1798006888;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DkHA5KtuSOZvTxNkxOucTy75qz871T7drziBP0yVrTk=;
-        b=X6v399l1vPFbecbSgDKJT9HTs0hTjtFBE9ZZqodoDWazTgGos4YHW4wuXB4/JnFmBJ
-         xrfoRLgg8aMB+7tka/Y55In3IwFtDxYNDwnCVHeSMLWIzGqk+ioVEx9NBLBXNk61Rs2J
-         dRu01aBg58FmEIFTPo+kTVp/iRKxS8SdW+iBa/YMJqhe+AMbBTc+cwZpyaT4f3oM/YSm
-         BZQId9BIHPG8064BddSb1fGlEJputeIgTuMgm+S7FWlDz8qn7MvcQcttfUM/A4ndsxBN
-         xGp+ECuq8lo8esmhshlX/YOohgyuQz8dBiw6yhHQyF5n2dodspw6/ZKs2BazbHGkJ3YN
-         DlDw==
-X-Forwarded-Encrypted: i=1; AL+hErGo3dj0EIOT91tj+4TDd4d5i6+2Z6W385p6THb+NnPkTOjfFEZKyEk+ccRUnL2kxbAAqpZ50mBd19c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqmfh5jrcCrPHu9jHvYXBrxYuNw6Y2BPCb+PEKo2/K/CB5DTU9
-	Mlurbt3AIHeioFeHkao46xXnuvrGFcmfhxUgoW0gRdzpY8zMFlH03YIM
-X-Gm-Gg: AZFdTZcrvcjJ6WvjF4vnInXdbOND8c7RYiqUVCTwdwfc4qbMYXjUvyY4p11PAdfV3oN
-	KY3b1wHzFYrnaDiNMGjL2hCizBca9VJ+oVwH5ViAX3623/ZGqkPeJfYgVwh1LfFbsorCdju66nj
-	UgdzCaIJDanHH4YZy2y8VlRYqdT8z7Kl40He8zwOixHv30RKGZaBb5cqhk2N8b8EdoZphE3ccFP
-	kvv1YGJmHD9rh32d159jaYpdoDkN8oYjrYvYHr3RB22xRLj427KfIdoGZW6LMkXh5YUzk2elfFG
-	Z6pt9dG5pJbgfb9F3wnOHjlRB3s+OuxIEwaxv+LYEECeBklBXjW+ksnG7yTSyCPz7qYLSrMom3U
-	yVNc5bZj6kmzxn1B31dZ+b+XX9caM8393Tp/tCko64Ro4bmw4or48gNMRGE6zA72j5PFhZ9e3UW
-	gn3qvNRG8E3Bb4AhF/ThZx38xkK8aPvh/srGPhMdfY+TdC6ohudQKxY4El2kYfaRZcXWDCKYFCU
-	p6uOJ7aXAGKEcGQlhWXDRcWb1JTAnXyoD5BLSuGjYTe07Mj/6Bb2m/MCy/zQdMcrH8K9MTefgzz
-	OCfbzqK/jHV8cETmjeqAAhXn+j8ytjk/6qTIgomKRYqv4xKmQZ0WCUaNv80aAuNfSK8Smg+MvpO
-	Hc/EH5m+t
-X-Received: by 2002:a05:6a00:6ca5:b0:8e0:d02a:bba6 with SMTP id d2e1a72fcca58-8f08cb1bf2amr1156215b3a.41.1797402088450;
-        Tue, 15 Dec 2026 22:21:28 -0800 (PST)
-Received: from localhost.localdomain ([2001:e68:82c4:9c00:d8:9b5:ffe9:bbe0])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a0b9a42sm3903719b3a.34.2026.12.15.22.21.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 22:21:28 -0800 (PST)
-From: Daniel Syauqi <syauqicode@gmail.com>
-To: Jonathan Corbet <corbet@lwn.net>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] unittests: test_kdoc_parser: drop duplicated sections_start_lines key
-Date: Wed, 16 Dec 2026 14:21:12 +0800
-Message-ID: <20261216062112.72213-5-syauqicode@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261216062112.72213-1-syauqicode@gmail.com>
-References: <20261216062112.72213-1-syauqicode@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRwlgnnY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF0161F00936;
+	Wed, 16 Dec 2026 06:24:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797402291;
+	bh=5SJj+53LF6LsqqOkMT7wimjPtVFJ+H7ndAuQpFniyGQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BRwlgnnYEW32VsCpFyCVQVA57E9lqouubO45alw4mmQ9DQ5QZ91tXMHD+LyT1VG1A
+	 xQRVSev4TjtM3+X2spk4y4zJGbrRQQGVS87sLzzeWaErnIX287HeYRWJ07KGJUUwkd
+	 witk1LOWIifnxotxks9iSJ6OF7MWmq1kKA0F5VzalQZj/b++YBJ2ItQBHkvnyy5kRA
+	 zus6S2sW5I422b7IH0RsbZRjvXks+Bxzg4KV9oxfbSmt/jlyj/jVOauj5m4MWxDLVj
+	 S1Cm7dhpfZFjhvAiZGnLRV6iCLWnm9E6bMSYCOC9WuL5kuNmnFBxBXxtEDq4FNOev/
+	 i4ZnEOWWBV4Ow==
+Subject:
+ Re: [PATCH net-next v7 3/3] net: phy: acx00: report receive statistics
+From: netdev-bot+sashiko@kernel.org
+To: james.hilliard1@gmail.com
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ willemb@google.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, o.rempel@pengutronix.de,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+Date: Wed, 16 Dec 2026 06:24:50 +0000
+Message-ID: <179740229038.3136.10514736308703237162@kernel.org>
+In-Reply-To: <20261210-submit-acx00-phy-stats-v1-v7-3-d32bb6de5669@gmail.com>
+References: <20261210-submit-acx00-phy-stats-v1-v7-3-d32bb6de5669@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,36 +66,159 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The expected item in TestSelfValidate lists 'sections_start_lines'
-twice with the same value. Python keeps only the last one, so the
-first entry has no effect.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Remove the duplicate entry.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Fixes: eea0d807dbd4 ("docs: test_kdoc_parser: add support for dynamic test creation")
-Signed-off-by: Daniel Syauqi <syauqicode@gmail.com>
----
- tools/unittests/test_kdoc_parser.py | 5 -----
- 1 file changed, 5 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
-index 21462a1c391..af7ff39e2a7 100755
---- a/tools/unittests/test_kdoc_parser.py
-+++ b/tools/unittests/test_kdoc_parser.py
-@@ -487,11 +487,6 @@ class TestSelfValidate(GenerateKdocItem):
-             'Return': '\nalways return 0.\n'
-         },
- 
--        'sections_start_lines': {
--            'Description': 4,
--            'Return': 7,
--        },
--
-         'parameterdescs': {'arg1': '@arg1 does nothing\n'},
-         'parameterlist': ['arg1'],
-         'parameterdesc_start_lines': {'arg1': 3},
+- [Medium] acx00_ephy_resume() (drivers/net/phy/xpowers/acx00.c) clears
+  priv->stats_active and priv->stats_valid unconditionally, without…
+- [Low] In __acx00_ephy_update_stats() (drivers/net/phy/xpowers/acx00.c),
+  the `elapsed_ms < ACX00_STATS_MAX_INTERVAL_MS` (320 s) cutoff and the…
+
+--
+
+net: phy: acx00: report receive statistics
+
+This commit makes the AC200/AC300 PHY report its receive frame, byte and
+CRC-error counters through the get_phy_stats and update_stats callbacks.
+Counters are sampled under state_lock, with checks for wraps and for
+deltas that are too large for the elapsed time. Baselines are invalidated
+across reset, power-off and resume, and the software totals are kept.
+
+> diff --git a/drivers/net/phy/xpowers/acx00.c b/drivers/net/phy/xpowers/acx00.c
+> index cee6c7ff0278e..1527f6c591573 100644
+> --- a/drivers/net/phy/xpowers/acx00.c
+> +++ b/drivers/net/phy/xpowers/acx00.c
+
+[ ... ]
+
+> @@ -110,6 +147,149 @@ static int acx00_ephy_write_page(struct phy_device *phydev, int page)
+
+[ ... ]
+
+> +static int __acx00_ephy_update_stats(struct phy_device *phydev)
+> +{
+
+[ ... ]
+
+> +	for (i = 0; i < ACX00_NUM_STATS; i++) {
+> +		s64 elapsed_ms;
+> +		u64 count;
+> +		u64 delta;
+> +		u64 max_delta;
+> +
+> +		if (!(valid & BIT(i)))
+> +			continue;
+> +		count = counts[i];
+> +
+> +		/* Include sleep and read time; unseen cycles cannot be recovered. */
+> +		elapsed_ms = ktime_ms_delta(now, priv->stats_start[i]);
+> +		if ((priv->stats_valid & BIT(i)) &&
+> +		    elapsed_ms < (s64)ACX00_STATS_MAX_INTERVAL_MS) {
+> +			if (count < priv->stats_last[i])
+> +				count += i == ACX00_STAT_RX_BYTES ?
+> +					ACX00_RX_BYTES_WRAP : BIT_ULL(32);
+> +			delta = count - priv->stats_last[i];
+> +			max_delta = (u64)(elapsed_ms + 1) * ACX00_RX_COUNTER_RATE;
+
+[Severity: Low]
+Should the 320 second cutoff and the byte-rate max_delta bound also apply
+to the frame and CRC-error counters?
+
+ACX00_STATS_MAX_INTERVAL_MS comes from ACX00_RX_BYTES_WRAP. The commit
+message describes the rule as a byte-counter property:
+
+  "After 320 seconds an entire byte-counter cycle could have gone unseen,
+  so start a new interval instead."
+
+The RxFrames and RxErrors counters wrap at 2^32. At 100 Mb/s, at most
+about 148,810 frames per second can arrive, so those counters take hours
+to wrap. When the gap between samples is longer than 320 seconds, their
+deltas could still be recovered, but they are dropped and the baseline
+is replaced.
+
+One way to hit this is system sleep with WoL enabled and without
+MAC-managed PM. mdio_bus_phy_may_suspend() returns false, so
+mdio_bus_phy_suspend() only calls phy_stop_machine().
+mdio_bus_phy_resume() then jumps to no_resume, so neither driver callback
+runs and stats_valid survives.
+
+If the sleep lasts more than 320 seconds of boottime, everything counted
+during the sleep is lost from RxFrames and RxErrors, not only from
+RxOctets.
+
+The comment on ACX00_RX_COUNTER_RATE says the per-byte event bound is
+deliberately conservative. Could the commit message and the code agree on
+which counters this rule covers?
+
+> +			/* Keep the last accepted baseline across an invalid sample. */
+> +			if (delta >= ACX00_RX_BYTES_WRAP || delta > max_delta)
+> +				continue;
+> +			priv->stats[i] += delta;
+> +		}
+
+[ ... ]
+
+> @@ -534,6 +733,9 @@ static int acx00_ephy_resume(struct phy_device *phydev)
+>  	int ret;
+>  
+>  	mutex_lock(&priv->state_lock);
+> +	/* WoL can keep the PHY counting while phylib polling is stopped. */
+> +	priv->stats_active = false;
+> +	priv->stats_valid = 0;
+>  	ret = __acx00_ephy_power_on_and_resume(phydev);
+
+[Severity: Medium]
+With WoL enabled, can this lose the counts gathered since the last poll?
+
+The driver does not set PHY_ALWAYS_CALL_SUSPEND, so phy_suspend() returns
+early when WoL is enabled:
+
+drivers/net/phy/phy_device.c:phy_suspend() {
+    ...
+	if (phydev->wol_enabled && !(phydrv->flags & PHY_ALWAYS_CALL_SUSPEND))
+		return -EBUSY;
+    ...
+}
+
+On ifdown, phy_stop()->_phy_state_machine_post_work()->phy_suspend()
+never reaches acx00_ephy_suspend(). That means
+acx00_ephy_snapshot_stats() and acx00_ephy_control_power_off() don't run
+either. The PHY stays powered and keeps counting, and the baseline from
+the last poll is still valid.
+
+On ifup, phy_start()->__phy_resume()->acx00_ephy_resume() clears
+stats_valid before taking any sample. The ac200/ac300 power_on() returns
+early when the block is already powered, so the hardware counters are not
+reset. However, __acx00_ephy_config_init() then sets a new baseline with
+stats_valid == 0, so nothing is added to priv->stats[].
+
+Everything received between the last poll and resume would then be
+missing from RxFrames, RxOctets and RxErrors, including traffic that
+arrived while the interface was down. MAC-managed PM with WoL (phy_stop()
+on suspend, phy_start() on resume) seems to take the same path.
+
+The elapsed_ms cutoff and the max_delta bound in
+__acx00_ephy_update_stats() already handle long gaps in polling. Would
+calling __acx00_ephy_update_stats() here, before clearing stats_active
+and stats_valid, keep these counts? On the normal power-off path it would
+do nothing, because stats_active is already false there.
+
+This also seems to contradict the commit message:
+
+  "Take a best-effort snapshot before suspend. Invalidate baselines
+  before reset or power-off and establish new ones on initialization and
+  resume, preserving the totals across these transitions."
+
+[ ... ]
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-submit-acx00-phy-stats-v1-v7-0-d32bb6de5669%40gmail.com
