@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450296;
-	b=4Uy4Twr9MSIn95tAW2elLACpXGNkmrLwNOz2fGRHWA0YdX6GkT5RTI33gGWvoSVlSSad
-	 eaM/of4djrD55EcqPSIHHP2hRyt8WliUHCEEvDiklZfywVjYp5MJTrbYtfoV3AGcu48bB
-	 b7ZYhabf8b3tTqnyrmpIYQ6OD7nyQ0BCPsGFpDU+h3KAykFOqeMp1gBMAFctyE+j8vudu
-	 XOwKuvqK+nG8mP8/niIbXXmBor935GVd8iDafCZccbyn6QSiy7MXlgY2ZPeZcMCUivi6M
-	 zPtiyZD9xHlz2aVAH3DKDlYsSvb3LidN0d4MTKfECJ5XZMiUD/LjZLDWfT2zHrTMAfg==
+	t=1797450862;
+	b=GtR+IhwanaFZX6sS2iBAPMvbpkXs43GAnyhFRPgnaklIT7HUr3IanklXT6Ht2dS0Sl7A
+	 S91urfZFI+nq8r6jL/Sxarh3nvfBGyRLlpM2r0DkrENnLQxPivUZyygLCoDLJBHTfIx8A
+	 RhfkEGlbjaxDhkFr4Bteg518jnaqHHJGQ5BeMwWJnTii49SOJDT2zCasls8bTiYmB7AfQ
+	 Kjt65xvnvI/Ppt3HqSXk32WFADzHGZhH0M1WO6Mm/mS51vnJn6pl0gk9LPbLjvu0vdC8C
+	 sqNuKEUnVvSwJDr/qXgCi/HMwS925IEenxTWjrXGOk0M3AZ95vL90YPnd/LXQ/+Dh8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450296;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Infomaniak-Routing;
-	bh=Wnb233YlmVQHIFuhAv266VNLVi8xvO/4BhLrfvMQqaA=;
-	b=o6z0tiegNPoZS87M7qdDkTiGFR/M145f2sX+N1F6ysBI5f2+N4qhO3JScTT+LLOB5wJO
-	 kjXJcmLZaEUxEe9PQ7HdUpydHTp9M/XCECeBoT/key2NIjdeRCw8ozY6cTNPG6mWlEpZc
-	 Eua2MJapY+f9E05YgbXIzGQ7+VvBn8N6OgORII0RlYd0iNXLA86yzFI+qWstkd6sc7qz6
-	 9rosOVnnXpnHicLBRUpEXhdywujUzRA3F3u5m5y/jzxIJyP8hKXSZkSJgMoRqi8Ahv/w2
-	 VmiZvN7z4VbdAGpikzkcG78bGxQ4GSc1GRl+9tzLlg6S6vhoyXPGMShuqtNa1LMXZJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450862;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=RQnqUEvRcTf14sRr/hCub5xW3XpKCaQzRC47aVWwLBk=;
+	b=LCmW77GpDxBiUCm972b+Y/NSbsDERR9FokDtrEicfopq+i4d0zUVNKAZ8IUNAlZayTxd
+	 dF2Cw3b7EUeLUQczhViAwlg3Lu/H/o1MCsh6k/Z5BUWsZKUh+flfbtWLB1tiSOgAP3B0g
+	 ibKn9SJzLcyuS7HZHl+fNzc8nB81l84ou3+X1jzQ+92ijZ8L1mFhVkQZyIzIvC7/jJIWj
+	 suGikwxsZQ+yjo32qJ55fE0+0/zjucFeTgO07YR3GBc1r2o9LeI8jC3zrcSVrl0VCllCb
+	 xmn7Xh1+4RsFTw9up04Jj6BcWBgINM+gIMeVlBI1/R32bShchMdhnBJUytQ6Nsowh6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Uy+Tv+7a;
-	arc=none smtp.remote-ip=185.125.25.9
-Received: from smtp-1909.mail.infomaniak.ch (smtp-1909.mail.infomaniak.ch [185.125.25.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SznmrBN+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34952606A320
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 19:44:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34952606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6570B606A31D;
+	Wed, 16 Dec 2026 19:54:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Uy+Tv+7a
-Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jqPWl0zxZzy2f;
-	Wed, 16 Dec 2026 20:44:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1797450290;
-	bh=Wnb233YlmVQHIFuhAv266VNLVi8xvO/4BhLrfvMQqaA=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Uy+Tv+7aOqnra+rbM75A0FKn37tXnjPWL3p8GnlZd2nS01hacKI1MxU77so71ZMHm
-	 bA1i3dF4D4FK0JBomCz3okpm4HD4mMix4lEsy8pM5KG5V5xVwF/1CAZu2EI7wkC2Ve
-	 4FOsBFhQ0kaK69HD09rhhKZ1HQwwk8z9xjVJ8p+M=
-Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jqPWj5VfVztMX;
-	Wed, 16 Dec 2026 20:44:49 +0100 (CET)
-From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
-Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tingmao Wang <m@maowtm.org>,
-	landlock@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH] landlock: Recommend the Rust and Go userspace libraries
-Date: Wed, 16 Dec 2026 20:44:36 +0100
-Message-ID: <20261216194442.413875-1-mic@digikod.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SznmrBN+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F5601F00936;
+	Wed, 16 Dec 2026 19:54:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797450862;
+	bh=RQnqUEvRcTf14sRr/hCub5xW3XpKCaQzRC47aVWwLBk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=SznmrBN+3IAFHVHp6mKmPGHHwETPhME2Mi4UlxRiQlzl7PZesHnFMkpeFoInxmM5a
+	 QUGyM8BNpiEFXu1moHp3lJVGFBTKr6v5wbW0JRdFq5xPL2AZnXbHkRVzUrKC0cYkb/
+	 lkrTA+burIEsWei/n+yCvojESnBcNshZFTqTdFOkN3CphiZrYJUbyA5QHHkqWr+Ugh
+	 qiBM67lFtjLBm8w0wILp1uZFPtaySotBXQySv/dkWtWB3bVsOAy/9coFAAa6kE471c
+	 yG9th1imBIulHlsX2vC+Ox16JHVtQ3zqJDepOx0ifsPFO8PA/bCus5Ngh9OCBOOw2g
+	 /iUi/r6wuLq0A==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, Marc Zyngier <maz@kernel.org>,
+ Gregory Clement <gregory.clement@bootlin.com>, Radu  Rendec
+ <radu@rendec.net>, Alexandre Mergnat <amergnat@baylibre.com>, Fil Dunsky
+ <filipp.dunsky@gmail.com>, Ghennadi Procopciuc
+ <ghennadi.procopciuc@oss.nxp.com>, Alex Elder <elder@riscstar.com>, Mark
+ Brown <broonie@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Talel
+ Shenhar <talel@amazon.com>, Bjorn Helgaas <bhelgaas@google.com>, Johan
+ Hovold <johan@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
+ linux-arch@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org
+Subject: Re: [patch 4/5] Documentation: irq/irq-domains: Document
+ setup/teardown ordering
+In-Reply-To: <20261216103140.7bfacf1c@bootlin.com>
+References: <20261211162752.390735087@kernel.org>
+ <20261211163655.911058663@kernel.org>
+ <20261216103140.7bfacf1c@bootlin.com>
+Date: Wed, 16 Dec 2026 20:54:18 +0100
+Message-ID: <87mrq5dms5.ffs@fw13>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -67,107 +68,63 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Infomaniak-Routing: alpha
+Content-Type: text/plain
 
-A survey of open-source Go projects using Landlock found increasing use
-of direct system calls [1]. Recommend the maintained Rust and Go
-libraries up front so readers can reuse tested ABI compatibility
-handling rather than implement it themselves.
+On Wed, Dec 16 2026 at 11:20, Herve Codina wrote:
+> On Fri, 11 Dec 2026 17:38:32 +0100
+> Thomas Gleixner <tglx@kernel.org> wrote:
+>> +The exit() callback can be used to reset the chip into a default state. It
+>> +is copied into the generic chip from gc_info. The only information
+>> +available in the exit() callback is domain->host_data.
+>
+> I am not sure that the only infomation in the exit() is domain->host_data.
+>
+> void (*exit)(struct irq_chip_generic *gc);
+>
+> All the irq_chip_generic is available. The chip will be removed after the
+> exit() call.
+>
+> Driver specific data has to be retrieved from the gc
+>   gc->domain->host_data
+>   gc->private
 
-Move the best-effort rationale to the compatibility section so it
-applies equally to readers using a library or the system calls. Explain
-when to use strict enforcement without changing the C example.
+Right.
 
-Title the page "Sandboxing guide" to distinguish it from the security
-design page, and retain the old anchor for existing links.
+>> +On teardown the exit() callback is invoked first. It's not allowed to
+>> +fail. The exit() callback pointer is copied from struct irq_domain_info
+>> +into the domain.
+>
+> Yes, exit() is called first and the sequence here after is not fully
+> correct.
 
-Link: https://blog.gnoack.org/post/go-landlock-stats-2026 [1]
-Cc: Günther Noack <gnoack@google.com>
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
----
- Documentation/userspace-api/landlock.rst | 39 ++++++++++++++++--------
- 1 file changed, 26 insertions(+), 13 deletions(-)
+You are right...
 
-diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-index 6931bb64c43c..6fd474575da2 100644
---- a/Documentation/userspace-api/landlock.rst
-+++ b/Documentation/userspace-api/landlock.rst
-@@ -3,9 +3,11 @@
- .. Copyright © 2019-2020 ANSSI
- .. Copyright © 2021-2022 Microsoft Corporation
- 
--=====================================
--Landlock: unprivileged access control
--=====================================
-+.. _landlock-unprivileged-access-control:
-+
-+==========================
-+Landlock: Sandboxing guide
-+==========================
- 
- :Author: Mickaël Salaün
- :Date: December 2026
-@@ -26,6 +28,19 @@ Developers can also easily check for Landlock support with a
- If Landlock is not currently supported, we need to
- :ref:`configure the kernel appropriately <kernel_support>`.
- 
-+Landlock libraries
-+==================
-+
-+When using Landlock from Rust or Go, we strongly recommend the `Landlock
-+crate <https://crates.io/crates/landlock>`_ or the `Go Landlock package
-+<https://pkg.go.dev/github.com/landlock-lsm/go-landlock/landlock>`_ rather
-+than calling the system calls directly.  The Landlock team maintains these
-+libraries and tests them across kernel versions.  They simplify sandbox setup
-+and help it work across kernels that support different Landlock features.
-+
-+See the library documentation for examples.  For guidance on handling
-+differences between kernel versions, see `Backward and forward compatibility`_.
-+
- Landlock rules
- ==============
- 
-@@ -101,13 +116,8 @@ to be explicit about the denied-by-default access rights.
-             LANDLOCK_PERMISSION_CAPABILITY_USE,
-     };
- 
--Because we may not know which kernel version an application will be executed
--on, it is safer to follow a best-effort security approach.  Indeed, we
--should try to protect users as much as possible whatever the kernel they are
--using.
--
- To be compatible with older Linux versions, we detect the available Landlock ABI
--version, and only use the available subset of access rights:
-+version and filter out unsupported ruleset features:
- 
- .. code-block:: c
- 
-@@ -738,12 +748,15 @@ handled access rights explicit enables the kernel and user space to have a clear
- contract with each other.  This is required to make sure sandboxing will not
- get stricter with a system update, which could break applications.
- 
-+Because we may not know which kernel version an application will be executed
-+on, it is safer to follow a best-effort security approach.  Indeed, we
-+should try to protect users as much as possible whatever the kernel they are
-+using.  Use strict enforcement only when specific restrictions must be in place
-+before proceeding.
-+
- Developers can subscribe to the `Landlock mailing list
- <https://subspace.kernel.org/lists.linux.dev.html>`_ to knowingly update and
--test their applications with the latest available features.  In the interest of
--users, and because they may use different kernel versions, it is strongly
--encouraged to follow a best-effort security approach by checking the Landlock
--ABI version at runtime and only enforcing the supported features.
-+test their applications with the latest available features.
- 
- .. _landlock_abi_versions:
- 
+> ...
+>> +
+>> +The ordering on domain removal is
+>> +
+>> +1) Unpublish domain
+>> +2) Invoke irqdomain->exit() if not NULL
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-prerequisite-patch-id: d2d03f753f07b39bd6004c072bb7d4c0a1b3df66
-prerequisite-patch-id: e42e8100c4c24e7bef66829d060a9fe06692fa08
--- 
-2.56.1
+.. but this would be the correct ordering. Let me have a look.
 
+>> +
+>> +     static int domain_init(struct irq_domain *d)
+>> +     {
+>> +     	struct domdata *data = d->host_data;
+>> +
+>> +	int ret = __domain_init_start(data);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	data->domain = d;
+>> +	return __domain_init_final(data);
+>> +     }
+>> +
+>> +    The driver has to ensure that the data and the contained domain pointer
+>> +    are not propagated or leaked when __domain_init_careful() fails.
+
+> __domain_init_careful() is not present in the provided example. This lack is
+> confusing. Is it an other function? Is it __domain_init_start()?
+
+Bah.
