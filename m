@@ -1,64 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450862;
-	b=GtR+IhwanaFZX6sS2iBAPMvbpkXs43GAnyhFRPgnaklIT7HUr3IanklXT6Ht2dS0Sl7A
-	 S91urfZFI+nq8r6jL/Sxarh3nvfBGyRLlpM2r0DkrENnLQxPivUZyygLCoDLJBHTfIx8A
-	 RhfkEGlbjaxDhkFr4Bteg518jnaqHHJGQ5BeMwWJnTii49SOJDT2zCasls8bTiYmB7AfQ
-	 Kjt65xvnvI/Ppt3HqSXk32WFADzHGZhH0M1WO6Mm/mS51vnJn6pl0gk9LPbLjvu0vdC8C
-	 sqNuKEUnVvSwJDr/qXgCi/HMwS925IEenxTWjrXGOk0M3AZ95vL90YPnd/LXQ/+Dh8g==
+	t=1797451276;
+	b=hCMElFzBYhMP1m+IExDw9CHv1idxpz/SxRe8kIc+/n+oNm1rLOGEKhspwMDybkZSYmIl
+	 5iTFOuRbFsez3xrq8LDfX76ay1bSjUV0fVSffcsTOf0PfPrgrzuJUKr9Y7h2HbcncwrLX
+	 gqya+EPGq8lKj77Lr85H868XgqEaAwamp83Kh/S6+uNX1F0XIA2kkKOFX/VN/TUVKoF+q
+	 e/iupgulMuBf+ZBXRZoriH/85RQ/EOZewETtK9bR4ew9L2mQzSRKhUErOiD9faIf0FUZ6
+	 7D062L78JVys2JNPEkHUJd8KqZ3VOeyonIBSjpWR7C7f0cGEhvuHnqk2V4YvfcdlQaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450862;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=RQnqUEvRcTf14sRr/hCub5xW3XpKCaQzRC47aVWwLBk=;
-	b=LCmW77GpDxBiUCm972b+Y/NSbsDERR9FokDtrEicfopq+i4d0zUVNKAZ8IUNAlZayTxd
-	 dF2Cw3b7EUeLUQczhViAwlg3Lu/H/o1MCsh6k/Z5BUWsZKUh+flfbtWLB1tiSOgAP3B0g
-	 ibKn9SJzLcyuS7HZHl+fNzc8nB81l84ou3+X1jzQ+92ijZ8L1mFhVkQZyIzIvC7/jJIWj
-	 suGikwxsZQ+yjo32qJ55fE0+0/zjucFeTgO07YR3GBc1r2o9LeI8jC3zrcSVrl0VCllCb
-	 xmn7Xh1+4RsFTw9up04Jj6BcWBgINM+gIMeVlBI1/R32bShchMdhnBJUytQ6Nsowh6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451276;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QDY27jGo5PmwtspXNtCH7po8KCuWRWvWLZQlyPholwI=;
+	b=GkooEn9oR2mYOB1uYGtaFPkfvW2ni0IC01wyHnU0MQeRPQ+rbpsfvaRuRj371Z6+2i8/
+	 P5pqRabzgruWbRC8bFpDVAb5D0iCotqzJ+xOxwYzgvFKNBc6EzlFGIO1Df66/vdkGkCsf
+	 hixdvVWFUBXdLM1ynBZfP92GnQYWHZf/9HfOuGBC9RiJJPcDwKDXwm4APqlaxxAKY7fLX
+	 Egz1nNpxveswoZnVsMWnOfO0grEDUsNjMqow4gsoevnGo1XDEvLyO6h7Mzu3eZ39mS+3b
+	 DXU0gBWatWtWGC7GhJJ0ciX8KfGZHcm4CK8yz0aGWCWySFIOQgvDhrY/H8lN0amt1jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SznmrBN+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFVHuBmO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6570B606A31D;
-	Wed, 16 Dec 2026 19:54:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D72606A31D;
+	Wed, 16 Dec 2026 20:01:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SznmrBN+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F5601F00936;
-	Wed, 16 Dec 2026 19:54:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFVHuBmO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A564B1F00936;
+	Wed, 16 Dec 2026 20:01:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797450862;
-	bh=RQnqUEvRcTf14sRr/hCub5xW3XpKCaQzRC47aVWwLBk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=SznmrBN+3IAFHVHp6mKmPGHHwETPhME2Mi4UlxRiQlzl7PZesHnFMkpeFoInxmM5a
-	 QUGyM8BNpiEFXu1moHp3lJVGFBTKr6v5wbW0JRdFq5xPL2AZnXbHkRVzUrKC0cYkb/
-	 lkrTA+burIEsWei/n+yCvojESnBcNshZFTqTdFOkN3CphiZrYJUbyA5QHHkqWr+Ugh
-	 qiBM67lFtjLBm8w0wILp1uZFPtaySotBXQySv/dkWtWB3bVsOAy/9coFAAa6kE471c
-	 yG9th1imBIulHlsX2vC+Ox16JHVtQ3zqJDepOx0ifsPFO8PA/bCus5Ngh9OCBOOw2g
-	 /iUi/r6wuLq0A==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Herve Codina <herve.codina@bootlin.com>
-Cc: LKML <linux-kernel@vger.kernel.org>, Marc Zyngier <maz@kernel.org>,
- Gregory Clement <gregory.clement@bootlin.com>, Radu  Rendec
- <radu@rendec.net>, Alexandre Mergnat <amergnat@baylibre.com>, Fil Dunsky
- <filipp.dunsky@gmail.com>, Ghennadi Procopciuc
- <ghennadi.procopciuc@oss.nxp.com>, Alex Elder <elder@riscstar.com>, Mark
- Brown <broonie@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Talel
- Shenhar <talel@amazon.com>, Bjorn Helgaas <bhelgaas@google.com>, Johan
- Hovold <johan@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
- linux-arch@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- linux-doc@vger.kernel.org
-Subject: Re: [patch 4/5] Documentation: irq/irq-domains: Document
- setup/teardown ordering
-In-Reply-To: <20261216103140.7bfacf1c@bootlin.com>
-References: <20261211162752.390735087@kernel.org>
- <20261211163655.911058663@kernel.org>
- <20261216103140.7bfacf1c@bootlin.com>
-Date: Wed, 16 Dec 2026 20:54:18 +0100
-Message-ID: <87mrq5dms5.ffs@fw13>
+	s=k20260515; t=1797451276;
+	bh=QDY27jGo5PmwtspXNtCH7po8KCuWRWvWLZQlyPholwI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JFVHuBmOscbIRLvM3W/tkrEu/rXLhzD70kOYc+e2Qvti/NaN3rLNmearuz7Z5ohBr
+	 NdIfpgXT4qntmwb5KogBxHctccF88EI11wt+pHh3Q5BQbqmt4BJA7C/2OJUW1WafKf
+	 MiWjQX5NEBO7lu3xQvDrCqbujiG6isJezy7HXgoT2Qsnh1TUdOdZEaYFM0JGR1ZATY
+	 1B+/sJ9DKo37jpcGct5q/H1c4KjmSuclUylff2+3K+8DDN2GVbnMJbXD51dEWgIOal
+	 3HLCMxBdzUsbmjtPRQTcd7OFmvPEM0GXuBVfsY7+yHQV444cqJuuWQMUJVNi1TtBCc
+	 roKdeA8k1l2rA==
+Date: Wed, 16 Dec 2026 12:01:13 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: shao.mingyin@zte.com.cn
+Cc: dm-devel@lists.linux.dev, agk@redhat.com, snitzer@kernel.org,
+	mpatocka@redhat.com, bmarzins@redhat.com, sarthakkukreti@google.com,
+	bgeffon@google.com, stevensd@chromium.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH] dm-verity: document the per-device verification workqueue
+Message-ID: <20261216200113.GE2008@quark>
+References: <2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,63 +58,45 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn>
 
-On Wed, Dec 16 2026 at 11:20, Herve Codina wrote:
-> On Fri, 11 Dec 2026 17:38:32 +0100
-> Thomas Gleixner <tglx@kernel.org> wrote:
->> +The exit() callback can be used to reset the chip into a default state. It
->> +is copied into the generic chip from gc_info. The only information
->> +available in the exit() callback is domain->host_data.
->
-> I am not sure that the only infomation in the exit() is domain->host_data.
->
-> void (*exit)(struct irq_chip_generic *gc);
->
-> All the irq_chip_generic is available. The chip will be removed after the
-> exit() call.
->
-> Driver specific data has to be retrieved from the gc
->   gc->domain->host_data
->   gc->private
+On Wed, Dec 16, 2026 at 06:27:55PM +0800, shao.mingyin@zte.com.cn wrote:
+> +Workqueue tuning
+> +================
+> +
+> +dm-verity verifies hash blocks in a dedicated workqueue named
+> +``kverityd-<device>-<id>``, where ``<device>`` is the dm device name (for
+> +example ``dm-0``) and ``<id>`` is a system-wide ID allocated at target
+> +creation that distinguishes multiple dm-verity targets.  The workqueue is
+> +created with ``WQ_SYSFS``, so when ``CONFIG_SYSFS`` is enabled the standard
+> +workqueue attributes are available under ``/sys/bus/workqueue/devices/``::
+> +
+> +  # echo 64 > /sys/bus/workqueue/devices/kverityd-dm-0-1/max_active
+> +  # cat /sys/bus/workqueue/devices/kverityd-dm-0-1/max_active
+> +  64
+> +
+> +``max_active`` bounds the number of in-flight verification work items per
+> +CPU.  Under heavy concurrent read bursts, verification workers blocked on
+> +dm-bufio reads or locks can otherwise make the workqueue spawn many worker
+> +threads.  Lowering ``max_active`` limits that concurrency at the cost of
+> +less parallelism; raising it allows more outstanding verifications.
+> +
+> +The attributes are the standard workqueue ones; see
+> +Documentation/core-api/workqueue.rst for their semantics.
 
-Right.
+Will this UAPI committment to specific implementation details prevent
+dm-verity's implementation from being optimized later?
 
->> +On teardown the exit() callback is invoked first. It's not allowed to
->> +fail. The exit() callback pointer is copied from struct irq_domain_info
->> +into the domain.
->
-> Yes, exit() is called first and the sequence here after is not fully
-> correct.
+In fact this new documentation is already misleading, since with
+try_verify_in_tasklet (now the default on Android) small requests are
+verified inline or in softirq context, not in the documented workqueue.
 
-You are right...
+This documentation also conflates the concept of workqueues with the
+kworker / task execution context.  dm-verity also uses system_bh_wq.
 
-> ...
->> +
->> +The ordering on domain removal is
->> +
->> +1) Unpublish domain
->> +2) Invoke irqdomain->exit() if not NULL
+Also, this documentation misleadingly claims that "hash blocks" are
+being verified, when it's actually data blocks.
 
-.. but this would be the correct ordering. Let me have a look.
-
->> +
->> +     static int domain_init(struct irq_domain *d)
->> +     {
->> +     	struct domdata *data = d->host_data;
->> +
->> +	int ret = __domain_init_start(data);
->> +	if (ret)
->> +		return ret;
->> +
->> +	data->domain = d;
->> +	return __domain_init_final(data);
->> +     }
->> +
->> +    The driver has to ensure that the data and the contained domain pointer
->> +    are not propagated or leaked when __domain_init_careful() fails.
-
-> __domain_init_careful() is not present in the provided example. This lack is
-> confusing. Is it an other function? Is it __domain_init_start()?
-
-Bah.
+- Eric
