@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432315;
-	b=SmODzN8/r5EfjyeWWn5Rv9x6CcH8kZzvevXc+njyT7FmjyjdUwijBWGPaRCUnwWjWgG3
-	 BaBSxnChRpFZFSjNKHeF9Ek1StCXSwPaw5GRAROqAMcJ/9dy5B4MdcNxMSATemzYE+I6j
-	 s1rRWTOhARHMtPTQ81DFRpEpMCSXstlPf0I/wto2xn4ZuojYS+gJl1qI68rozhZfFrszg
-	 wHFeLmg8qIhOj2WXGxYcpX6rDSoRBvvR/gKyRQLp0rO6vhai/QMHJpO8W045S64ycQ7Q7
-	 Kk6UYhwNqUW6GaLlxPkUY/44LincLvxBew9czguRV0k6q+QqoiQhJsMeeBiFbXWbTtw==
+	t=1797432578;
+	b=VB1brj94gLSsAu7KOYLKY9UH4IcZGm+56E/OYTB6e7jVmcgAyZWYtvwOeQfpnHZr26w0
+	 HvYbjXH4Js0myQYY4JNgV4HnkDzJMht3fuuHlRmX/hdxYbKT4cWgUdsiLuZUtHHNGx0rC
+	 IoCj5ulXtDX37w3AqplANJX6kDeVt8c4OzSrcob84LroRfGCsmoQOtyZdvHFGiChkvpW5
+	 eBa7T5gmN74z/wVaFcsOM2QCgk/GKVtyX0gS5POqhwnVlwkIl/IF+vYswRPJHFE/TEpgm
+	 MmkqFcSyTW66RSvynO9Oj2c9YfdGJxdjDmQHF3vfoSV2hbYUnYOSRBBkiMlhNTQBNbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432315;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=f+ujVeJPLZxXUN1Hcvumb6VVT3ahI/kIXXqqkYosx+Q=;
-	b=eFrEr3ZMyiUmWSaXGfREjWENCvRFB6QdvN6g9Wf4T5aXC78+X7JNrQOksf/g4A72KmrD
-	 c4VSLTO1AAd8vdM/52eJ99G/0FomDCJrWtQdkWfgUhRebd9Yxu/G4DJiYnUudRZbk6VEa
-	 N3QmM/SHLVRNgy3/ORCofQHA4XO3eebIp7U3gN9iqWsJ3lsTe7xUQZU9VKO3W/MQx6E+i
-	 yVVCSHNgymGZD9Sw6cGLbDUnB/uNlFlYncz4ZGSu7TA5oLPIX1RpDO+BONBZPPXhX7qdv
-	 sn6d+baLo62Kx8bwhiGKxDcuJth8/OkyRJEb8MEII0fp4FUCIVF0NiNOzBIfSc1l+nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432578;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=d3w3i2XJf2Km+4CHtN6dk+3G57YgU1GMHgtf9Qu6lvw=;
+	b=48pDcaYnT1P9ME6WpAwoqR/7CsIRSqYJiGdN6+scXhMxLsVUWArIUm0sIq6llJ9rQq+I
+	 0PuResntAegb83nX2g7F1WPbsD4fki82Js16bHh0f5JaUzHKw32oLWqYu127YYj3M+NgG
+	 jq4kLLXouicq/Byo1XruwE9zgSTchzwsS+jIqhJq7D90l/red43TI9iUoO3ySFkJlxsC9
+	 ghGdqZVE/3uoP/ffJaMx6aOiyn3K4oxMFhTiXht0kdZH+1VNNdW0D6JqI0uQ5p7K5R6iT
+	 VYQNziCYycpAHqYJcNM3PRTILUaQU3H4TsbSjqqm3c8uWBfZVwxPFaKxgmfkXGyrTpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=mv0p9vXS;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h3Nnx77o;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78955606A324
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 14:45:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78955606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24484606A31D;
+	Wed, 16 Dec 2026 14:49:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24484606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=mv0p9vXS
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
-	by cmsmtp with ESMTPS
-	id ddNExuYg3V16IdqFmxxOzb; Wed, 16 Dec 2026 14:45:14 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dqFlx1VisXduOdqFlxWydv; Wed, 16 Dec 2026 14:45:14 +0000
-X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b22a3fa
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=NEAV23lmAAAA:8
- a=pGLkceISAAAA:8 a=pcjSzRLX2rPaG8ZAFyAA:9 a=CjuIK1q_8ugA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=f+ujVeJPLZxXUN1Hcvumb6VVT3ahI/kIXXqqkYosx+Q=; b=mv0p9vXS6OQj4az9Q86ILm0Bmu
-	issbfDB6AIPfj1YQMWdAQXs01tKIGt5nBGtMSrFzXpaBehqp8j/UX/sEy48tsm4HWcvMs3w0ZgHad
-	Q31tPR9NP3682wwRIm+63ly+PKiGIhiMkbRaXfpD65PaRO+JglXO+Q8v1z+UAZZNHR1RB94H2o9up
-	XnW9jm23lna6Xpt9jKrZaabQLk07jQ+E1rvlWC2KCrcH9fQNyxsjwGFs3XzHbPGb9xpxIoIxarpdn
-	FyBrlHP2y4bNwSfd3JeV9U8TibIGF+lj/6UXHBQoFunvq3oNgaCIz/djkMFdB1qTM8SJLgsqP73ZC
-	2uGMnvaw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51580 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdqFk-00000002VXt-1Iis;
-	Wed, 16 Dec 2026 20:15:12 +0530
-Date: Wed, 16 Dec 2026 06:45:10 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Darren Horrocks <killallthehumans@gmail.com>
-Cc: linux-hwmon@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v2] hwmon: (nct6683) Add fan control for MSI boards with
- NCT6687D
-Message-ID: <bc42e8c9-d0e1-40f7-87b2-fa896b1ad7c9@roeck-us.net>
-References: <20261216142923.438942-1-killallthehumans@gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h3Nnx77o
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0f953609962;
+	Wed, 16 Dec 2026 14:49:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=d3w3i2
+	XJf2Km+4CHtN6dk+3G57YgU1GMHgtf9Qu6lvw=; b=h3Nnx77ohnJYZxaP9Dm+Wc
+	YBN0QW0uH8/Q0y6Mg/iunJaObDsYe1GF7YWgilW2PZHzC9LSvfhnDyKDr27b2/PY
+	qjEqWUIpUAvsQSXpF7mH7d3JTpekfRd0KncjeTq3O7KBfs2YAQVFxtbmKLi2I+Kr
+	h5Ca6zdafWSb4WC03aZ+k05PKENXxBRfSmIZQdglz6aQVV7os/qZ9AytB7snwwxN
+	Srk0JSq0gaWCeOiSidcjqxpbemrx3YD+pWBV0WMIkG2YJcX40li4AcPZ3cgsUWPO
+	39gfWzW9RDkwWqPlwDER7S4TlGR6mLE5jS33wZBefRFJvPLlP+0K1F0OiRW+bUuQ
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbnjvf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 14:49:14 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBnKmx3304841;
+	Wed, 16 Dec 2026 14:49:13 GMT
+Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf9ekt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 14:49:13 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGEn9fo46465484
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 14:49:09 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E2DC320043;
+	Wed, 16 Dec 2026 14:49:08 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 795AF20040;
+	Wed, 16 Dec 2026 14:48:51 +0000 (GMT)
+Received: from [9.39.28.232] (unknown [9.39.28.232])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 14:48:51 +0000 (GMT)
+Message-ID: <7a27bbb7-7b96-4a8f-ab42-da58423b1b4f@linux.ibm.com>
+Date: Wed, 16 Dec 2026 20:18:50 +0530
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,53 +86,126 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216142923.438942-1-killallthehumans@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdqFk-00000002VXt-1Iis
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:51580
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 27
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfO96vIjOtRb2/SXpdmC0vQIyxvZxsR/ESwLNrbea6L7YNBbQANfcPVQSU6hFLjIeuS0sIypwh8m2JdNpiY8GMA8i4K/hYR6SFT2o1WeF3esEEYXU8F5l
- THgL4EMk+WhvqoL8bDeNOHP28boXRFr0VSsaEu44uSLcTdR2NTRzt9pdesMltOex3FtVHtuNo6USXYy44db1a7uNOqVUzyvs2uZDPDZaQSSw3+fmsaOWIeew
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/6] sched: restore preferred CPUs when hotplug removes
+ the last one
+To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ <20261215022449.1757605-3-ynorov@nvidia.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261215022449.1757605-3-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: EfthqF3xnHW-qEI4VW7D8aXFG0jyKxpC
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b22a4ea cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
+ a=CoqLv5D2cgyCPcx7LaIA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX9dZZXLIOoqhx
+ 4XrR8NDnN2CjTN8kWbi2K6W7md664JwOzcr4YZUqueE7uk3IEjJDqkGxdb/urg/8Gwopy1tdr5o
+ 5r06JaHyhx+g+YenJd5XUNbe1TONz3QxaJGLIWgaLTXpMpWFNBt7DxuPcMTXkHmLGJ4geB4ay+j
+ eMUgC3+/w+D/ew7r18S4D60HmCxIT1imVU7hVoUxVf3yrbBrRuroscPPJqfOGNq4e3URV7YiCII
+ NKg6qdavTy9K9ZB3vHBkyP8ddKCsaWwTbLKJLiY96c/CUgxsb7YCMggDP9mCleVw01+cGH0SH5e
+ ZDgrMcNvwkYRaOoszCaGn+sSiWbvjrs7BgcRipq2Kj1h+bP6xA/EAGSo2dg04iGkncPiXNSWQFa
+ 2dM4KhWBssAgOsCa/4Y3jx25ajaOwfhrn84eJ7zp92H8vFpc85stN9XZqY7OKIwzRaVNKv7ccNh
+ uOasfO5afltCVjQlU+w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX5GBMn4mubRSl
+ WCf3TJxZAnf9ipm2EjZOKFFJSwAAsTRAj7iC+R6squclJEdwf/cnVXaV8gu1gydxIZBXTXjB3Vi
+ cBxI7Dfad+8zGbAvIVuUhUxbK+eAGrY=
+X-Proofpoint-GUID: 5SlTv8WWlnhdmdKZUZV3njm0CrF6YyA1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160057
 
-On Wed, Dec 16, 2026 at 02:29:23PM +0000, Darren Horrocks wrote:
-> MSI boards with an NCT6687D (customer IDs 0x200, 0x201 and 0x207) report
-> their fans and duty cycles through nct6683, but the duty cycles are
-> read-only. These boards control fans 1-8 through the same registers that
-> the driver already uses for the CPU and pump fans of the NCT6687D-R: the
-> manual mode bits at 0xa00, the duty cycle commands at 0xa28-0xa2f, and
-> the configuration phase handshake through 0xa01 and 0xcf8.
-> 
-> The out-of-tree nct6687 driver has controlled the fans of these boards
-> through these registers for several years.
-> 
-> Enable fan control on the fan outputs of these boards, so that
-> pwmN_enable and pwmN become writable for pwm1 to pwm8, with the behaviour
-> already documented for the NCT6687D-R: pwmN is only writable in manual
-> mode, and fans set to manual mode through the driver return to automatic
-> mode when it is unloaded and to manual mode on resume.
-> 
-> Based on the register usage of the out-of-tree nct6687 driver.
-> 
-> Link: https://github.com/Fred78290/nct6687d
-> Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
+Hi Yury,
 
-Applied.
+On 12/15/26 7:54 AM, Yury Norov wrote:
+> Offlining the last preferred CPU leaves cpu_preferred_mask empty. Normal
+> fair load balancing stops, potentially leaving CPUs idle while having
+> queued tasks.
+> 
+> Currently, steal governor is the only module that may modify the mask,
+> so it takes care of it by resetting the mask to mirror the active cpumask.
+> 
+> The design allows alternative preferred cpumask managers; relying on
+> loadable modules to maintain consistency of the core data structure
+> is not worthwhile in general.
+> 
 
-Thanks,
-Guenter
+So either module is loaded or not loaded.
+If it not loaded, mask is same as active and never changed. So no varition there.
+If loaded, if mask becomes empty, and loaded module restores it.
+I didn't understand why/how it becomes inconsistent.
+
+
+
+This patch and eventual patch 6 (which is due to this patch) i am not
+sure it belongs to this series.
+
+It makes sense only when there are alternative managers.
+
+> Restore all remaining active CPUs as preferred in sched_cpu_deactivate()
+> path, without relying on the steal governor to recover.
+> 
+> Fixes: 4ee29b029058 ("sched/fair: Load balance only among preferred CPUs")
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+>   kernel/sched/core.c | 8 ++++++++
+>   1 file changed, 8 insertions(+)
+> 
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 175b52a7ea79..1929be229e6c 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -8723,6 +8723,14 @@ int sched_cpu_deactivate(unsigned int cpu)
+>   
+>   	set_cpu_active(cpu, false);
+>   
+> +#ifdef CONFIG_PREFERRED_CPU
+> +	if (cpumask_empty(cpu_preferred_mask)) {
+> +		reset_preferred_cpumask();
+> +		pr_notice("sched: last preferred CPU%u offlined; make all active CPUs preferred\n",
+> +			  cpu);
+> +	}
+> +#endif
+> +
+>   	/*
+>   	 * From this point forward, this CPU will refuse to run any task that
+>   	 * is not: migrate_disable() or KTHREAD_IS_PER_CPU, and will actively
