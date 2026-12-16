@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401348;
-	b=ZHvA/iWG4JglizhZD9lIjg6+roRis/PxIV8d02T8VibuqVyGnvCVkxUmHbOULRbXQnvW
-	 4CW6dNQTzDsQzMByyikrWWy2XHkrW9qdiKqm61rAjN1ax6UWVrShn7/s9qxuu69tO4AtZ
-	 A+GjvHr+7AP0ifD8Eja8VnfjC+8d1wm84ZndoSllG4Kmpk3FezWSy0YJZ8QXc6jlWoO+z
-	 HCQxsIjT1z5QJDbQhv3F5NSlrEg77m3vI6yIxz2Op4LAs8gpPcjmr6yKosFME63eN/1ff
-	 j0LAS5F42OvxFTMHZD4FA9AAvKzko8BufUzus+G0Ca8qNEzSnn+8DcRrEEe1ptbO6ug==
+	t=1797402079;
+	b=MVRuIYl8P3HtzQa06Ew2vgxDGWv1lNsx+62yJZGHDtGkaGUUZfmQpWBm/OjE9LC0LuSZ
+	 buMjnXidfc99umz1VcSndVYUrNJkGeaLdXNN/4yPU/y7WVtX7ieImDlzNcPJSx0k5Tde7
+	 kcexixU7PzyLh5B/9IoFLkSA9c/z/8qu4VR4+QuK7oA83Q4V4vKhcSASjBjn9RR3OoMwk
+	 i11kNKKEHkLw0XwmyKQkrwrkbhO6VxE5XAKwzs9EA7/cnNA42Q8bpBV0R5K6xoOCKUBPG
+	 Y2BI3qCeso93NFhkqPd3i5gFpWHxoUnjb5hQdAgD0LLMMdoiJqmY0crrbDJ3gTdIZrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401348;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=hda6H5Looi+nSirkV669T/Se8b25OVaDIzubEnQ0hX0=;
-	b=QTWGL0WaDlEjnxJLk4VljLT59rBS2swXlled4cnFXnkBV2S3ScCrK6nA2FipMk3BT14P
-	 Z6AwYJ+BenuuTxYdNm2kym8ICDsEbGESjR8KTuop2vIJJYGT0q0CJqmvMt0lR4tt4aw5N
-	 wlJF/o8Xp24O0GQYO46SopsUWCiTPsTShGo3xwSWdN3dlsqgeCTXNuGbo7UyL6JhKBSdh
-	 ycA/FiW4nPQMJgCA06QNx8m4qOWWyGgRQuhj7D/xqeN21R27Gus8sLgKy0lNVkv0e0WHa
-	 IRyFTqVIsJ210YxZ5aIS0F4/0WV62+DFLkJLegcvttRPIh88oDWEjy5vDJq8ztuPcrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402079;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UmxgPj3TPeQ+tN07Hua+/YzdKUDhChDUQNr4tVGCNtI=;
+	b=Rg9SFfdp2I22ZGH94sGnPm/YK68zal+xAkRMd5aTQEjRzLHzdrVyDKrVBJpAfCqpe7Rz
+	 rwBRUuoONtDuZZZo3/bSkvbgZ9OEh6vGk9ADXNzUAPhpl+5i5+a5LDQmLmZSkypC6BuU5
+	 3qpLWb1mJLhE8djrjaP7Zh+/lxXswAsedhj83DbhrRp6jnuT0KB3t0omsWkxbnQ/UKwQw
+	 qjFjvizGiP+9yDrNQG3EFv1a2j3XMJO2q4LdWZ7+P9tRH6R14ZDd8+hg+oq0Ph4g0JcnJ
+	 xTq5cMzIIJvSFIsglBgy9oBT1HxiJb+DBFP4NKMWwjGce5YGTsT0Qu5mH+syBYlpatg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=DtdoQjkS;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6doQJu6;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92EB8606A31D
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 06:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92EB8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435AD606A31D
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 06:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 435AD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=DtdoQjkS
-Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
-	by cmsmtp with ESMTPS
-	id dh7Tx2tpVyb4YdiCJxvQ6A; Wed, 16 Dec 2026 06:09:07 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id diCIxGArxxnYNdiCIxziD2; Wed, 16 Dec 2026 06:09:06 +0000
-X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b222b02
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=NEAV23lmAAAA:8
- a=pGLkceISAAAA:8 a=pcjSzRLX2rPaG8ZAFyAA:9 a=CjuIK1q_8ugA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=hda6H5Looi+nSirkV669T/Se8b25OVaDIzubEnQ0hX0=; b=DtdoQjkSpek5cfq8PVtwiBX0P3
-	t/sv8qEsbKGaLNe8ILETGLp/H7qJ0TDZM4X7aXioUIuHNmX82229u/q2WRjc2eiPithNjdSV58mhy
-	O1OmxhVUS9dGVRkxWdlmjQLOl3VG96csPp3CBSKuTB84eHuITPUvHbPSzzvmOQPqk5xbLlbSka9yp
-	NToTV8KW3TAP8jik9oQWhlbhXO9wQDHN4R6ynJaKhRVfC5J5zro35HjqWoW4q0MrWsZdNzstv0KJK
-	oSDTzOgbyvkuCMwoMrKyLvmGup+TfFajJtaz8xiLljgoaThqn1jzEbiM92A4JM22AVOgFNLwZHTsm
-	eWrCy1iQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39262 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdiCH-00000002qTV-14f5;
-	Wed, 16 Dec 2026 11:39:05 +0530
-Date: Tue, 15 Dec 2026 22:09:03 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: bizzehdee <killallthehumans@gmail.com>
-Cc: linux-hwmon@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (nct6683) Add fan control for MSI boards with
- NCT6687D
-Message-ID: <3b82aae9-2fec-4816-84e7-2d16895d58fc@roeck-us.net>
-References: <20261215221920.147435-1-killallthehumans@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w6doQJu6
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8dfd7870927so900451b3a.1
+        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 22:21:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797402078; x=1798006878; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UmxgPj3TPeQ+tN07Hua+/YzdKUDhChDUQNr4tVGCNtI=;
+        b=w6doQJu6gkXzCEvFZQvtolLzx97NGvkWe4XlUr1HFoFloJyCoeV+KO1ZoVvM8bxSyk
+         2L6SPGBNz2D0UR45u1sZB8RX1E7yGP0NZOKPW4LdTlJZfC0dIsIneCnm3qIN5tm2wd8/
+         xNdc/XCs6cZuTODZQLvDbrMmA8HmXEQB3OlhFRrSCfq/OJKhI/ykeg41SGVdKF6SPcqp
+         TNYzb6PgOxSylimppou23FpIbF2usCIwLIy5mTtlvljVCz7jdBc7F5eIkV2rZ76G5s00
+         2Jal9bl9Nzb409lIO86STBx0BTzgj1QU6AJsc0I5jpSJQl4NXsG171hlekfZGSWN+ug2
+         WJYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797402078; x=1798006878;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UmxgPj3TPeQ+tN07Hua+/YzdKUDhChDUQNr4tVGCNtI=;
+        b=eUPIDOu/e9lWKtiJYzWGzi6aF38zAHsOM0lXXlEf4UMklnkDJCYS0MQ7Uj526rLE61
+         M5SZufz706JRSYBomDBYMvpbYhNh7/2fqHWJ1v1JWCJHoMcQNBN7biQ45c2lODlsxaRn
+         DCe9/U5uSSTZB9/nIeEpwRY40W4YhBZlkkOgOXkXjQuSud1ZHy2gWK5ssh8yfq7nlTfM
+         Jla0oI4u/hypB4ZM1pZIvEWi7IQG66i6SUYT4eG9lc2GoFSztivPZQYMYbAcS/ryDj3x
+         SdvEixFASbjDeEk5/PIGHkjmR2s9dElEn7iuymnD+pwI+Oa+pw8EerFshnZWE+LGNz+y
+         O5pQ==
+X-Forwarded-Encrypted: i=1; AL+hErHuRDKTSbxbRTwmwN1ybrPwp3CSf7seXx+LtgngERg+Cnk2W6XduspdU7nayMDPO2CtbGToEZ1LzGw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENKlkkNGl8GOzEn6rsbGwSFcA1JYqK9yZMP/nnFDWNQbSwgRrn
+	g5cMeo5YZkrqRP4NzZvnJzuwgx+6KaO0s4WaDoLe7FXwJNX10ZmDhGC9
+X-Gm-Gg: AZFdTZfBL5ZKYo9s7ooAcZmKs9PEXunGuCkwXaaKDlrYFJLJQz7ThraSKq89Nvahxgj
+	k5F9/SZSpHucV4X3wtdgFezt04vjhZU9yrbdlgeC8dYBurHvQy+Cv7maPeiyv/DwIvvMVweTUwW
+	oteIv8uMTSKk8nyOw0Rq2z2cCJde/ndVLIH7/nnHeJZvbF9v5/OsiUz/oObGuIdkT1vAlZGvMmZ
+	XA2WE9FOEcpUOPZxYOnElgMVOecYWFTb/4v+1emOHKY9xqbRJm5jB2NFHQo31106BbPomoVOtoi
+	XUK9/DM1uH57+HeiAjgcSxpog5H61DErUxJhwisMAL29X1E/AQDiUhxhGBKa9ODaC1BYVt033Wi
+	spq7T/sieZnp7nFJsDOaZrlNm8X6bn0jnFcb4B+m584oHej4vv/wWoNPxAEVdPl3YjiY2AWz0Ok
+	vQcrgZKCgDf9LWjZXsPGKJ1Zwt99w23s39JMcgt6dyn6lFcMEb68VRrlDJNe+3nCDFARA8qbBqe
+	lQsuAQBXjEKQmuvp4TEkcCmXzfbUkCmoDaXRAaKdF8DkRwZzZVRToND8J9BDmOO5hE6GM6epPLW
+	f0R2Iz+xb95UteSNd88ISlujQlCOyFPgF5sgmbv3uM3KR2ZNlXgHY3csh1vPP9l9IELGtKXwjEJ
+	u7gBA7AkIO1EbnXVxcdSIaIotZFCj0A==
+X-Received: by 2002:a05:6a00:2992:b0:8e4:6e7d:3555 with SMTP id d2e1a72fcca58-8f08d2e1ab4mr1315150b3a.32.1797402078486;
+        Tue, 15 Dec 2026 22:21:18 -0800 (PST)
+Received: from localhost.localdomain ([2001:e68:82c4:9c00:d8:9b5:ffe9:bbe0])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a0b9a42sm3903719b3a.34.2026.12.15.22.21.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 22:21:18 -0800 (PST)
+From: Daniel Syauqi <syauqicode@gmail.com>
+To: Jonathan Corbet <corbet@lwn.net>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] docs: kdoc: fix crashes in error paths and duplicated tests
+Date: Wed, 16 Dec 2026 14:21:08 +0800
+Message-ID: <20261216062112.72213-1-syauqicode@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,50 +98,41 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215221920.147435-1-killallthehumans@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdiCH-00000002qTV-14f5
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:39262
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBRVVshQiID9ykn18OlAvT3GRUZAVD/Wzxi3wViGkTLm0aia/wT+eoiV9SNvYWGIRZjtPN/G0kSD/i5O0b0IU89K+KojI7SIqYQcgzFzTNX1AN0Zqswh
- 0hwQfrxLN7XrTeJT2dJkgF4DZJPqBwK3U7bCN8z+ZjkJp6FxtRko4oVXde83MQ3ppqi1a4DI52jYp1xAHdwoEF0VHmNLENbmDn0EFTr5vrVtenVohnVk7ktd
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 10:19:20PM +0000, bizzehdee wrote:
-> MSI boards with an NCT6687D (customer IDs 0x200, 0x201 and 0x207) report
-> their fans and duty cycles through nct6683, but the duty cycles are
-> read-only. These boards control fans 1-8 through the same registers that
-> the driver already uses for the CPU and pump fans of the NCT6687D-R: the
-> manual mode bits at 0xa00, the duty cycle commands at 0xa28-0xa2f, and
-> the configuration phase handshake through 0xa01 and 0xcf8.
-> 
-> The out-of-tree nct6687 driver has controlled the fans of these boards
-> through these registers for several years.
-> 
-> Enable fan control on the fan outputs of these boards, so that
-> pwmN_enable and pwmN become writable for pwm1 to pwm8, with the behaviour
-> already documented for the NCT6687D-R: pwmN is only writable in manual
-> mode, and fans set to manual mode through the driver return to automatic
-> mode when it is unloaded and to manual mode on resume.
-> 
-> Link: https://github.com/Fred78290/nct6687d
-> Signed-off-by: bizzehdee <killallthehumans@gmail.com>
+Some of kernel-doc's error paths crash before they can report the
+problem. The first patch matters most: when a .rst.exceptions file
+names a symbol that its uAPI header no longer defines,
+parse-headers.py and the kernel-include Sphinx extension raise
+NameError instead of printing the "can't find" warning. The second
+patch fixes a similar crash in CTokenArgs. The last two remove
+duplicated definitions in the unit tests: an incomplete copy of
+test_struct_kcov that never ran, and a repeated dictionary key.
 
-I can only accept patches from real persons, sorry.
+With the series applied on docs-next, parse-headers.py prints the
+warning or error for a bad exceptions file instead of crashing, and
+all eight header/exceptions pairs used by the documentation produce
+the same output as before. test_cmatch and test_kdoc_parser pass at
+each patch.
 
-Guenter
+I used Claude Code to find these bugs, draft the fixes and commit
+messages, and run the tests.
+
+Daniel Syauqi (4):
+  docs: kdoc: parse_data_structs: fix undefined name in exception
+    messages
+  docs: c_lex: fix error report for bracket back-references
+  unittests: test_cmatch: drop incomplete duplicate test_struct_kcov
+  unittests: test_kdoc_parser: drop duplicated sections_start_lines key
+
+ tools/lib/python/kdoc/c_lex.py              |  2 +-
+ tools/lib/python/kdoc/parse_data_structs.py |  4 ++++
+ tools/unittests/test_cmatch.py              | 23 ---------------------
+ tools/unittests/test_kdoc_parser.py         |  5 -----
+ 4 files changed, 5 insertions(+), 29 deletions(-)
+
+
+base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
+-- 
+2.47.3
+
