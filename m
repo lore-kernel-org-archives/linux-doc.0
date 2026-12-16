@@ -1,63 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434210;
-	b=tnYKhFQGYBzerPQuset4G90AZ9TzyjXF0smMsVRJ6sPyxBITV9Iw3MrsOMJDMKPkJn0W
-	 CjIakEl4VJKtcW4uXuRJEkXt+RkRbt1RZIzrL0LFgTePwLJZVD+9Uo96rIcVnVsuy73Sf
-	 RwaoHE6s7BUmbAbAJLIM216d6b4o6Sxt0kWkgtSqtlxbsUrhlnpVrqx0eHDNFllKUERIM
-	 k4NCjmtvcVAHqo9lvhKIoOh9D1h8ItRfhLMQOJieXKr9YJf7fHXkCePepayiEQd37DJz0
-	 PS068nL4bpa/5A0noItMTwHPFS9vuDyy6fj16wbdLonsfaGkPOcaOLulTcTrgg4g9Ag==
+	t=1797434420;
+	b=MW7BJg40T1Lpc/VXBVzxe9F9IOn5QWK+VI7WtN3J1rv5fTIIMGzOlK7tNKCOgazlQ8so
+	 TbYZE2FL4P3d59icaNmzUjAvoZi1NDwjljVcWd3Vcc7U3XiB8GuGCtRdsrtk1zo7sHJAE
+	 DyIcbcLvx862Lem3+N+GO8VtYo/dDabDNS+sa3e5EzYz1GnbDhJxurYyidfylSR8cM0QY
+	 ECtH0xqtmff3H8BbXkA+bZPwudt1Ai63rip1B6fnYEteunyoEVRT3sqHJXmNsFaTYQWGs
+	 K73B1ycRdUtiVyHglcJLk+RCmQ8OxDTzvWFQWikvgjgNQ72RNCQW4q8xr0cjyyiXtvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434210;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jjISsQoOgsZc3df4NjVHnTi6YtxK+PBJdaRV//bBxaE=;
-	b=yhRuyQUnvFtG45es5qE8sTDhpoxnHxuLgLKWEKAjQTPi9K1K2ELTCc6H1v8ltwQZaDMY
-	 UURNK86qYbeYpYUjksnmTuLkpyv9wLe59TemFoS1UL8flb4oZXI8hrTiQv7Te994Rx1CM
-	 NJYgPc44QqGD0b/KP/Uq/55nPzFbh5IEiYAeKCILRwpJ+KvHM+RlWvK47kBX6k97NkIgN
-	 6sf95Qmqnqh4UcWmlxj+TgzhMf7VIxP/8FhPh3VNjuCL0/mNvjTIb/Se9HKXAyQ5FWK/h
-	 7P9Gsai0f9zfsTKyvPgYGscPveEfFvV1kaJ1YwGLO4pbfSwU27Rx5ANP61oWCXSgqFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434420;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=mvx6wKgGh7yyNIrwiQm1PeldfQl9gyfSLm8s4DYZXBc=;
+	b=P2WbVFIiBNbBAiGPJ7HxQrl/Qh9+EyVsouA1KeiUBLbicG3XNEQpXy5fogzqeYfcm7N7
+	 1qwEPU/Wf0eS+rrkw6YvEd1MZ7h75RqV0plpS2u7GV6enYAtDRoG3Ry5KnxwFdbEI+4gv
+	 RAOeh/IYOdBE1Gu9e3pb/WFQfBXvS0u0VYc2jXTvI3PrDZ5LWMgGTH8u+wxpGek1K+Mr4
+	 CUEX1e648Wqb/KJtnYPnFbp3nGS9/5mFxeMPPB/pGrE0KzzV0y7edU6v7ICcbGTH0s/5K
+	 FY2HhvSOfDo1WWvomO/TRP9299XU6k1boqrKQ76EDta879TgRdUZpDXox8si9CNUEJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LX1V+PKC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FihCm1Nw;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD3AE606A31D;
-	Wed, 16 Dec 2026 15:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA3A4606A337
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 15:20:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA3A4606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LX1V+PKC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787141F00936;
-	Wed, 16 Dec 2026 15:16:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434210;
-	bh=jjISsQoOgsZc3df4NjVHnTi6YtxK+PBJdaRV//bBxaE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LX1V+PKCkktfFiwre27T5xOXZ+l4k+TCsqN46o5VqiQrVRowc6KrKvwu6lI2Mg2Yq
-	 JSjF/Q7CM7GiomQFTO90inY+y++lXYZjVgH3j4IY05sTsLpPzmdEHlrDHKRY7Dllii
-	 ESDZ6Z0TK4Tsof1g9hW6dPTzKee/dLf6iusQKRg3Wpzne9N0gkPvomE8wUSuwS02zT
-	 tJbXyFPgQCcUJgBrwZIt9qIFrLhomRoVoNI6tnt5KmGAl0KjwcPxkE1kODD+WsWic3
-	 s/afKpIUwJzKALCZJ6AM3BwmHElAKXCKotoNfWiHGgA7RBPkBkSx3RT+7V/NAUYtIu
-	 NdA5aY+TogJMQ==
-Date: Wed, 16 Dec 2026 15:16:44 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
-	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/4] mm: yet further AI fixes
-Message-ID: <ayKrAyy5_09HltU_@gremlin>
-References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
- <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
- <ayJwZ_lXFziZ-a6L@gremlin>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FihCm1Nw
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	by cmsmtp with ESMTPS
+	id dnfwxAjU7X1kwdqnjxtcvn; Wed, 16 Dec 2026 15:20:19 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dqnhxDLJgl0cZdqnhx3sgO; Wed, 16 Dec 2026 15:20:17 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b22ac33
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=sfOm8-O8AAAA:8
+ a=xjy-vxT0GJZpDGTil4kA:9 a=CjuIK1q_8ugA:10 a=TvTJqdcANYtsRzA46cdi:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=mvx6wKgGh7yyNIrwiQm1PeldfQl9gyfSLm8s4DYZXBc=; b=FihCm1NwOXxO4Z1Fph2/5EtLTy
+	yNRvaZQwH4Cup1G2Lz5alAvQh3rRxRg0nFaYmW04N4Fgh5Nx0qrmDZ1mvkbjJCsxVScs1PmRjOdA/
+	cXviAspQrtH5rZUmNqnHbsVBPTHFRYyts1i+7ah8EA2g42EwPu+nEmkzOH8iP1EWK35kb5bq+zw6N
+	kAZoJcTg3dvdjAlafJtwQFRQwo3QxomXGzCPnPKBJltY262TBuue7V66nBSnSg3jRUkda731U5Kig
+	vVtcT0VmgWBOfHpVnzZUlMpDY9NAhc7bgD1A0ABOTtOIHT7jmrbAmHXy5KZKnGS/PP0hqcV7Hw4mN
+	Qxm66czw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36354 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdqnf-00000002pCG-41Yj;
+	Wed, 16 Dec 2026 20:50:16 +0530
+Date: Wed, 16 Dec 2026 07:20:14 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Sourajyoti Basak <wiz28@protonmail.com>
+Cc: Sergio Melas <sergiomelas@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH] hwmon: (yogafan) Drop nonexistent second fan on IdeaPad
+ 3 15ALC6 Ub
+Message-ID: <1cc7241f-959c-445a-9890-d76f0480e277@roeck-us.net>
+References: <20261214-yogafan-single-fan-v1-1-d2d40702b7b1@protonmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,67 +87,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayJwZ_lXFziZ-a6L@gremlin>
+In-Reply-To: <20261214-yogafan-single-fan-v1-1-d2d40702b7b1@protonmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdqnf-00000002pCG-41Yj
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:36354
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 22
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJucKRwRb1HBEFYgZURKeM4rkCxtVUHt5D0phOIuh5uJ26HWBEfpz+gzq/hmmfxX5EVDSd02iUAdA9opFjg0T0JPD4K56h4Mj80wv83x5JzemvHE6irH
+ uftTF29o+XnTXbwZEPbpRMSwiG5D/o8bNEY7m/R+yK1hNZGShLhijxHbjTPjG0YZGuaodg1uxGGsiZOsLO5ChWbvLaFa9RzZq8iwb+Py5mm7ScgrmBRWl3/E
 
-On Wed, Dec 16, 2026 at 11:22:35AM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Tue, Dec 15, 2026 at 11:40:20AM -0800, Andrew Morton wrote:
-> > Claude isn't very happy with [1/4], so I did a quick runtime test:
-> >
-> > : 1) The direct path takes the lruvec lock once per folio where the batch
-> > : took it once per 31 folios, and that hurts when several processes mlock
-> > : the same file.
-> > :
-> > : Test: a 64 CPU KVM guest with one NUMA node.  One process keeps a 64MB
-> > : memfd mlocked.  N more processes map the same memfd and loop, either
-> > : mlock() + munlock() of pages which are already mapped, or mmap() +
-> > : mlock() + munmap() so that mlock() faults the pages in.  Millions of
-> > : pages mlocked per second, median of three 10 second runs:
-> > :
-> > :                              before    after
-> > :     mapped,    1 process      11.56    10.85     94%
-> > :     mapped,   16 processes    25.53     5.68     22%
-> > :     mapped,   64 processes    22.48     3.32     15%
-> > :     faulting,  1 process       7.07     7.04    100%
-> > :     faulting, 64 processes    15.15     2.67     18%
-> > :
-> > : With 64 processes the time spent in mlock() goes from 1.5us to 18.6us
-> > : per page.  I don't have a profile, but the lruvec lock is the obvious
-> > : suspect.
-> >
-> > A 6x slowdown is a lot.  Many processes mlocking the same file is the
-> > case which Hugh's mlock rework was written for (ebcbc6ea7d8a
-> > "mm/munlock: delete page_mlock() and all its works").  He said "We have
-> > recommended some applications to mlock their userspace" so presumably
-> > real-world workloads care about this.
->
-> Ack I'll take a look at it.
+On Mon, Dec 14, 2026 at 10:46:46AM +0530, Sourajyoti Basak wrote:
+> From: Sourajyoti Basak <wiz28@protonmail.com>
+> 
+> The Lenovo IdeaPad 3 15ALC6 Ub (82KU) entry is configured with two fans,
+> read from the FANS and FA2S EC fields. The machine has only one, so the
+> driver exposes a fan2_input that always reads 0.
+> 
+> Lenovo's part replacement guide for type 82KU lists a single system fan.
+> Under CPU load, fan1 rose from 1900 to 3200 RPM while fan2 stayed at 0.
+> 
+> Use the single fan configuration, which reads only FANS, and update the
+> documentation table to match.
+> 
+> Tested on my IdeaPad 3 15ALC6 Ub with hwmon-next (7.4-rc6): only fan1 is
+> exposed.
+> 
+> An AI assistant (Claude) helped draft this commit message.
+> 
+> Fixes: b1c986faa7a9 ("hwmon: (yogafan) Add support for new Lenovo models")
+> Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
 
-OK I have a version that doesn't hammer the lruvec lock so hard, will send
-in v2.
+I was hoping for a confirmation from Sergio, but today is the last day
+for me to accept patches for 7.4 (and for the upcoming commit window),
+so I am going to apply this patch now.
 
->
-> >
-> > : 2) A batched mlock cannot tell "my munlock has already run" from "this
-> > : is a second mapping".  If two mlocks of one small folio are both queued
-> > : before either batch is drained, mlock_count now ends up as 1.  That
-> > : needs no race and no second CPU:
-> > :
-> > : - map 8 pages of a memfd twice, mlock2(MLOCK_ONFAULT) both mappings
-> > : - touch the pages through the first mapping, then through the second
-> > : - munmap() the first mapping
-> > :
-> > : nr_mlock then drops by 8 pages although the second mapping is still
-> > : VM_LOCKED.  Without the patch it stays where it was.  Reclaim will mlock
-> > : the folios again when it finds them, and mm/mlock.c already allows
-> > : mlock_count to undercount, but until now that needed the folio to be off
-> > : the LRU at the wrong moment.
-> >
-> > I haven't got my head around this at all yet, but it seems minor.
-> > Shall poke at it between eggnogs.
->
-> OK let me investigate, wonder if it's similar to what Gregory mentioned?
-
-The undercount was pre-existing it seems, and unrelated to this series.
-
---
-Cheers, Lorenzo
+Thanks,
+Guenter
