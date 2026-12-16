@@ -1,106 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413816;
-	b=HWLKIgiwDXxLaLmQOZxmo7bM7HFRiHXHtKUAZiYwa2jr1mlBaWy0U+R7MKjhoyOJC3EN
-	 s6FooztwQRksnh8xs7AR16hGimOxJhFdhmJv2z2GGi8Y6QiqdWXeNPHD8EuRhv8pWOjVZ
-	 voX/+SirqvSUcbv5kdJ8HYsajY6349HxiW+vXuJStR2SGrx5yNpAHdCAQ/3aaiQo5iwPF
-	 hqBj5tXJOBijzEZyWkrFh1yKRp2IHInghrCiAaXjjY+rGwx4+mJKYpwXWloa8tU4Tq+vN
-	 y866llYkp7xa+pY7SF6ypWMXEZ1gzAIymfLP99zw5KVdKKHnv0O6Unw8fY1uDbQN55Q==
+	t=1797414343;
+	b=faMVh7IJu6ZfdnD3qHBgVjn6B80/Rv2VICBFKeGOWTsBjrwIeaUWutnOn/vcSuXmQ24b
+	 jJjv0IXPJoElVPkyJcMWZTG35bRC+pcSYcw7CvveZe7LsRtUjD6FqVcCsL62n00L5RUrU
+	 AyTbXpSHhAmj0ORBau0ssceuBBWxiERhY/8xr2h4JYBe0uaxHs1pr2zJ4trbUCGN33+sm
+	 PaA4/U+Rvw/mmbK0azc5BxWA08PWltVN+iUIB9sIyw5P+CzKCi7dyiK0zEgZs4C5UwU+0
+	 vYPnvFvH+/sLO9LbWgudvddbZGpug/CkzhjkDHaB88r29QbH7rtSO5R877ZAWIEBM5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413816;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=kGtd1q/ZwJ+Vm1178wiMBfMZBhk0iBlT2XuDeKhqQWA=;
-	b=Agob+mB7PRqUOkpW3/vwtW5/TuLu7owy1Cezkq72tSLX+7+qhbdEaWitQxh/WDPAYSNQ
-	 tlNILI205HmgrG5YOI+v35cO6PsPBLe9D/TnPh3+MY/3rLBg5FUrNcbQrXQNt4w28XlSX
-	 M3MEduCJpV7XJsQoOsEX9h3MWEw06DIX28QO7SpFzgsfhq2U8VXUlACoJp89ibvFyu6Mg
-	 4KxS38k1kxAOZRavw/Suwh2q1L/Cf5XazYJZ3Vrq5Wb0TtVsZo8GyOQPuMNLO5rI5gDLp
-	 yulZO5IYA1nJ0ECa5AJs2dK/HAPTvaNfERhh6I380eqN6RydCf6saBSnqT+rxDSxCiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414343;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=f7ND7Of3HrtUAmIh/jqAD4NP1lJ8BZTC4N3+LZ+XMRY=;
+	b=EaFNxWjaIGZnCrGtnTn6W/y66yb9u64mz2wZz/SMgppoylwl2RBanylcsfnTpw0c7v4J
+	 9Pt36/MEDjUcJq3ON2K4ewBtqlAXfX7XvgFoTC+TQ3CyYRfLSvVq1bbXvba3L12ySPZ2D
+	 IIXc89NlCVbihNPs4/zJaELDaOemWzrO7NpepMhR2sWiDzfGRIu6Ar1kDcFiV6MobXQoH
+	 hyY2mKTQwv80c9xf6ImB0KAp+lNwxTuVXPzCZluSQNcWktbfqEGL/+ptMfxJLny74B+Kg
+	 q65vvaeEPpPwI6nj1ISa7Rbne1zCgufkDN4yR2oM10krLOZPzVhKbAFYNRl6Xs4uSJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=TawYTUal;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1mMIOTPv;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=C3npRWy7;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB654606A31F
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 09:36:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB654606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D9F606A320;
+	Wed, 16 Dec 2026 09:45:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D9F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=TawYTUal
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1426325f8f.1
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 01:36:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797413814; x=1798018614; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kGtd1q/ZwJ+Vm1178wiMBfMZBhk0iBlT2XuDeKhqQWA=;
-        b=TawYTUalibnP9uOkoMSZlM8Od9LZ/LbFUcxJBOk6e8uKttxJXwfglp5KHe6UvDTfrK
-         Uzei01X4cb+XAy1ZZtzhHlE1GR5+wFbebca86yq/M4Dv1bPTmRce1tIrxE5nDbDLptG+
-         tVVeQbOZ8hyJ5eg/AcrPmQUVQBIqn5tFC9xPk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797413814; x=1798018614;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kGtd1q/ZwJ+Vm1178wiMBfMZBhk0iBlT2XuDeKhqQWA=;
-        b=u0uGiwEfHJxCZUzq+2xrW2SJdvuWEL5orHXyhek8NT5OWKAnitGol/PNrWZ9jl1LlT
-         78b6DzNXpy0O8IwK2YvqHO+XXUfUdolcd1g3PRC+Lsv3MIbtYvS5jxHNnoW67w1pCAdK
-         ZTxJ4tbwBIW4P/w4tkOdMhmuKbuud6HeZZV5DzR5iA62T81463FJ4Ab2cCh/x6X0OdEc
-         jr9NpMpryn5uVoRMJKFzMI4BLrrj0aKCp4DbhATs3AdFffv7i8J0F0v797RMAlvIuTZS
-         5Ybuw4Uh1T6wDiREavFruezv7GOk4iKzWEwNuLNnGWaR+Ig6YHcQ+kMrCxf+Rd9ZzbKo
-         /q2Q==
-X-Forwarded-Encrypted: i=1; AL+hErFEu/H5qHPt+5vW53WfnbeAqlOuxu3SBZ8GOqBOoM79qg5DCx5tSuip9cAV3WrGhKyaST3vsyklNNA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFYzvg/KRpvFDaRDpTg+SNvdcQpiqIQM2Pm+NioZ9E0xZsf7bY
-	fEjQFthY5ErqzV5yMKQHaMblXob4H/AiZkx1nPIUDwfFI0rewF8TF+YUc7kG3ORYIrE6EuTxPeL
-	2HRH9INie29jLfKk=
-X-Gm-Gg: AZFdTZeIJlaSW3eJE9JMX4kuuZ05vo4fs0UWmTjRHraRwbpaZtM0cbfkSC0aX7iWG5Y
-	E/i9x9my0OW3zJ6rquZnVONzqFvsZbub4VSrx713JwiOj38cKnFaj5TvMNapnohlhFyuxX6kff1
-	Uoio7h5uMtO2QZfeJZaY7s2C2zNzllSiLQEPpGPFU/Qpkkjw6Cm3ctzCIDBE0tA/7XT+PhuZTs1
-	qa4f0Y/SPBRdx5PRNHq7BgXB7diTl2f/QWL0b0aFSqTJ3ou2TdUgMIKTviyPrzKJ8ohFpujjvO7
-	4AbTC7Akad3iQ4AZ+eQBR4VEtY43pd1gBNdcyjgJtbqbOBKITSDZuDDv+rksBcffbEuAKiKMk/3
-	bjqpy8BktYiR7sTaJtksqcbdToFeGtm2XgT41uato4yHV9Csypl2BdPBCk7b0Ki64kHjyBQjGVE
-	c7pmaotf3Wi1mvq2CQ1ZnJQgMQ26XKYITTpk5NAnqiS5+RR5r/F6+zduXCswdfbq5wCkML28g00
-	QthytwLGAmbKG0ySI2kc9RJ42BdERUMy44SyACYsJhaX9tSUitRC/exCYtiT68Og8OvVvqwAeOB
-	23Za7iPQBnyzq/CR4NbihPq7V+NshQVSJvrsfoNqkCb89VUjS44MPv9N7vCqQP89B8e6MEtcsgs
-	6N7FaNpZ7FMoXrsfXJXKVbKadrvDKnuhylXR0Ln8v8J4gMZklo8s5gdbGGgmI94e1knuXJxPsUV
-	zLEivc0hezgfLnjCjFcoTR00T5PeobzBkuP0BuyekWvvOMFiO8H1tsGgmDS4TlYSyaooWIwl88/
-	NFwYcfjqP0KEZHc8Ur0nbE14AQm5qBZzXNd/IMmySZ5
-X-Received: by 2002:a05:6000:2403:b0:4ce:f18a:4888 with SMTP id ffacd0b85a97d-4ea7f760effmr2798388f8f.40.1797413814214;
-        Wed, 16 Dec 2026 01:36:54 -0800 (PST)
-Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e600sm4289568f8f.13.2026.12.16.01.36.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:36:53 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:36:52 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
- Gustavo Luiz Duarte <gustavold@gmail.com>, Simon Horman <horms@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org,
- netdev@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, pmladek@suse.com, john.ogness@linutronix.de,
- printk@lists.linux.dev, kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
- target a unique name
-In-Reply-To: <ayJXFtReS0gBtPGd@ashevche-desk.local>
-References: <cover.1797363782.git.chris@chrisdown.name>
- <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
- <ayHftEEAiiK_Qp8q@ashevche-desk.local> <ayJKpBwWfTEwUjnf@chrisdown.name>
- <ayJXFtReS0gBtPGd@ashevche-desk.local>
-Message-ID: <ayJbtNe3XTUDfMOz@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1mMIOTPv;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=C3npRWy7
+Date: Wed, 16 Dec 2026 10:45:39 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797414341;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=f7ND7Of3HrtUAmIh/jqAD4NP1lJ8BZTC4N3+LZ+XMRY=;
+	b=1mMIOTPvLK0DIkohz714r4xBWq5RYkYBiQKA3S26E5tvZ8CIP30aAV1AQXH8UROqlwnefq
+	4lt0cDxEf6esZWNLcxkDs+zXAHsqbKMCkXzATkOEEeEXnlp+rfQKLFpHeg8s+lsGE9nOTp
+	wIMd2lQfIloczK2C3DbxZWSaDzbQnGmOay65RdrTy0gRzcpAgsqxgiO5n79Hqz2GFkGrMy
+	q2PkeXeNeoOkTH/J0CCoPQz8ursEBFZluUejt83sHf9U6SFFAjKfUzIXBWpinq6AHuMWC9
+	kPyL+eTt9MusS0laFivt3nCr5EWABOY8I/c1xh83qWVveHD4od86fjBHDRk3Kg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797414341;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=f7ND7Of3HrtUAmIh/jqAD4NP1lJ8BZTC4N3+LZ+XMRY=;
+	b=C3npRWy7WaBGJmpBv46lrTjZWDnCNV+Qk54fE7WlySrZ9NO4zPC9YRnSX0fZKvyeTNvfjO
+	h5C7QldUcgP8gkBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: ShanShanZhang <shanshanzhang711@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Radu Rendec <radu@rendec.net>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Paul Burton <paulburton@kernel.org>,
+	Paul Cercueil <paul@crapouillou.net>, Marc Zyngier <maz@kernel.org>,
+	linux-mips@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v4] irqchip/ingenic-tcu: Use direct MMIO access in IRQ
+ path
+Message-ID: <20261216094539.ZoyjZoOC@linutronix.de>
+References: <8733s5hyeh.ffs@fw13>
+ <20261211020457.496198-1-shanshanzhang711@gmail.com>
+ <877bhfhiq4.ffs@fw13>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -110,24 +85,38 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <877bhfhiq4.ffs@fw13>
 
-Hi Andy,
+On 2026-12-11 17:42:27 [+0100], Thomas Gleixner wrote:
+> On Fri, Dec 11 2026 at 10:04, ShanShanZhang wrote:
+> > Changes in v4:
+> > - Use the generic irq_gc_mask_disable_reg() callback.
+> > - Drop the now-unused select MFD_SYSCON.
+> > - Update Documentation/arch/mips/ingenic-tcu.rst.
+> > - Correct the commit message hardirq and shared-regmap description.
+>=20
+> First of all. This does not apply to the irq/drivers branch of the tip tr=
+ee.
+>=20
+> > - Reorder the new base declaration per tip-tree rules.
+>=20
+> Secondly I fail to see how this is according to the tip tree rules:
+>=20
+> >  static int __init ingenic_tcu_irq_init(struct device_node *np,
+> >  				       struct device_node *parent)
+> >  {
+> > +	void __iomem *base;
+> >  	struct irq_chip_generic *gc;
+> >  	struct irq_chip_type *ct;
+> >  	struct ingenic_tcu *tcu;
+> > -	struct regmap *map;
+> >  	unsigned int i;
+> >  	int ret, irqs;
 
-Andy Shevchenko writes:
->So, everything that depends on it from user space will be broken.
+Reverse Xmas tree. Are you going ShanShanZhang? I haven't looked through
+the other comments if there is anything else=E2=80=A6
 
-Hmm? The renaming in general comes from 0d97bae9abbe ("netconsole: register
-one console per target") and not from this series. Or are you referring to
-something else?
-
-The commit message for that series already says that console=netcon0 no
-longer refers to netconsole and shows the new /proc/consoles output.
-
-Or did I miss your point?
-
-Thanks!
-
-Chris
+Sebastian
