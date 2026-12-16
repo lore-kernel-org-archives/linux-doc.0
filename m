@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443549;
-	b=N4SwX9ZHUIE3WFStTviEsXWEuR21HfSrduXUxCaYeyL28sFswgnx5OJk7tURnTpmEyAK
-	 LpsUz58bFy18IBIBpNGtdEJjqiDorNV885f7W2KYZKh57+pDNnLBoy+FPGJos44lV/IY5
-	 TwTqshR++6bVqr2hHAEd1GXm1tFQefpM4R3KoEFWmP5jtFaxDNdQEZxLrFBHvp6S78QzN
-	 cZNPmeevDTwSBY8JPlwg+PhdZtHzeZBVh3xDi5Frt4yfNX78ICnYOJOYCVZBro1iT7nQ5
-	 bSQOPxwVd933XhnoTuw6oqREz3sLMPJ5zS5oGnCRj8AHBe9tgcbytw6yrwS2U75NixA==
+	t=1797443554;
+	b=yKS7Cb3LE3JMAlakqCuO/X9pfhqdHWCNPBK4t5CNfsZlTBSJ70jxyYyisq8VRTCtBWH4
+	 THfwmSRBR4jsDo7+wqrNBfAljQrJVgn03BSZrOuboq0SSbmD17ylLwnPpVqvA0yuCEaA6
+	 9zar79NYpZWcVXmaNzmwuJTEDTYYngUOhu12cTcOuRzYN8qHCANpB3CvCbxfQCFju8oJt
+	 ChZeGi3L9dO90h2Z9bMsLjotFUIF9PM6pyI4GsMfHjgmDrInjeKiP+IhV3sp8YSJgIxMO
+	 QzliIV0E0OGKaoweZArcwb7bFpRhJHxlIdXe/A7Kdb1h4VsNAIKYTEO30KWgfjQRH7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443554;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=jcww8lAsZ31ZAGwt1F8S7/fTQYzavawmdnU9AQE6zPY=;
-	b=PSY/nX9l8Sg5Q3SQs5MqeLyvaWEvSofPaHx5wj2n8RLTyJ/mKAx8cdLil6raWmD75rBs
-	 PBipBWsAacywIb3rGj8oOXbb5/LigAVqRbwxkhEVxFPUeK4fBdp88VnNHUZdlZnL9GUzE
-	 VOuv8SM0x20CMEozidrwtkR/yFCyKW6MxCu3krcsGZL+8Gy+uOqT8RuzWmcEa6uSfQC1/
-	 SXBOoUU6IWW2D3RAaFbqGtcR0S3TEBVFu/HLPUztAZgSMemaR8vY3ya01DMsLBynYQZ0C
-	 +mLH+CHP4a7NAyG4Vp95HfbxEHQaRpinAcRSSZSJuvub6HjCCmSyFaDVnkUEJis2K4Q==
+	bh=3DIHN1+E5SwMhBEBCHmK8fxNgfO7Lu92nTEHQjdggw8=;
+	b=4jR/wqHfsrhz7YlZJSm0++IFpparBdDySkNCNOOJQMk8Adfsp1Ht6V2JTjwGj9pKIFw7
+	 ogm+Wdf/8DGkEHb0QbPN+aBo8aws4Qk3jl8F5q0Pa/R8OGU0qolSJwmj9fLRqxeQ+Qci5
+	 KxM2eR3et7eD695Vj3N9mdvjHkeZFtIxlUe0Z1Z173Y+uigxZi1cKDUI8xrnO0C7Wn7sq
+	 0Nffi9axzouGYIu2JkTSu45SJAvzQgVk/S9xJzn0mL7Mun48r3AG8Dy1zLfcC9lqDHTsa
+	 WtxNYCJcKpm2WLASQLffMULSDIpOE5pHn7yoclfLzARQRIel758KnM2pet0y41TA5Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqIsPOOG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RQDTH/MO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5343A606A327
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 17:52:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC71B606A690
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 17:52:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqIsPOOG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DAF1F01565;
-	Wed, 16 Dec 2026 17:52:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQDTH/MO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D83C21F00936;
+	Wed, 16 Dec 2026 17:52:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443548;
-	bh=jcww8lAsZ31ZAGwt1F8S7/fTQYzavawmdnU9AQE6zPY=;
+	s=k20260515; t=1797443554;
+	bh=3DIHN1+E5SwMhBEBCHmK8fxNgfO7Lu92nTEHQjdggw8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=UqIsPOOGVIuJk41ScB4Czdy6nCgZ6W1EYs/UuE9hXSkonEyVDfb74bLbO01piR7va
-	 2vKbegeWDQK6VAwQZnLqaRSH+3QPes33NpiOMTCyWaJghc42weEphwKshLwfJ0e6Xe
-	 igBRmnguZhNiFFsP9jaDgPe/ZoFf1pIEbHDFM42hwMugHBR0jUSihyFRPbfMyJ1VkY
-	 g/gi247Qzlcjw8M/EYKYrD/fibBhNyxVEmBMHJDzdszZILVb/BeUMhYRHdw5kg0Bxz
-	 zypiWdLGNDenVbBKz9Sc/UwRvWiTDemHqjCf1qONiw/sT8xfKhUTm9ildakh1Mxcnf
-	 n4X0wBPPOuZnw==
+	b=RQDTH/MOyeUZdxof9CveAPSaR1r/fz9cDe3EzJCuKohzb4qRxIhvL7ccUVq25B5KB
+	 zxLnGMnCgZqZCVdfdOp/8JekJvvIzxSLUV0x4w8UN4/7JJhpRDXg28TJVjZOLy5aql
+	 zAZocjYwC3Rs5M/G5jqdKA449HzWqGqf2vecyAM0W5NTb1KOrf8BoyecP2wdPZdqXs
+	 kMTG+ftojmmzX0g/sH2+1xLfNRsnndz1Nq5T0AnxpO/+6vEsXohm3LWM6utWpvSJ9P
+	 tijZWrmLshSGabuTPVQVXv0vo+NfA91NTFXRmYJsQcbccSz2JSr8jOsuEwaZzECGFV
+	 /zo2n3xSHOAhA==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Wed, 16 Dec 2026 17:52:04 +0000
-Subject: [PATCH v2 2/4] mm/mlock: don't mlock ZONE_DEVICE folios
+Date: Wed, 16 Dec 2026 17:52:05 +0000
+Subject: [PATCH v2 3/4] mm/madvise: don't hold zapped pages over a uffd
+ wait
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-some-more-ai-fixes-v2-2-547e9a8dd805@kernel.org>
+Message-Id: <20261216-some-more-ai-fixes-v2-3-547e9a8dd805@kernel.org>
 References: <20261216-some-more-ai-fixes-v2-0-547e9a8dd805@kernel.org>
 In-Reply-To: <20261216-some-more-ai-fixes-v2-0-547e9a8dd805@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -75,65 +76,45 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
  "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2040; i=ljs@kernel.org;
- h=from:subject:message-id; bh=AsMbZMkXpljEZLCrzBdpUC74ivLoFqZbdIajmmWdGCA=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKVzp/8V+LDk7DZSvKGQMQci2iv+u6A/atk0tKiVx5m/
- ROnW/6oo5SFQYyLQVZMkeX5F/H9QSJh8zov+LvBzGFlAhnCwMUpABNZ+Izhf55UjgnfSnMPgdP5
- MYfV7p4Iu3ro0LfnZ55eNbBbev3MfzeG/2lWXK58YkGLbN0yYpkWtK3fsnFyj/T+P7P33jS6qzy
- vmQ8A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1237; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=b7kjpi7t8Th2wLPSNJtv1SV8VoalLhudDyVharliabs=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKVzp+8bPn8TdH2JpN/Ox4E1sT/fTwpO7Bh52q+Os9K+
+ bdb11uu7yhlYRDjYpAVU2R5/kV8f5BI2LzOC/5uMHNYmUCGMHBxCsBEWt8xMjznFV0oXW96RiQh
+ 4fAuB79ueYHtOVqsCRuPv5zx8ojl0v2MDN/CJ2y9Wplhk/ezT3aHpa/Fx8+X4iOe7p3WO+FSnq6
+ 9CS8A
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-From: Chris Mason <mason@kernel.org>
+madvise() opens one mmu_gather for the whole call, so pages zapped from
+earlier VMAs can still be batched in it when MADV_DONTNEED or MADV_FREE
+reaches a VMA whose userfaultfd has UFFD_FEATURE_EVENT_REMOVE set.
 
-mlock_pte_range() skips device-private entries and ZONE_DEVICE folios
-for both mlock() and munlock(), but mlock_vma_folio() only checks
-VMA_LOCKED_BIT.
+userfaultfd_remove() then drops the mmap lock and sleeps until the
+monitor reads the event, and until then those pages are not freed.
 
-So when a folio in an mlocked VMA is migrated to device memory,
-remove_migration_pte() mlocks the device folio via rmap and nothing ever
-munlocks it, leaving NR_MLOCK too high.
+Flush the gather before calling userfaultfd_remove() on a uffd-armed VMA.
 
-Fix this by skipping ZONE_DEVICE folios in mlock_vma_folio() too.
-
-Do the same in munlock_vma_folio(), which otherwise takes a reference on
-a device folio to queue it on the per-CPU mlock batch, so it is not freed
-until that batch is drained.
-
-Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-Fixes: 3218f8712d6b ("mm: handling Non-LRU pages returned by vm_normal_pages")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ ljs: drop documentation change, trim commit message, skip munlock too ]
+Fixes: 43c4cfde7e37 ("mm/madvise: batch tlb flushes for MADV_DONTNEED[_LOCKED]")
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
 ---
- mm/internal.h | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ mm/madvise.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 7f360bb2b6ab..49eda779439a 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1008,7 +1008,8 @@ void mlock_folio(struct folio *folio);
- static inline void mlock_vma_folio(struct folio *folio,
- 				struct vm_area_struct *vma)
- {
--	if (vma_test(vma, VMA_LOCKED_BIT))
-+	/* As with mlock_pte_range(), ZONE_DEVICE folios are never mlocked. */
-+	if (vma_test(vma, VMA_LOCKED_BIT) && !folio_is_zone_device(folio))
- 		mlock_folio(folio);
- }
+diff --git a/mm/madvise.c b/mm/madvise.c
+index ebb4ce7daf6c..d59d1ef7581c 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -929,6 +929,10 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+ 	if (range->start == range->end)
+ 		return 0;
  
-@@ -1030,7 +1031,8 @@ static inline void munlock_vma_folio(struct folio *folio,
- 	 * mlock_vma_pages_range(). An unmap racing with the walk must still
- 	 * munlock folios the walk has already counted.
- 	 */
--	if (unlikely(vma_test_any_mask(vma, VMA_LOCKED_MASK)))
-+	if (unlikely(vma_test_any_mask(vma, VMA_LOCKED_MASK)) &&
-+	    !folio_is_zone_device(folio))
- 		munlock_folio(folio);
- }
++	/* Don't hold on to zapped pages while waiting on the uffd monitor. */
++	if (userfaultfd_armed(madv_behavior->vma))
++		tlb_flush_mmu(madv_behavior->tlb);
++
+ 	if (!userfaultfd_remove(madv_behavior->vma, range->start, range->end)) {
+ 		struct vm_area_struct *vma;
  
 
 -- 
