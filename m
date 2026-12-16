@@ -1,76 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463836;
-	b=re1hDT2KFjHF7EEqKSJJyiKWiX0V0sTcdb/R5yZGFaBrldu4yecKGHCDOip/svjz+hnv
-	 rPdE9Xn49/Bcb748p0RSdgI3WXukFopGJtEe5yvrfNxHkoikeaAYirqZnjREnnlIxrnS2
-	 5qItkyrCcNkor1mqPEoZZBPP0MM3T+eOjAnee0qD8p85JpVoqe1jy1QAC9rQMQYlmKgQR
-	 /AcNDD8Cz1EdsRvOxE8BrzXY3e0HNNlhc4n3zn/4Ff+ymEK63a4XQtO2lkH19GXV1QOWU
-	 TIB48odI54m1JiyLrqqYqxC9r696zH5uLGaISVaTptqsoPMW00A0cOrfcVcclkQtm3g==
+	t=1797464954;
+	b=GUXAvAmJYAI10PhVFY07GCD+bqG/Zr43Kh/NO5OZmkECN5bRCF4Pxctzwi1RleTGS+tI
+	 yLa+lNsZ65UoDno2PWKLt/qkgEMWADiQfrFzPaYjO4Y6plywsahm5zP6v2e1CWOnUQd71
+	 +lV40CpALFVFB281FtoxEr33KFwT0hp5TMBRfYNND94XdEkv4iOicCBKC/JF8vJ5AR8N8
+	 U+JWKvMTRmXWCxrOmVJJ7svs7/Z7HmsmnvLSD/IbhKuAl2cqDZ8QeJb477BMkQD/F3VGr
+	 REwyaqTESDsS1tZNhIOBNCNpqW5R9SntrxL2bamO0fCUV4Ede/g7wXc8lcAccriGxMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463836;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kmrqnzvrGy1kkYWHvmrEndNSe5EwbVpn7tj0Are7IDg=;
-	b=hebCSrGFl2XNtHGatIB2ARfrskLkcWQEJv6ggQzCX+iTNCdAX2XH0KsI0uaUdTPnO7HD
-	 fYlxULXGItqOIB08O0I5+86I0Gy6jI6spS2eOJDnmZGKarEDsyQpm5AlMQW8Q2DXjHqQA
-	 oob8Eme8hGawx3iHbgWl+Wgt1dB2VLJ1rQaP0TRD7JzHugFvZRb8zxSNOA1urNQo1RoHF
-	 SEDNvthtZnbBxs5ZHhSOfloFFoQQkP7DILmimGzEK7k6FCvvA9xwQ80nAcfW3avOzImGf
-	 N7y5MKUSttVmidSpMRh/sMEyep0IsJqHR5M1xRI3hJ45tKU2+DaUvrPk/x6k2iy708g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464954;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=bu391wIf6yDBjg0Ms0bRMcW7PYcxAyAQpM3jHRMcihE=;
+	b=SNJb1G+anzDDGnuWKnxfIWy/SbLhZ/PZSe/EByhJhbjNNxkiD2Su+RJPCVOeqiVWkuoF
+	 doxPcjPG9kZO2jrr5xzyzt+i4ELPUif3+8lzsDnppg6Sv0yFZSZF41nw0y9EUoNn6jhiC
+	 jWmuLgIseAlTD187W5/R9PW6TfiPEL1lb3ytKgzT1v7xxRgDWUh0Ic4FZvsrUF1KSN+sl
+	 Fre4W13am5CfV2bSceAVNUgneDARllfSlCMmWT6MAN/ILMxT0mYkORHt51oMpuIxeQWQM
+	 iGQWCoR3X3mlXPsbh8Ss+p2qg0JIreL8oh+KrXMgdMgd1uBaLu/ZwMwdXCpx90OZ+iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjxsWHrG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4vYD1d9;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 22B96606A329;
-	Wed, 16 Dec 2026 23:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB6A606A321;
+	Wed, 16 Dec 2026 23:49:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB6A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjxsWHrG
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3C7991F01565;
-	Wed, 16 Dec 2026 23:30:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797463835;
-	bh=kmrqnzvrGy1kkYWHvmrEndNSe5EwbVpn7tj0Are7IDg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JjxsWHrG/bSmI1W3yrPco1H7NJ5SFpKnSwcGCTiuolsm9KIA1XHv/S5HvkvgvFTp4
-	 zUBR2kOUMvwPyYBtYzxi+g+5oxoCalXx5ODfwuwGTULo7Fk5l4tfJCGGTdQj0sVyrt
-	 ASTJiDu5bRP6miqnxZr0YgQBZ2CDn6J7MS7WZq4pmvDEuuN190/e4qwOoBOu4ttF+o
-	 IfYW1cmu19vGB76ypPrnAsI92gkFTX3I33jTNVHUwhWmSvIJXG4SC+z/D+p1wxyinO
-	 pKvNLQA8F4O8fk5tdE3CDpLTpGcP32otRZk9IdEwXL0IAIGPiAU27O5FrBydxOWYlP
-	 ij4WwV/iSt2TA==
-Date: Thu, 17 Dec 2026 01:30:32 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v3 00/37] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <ayMfGN4s01V-kPKT@kernel.org>
-References: <20261216210111.2704474-1-jarkko@kernel.org>
- <ayMH1ijKU4wlibYo@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4vYD1d9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=bu391wIf6yDBjg0Ms0bRMcW7PYcxAyAQpM3jHRMcihE=; b=H4vYD1d9VntK+Pcsbk3RfGpq1I
+	pSnCQS59qUQq6A63WzZcefJ6vAYg0MdDhPuDPnHah9U/2lA1x2jPAYZZjhyWh3sinMcAeqTSS0ZYL
+	UVZo3Z8rP/kr08Xabv5C6b1lw1zXh7H4LEZZoLqubmXqtfVxLKCvR99h+1N1TAhqh6boJmwdbUtNT
+	TNYfNFRKSxLewSa/XNmq8zCq7ZpKl48787z3ssi6sGTyPHMo0pCO5kmhUu8oPlcPKeu3ZfSGUZ8A1
+	WctcEvMBhEuhEi0dicJwiYqtkR//Fqn4ewovVn/OySdM320AhU3xaPJB8xj3zOzMFtKOSCxWRR2vt
+	LWNg7aOw==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdyjK-0000000FLdd-1O3u;
+	Wed, 16 Dec 2026 23:48:18 +0000
+Message-ID: <5f040aff-41e0-41e0-a763-b30098cdea75@infradead.org>
+Date: Wed, 16 Dec 2026 15:48:17 -0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -80,25 +58,62 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayMH1ijKU4wlibYo@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/7] tools/thermal: Add interactive acerhdf hardware test
+To: Peter Kaestle <peter@piie.net>, hansg@kernel.org,
+ ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org, rafael@kernel.org,
+ daniel.lezcano@kernel.org, rui.zhang@intel.com, lukasz.luba@arm.com,
+ linux-pm@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ linux-doc@vger.kernel.org
+References: <20261216222238.58175-1-peter@piie.net>
+ <20261216222238.58175-7-peter@piie.net>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261216222238.58175-7-peter@piie.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 11:51:22PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 16, 2026 at 11:00:34PM +0200, Jarkko Sakkinen wrote:
-> > [4] tpm2-library and tpm2sh
-> >     https://github.com/jarkkojs/tpm2-library
->  
-> 1. Corrected Git: https://github.com/puavo-org/tpm2-library
-> 2. tpm2sh: https://crates.io/crates/tpm2sh
-> 3. AppImages for tpm2sh (x86, arm64): https://github.com/puavo-org/tpm2-library/releases/tag/1.4.6
 
-I'll drop tpm2sh 1.2.7 compatibility hack, and the next version
-will have only single order. I forgot to remove it. I needed
-that for internal needs.
 
-I'll spin off because of this v4, so that we can discuss about
-non-ambiguous spec target (and possibly Sashiko issue free but
-that is not relevant as issues were minor).
+On 12/16/26 2:22 PM, Peter Kaestle wrote:
+> Exercise acerhdf fan thresholds, mode switching, and suspend and resume
+> on an Acer Aspire One AOA110. Log thermal readings and cooling states
+> and prompt the operator to report whether the fan is audible.
+> 
+> Document how to run the test with a matching kernel and module.
+> 
+> Assisted-by: Codex (gpt-6.2-sol)
+> Signed-off-by: Peter Kaestle <peter@piie.net>
+> ---
+>  Documentation/admin-guide/thermal/acerhdf.rst |  93 +++
+>  Documentation/admin-guide/thermal/index.rst   |   1 +
+>  MAINTAINERS                                   |   2 +
+>  tools/thermal/acerhdf/aoa110-test.sh          | 633 ++++++++++++++++++
+>  4 files changed, 729 insertions(+)
+>  create mode 100644 Documentation/admin-guide/thermal/acerhdf.rst
+>  create mode 100755 tools/thermal/acerhdf/aoa110-test.sh
+> 
+> diff --git a/Documentation/admin-guide/thermal/acerhdf.rst b/Documentation/admin-guide/thermal/acerhdf.rst
+> new file mode 100644
+> index 000000000000..d9041317c99e
+> --- /dev/null
+> +++ b/Documentation/admin-guide/thermal/acerhdf.rst
+> @@ -0,0 +1,93 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +Acer Aspire One fan control
+> +==========================
 
-Br, Jarkko
+docs build warning:
+
+Documentation/admin-guide/thermal/acerhdf.rst:4: WARNING: Title underline too short.
+
+Acer Aspire One fan control
+========================== [docutils]
+
+
+
+-- 
+~Randy
+
