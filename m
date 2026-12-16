@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452928;
-	b=NtI/dEc5R+dNyoeWbjLiADko289cVbXOTIRVuT839sjxkKmJApbaHlZnRZTec5BnUISs
-	 82FL45yKDktrQiWJbAsCvHiPH3VQ15CKPXM4RsSO4z5laSMVsx2E6+AUmczUJ8Rx4lZ2/
-	 Dwk+JJaL+mB1avgaiEQK0qcczqnBemftzjbmpQrULuymY75VkswT7yztRCMtPwRPGRhES
-	 1mxbgMa7wPSACKOpKEfnn+iJonBl9CJuQcci4vKbLRSQV9eHROdld1iCKdRvZ1UcYT5h5
-	 +SNdHa7gHZzQ3terMu5MD0Rwt59cSEh3SL1viShdPTO69aUhYK4TFQ+pRZZUtQarJhw==
+	t=1797452951;
+	b=vZ3q+g7ntZ5ELs3TjTeaz+6ilWW1Hq6V0AX44sBC1kNz9GUv/r2d6OhmBYJft1QPQDbd
+	 J5wk4A3WUGH3KYltY2P9UCPqqXaEfc+AboWBw6GRE4kAHSgR5YJ3osG3tHjJD2YTnDMxD
+	 1m3zrcqwpdI4etvvWLp88l3sa4jJznaz48rtxaFE6bMnz8XHvHFiXwmDSZ8RpE3Mo3zJf
+	 FOxMz1sgx5KW5Ipwv1NfiIwqMwq7G7iaXpTyiaMEFd0Ewom0czbMvGCavImGfvOJAmTLl
+	 YXry98kD7VYuLtF9ACXg36cpnGXs+Dpz2tnwhnxUXY492B3n6dt6L9g+uRsz5IFqBqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452951;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=2na43K2+4BwLyzFFXQtAf4T5IC+r64mx978I9YvJtgM=;
-	b=JGRvy7n+/2zBnXbYI78GUfvNTyA3zVckjf10IH0g+ITbkOxyP0H5G7ZqAbUDumyEmDoW
-	 3UVe8++mRdtYAIJd7+BvjIqhCiUpv/xRHHhJf8oQh63Vtm64xPQioCVOFKDzVJPUvm/SL
-	 AmRG9P8EVXPsXavChf7Vzul315kcJ2RY5aD9+6ECpxcH0pWcSTaxR4PcWDgN7R76p3VbY
-	 QznruMPDDxYwXONJPMMZsE0/mviXE0Rdljs41sS0f1ihsMPo7pHM9WcSd90yYcA0E2LHI
-	 9OvAkFPOMZOIkfcjY8sS5u+yA8V5MH45jaZW8YyrZzBkgduNp0NA3y+0C0aD4Z6uDnw==
+	bh=SuPs1UKB0zArcoDlvn8vF+IUjq93HAIM7XGehjwYsZ8=;
+	b=01EUH8nijBpvSyIG49Qom8xSSyTx5KT6/3NNj2l6p+zERU+VPyziowyt7JAL/NxcjMG/
+	 ZGDsnaTuGNvkgdbdo8WYgdWYjmTo1XMUwRmfdcp32dw+HR970H7Cg4SkkS9FSHPtEqtIU
+	 OMs0q2+qWfCaNYUP6TMYHRc6WUcjApiKhBLrMJbWuCOwNgLMVy3NTd4s4UFiD0TVsJ4xD
+	 2ZTq+iIQOoqhLAH/SV/mBzoeVDeziZfH1011vGjf6SDEWs/9hcewpCgTNSXR0MfHtc8RJ
+	 qJADOy26xld2LSZ5pN23fpvk6qSskNBTzr0fRI9MgxcLd4aT6QOq1Xdm400n7/3L9+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0sOILp6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJWmIOoU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E68A606A33B
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 20:28:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D359E606A33E
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 20:29:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0sOILp6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E0CD1F00936;
-	Wed, 16 Dec 2026 20:28:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJWmIOoU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00CAB1F00936;
+	Wed, 16 Dec 2026 20:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797452928;
-	bh=2na43K2+4BwLyzFFXQtAf4T5IC+r64mx978I9YvJtgM=;
+	s=k20260515; t=1797452951;
+	bh=SuPs1UKB0zArcoDlvn8vF+IUjq93HAIM7XGehjwYsZ8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=j0sOILp6l2Ky0rixMXy0U7J6j/nBdU5w3RKIk/whmdQy9vlCoXuRTx8ktH5/ofKML
-	 A3KBMasDoQXicylOQ+e5zwuWPyiGNoV8iHWHtxfVlcB2EmqILcCfreHK91EEOCYFwo
-	 1Q0DAV2s4ntSIKDLREx//ipzqXTlV+nphE4EBAjKJHauAiqLoOY8tCZqkD8Fmze4a6
-	 RiUKbqTIcdPohgqFpYIp6jNZwQqNLrSBnlkheGKSdy4QnoZSBDVeC6IgbR9g59tnSL
-	 GAYCjiaSjbTH29lqpst5LlLgsGeGVcoUXNov0+ZxMOz+vQ5AaH+9qESKfrY7N8blso
-	 C19z32JU6+Sdw==
-Message-ID: <a1deb222-c0bd-4b20-8e26-92994c249744@kernel.org>
-Date: Wed, 16 Dec 2026 21:28:38 +0100
+	b=NJWmIOoUHLlAa3nEsUBC6QNDX+NvX/FhW8fX6z0uhhrT9HujqpcqPX10h9VLy8lYs
+	 yW3b5gCZxE1y4l1EnAkhL71Kxr7J1QuEzxnXWHgghjh/HPdfTvFCPIEm4VLN9BsHs1
+	 KmE4tRpsgpPG44KH+QPNvxzGzQVHoJBQrG3S+nC0aErTQ5d+CUEl2qun5iFVSOxtzb
+	 3G1IhZrtiB1cn18lnRzcpsRriW0cTkE0YjVXGmLC38XZXM8iy2TY4MJu5hWoKQGAbq
+	 5j05Zujo8gWHw+cjJs0vY6aoIN5T85MdZL2FlLhJILLrDl56ahyEK++6Vi5+A1FoWG
+	 eNPRKhCFBtzEQ==
+Message-ID: <9ef75f7f-f0ad-470d-b787-ebc70f880087@kernel.org>
+Date: Wed, 16 Dec 2026 21:29:00 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] mm/madvise: don't hold zapped pages over a uffd
- wait
+Subject: Re: [PATCH v2 4/4] mm/madvise: stop MADV_GUARD_INSTALL on a fatal
+ signal
 To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
@@ -70,7 +70,7 @@ To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
  Josef Bacik <josef@toxicpanda.com>
 Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org
 References: <20261216-some-more-ai-fixes-v2-0-547e9a8dd805@kernel.org>
- <20261216-some-more-ai-fixes-v2-3-547e9a8dd805@kernel.org>
+ <20261216-some-more-ai-fixes-v2-4-547e9a8dd805@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -117,22 +117,23 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261216-some-more-ai-fixes-v2-3-547e9a8dd805@kernel.org>
+In-Reply-To: <20261216-some-more-ai-fixes-v2-4-547e9a8dd805@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/16/26 18:52, Lorenzo Stoakes (ARM) wrote:
-> madvise() opens one mmu_gather for the whole call, so pages zapped from
-> earlier VMAs can still be batched in it when MADV_DONTNEED or MADV_FREE
-> reaches a VMA whose userfaultfd has UFFD_FEATURE_EVENT_REMOVE set.
+> From: Chris Mason <mason@kernel.org>
 > 
-> userfaultfd_remove() then drops the mmap lock and sleeps until the
-> monitor reads the event, and until then those pages are not freed.
+> madvise_guard_install() walks its whole range in one go, allocating a
+> PTE table for every empty PMD entry, and nothing in the walk checks for
+> a signal. A killed task therefore populates page tables for the entire
+> range before it can exit.
 > 
-> Flush the gather before calling userfaultfd_remove() on a uffd-armed VMA.
+> Bail out of the walk at each PMD entry if a fatal signal is pending.
 > 
-> Fixes: 43c4cfde7e37 ("mm/madvise: batch tlb flushes for MADV_DONTNEED[_LOCKED]")
-> Reported-by: Chris Mason <mason@kernel.org>
+> Fixes: 662df3e5c376 ("mm: madvise: implement lightweight guard page mechanism")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ ljs: trim commit message ]
 > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 > ---
 
