@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432259;
-	b=JDi5ffoEN363cBhOEiRBKu2ql/BiWTe4V39AMP4qjuk8V7rvmiR90blKhbXBdOCD/ie7
-	 Z/cgqHE5uLzoQN3UpQTaFkTvZ8OwsMhfF1YjbbTdH79TC7reAn14A1sbYgL4mJIDxoif2
-	 Tk1ExHvQq5EIN4Zgk31L3JNX8r+58yu0pfzARTGEJ0EckpSnyb0TO3/dnJFcNJMAqFXqL
-	 5FR0h7R7PRQE6hiMqKZpFq8Vf1kK3Eqc9tiIiGpmCWpokTziavNlF6AtgiLIBTI1++ERZ
-	 t83nZQPgE3brbXDtlA0oaUmjFye7gc9ptWH0Z8Wm75yNoqONg6Qfv+Ul/EiVBRKN5pw==
+	t=1797432263;
+	b=uMRFLNxMsW/cFvlDB9NeGeew6f13OALaQwhANvgGxEDbzX2NpAxkpu2hfECGbD9TD2xM
+	 ZpcsFlTTPdkymBzTJmkpGWEIHQuxIMoy17BCJ/VBt1i1CvzoEzRJA4ExWvwasZu9d7K79
+	 cDxtiYPUbPr33m9sUBlRqnGEXd3rilJx09O0yYscWMCSRiC8borZRH7K4Bi9iP7FxCKie
+	 66MFrdOlTpFnu20W5/UHTPFWvVZa/kS46AqUCqfk9lolEFOOxatRCmCy6Jmu7Ex41hspc
+	 MWF9mTKachceoIxuwbEMoCZSynAJsF3BjPCTHyH8KAOb2a5KEtfMNvKOczrFDlIV5Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432259;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432263;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=+zGkBCWFE8IiL7gRRLPdan4q47WEelLSah1+jWZjFK0=;
-	b=nlqv6FQwLxShc+V+IQ5lOv0Bmq1JwS0ggGm/xxxpABBJET7QmHsJZcgQXPzFWcvCxYoj
-	 sWOjUdr//RzXjeWiZZbU/hfeN2b7mdHZ9eJRmZGVB0eRFMWQV4YwPznItbqDiZfUy9dI9
-	 K1HsHnCc4oL13mI5BRrZZ6rmX/a+BhH843jIBIW1MINYvUru5zdU+rGpA0m6/ZdO6PzYk
-	 gX1HH4XDnHu2flxamzG0RrdqvELgEmKBgYC4ILjI1B/a5cib0uXuDWWRaknt/IJaUrOrb
-	 dRErHPvBcJuTJr8etAUP0OlFcVlS+Tb+CCOM/jlS2x2lVl56CMyqh5HPJYRP/xp8bXQ==
+	bh=GequTBL475swTZfegKxvuxRN+tuGKeo6Rt0tKfAm0uc=;
+	b=rbu+BvlPaNGFRbTK+LF1XryHuLSqbn74pspxQ8ggfdvvxmW+zbBIaTwTKNZjlmDEOs5E
+	 rzY1a2dky/IRo3mffJywOKksVYjAtCwShS9iLRTG8bulbYnejYc0eBHrYPIhbYtGlEDQ7
+	 cFDAi23DlUULClXYORGADaECcpAj49+u9195LBFCnwP/aMGI5CNq/rFSEGdGML+Z2jf8F
+	 EUlzGzhFdWFzuJXT3AJYpdmBQqydIdBWx0XmfFIXNYwfEHIHbLk+BZnVUJy59yMdl5o9D
+	 aJ38itJG3Hq8mFH0dGdWfR3XUfAUOPNWll2fKhZPLrgrQvj36mkIqHiRDnrUFWkJF0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f9LQempp;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WjgD3Hto;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658C8606A320
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 14:44:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658C8606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606DF606A31D
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 14:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606DF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f9LQempp
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WjgD3Hto
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797432258;
+	s=mimecast20190719; t=1797432261;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=+zGkBCWFE8IiL7gRRLPdan4q47WEelLSah1+jWZjFK0=;
-	b=f9LQemppy2D3b3sCwENfVrSrDTS1sewPtVJ3yLV0T1up9AyM1lFFNkDmOcvmyUJr4Xhiy7
-	OLpxG3DrXm2vbg9AtYxHCifubHmH4tTrXbbIC6r8hkXTgZL17rhnGkEdmVxfR6OnBFVhd4
-	SBss1qAdjHRINoMloV9S7UeXv6dWUR0=
+	bh=GequTBL475swTZfegKxvuxRN+tuGKeo6Rt0tKfAm0uc=;
+	b=WjgD3HtoP1+tFCvlGkuifGWz0+0SJ6I00t9s8TAVsIX4eVjvn1iKA9LjZgqW8Be8hiKqZX
+	ew/n8zlIm3A1NjoqBnYOJHlM4mwUgMpI5UK0xnS3U3usdbUXgRopRw4CE1CZaxQgtEImsp
+	KRn3MfasAJMP1X7oVfwsKFHxycFOzdQ=
 Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-212-8Tffs3B8OuyakV2VjdVARQ-1; Wed,
- 16 Dec 2026 14:44:13 +0000
-X-MC-Unique: 8Tffs3B8OuyakV2VjdVARQ-1
-X-Mimecast-MFC-AGG-ID: 8Tffs3B8OuyakV2VjdVARQ_1797432251
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-336-5ailRET4MFiDpvqUrYRQmQ-1; Wed,
+ 16 Dec 2026 14:44:16 +0000
+X-MC-Unique: 5ailRET4MFiDpvqUrYRQmQ-1
+X-Mimecast-MFC-AGG-ID: 5ailRET4MFiDpvqUrYRQmQ_1797432255
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A48CA1800476;
-	Wed, 16 Dec 2026 14:44:11 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id EB165180044F;
+	Wed, 16 Dec 2026 14:44:14 +0000 (UTC)
 Received: from tglozar-thinkpadt14gen5.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3644C18004F8;
-	Wed, 16 Dec 2026 14:44:07 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0CA6A180047A;
+	Wed, 16 Dec 2026 14:44:11 +0000 (UTC)
 From: Tomas Glozar <tglozar@redhat.com>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Tomas Glozar <tglozar@redhat.com>,
@@ -73,9 +73,9 @@ Cc: Shuah Khan <skhan@linuxfoundation.org>,
 	Wander Lairson Costa <wander@redhat.com>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-doc@vger.kernel.org
-Subject: [PATCH 3/4] Documentation/rtla: Move example section before options
-Date: Wed, 16 Dec 2026 15:41:38 +0100
-Message-ID: <20261216144139.352716-4-tglozar@redhat.com>
+Subject: [PATCH 4/4] Documentation/rtla: Standardize and update timerlat examples
+Date: Wed, 16 Dec 2026 15:41:39 +0100
+Message-ID: <20261216144139.352716-5-tglozar@redhat.com>
 In-Reply-To: <20261216144139.352716-1-tglozar@redhat.com>
 References: <20261216144139.352716-1-tglozar@redhat.com>
 X-Mailing-List: linux-doc@vger.kernel.org
@@ -90,228 +90,50 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Because the OPTIONS sections are very long, the EXAMPLE sections of rtla
-man pages are pushed towards the end of the document.
+The examples in rtla-timerlat-top(1) and rtla-timerlat-hist(1) use
+shortened versions of commands: "timerlat" in place of "rtla timerlat
+top", and "timerlat hist" in place of "rtla timerlat hist".
 
-The example is more illustrative of the general operation of the mode
-and the output the user can expect. Also, it is much more useful as the
-first thing a new user sees than the exhaustive list of options.
+Use the full commands to reflect the corresponding manpages of osnoise
+tools, which do not use shortcuts, and to be less confusing for new
+users.
 
-Move examples before options to make the manpages more readable.
+Also, add -k to the command line, as the output reflects kernel mode,
+and user mode has been the default since commit fb9e90a67ee9
+("rtla/timerlat: Make user-space threads the default").
 
 Signed-off-by: Tomas Glozar <tglozar@redhat.com>
 ---
- Documentation/tools/rtla/rtla-hwnoise.rst     | 16 ++++-----
- .../tools/rtla/rtla-osnoise-hist.rst          | 16 ++++-----
- Documentation/tools/rtla/rtla-osnoise-top.rst | 24 ++++++-------
- .../tools/rtla/rtla-timerlat-hist.rst         | 22 ++++++------
- .../tools/rtla/rtla-timerlat-top.rst          | 36 +++++++++----------
- 5 files changed, 57 insertions(+), 57 deletions(-)
+ Documentation/tools/rtla/rtla-timerlat-hist.rst | 2 +-
+ Documentation/tools/rtla/rtla-timerlat-top.rst  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/tools/rtla/rtla-hwnoise.rst b/Documentation/tools/rtla/rtla-hwnoise.rst
-index 2e9530e0050bb..4692c116b8f4b 100644
---- a/Documentation/tools/rtla/rtla-hwnoise.rst
-+++ b/Documentation/tools/rtla/rtla-hwnoise.rst
-@@ -32,14 +32,6 @@ The tracer uses dedicated kernel hooks to distinguish kernel-side NMIs from
- hardware noise (for example, non-kernel IRQs, including NMIs and SMIs, or
- stalls).
- 
--OPTIONS
--=======
--.. include:: common_osnoise_options.txt
--
--.. include:: common_top_options.txt
--
--.. include:: common_options.txt
--
- EXAMPLE
- =======
- In the example below, the **rtla hwnoise** tool is set to run on CPUs *1-7*
-@@ -100,6 +92,14 @@ the ideal situation in the same hardware::
-     6 #599       599000000            0   100.00000           0            0           0            0
-     7 #599       599000000            0   100.00000           0            0           0            0
- 
-+OPTIONS
-+=======
-+.. include:: common_osnoise_options.txt
-+
-+.. include:: common_top_options.txt
-+
-+.. include:: common_options.txt
-+
- SEE ALSO
- ========
- 
-diff --git a/Documentation/tools/rtla/rtla-osnoise-hist.rst b/Documentation/tools/rtla/rtla-osnoise-hist.rst
-index 1777afc598d35..4d4a53f4432d8 100644
---- a/Documentation/tools/rtla/rtla-osnoise-hist.rst
-+++ b/Documentation/tools/rtla/rtla-osnoise-hist.rst
-@@ -23,14 +23,6 @@ collection of the tracer output.
- 
- .. include:: common_osnoise_description.txt
- 
--OPTIONS
--=======
--.. include:: common_osnoise_options.txt
--
--.. include:: common_hist_options.txt
--
--.. include:: common_options.txt
--
- EXAMPLE
- =======
- In the example below, *osnoise* tracer threads are set to run with real-time
-@@ -56,6 +48,14 @@ histogram is set to group outputs in buckets of *10us* and *25* entries::
-   avg:          0         0         0         0         0         0         0         0         0         0         0         0
-   max:         30        30        20        20        30        40        40        40        40        50        50        50
- 
-+OPTIONS
-+=======
-+.. include:: common_osnoise_options.txt
-+
-+.. include:: common_hist_options.txt
-+
-+.. include:: common_options.txt
-+
- SEE ALSO
- ========
- **rtla-osnoise**\(1), **rtla-osnoise-top**\(1)
-diff --git a/Documentation/tools/rtla/rtla-osnoise-top.rst b/Documentation/tools/rtla/rtla-osnoise-top.rst
-index b75937aa126b5..45fe7de2e4cd6 100644
---- a/Documentation/tools/rtla/rtla-osnoise-top.rst
-+++ b/Documentation/tools/rtla/rtla-osnoise-top.rst
-@@ -25,18 +25,6 @@ collection of the tracer output.
- 
- .. include:: common_osnoise_description.txt
- 
--OPTIONS
--=======
--.. include:: common_osnoise_options.txt
--
--**--ipi**
--
--	Track sources of IPIs.
--
--.. include:: common_top_options.txt
--
--.. include:: common_options.txt
--
- EXAMPLE
- =======
- In the example below, the **rtla osnoise top** tool is set to run with a
-@@ -54,6 +42,18 @@ a summary of the report at the end of the session::
-     2 #59         53100000       290842    99.45227        6582           39         855            0        53110         1406           12
-     3 #59         53100000       204935    99.61405        6251           33         290            0        53156         1460           12
- 
-+OPTIONS
-+=======
-+.. include:: common_osnoise_options.txt
-+
-+**--ipi**
-+
-+	Track sources of IPIs.
-+
-+.. include:: common_top_options.txt
-+
-+.. include:: common_options.txt
-+
- SEE ALSO
- ========
- 
 diff --git a/Documentation/tools/rtla/rtla-timerlat-hist.rst b/Documentation/tools/rtla/rtla-timerlat-hist.rst
-index 12b723746d680..e51be07287358 100644
+index e51be07287358..6037f16fc3ccf 100644
 --- a/Documentation/tools/rtla/rtla-timerlat-hist.rst
 +++ b/Documentation/tools/rtla/rtla-timerlat-hist.rst
-@@ -22,17 +22,6 @@ occurrence. This tool uses the periodic information, and the
+@@ -31,7 +31,7 @@ hist** will change the priority of the *timerlat* threads to run under
+ *1ms* period is also passed to the *timerlat* tracer. Auto-analysis is disabled
+ to reduce overhead ::
  
- .. include:: common_timerlat_description.txt
- 
--OPTIONS
--=======
--
--.. include:: common_timerlat_options.txt
--
--.. include:: common_hist_options.txt
--
--.. include:: common_options.txt
--
--.. include:: common_timerlat_aa.txt
--
- EXAMPLE
- =======
- In the example below, **rtla timerlat hist** is set to run for *10* minutes,
-@@ -100,6 +89,17 @@ to reduce overhead ::
-   avg:          0         5         0         5         0         4         0         4         0         5
-   max:         16        36        15        58        24        44        21        46        13        50
- 
-+OPTIONS
-+=======
-+
-+.. include:: common_timerlat_options.txt
-+
-+.. include:: common_hist_options.txt
-+
-+.. include:: common_options.txt
-+
-+.. include:: common_timerlat_aa.txt
-+
- SEE ALSO
- ========
- **rtla-timerlat**\(1), **rtla-timerlat-top**\(1)
+-  [root@alien ~]# timerlat hist -d 10m -c 0-4 -P d:100us:1ms -p 1000 --no-aa
++  [root@alien ~]# rtla timerlat hist -k -d 10m -c 0-4 -P d:100us:1ms -p 1000 --no-aa
+   # RTLA timerlat histogram
+   # Time unit is microseconds (us)
+   # Duration:   0 00:10:00
 diff --git a/Documentation/tools/rtla/rtla-timerlat-top.rst b/Documentation/tools/rtla/rtla-timerlat-top.rst
-index 6d20ee6a6261f..d7a330b213d08 100644
+index d7a330b213d08..ca7fc001e919d 100644
 --- a/Documentation/tools/rtla/rtla-timerlat-top.rst
 +++ b/Documentation/tools/rtla/rtla-timerlat-top.rst
-@@ -23,24 +23,6 @@ seen with the option **-T**.
+@@ -30,7 +30,7 @@ In the example below, the timerlat tracer is dispatched in cpus *1-23* in the
+ automatic trace mode, instructing the tracer to stop if a *40 us* latency or
+ higher is found::
  
- .. include:: common_timerlat_description.txt
- 
--OPTIONS
--=======
--
--.. include:: common_timerlat_options.txt
--
--.. include:: common_top_options.txt
--
--.. include:: common_options.txt
--
--.. include:: common_timerlat_aa.txt
--
--**--aa-only** *us*
--
--        Set stop tracing conditions and run without collecting and displaying statistics.
--        Print the auto-analysis if the system hits the stop tracing condition. This option
--        is useful to reduce rtla timerlat CPU, enabling the debug without the overhead of
--        collecting the statistics.
--
- EXAMPLE
- =======
- 
-@@ -123,6 +105,24 @@ threads' priority. That is generally not needed because these threads have
- priority *FIFO:95* by default, which is a common priority used by real-time
- kernel developers to analyze scheduling delays.
- 
-+OPTIONS
-+=======
-+
-+.. include:: common_timerlat_options.txt
-+
-+.. include:: common_top_options.txt
-+
-+.. include:: common_options.txt
-+
-+.. include:: common_timerlat_aa.txt
-+
-+**--aa-only** *us*
-+
-+        Set stop tracing conditions and run without collecting and displaying statistics.
-+        Print the auto-analysis if the system hits the stop tracing condition. This option
-+        is useful to reduce rtla timerlat CPU, enabling the debug without the overhead of
-+        collecting the statistics.
-+
- SEE ALSO
- --------
- **rtla-timerlat**\(1), **rtla-timerlat-hist**\(1)
+-  # timerlat -a 40 -c 1-23 -q
++  # rtla timerlat top -k -a 40 -c 1-23 -q
+                                      Timer Latency
+     0 00:00:12   |          IRQ Timer Latency (us)        |         Thread Timer Latency (us)
+   CPU COUNT      |      cur       min       avg       max |      cur       min       avg       max
 -- 
 2.56.1
 
