@@ -1,66 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438505;
-	b=LhWL8GkEGGMQCiF4m6Kn75QOIC33vIZVnf4AveeWXAmqUglHFlMisUZvFVT3jpdXHChL
-	 irMkur79A3ZbeDu+DUQS6FsQn+NVATg/jpiwCeRI3cPp8kxlBCd08qebsX8jFZpA5U8Y+
-	 ufaoJZIAlPIfpT9MAQI4ZWoEsnbTu+M4OPwQD8Pcliuk4EdabDoubx4dbxelFfrPc2c4P
-	 +hRn0W1CWC9SGVUGaSn4BMUOxETFx3kIL3GDr+9x/pi/1n+kbbtWLaXqes0YIZjU5gin5
-	 O3w7jFQLrP1ZRRuoBCaX8SHNUOz3b1n/0rppg6u2pFiPADuSl2H3ZVQTw/U3Gy7xELg==
+	t=1797438774;
+	b=RGoUX8+SyDOUKXjz9I+QN46OWG2MgUWxMC0tvS8bmOdgD/hjInefmO6YSFr0pzxtfRbm
+	 3gfI2LBoUTDN/CurZE03QW6YVvDUIGB7aKlte1Cmy9KBAI/epD7wQpjK3VZvSFYK44fE1
+	 iYDPQP8rIsLAOTl8RAqX5fao8W3tIDuiWOO8t/pHOhyCgRr6p7JtbI12EowqKwyRJ0827
+	 3F71/WcA0nj+v5z+cdksroQuDE59hmxo0lrK7qLUWuZl1asAYJwf4aDNdDA444BHHUCzn
+	 cpZnQFcrMYkw08pYxU4UX+N3NgKaRQP9oMhjrQSH+fRjwsUG9/6kfQ4ApOAI3IctakA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438505;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+L85WfzDheSuGn38/Ob31FMjPmG9HWNZJ6h5Wh3XM4s=;
-	b=t9BpoYAEbt05lgsfhbK8mEX/DGUzylZXBnvATLLBNn82nbKOenqS3o8wEBsumS0hUF0i
-	 85K69bGypyPCv6IhNj3v06FSHyHQTUVDZ6OpA3Vf5oKFngrNw/lbenQBWxt1KwT028QOC
-	 krcMoUmkK3PKrjYzEg+KtbFrKs+pIAJAv8WEml9Top6E5sT6W6bmIgR1msmnvG1FlRjtR
-	 PMPLVQoRQGW+ww4J78ltgxvK/nv4NaOhNnE2mAI9k0NOrCmVI0ubNtETUdRZko8t2C505
-	 6eKDmwnG2KlfsydmQnxhM720nE+NWYom4s16hOHZ+9Ugf3dBp3s0w9JJRq3QaphUX3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438774;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LS7qzKrcmrJGoKzAR2/xfKf7czAYS8WHKcOHkvCPej4=;
+	b=kkexOVoa7oQ6u8KHpnYk1zLKw9P8lB7uTWo1ypZ6tmZAbN34OzQxPE/xz7S1P1kcBk6V
+	 gpIF3nM9l4jKX1XVtxx8TySRUFFpQLxrwbFQQiUA01jinapMhy6Xhmzp/zXCqg3yWoGSZ
+	 eoKK3n4Dq47nZ1SAYM18s9uP7u7z859Ilx2/sdr3vN48KTf4yy0W9Rzm3/3xWQhqjkJmv
+	 AkHl6XvZatq3DIjAG5YpGkuuLIWE3HRj0Uc9TJbw2rLqAMcoZPHIo2VQTo4vDRh5kQY+T
+	 +qESF0o6EQFYUNLlR9m5h5G/rzlsTiqwprxoaznj97Mn2jSeYpPeUVWTm9X81y0MJQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHVrsqcW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=yI28gkH4;
+	arc=none smtp.remote-ip=109.224.244.24
+Received: from mail-24424.protonmail.ch (mail-24424.protonmail.ch [109.224.244.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7777606A322;
-	Wed, 16 Dec 2026 16:28:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA63606A31D
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 16:32:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FA63606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHVrsqcW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44F91F01562;
-	Wed, 16 Dec 2026 16:28:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438505;
-	bh=+L85WfzDheSuGn38/Ob31FMjPmG9HWNZJ6h5Wh3XM4s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YHVrsqcWXyTVH6CTRR1U01tQ8Q80HFziSeaj5SQEuh2OssnSeRUsSfNdjB8Qa5dLN
-	 RxjXbNDwbU27Yop6fvyo2uRAJB4IpCVAM8iAMcNMiMowLZJ4qt/uE4JK9K2cORX/+j
-	 zn30fm1fgwV0HkgeLOkpshlIdXzpIEAPPNMgvRb6ro4vSplcgM4+wQcju6AlxIIFAq
-	 hwWKP7Pb9yvUpn439wdjfkE3RyznPMKTdSa5Qs6aAY9oPDt6Kzr5+U0frQwVXfgYBm
-	 qcCGZaFRGhMZ+84udIsJEXi85eH5RvU27El+tOZ5qxrf1SZeyuHfVWSv0gHuSn2AfG
-	 tYT46De9BoRfQ==
-Date: Wed, 16 Dec 2026 16:28:17 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
-	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/4] mm: yet further AI fixes
-Message-ID: <ayK77pNp1yj5vukG@gremlin>
-References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
- <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
- <ayJwZ_lXFziZ-a6L@gremlin>
- <91598e01-5d09-4a5b-b279-2146d49c4a50@kernel.org>
- <ayKqwb6grRyYb9O2@gremlin>
- <0faaeae9-8d48-4953-9807-5c38a51f909f@kernel.org>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=yI28gkH4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797438761; x=1797697961;
+	bh=LS7qzKrcmrJGoKzAR2/xfKf7czAYS8WHKcOHkvCPej4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=yI28gkH4bM1EHgHOgtxHYEHnNjIXjat+UAYXs7Ex3QWeRLxMS+eIG6Bil2GpX6Zta
+	 LP9YInSGwncK5ixS2gtrYBParQzuORc0t0MCNe8JWBNX/qf0GGLOt4xxkjBSq1ySj8
+	 5g9+SUCwsloDfJw/svg4Z0m8xaRDmvzoz3oVIlfZEZwGEMMj+OxJvSUM1+S/N2WI0z
+	 SjBbhx3FcF0fk4t20dJ1C04KqbBh0/ieB9iDEb03w3BxPPkdzeceC/3BSAZNpqE+Op
+	 i2RM3t9bPYPEi3/TlAVzuNGa004zTFcl5KH0brvPlQ2xWONNcGBdDa/p7CFaVrL2OM
+	 Fy6courr9NG2w==
+Date: Wed, 16 Dec 2026 16:32:36 +0000
+To: Guenter Roeck <linux@roeck-us.net>
+From: wizard28 <wiz28@protonmail.com>
+Cc: Sergio Melas <sergiomelas@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH] hwmon: (yogafan) Drop nonexistent second fan on IdeaPad 3 15ALC6 Ub
+Message-ID: <s8kKc2LsTlKFjGWKMBJzqPbo-EBHRrA2GT46HB3PClQZXO8lNR3mWG1Mq1j7jJ-L7_PCy_UzIHPQP5V1pxtJHKMY-pwnJosMbAGHopCWKNM=@protonmail.com>
+In-Reply-To: <1cc7241f-959c-445a-9890-d76f0480e277@roeck-us.net>
+References: <20261214-yogafan-single-fan-v1-1-d2d40702b7b1@protonmail.com> <1cc7241f-959c-445a-9890-d76f0480e277@roeck-us.net>
+Feedback-ID: 34868085:user:proton
+X-Pm-Message-ID: a875e6db6a6dad5bb900bcdada1e32544928ce18
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,28 +64,11 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0faaeae9-8d48-4953-9807-5c38a51f909f@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 05:22:25PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/16/26 16:14, Lorenzo Stoakes (ARM) wrote:
-> > On Wed, Dec 16, 2026 at 12:53:39PM +0100, David Hildenbrand (Arm) wrote:
-> >> On 12/16/26 12:22, Lorenzo Stoakes (ARM) wrote:
-> >>> Ack, though fixes sent this week would ideally go in the PR for 7.5, OTOH if we
-> >>> want some more time in -next, can send as hotfixes in 7.5-rc1!
-> >>
-> >> No need to rush, this all has time for 7.5-rc1.
-> >
-> > Ack, no problem!
->
-> Essentially: not trying to make Linus angry by sneaking stuff with unstable
-> commit ids in before the PR on Sunday :)
+> I was hoping for a confirmation from Sergio, but today is the last day
+> for me to accept patches for 7.4 (and for the upcoming commit window),
+> so I am going to apply this patch now.
 
-The only Linus I care about has fur! :P
-
-In fact, I seem to remember you asking human-Linus to pay his respects to
-furry-Linus yourself?
-
---
-Cheers, Lorenzo
+Thanks for applying this, Guenter.
