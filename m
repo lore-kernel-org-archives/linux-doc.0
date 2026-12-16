@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408255;
-	b=iwop5ysHfA7VQ8gOopYNeISpenJVP2YcqMG57fA6TCgTZajr6dwVMLEOf8oDE1AFjznA
-	 tHnfcAE9uDSUgzZR6k0ZZ/V0kY0s1fqb2/0+O7PJIWu1GEjkod5M1Wl1EdNIYW2UgiIO2
-	 T4K5Ro6UFW1lYLX1j+bLTGJuY5Y6OhD/+kH8+lxEyINxhig3ODeULusUPs6z9Y/CGILYw
-	 NK11ZS1nopvn80iWDK/sTRgb5EgZre87QXdFQ1z2lbJpiYsEEXtoQAeUDOuHp3DZdshCs
-	 2Aq/qX8faotGadjxbn8AgOPh02H1T/SMClkRMnQ98+5CnTDIUg8hjwycyMvb/1Pb2jg==
+	t=1797408256;
+	b=jAfWKomZ8eni3x8d3fH6QjuRyAW/Msfvre8o2floTky0REFpBlnXUOFFlIyCvCS3sPBU
+	 74CLHAxBEikZd9QEKeGVCW7NnL2z7y//utuGrHu1Fenz7zhMDMb/5ZGbxA615Zhz0c7vi
+	 u7McBqjckFxurlrZqBF3G+cj0R1ugSVpHrPE5Fyc4wa4Zz8ix1cAOqA5VERS3P5t489AO
+	 YUGbeT8S9x8H6wK1aNAHwAdoYX5Bkmi+0PptQ2P2kJunTss5iAq0IwOGYRCEa0i969QTr
+	 nTETnGQinETb+vi5Rb4KkT/7jf1tlE8LtSEES4agv/JNJtmK3q+nhmUb+LJ/HRFGwjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408256;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=c85VdtAT4hcXEK3QGZohsKo9MhyKQPBukbdcwSZoYv8=;
-	b=ikcOLLjoEhzea5ng1Q936MkD8ufn2Wkx+gfsHJFtIf2SuEryR12LkJXYUKy/3CgcAiQx
-	 oVzI7wocwdi0NeBdewRBOA3eN4K8nuuJnvvdvtaEgi4/fVhaMrjgJYFPkO9r48c+7f3uz
-	 rJQ0fBh9SZR0N6bHj6wzTxVFerqEytMikO3r7zZEjx7NySDR1sq55/NgtukoFgZYeXsso
-	 9HXAstX6wT28FCJnZtX5W8GevW4pYPYDF3dK0vLxmSj2ilPLdeN/YTRUEcxhqgLeNXhgD
-	 QjH/rghP92qHTsch5htyZ0a5wdDuPj0LKA6evgBNBDtC0X4SZmREij3RoSVr5FvcAbA==
+	bh=I3xULyPLBodYd7PU3ipk5yiGl5O3boapqY8KjvBvM7c=;
+	b=ZDUpIDxH7uAyADr2bnf95wwRRA/EWY291/bbF4VHoAkD9dBYXzBDC7VS0ChRAk9e+RAp
+	 tYo5wRPN4I5MlzWh0NdTC3M078Doia4qu4vagyPYu6yiLjMLFgr5TTYeGvg+k9buKo2mu
+	 aGqZyAX8j6y1xwnWfJ5DhotE75ziOiF+mA/H2t+0VnTo6vT/n4PX1QGjbMPdAIMHLLwUV
+	 34aYCqHl/NZVok7nlD7WySsTkD59kJzk6SnBpWvSPO0op2W1D/O6E3oJf1cq6WqC40PeF
+	 lXIRmZnFCWnsgUG/sYsVOzApEBeehfW7kF2jlxy6/5yRRu4hjVXIseUBEaVw3a/Uzxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oGs39b2c;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a+tBSH9k;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="ZekFmbj/";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A3+GIpYb;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B03606A693
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:04:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3B03606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E18F60A3804
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:04:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E18F60A3804
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oGs39b2c;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a+tBSH9k
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7biD3088282
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:04:14 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZekFmbj/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A3+GIpYb
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7oQDp2957265
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:04:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=c85VdtAT4hc
-	XEK3QGZohsKo9MhyKQPBukbdcwSZoYv8=; b=oGs39b2c9m6boK73EklsOUjt4X6
-	j3Uy++6zsir9LdXCHgxfe3T3c+WdiDamlYXvxv0UHWXg6PJHKn7Q3LS7k1I9Op4Z
-	ODmht2KpSVxtvuYkhwMDMu51qfuruf/ru0uEKQofynYqXqfTHyJcBwjBhAWND/iD
-	t9UfI4bKFGQnD9KsZZAMk1ZAFLjIhCHliOeScTJeKTE588yVrr4DuFnZURqx+vWT
-	oIL4i8pesCJYbWcPMZFmQWMalnfD0Vdp0D840/7VwHBTnm4qBtvhJHFWoaGHuhKy
-	+rq8J9yNGZoxaGs3LFx6Gy31epYPJoMAWIfj14SlWf0x4SomSys53/ySoBA==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbqvjjhx-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=I3xULyPLBod
+	Yd7PU3ipk5yiGl5O3boapqY8KjvBvM7c=; b=ZekFmbj/WiOc05tK1jUT5NXZETT
+	bSI+R2+JcT9ZEQW+I2T4a4d7vKHsRBgB/sFOTdetZs0T54zAAcEGTb0Q9TwkZTtt
+	dU14iZyoYJ1/wedFaHfnEvJiQQS22rJsdcELUcwbRdn+F9MVawoS/y64pZBl4mlc
+	EtXoev+PNmlvCsIGgwp3mTyrnM29NY3NS1RXvPHoYQbWD+LWh9xxmZRX5iV/70c+
+	XLrmzGZPdOQhnFEODTkduKSVnwyzviAxN72PYYQSpugnBbKFIUaDUNNOeVcGXXOr
+	iyeT1SFnkQfAkx7WaHcRbz3bY1FzEj9s3Rb0gel67rHi9DWnjwzV3JYxK1w==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhcs1bwf-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:04:13 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7d65ae19133so1184100137.0
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 00:04:13 -0800 (PST)
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:04:15 +0000 (GMT)
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f0286c75bfso514260e0c.0
+        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 00:04:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797408253; x=1798013053; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797408254; x=1798013054; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=c85VdtAT4hcXEK3QGZohsKo9MhyKQPBukbdcwSZoYv8=;
-        b=a+tBSH9kp1ttzdJ5kcfHIIoJzDG+cVUk1EAwnlDljdNBbKsA24/L4Xxub9dn4RsHhC
-         HV8fdikSGoWOOf9L6LuRurNUo+l/17Dl0ztLoMLYV6amUwDI+t07dWAy8VLIZTj8YLm6
-         I0URlheMT6fo1XvqOcl0/yPu9hvH+d0JzyTBFZ0iTtDf/7jgzSFaFW4pHYYpjORw6LPx
-         13m6/OxK1mokX95ddUnZQnqjt8DBWiFsxJvejrtgKn3TKtcnzm8QWumPjnIp3PJla/LF
-         3O2vTfwxwoaYzsYIsIllTWah1I31NZbqU0JTAiKVEY4xjFEKDMPFv/ZP+VvXpi1Ikv5n
-         pLBg==
+        bh=I3xULyPLBodYd7PU3ipk5yiGl5O3boapqY8KjvBvM7c=;
+        b=A3+GIpYbvUA6iY9jJXI1+GqaL4jXrIjhKdOxN9f9sjwpXVOEcCsdaJmg1QbPJguObJ
+         7VmxbhHS1qp1WUlQjiKwIFZJfub21+EW6Z59sZX/RxJrmAE26jJXtB2SvoOQ0bz1xqMD
+         HG42i27oAg2lLq79ZiHO+plrwtE4kGdGx4crte6UfHGFjyoo6oMYbGnVdmcypNbuJq+f
+         knvYknf0lIZPicxI49Y7YOFWcikAhY2vTNuY6i6Llt6g6JBdMbvhc7w1QERjPxoqWa+d
+         8B+HBm95YHWVADTy6Egcb/fffVTAOcldP92zpTbIfqrxCMkrnjYTPa/Cx3e3AY03IRaQ
+         BMvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408253; x=1798013053;
+        d=1e100.net; s=20260707; t=1797408254; x=1798013054;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c85VdtAT4hcXEK3QGZohsKo9MhyKQPBukbdcwSZoYv8=;
-        b=MAUlH90EhO60hNFmxUzbQMh8TtThAGj0iHQw1XaTUnQJF0sOOfk/u535n21DSs3jjw
-         DahVKjMePUaNQVwrqpPAiz7yQeD+YGSBjvfti60aZBKYnzYcb8nRJBYhsF7GIxF++5R8
-         pMlBokN9wg8VQWx/h9IZ+4F3SD3nUnbvQGct4JJH8gHmvvcmWMvSb9VhyoPA8a1fLSnh
-         C4Yt9o+9hO9rACg5BEUD03/ZtuMvaezkn6CQJBtvGHnpN4lhjiQBDuEx65ZLDUN9WekQ
-         ees5y2E8mvYGA0ekkvu7BUFPhPzm7fznc0v3GcVBDi4nUlsKairrOmexktaDq/pK+QcK
-         GpUQ==
-X-Forwarded-Encrypted: i=1; AL+hErGQuBremMRzznOqu9vukEKBB7C+lfZY74lInlBxyPGaF9APmd6HW6yv76fqOqU8Hc4YQ+L6nLd1G8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzMEGB8ECDEPGgd+pzpPTajWCF3dEsVd6YhvKAxk/wqUVMZ6/2
-	NhzksQ4RHsXBpg/wHiFXHJASvGv4+Ulc7Tcpx2IQgwbSCawC+ly/+k2FjdVQ3Q4iLWwKuVaIbHj
-	/hqJ2cDaKH1O2NlhU4h3Sg3i4opBSHZ5mShDdXE3KyhXWtbgZW0g9LIBA0KErx4hP9k7wc+Q=
-X-Gm-Gg: AZFdTZdTlgXJfrtEw/8Pvetoox0z4MAtVbcXUp1MsQtsKKk9ukGp+XgCn//tVRhVFmC
-	h0Y3xBqacjG4oxHuG2ZQmGKky+af+Z2E2aHyq/4IGtyPla1OYsruEdU9qHdzU+abf6M1+VgCwEz
-	IxVbW/pcKPlipTq6VdobXD8ZQzCn+EkXtI7w0ma3NrPx1zPe2/QkSLtwr7gqQZ8oeDfeYzYzkgq
-	cSsY8TPG77wVs/bQWjhqGmaGWbQmItKfRLbdLluZgZqtaGDMhfWwwKkgmg3IA+F9U7Gy7rYB8Mk
-	8gAmdLAtO3qdRUf3FUvhbHTVullZjNzxn8RkG+0fYzQc5mMHWUiUri0rr9yB9BQ/YA9ZMDYdhLY
-	4og1gIrQ4v0BgrAwW7o5xgDJYKfrWGv37Gy2pwdm9hFBx58Ux596ZFrhEt5upNTRkTyEdwS6Qd4
+        bh=I3xULyPLBodYd7PU3ipk5yiGl5O3boapqY8KjvBvM7c=;
+        b=u/CsvVh8TSyy0dBqB3ser+bpF0xeUc9rKnvOzqKCHTeXhi1LfDBLPgEeKq53Jfzutm
+         blvufbHb/iKgsSisFPGMZ2KQNO56L91zBPoLZFVgM6gXX+COsReL5BoX68RnKiOz2WzI
+         8RMKm5qecXr3flna6pS99EhKk/+H5LKTragXrTEDRfCnrms2mODrHXFKQZLxX89UB8DS
+         cR6hYdoCtdabFMGHbjY/myJTC9NlCx84fh1YEQttgSQLmfJoZruRacliLz7Fw1uV7jUQ
+         z4Vo4a/9exUG+/j5ZcPDXM9T4jn+JBDQou9BfTieb9iLwH6RQw1QnMW1GU2tFALgViNX
+         3iGw==
+X-Forwarded-Encrypted: i=1; AL+hErHYf+Saorjgbvc6B+089VF1d/TRPolNboHxnd+7cxl2AQn42eUT3XhCsgsFqrPeAMcCoQAMHgUY54g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5hsoUD1sSjy0p57JUJ9edk11HGkeqoYM3WkWVECtfBd2FYSww
+	xVI0mYoj7wbwYZsLx6FgKiEwZKoL72HZepPha38MtKfW3ae7mngtJezNtXQot6KwJbSE8V3hxXm
+	cSr+2QIDdNYopZqY2c3Hy4JvTvvfiUtSl5XxrWNWEsfBSMeIWK2/waVd5bKb6JD8=
+X-Gm-Gg: AZFdTZds7Hv28bsKz7fPw6NEQRu1NHadPf+voRdg8p4CxiE3Yjnn5qRBDl2YpKF+mhW
+	zIY9bcW1dxMmCmEvS+i034Y4Lp++30ps9QbUpCvMtyKLtFHFJcyvCIHE0e23f3BCQVr2Lk1DukW
+	Wqz2aU9/eBbdCxLI/THwN8n8bh1bjItogA3F2hj5LgIFWkMCn8T13DijvhJ/f4L1DDhKOFfFlco
+	hkG+hctsxlNhw72PQfOHAkpZd2gHEvoG3HB+HUYkOmA+tSRSJArY5HkpgPeZVBD6xhMuG+7+F6s
+	9q2MVS37tNS4mq1z7ZXEgsIPr+96g3CTHbwVvW5h9yDy30C1LZksWzJbaTXqYM2IvdBuDxYAbXt
+	wOqg6WAFlVq7p0WiOjakSOEntwHMxqYkiNSjSBzOcW7KqC9cYy0biFIOhr5Tws9S0Sn/UOGE5/F
 	o=
-X-Received: by 2002:a05:6102:580a:b0:7db:b79a:47e6 with SMTP id ada2fe7eead31-7dbd027d209mr1059720137.11.1797408252959;
-        Wed, 16 Dec 2026 00:04:12 -0800 (PST)
-X-Received: by 2002:a05:6102:580a:b0:7db:b79a:47e6 with SMTP id ada2fe7eead31-7dbd027d209mr1059710137.11.1797408252530;
-        Wed, 16 Dec 2026 00:04:12 -0800 (PST)
+X-Received: by 2002:a05:6102:c16:b0:7cc:23e7:e74a with SMTP id ada2fe7eead31-7dbd02616a2mr1017466137.14.1797408254510;
+        Wed, 16 Dec 2026 00:04:14 -0800 (PST)
+X-Received: by 2002:a05:6102:c16:b0:7cc:23e7:e74a with SMTP id ada2fe7eead31-7dbd02616a2mr1017437137.14.1797408254012;
+        Wed, 16 Dec 2026 00:04:14 -0800 (PST)
 Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.04.10
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.04.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:04:11 -0800 (PST)
+        Wed, 16 Dec 2026 00:04:13 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
@@ -117,11 +117,10 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
         linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
         linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        kernel test robot <lkp@intel.com>
-Subject: [PATCH v6 19/25] ASoC: qcom: audioreach: add live speaker temperature (T0) readback
-Date: Wed, 16 Dec 2026 08:03:17 +0000
-Message-ID: <20261216080323.19893-20-srinivas.kandagatla@oss.qualcomm.com>
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v6 20/25] ASoC: qcom: audioreach: add speaker protection calibration state control
+Date: Wed, 16 Dec 2026 08:03:18 +0000
+Message-ID: <20261216080323.19893-21-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
@@ -135,270 +134,253 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX0qkdH/WU6JrX
- 1ztMQYe7rquzvIRuRQzt+BVqyqgwfgeBJuundsDHBVvg4o+qp0nCvGiUjUN714fAHSW4KJFktnC
- fVma9muVpfQI9rx6qOch6nY/H58MhS8=
-X-Authority-Analysis: v=2.4 cv=bb3+w+PB c=1 sm=1 tr=0 ts=6b2245fd cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+X-Authority-Analysis: v=2.4 cv=Y55tIReN c=1 sm=1 tr=0 ts=6b2245ff cx=c_pps
+ a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
- a=QyXUC8HyAAAA:8 a=EUspDBNiAAAA:8 a=jt9GbcDmORiCJNAdx5sA:9
- a=-aSRE8QhW-JAV6biHavz:22
-X-Proofpoint-ORIG-GUID: NL8TS_mYF5IMHHT6aytUKEsBdiNCvq37
-X-Proofpoint-GUID: NL8TS_mYF5IMHHT6aytUKEsBdiNCvq37
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX2UOiVkGCiqWc
- KE9gk2j0zL8W1GZsBNJLj8ZfiXwKaXTzEThWFvVPTIc5phSXkdRiR/oRhhOr6V6P/Dpr1/NBMA/
- AdgQjV9nxNpz9aHQ9y1DbTWdaCGZfWvJbDMFtroGfUyoKu+/OI6wAAjRO22wFYAjK/ltAEZPA/A
- xY4I1eRhBauMH2A9jH/vDKrYzdTBqOaiQr1DY43j89myZ+OVmPDbHmgy/NLE2ysr7aZyIDR1Fpv
- UF45VUZEdbvbCNQ05/xSgU11o0D/MNwTF+SP5jFCvJl4cPwUZT66y7V8653ftJbP6XcdGDb30jW
- u69JqUOrQbyiWe10/jim2PULvSlx4tEOwVWjv3COVgZ1eGaICinuV3tffa9EYJPuoaFYp182SmZ
- RKkygnue8ogvXG7J3gugW9wQ6rOIVSs+TNBCjI1tKp48VyKa3hExSG2I3wL//BqvqJrqMEINgtO
- 85WM4uevpy+bfImpm9Q==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=PtZXKgXIBpD1pWcnlbsA:9 a=tNoRWFLymzeba-QzToBc:22
+X-Proofpoint-ORIG-GUID: dxnOME-aiXdrbfRP5xsKZfYEKeirzwCe
+X-Proofpoint-GUID: dxnOME-aiXdrbfRP5xsKZfYEKeirzwCe
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX6AzU6N5lPKcF
+ JcOp8t+zd05e39dyjx+M8ND1xTV45yfiajc8c49kdyhUYkZZz7m9vzGfpjjvcYP1Nepz7K5LHcN
+ P/HWxbn+HYpNbWrD2rXpce7Gdoa/HPQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX6GELMNOWHc6n
+ TEt7BMQZ9HwI5qwIy2FUzC/weU0tuOZNGS4sVxcWSwsmufCzoKPsyEFuwfNbgXFHmt6BW7CeGFI
+ PzBu9wy6fXD05tMfLr7t5K8pW46XULgMeDzDjmAv2ZBdQp5d9K1wXZ8EeI0//x4uwc9e5S57qDZ
+ SryjsZyQGPPmxYZZw09iB6gAJnduWG4UTcCDA+6AdeAE5e3WNmnPn1qIFU44I7YvJO/UK586c6u
+ FlguD/oT7QNFh1ZIe9Q/R5KrWZkf+0t/2E3aLay/5/5yCK6nTMfzLuxXSoSvG5xzRrx3w5cGj38
+ j6KRJq93W5E0GlrrCavADJuX6PVBnrLbIz2IKxhUqQ8Kz5d0FVt+m2GvL8ZxyGBmVcfXZS41dAd
+ r7WLEti0ECEBKYEgaMOpJeyTqdh4i54H1rDjhE8E5BNSToZnZQvIYOwJ5rbGe7+5DeDYkBkvVs+
+ boBqlmE6sRY+t0pXxoA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 phishscore=0 bulkscore=0
- priorityscore=1501 adultscore=0 malwarescore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160031
+ priorityscore=1501 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ impostorscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160031
 
-A calibration needs each speaker's die temperature when R0 is measured,
-so that the R0/T0 pair given back to the DSP is consistent.
-
-Let the machine driver register the speakers' thermal zones in VI
-channel order with audioreach_sp_register_speaker_map(), and expose
-their temperatures in Q6 format as a read-only "Speaker Protection T0"
-control. Record T0 with R0 when a calibration completes. A slot that
-cannot be read reports 0.
+Add a read-only "Speaker Protection Calibration State" control with
+each speaker's last calibration state, so userspace can follow a run.
 
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202611231947.lq10qE2P-lkp@intel.com/
 ---
- sound/soc/qcom/qdsp6/audioreach.c | 68 ++++++++++++++++++++++++++++++-
- sound/soc/qcom/qdsp6/audioreach.h |  5 +++
- sound/soc/qcom/qdsp6/q6apm-dai.c  |  7 ++++
- sound/soc/qcom/qdsp6/topology.c   | 41 +++++++++++++++++++
- 4 files changed, 119 insertions(+), 2 deletions(-)
+ sound/soc/qcom/qdsp6/audioreach.c | 30 +++++++++++++
+ sound/soc/qcom/qdsp6/audioreach.h |  2 +
+ sound/soc/qcom/qdsp6/q6apm.c      | 15 ++++++-
+ sound/soc/qcom/qdsp6/topology.c   | 74 +++++++++++++++++++++++++++++++
+ 4 files changed, 120 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index ce6e807079af..cd572406f63e 100644
+index cd572406f63e..82260a113aa4 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -2,9 +2,11 @@
- // Copyright (c) 2020, Linaro Limited
- 
- #include <linux/kernel.h>
-+#include <linux/math64.h>
- #include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/soc/qcom/apr.h>
-+#include <linux/thermal.h>
- #include <linux/workqueue.h>
- #include <sound/soc.h>
- #include <sound/soc-dai.h>
-@@ -46,6 +48,13 @@ struct sp_vi_r0t0_cfg {
- static struct sp_vi_r0t0_cfg sp_vi_r0t0_cfg;
- static DEFINE_MUTEX(sp_vi_r0t0_cfg_lock);
- 
-+/* Speakers' thermal zones in VI channel order, set by the machine driver */
-+static struct {
-+	struct thermal_zone_device	*tz[MAX_SP_VI_SPEAKERS];
-+	unsigned int			 num;
-+} sp_speaker_map;
-+static DEFINE_MUTEX(sp_speaker_map_lock);
-+
- /* SubGraph Config */
- struct apm_sub_graph_data {
- 	struct apm_sub_graph_cfg sub_graph_cfg;
-@@ -1644,6 +1653,50 @@ void audioreach_get_sp_vi_r0t0(long *vals, unsigned int count)
- 	}
+@@ -1697,6 +1697,21 @@ int audioreach_get_sp_vi_t0(long *vals, unsigned int count)
  }
+ EXPORT_SYMBOL_GPL(audioreach_get_sp_vi_t0);
  
-+int audioreach_sp_register_speaker_map(struct thermal_zone_device * const *tzs,
-+				       unsigned int num)
++/* Latest calibration state per speaker, 0 before any event */
++int audioreach_get_sp_vi_cal_state(long *vals, unsigned int count)
 +{
 +	unsigned int i;
 +
-+	if (num > MAX_SP_VI_SPEAKERS)
-+		return -EINVAL;
++	guard(mutex)(&sp_vi_r0_lock);
 +
-+	guard(mutex)(&sp_speaker_map_lock);
++	count = min(count, MAX_SP_VI_SPEAKERS);
++	for (i = 0; i < count; i++)
++		vals[i] = sp_vi_r0.last_state[i];
 +
-+	for (i = 0; i < num; i++)
-+		sp_speaker_map.tz[i] = tzs[i];
-+	for (; i < MAX_SP_VI_SPEAKERS; i++)
-+		sp_speaker_map.tz[i] = NULL;
-+	sp_speaker_map.num = num;
-+
-+	return 0;
++	return count;
 +}
-+EXPORT_SYMBOL_GPL(audioreach_sp_register_speaker_map);
-+
-+/* Read each speaker's T0 in Q6 (degC * 64), 0 if its zone cannot be read */
-+int audioreach_get_sp_vi_t0(long *vals, unsigned int count)
-+{
-+	unsigned int i, n;
-+
-+	guard(mutex)(&sp_speaker_map_lock);
-+
-+	n = min(count, sp_speaker_map.num);
-+	for (i = 0; i < n; i++) {
-+		int mdeg;
-+
-+		if (sp_speaker_map.tz[i] &&
-+		    !thermal_zone_get_temp(sp_speaker_map.tz[i], &mdeg))
-+			vals[i] = div_s64((s64)mdeg * 64, 1000);
-+		else
-+			vals[i] = 0;
-+	}
-+	for (; i < count; i++)
-+		vals[i] = 0;
-+
-+	return n;
-+}
-+EXPORT_SYMBOL_GPL(audioreach_get_sp_vi_t0);
++EXPORT_SYMBOL_GPL(audioreach_get_sp_vi_cal_state);
 +
  int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int count)
  {
  	struct sp_vi_r0t0_cfg new = {};
-@@ -1709,6 +1762,7 @@ void audioreach_vi_calibration_event(struct device *dev,
- 				     const struct event_id_vi_per_spkr_calibration *cali,
- 				     u32 num_ch)
- {
-+	long t0_live[MAX_SP_VI_SPEAKERS];
- 	bool decisive = true;
- 	bool success = true;
- 	bool finish = false;
-@@ -1773,12 +1827,22 @@ void audioreach_vi_calibration_event(struct device *dev,
- 				 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
- 		}
+@@ -1787,6 +1802,8 @@ void audioreach_vi_calibration_event(struct device *dev,
+ 		for (i = 0; i < num_ch; i++) {
+ 			u32 state = cali->cali_param[i].state;
  
--		/* Only a run where every speaker succeeded gives a usable R0/T0 set */
-+		/*
-+		 * Only a run where every speaker succeeded gives a usable R0/T0 set.
-+		 * The DSP reports only R0, so pair it with the speakers' last T0
-+		 * reading; slots without a registered thermal zone keep whatever
-+		 * T0 userspace last wrote (or 0 on first boot).
-+		 */
- 		if (success) {
-+			int n = audioreach_get_sp_vi_t0(t0_live, num_ch);
++			sp_vi_r0.last_state[i] = state;
 +
- 			guard(mutex)(&sp_vi_r0t0_cfg_lock);
- 			sp_vi_r0t0_cfg.num_ch = num_ch;
--			for (i = 0; i < num_ch; i++)
-+			for (i = 0; i < num_ch; i++) {
- 				sp_vi_r0t0_cfg.r0_cali_q24[i] = cali->cali_param[i].r0_cali_q24;
-+				if (i < n)
-+					sp_vi_r0t0_cfg.t0_cali_q6[i] = (s16)t0_live[i];
-+			}
- 		}
+ 			if (sp_vi_cali_state_is_failure(state))
+ 				success = false;
+ 			else if (!sp_vi_cali_state_is_terminal(state))
+@@ -1859,6 +1876,19 @@ void audioreach_vi_calibration_event(struct device *dev,
+ 		audioreach_sp_finish_calibration();
+ }
  
- 		dev_info(dev, "VI calibration complete: %s\n", success ? "success" : "failed");
++/* A run cut short never reports a final state, close it out */
++void audioreach_vi_calibration_abort(struct device *dev)
++{
++	if (!audioreach_sp_close_vi_run(dev))
++		return;
++
++	dev_info(dev, "VI calibration aborted: graph stopped before the DSP finished\n");
++
++	/* Edge-triggered: the mode auto-returns to Normal on abort too. */
++	audioreach_sp_finish_calibration();
++}
++EXPORT_SYMBOL_GPL(audioreach_vi_calibration_abort);
++
+ static int audioreach_speaker_protection(struct q6apm_graph *graph,
+ 					 const struct audioreach_module *module,
+ 					 const struct audioreach_module_config *mcfg)
 diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
-index 3204244e8eb3..18dc90b1f4ef 100644
+index 18dc90b1f4ef..da33c6425e7b 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.h
 +++ b/sound/soc/qcom/qdsp6/audioreach.h
-@@ -9,6 +9,7 @@
- #include "q6dsp-common.h"
- struct q6apm;
- struct q6apm_graph;
-+struct thermal_zone_device;
- 
- /* Module IDs */
- #define MODULE_ID_WR_SHARED_MEM_EP	0x07001000
-@@ -1138,6 +1139,10 @@ u32 audioreach_get_sp_operation_mode(void);
- int audioreach_trigger_sp_calibration(void);
- void audioreach_get_sp_vi_r0t0(long *vals, unsigned int count);
- int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int count);
-+int audioreach_sp_register_speaker_map(struct thermal_zone_device * const *tzs,
-+				       unsigned int num);
-+int audioreach_get_sp_vi_t0(long *vals, unsigned int count);
-+int audioreach_add_sp_telemetry_controls(struct snd_soc_component *component);
+@@ -1142,11 +1142,13 @@ int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int
+ int audioreach_sp_register_speaker_map(struct thermal_zone_device * const *tzs,
+ 				       unsigned int num);
+ int audioreach_get_sp_vi_t0(long *vals, unsigned int count);
++int audioreach_get_sp_vi_cal_state(long *vals, unsigned int count);
+ int audioreach_add_sp_telemetry_controls(struct snd_soc_component *component);
  void audioreach_vi_calibration_event(struct device *dev,
  				     const struct event_id_vi_per_spkr_calibration *cali,
  				     u32 num_ch);
-diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index f7ac0b455b2d..c9edcc8c72ad 100644
---- a/sound/soc/qcom/qdsp6/q6apm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
-@@ -20,6 +20,7 @@
- #include <sound/soc-dapm.h>
- #include <asm/div64.h>
- #include <asm/dma.h>
-+#include "audioreach.h"
- #include "q6apm.h"
- #include "q6dsp-common.h"
+ void audioreach_sp_shutdown(void);
++void audioreach_vi_calibration_abort(struct device *dev);
+ int audioreach_compr_set_param(struct q6apm_graph *graph,
+ 			       const struct audioreach_module_config *mcfg);
+ int audioreach_setup_push_pull(struct q6apm_graph *graph, phys_addr_t bphys,
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index 352ebffdbd3e..96cf252dfe98 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -818,10 +818,19 @@ struct q6apm_graph *q6apm_graph_open(struct device *dev, q6apm_cb cb,
+ }
+ EXPORT_SYMBOL_GPL(q6apm_graph_open);
  
-@@ -1328,8 +1329,14 @@ static const struct snd_compress_ops q6apm_dai_compress_ops = {
- 	.copy		= q6apm_compr_copy,
- };
- 
-+static int q6apm_dai_component_probe(struct snd_soc_component *component)
++static void q6apm_graph_abort_vi_calibration(struct q6apm_graph *graph)
 +{
-+	return audioreach_add_sp_telemetry_controls(component);
++	if (q6apm_find_module_by_mid(graph, MODULE_ID_SPEAKER_PROTECTION_VI))
++		audioreach_vi_calibration_abort(graph->dev);
 +}
 +
- static const struct snd_soc_component_driver q6apm_fe_dai_component = {
- 	.name		= DRV_NAME,
-+	.probe		= q6apm_dai_component_probe,
- 	.open		= q6apm_dai_open,
- 	.close		= q6apm_dai_close,
- 	.prepare	= q6apm_dai_prepare,
+ int q6apm_graph_close(struct q6apm_graph *graph)
+ {
+ 	struct audioreach_graph *ar_graph = graph->ar_graph;
+ 
++	/* Covers a graph closed without ever being started, e.g. on prepare failure */
++	q6apm_graph_abort_vi_calibration(graph);
++
+ 	graph->ar_graph = NULL;
+ 	kref_put(&ar_graph->refcount, q6apm_put_audioreach_graph);
+ 	gpr_free_port(graph->port);
+@@ -857,6 +866,7 @@ EXPORT_SYMBOL_GPL(q6apm_graph_start);
+ int q6apm_graph_stop(struct q6apm_graph *graph)
+ {
+ 	struct audioreach_graph *ar_graph = graph->ar_graph;
++	int ret;
+ 
+ 	if (ar_graph->start_count == 0)
+ 		return 0;
+@@ -864,7 +874,10 @@ int q6apm_graph_stop(struct q6apm_graph *graph)
+ 	if (--ar_graph->start_count > 0)
+ 		return 0;
+ 
+-	return audioreach_graph_mgmt_cmd(ar_graph, APM_CMD_GRAPH_STOP);
++	ret = audioreach_graph_mgmt_cmd(ar_graph, APM_CMD_GRAPH_STOP);
++	q6apm_graph_abort_vi_calibration(graph);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(q6apm_graph_stop);
+ 
 diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index 38f1bfd751a0..a5468d1c252f 100644
+index a5468d1c252f..966b7c08b8db 100644
 --- a/sound/soc/qcom/qdsp6/topology.c
 +++ b/sound/soc/qcom/qdsp6/topology.c
-@@ -1524,6 +1524,47 @@ static int audioreach_put_sp_r0t0(struct snd_kcontrol *kcontrol,
- 	return 1;
+@@ -1545,6 +1545,57 @@ static int audioreach_get_sp_t0(struct snd_kcontrol *kcontrol,
+ 	return 0;
  }
  
-+/* Live T0 per speaker in Q6 (degC * 64), 0 if it cannot be read */
-+static int audioreach_info_sp_t0(struct snd_kcontrol *kcontrol,
-+				 struct snd_ctl_elem_info *uinfo)
++/* Last calibration state per speaker (enum vi_calibration_state) */
++static int audioreach_info_sp_cal_state(struct snd_kcontrol *kcontrol,
++					struct snd_ctl_elem_info *uinfo)
 +{
 +	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
 +	uinfo->count = MAX_SP_VI_SPEAKERS;
-+	uinfo->value.integer.min = S32_MIN;
-+	uinfo->value.integer.max = S32_MAX;
++	uinfo->value.integer.min = VI_CALIBRATION_STATE_INCORRECT_OP_MODE;
++	uinfo->value.integer.max = VI_CALIBRATION_STATE_LOW_VI;
 +
 +	return 0;
 +}
 +
-+static int audioreach_get_sp_t0(struct snd_kcontrol *kcontrol,
-+				struct snd_ctl_elem_value *ucontrol)
++static int audioreach_get_sp_cal_state(struct snd_kcontrol *kcontrol,
++				       struct snd_ctl_elem_value *ucontrol)
 +{
-+	audioreach_get_sp_vi_t0(ucontrol->value.integer.value,
-+				MAX_SP_VI_SPEAKERS);
++	audioreach_get_sp_vi_cal_state(ucontrol->value.integer.value,
++				       MAX_SP_VI_SPEAKERS);
 +
 +	return 0;
 +}
 +
-+static const struct snd_kcontrol_new audioreach_sp_telemetry_controls[] = {
++static int audioreach_info_sp_calibrate(struct snd_kcontrol *kcontrol,
++					struct snd_ctl_elem_info *uinfo)
++{
++	uinfo->type = SNDRV_CTL_ELEM_TYPE_BOOLEAN;
++	uinfo->count = 1;
++	uinfo->value.integer.min = 0;
++	uinfo->value.integer.max = 1;
++
++	return 0;
++}
++
++static int audioreach_get_sp_calibrate(struct snd_kcontrol *kcontrol,
++				       struct snd_ctl_elem_value *ucontrol)
++{
++	/* Trigger reads back as 0 so alsactl restore of a stored value is
++	 * a no-op; writing 1 arms a single calibration run.
++	 */
++	ucontrol->value.integer.value[0] = 0;
++	return 0;
++}
++
++static int audioreach_put_sp_calibrate(struct snd_kcontrol *kcontrol,
++				       struct snd_ctl_elem_value *ucontrol)
++{
++	if (!ucontrol->value.integer.value[0])
++		return 0;
++
++	return audioreach_trigger_sp_calibration() ? : 1;
++}
++
+ static const struct snd_kcontrol_new audioreach_sp_telemetry_controls[] = {
+ 	{
+ 		.iface	= SNDRV_CTL_ELEM_IFACE_MIXER,
+@@ -1554,6 +1605,29 @@ static const struct snd_kcontrol_new audioreach_sp_telemetry_controls[] = {
+ 		.info	= audioreach_info_sp_t0,
+ 		.get	= audioreach_get_sp_t0,
+ 	},
 +	{
 +		.iface	= SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name	= "Speaker Protection T0",
++		.name	= "Speaker Protection Calibration State",
 +		.access	= SNDRV_CTL_ELEM_ACCESS_READ |
 +			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
-+		.info	= audioreach_info_sp_t0,
-+		.get	= audioreach_get_sp_t0,
++		.info	= audioreach_info_sp_cal_state,
++		.get	= audioreach_get_sp_cal_state,
 +	},
-+};
-+
-+/* Kept apart from the topology SP controls, so FEs have them without it */
-+int audioreach_add_sp_telemetry_controls(struct snd_soc_component *component)
-+{
-+	return snd_soc_add_component_controls(component,
-+					      audioreach_sp_telemetry_controls,
-+					      ARRAY_SIZE(audioreach_sp_telemetry_controls));
-+}
-+EXPORT_SYMBOL_GPL(audioreach_add_sp_telemetry_controls);
-+
- static int audioreach_control_load_mix(struct snd_soc_component *scomp,
- 				       struct snd_ar_control *scontrol,
- 				       struct snd_kcontrol_new *kc,
++	{
++		/*
++		 * Write-only edge trigger.  Writing 1 arms a calibration run
++		 * for the next (or current) WSA playback graph; the mode
++		 * returns to Normal on its own once the DSP reports terminal
++		 * state, on graph abort, or on the watchdog timeout.
++		 */
++		.iface	= SNDRV_CTL_ELEM_IFACE_MIXER,
++		.name	= "Speaker Protection Calibrate",
++		.access	= SNDRV_CTL_ELEM_ACCESS_READWRITE |
++			  SNDRV_CTL_ELEM_ACCESS_VOLATILE,
++		.info	= audioreach_info_sp_calibrate,
++		.get	= audioreach_get_sp_calibrate,
++		.put	= audioreach_put_sp_calibrate,
++	},
+ };
+ 
+ /* Kept apart from the topology SP controls, so FEs have them without it */
 -- 
 2.53.0
 
