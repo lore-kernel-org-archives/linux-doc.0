@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797449316;
-	b=GWPEMFoi8GwSEMeysYyyCpPfqVMiPXnlKTZfirHkU8kki8i+H6HPPxJ5BqQyWVnWmVuM
-	 kKz+8Af58+S0no3QAjE2AxR/rAjNuVfYrxIdmV4DHrPizelyWTdjr1/xBCdnX9rZoKZCD
-	 7nkuzStUOrHJthrEjNOPlIZfMvH/IpsjzX500BPPGhXoegkvILlD8Q4J/sRKQkc5D/EY8
-	 2821xiGh0XCgDdH34KD4d0p2XtpmmW6SCvBg82DMykmSR7CxO5I3bt+MCz3VRBj6PNClM
-	 /YBngV1NWMcSIap6Mr1eYAwYeBwyKs+Sk/lP828Ly9p+17P2H0CKx8S96/4JX4L1jhQ==
+	t=1797449591;
+	b=q0I3MOqeqYsxkOQKMvlUstmVW2CJ5847bfY4WyCl209VowJrd+caUAzM1MoGleo/ui95
+	 ZREenpFDeLQ17pLGJ37wxCevfv/F3NdX57WNXqiAoE36g9go4HigISp07vdBSaeYKvVca
+	 /xwZ1LzF/ZUndk4YBgQI6uyba++UOmWMX6AZZNi+ke/0wZMCDlMnZ6g7QLfRJcnxTjLoR
+	 w2MEETxl3G+6SFNqUdRJVAStfTZLkmpMm8l1Tr42gLbfDwV1iZGeUnJ7XFrG3fot8PzmC
+	 RyXMr03TUfoA5GRqfEpv6t9MQTIkBqUbnQG6dSSNt/aTiBbF9RvJXwpykFijsUZR64w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449316;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=A5D+VpoexA4sN33lO+haPH8YpruV5wA2dXMB09WjbY4=;
-	b=fTW209v2Z4nzs1WwK9P/53jbnLJEmeGu/OUGd+E36FDCPJbN0kfyaPWWw5qeFslvZAYl
-	 KyOrdougawI8AJbP4b+mpaNO9B/tuzsU30QnakBkGtdYy8W7wxcp6pAt5vaR+C8eBsrtz
-	 9iBIG7+SLQ1IX4d1UAylKUsWgWRClzb73lSdY3hEIrFTSM03Y+y27Ex0ahaL2ymmzebP2
-	 l5CpvKgh/A70WYJE5sd+f4qemOUE+GJRs0rdWu8WCX6B/xzGg9d3TYXXHTEBZy61NrY6c
-	 QA/9UikQsmg11IOFKbJZdSevhZBk445e9+XFZWOBRGcvPT+BvbEDIz0P4zUoMrhjgSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449591;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=abJ7GYZevZkY+aMQcLr+/x/BfbQF3VUJhYYQ9HOcBAE=;
+	b=Fx3M2smblhF15Mjc/1Ma4IdOpTXEkOv71D3Jnh8IL8BEx4Ky01J2GbTgskZNOP8oZ6+L
+	 Vf+EWzW1CFrfsbHIksWLOMiTg2lEr98yYaWoNQkatHejJEQL8UWZ6V6TS+aX2Z9sG/xhy
+	 8LKc31Ei1qbRLa1FvjZX4UkcFsuB6ZirPGTxtqzdnGw0dxaxKp/4TpE9QycpuXKSURLBM
+	 iWW7te+fH3KXxxhNlyM0kq5AXE9ZDRte/8LkEUfYAh41ee61e7/yVqZOMDL4oLbW0TnMS
+	 E2RNJisbhGpjZzjiLAvvCc2mHz7mNgvs0WAQsBsRgnfBGTLx+h5SQ2gvyaEUQjKWmKA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=AV4JZcjk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=3GrLtfOk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
+Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7719606A321;
-	Wed, 16 Dec 2026 19:28:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7719606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35CC4606A322
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 19:33:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35CC4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=AV4JZcjk
-ARC-Seal: i=1; a=rsa-sha256; t=1797449286; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=QXdDcwlqIYagar4QLI1fiBcIGTkeFlHeXDufCqNSm3PBAwp7R0GB+iALZqxYWb4H745xN0e102S8fBknVrgUWIw5XJybO555oefi+DwcAgJZXmd5q7fqfqXkHjxrL3Fx0MrbYj4dID90xGdxW3b3/gYdG2xZhzyh0sUhgh/9p3A=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797449286; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=A5D+VpoexA4sN33lO+haPH8YpruV5wA2dXMB09WjbY4=; 
-	b=EE/+2W7evpCzoK/JZaiL2AIAsciJ5WSM0SoSZJbKa5QL2Rr0eweMKBDgN7/5eRGQRQ7cZ0cumXUxKOFTrW3tOMzZoYjWVImbX+gkttXkoTs8iPoHEUOWxsubQzrIpYqVWIM7JaWzkL6KWS/xlWWmucDrUClsPbKEX0Cq9nrJB+8=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=AV4JZcjkcSwbuDDRVcmy4V6KHGtvpP9pUSxPkZFg55o0xJKJMHe/w8fRgOlQkZ9RZFfGObpxqEhyt2obxRX0qlln29P1o+ajQXwuOOlS77r2z16k5DqKlcFudOEmK1N84v+sXs311sFoXHYX2ZhRCWAotggNQQVm3We3wMNlxsb4BcoOsA2x5feD3TnBJ1A4wZYE61xiZyKN82RS1+ixuNWLSSH6CSRj13jPWFGiXMcDeHJeblb57//h21AKI42FqFi/XVG12SXsS3wZbeRHN/8vx3LOT5xeDhbkVNaMerFdG+NDfZ+/8oMYvl1DXTqGKcO0sFS5vXFxCBV2cfyahQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=A5D+VpoexA4sN33lO+haPH8YpruV5wA2dXMB09WjbY4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797449285153838.3661149666247;
-	Wed, 16 Dec 2026 11:28:05 -0800 (PST)
-Message-ID: <0cc77016c10761c7c007507eaf996df4b8a6a669.camel@rong.moe>
-Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan
- reporting and add simulated PWM control
-From: Rong Zhang <i@rong.moe>
-To: Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"	
- <derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Armin Wolf
- <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan	
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
- platform-driver-x86@vger.kernel.org, 	linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, Gabriele	 <rocchiagabriele@proton.me>, Aditya
- Dash <mradityadash@gmail.com>, Antheas Kapenekakis <lkml@antheas.dev>
-In-Reply-To: <20261214044540.215275-1-punnaysharma805@gmail.com>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-	 <20261214044540.215275-1-punnaysharma805@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 17 Dec 2026 03:22:58 +0800
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=3GrLtfOk
+Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f17ac6b797so1440645e0c.3
+        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 11:33:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797449589; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nADZiUffBxNc5J9GvXwUY+weewsjLLbAR4mGitaIgeCmdvwedGxCtUpLPmnmZVQJ9P
+         Yi8X6MaZyfBc4KTK0GUN6ziN/4hgF3Of4pUpAn8vtVoNolyLJwwCjiQb+cp7tYCbL3ru
+         tiy232AEgFNIz/sYqGCp10fITXhf6yfP+mv9mNzk6PWPxZfI2cSuoaBVXJRaPyaCI4f3
+         eYPSCu+Ttjnoa+jzCjd3cuhZFEOm7fdMXxVlPIre0nIOUJIRqlhOGS4hPW4CqoOTTRJe
+         svuTLLWm5HGiPQqAYgE+QJCZ50HpLi57Tr0N+Qind+WKP9jJeLO+WlOzFp3YxIjFzA6/
+         VhMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=abJ7GYZevZkY+aMQcLr+/x/BfbQF3VUJhYYQ9HOcBAE=;
+        fh=CFr8X6dcDqZiryzj6dtSvnSQ0icSyCQuvBFu6H2FA+c=;
+        b=Zcwwcqa9Ev5N5WhwnjAZGcq8oniDAzGGZaL8r7fOFtiyDj/g+XrMLRTnbRQJCqulUP
+         CZREZNBlgNcaLAO5thRlGr/33O9RqO5Kn7qtaikTUbjhfD4YPsPQHfxSD8e74Dm9YYkL
+         iCy0sDYUWkUI0Tr4HlBpGz000zG+ZzycihNklKAR9cg+3Lm1eA5B+ST7v1C7AXBsjoob
+         rFAZCtegUSqCehJC1sH/izMsbKZW6za538YrUEi7H3mo7fSPJrR64Dvzr4kfEh43D65M
+         92xk+Gewq5+L3z0N+YvFP1RYLNmyQ93amRiRhU0RrsWRrv9oIWO2NZUcmOtYu387CM9W
+         cVfw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=everpuredata.com; s=google; t=1797449589; x=1798054389; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=abJ7GYZevZkY+aMQcLr+/x/BfbQF3VUJhYYQ9HOcBAE=;
+        b=3GrLtfOkEaa8KcgXJE2Kj6XmmGALBbFVH++HfzEI9kQfs2Fodahppf0K2477sluMdK
+         DFsrViJgquxT/Hf9dRmsGk+hX9ObcIk6gfvfo0ExH/J3ytDajsNXHfBZtev6z9mmvMH2
+         YBBLSqDNG26pUnEA0eH6XdagOzzembmw4raYk9UmBM572WCzp/nxU5cBn4cP9jV4RlOg
+         dWELUw025Vffb2hBcrLvoO+Oou6FuwBBz7MRG3JB2TDy5UKR9xEIPbYoPRIQOASDoUQ6
+         e6ejmj45jFkDkfSFC7uAQPfo5ZHm8VnAYQg2iLOelxOlQiXhBKos8FB+iM0IGQvBQ0/h
+         n+WA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797449589; x=1798054389;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=abJ7GYZevZkY+aMQcLr+/x/BfbQF3VUJhYYQ9HOcBAE=;
+        b=2ikQZ3EhcYgkhNpPIgk5AsxyIrs56bVm0OSDLvG1jBzl6abet8jNnopd/fy+a1T1YL
+         wxUsKn2tr9VLp2P/59wdpqP5dAXAf03BGBbqtvBub6D/6BIDWcVIviassECNqDnvEUSW
+         8P9hUW904LV1O0pSP+GuvDiLxfXmXSOKCSIKxn6lIbT9MlXoQtXqlZ2WSbE9sBHhRmwX
+         tmcha4V8LN6+nTb8A5f/hQaJCeD7vNeZoPKNP3eO5e821fnp9DbfqT/QirCm+vi/eVQk
+         1zFuDdqx/cJ8R+ZgItHUFNYDsMF3smxXWKKscXWTLEUklIZmqFM6ibaFoJrDzmjEk156
+         iVog==
+X-Forwarded-Encrypted: i=1; AL+hErERwoYU3a659JMdyYT4VMqpcKHWbcCSuBAJtzE2brw3Y7fpnKD9vnd3+itgZjwe4dMFN9j9SKik5QU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCbIh9mpqEpgtxVSW/rL8VX1h8GAbbdwAAzVVw2A4WhT85lbUb
+	/QINxvOQ2dLxFMLLER8lU+s0fWNx5nd9SpABHg0y7DzMGHo8XX1wbjzIHGG8vZ+ibak10lwWfZs
+	XW40SIflUx/lxmY1XRqlhRx/pPSdbQh5EoXt4voTBkw==
+X-Gm-Gg: AZFdTZf39D7TZev8gG7JcuD2gwhzlsU0NZ4m7/4c758+yJ0SdWOBN3z/8ROC7ztTXem
+	yye1xvp2MEb6vJJSpn5vm5Wqw7WJj+db8AQKeY9FXvvHvMo/pn3ZT+BMdUDZ9grZU5tVUYQesML
+	QHDzwCVzQvJxoeqhZlu0AygmL92v76HGSeF/S30m+ZgitamrgWxF7qDHVgJLMBv5GfJbjy+hEYO
+	X8YuT/8mhwm5xpbeN+ovQ+Dfy2SEks++SF8nZCbunyUORngR/POjbg8YLA3c8Z1ynczDnmEpySz
+	/VlBGhNiCx+k4JBkaKv7eb3f5mTUOVHD6jHC3l8nHucc5LdzKxSRh75hwPAfoHG5FaTfpgS9nJ8
+	DLY5UmgOY+ZfAEfylsOsfsG0NOLnNl4sT2i0VBEnjiV2YOi7SsA4QhUu+JyM9H52lk1VYcmXhWu
+	ArX2oizZ+qFjWDuHZPFedihBFpDlEs3eiy2NXwo3610R8Upp1d8Wb/9McGOyML+DgG0V0b+gvaE
+	RrBHsuWVK9imNr2FMppkSVoEDkNb9Y0EyqGl7simvcnsDA=
+X-Received: by 2002:a05:6122:3403:b0:5f0:4ded:6152 with SMTP id
+ 71dfb90a1353d-5f1adc94b5dmr1634944e0c.4.1797449588965; Wed, 16 Dec 2026
+ 11:33:08 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -76,121 +106,335 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+References: <20261210184843.1791918-9-rjethwani@purestorage.com> <179727714067.3136.7296911306660721006@kernel.org>
+In-Reply-To: <179727714067.3136.7296911306660721006@kernel.org>
+From: Rishikesh Jethwani <rjethwani@everpuredata.com>
+Date: Wed, 16 Dec 2026 11:32:56 -0800
+X-Gm-Features: Aa3M54pZi1Wk5sEYLrLOSfBSbh3OmQrnBCMt_dIe3hwokHOAxc3gmBNAYmOWOM8
+Message-ID: <CAKaoeS0qPi_mcVCh7dHaAn+roK8QDjOqdsCaOm3r40no=OOyDQ@mail.gmail.com>
+Subject: Re: [PATCH net v5 8/8] selftests: net: test TLS_TX racing with a
+ blocked send()
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net, 
+	john.fastabend@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
+	pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch, 
+	willemb@google.com, tariqt@nvidia.com, skhan@linuxfoundation.org, 
+	corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im, 
+	rdunlap@infradead.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, shuah@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Punnay,
+On Mon, Dec 14, 2026 at 11:39=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wr=
+ote:
+>
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] run_send_race_checked() in
+>   tools/testing/selftests/drivers/net/hw/tls_hw_offload.py decides=E2=80=
+=A6
+> - [Medium] selftests: net: tx_tls_encrypted_packets check fails on async-
+>   resync NICs
+> - [Low] The test assumes one tcp_sendmsg() call stays in progress from
+>   the moment it blocks, through the TLS_TX install, until the whole=E2=80=
+=A6
+>
+> --
+>
+> selftests: net: test TLS_TX racing with a blocked send()
+>
+> This patch adds a -L mode to tls_hw_offload. In that mode TLS_TX is
+> installed on a corked socket while a plaintext send() is blocked. The pee=
+r
+> then checks the plaintext and decrypts the TLS data that follows. The
+> Python harness runs the case five times and retries attempts where the
+> server reports that the race could not be set up.
+>
+> > diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c b/=
+tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
+> > index 7c9bc477fc993..51e1004c96ddf 100644
+> > --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
+> > +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
+>
+> [ ... ]
+>
+> > @@ -724,6 +763,310 @@ static int test_pending_record(int is_server)
+> >       return test_result;
+> >  }
+> >
+> > +struct race_sender {
+> > +     int fd;
+> > +     const char *buf;
+> > +     int ret;
+> > +     int entered;
+> > +     int done;
+> > +};
+> > +
+> > +static void *race_send(void *arg)
+> > +{
+> > +     struct race_sender *s =3D arg;
+> > +
+> > +     __atomic_store_n(&s->entered, 1, __ATOMIC_RELEASE);
+> > +     s->ret =3D send_all(s->fd, s->buf, RACE_PLAIN_LEN);
+>
+> [Severity: Low]
+> Can the rest of the plaintext go out encrypted here?
+>
+> The test assumes one send() call stays blocked from before
+> install_tls_key(s.fd, TLS_TX, ...) until the whole 1 MiB has been queued.
+> However, send_all() loops on short counts:
+>
+> send_all() {
+>     while (sent < len) {
+>         ret =3D send(fd, buf + sent, len - sent, 0);
+>         ...
+>         sent +=3D ret;
+>     }
+> }
+>
+> set_io_timeouts() sets SO_SNDTIMEO on s.fd. That single timeout budget
+> covers every wait inside the blocked tcp_sendmsg() call.
+> race_wait_blocked() uses at least about 0.6s of it, and can use up to 5s.
+>
+> Suppose the budget runs out after TLS_TX is installed but before the
+> plaintext has drained. send() then returns a short count, and send_all()
+> sends the remainder through the kTLS sendmsg path.
+>
+> race_server() would then fail with "plaintext mismatch" from
+> race_recv_expect(). run_send_race_checked() treats that as a TLS failure,
+> not as a setup miss.
+>
+> With the default 8s timeout this needs a badly stalled host. However,
+> main() does not reject -T together with -L, and a small -T (1..4s) makes
+> the window much wider.
+>
+> A small -T can also make the timeout fire during race_wait_blocked(). In
+> that case neither the entered flag nor the stable SIOCOUTQ check can tell
+> whether the thread is blocked in the kernel or sitting between send()
+> calls when TLS_TX is installed.
+>
+> Would it work to issue a single send() in race_send() and treat a short
+> count as a precondition miss? Alternatively, -T could be rejected when -L
+> is given.
+>
+> > +     __atomic_store_n(&s->done, 1, __ATOMIC_RELEASE);
+> > +     return NULL;
+> > +}
+>
+> [ ... ]
+>
+> > diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py b=
+/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
+> > index 75e269effe791..8423b30f2636a 100755
+> > --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
+> > +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
+> > @@ -369,6 +369,71 @@ def test_tls_offload_record_type(cfg, record_type)=
+:
+>
+> [ ... ]
+>
+> > +def run_send_race_checked(cfg, run):
+> > +    """Retry setup failures, not TLS failures."""
+> > +    for attempt in range(1, RACE_ATTEMPTS + 1):
+> > +        client, server =3D run_send_race(cfg)
+> > +        if client.ret =3D=3D 0 and server.ret =3D=3D 0:
+> > +            return
+> > +        if server.ret =3D=3D RACE_EXIT_PRECOND:
+> > +            ksft_pr(f"run {run} attempt {attempt}: race not set up, "
+> > +                    f"retrying")
+> > +            ksft_pr(client)
+> > +            continue
+>
+> [Severity: Medium]
+> Should client.ret also be checked before an attempt is treated as a setup
+> miss?
+>
+> On the server, race_server() waits for GO with stall_ok set:
+>
+> race_server()
+>     test_result =3D race_ctl_expect(ctl, RACE_CTL_GO, 1);
+>
+> race_ctl_expect() turns any EOF or timeout on the control socket into the
+> precondition status:
+>
+>     if (stall_ok) {
+>         printf("PRECONDITION: no go-ahead from the client: %s\n", why);
+>         return RACE_EXIT_PRECOND;
+>     }
+>
+> Several hard failures in race_client() happen before GO. Each of them
+> jumps to the out label without sending RACE_CTL_ABORT:
+>
+>   - setup_tls_ulp(s.fd)
+>   - race_set_cork()
+>   - pthread_create()
+>   - SIOCOUTQ inside race_wait_blocked()
+>
+> The most relevant one is TLS_TX installation failing while the send() is
+> blocked:
+>
+> race_client()
+>     if (install_tls_key(s.fd, TLS_TX, cipher_type) < 0 ||
+>         race_ctl_send(ctl, RACE_CTL_GO) < 0)
+>         goto out;
+>
+> The out label closes ctl and the client exits 1. The server sees EOF and
+> exits 2, so this loop retries. A client killed by a signal ends up the
+> same way.
+>
+> There is a second path. race_wait_blocked() returns 1 whenever s->done is
+> set, and that includes the case where send_all() failed:
+>
+>     if (stable < 5 || __atomic_load_n(&s->done, __ATOMIC_ACQUIRE))
+>         return 1;
+>
+> race_client() then prints "plaintext send() did not block" and sends
+> ABORT. The server again exits with the precondition status.
+>
+> As a result, an intermittent setsockopt(SOL_TLS, TLS_TX) failure during a
+> blocked send() gets retried until a clean attempt passes, even though tha=
+t
+> is the behaviour under test. It is only reported after three failures in
+> a row, and then as "TLS not tested" rather than as a TLS failure.
+>
+> Would it be better to retry only when client.ret is also
+> RACE_EXIT_PRECOND? race_wait_blocked() could also report a failed
+> send_all() as an error instead of "did not block".
+>
+> > +        raise KsftFailEx(f"run {run} failed\n{client}\n{server}")
+> > +    raise KsftFailEx(f"run {run}: send() race not set up in "
+> > +                     f"{RACE_ATTEMPTS} attempts, TLS not tested\n{clie=
+nt}\n"
+> > +                     f"{server}")
+>
+> [ ... ]
+>
+> > @@ -369,6 +369,71 @@ def test_tls_offload_record_type(cfg, record_type)=
+:
+> >      run_tls_test(cfg, record_type=3Drecord_type)
+> >
+> >
+> > +# This server exit status means no TLS data was checked.
+> > +RACE_EXIT_PRECOND =3D 2
+> > +RACE_ATTEMPTS =3D 3
+> > +# Even a valid setup can miss the race.
+> > +RACE_RUNS =3D 5
+> > +
+> > +
+> > +def run_send_race(cfg):
+> > +    """Collect both helpers even if one fails."""
+> > +    port =3D rand_port()
+> > +    with bkg(f"{cfg.bin_remote} server -L -p {port} -4", host=3Dcfg.re=
+mote,
+> > +             exit_wait=3DTrue, fail=3DFalse) as server:
+> > +        wait_port_listen(port, host=3Dcfg.remote)
+> > +        client =3D cmd(f"{cfg.bin_local} client -L "
+> > +                     f"-s {cfg.remote_addr_v['4']} -p {port} -4",
+> > +                     fail=3DFalse)
+> > +    return client, server
+> > +
+> > +
+> > +def run_send_race_checked(cfg, run):
+> > +    """Retry setup failures, not TLS failures."""
+> > +    for attempt in range(1, RACE_ATTEMPTS + 1):
+> > +        client, server =3D run_send_race(cfg)
+> > +        if client.ret =3D=3D 0 and server.ret =3D=3D 0:
+> > +            return
+> > +        if server.ret =3D=3D RACE_EXIT_PRECOND:
+> > +            ksft_pr(f"run {run} attempt {attempt}: race not set up, "
+> > +                    f"retrying")
+> > +            ksft_pr(client)
+> > +            continue
+> > +        raise KsftFailEx(f"run {run} failed\n{client}\n{server}")
+> > +    raise KsftFailEx(f"run {run}: send() race not set up in "
+> > +                     f"{RACE_ATTEMPTS} attempts, TLS not tested\n{clie=
+nt}\n"
+> > +                     f"{server}")
+> > +
+> > +
+> > +def test_tls_offload_tx_send_race(cfg):
+> > +    """A racing plaintext send must not leave TLS records on an unmark=
+ed skb."""
+> > +    require_tls_setup(cfg)
+> > +    if 'Tx' not in cfg.tls_hw_directions:
+> > +        raise KsftSkipEx("send() race requires DUT TLS TX offload")
+> > +    cfg.require_ipver("4")
+> > +
+> > +    stats_before_local =3D read_tls_stats()
+> > +    stats_before_remote =3D read_tls_stats(host=3Dcfg.remote)
+> > +    nic_before =3D read_nic_stats(cfg)
+> > +
+> > +    for run in range(1, RACE_RUNS + 1):
+> > +        run_send_race_checked(cfg, run)
+> > +
+> > +    cfg.wait_hw_stats_settle()
+> > +    stats_after_local =3D read_tls_stats()
+> > +    stats_after_remote =3D read_tls_stats(host=3Dcfg.remote)
+> > +    nic_after =3D read_nic_stats(cfg)
+> > +
+> > +    check_path(stats_before_local, stats_after_local, 'Tx', 'DUT',
+> > +               require_hw=3DTrue)
+> > +    check_hw_crypto(cfg, nic_before, nic_after, ('Tx',))
+> > +    check_path(stats_before_remote, stats_after_remote, 'Rx', 'Peer',
+> > +               require_hw=3DFalse)
+> > +    ksft_eq(stat_diff(stats_before_remote, stats_after_remote,
+> > +                      'TlsDecryptError'), 0,
+> > +            comment=3D"Peer: TlsDecryptError expected 0")
+> > +
+> > +
+> >  PENDING_KILL_WAIT_S =3D 5
+> >
+> >
+>
+> [Severity: Medium]
+> Does this check hold on NICs that resync TX asynchronously?
+>
+> In race_client(), TLS_TX is installed while the plaintext send() is
+> still blocked. tls_set_device_offload() therefore passes tls_dev_add()
+> a start_offload_tcp_sn taken from the current write_seq, which falls
+> in the middle of the plaintext. The rest of the 1 MiB plaintext is
+> queued after that point. Those skbs are not marked decrypted, so the
+> driver never advances past start_offload_tcp_sn. The first TLS skb
+> then does not start at the sequence number the driver expects.
+>
+> nfp and funeth both initialise next_seq to start_offload_tcp_sn. When
+> nfp_net_tls_tx() or fun_tls_tx() sees an skb with a different seq,
+> the driver does three things:
+>
+>   - encrypts the skb in software with tls_encrypt_skb()
+>   - bumps its fallback counter instead of tx_tls_encrypted_packets
+>   - calls tls_offload_tx_resync_request()
+>
+> The remaining segments of that record see the resync pending and also
+> take the fallback path.
+>
+> The resync itself only runs from tls_push_record(), when the next
+> record is pushed and TLS_TX_SYNC_SCHED is set. race_client() sends a
+> single RACE_TLS_LEN (16384 byte) record, uncorks and waits for EOF.
+> No further record is pushed, so tls_device_resync_tx() never runs.
+>
+> On these drivers tx_tls_encrypted_packets would stay at 0 across all
+> five runs. check_hw_crypto(cfg, nic_before, nic_after, ('Tx',)) would
+> then fail on hardware that is behaving correctly. Both drivers expose
+> that counter, so the test does not skip on them.
+>
+> Would sending a second TLS record after the uncork be enough to drive
+> the resync and get some packets encrypted in hardware? Or should the
+> NIC counter check be relaxed for this case?
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261210184843.1791918-1-rjethwani%40purestorage.com
 
-Thanks for working on this.
-
-On Mon, 2026-12-14 at 10:15 +0530, Punnay Sharma wrote:
-> Hi Rong,
->=20
-> I'm working on read-only custom fan curve support for Legion/LOQ
-> machines. Your series overlaps with it, so I'd like your input before
-> sending mine.
->=20
-> My series is based on review-ilpo-next (98cb5733b225). It adds
-> lenovo-wmi-fan, bound to the Fan Method GUID
-> 92549549-4BDE-4F06-AC04-CE8BF898DBAA. It only reads the curve:
-> temperatures from Fan Table Data (87FB2A6D-D802-48E7-9208-4576C5F5C8D8),
-> fan levels from Fan Method method 5 (Fan_Get_Table), and the active
-> thermal mode from GameZone method 55.
->=20
-> The series modifies wmi-capdata.[ch], wmi-gamezone.c, wmi-helpers.[ch],
-> lenovo-wmi-gamezone.rst and lenovo-wmi-other.rst, and adds wmi-fan.c
-> and lenovo-wmi-fan.rst, along with the build and maintainer files. It
-> doesn't touch wmi-other.c.
->=20
-> The overlap is with your patch 6/6. My driver exposes read-only
-> pwm1_auto_point*_pwm and tempN_auto_point*_temp on its own hwmon
-> device, while yours exposes pwm1 and pwm1_enable for the same fan
-> through lenovo_wmi_other.
->=20
-> This causes three issues: the curve points and their PWM controls end
-> up on different hwmon devices; your PWM scale (0-255 mapped to
-> fanX_min..fanX_max from Fan Test Data) isn't available to my driver
-> because Fan Test Data belongs to lenovo-wmi-other's aggregate, giving
-> the same fan two PWM scales; and in your manual mode, the curve is
-> inactive but a separate driver can't see that state.
->=20
-> Derek suggested putting curve support in lenovo-wmi-other:
-> https://lore.kernel.org/all/CAFqHKT=3Dozs1i1GwTwhh_A3DQauvn78cL8GHvJJGz+a=
-rRsZ=3D1Vg@mail.gmail.com/
->=20
-> I chose a separate driver because the Other Mode dumps I checked
-> expose no Fan_Get_Table method (newer ones handle at most 17, 18, 19
-> and 99; on older ones, id 5 is a different function). So something
-> needs to bind the Fan Method device either way. Antheas also suggested
-> a standalone driver:
-> https://lore.kernel.org/all/CAGwozwFNanrMj4TG1LuxQmRzVXfqc-3Veridf_Xy73De=
-OO8k8g@mail.gmail.com/
->=20
-> I see two options:
->=20
-> (a) Keep lenovo-wmi-fan standalone, with its own hwmon device and no
->     pwm1_enable.
-
-It can't be standalone from the very beginning. Two separate drivers
-controlling the same thing are by no mean standalone. It's mandatory to
-deconflict them in this case.
-
-OTOH, supporting pwmX_auto_point* with no pwmX[_enable] channels is very
-weird, so I believe my series should also help the driver achieve better
-semantics.
-
->=20
-> (b) Expose the curve as auto points on your lenovo_wmi_other pwm1.
->     lenovo-wmi-fan would read method 5 and pass the levels to your
->     driver through a notifier (like the thermal-mode path) or a
->     component. Fan Table Data would join your aggregate too.
-
-Hence, I prefer this approach.
-
-I believe it's not viable to implement it as a notifier, as doing so
-prevents us from testing the sanity of the fan curve before hwmon
-registration.
-
-With wmidev_exists(), we can get rid of the DMI quirk table and register
-lenovo-wmi-fan as a component. In this manner, lenovo-wmi-other can call
-lwmi_fan_method_get_curve() to determine the sanity of the fan curve
-before exposing relevant attributes.
-
->=20
-> I'm fine with either. If you prefer (b), should I wait for your series
-> to land and base mine on it?
-
-Yes, you'll need to rebase yours on top of mine.
-
-Note that you don't need to wait for mine to *land* as long as yours
-properly declares mine as a prerequisite. You may want to use `b4' for
-this use case.
-
-Thanks,
-Rong
-
->=20
-> The work builds on Aditya's RFC:
-> https://lore.kernel.org/all/20260821214728.87773-1-mradityadash@gmail.com=
-/
->=20
-> Aditya's family survey:
-> https://lore.kernel.org/all/53842308-7AA5-4885-94D9-527F6140CA6C@gmail.co=
-m/
->=20
-> Rodrigo's method 6 capture on a LOQ 15IAX9:
-> https://lore.kernel.org/all/DS0PR18MB5477DEB7537E814909B41586DBB22@DS0PR1=
-8MB5477.namprd18.prod.outlook.com/
->=20
-> Your RFC reviews:
-> https://lore.kernel.org/all/f0a05df88c4e0ea2f9b7680b24a94c227e5375e1.came=
-l@rong.moe/
-> https://lore.kernel.org/all/3dca1e1efa285d8644b8ac681a5fb41742ce06a6.came=
-l@rong.moe/
->=20
-> Vladyslav's series:
-> https://lore.kernel.org/all/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99=
-106e414897@gmail.com/
->=20
-> Thanks,
-> Punnay
+pw-bot: cr
