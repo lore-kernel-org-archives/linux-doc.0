@@ -1,74 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392336;
-	b=H6EFls1AtI0HkSKRIs0wgGUPs1mbNJIIC7Y0AkmWSOAC7H4U+Er06bSmBz1v/tZc+2E7
-	 UrCHSmrjLoqoJ3RxGSW1zwlz9SdwA/spYArK7meiQJF0pGcStfZTtdfqiVnsa1a1brGYj
-	 t3Ht68YwlLHTj4qbTqlm2a7JtCSgWrn/tkpnF/bdmIXz4+2oaVmXBPvvH1l9cmmSnB5E8
-	 S3HBuPcibKQeonZai2yD+nU/C018wGwkRK0sQEBBXSwn3bT7Bv5zx+7nb8Og+bNG5Nm00
-	 uFPPNu/ePStQr0qV7/NIDea0i8NcTdtXYpihRE3teFXkq88S7Dq03O10zF4bYLa6cKg==
+	t=1797392416;
+	b=vPwEPRQrrcnscUWDibzp0XA45DioS0YjzWsURBF2wtmZWDo2cY5/x0EBNh0P7A6k5Nc8
+	 xDk+AHAF7kB9rPAGDy8gWk7tmnR+tSsIVqI5upkVOPSCC+eDHJ1wIAjz/s4+s+XtOo3yc
+	 gHh4hmzkQQ/CtMC+k13WSugmxLzUqIZHq0Kb4GMODzZGufdo5VkqYTfeOtQ/nRY28oNeI
+	 nXhQpS9C90vvJP06oYzr9XHUy2j97GUIX/zcQAbDYg3bSU8nb/K5FzlaAI9dqBYHvfDLV
+	 tz9yfSCBF9CVVQH1v8fEmrY51PRMyvE1G2U67xqy5aA5FXWjw+r3/5LulCeUSp77XuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392336;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
-	b=cVMo+1jBlVJLqiuGvTCleEhcwA3cwEDYvdxhb3mrD32+H/LrmjPsVEzbk9ty/rIsOMFp
-	 QaOBOE7pav2bZRbaqUXV+Qt3A+lZ2pcuP75i5iYK8mFmnOkbtqzonQuOiGys8i4y+jZY/
-	 Fwg/9V7exrXU/9FwwwzONLOqbk3OwoW8XAA87x5wRPwfBxMXtrW6xPLpYNZ/kxNr9MISu
-	 /gYLHP2dyaU1vpqUv4oAIiFyk3cMTq/zFyuMKilwbPWAFbw8Dw/PSUXiTzIJf3LhKqJgo
-	 fVLuHmVV87HehiqwkeVz/MblwigIB7pj77TsukhGR9DdEBuLaW5zBYEfexSZncseGmw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rNql0SrA+NnaZH8a5tIAPZUV1B3swxJYTji5aFMfFFo=;
+	b=RkXssoUTe/5nc3155uAcY+jHrQrcztyI7mu5+N9Qi1QIzv1FgIPC3KVxlnQ0i0IuxPsn
+	 B1tnJ0aPaAiYvkJnn9cmigapSs0q+WzUKkvpMYjo9pl6ZP8CX66ejsqyjv35rPKPj1aBR
+	 y0aODPW9jWkfOoCA8Dld6hhnf9meVhB31jPYCFSTDIQXrCVyXj2pNXdyRCfe3xtjDnIe7
+	 s6t4L0OVBTy62WBCaz0wE7sncQqyk+ho6pLKsQsmOwxOYBDBUW17xSsa8dqZyAjXJw9dG
+	 wmuu4emhJrczubpacU/1T15CZMCH9wryJxXQKEHxZ3YoQ0igaYODm0RY8RlX8S2wDcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UNMXigsm;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jbir68XR;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5047606A322
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 03:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5047606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20403606A684
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 03:40:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20403606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UNMXigsm
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94a37bdbae0so257527885a.0
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 19:38:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jbir68XR
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ccca948203aso736344a12.3
+        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 19:40:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797392335; x=1797997135; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
-        b=UNMXigsmofWvVD6etHOW6HCtq3uBmWlutGuPA17y6Ojdr8wsgiaBrhpxt86FLqqu+1
-         MIplmSlQdsQ8C581HgQ5frfowe2Vma/ddZGmnUgAuQUTdoidam9Rp+LQX5hCD7yXIXdo
-         Oda8XjMXRfRkAUamXVmLYIjJ7ldAcTdvHG3m8jTReo482zVF+BHdEqDOwr2mrY+M7Ov8
-         l8Omr0GnzewOTw9Q7I/zGcVfE2RulKKDZQyTIXfaqbiJmf5yaA/4PWxIF92rou4GH7ht
-         HzRMbDawEjGKDomYS6SeGBv+boVu56gpldokrX50XWGQnNaNWb/KGTqjThjJcj4o6Af2
-         btkA==
+        d=gmail.com; s=20260707; t=1797392415; x=1797997215; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rNql0SrA+NnaZH8a5tIAPZUV1B3swxJYTji5aFMfFFo=;
+        b=jbir68XRpVcVdQK4Mc2HiF0m9j+paWIrUbkNaOAnq2XJCuFIlDMtlbVQRuw+tTgvkN
+         awncgSqwvCGAkf8Gg9uL9/4yB1SAMybEEtnXqrSe8hCEi9VyDh92hqnmz7BsAXto9Nqr
+         +9iPcsXlHhQAu9IqLEe5Rb62x4BKpqCoKkR4Om9pIUbtERzEMOpNgoS6LsY/P/BvlM1/
+         vnNbw0cPC/zXd4PDesbrqem1FOOAfQZCfMDvrufc7Udf7mIkhLVv9zMZnIw6U2FX4EFJ
+         CDVtnj7Dc5rnG7gIwR5UrmwJXz94LhYCmJsRPp/FrDB4YO4p492iD1AyqJAxkaOw2uX9
+         xIXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797392335; x=1797997135;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
-        b=v9DAcpSCrLkJK9DLmN1lS0B2BfWPXfcXa9xLvWogC+83lJ1CDcerT9chSUzJHYSOv+
-         lEFLZt++xRaLiC4p50OE8sBTo0VvkygeRR5Mm4Ew13l2yj2tji0QYjN/3Ili1mPZ0uK6
-         vpgYjvCHdym2T9SQTePqCK0P2f0s5sH8Bz+/OBsfhG6KxY5liPn1WqKU1gg5d1KfjlLQ
-         M7VOrJZehsEaZqN2rVMvxk3h1sbh3/8HYRW1IrAalNfT1YRRo8WOdFZFBSkysJKbFC3c
-         Cg4OTHqLUuNGJ3rY/M7jooXZK/VP/aGXUjYHKlGksDrC+KPz+PF9lN1JQrv9S+Gienxv
-         y9Ag==
-X-Forwarded-Encrypted: i=1; AL+hErHjLYqM4y4v1bT+iEt75m1GEYqnjUAwgBxlWsRH7TaChQGz56NgEEnbr2SxpJcdp/XcyHq4aq+O0Mg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENXh6qFUJiKwO3rxJL2pClUZhy4i60+x/8xMVgE8DME135OV4f
-	QVOI39uIYOpehiUxgMeaRm2BKFU7sYLD5U4Q5O9x5weYdPKXjPIec3WQzH+y+CiW63DdAWb/U/f
-	kFxjJJYuvpw==
-X-Received: from qvac23-n2.prod.google.com ([2002:a05:6214:8217:20b0:921:d66a:57a8])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a70c:b0:94c:aa4b:f247
- with SMTP id af79cd13be357-94d49eebec5mr213997385a.81.1797392334498; Tue, 15
- Dec 2026 19:38:54 -0800 (PST)
-Date: Tue, 15 Dec 2026 22:38:53 -0500
-In-Reply-To: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
+        d=1e100.net; s=20260707; t=1797392415; x=1797997215;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rNql0SrA+NnaZH8a5tIAPZUV1B3swxJYTji5aFMfFFo=;
+        b=p5Y2noE8npNTCa0vHlvQvAtNNlzXsAiuWu6nKtSWP9dXOvjNtCTRh+3/i+/IDa5OcW
+         DMExrkT4Fixbu6yy1udDa812ERZcP5Pt4iQBgBzsKbJfuZEfO5P0i6Bt54bYPhuoD6xv
+         IOP+xHY8rJT/iQ7CYcLECmBi/2k+F7RZlQWs8/Z73QoS25vdahB8FsRvy9QQuNEGlwCH
+         m4Z9PfBINyV7KTodEqsMAco3RQzSoTQHo8jZ6Bhq2eLbgzo4Cfb0hCENvzUrZtRUZw/O
+         Un0wFYEFpqDETEWy4gvOoLs+be3IaoAUt1LwmrXUxAZfUdgJtkEpOe+ts/qd2AT9UHbr
+         lquA==
+X-Forwarded-Encrypted: i=1; AL+hErH3l9bbZj366E27T5xi6zrGp7GTAk0lMGeZjAvsL2DBt7gbwUTW6J+XnFo9LetWWO4sWhyi/gam2wc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKa4J/A9REJmV6VHjS7qGU1oDp6GAsWIWsW483GKVwZv8XrSiU
+	xwSSNyrfpr+k5uITvv2xcMhhOOWyud6/vh/+hrSCJWDNqaVTKPXbloay
+X-Gm-Gg: AZFdTZd8rbiWAKI52E+l63nAQ8gjk16k910At/C7KIMQtyGlTgOpGLHlxsqXpkM7xDl
+	G+IE2i4br5dG7AIwdfNoM+X2ZhugoryKHDSHoUPohYEXKKpZnbVB7p/JXetbEcaGvSVpq2pN0Tn
+	4Xl6rdaRRaerP/E+Dua2rxhC+JbuzEATWX7yGJ3Vp3lz+ytCfaXpz3ZOuqXZBqDdAp/ydDK25Yy
+	vKXsT6oBnI63QOya5wc3oV7Ouy4Rf0wbfA22XgcXJ/Q3EHX5NMv2lMD1AgrEIB6Anv1Qkl6kpgo
+	rvVJPF5k0KAKm8UbD5ReDfOXaWPeQekCry4NzFdi47slxOplHXHQPIMI0FcNklRqkLdM2zJQUxV
+	KsAxDHx50pCFck//+/nGvBtyMDa5BYK2PJXLoGB1ZTVZG1B2Auwz5DP07f7KWOBGW96JhpnFwdD
+	i3maMj/Jli0lVT5T6ACxGeGlCc4qp7/HUK3KJavv/d6pajbIM0qsfmNMj+vJgAsPCbf1C/MstZG
+	RU0eIpha4a+xle6qY/LzD8poMxTr3B9R7U2UwmblxXIrlL5oObsRUcEjw0FiTP9Ln0r18YNctOY
+	kMtF2Zrn0bstaLORzazPXc83JrrB/MDjiHRebb+pYxlWRyfbqkE=
+X-Received: by 2002:a17:90b:590d:b0:3b8:b7c8:a857 with SMTP id 98e67ed59e1d1-3b945ea0f13mr1270664a91.1.1797392415401;
+        Tue, 15 Dec 2026 19:40:15 -0800 (PST)
+Received: from server225.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351ed91esm6895503a91.7.2026.12.15.19.40.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 19:40:15 -0800 (PST)
+From: "ping.li" <leeonion.muyu@gmail.com>
+X-Google-Original-From: "ping.li" <ping.li@horizon.auto>
+To: ruanjinjie@huawei.com
+Cc: Ping Li <leeonion.muyu@gmail.com>,
+	ben.horgan@arm.com,
+	james.morse@arm.com,
+	reinette.chatre@intel.com,
+	tony.luck@intel.com,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 00/12] fs/resctrl: Support mba_MBps on MPAM
+Date: Wed, 16 Dec 2026 11:40:10 +0800
+Message-Id: <20261216034010.2738288-1-ping.li@horizon.auto>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130032447.3400694-1-ruanjinjie@huawei.com>
+References: <20261130032447.3400694-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,203 +104,32 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
-Message-ID: <willemb.36aab520ef9b7@google.com>
-Subject: Re: [PATCH net-next v3 0/8] Add Northstar FA TCP/UDP NAT offload with
- per-flow bridge validation
-From: Willem de Bruijn <willemb@google.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>, andrew+netdev@lunn.ch, andrew@lunn.ch, 
-	bcm-kernel-feedback-list@broadcom.com, bridge@lists.linux.dev, 
-	conor+dt@kernel.org, corbet@lwn.net, coreteam@netfilter.org, 
-	davem@davemloft.net, devicetree@vger.kernel.org, edumazet@kernel.org, 
-	fw@strlen.de, horms@kernel.org, idosch@nvidia.com, jonas.gorski@gmail.com, 
-	krzk+dt@kernel.org, kuba@kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	olteanv@gmail.com, pabeni@redhat.com, pablo@netfilter.org, phil@nwl.cc, 
-	rafal@milecki.pl, razor@blackwall.org, rdunlap@infradead.org, robh@kernel.org, 
-	skhan@linuxfoundation.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Florian Fainelli wrote:
-> Add nftables flowtable offload for the original flow accelerator in
-> BCM4708/BCM5301X. The eight patches provide bindings, B53/DSA metadata
-> and exception paths, cached-owner validation, per-flow bridge cache
-> revalidation, an RCU-safe STP accessor, the bgmac backend, KUnit tests
-> and a qualification guide.
-> 
-> Support a standalone WAN opposite an untagged LAN bridge with wired
-> ports and software members such as a PCIe WLAN device. Wired IPv4 TCP
-> and UDP SNAT/DNAT can use FA; software members keep software forwarding.
-> Two standalone DSA router ports remain supported. Require distinct
-> LAN/WAN router MACs, MTU 1500 and one hardware flowtable in the initial
-> network namespace. Include only physical wired DSA ports in that table.
-> 
-> GMAC2 and switch CPU port 8 (IMP0) carry the inline data path. GMAC0
-> and switch CPU port 5 (IMP1) carry TCP control, TTL, MTU and ingress
-> exceptions outside FA. Both protocols require the auxiliary connection.
-> Shared source-MAC guards force continued tuples arriving on another
-> physical port through Linux learning. Resource exhaustion preserves
-> software forwarding. Existing device trees must explicitly opt in.
-> 
-> Changes in v3:
->   - Address Rob Herring's review with a complete BCMA GMAC schema,
->     referencing common Ethernet and MDIO schemas and rejecting unknown
->     properties. Remove the hard-coded unit-address constraint, use
->     plain descriptions and add a complete GMAC example.
->   - Address Nikolay Aleksandrov's bridge review by removing the global
->     FDB netevent and namespace-wide generation. Bridge learning and
->     FDB publication/deletion are unchanged; no static key is needed.
->   - Reuse the cached bridge-path resolver during flowtable GC and
->     admission. Retain validation-only routes for software bridge
->     caches, including hardware-capacity fallback owners. An unrelated
->     MAC or bridge no longer retires the connection. Add no packet-path
->     FDB lookup. Preserve unsupported-path and non-bridge semantics.
->   - Recover asynchronously through GC and queued hardware deletion.
->     Full OFFLOAD-owner release can take another GC pass. Do not claim
->     immediate convergence or zero transient loss during a client move.
->   - Split v2 patch 3 into the generic cached-owner API, per-flow bridge
->     revalidation, and independent bridge STP accessor preparation.
->   - Pair the accessor's READ_ONCE() with WRITE_ONCE() in br_set_state().
->     Place the bridge preparation immediately before its new RCU caller.
->   - Remove the driver's global FDB-event handler. Per-flow destruction
->     retires NAT rows and shared source guards. Keep other topology and
->     policy notifications.
->   - Add focused GC/reference/ownership tests, update queued hardware
->     admission tests and document the new convergence policy. Repeat
->     targeted board qualification of the driver and flowtable code.
-> 
-> Changes in v2 (retained features):
->   - Support the usual bridged-LAN router layout and software members,
->     with shared source guards and ordinary LAN switching preserved.
->   - Validate the owner's cached routes and neighbours without creating
->     entries; obtain the authoritative reverse peer for ingress guards.
->   - Strengthen TCP control, route-policy, next-hop, low-MTU, exception
->     guard and notifier lifetime handling. Reject uncertain hardware.
->   - Correct the register-window binding and auxiliary CPU-port naming,
->     expand tests and document bridge and fallback qualification.
->   - The v2 global FDB generation is superseded by the v3 GC approach.
-> 
-> v1: https://lore.kernel.org/all/20261116222519.1416501-1-florian.fainelli@broadcom.com/
-> 
-> Dependencies:
-> The base-commit and prerequisite-patch-id trailers identify the tested
-> net-next snapshot and the same five independent fixes supplied with v2:
-> 
->   net: ethernet: bgmac: validate RX length against the DMA packet capacity
->   netfilter: flowtable: do not forward frames not addressed to the host
->   netfilter: flowtable: retain offload ownership until deletion completes
->   net: dsa: tag_brcm: fix link-local detection with a prepended tag
->   net: ethernet: bgmac: update netdev MTU after changing the MAC
-> 
-> Validation of v3:
->   - December 9: binding meta-schema, YAML lint/style, both compiled
->     examples and 193 validation cases pass. These include all 176
->     GMAC nodes from 44 existing Northstar boards and eight malformed
->     nodes rejected by the revised schema.
->   - The driver and flowtable qualification below ran on December 2
->     on BCM953012ER / BCM53012. The only source change since that run
->     is the GMAC schema; runtime code, tests and board DTs are identical.
->   - ARM W=1 built-in and full module link/modpost, plus targeted objects
->     with FA disabled and BRIDGE=n. No new warnings in changed files;
->     the full build retains warnings in unrelated existing code.
->   - 38/38 combined QEMU KUnit cases. Intermediate generic-only and
->     bridge-cache stages pass 3/3 and 6/6 standalone flowtable cases.
->   - Classic, software-flowtable and hardware TCP/UDP SNAT/DNAT controls,
->     with advancing FA direction counters, raw keys, payload integrity,
->     correct checksums and one TTL decrement.
->   - 160 unrelated FDB add/delete operations across software and hardware
->     controls, both on the active bridge and another bridge. Existing
->     owners remain cached; hardware direction counters keep advancing.
->   - Continued-tuple movement from a software member to wired ingress
->     and back. Measured full owner release was 903 ms in the software
->     case and 1440 ms in the hardware-to-software case. Hardware rows
->     and source guards retire without global FA invalidation; strict
->     delivery checks pass after convergence.
->   - Simultaneous wired hardware NAT and software-member NAT, plus
->     wrong-ingress source-guard trapping. No payload failures or new
->     runtime kernel/FA faults; the board remains untainted.
->   - All eight feature patches pass checkpatch.pl --strict without
->     suppressions. Mail replay reproduces each intermediate tree and
->     the final source, whose only hardware-tested-tree delta is the binding.
-> 
-> A software bridge member was emulated with veth; no actual WLAN radio
-> was tested. A fresh 24-hour soak of the GC implementation has not run.
-> The completed v2 soak does not qualify this changed implementation.
-> BCM4708/BCM53011 hardware, every physical LAN port, FA2/FA+, PPPoE and
-> maximum throughput remain outside this validation. Register access
-> still depends on the bootloader's GMAC3 state as documented.
-> 
-> OpenAI Codex assistance covered implementation, tests, documentation,
-> lab orchestration, changelogs and this unsent submission draft, using
-> kernel sources, prior work and the supplied review feedback.
-> 
-> Florian Fainelli (8):
->   dt-bindings: net: describe the Northstar flow accelerator
->   net: dsa: add Broadcom FA metadata and IPv4 exception paths
->   net: flow_offload: allow drivers to validate and invalidate cached
->     paths
->   netfilter: flowtable: revalidate cached bridge destinations during GC
->   net: bridge: allow RCU readers of the port STP state
->   net: bgmac: add Northstar IPv4 TCP/UDP NAT flowtable offload
->   net: add KUnit coverage for FA and flowtable path validation
->   docs: net: document Northstar FA setup and NAT qualification
-> 
->  .../bindings/net/brcm,bcm4708-fa.yaml         |   52 +
->  .../bindings/net/brcm,bcm5301x-gmac.yaml      |   55 +
->  .../ethernet/broadcom/bcm-ns-fa.rst           |  648 +++++
->  .../device_drivers/ethernet/index.rst         |    1 +
->  MAINTAINERS                                   |    7 +
->  drivers/net/dsa/b53/Kconfig                   |   12 +
->  drivers/net/dsa/b53/b53_common.c              |  520 +++-
->  drivers/net/dsa/b53/b53_fa_test.c             |  124 +
->  drivers/net/dsa/b53/b53_priv.h                |   16 +
->  drivers/net/dsa/b53/b53_regs.h                |   39 +
->  drivers/net/ethernet/broadcom/.kunitconfig    |   24 +
->  drivers/net/ethernet/broadcom/Kconfig         |   39 +
->  drivers/net/ethernet/broadcom/Makefile        |    1 +
->  .../net/ethernet/broadcom/bcm-ns-fa-test.c    |  795 ++++++
->  drivers/net/ethernet/broadcom/bcm-ns-fa.c     | 2209 +++++++++++++++++
->  drivers/net/ethernet/broadcom/bcm-ns-fa.h     |   30 +
->  drivers/net/ethernet/broadcom/bgmac-bcma.c    |    5 +
->  drivers/net/ethernet/broadcom/bgmac.c         |   30 +
->  drivers/net/ethernet/broadcom/bgmac.h         |    2 +
->  include/linux/dsa/brcm.h                      |   34 +
->  include/net/dsa.h                             |    2 +
->  include/net/flow_offload.h                    |   14 +
->  include/net/netfilter/nf_flow_table.h         |   11 +-
->  net/bridge/br_stp.c                           |    9 +-
->  net/dsa/Kconfig                               |   23 +
->  net/dsa/tag_brcm.c                            |  166 +-
->  net/dsa/tag_brcm_test.c                       |  200 ++
->  net/netfilter/Kconfig                         |   15 +-
->  net/netfilter/nf_flow_table_core.c            |   22 +-
->  net/netfilter/nf_flow_table_core_test.c       |  274 ++
->  net/netfilter/nf_flow_table_offload.c         |  174 ++
->  net/netfilter/nf_flow_table_offload_test.c    |  243 ++
->  net/netfilter/nf_flow_table_path.c            |    3 +
->  net/netfilter/nft_flow_offload.c              |    6 +-
->  34 files changed, 5771 insertions(+), 34 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
->  create mode 100644 Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
->  create mode 100644 drivers/net/dsa/b53/b53_fa_test.c
->  create mode 100644 drivers/net/ethernet/broadcom/.kunitconfig
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.c
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.h
->  create mode 100644 net/dsa/tag_brcm_test.c
->  create mode 100644 net/netfilter/nf_flow_table_offload_test.c
-> 
-> 
-> base-commit: d1f4b7c6b997c29de67ad7178ababac2328cb1b4
-> prerequisite-patch-id: cc5740b3c0df34f00a185bc49b48af0de0b4f246
-> prerequisite-patch-id: 4a2aa7a8f7a1670091364bf8856b1286bdd4e371
-> prerequisite-patch-id: 4dac987af9eb210ace8e99bf06ce4273995692bb
-> prerequisite-patch-id: d322079467996d4b88d7f928251d11869862b32a
-> prerequisite-patch-id: bfc2b85226ebd6baac17d44e5909873c908e821c
+From: Ping Li <leeonion.muyu@gmail.com>
 
-This series fails to apply cleanly to net-next, so CI checks could not
-run. Please rebase onto current net-next and repost v4
+Hi Jinjie,
 
+> The MBA software controller (mounted with -o mba_MBps) takes an
+> absolute target in MiB/s and adjusts that percentage based on the
+> MBM counters sampled once per second.
+
+From the goal's point of view this looks great: users do not need to
+care what each step of the underlying knob means - they just get a
+concrete bandwidth number.
+
+Our concern is the convergence. Since the loop rides the 1s MBM
+worker, when the throttle target is small, approaching it seems to
+take a long time - while writing MBW_MAX to the MSC directly makes
+the limit take effect at the us/ms level in hardware.
+
+So I wonder whether the driver could instead be told what resctrl's
+100% represents on the hardware, through the device tree or similar
+means. For example, if 100% is 200GB/s, a user writing 20GB/s with a
+16-bit MBW_MAX would simply put 65535 * 10% (about 6553) into the
+register.
+
+Thx and BRs,
+Ping
