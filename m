@@ -1,105 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377707;
-	b=j30G6nbbE5U4Wi1p30/4ilupxpk7RwO/P+fNykMfvuGyOLgyQJgzhad283VRos9398Cu
-	 SksgCBpLOgt3H2VDqnSlVmsz3NZSpXMLKFcjzRRS0pZEK5V4iiv9g1agPP5XAx6eq9POz
-	 qTFrSzq4NQhgm4/LZTmOgFgVChDfbREM96ZNM03cSifjZLquwi05Zn9iVJFHqLUTTSEDO
-	 GZrRmfGgVr0Hd+e3mNDwYpGTuzttY4oa6YtbB1xTd+TrGDJOhir6NN2cP93uRCzrdSRDd
-	 qpeB0wJ8BUWPJg4/RBB4I46cRuKlSkNgk7V20fsfDF/Z4hIWwprR1q1X1/DLneKRFyw==
+	t=1797380908;
+	b=uYORfofdtvLVoFaOe+4zcMcSEDsdwjihKFrXcu5GHJDTFsnjoopwpYvotk1e4n0rzpS2
+	 uemUs4K4viHndBX5a+rBuujkPVnCJ+N6v6hQRid5y3K7y7bNmZ21K1Hl2xvtsnq987fRn
+	 Fy1G/9ufoXMcMrAHedhyYYUeWk11+ocTNPVWXAE0/qHFUPRNxi4NUj/+PkcNqpuSs58F4
+	 G1fRshiFO6cNSHJqNKHUqT+rpOXIIH7R9nZZG45kixv/YvlAEYzE+1I3obwfBJWREu+mT
+	 WwfsVH/PpPkDdy7VPuCPu6W6XTf0l/oiuMCRHudb25AcIZr0gOEgOKz1zRd0s7zIujg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3ek+/VSg5BaFAlqPP/Oqg2JwK3tXSQI+3TIFzcd4ii0=;
-	b=h7H3A8gF7NNXVRJkgFZo3qZa8q3cLJ/w9srdeqnzSdgEwSvSoSgHBxMlgqzMblCRVkC7
-	 4yaARm/bX8KmTPlGCj4CqXFFbQqahJl56Kw40efnXJK7lE16K2qnLnzc+8kUyr+TdzuEZ
-	 xbZDSa3TJFk72+4c3u5efW8vey5/hHbVTCOO5HhHMxkrj8iZMh1msEy7W05O3BRyXt7Ux
-	 LTg028t7W6BEoO9amAX3zwOqBNedTd6/xzcn6MdIJI/N+zb84rmxKZTiWwLI2EJ+4w+Ze
-	 o/YD1dl4otl4sghuYuHD+Z1ceOLbh77vAR1mOS+D9IfHaOJOK8uSzRqc6gJVGEHZw1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380908;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lwJcZTC4YxYRCo/kaxUZMMojYi3zHM9BScF73bM5GFw=;
+	b=WMz1AY3LUaQLHYe/kNy/ZjexWOs33hD0M+5fzJ2snrUY5+bHgj/houTgIZqOwBMcjfCt
+	 e3VCijcFVs8SvQmq4O5BC22DL6gqox3EaPsvI9eoV8R400Q31YvD9qUNl64X1NHyg1wt+
+	 TYpsAb7CSwzUpAymCyc4sR8dKoC9Jc+Q4iCvmXyDlwBCSms0S9bQeIyoy2ZluUdt1DW8x
+	 3SpRbtbD0QPOpzBDYlC2FzlREs/47ipGMSe4fiYFkL2P2IDYlBPkc2SSLkRCqQXZSpJNi
+	 acU97oZ4O1YHLsneaitzv6CIE2p16uE80xJZQjqkpPRZOBXMZkXRH1g4jUmY671vztQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KtEkySEd;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlOXvH80;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E77A2606A31D
-	for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 23:35:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E77A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DAB606A31F;
+	Wed, 16 Dec 2026 00:28:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KtEkySEd
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491846221ffso966616f8f.3
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 15:35:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797377705; x=1797982505; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3ek+/VSg5BaFAlqPP/Oqg2JwK3tXSQI+3TIFzcd4ii0=;
-        b=KtEkySEdqD8YjDpWU/VbUuIqLqOopbZ9KLgMDso8nApeQl7WTFYAtwKHI8zcilpPmT
-         07n7ySSBk1KNHEt+3kO3AAt3rLc5jja3J7xidfqjMl0tGIz7onE+gQIaQxkWDs0ONn5i
-         kBxfc3MrvpYWNxQ8XoKjfgbEpFJQwLGg3YGnp58s/ziyj7H5Cs8kv8Igu/ZfdnxhyTSE
-         IqCCb6E6PUfzABTHELR0Pb+hTnUOh1IXX8lIv1IlDLy6fW4RlYUBqvjvLPJPq6jxB5Ee
-         JCcg3DiEY71SqDyC4Z8ZIGs6DeHM9fvG7Rt2QpGNx/CPY0wSMzKrnXHmrRvAOutUdnZJ
-         Ppww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377705; x=1797982505;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3ek+/VSg5BaFAlqPP/Oqg2JwK3tXSQI+3TIFzcd4ii0=;
-        b=qy5erdSlPUeTEBSYUSpYPBYt1vnJsV47Lv2y+m27390DX21HbAZ3eENyJLTaqenIWW
-         y0dz9VVCBmPTg2zJVZyPUM5ck4rW5O6F5sFP+AcZzJxwrhzLgSw/NmedyjGyRAy6+8Cp
-         Sfjh9z6A7MxoF+j+pgFQWX94hky/3ujJWHkxoHf95m3q1wmDGJdP3gby+b6GyMlQVbW/
-         R4KLXo10PT1bwQGOcMUA1XyCUfoVsGlRGB7yy3NhKTQH1Nqdl76l+eOxJskAMTr6xX/n
-         lovDLq/8rmVSRoZCKsuXp7GxDKGhUrRG6/molSNiBPJS1FJ9mmUMZCBvxNZH49glTjiH
-         Kk5g==
-X-Forwarded-Encrypted: i=1; AL+hErGQksJCm7SpT9xnkpUdz/XrJJkBKYKXV5RqgkgB0gIv/6Y4lxi7xBBd9E0l7d9hFTrQIq90D3CyRuQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHefuiDIf7ICRMuRkh9kZP2oQjIsa3Z3xHoF4HqEyztOR0vyI6U
-	PVLNt62L1/o9+TAyOhGcAqzNTuNLAJv1GoSqeGAdG59NGDnplWCLsRMd
-X-Gm-Gg: AZFdTZeygHuSewfajMz8fpJ/DGjAHKI2JxaPNzqOfvKqmf7MBLGEtuYuyJ3CMf3oUF+
-	cJMYGAJfUL0STNpAWpHvHcnx/LMcIJ0sZc4SbyQJHmxikpLt1YZjLZCw/1NhA+FHRTCK45XvWxa
-	x020CRlZTvdew3ykx8/09nuBUm14EWmV5EWUeL4gBsbPoQZJW/di/+I8XuBgHkDwgAEAM/yHlX6
-	s1URk19v2OQAJRAx6oCOJAPnDop8+SK6bkmx9ypZsyigE75NdllNojOCpJec1Yo/ZD4jXLzc01d
-	FZ8w3Mr8HqQsvhrpRh0rTOB5LRYbOn/AGXpjyK5fYfnSZcwgRIs7fKDGFd4MMVHYcEWusWqwxuw
-	9BxHC6WM+UGeaUuU9b+029d82Z49LQSIAMdEUHEhHdP/Kz/zRUWYuhflVjI4krLDk7Ru0FvVUbW
-	kpCeWNh2rzdIcb62kHIJMjdFGjxojypHdzHBwgCQ0qzrRSjtBzDILsTebZkAD995mj6nwKbTKa4
-	lhy8VuFk6ECARF8jfO9DpgthWta80R4YsrE6TMM9MsINGetId0X5xm2VN2xMmfeyQAgxb2z1e50
-	i9BZVJBZ8oT4IBhvf6Cin3ueUSgUsC7PSAfChQeCDjGt70bMmYrTl6SwmIb5+t68hDMtCvwAkyE
-	CgR3T0B9CwLQ4STrxm/jFYqO1mHAAiq1elyWGjTdYDgdvOJnThj2/XSmCSLvICpNCQpIJCZPRDt
-	uOvyO/RkQ=
-X-Received: by 2002:a05:6000:2389:b0:4d0:6857:b988 with SMTP id ffacd0b85a97d-4ea5cea8ff4mr1431374f8f.52.1797377705127;
-        Tue, 15 Dec 2026 15:35:05 -0800 (PST)
-Received: from dev.tailad3858.ts.net ([158.47.184.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm1454148f8f.48.2026.12.15.15.35.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:35:04 -0800 (PST)
-From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: Rong Zhang <i@rong.moe>,
-	"Derek J . Clark" <derekjohn.clark@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Gabriele <rocchiagabriele@proton.me>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan reporting and add simulated PWM control
-Date: Wed, 16 Dec 2026 00:35:02 +0100
-Message-ID: <20261215233502.3242820-1-karpenkovladyslav227@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <b5e68c8d-787e-42eb-963c-057b00c6fabc@app.fastmail.com>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe> <b5e68c8d-787e-42eb-963c-057b00c6fabc@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlOXvH80
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8BA51F00936;
+	Wed, 16 Dec 2026 00:28:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797380908;
+	bh=lwJcZTC4YxYRCo/kaxUZMMojYi3zHM9BScF73bM5GFw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=TlOXvH800f+ffL1JV222QomyuvESOePhFrXA0mIbmzcb5ETxfeqEbEGkm//Vd2nBM
+	 9ZO9mPBouEJBwo2fGYZl7VsD2EWkltQq/2AEKG7CXrDx2CblciWsKZSjb1G2nsCBHm
+	 c6hPzFrK2ThWOI8be74Pnj/H9XQpmTmgDdhUtwA3y28lDuk1uDefISkCI4xg6eR9sW
+	 raKH/p5tdra9TLSkF08Nev13bD1s0zWuQ+tAO4a5o1wnu2qyQy0ibYpfJlFKfj55hq
+	 24t6i5sDqRr578e/FwkdrfsIqtYHh32z3Y49/BomztZK+SZmRT7pA9qxOOTXrwVv7y
+	 gOJ3DZDY3M0Og==
+Date: Wed, 16 Dec 2026 00:28:23 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
+Cc: Rodrigo Alencar via B4 Relay
+ <devnull+rodrigo.alencar.analog.com@kernel.org>, George Mois
+ <george.mois@analog.com>, linux-iio@vger.kernel.org, linux@analog.com,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
+ <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <20261216002823.51e52fbb@jic23-hlaptop>
+In-Reply-To: <ficwz2iu46rb3l24rdzblb65q2rt67yh6ntlaa5mtu6qecnaes@e4llbdsga7yg>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+	<20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+	<20261214042325.3af02a1e@jic23-hlaptop>
+	<ficwz2iu46rb3l24rdzblb65q2rt67yh6ntlaa5mtu6qecnaes@e4llbdsga7yg>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -109,26 +70,104 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Mark,
+On Tue, 15 Dec 2026 09:57:16 +0000
+Rodrigo Alencar <455.rodrigo.alencar@gmail.com> wrote:
 
-On Tue, Dec 15, 2026 at 05:17:52PM -0500, Mark Pearson wrote:
-> It looks like you have dev_warn/dev_info in useful places, so if a future
-> platform that uses this driver gets added to the Linux program we have
-> something to trigger off. Being able to identify the issue during the
-> enablement phase would be helpful (I live in optimism). As I don't have
-> hardware can you confirm that?
+> On 14/12/26 04:23, Jonathan Cameron wrote:
+> > On Mon, 07 Dec 2026 20:07:14 -0600
+> > Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
+> >   
+> > > From: Rodrigo Alencar <rodrigo.alencar@analog.com>
+> > > 
+> > > Add support for the Analog Devices ADMV1355, a 17.7 GHz to 55 GHz
+> > > wideband microwave upconverter.  
+> 
+> ...
+> 
+> > > +#define ADMV1355_LO_IQ_CHAN(_idx, _mod) {				\
+> > > +	.type = IIO_ALTVOLTAGE,						\
+> > > +	.indexed = 1,							\
+> > > +	.modified = 1,							\
+> > > +	.channel = 0,							\
+> > > +	.channel2 = _mod,						\
+> > > +	.address = _idx,						\
+> > > +	.info_mask_separate = BIT(IIO_CHAN_INFO_CALIBBIAS),		\
+> > > +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_CALIBBIAS),	\
+> > > +	.ext_info = admv1355_lo_iq_ext_info,				\
+> > > +	.parent = &admv1355_channels[ADMV1355_CHAN_LO],			\
+> > > +}
+> > > +
+> > > +#define ADMV1355_IF_IQ_CHAN(_idx, _mod) {				\
+> > > +	.type = IIO_ALTVOLTAGE,						\
+> > > +	.indexed = 1,							\
+> > > +	.modified = 1,							\
+> > > +	.channel = 1,							\
+> > > +	.channel2 = _mod,						\
+> > > +	.address = _idx,						\
+> > > +	.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),		\
+> > > +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),\
+> > > +	.parent = &admv1355_channels[ADMV1355_CHAN_IF_COMPLEX],		\
+> > > +}
+> > > +
+> > > +static const struct iio_chan_spec admv1355_channels[] = {
+> > > +	[ADMV1355_CHAN_RF] = {
+> > > +		.type = IIO_ALTVOLTAGE,
+> > > +		.indexed = 1,
+> > > +		.output = 1,
+> > > +		.channel = 0,
+> > > +		.address = ADMV1355_CHAN_RF,
+> > > +		.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),  
+> > 
+> > It's a voltage channel, so why is hardwaregain appropriate rather than
+> > scale?  
+> 
+> there's no raw value for scale to convert, and the attenuators are configured in dB,
+> which changes the RF signal itself, as in hmc425a, ad8366 and admfm2000. 
 
-Yes, for the missing LENOVO_FAN_TEST_DATA case. On my Lenovo LOQ 16IRH8
-(82XW, BIOS LZCN45WW) with default module parameters, I get these
-warnings from patch 4 when the driver binds:
+That makes sense. I'd forgotten about that usage of hardwaregain.
 
-  lenovo_wmi_other DC2A8805-3A8C-41BA-A6F7-092E0089CD3B-25: fan1 tuning disabled due to missing RPM constraint
-  lenovo_wmi_other DC2A8805-3A8C-41BA-A6F7-092E0089CD3B-25: fan2 tuning disabled due to missing RPM constraint
+>  
+> > > +		.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
+> > > +		.ext_info = admv1355_rf_ext_info,
+> > > +	},
+> > > +	[ADMV1355_CHAN_LO] = {
+> > > +		.type = IIO_ALTVOLTAGE,
+> > > +		.indexed = 1,
+> > > +		.channel = 0,
+> > > +		.address = ADMV1355_CHAN_LO,
+> > > +		.info_mask_separate = BIT(IIO_CHAN_INFO_FREQUENCY),
+> > > +		.ext_info = admv1355_lo_ext_info,  
+> > 
+> > So this is the control if we have no clock?  
+> 
+> For frequency, yes. It also configures filter_type and sideband. Other LO control
+> can be found in the child channels.
+You called out in the other thread that it might not be a fixed frequency
+source. It seems a little awkward to have an interface that is kind of fixing
+up that we don't know a clock frequency but isn't able to describe varying signal.
 
-I could not trigger the dev_warn/dev_info from patch 2, because this
-BIOS has no Fan Test Data at all.
+Mind you I don't have a good idea for an alternative.
 
-Thanks for the review,
-Vladyslav
+Jonathan
+
+> 
+> > > +	},
+> > > +	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
+> > > +	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
+> > > +	[ADMV1355_CHAN_IF_COMPLEX] = {
+> > > +		.type = IIO_ALTVOLTAGE,
+> > > +		.indexed = 1,
+> > > +		.channel = 1,
+> > > +		.address = ADMV1355_CHAN_IF_COMPLEX,
+> > > +		.ext_info = admv1355_if_complex_ext_info,
+> > > +	},
+> > > +	[ADMV1355_CHAN_IF_I] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_I, IIO_MOD_I),
+> > > +	[ADMV1355_CHAN_IF_Q] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_Q, IIO_MOD_Q),
+> > > +};  
+> 
+> ...
+> 
+
