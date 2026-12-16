@@ -1,62 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402292;
-	b=mQEUyQI2cfB8IzLP19shJBgWbA41KZmeXQ3cH4cTFdqQSoej2Xd9yVb9zUQ3Otah8yju
-	 y24xZ3qcDY+UzeFlsutrk3VC6tiAAVb3sjc599uBcX3hrL9oTzvwrphWWjrd8DTuhD1Ki
-	 w3eqxZ9S/T7i8lepiuLKPJrpx4JNg0EjY3nYOxv0a7KZkFr124A28t+ATGTLPCsgIN14y
-	 ejfvhtC6arkn12G7vs9sEmXaiRdXsGxjkT6NXvgRJ8HlJS2A5j4nQANwt+aS66xt7su+B
-	 uKyN+vySleAQwhH2LOVLJ7qtTSfdN9rrT9Bc2/I/HZsJe9wb6Xg3jn3eE/bDmnAjXgA==
+	t=1797405106;
+	b=EkxQHoGQLAJhtC6QXf9bErCbpYvCLAZQgB6ZLdYQ77SAc32VzMIUOGsogA3Osj3nI+Sk
+	 wH1ucaxOqsbbymEreZJ/1+cWq8m11gjBPR1puQXoW+sQv+I9PS2HQroY7uPyR6whPdJkr
+	 hMOwRw3WRSM+BJ9N4+mtqkRW1MKwt1/9FM5iZ9YJ/r4+vqU+aI6d+CrZmSIqFxEZTj7ei
+	 PEi63bRzPAmrWwWwO9oJu0nH86XCMM4vyRf8qp+CRRzRqhsZUDhVOg14gRNrg9t2JTyrY
+	 ZeOTo9VILqf6tciu2HXPQaMZS1gBR8D6NwXRyN6dWrRrlO6LQ5h9LEoXpAdLfqM6ImQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402292;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5SJj+53LF6LsqqOkMT7wimjPtVFJ+H7ndAuQpFniyGQ=;
-	b=jTPjEmZNmRgRJR8j2MtPM/q5vNuEiR2BuuJ0kBuSw47gBZXOzETBizlktpKsObR3/kEF
-	 8ADVBTP2TqH5sqJAM4PNAzczTs/bkRhe3SwqS2v75t2Ty+sKX3WHExJeYupKpqUR0eAif
-	 iHSn0o+i3SzSxOQPkayorYC73voh9o95vlcDFzMcYBEYrmOIWYuVTMrR6RorwHQO3j6xL
-	 1JPSB3vtY9anFD6GOOo0w6u7QsEpTlFs21YDGegKTaMZ8ngBeJYWcuiIHhnV6k3coV85K
-	 Y9JOMRdMKf9eSB020T0KNTsrem9Xg/DPNR2wJvJNHA5OfxNpWxtVTtt0f/c9ECnTm+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405106;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HMrcSrMbM5ebgpJKC5IFUKqieFa/qIa9pbAsjeMjM78=;
+	b=m+t6FQSXkKnrvweWjSVdoImnXeeuAjwSU29zsQ5274SldzB/clbkdpfHvsWg2P8rTK0m
+	 QvW3HYfCXOL9cBHqowH+xc1koifQrCs/kVKPgXYiSwcVyCQxq+E/UYJRQ03hS4cWARzta
+	 HvaQznocuIapYhc3NMsSJDdBn4G9pF1hlRXy3O9RuH2AKJBup1lsqjVm9Xfu9h6YM/7yK
+	 wHNoUaTKKuU3IbO7q2O17neDzV+b20wdqOvUEEAz34S1cWgo6VOSwuvYdUlmA4s25A3t0
+	 0N7wRibbZPcu5k5O2dwEY7sQQxpzM/OX8rKG2P4AH+cwibIUeY9F9Y+odV5nxRhDyxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRwlgnnY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETvguR8f;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D27606A31D;
-	Wed, 16 Dec 2026 06:24:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDF3606A31D;
+	Wed, 16 Dec 2026 07:11:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDF3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRwlgnnY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF0161F00936;
-	Wed, 16 Dec 2026 06:24:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797402291;
-	bh=5SJj+53LF6LsqqOkMT7wimjPtVFJ+H7ndAuQpFniyGQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BRwlgnnYEW32VsCpFyCVQVA57E9lqouubO45alw4mmQ9DQ5QZ91tXMHD+LyT1VG1A
-	 xQRVSev4TjtM3+X2spk4y4zJGbrRQQGVS87sLzzeWaErnIX287HeYRWJ07KGJUUwkd
-	 witk1LOWIifnxotxks9iSJ6OF7MWmq1kKA0F5VzalQZj/b++YBJ2ItQBHkvnyy5kRA
-	 zus6S2sW5I422b7IH0RsbZRjvXks+Bxzg4KV9oxfbSmt/jlyj/jVOauj5m4MWxDLVj
-	 S1Cm7dhpfZFjhvAiZGnLRV6iCLWnm9E6bMSYCOC9WuL5kuNmnFBxBXxtEDq4FNOev/
-	 i4ZnEOWWBV4Ow==
-Subject:
- Re: [PATCH net-next v7 3/3] net: phy: acx00: report receive statistics
-From: netdev-bot+sashiko@kernel.org
-To: james.hilliard1@gmail.com
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- willemb@google.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, o.rempel@pengutronix.de,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org
-Date: Wed, 16 Dec 2026 06:24:50 +0000
-Message-ID: <179740229038.3136.10514736308703237162@kernel.org>
-In-Reply-To: <20261210-submit-acx00-phy-stats-v1-v7-3-d32bb6de5669@gmail.com>
-References: <20261210-submit-acx00-phy-stats-v1-v7-3-d32bb6de5669@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETvguR8f
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20PXs2335628;
+	Wed, 16 Dec 2026 07:11:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=HMrcSr
+	MbM5ebgpJKC5IFUKqieFa/qIa9pbAsjeMjM78=; b=ETvguR8fBIrEzUNaF4MOt1
+	+qssAzB5Qp19dwAiq9DdxRPnqu5d6gYDX4i/NMkLWpRr1pDsIxr5coKtc7yzV1wF
+	AYH/RZck7rWThckmo9rWFO5Ssz6SHufZ1buuE8l+DvPGa9o0cpInytxppdGPbwAQ
+	yDswMaOpEJS/4f1TbuWx9HgNm67yApRT9E2pSeYB1jhek/yQJrm48TED7gURaWWT
+	vxNMjYMDI0P37IamnSf839Zb/a7jqqPJsUK5EQvWoK+oiz2GzdPc+nyMz2m5hjW0
+	Q0XbG1buP93lbBPejw34vlodgq8egz8kAEh9qKJQYBVvQB0OhHrSdO1WkUNARmyw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbkxeh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:11:12 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG70FeC2985633;
+	Wed, 16 Dec 2026 07:11:12 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf81fh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:11:12 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG7B7BK44892520
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 07:11:08 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C88252004B;
+	Wed, 16 Dec 2026 07:11:07 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1862720043;
+	Wed, 16 Dec 2026 07:10:51 +0000 (GMT)
+Received: from [9.39.28.209] (unknown [9.39.28.209])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 07:10:50 +0000 (GMT)
+Message-ID: <be130014-3796-4274-aff9-6ee9799d686c@linux.ibm.com>
+Date: Wed, 16 Dec 2026 12:40:50 +0530
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,159 +86,159 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
+To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ <20261215022449.1757605-2-ynorov@nvidia.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261215022449.1757605-2-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: Z01Zk5EaBqxtK95FdiYbFzaYZfhqOhoI
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b223991 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
+ a=mEYHcMWIA2-6HVJa0OsA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyNyBTYWx0ZWRfX7UwOOt8Gyv1/
+ eVMM0ZX0msV5lJnVpxmvTfm0IeSu3Ytt1vGy2+MkMJbQi6piN0puXOs58FcbRfp3wMe2GCRbPGD
+ DEfSyQxiQeb7ZV4eQK4lBkNMPwzMKEfhi3y9GWSXaVz/a7S/fMtfIEKYUxuRkspcVhRSuRO4jkJ
+ +PD87vh8a1Gp1RA6C3qH/RPgkFI2PsTk+7WXUWyeJ+l6Ri9RhYbt/U2hpVOF5zVsPGrC90q9uv3
+ sUlH7uOmRh4MN/41MIX4EKXM1rY2NSwlaKbFq6Clu+bkf7IVD6D1T39tWSEn6bAjyks7NjDTyo3
+ Zk3cV3pFshQo094CzosQmZML2J293EyEaiswTlHmZ8EecJ1zxjLu6do07duodJc1rDTM1XJIBiI
+ KLUehAVt1GmiVk3u9VVz2q2mtqieI5ePMrfXySuQAWRrUNjhTzXD08M6HBOz1GIilTR30spRtTK
+ TBqROv4F0VvX1le+CxA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyNyBTYWx0ZWRfXy6MG/Ki8WhWP
+ PhEZY/oloGKClAIJDrzM3ETIQFg4FPG7DLRTj4qW/lWajbCtouhMx48Na5x8wOjs/aFVXpHngLS
+ qRWnrCHRMeUh8d4enFAqDRaBA5j80fI=
+X-Proofpoint-GUID: 1GEhZzlpzntt3n3CFg9-cXsqyAE--Gfv
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160027
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] acx00_ephy_resume() (drivers/net/phy/xpowers/acx00.c) clears
-  priv->stats_active and priv->stats_valid unconditionally, without…
-- [Low] In __acx00_ephy_update_stats() (drivers/net/phy/xpowers/acx00.c),
-  the `elapsed_ms < ACX00_STATS_MAX_INTERVAL_MS` (320 s) cutoff and the…
-
---
-
-net: phy: acx00: report receive statistics
-
-This commit makes the AC200/AC300 PHY report its receive frame, byte and
-CRC-error counters through the get_phy_stats and update_stats callbacks.
-Counters are sampled under state_lock, with checks for wraps and for
-deltas that are too large for the elapsed time. Baselines are invalidated
-across reset, power-off and resume, and the software totals are kept.
-
-> diff --git a/drivers/net/phy/xpowers/acx00.c b/drivers/net/phy/xpowers/acx00.c
-> index cee6c7ff0278e..1527f6c591573 100644
-> --- a/drivers/net/phy/xpowers/acx00.c
-> +++ b/drivers/net/phy/xpowers/acx00.c
-
-[ ... ]
-
-> @@ -110,6 +147,149 @@ static int acx00_ephy_write_page(struct phy_device *phydev, int page)
-
-[ ... ]
-
-> +static int __acx00_ephy_update_stats(struct phy_device *phydev)
+On 12/15/26 7:54 AM, Yury Norov wrote:
+> The scheduler needs to restore the preferred CPU mask when CPU hotplug
+> removes the last preferred CPU. Move the steal governor's reset helper
+> into cpumask.h so the scheduler can use it in the following patch.
+> 
+> Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
+> to restore all active CPUs as preferred.
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+>   drivers/virt/steal_governor.c | 16 +++++-----------
+>   include/linux/cpumask.h       | 13 +++++++++++++
+>   2 files changed, 18 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+> index 81e5089ba824..99bebd3dee8c 100644
+> --- a/drivers/virt/steal_governor.c
+> +++ b/drivers/virt/steal_governor.c
+> @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
+>   	.low_threshold	=	200,	/* 2% */
+>   };
+>   
+> -static void restore_preferred_to_active(void)
+> -{
+> -	int cpu;
+> -
+> -	guard(cpus_read_lock)();
+> -	for_each_cpu(cpu, cpu_active_mask)
+> -		set_cpu_preferred(cpu, true);
+> -}
+> -
+>   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
+>   {
+>   	unsigned int interval;
+> @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
+>   	 * module restores to active if CPU hotplug breaks those assumptions.
+>   	 */
+>   	if (!preferred_cpus_valid()) {
+> -		restore_preferred_to_active();
+> +		guard(cpus_read_lock)();
+> +
+> +		reset_preferred_cpumask();
+>   		return;
+>   	}
+>   
+> @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
+>   static void __exit steal_governor_exit(void)
+>   {
+>   	disable_delayed_work_sync(&sg_ctx.work);
+> -	restore_preferred_to_active();
+> +	guard(cpus_read_lock)();
+> +	reset_preferred_cpumask();
+>   	pr_info("disabled\n");
+>   }
+>   
+> diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
+> index bf89bb3f30f6..b13d099474bc 100644
+> --- a/include/linux/cpumask.h
+> +++ b/include/linux/cpumask.h
+> @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
+>   #define set_cpu_preferred(cpu, preferred) do { } while (0)
+>   #endif
+>   
+> +/**
+> + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
+> + *
+> + * Callers must serialize against CPU hotplug and other preferred cpumask
+> + * writers.
+> + */
+> +static inline void reset_preferred_cpumask(void)
 > +{
-
-[ ... ]
-
-> +	for (i = 0; i < ACX00_NUM_STATS; i++) {
-> +		s64 elapsed_ms;
-> +		u64 count;
-> +		u64 delta;
-> +		u64 max_delta;
+> +#ifdef CONFIG_PREFERRED_CPU
+> +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
+> +#endif
+> +}
 > +
-> +		if (!(valid & BIT(i)))
-> +			continue;
-> +		count = counts[i];
-> +
-> +		/* Include sleep and read time; unseen cycles cannot be recovered. */
-> +		elapsed_ms = ktime_ms_delta(now, priv->stats_start[i]);
-> +		if ((priv->stats_valid & BIT(i)) &&
-> +		    elapsed_ms < (s64)ACX00_STATS_MAX_INTERVAL_MS) {
-> +			if (count < priv->stats_last[i])
-> +				count += i == ACX00_STAT_RX_BYTES ?
-> +					ACX00_RX_BYTES_WRAP : BIT_ULL(32);
-> +			delta = count - priv->stats_last[i];
-> +			max_delta = (u64)(elapsed_ms + 1) * ACX00_RX_COUNTER_RATE;
 
-[Severity: Low]
-Should the 320 second cutoff and the byte-rate max_delta bound also apply
-to the frame and CRC-error counters?
+I guess it is better to use set_cpu_preferred over the mask to avoid any
+data race or torn reads as we had earlier.
 
-ACX00_STATS_MAX_INTERVAL_MS comes from ACX00_RX_BYTES_WRAP. The commit
-message describes the rule as a byte-counter property:
+(IIRC sashiko had warned of such cases when i had it as cpumask_copy
+and I see it has warned of similar one now)
 
-  "After 320 seconds an entire byte-counter cycle could have gone unseen,
-  so start a new interval instead."
+>   void set_cpu_online(unsigned int cpu, bool online);
+>   void set_cpu_possible(unsigned int cpu, bool possible);
+>   
 
-The RxFrames and RxErrors counters wrap at 2^32. At 100 Mb/s, at most
-about 148,810 frames per second can arrive, so those counters take hours
-to wrap. When the gap between samples is longer than 320 seconds, their
-deltas could still be recovered, but they are dropped and the baseline
-is replaced.
-
-One way to hit this is system sleep with WoL enabled and without
-MAC-managed PM. mdio_bus_phy_may_suspend() returns false, so
-mdio_bus_phy_suspend() only calls phy_stop_machine().
-mdio_bus_phy_resume() then jumps to no_resume, so neither driver callback
-runs and stats_valid survives.
-
-If the sleep lasts more than 320 seconds of boottime, everything counted
-during the sleep is lost from RxFrames and RxErrors, not only from
-RxOctets.
-
-The comment on ACX00_RX_COUNTER_RATE says the per-byte event bound is
-deliberately conservative. Could the commit message and the code agree on
-which counters this rule covers?
-
-> +			/* Keep the last accepted baseline across an invalid sample. */
-> +			if (delta >= ACX00_RX_BYTES_WRAP || delta > max_delta)
-> +				continue;
-> +			priv->stats[i] += delta;
-> +		}
-
-[ ... ]
-
-> @@ -534,6 +733,9 @@ static int acx00_ephy_resume(struct phy_device *phydev)
->  	int ret;
->  
->  	mutex_lock(&priv->state_lock);
-> +	/* WoL can keep the PHY counting while phylib polling is stopped. */
-> +	priv->stats_active = false;
-> +	priv->stats_valid = 0;
->  	ret = __acx00_ephy_power_on_and_resume(phydev);
-
-[Severity: Medium]
-With WoL enabled, can this lose the counts gathered since the last poll?
-
-The driver does not set PHY_ALWAYS_CALL_SUSPEND, so phy_suspend() returns
-early when WoL is enabled:
-
-drivers/net/phy/phy_device.c:phy_suspend() {
-    ...
-	if (phydev->wol_enabled && !(phydrv->flags & PHY_ALWAYS_CALL_SUSPEND))
-		return -EBUSY;
-    ...
-}
-
-On ifdown, phy_stop()->_phy_state_machine_post_work()->phy_suspend()
-never reaches acx00_ephy_suspend(). That means
-acx00_ephy_snapshot_stats() and acx00_ephy_control_power_off() don't run
-either. The PHY stays powered and keeps counting, and the baseline from
-the last poll is still valid.
-
-On ifup, phy_start()->__phy_resume()->acx00_ephy_resume() clears
-stats_valid before taking any sample. The ac200/ac300 power_on() returns
-early when the block is already powered, so the hardware counters are not
-reset. However, __acx00_ephy_config_init() then sets a new baseline with
-stats_valid == 0, so nothing is added to priv->stats[].
-
-Everything received between the last poll and resume would then be
-missing from RxFrames, RxOctets and RxErrors, including traffic that
-arrived while the interface was down. MAC-managed PM with WoL (phy_stop()
-on suspend, phy_start() on resume) seems to take the same path.
-
-The elapsed_ms cutoff and the max_delta bound in
-__acx00_ephy_update_stats() already handle long gaps in polling. Would
-calling __acx00_ephy_update_stats() here, before clearing stats_active
-and stats_valid, keep these counts? On the normal power-off path it would
-do nothing, because stats_active is already false there.
-
-This also seems to contradict the commit message:
-
-  "Take a best-effort snapshot before suspend. Invalidate baselines
-  before reset or power-off and establish new ones on initialization and
-  resume, preserving the totals across these transitions."
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-submit-acx00-phy-stats-v1-v7-0-d32bb6de5669%40gmail.com
