@@ -1,73 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426302;
-	b=ZdpGith8Q8OmKYs/EU/OZPUc1Tck5SCaJCwYnWtDIyJqYwoh2m3q4XdaTvZpI/zsa3eD
-	 wGpa5clzcKzYPqdSlfwzWkJvMHSxDsaWW1zqFM4ot0QB3twk2ZNuq0/0YoxNW6FUGIf8O
-	 RpaAW21oo4h9e54BMXY5KpwiwwM3w+Cc8sPLZB70itJqYDlT06yh2rkGPeun5ZhYIYdpw
-	 vKw19MrWgWXOX9saxJXxtazFrirnv4XqRvvJvWJijFRO7EqNBHvbF7M+hAF0Bk4TWChoC
-	 svB3tY5uxxoweCIotsCYyK3O1Zj356pRKNuX2LnvdRG5hyApjUZVAk3yQPMjXH4pSlw==
+	t=1797426647;
+	b=L3z4p9vONw+6xOIYDEgqwSPYukn79Ndo2mEdq/2fPignNBa9wAS6swkWuGoZsU6LGDcP
+	 4gnrvH/7dJJOruQJHg68P+LBhFJDSxqHaxv/tSygT4aTnXA+NliF0UabhqyBvbIfRS/Gj
+	 xermmsYpkEr3raknLkMgm9tWn163VezyjXriBApDVNjNEvCjhV/2K51KIc4HRJfOvSCXQ
+	 rfCEY5/g2rVWOzsZBQEsB9SBBZHezwip0wTPqD2hfMcHEKHZ7/0c7BEhM3xYx0U7RM4r4
+	 Y+z0yrUZd5/+WMWshqbB80x3gp15DdUQX+YsaYvN3bZUT+sSbRYZUSWmYm9BYzsbGgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426302;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
-	bh=F13VM/YFhZxrLIbGxGSeHQhDwq+E1zSyLwANS7n2+dE=;
-	b=0lts4GN25O+r5upH7302T6U9kNWOuKW8RKPBvZvgB3wvgcR15QlpZL2IicFHQNQ8vx+r
-	 hNAzEPoZRJ4fntBZxx969qTpRNiQUrKI1+TrMHywncV8cJX61DJpzBE1SIMqpq238O6XB
-	 NU9+qtxmb+hrfZh8PrM98d2yTsz1jHrmXno/wQ162UmqzcTfeKICmaDrgSlFLxtUapK+z
-	 4oz0mPvdD1e7yjJ3HNT/2T80vFF+CRcgoXeNqqAk11Ak/Q/RW0q+G9xC9GBdzy15gARrF
-	 JHvTGxoMbx7sHHtYCeH03hCvnLQfMajUytCjj9eQvbriggGLa/vIoHY10u8JR1X4pyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426647;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=t8/lsFGun9sVDyH4IU5GPl+xoV6+Dl4L76rQHDOiyGw=;
+	b=aaJuGIbKuFK2Vkg3fKFAd7wRXvtS4zlGvg8vitHjoSl9vCchtQLnnIjdi7S+TQOISWbG
+	 +iz0jIIEH9Uqq6e58iZtGWQsJ8BzWyW2hI995rnmuTXaNuYhKD7NR7nfh4cK3KbDMD3lX
+	 QkJ2MseN0kQ3m9qqkW6D2HTPmZGPwR53vYB039ar0WxdePcVCXOw2OD2lCntONjozFS6W
+	 DRQyLdq7u3y0IhkH2KVmjvivkhC4MWPWQYhRflAWlPN0xyVfKyPo/usbnxJSj6FS4XBER
+	 0c9RdPN1SGRHCmBbRuQB6TG3job9DGzgXZ90WKhKOgISdUlp86V9s/0sKD8Uyv4NYzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5cB2B6a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uk9LRPVd;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F954606A337;
-	Wed, 16 Dec 2026 13:05:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0DC606A31D;
+	Wed, 16 Dec 2026 13:10:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A0DC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5cB2B6a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF1171F01562;
-	Wed, 16 Dec 2026 13:05:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426302;
-	bh=F13VM/YFhZxrLIbGxGSeHQhDwq+E1zSyLwANS7n2+dE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=H5cB2B6aKxciB+ySM7evqYXskdwzc2zAtwjEUS6gCT3PgMlMMFhpweDGn6OyRUpw8
-	 iBSFoGDFOE17VDldZgMsyj+6TbqZ3RV7nnUkEahW1JgRJmchKSEqEA4JRkvWt81hQi
-	 p8ZDnWCPUDfuClK9A5KL6PuDClTaShSh+kyswUYZixAmdDPQvnkWir7GCsuDvPP/kB
-	 qTcZhZm8eduSQHkrLfx3WrlIgkjas1Hxm3FIyzuo+RlSGcyk4Yk7pIiRaSI7MrXl9s
-	 gHrb5WsZmt54jgizqQt/jDb9P3OVOBSnjruHozPVim9h+hvpntwolhj0t2uX5tLToX
-	 6qQy5sCpH/g0g==
-Received: by pali.im (Postfix)
-	id 8248882F; Wed, 16 Dec 2026 14:04:58 +0100 (CET)
-Date: Wed, 16 Dec 2026 14:04:58 +0100
-From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
-To: Brian Mak <bmak@nvidia.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	David Cemin <dcemin@nvidia.com>,
-	Lucas De Marchi <ldemarchi@nvidia.com>,
-	Kurt Borja <kuurtb@gmail.com>,
-	Stuart Hayes <stuart.w.hayes@gmail.com>,
-	Matthew Garrett <mjg59@srcf.ucam.org>,
-	Lyndon Sanche <lsanche@lyndeno.ca>, Armin Wolf <W_Armin@gmx.de>,
-	Prasanth Ksr <prasanth.ksr@dell.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uk9LRPVd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=t8/lsFGun9sVDyH4IU5GPl+xoV6+Dl4L76rQHDOiyGw=; b=uk9LRPVdfVFYYPLsdJymn5C2Gm
+	Y4TRd0UjUJ5neW3DIPXYTTO+wZw9N7F7IvStU+RVHVVb98BKer1B42NErnZ8zlVm/lc9DT+LrRbG+
+	D2tKpxV1FlR4bOmJ3NTLA/eh+7yLuUCUPT28duUNQDtT0KIpG+4bUAPQPMwM+/EeU5XF31JZW4D4u
+	157FQN+3REx/vJmHQflqw1G/FjNbxHWzi1feGOgRmYGWtRhk4s7RbFxzMFlNOimmVCRIj77A5Ygzh
+	nA+S4nNf81C/Aw5wKs+3PmY567sFNJJZMPWnAtQbfyFHJwGqy/wmbo+AK8r0nSI/3gIXhHk6QvOqf
+	jltyPhrA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdomL-0000000DoqB-3y01;
+	Wed, 16 Dec 2026 13:10:45 +0000
+Date: Wed, 16 Dec 2026 05:10:45 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Philipp Reisner <philipp.reisner@linbit.com>,
+	Lars Ellenberg <lars.ellenberg@linbit.com>,
+	Chuck Lever <cel@kernel.org>, kernel-tls-handshake@lists.linux.dev,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	nvdimm@lists.linux.dev, Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
-	"Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 9/9] platform: dell: laptop: Don't load if SMBIOS
- replies are too short
-Message-ID: <20261216130458.apugwgjzekzsgehi@pali>
-References: <20261207221954.74225-1-bmak@nvidia.com>
- <20261207221954.74225-10-bmak@nvidia.com>
- <20261214215326.kz7bfj6fkrwmigrx@pali>
- <bf54a232-4704-4a5c-990a-03891d9466d5@nvidia.com>
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	Donald Hunter <donald.hunter@gmail.com>
+Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
+Message-ID: <ayKN1cY6Dqw2z1Vm@infradead.org>
+References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+ <179666322281.13885.3137418719651229732.b4-ty@b4>
+ <axgM71ja7qe_czQG@linbit.com>
+ <1ff5480a-a572-4ca5-bcfb-2a729e361309@kernel.dk>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,88 +81,17 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <bf54a232-4704-4a5c-990a-03891d9466d5@nvidia.com>
-User-Agent: NeoMutt/20180716
+In-Reply-To: <1ff5480a-a572-4ca5-bcfb-2a729e361309@kernel.dk>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Tuesday 15 December 2026 01:02:06 Brian Mak wrote:
-> On 12/14/26 13:53, Pali Rohár wrote:
-> > On Monday 07 December 2026 14:19:49 Brian Mak wrote:
-> >> Since commit 6f918e3d95c9 ("platform/x86: dell-smbios-wmi: Use new
-> >> buffer-based WMI API"), the WMI core rejects SMBIOS call replies that
-> >> are shorter than the request buffer, and the call fails with -ENODATA.
-> >> On the Dell XPS 16 Creator Edition, the firmware returns short buffers,
-> >> so every SMBIOS call fails.
-> >>
-> >> dell-laptop still registers the mute and mic-mute LEDs and the battery
-> >> charge control attributes, because they only depend on their tokens
-> >> being present in the DMI table. Every access to them then fails.
-> >>
-> >> Before registering anything, send the keyboard backlight information
-> >> request that kbd_init() already sends, and refuse to load if it fails
-> >> with -ENODATA. Skip this on machines with quirks, as SMBIOS calls are
-> >> presumed to be working on those machines.
-> >>
-> >> Signed-off-by: Brian Mak <bmak@nvidia.com>
-> >> ---
-> >>   drivers/platform/dell/dell-laptop.c | 18 ++++++++++++++++++
-> >>   1 file changed, 18 insertions(+)
-> >>
-> >> diff --git a/drivers/platform/dell/dell-laptop.c b/drivers/platform/dell/dell-laptop.c
-> >> index 514449fa6e05..e1089284c2a5 100644
-> >> --- a/drivers/platform/dell/dell-laptop.c
-> >> +++ b/drivers/platform/dell/dell-laptop.c
-> >> @@ -2480,6 +2480,24 @@ static int __init dell_init(void)
-> >>   	/* find if this machine support other functions */
-> >>   	dmi_check_system(dell_quirks);
-> >>   
-> >> +	/* Send a dummy kbd LED info request to make sure SMBIOS calls work. On some
-> >> +	 * ARM64 platforms, this may fail, leading to broken devices being
-> >> +	 * registered. If it fails with -ENODATA, SMBIOS calls are not working, as
-> >> +	 * the return buffer has failed validation.
-> >> +	 *
-> >> +	 * If the machine has quirks set, we don't need to send the request, as the
-> >> +	 * device is presumably known to have SMBIOS calls working. This is also to
-> >> +	 * protect against running the dummy SMBIOS call on machines that have the
-> >> +	 * kbd_led_not_present quirk set.
-> >> +	 */
-> >> +	if (!quirks) {
-> >> +		dell_fill_request(&buffer, 0, 0, 0, 0);
-> >> +		ret = dell_send_request(&buffer,
-> >> +					CLASS_KBD_BACKLIGHT, SELECT_KBD_BACKLIGHT);
-> >> +		if (ret == -ENODATA)
-> >> +			return -ENODEV;
-> >> +	}
-> >> +
-> >>   	ret = platform_driver_register(&platform_driver);
-> >>   	if (ret)
-> >>   		goto fail_platform_driver;
-> >> -- 
-> >> 2.53.0
-> >>
-> > 
-> > IMHO, this does not look correct. If the CLASS_KBD_BACKLIGHT does not
-> > work then only the kbd_led interface should be skipped, not the whole
-> > platform driver.
-> 
-> The assumption here is that if the FW gives back a shorter reply than 
-> the request size for this SMBIOS call, then all SMBIOS calls will be 
-> broken. -ENODATA is only given when the FW gives back a shorter reply 
-> than the request size for this call, not necessarily when the kbd led 
-> interface is not supported.
-> 
-> Did you have a different way in mind to check for broken SMBIOS calls?
-> 
-> Thanks,
-> Brian
+On Tue, Dec 08, 2026 at 07:06:48AM -0700, Jens Axboe wrote:
+> Either way is fine, I'd probably prefer follow-up patches for issues in
+> the committed series, and then when you do v6 at some point we can
+> replace the series wholesale with you having folded in the fixes.
 
-I see what you mean. The point here is that this platform driver is not
-strictly bound to the SMBIOS but provides also features which use
-different APIs like PS/2. So it is quite misleading if the kbd led API
-test is used for checking if the whole platform driver should be
-registered or not. Right now I do not have an idea, will try to think
-about it a bit more...
+Eventual wholesale patches would be very useful to get a new full Sashiko
+review.  Right now it has so many complaints that looks valid that it's
+hard to track.
 
-If somebody else has some idea here, please let us know.
