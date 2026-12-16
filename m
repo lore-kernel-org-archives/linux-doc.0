@@ -1,98 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393623;
-	b=zDjImMzhMXfIzgEd95Z4iTnFziQ5mwnbXYxWIg19qPmXVp9qGarnUIFSR16VzCDGhO3h
-	 HKOV0wr41+KYbaEyoAo6Ne8UZB+1/ze4QOj3VmrGCBzBPNFFQv4mwUSzfo3eyeq+yHilL
-	 VqU+GzMtg2elTPoeWxC9/SFCk5/JsY4zDs9gHC38SlfEiIFXrlhJvKdt3EvSikho9i+4i
-	 UFlv1L5moO55YEhhRuXhrL9RDTx10oJ9LhLZPDUKlkJ8pzjhbiKJznhkURD7tRvkdXKde
-	 poCmMzQKKaSIoPq+i7HLmlPij3oU5Y4rziVNF8OYMz/6pX7yGQKNT/sULJ2mi7oYxgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393623;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=aTJrPwuhx1jzAokzpYUDScxOJB1yFo6CLCYBBAzlS6w=;
-	b=mDi1HfYLonjBfPNuD+feNPvWtWyV1/ZXt+CKcGdJ/nIRrydt7skxJEda+PDfJrZZ9xIi
-	 G0QZrik4uPAxnX0bZ139c7Y6xPaVaHJxU4tjhkLIWMqiF0fxVBKxXdSLH5HQu1l8TPCAF
-	 uYFOw4vq4AEDmBsk4q8zDAgvCd/9E7v4tKqf57O5P0A7khLhIcTJ7HpU2yYEIDYkb8vX2
-	 ZmL3Y/bSmOZOkRzSV2xVSW7c6fJMpli4+rwWg0l74/jasRsqeaI7FYeDtF61d34wu6M3r
-	 DHJyWGETKRUqdBUhDULflicOh6KUJhHa9njOd4UCgvNsRSyvviNfHUY53JsZynuGWMQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kaEScoYe;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797393883;
+	b=T4SeCrvzNwCF60gtvlnnqVkGpQmevz3LVdNocikIwvRZ4L1Wp5+hni4lC6G1pwkZY1oi
+	 1c3D6AqB5eOSDMVeeKMkX/Z2t5r5WGvB7sLOImBnKmoqojFDu1rYU9gLStq/PdXty1LUz
+	 jtJVr/BEl7JPVkF8tFpe9K0A3sIDRi5pqnap3wTX57qUpBLTKdkzszqWuQXQvOj0HEp5R
+	 dig5QrZnVNXJSg1eoOlJovAipvrFTrhKFgdMw3U78rvkEqUqHUWk8OEQxNtMRobX+XfYM
+	 jKhsEtJTOTdTlKc95MdrF+Hp05Z7y/xDBy1hfTtVldmThBGXvgdZTX+KdkXQKcCb3Mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393883;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cNNYw9LB5UJG7g0CfvPmNwye3nhLbvXPjex0ZnKx/+0=;
+	b=GG1R7J2CzB+8YGsB1WHYFAgwpZXYucVhP4sj1bqBCCJuRgoEhfeLrbxjHD3XzzeWl2NH
+	 HqnH+ocVKXjWovzNFfjSJX0+2x80dEupSBsiTqSjDUC0saQthY4CSwsXegn12YXDpYSei
+	 sJVd8ZRNVFiuYidYTGRYJF53tY9sMXgP8cTzPYvssKaRe/mC9obDckr0y3MBYlnJMxqd6
+	 OBGwSFigap6lTKlltizftldZHkmxUWEfiy05zaJ6+cUWRicfRbdn9+H1/TSctdmfDKzfU
+	 RnGstxWserhiZvCLuM1+PklZCAVo6MCk9OT5nLDI1CpliNFXrnGnWEEHOB2fhoDZ6xg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LqExw2Kq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.16
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010016.outbound.protection.outlook.com [52.101.61.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0764D606A32E
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 04:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0764D606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4246B606A337;
+	Wed, 16 Dec 2026 04:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4246B606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kaEScoYe
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-170135e43c7so2078059c88.0
-        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 20:00:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797393622; x=1797998422; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aTJrPwuhx1jzAokzpYUDScxOJB1yFo6CLCYBBAzlS6w=;
-        b=kaEScoYeYx+KTRom9942NsFp52b1r31nPmftHkAon8J4yH0lcbt6xhMQpKsocrUs+5
-         WTOCbGRpM1H86iTkVP7txzdxrZYiifZiALJR4akkRMT01bZyxZ0r+BZaXKByENsfG4sz
-         lILLW++kMo+rA8/y4AqTNIxnhSixzC+wylobsqYwg/IKdGNt29XSly0+mQABr9tuHAlc
-         MmXQWCiH3vqlvNW1NnxAbRWX/j5eOTTuT5fLiasaif8+E83uWEsmbPxa3vzX1vS5lhdx
-         xxnqJxqiSQfjJ9m5SVhr7tg8V/I0Z8xovSxRczjtAEWrUbPln2QtkImW2l3mTU6nyPQZ
-         EI3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797393622; x=1797998422;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aTJrPwuhx1jzAokzpYUDScxOJB1yFo6CLCYBBAzlS6w=;
-        b=wVq/9xnq0bzyfQ8axJew7/YevE4itQOnrzjmB97UuEwJmDfFudTsqZbBLUeomDO9v+
-         1563iF/dQ+Lm1ZEGfoDMZOyp3YRphlT0cf2K1poqYdfXphHQDtRaIdBkVaxFnDFbN79m
-         Wcf1gbv3jjerv8YEgsVqDbwjXmAnaPSUHuw7dtzV1+iFvtaCOfSvPqXcdPL/dwiEdvuE
-         joaY7WAa4RzVczpfiATY2NIWh7xuUqfyo1f96VOT6Qe93nz6UJeBbBtteEs4nGmmKeLn
-         iblVcdQ5UsClw6DsQElbQc1uiFf1vDveJuLB7eWFQZhgpKlfO4IH3P4kyhbLsvk05vS5
-         UkiA==
-X-Forwarded-Encrypted: i=1; AL+hErFrc59b3yvFEPLBy3tWV1ZB7o7ApDiRsVXbtv9vXWk7D/aJJn8zanq85YeRHLHK/I5XMsO7vW5smHo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH48+r0+zUbuH0RTvtx1lD3Cl7v+JB7WhXtHe6gdJMtzfLP8knL
-	ZBSv8CkNrBkgLadIXwYgtwSgJOWxCZbTILHRu8izlSQDn1pzrrhDaPsG
-X-Gm-Gg: AZFdTZeo/XiL+YpIsK71tYKS3Nx+p6U8UvGDtTcpzRWaIxqxjFVEkZktp+cx+dTITuz
-	2RgrJ6vT1JMd9acu4BGWIyivklm+gdUELuBP76UdGfXfV2DyYz+s6dtBgtQQS82mcfMYgt9aLvp
-	gsQ5l0xQfzwUK+LJSzZcwxqxzTt9sNx6XmEsOi4N/5mP2J+LSzaaHNFTxteXGGEe5lMCkyEI9ig
-	7IYsulHziVk2YNrf6CFE8Xc7owVwwmKCDnYp6/vqr9tmgSr13+Cyoypm3ZUAlp02zLUvSO6Q1gf
-	/nWdt9yJZ//b6AhI2gWPcWXC7ozur5tzNwlv0PlVaHh07scfb6DDBwFv8EulqGkFK+Wl65BHcMz
-	Y8uqo2Bj1HqOMcL/YiGJWk0i0LqAHX6YReVG1DiEi8hHI+a4lOWcINC0Q12lU4rM/jMa5oaQoMG
-	Rqid55uwScKc4wLGOnwITaz9WZEwqHwneDAMEP0lx8AxYCNm52VlqVaVUMVhO0Qc/xR5BL87Sw8
-	cxV13VWKRoSHRDH29NSpqJTxdfD6y1GKNRs7XPZaH3xfNOcDmHz4sslfilpzWhxhPcujee0myck
-	T/o0e/03fyxhcKS1Lc4rBMTn0lQysNxZizcY9xEre3i78D4HfAyhOMCkEwCs0vk=
-X-Received: by 2002:a05:701a:698f:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1b8ed24bf85mr869331c88.19.1797393621950;
-        Tue, 15 Dec 2026 20:00:21 -0800 (PST)
-Received: from localhost ([20.89.137.63])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm8067245c88.6.2026.12.15.20.00.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 20:00:21 -0800 (PST)
-Date: Wed, 16 Dec 2026 12:00:18 +0800
-From: Mingyou Chen <qby140326@gmail.com>
-To: tsubakui39@gmail.com
-Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
-	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v3 3/4] platform/x86: bitland-mifs-wmi: Export notifier
- registration
-Message-ID: <ayIMeb5lQh1i54z_@qby-laptop>
-References: <20261215-huaqin-hqwi-tm2127-v3-0-f24c0525c877@gmail.com>
- <20261215-huaqin-hqwi-tm2127-v3-3-f24c0525c877@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LqExw2Kq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Enltjv0BFGypr44LXMkAbQCqELgYNIC4kJuoPaZzeGPxU0SA51ADzEkCUByYtZm80F/Su03SLGpDLh5Sp97EdEgnkOVH0OhUaNThIInSswmEg3aRZRwoeZMxR6C+i3r3JzCJCXqdp/xeUKriTpVSaWkEFadUhW8Bns5PLGrvES3/9PO/A7ESc71mBH6NMp1vfFQPxHBLu11nCrLSV4PrYGZRGDLAxwCu0lkcQSHKgdxGOIkLctuJGF/ZXJpH5yOcsB16rM+jEj4X4j4sJaOh1gyCA3Wx3L7EJH+9qHL/VgYT23EFD18Cxt34IshhqIIR1fV2tpnIk9x9Z1yZLvk3GA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cNNYw9LB5UJG7g0CfvPmNwye3nhLbvXPjex0ZnKx/+0=;
+ b=dpEjtTXudFvRc7jntr20V5PIQR41EKPffkXSw6f/06dZV/e0JvDz7k+1jqt4tMfMNAsNOZQOEm9b1Y/9Q6hnLB4TC1b/TShDZ08XuoM9ybgWKGjl2cE45d/9Q4fE0hOT2DOC4D0+eeZ6zoSXf7UrHcPNHjsIEKkAQCChEKib73ocsWVztxcr8GZxHfsU0YMo59146EVYpZ6sb+fZQy9jh1l3+mtqmne4CAl8AHO4GvRA4dcxRZVfGcgali+3iBdWWis7MMkPISrZSd3XZxkUfsKbZ0A5NK8000rXp03hen91LwuavPXrsATXaFc0LlpdtejsBdT260eIPAXmxQsHYw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cNNYw9LB5UJG7g0CfvPmNwye3nhLbvXPjex0ZnKx/+0=;
+ b=LqExw2KqBdS4TPL0JuL3pOqB1jTNxw3YoYdQLPjmjGjWA/vX36RlXGbGcfnKbUujbz7r+8qzPbXwyAx5BaT4ZpBilORtvmSPEF5gMlVayvXs7aa1Q9uZo+yzpIRY7GO4mN88m6yn2OVVMd14IjvZIZgBFZSWt2rPaGrektsCgmAkipYtphJlnfZ9BGrb23sHVx/jCUZpyplVuM73LBepUBWG4ItJmDne5wgR0puH/oYk4fb+SK9/h1QvPtodG2HKI62KZ7QmHZq/65Z7mJekkmOKmgSEN5RGdmpSc1ffiax2/z/0SNRvMJU2w92FmDq8ukrowgXO1Eub+hFpgPiwHA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by DS0PR12MB7583.namprd12.prod.outlook.com (2603:10b6:8:13f::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Wed, 16 Dec
+ 2026 04:04:35 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%5]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 04:04:35 +0000
+From: Yury Norov <ynorov@nvidia.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Wei Wang <wvw@google.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Yury Norov <ynorov@nvidia.com>,
+	Yury Norov <yury.norov@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Ben Segall <bsegall@google.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Fushuai Wang <fushuai.wang@linux.dev>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Ilya Leoshkevich <iii@linux.ibm.com>,
+	Johan Hovold <johan@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Mete Durlu <meted@linux.ibm.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-pm@vger.kernel.org
+Subject: [PATCH v2 2/5] cpu: make preferred CPU policy writers mutually exclusive
+Date: Tue, 15 Dec 2026 23:04:24 -0500
+Message-ID: <20261216040428.1945148-3-ynorov@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216040428.1945148-1-ynorov@nvidia.com>
+References: <20261216040428.1945148-1-ynorov@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BN9PR03CA0142.namprd03.prod.outlook.com
+ (2603:10b6:408:fe::27) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -102,154 +134,220 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-huaqin-hqwi-tm2127-v3-3-f24c0525c877@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|DS0PR12MB7583:EE_
+X-MS-Office365-Filtering-Correlation-Id: d0e35f2a-37b8-47c7-0f00-08df5b29b25e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|376014|7416014|10070799003|366016|22082099003|18002099003|261021123027099003|10067099003|261026140227099003|261028144727099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261022105027099003|261102130727099003|261009223027099003|11063799006|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	0p1aH7FL7MU+FA8gJEJAcbh5Hxz828+GYIihD38MV6Vn6DJLbx8HHvADzc45jsRhhWu9cE0Fg3GQNk1GdukyS5WiZ7IBwmlwQsCM4kGYWtuHrHsLOrSUVoKhwSossQYh1G7ArVShmJRzwmuyDwambJzkJ4BwU71lL9QsGIwr2ko3/hAVQtwhXzNRudz59o6fHQbesLl+r9k5LWfGm43wEMBsNsNLVmllBRRU40VJcdV98P2ovzTeMvTyb6/W4J+u7X3ightO+7VTo043OLSyT1Az4Q1qMSNXicOersjDKXUVmXTGDyAFk9RkWMcUYwZUsCRc7UnC9qOU/lwX3RPFyX7FqnW8Tze24fGuT4RVdesW/bcMM/BYPHawBVSADgJOxFPD5/GW6kzb2nEs6vxoen1GW0hOj9kMV3QdMwJL02NQbAHdOEGzXeS665BU1XMiwIJm8QU9yFwSFNFH+d4Q5BWrK4LXhgcV2vpBDM8FMX41n07hYZfx3o/oSbUbe7JkF5dLwt50PD/vBaSx3QGDWB8bX1w57zNzOqIPbfgrpuQkf9fdRTGNiGGR33sbFouz7WKJL9A6y3By+BinFDMn2E8VDB1G8zhEZ8t3RvKF8vqIo+cH4e635ClJLha3TP5ZbYXdm0UtsLE0nbWImW792Y4bvD6lPomRQrSv6ZpsAk8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(7416014)(10070799003)(366016)(22082099003)(18002099003)(261021123027099003)(10067099003)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261022105027099003)(261102130727099003)(261009223027099003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?812Gdd23EtTW5yGfpnIALsv8cI+TPmBvyDpAihQ2l8J4SEQ44fYp19XFCCKl?=
+ =?us-ascii?Q?7v8bxRfuGrJjWwHgDR9YELmcdpo76PFFR1/LN6pGTSxURdRgt/gV+Q7Ov4Yi?=
+ =?us-ascii?Q?Z08t0CQvY9m1UIJppZt/EayMruiqVx2Xpjp+l7llcFm4LBQ5nu+8sv0cYKXH?=
+ =?us-ascii?Q?Jsn2B5DaBLZV69ZmWuJXxfup8mLVpkVJhyDgZ0CHDrawiMx1+1smKYCuP4of?=
+ =?us-ascii?Q?o4xr+J5ZP1US7x4tBGOPf1I4v0XXaho6muc5tKrcZr0G81Zl7+GD4fGL43Se?=
+ =?us-ascii?Q?Gd1tT16VYT3qMFYGlJPWoocwf0XZGf1lOy4vpnGWRj840NV06Sq0LILnHnz3?=
+ =?us-ascii?Q?8hqqbCudlvP1NieX/ri1Z9VDnhWY64tLqSB7pfKtrVoxFhYIQ9zcizlRXiUv?=
+ =?us-ascii?Q?jKvVeB+uAug5YK2nOg3mpJV20RPf4ojGH51JBCR/gfQ7jaPdoYhUd8CmrTpG?=
+ =?us-ascii?Q?r+uqTv7lSOfduUlgz4oMzqKa2d312S0XhC2eQewtlQ89G9bSUQpGazkSTJs6?=
+ =?us-ascii?Q?hVzCq17hlBgW9pODAUNsYR25JjXNY/4YjcUrfEF+3a56nTR3KTPWSCYlSWia?=
+ =?us-ascii?Q?Tu9mss8fEkRjUgREsg/y/x6mqp0NtGvjKeT7SJ0lZ2+Tz6k8x9CSl3ls+mPn?=
+ =?us-ascii?Q?6MX4JRhIbhw4GB/iHgOmUYDfCltbj6xMfGRlk9kEzBOnMzm1NRqo07j9JZOo?=
+ =?us-ascii?Q?aJThCw7wne4Ga646z+d20PP5Q5/gvYSWIdKlhpX/1zl8mlffoF758we67qsm?=
+ =?us-ascii?Q?EB/K6h2iWoKl2X6DltjQY/ttq4I+ZQW3PxQL8zzp15eqaPfwcRwZDSbDvMZU?=
+ =?us-ascii?Q?Djvow4KlPGLO2F0re4YDoyafgvhntZmB6nPhn7UkJ3QWHlDym9Fstx/5jSaN?=
+ =?us-ascii?Q?5nSTMlpNyobYhoFJ+cDrD7DVEyAWPviUf45DWfm9JqIP0VpleAL2iK2kol5L?=
+ =?us-ascii?Q?F76jZaxDQtAcBy2z2no55cYPiOcwPwqhfLBgOqXhy7iaUYaRW4aLxWGCABDO?=
+ =?us-ascii?Q?Zz7M/7n/dPbLLUAyo6mXGmcFyPy8xwGRPCFKnyj5on958w7cTgUZ8qeqo+/L?=
+ =?us-ascii?Q?k7Lq16/qs7PVzKfikzA82nws45iNW6HmvnidxDOioh9gBGAusvcf8Gkg7xLI?=
+ =?us-ascii?Q?p79Ovor9/NOb9ZEInI/ct0JqeRZ0BzFaHh27kl1gIA9QiPpUcS6L+vggE6sV?=
+ =?us-ascii?Q?IjzEGh7siQcmuVrjEKBZ3lN/ri9OR7/SEAO2HApv7G3Y+8K1OQXJYBeUm4aN?=
+ =?us-ascii?Q?gKHUYFGKcbRZrBUx05zeBBda7Sr8nqUEk9nUf83/LdzxG8scSGhQBuskWhx6?=
+ =?us-ascii?Q?ndumtMTu19QSBnXzkmr76FPsrnKDu161BeZgnNr/me8HoVt0vmV8TYMz6khb?=
+ =?us-ascii?Q?2LGtkWl8JcCRszat0mysOwzh5kyJvc1IC54VkfpKuPrPnmWuSx2+B0bWsNX2?=
+ =?us-ascii?Q?cK6DAL3BxUsuKLUagdNuWgAfKS1Lxp0efxW3QEgwUMOrJmtAChfxvDgTSrBO?=
+ =?us-ascii?Q?U92d8+Ml2Dy16S6JUFfBwV4wfi0q+a2rTA9VxGHaLlVRN5esFHKNgTSxbBzE?=
+ =?us-ascii?Q?K+qLzMTjMJ/l5s1V9/++a5eI9y45Z29cTb7QGYJbO9uPBaBiU9/myN6Zmsts?=
+ =?us-ascii?Q?U2K4ekv6wfjvMjJq169vR0JZC8qRFv9iEwPExwnOW7q2z1FRtLo7M+Dsb/oc?=
+ =?us-ascii?Q?mNvaCjAX7jTcbTMrx5N89CBcBzM8D3q2Mzv6oQmidMyykvIGl1kh0XZHht+l?=
+ =?us-ascii?Q?BO2BqksEAoBi4QTuJg3l5h3Io0NFo2rRT5BAn9QTl8wU+ueNOtXk?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d0e35f2a-37b8-47c7-0f00-08df5b29b25e
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 04:04:35.6858
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sRW7gt5LM007Eoty26Dv1GN2R1k9kotKvFM/DC9tEIAWg/3aR/1TinmhW2pYTDn5MFUwxaf84AoYUrKzrsSRuQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7583
 
-On 26/12/15 10:37AM, Miqi Zhang via B4 Relay wrote:
-> From: Miqi Zhang <tsubakui39@gmail.com>
-> 
-> The MIFS WMI event GUID (46C93E13-EE9B-4262-8488-563BCA757FEF) is also
-> used on laptops that control platform profiles through a separate WMI
-> interface. bitland-mifs-wmi already handles the event device
-> independently of the control interface.
-> 
-> Move the notifier action types into bitland-mifs-wmi.h and export
-> devm_bitland_mifs_register_notifier() under the BITLAND_MIFS_WMI
-> namespace so other drivers can subscribe to events directly.
-> 
-> Signed-off-by: Miqi Zhang <tsubakui39@gmail.com>
-> ---
->  MAINTAINERS                             |  2 +-
->  drivers/platform/x86/bitland-mifs-wmi.c | 33 ++++++++++++++++++---------------
->  drivers/platform/x86/bitland-mifs-wmi.h | 33 +++++++++++++++++++++++++++++++++
->  3 files changed, 52 insertions(+), 16 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ba7650cb86b..87a84141d7f 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -23697,7 +23697,7 @@ M:	Mingyou Chen <qby140326@gmail.com>
->  M:	Ilya Gladyshev <ilya.gladyshev@linux.dev>
->  L:	platform-driver-x86@vger.kernel.org
->  S:	Maintained
-> -F:	drivers/platform/x86/bitland-mifs-wmi.c
-> +F:	drivers/platform/x86/bitland-mifs-wmi.[ch]
->  
->  REDPINE WIRELESS DRIVER
->  L:	linux-wireless@vger.kernel.org
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-> index f032aeb775b..595c1279f9b 100644
-> --- a/drivers/platform/x86/bitland-mifs-wmi.c
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-> @@ -17,6 +17,7 @@
->  #include <linux/device.h>
->  #include <linux/device/devres.h>
->  #include <linux/err.h>
-> +#include <linux/export.h>
->  #include <linux/hwmon.h>
->  #include <linux/init.h>
->  #include <linux/input-event-codes.h>
-> @@ -39,6 +40,8 @@
->  #include <linux/units.h>
->  #include <linux/wmi.h>
->  
-> +#include "bitland-mifs-wmi.h"
-> +
->  #define BI_HOTKEY_CODE(id, low, high) \
->  	(((u32)(high) << 24) | ((u32)(low) << 16) | ((u32)(id) << 8) | WMI_EVENT_TYPE_HOTKEY)
->  
-> @@ -281,18 +284,6 @@ struct bitland_mifs_event {
->  
->  static BLOCKING_NOTIFIER_HEAD(bitland_notifier_list);
->  
-> -enum bitland_notifier_actions {
-> -	BITLAND_NOTIFY_KBD_BRIGHTNESS,
-> -	BITLAND_NOTIFY_PLATFORM_PROFILE,
-> -	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
-> -	BITLAND_NOTIFY_HWMON,
-> -};
-> -
-> -struct bitland_fan_notify_data {
-> -	int channel; /* 0 = CPU, 1 = GPU */
-> -	u16 speed;
-> -};
-> -
->  struct bitland_mifs_wmi_data {
->  	struct wmi_device *wdev;
->  	struct mutex lock;		/* Protects WMI calls */
-> @@ -972,6 +963,20 @@ static const struct key_entry bitland_mifs_wmi_keymap[] = {
->  	{ KE_END }
->  };
->  
-> +/**
-> + * devm_bitland_mifs_register_notifier() - Subscribe to Bitland MIFS events
-> + * @dev: Device for resource management
-> + * @nb: Notifier block for the events
-> + *
-> + * Context: Process context. May sleep.
-> + * Return: %0 on success or a negative error code on failure.
-> + */
-> +int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb)
-> +{
-> +	return devm_blocking_notifier_chain_register(dev, &bitland_notifier_list, nb);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(devm_bitland_mifs_register_notifier, "BITLAND_MIFS_WMI");
-> +
->  static int bitland_notifier_callback(struct notifier_block *nb,
->  				     unsigned long action, void *data)
->  {
-> @@ -1111,9 +1116,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
->  		return ret;
->  
->  	drv_data->notifier.notifier_call = bitland_notifier_callback;
-> -	return devm_blocking_notifier_chain_register(&wdev->dev,
-> -						     &bitland_notifier_list,
-> -						     &drv_data->notifier);
-> +	return devm_bitland_mifs_register_notifier(&wdev->dev, &drv_data->notifier);
->  }
->  
->  static bool bitland_is_ai_key_scancode(unsigned int code)
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.h b/drivers/platform/x86/bitland-mifs-wmi.h
-> new file mode 100644
-> index 00000000000..f19e4085e44
-> --- /dev/null
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.h
-> @@ -0,0 +1,33 @@
-> +/* SPDX-License-Identifier: GPL-2.0-or-later */
-> +#ifndef _BITLAND_MIFS_WMI_H_
-> +#define _BITLAND_MIFS_WMI_H_
-> +
-> +#include <linux/kconfig.h>
-> +#include <linux/types.h>
-> +
-> +struct device;
-> +struct notifier_block;
-> +
-> +enum bitland_notifier_actions {
-> +	BITLAND_NOTIFY_KBD_BRIGHTNESS,
-> +	BITLAND_NOTIFY_PLATFORM_PROFILE,
-> +	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
-> +	BITLAND_NOTIFY_HWMON,
-> +};
-> +
-> +struct bitland_fan_notify_data {
-> +	int channel; /* 0 = CPU, 1 = GPU */
-> +	u16 speed;
-> +};
-> +
-> +#if IS_REACHABLE(CONFIG_BITLAND_MIFS_WMI)
-> +int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb);
-> +#else
-> +static inline int devm_bitland_mifs_register_notifier(struct device *dev,
-> +						      struct notifier_block *nb)
-> +{
-> +	return 0;
-> +}
-> +#endif
-> +
-> +#endif
+The upcoming writable sysfs interface introduces another source of
+preferred CPU mask updates. Serializing individual updates prevents
+concurrent modifications but still allows independent policies to
+override each other's decisions.
 
-Looks great!
+Allow a kernel governor to claim exclusive ownership of the preferred
+mask for its lifetime. This allows the sysfs interface to reject
+userspace updates while a kernel governor is active and prevents
+other kernel governors from claiming the same mask.
 
-Reviewed-by: Mingyou Chen <qby140326@gmail.com>
+Suggested-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Yury Norov <ynorov@nvidia.com>
+---
+ drivers/virt/steal_governor.c | 13 ++++---
+ include/linux/cpumask.h       |  8 +++++
+ lib/cpumask.c                 | 67 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 83 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+index b11576e17c4f..665f2e73f41f 100644
+--- a/drivers/virt/steal_governor.c
++++ b/drivers/virt/steal_governor.c
+@@ -284,6 +284,10 @@ static int __init steal_governor_init(void)
+ 	}
+ 
+ 	INIT_DELAYED_WORK(&sg_ctx.work, steal_governor_loop);
++	ret = claim_preferred_cpumask(&sg_ctx);
++	if (ret)
++		return ret;
++
+ 	/* Lock to prevent unobserved hotplug event during setup. */
+ 	scoped_guard(cpus_read_lock) {
+ 		sg_ctx.steal = get_system_steal_time();
+@@ -294,8 +298,10 @@ static int __init steal_governor_init(void)
+ 							 hotplug_callback,
+ 							 hotplug_callback);
+ 	}
+-	if (ret < 0)
++	if (ret < 0) {
++		release_preferred_cpumask(&sg_ctx);
+ 		return ret;
++	}
+ 	sg_ctx.hp_state = ret;
+ 
+ 	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
+@@ -309,10 +315,7 @@ static void __exit steal_governor_exit(void)
+ {
+ 	disable_delayed_work_sync(&sg_ctx.work);
+ 	cpuhp_remove_state_nocalls(sg_ctx.hp_state);
+-	guard(cpus_read_lock)();
+-	guard(mutex)(&cpu_preferred_mutex);
+-
+-	reset_preferred_cpumask();
++	release_preferred_cpumask(&sg_ctx);
+ 	pr_info("disabled\n");
+ }
+ 
+diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
+index 1817d74399eb..8b2b6e40ab35 100644
+--- a/include/linux/cpumask.h
++++ b/include/linux/cpumask.h
+@@ -132,6 +132,14 @@ extern struct cpumask __cpu_preferred_mask;
+  * cpu_preferred_mutex.
+  */
+ extern struct mutex cpu_preferred_mutex;
++
++/*
++ * Drivers must claim exclusive ownership of cpu_preferred_mask
++ * for the whole period of operation.
++ */
++int claim_preferred_cpumask(const void *owner);
++void release_preferred_cpumask(const void *owner);
++bool preferred_cpumask_claimed(void);
+ #else
+ #define __cpu_preferred_mask __cpu_active_mask
+ #endif
+diff --git a/lib/cpumask.c b/lib/cpumask.c
+index 06b9f3fd8fa0..c27b8534a938 100644
+--- a/lib/cpumask.c
++++ b/lib/cpumask.c
+@@ -3,6 +3,7 @@
+ #include <linux/kernel.h>
+ #include <linux/bitops.h>
+ #include <linux/cpumask.h>
++#include <linux/cpuhplock.h>
+ #include <linux/export.h>
+ #include <linux/memblock.h>
+ #include <linux/mutex.h>
+@@ -171,4 +172,70 @@ EXPORT_SYMBOL(cpumask_any_distribute);
+ #ifdef CONFIG_PREFERRED_CPU
+ DEFINE_MUTEX(cpu_preferred_mutex);
+ EXPORT_SYMBOL_GPL(cpu_preferred_mutex);
++
++static const void *preferred_cpumask_owner;
++
++/**
++ * preferred_cpumask_claimed - check whether the preferred mask is claimed
++ *
++ * Context: Caller must hold cpu_preferred_mutex.
++ *
++ * Return: true if a kernel governor owns the mask, false otherwise.
++ */
++bool preferred_cpumask_claimed(void)
++{
++	lockdep_assert_held(&cpu_preferred_mutex);
++
++	return preferred_cpumask_owner != NULL;
++}
++
++/**
++ * claim_preferred_cpumask - acquire exclusive preferred CPU policy ownership
++ * @owner: non-NULL identity that remains valid until ownership is released
++ *
++ * Call before starting policy work, normally on module init.
++ *
++ * Context: Process context. Acquires cpus_read_lock() and
++ * cpu_preferred_mutex internally.
++ *
++ * Return: 0 on success, -EBUSY if claimed, or -EINVAL for a NULL identity.
++ */
++int claim_preferred_cpumask(const void *owner)
++{
++	if (!owner)
++		return -EINVAL;
++
++	guard(cpus_read_lock)();
++	guard(mutex)(&cpu_preferred_mutex);
++
++	if (preferred_cpumask_claimed())
++		return -EBUSY;
++
++	preferred_cpumask_owner = owner;
++	reset_preferred_cpumask();
++	return 0;
++}
++EXPORT_SYMBOL_GPL(claim_preferred_cpumask);
++
++/**
++ * release_preferred_cpumask - release exclusive preferred CPU policy ownership
++ * @owner: identity used to claim ownership
++ *
++ * Call after stopping policy work, normally on module exit.
++ *
++ * Context: Process context. Acquires cpus_read_lock() and
++ * cpu_preferred_mutex internally.
++ */
++void release_preferred_cpumask(const void *owner)
++{
++	guard(cpus_read_lock)();
++	guard(mutex)(&cpu_preferred_mutex);
++
++	if (WARN_ON_ONCE(!owner || preferred_cpumask_owner != owner))
++		return;
++
++	reset_preferred_cpumask();
++	preferred_cpumask_owner = NULL;
++}
++EXPORT_SYMBOL_GPL(release_preferred_cpumask);
+ #endif
+-- 
+2.53.0
+
