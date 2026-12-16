@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.207
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437040;
-	b=TiDQCtxx86Lt8NJWGAPKK4Xiu+l3SwabvwX99GPOsUniyk+Cyty0eaVskIWzimvKumsq
-	 Ti5dMfLUp4zWJnqwZHI01MKN2FEt0y0YOHzHTQLibt0CC1R3FP64tGuWKlj6dUpW11ejb
-	 7bAtQih4TQrqD/YvvpjW4QYFga67fkyMqNzF0Fcyay0YPetlbAUzDjtEkisZQ4ThkT73Q
-	 31DJ7QQskKCyQsLnAv1KGvtH0q58vOFsJrjKl3McnsVxGuPcBpNSnAXIXWddKEJVWOclZ
-	 EVeNkcylWb/NcyiCYrYYxL0nkDvIrDurm0QgStrxAd6ZdiNUJBP3+bKsR1Xs3DSZJwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437040;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=NFPFWX70XmVltGVpO7yG5y88Cxp6xMeHbavRrus/Ajw=;
-	b=ueLHHrIL/BmFWncQlQ4EBgYtPHfzG7R+p1sFobxGoEJWcAPehmC4PR3Aqoko774MYVM8
-	 B6ZLM4rpTNPFuvne3Y1dUOGRxG3Sl+ZtqjtZXZyxF1yEWyg1HXf9CwOvgmgBRVh7Lgp7d
-	 3CGoP0DawTYNVO1OAt5U6K3XUjPjUFKp1q7c8PsAQyynDnIfNR1xPN5CsZdUJAWD4EUBg
-	 5Ic6lIaQSG0Lv3o4UvSFErDe2T6mTSEh0Gk7cAuMl2BO7XwdijprPU/VRclfK7jc9xy8f
-	 WFZCKlpmPAu++ki/jxjHk4xaP4v853mqqgKvruUUvg5KK6xsZyCrO1c046+R1y6IUuw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=tcwMDYRM;
-	arc=none smtp.remote-ip=178.154.239.207
-Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net [178.154.239.207])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797437516;
+	b=Jl3fcLvalpY8sl85GzX959UroFL2UZ2CXM7VyF99I5e+CYuOQLxXKT6URI3FU9kqVd6h
+	 LrtlOc+IOROLmbsdskWKOp65jyWOgTIIIwLgauIIFGE0TcbM9OMfoiar6LxPqYnOuzqnH
+	 Bs7Yz+6z8zkAzb39gvXLbTvhWDuzC/OGQEFaUrGkbqMuT3FV4qnLtTkQ84+9J/BaNLbzH
+	 N3Z5Atx7IR8FUCFcQWB2ESZZKvc7pgIcBBCeM+lxHYrKu0xnSPcGWQjZ/4ZUWt7UHtSTa
+	 t7O+/qOiT21PZ3iPeJCU+83mFXGlFbBoVKLLjvTOGXfI+V4kszgEoJepp3Ni+USB5kA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437516;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NBFheaBp/3zCJQ2rEwftp6XbSNRhPj+WEOEJtHtzzLI=;
+	b=IpqxePFG81ZyfGSDHdRpRrQhrwMKMNFamj9UPz92H1nwb60eZZ52zj/6FPe5O8nA9Qq/
+	 vLsVsQHasJj9rTWJH17RHC6g6/i6acQyaHjfak4APJGg8F0jpK3GpKQkQqTWyHQjeOEMK
+	 D1p3j5QfCEzPnIm8ohC6axlPl2WsnhmJFuSJgdm24mNbpWLHZjZkM1jruRgYU1ziw1eEH
+	 0ZAcD/onmgctyNjdUeMOtxOL2605QQJ0Va331MSPpdfDqn1dfDAgSDrKPK7G/RsvhCYjb
+	 bdP/a2xLfIIBiHcNxRXqWnCFjn9Omwa022WA6nC+v9hxQR9K8BHIJTr/39fy1vhsMkg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVbVro1T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.52
+Received: from mail-vs1-f52.google.com (mail-vs1-f52.google.com [209.85.217.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F31606A329;
-	Wed, 16 Dec 2026 16:04:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F31606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A526B606A326
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 16:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A526B606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=tcwMDYRM
-Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
-	by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id C466F80885;
-	Wed, 16 Dec 2026 19:03:52 +0300 (MSK)
-Received: from [127.0.1.1]
-	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id l3co0l8aLqM0-YoQE4vXv;
-	Wed, 16 Dec 2026 19:03:52 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1797437032;
-	bh=NFPFWX70XmVltGVpO7yG5y88Cxp6xMeHbavRrus/Ajw=;
-	h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
-	b=tcwMDYRMqKgPV9Ai+RbIC+UULV+REd31LslcuVsXP4bp+J5LSID/sCSHmnflvSE51
-	 ywrrv4FX4VsefJakPOlQoKK/z1gT0W4e87LjwI+IQyhAOy9tMKy2x0r6gYPBz6ajf/
-	 2CZDkZTbyEMyCs8gzWmcmcyP8O5+yDuOkZqKFKUU=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Date: Wed, 16 Dec 2026 19:03:14 +0300
-Subject: [PATCH v5 2/4] fbdev: acquire firmware framebuffer apertures
- before mapping
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVbVro1T
+Received: by mail-vs1-f52.google.com with SMTP id ada2fe7eead31-7d2b25786d9so1095439137.0
+        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 08:11:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797437514; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gjSNXAYkpQEUL3OL9IxFfkOiwPZt02CpXODYPWvLqFGJFMuITDeIC1ouSYXSVnbONS
+         kRvalQcngBeZGjprVgmzQv+1Vmdd+66sGkc9OIPf6CSV3BLuQwxeaye6J88zuVHJVE3W
+         9Sp0WVvAKIoswmh3OQhHb1m2QHinKe+8ZR0s/OapLMzkhRjEn4oV4v1vl7N6KFTB063J
+         TQc3hI3ob2Rbkwp40uYoK8hmTifCjO07qOGClxLVj7WqEv0EE2fxJSFrXglHWRM+REhR
+         yO4aVqVWlUIEmAvI7a/KWk/Q3TmAi2GOzueGO1tmKkfo0QC4drV3jP76bPXi5MOVauzw
+         Dwmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NBFheaBp/3zCJQ2rEwftp6XbSNRhPj+WEOEJtHtzzLI=;
+        fh=mFqN/xf7nEhOMsxNVBH7S7c2VrW3ApfDXFwz2jIJO3s=;
+        b=NwAR1Xe2Y/K1/PCmspPWxL0fTHWmoGEArtVTW4wBd2cOw/GoEQYGoDRIupoZN2BHym
+         ayExG223W+k2y2XVFSV3mBvfzqpZ12XHrN4cS+K4uDHqO+mih6s1oBATqx83WAQgnD/1
+         q1JP3zmXgVbLpvQb9EX5u92m0zr8ZvFCWtlXaW7C5FtH0LBaAxd+ZUoJGlNyQgNZUD2B
+         fV7/DE/jv0E5mTb8bxGmHq6zuSmpCKAFmVw6alevBxW3fnST8N9h50OADfLwvkOFjE+I
+         LN8sUF8+Hsu9CWXmgxKGOjS4jBLvPSTi7kFQMm6B8afwjoXCx4t3rLrUcKebhPFhJCVK
+         rUDQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797437514; x=1798042314; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NBFheaBp/3zCJQ2rEwftp6XbSNRhPj+WEOEJtHtzzLI=;
+        b=zVbVro1TLhc9MeUXgLZIX22mDGfTrkeVklqmEzkY1LLmg/qVcYqWK4EMXq6QHhLJVU
+         +E5LV3yt3dnwiZq78ZWp9R/Q7gd4OlZOyykM2B+Q4Qe7LCx9GpdP1oIr6FPN6sQ3NNsA
+         LKZiPMHNBvLfk3Fhox1ad9GNz8IJdbBm3S7f+Qr79M2roAgYzfg3dzoDOhUMFDXAnkpA
+         MUI9gExBSlPS1ejYbCxaC9HW8mMtrnhrzmVhp5QBIqaWURlShDyVr30V/l07uslP8wke
+         4ef9bG6UeEvja+Dof9gcokf5hRfoDug7sLQIxldZHnYsyLnH7mXeURVsFUAe5y/+3OKN
+         0AuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797437514; x=1798042314;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NBFheaBp/3zCJQ2rEwftp6XbSNRhPj+WEOEJtHtzzLI=;
+        b=NzPDWZxxK+uTAbBcJ8SvCZHdTKe1NcrXsKXAmBU9YqXUML3tACjBrwynPFKmORLe6X
+         eiGLpjmUAm0iNlIUhww6Nkup+A1cO7d9qEwbA3DkIuQ8cwsLAhQNS3oxttCEhZ9lhJ3l
+         Y1zfq34o8uj1Kqvs+LoRnlNxD8SC266EMyNuFQ4bE3x8XFM5totR8WQJ5ZuSehEKcmOp
+         sMm9J8wqEuWb4x18IAH2YjNYn1uXQ8s2aF0IGe3T8raKx0r8a01GUuWot7lswV7X/Wpz
+         HSF9GvzSH5ytM+ZR+nRj73NBBMOgjxWjOJY9C/txv8W2h5rCQygPiIrSyDVMxGUPKh7e
+         pBnA==
+X-Forwarded-Encrypted: i=1; AL+hErGraIBVb/uEznEXa7VGDPTaj7SgqtZuIfe2pQFfdebqAFFchB4wiZQ/yyTcqbqzKAiHm10UY3KkD8I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHd+jZesoQ/JpTrDlpLyNN+gr2nlmHt4MWXVN224xoDuOBzxet2
+	glPq4EPi0nJHYQxuPz9l1czmYZ3Bek4ETsQNClwMuVisThBHG58iA3l/c3qA8+D+2c9w7Ny6ups
+	h0I/FK8S0x6gCyE+xTR4SGLgRXSPpJJg=
+X-Gm-Gg: AZFdTZfmwtAKfaeXixM2qYFjaQlcQA7VlWiSRfG+BVdnNAai0aANmt+nOBqJn5PwkM+
+	Ccr1uWCn9G7hAe6dQhldgG6sr62bNgZYzb2mZbXpHFZi0kmgGYL5q/asF5GZeaySKXDZ06reCeq
+	nJFqyjVVYybg9mKHTSoJiv3Tr+X3tYvgI/iPg1De40MrwzzLzx061aO6a9F3tXQVpUVtATBzWts
+	ia8Z7P2FwDxFC0F8RLGlKZc59qxx57lmHpM4CpiYFypZCyxA35SMqspduDH0inlPOOHpjKXwNoe
+	UV3zbZbW4xC5RsX88QjBG+l3IDCRf9qPvlGWIJUOGzVTzJeixN7+GwCHa+pvZUBDU5Vz/9i5FMd
+	xWKenxUo9knQsnO8Qkshc+9TspRNXDI+UMuxxL9YimSxoXl5UqMFKc9aI+7nJfAdVLKsYFC25v/
+	CgTGAENryp6F4pV5EZlcI1QcryNml1uEtqYxKZqtml9ToQRb1JTusRhEJGXznZMgNyNfsjeqkUM
+	OhsvU5cY47w0eROGguiRv/eK357zl/HaTiquzNYByxAC0QA/ecLE3lQjGoxR/jg4apZlCvFqQ==
+X-Received: by 2002:a67:e7c4:0:b0:7cc:26a8:e726 with SMTP id
+ ada2fe7eead31-7dbd2622c4fmr1208306137.26.1797437514493; Wed, 16 Dec 2026
+ 08:11:54 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -61,127 +106,99 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-efi-earlycon-v5-2-f6be4b2914b0@yandex-team.ru>
-References: <20261216-efi-earlycon-v5-0-f6be4b2914b0@yandex-team.ru>
-In-Reply-To: <20261216-efi-earlycon-v5-0-f6be4b2914b0@yandex-team.ru>
-To: Ard Biesheuvel <ardb@kernel.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, 
- Helge Deller <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
-X-Mailer: b4 0.15.2
+References: <20261210-submit-acx00-phy-stats-v1-v7-0-d32bb6de5669@gmail.com>
+ <20261210-submit-acx00-phy-stats-v1-v7-3-d32bb6de5669@gmail.com> <8454f306-8224-49fe-83a3-e30460462090@lunn.ch>
+In-Reply-To: <8454f306-8224-49fe-83a3-e30460462090@lunn.ch>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 16 Dec 2026 09:11:42 -0700
+X-Gm-Features: Aa3M54q3YTOX-okNYLS95h1e9VsbKfq-RRF0dJYcm30Q3gIfrfCTDGGyCvcPclg
+Message-ID: <CADvTj4qJHTZ2ZLdYda4wDqENgt46TUw7PEjARsRjPovvpQGFcQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v7 3/3] net: phy: acx00: report receive statistics
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Oleksij Rempel <o.rempel@pengutronix.de>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-efifb and simplefb acquire their framebuffer apertures after mapping
-the framebuffer. Ensure acquisition goes ahead of mapping, so each
-driver claims the range before accessing it.
+On Wed, Dec 16, 2026 at 6:33=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
+>
+> > +static int __acx00_ephy_update_stats(struct phy_device *phydev)
+> > +{
+> > +     struct acx00_ephy_priv *priv =3D phydev->priv;
+> > +     u32 counts[ACX00_NUM_STATS];
+> > +     ktime_t start;
+> > +     ktime_t now;
+> > +     int oldpage;
+> > +     int valid;
+> > +     int i;
+> > +
+> > +     lockdep_assert_held(&priv->state_lock);
+> > +
+> > +     if (!priv->stats_active)
+> > +             return 0;
+> > +
+> > +     start =3D ktime_get_boottime();
+> > +     oldpage =3D phy_select_page(phydev, ACX00_PAGE_9);
+> > +     if (oldpage < 0)
+> > +             return phy_restore_page(phydev, oldpage, oldpage);
+>
+> I guess this is LLM induced. You should consider that
+> phy_select_page() either works, or it does not. In general in Linux,
+> if a function fails, it should clean up before returning. So either
+> the new page is selected, or the old page is selected and there is an
+> error. Just return the error.
+>
+> The LLM currently does not understand fatal errors, there is no
+> recovery, the hardware is dead, which if phy_select_page() fails is
+> what has happened.
+>
+> In general, don't make the code more complex trying to read with
+> phy/mdio read/write errors. If it happens, the hardware is dead, there
+> is nothing you can do other than return the error.
 
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
-Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
----
- drivers/video/fbdev/efifb.c    | 12 +++++++-----
- drivers/video/fbdev/simplefb.c | 22 ++++++++++++----------
- 2 files changed, 19 insertions(+), 15 deletions(-)
+The phy_restore_page() call here is needed to release the MDIO bus
+lock. From the kernel-doc for phy_select_page() in
+drivers/net/phy/phy-core.c:
 
-diff --git a/drivers/video/fbdev/efifb.c b/drivers/video/fbdev/efifb.c
-index 6361861b3ccf3..28295829932b1 100644
---- a/drivers/video/fbdev/efifb.c
-+++ b/drivers/video/fbdev/efifb.c
-@@ -478,6 +478,13 @@ static int efifb_probe(struct platform_device *dev)
- 			mem_flags &= md.attribute;
- 		}
- 	}
-+
-+	err = devm_aperture_acquire_for_platform_device(dev, par->base, par->size);
-+	if (err) {
-+		pr_err("efifb: cannot acquire aperture\n");
-+		goto err_release_fb;
-+	}
-+
- 	if (mem_flags & EFI_MEMORY_WC)
- 		info->screen_base = ioremap_wc(efifb_fix.smem_start,
- 					       efifb_fix.smem_len);
-@@ -569,11 +576,6 @@ static int efifb_probe(struct platform_device *dev)
- 		goto err_unmap;
- 	}
- 
--	err = devm_aperture_acquire_for_platform_device(dev, par->base, par->size);
--	if (err) {
--		pr_err("efifb: cannot acquire aperture\n");
--		goto err_fb_dealloc_cmap;
--	}
- 	err = devm_register_framebuffer(&dev->dev, info);
- 	if (err < 0) {
- 		pr_err("efifb: cannot register framebuffer\n");
-diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplefb.c
-index 60e5dcec201ff..bcda04a048bde 100644
---- a/drivers/video/fbdev/simplefb.c
-+++ b/drivers/video/fbdev/simplefb.c
-@@ -599,17 +599,11 @@ static int simplefb_probe(struct platform_device *pdev)
- 	par->size = info->fix.smem_len;
- 
- 	info->fbops = &simplefb_ops;
--	info->screen_base = ioremap_wc(info->fix.smem_start,
--				       info->fix.smem_len);
--	if (!info->screen_base) {
--		ret = -ENOMEM;
--		goto error_fb_release;
--	}
- 	info->pseudo_palette = par->palette;
- 
- 	ret = simplefb_clocks_get(par, pdev);
- 	if (ret < 0)
--		goto error_unmap;
-+		goto error_fb_release;
- 
- 	ret = simplefb_regulators_get(par, pdev);
- 	if (ret < 0)
-@@ -637,24 +631,32 @@ static int simplefb_probe(struct platform_device *pdev)
- 		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
- 		goto error_genpds;
- 	}
-+
-+	info->screen_base = ioremap_wc(info->fix.smem_start,
-+				       info->fix.smem_len);
-+	if (!info->screen_base) {
-+		ret = -ENOMEM;
-+		goto error_genpds;
-+	}
-+
- 	ret = register_framebuffer(info);
- 	if (ret < 0) {
- 		dev_err(&pdev->dev, "Unable to register simplefb: %d\n", ret);
--		goto error_genpds;
-+		goto error_unmap;
- 	}
- 
- 	dev_info(&pdev->dev, "fb%d: simplefb registered!\n", info->node);
- 
- 	return 0;
- 
-+error_unmap:
-+	iounmap(info->screen_base);
- error_genpds:
- 	simplefb_detach_genpds(par);
- error_regulators:
- 	simplefb_regulators_destroy(par);
- error_clocks:
- 	simplefb_clocks_destroy(par);
--error_unmap:
--	iounmap(info->screen_base);
- error_fb_release:
- 	framebuffer_release(info);
- error_release_mem_region:
+ * phy_restore_page() must always be called after this, irrespective
+ * of success or failure of this call.
 
--- 
-2.56.1
+phy_select_page() leaves the MDIO bus lock held even if reading the
+current page or selecting the new page fails.
 
+When oldpage is negative, phy_restore_page() skips the page write,
+releases the MDIO bus lock and returns the original error without
+performing any additional MDIO transactions.
+
+Returning oldpage directly here would leave the MDIO bus locked.
+
+>
+> >  {
+> >       lockdep_assert_held(&priv->state_lock);
+> >
+> > +     /* Even a failed power-off can have reset the hardware counter. *=
+/
+> > +     priv->stats_active =3D false;
+> > +     priv->stats_valid =3D 0;
+>
+> How can a power off fail, in a non fatal way?
+
+For example, both ac200_ephy_ctl_disable() and
+ac300_ephy_ctl_disable() can successfully shut down the PHY and
+subsequently fail in regulator_disable().
+
+The existing acx00_ephy_suspend() error path attempts to power the
+PHY back on and restore the link configuration before returning the
+suspend error.
+
+If that succeeds, the PHY is operational again, but its hardware
+counters may have been reset. That's why the previous counter
+baselines are invalidated before attempting to power off the PHY.
+
+>
+>         Andrew
