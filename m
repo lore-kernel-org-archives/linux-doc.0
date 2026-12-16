@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435504;
-	b=ey7GqJvjVj7w3qDOgk24xj8a+kfde+IEf2Zb+tWFaWXLFaEQZuHNnLHyg5nDJQdCRfcu
-	 Hj/FONedMw5P2Cq3hfClVeq0Sf6WKVHMyUo6jwpqJFmfb3pg30VXVinVXUG/Uzgqfj1uL
-	 T8bIbOmdjRJY0Eu6fVDfW8OVq2MBamoJ+eNGXtY0ueZ9Q0L9GSzpWKv6ceJ0L3C9O8Gbd
-	 Jpce3hBM/OVOd8Gt0kJtSqIY7STBE4iVY656OzSMhfUGCbLPKDX9YY2M8rRBtmJd7pvMH
-	 SIwLftkt7wppQNsreT8NdjY33HhDbgKrKHhvY2PAccL/lO4kCK7ZlyA+OS2o6Y6lYdg==
+	t=1797437040;
+	b=4OTE+97Ymq/ZKVXAlR6YZA4ugJ7wjyg7EnEoBXuiMz9nhNkP8rRyCvnQJhZGzK7tR1lz
+	 8KAXzQT1j7sxH9qcMQWo8SOa17r1IhMF4PCusUuvBNGxnAD5AQ2ISSBCTyqY9VNWY6iiC
+	 YVPaH62BJ+MKw3+xUwEsRP0Z1aU+XThJelOf0sIwWlcmsMHow/B42LHEQVPEkjrrRbTqb
+	 WBK6u8ghEoa8qQ2ro7ihg9cGVz1el6L8YtYKMhsO5mhn+su9JvH2NIPqXMbx/m+6GrDiY
+	 L6oGTGaz7MbKIPGsAkVf6de/fK8qI7YzElmoLgvNpUIeYpRfADa/dCj0iOXAFaxoeFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435504;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OhJFWG1Z6gS7duwPPyTt5yQumds1wLPvmOBB8Vy+L0c=;
-	b=fF2bDZ+q9CflRkBaQC0/mBlJ/2rMouVzv8PUyGDBEmq8AV0R99nNpFexURDQhto1zit/
-	 R9Lv9JWojvmtWSN+VtzGYPrx0o/5TncTe1Bl6VEzsL3SbG6WohtSRBg+tjKWjHQRrK9tp
-	 trqkgFpEqesxVbS4CX8E12gamA5/4ZqDXzNZ4Rrn0FC6TqShayQKfLTMPyYdOQbhv3HeL
-	 GQ+5zKofsGR09ejZlVgigizuiPklIHbZ7Fpaibg+wi+vVJ2jvcsPacbdMaKzRZu2uD9QL
-	 q9pa7toj1Aysj8mJ47ci+K5Fwok5e61ubnO5Tu5yMCRzBycnCnwjwbPQcZAI7Ug8d6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437040;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=kdaatLTa6xJO1gqdW9FsQbxjJpivC/QA5667EmR0vZc=;
+	b=RkjV5olTnkHnEL1Sbloxh3B2OG8Z9hnHW5CqMbxsa0R1buNYWhDgfuzp8DY3Hmy1lKLw
+	 9XxckZNymY0pgziqEXj9v0N10/DGRP5A3GaAFusGgC1Bm8SOYkSccwc+QJOBwnjwpy7QJ
+	 SkQITgHTdQ6fbMgSdyE0ce2ByO5Ni7llhNtG5x3VjNtR5w13gfDnPfpOixE+N+bJhODnP
+	 aNLjT+P6XxSeZ/VEUS3jvxExCHO+eb4zhvGir0XN6YZKwsLC/49BvmWQ1tuDol1iuQD14
+	 0GeQXF/Z/6TiieySsCspdPgArXcXj7aEniMRPpNDdPdAeXGkoDBTdL2BF/kLUJxqccA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oet5sjFW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=yandex-team.ru;
+	spf=pass smtp.mailfrom=yandex-team.ru;
+	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=11ItKKrl;
+	arc=none smtp.remote-ip=178.154.239.207
+Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net [178.154.239.207])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 64EEA606A320;
-	Wed, 16 Dec 2026 15:38:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC2AE606A31D;
+	Wed, 16 Dec 2026 16:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC2AE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oet5sjFW
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 847AA1F00936;
-	Wed, 16 Dec 2026 15:38:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435504;
-	bh=OhJFWG1Z6gS7duwPPyTt5yQumds1wLPvmOBB8Vy+L0c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oet5sjFWfK6DWq9TUySXENo01mFW1JQq9fonFa8dEhULQN6K16rA09gpk2GcFSze+
-	 3BG57jXbYZixIIKsBd1yIsMpXjtmbxzNpVbr6dSnHTrFrncCERi5gEo/TSGnd+eFvO
-	 7btbwiEnsMbdWeW6MCnItldT/0s+XpKZbcwEON5kMAktqFhPnuVmwaLIZdYivdk6B6
-	 +LGfJXx68oTvp7d/+FFenz97PWkhhB+6CyPYmvc94DVxTpk3UVC8m3VfOeuPLfjx6A
-	 dUAvgcBw+/gC29zEA2Q/ArcKfLs4XQwezEmvN93yw7k9fq+82rUTnak/YmNJKStxd3
-	 4dPfO580nywUQ==
-Date: Wed, 16 Dec 2026 17:38:19 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v9 07/11] nvme-keyring: add 'dhchap' key type
-Message-ID: <ayKwaxW4ZSkPc6tE@kernel.org>
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <20261216-dhchap-keyring-v4-v9-7-6fa48550137d@kernel.org>
- <ayKvMc_2DtaacWAn@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=11ItKKrl
+Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
+	by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id 57B7C803C4;
+	Wed, 16 Dec 2026 19:03:50 +0300 (MSK)
+Received: from [127.0.1.1]
+	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id l3co0l8aLqM0-OmQgofMw;
+	Wed, 16 Dec 2026 19:03:49 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
+	s=default; t=1797437029;
+	bh=kdaatLTa6xJO1gqdW9FsQbxjJpivC/QA5667EmR0vZc=;
+	h=Cc:To:Message-Id:Date:Subject:From;
+	b=11ItKKrlOQ7BommBcuLVJldTzLqU8xumEGe2RpkcTwgkobliSOj+Bdm1Rq8Wcbh4a
+	 ZCM0gMRJLm+TL9hj5i/HBbM/QMHjNEbTb4HsOahjhz9Tub3Zp7kfG+IrfeQGIJHEZ6
+	 wjq8B8a4f5NDKKsi1lcdEpkgu9ndxwLXe4vHBQGM=
+Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
+From: Mikhail Rudenko <xyzzy@yandex-team.ru>
+Subject: [PATCH v5 0/4] Implement handoff for EFI earlycon
+Date: Wed, 16 Dec 2026 19:03:12 +0300
+Message-Id: <20261216-efi-earlycon-v5-0-f6be4b2914b0@yandex-team.ru>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,40 +61,101 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayKvMc_2DtaacWAn@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33OS24CMQwG4KugrEmVOE54rHqPqos8DATBTJUMI
+ 0Zo7l4PLEBAu/Dil+3PvohKJVMV69lFFOpzzW3Dwc5nIu58syWZE2cBCpzWYCVtsiRfDkNsG2l
+ 1TBgIaZmM4JWfwu3zlfv6vuV6CnuK3WRME7tcu7YM13u9nub+oHstlcSVjxCVR6PC5+CbRGfZk
+ T9+lJOY/B7uAmj1JAALq+Qc/0iW661g/hMMCxqcNwgW9SK+FfBRwCcBWQgYIAQH3hG+COM4/gK
+ 554JwhQEAAA==
+X-Change-ID: 20261125-efi-earlycon-51cd4be4e8d3
+To: Ard Biesheuvel <ardb@kernel.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, 
+ Helge Deller <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
+X-Mailer: b4 0.15.2
 
-On Wed, Dec 16, 2026 at 05:33:10PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 16, 2026 at 01:04:07PM +0100, Hannes Reinecke wrote:
-> > Add a 'dhchap' keytype to store DH-HMAC-CHAP secret keys.
-> > Keys are stored with a 'user-type' compatible payload, such
-> > that one can use 'user_read()' to access the raw contents
-> > and the 'read()' callback to get the base64-encoded key
-> > data in the DH-HMAC-CHAP secret representation.
-> > 
-> > With the upcoming keystore rework each key will hold a
-> > reference on the associated keytype, so we cannot have the
-> > keyring and the keytype definitions in the same file.
-> > So implement keytype 'dhchap' in a separate module to avoid
-> > circular dependencies.
-> > 
-> > Signed-off-by: Hannes Reinecke <hare@kernel.org>
-> 
-> Great, you go this i.e., it should be along the lines key type
-> dead removal compatible way to add key type :-) It is something
-> I did for v4.5 timeline but decided to postpone v4.6 because
-> dropping assoc_array was enough for one release cycle.
-> 
-> I don't give yet r-by, as did not check the code yet in detail
-> but the basic package is what we want.
+This small series aims at making EFI earlycon a better debugging
+tool. Currently, when earlycon=efifb is requested, there are two
+options. (1) By default, earlycon is unregistered as soon as real
+console comes up, before devices init. Sometimes, "real" device is VT
+with dummycon, resulting in no console output until framebuffer/drm
+console takes over. (2) When keep_bootcon option is used, earlycon
+never unregisters. This solves the issue of (1), but results in
+display corruption when both EFI earlycon and framebuffer/drm drivers
+write to the same aperture.
 
-I take my review comment also as a review comment for my patch set
-because it is good to document what we expect when defining a new key
-type:
+The approach here is to take the best from (1) and (2): EFI earlycon
+unregisters exactly when the framebuffer/drm driver claims
+aperture. This new behavior is gated with 'earlycon=efifb,handoff'
+option, so the default case does not change.
 
-1. Own LKM for each key type so that it can be bound from keys.
-2. If a subsystem maintains a key cache of its own, it ought to
-   drain that before phasing out.
+Patch 1 aligns EFI earlycon framebuffer unmapping time with actual
+console unregistration.
 
-Br, Jarkko
+Patch 2 moves aperture acquisition in efifb and simplefb before
+mapping the framebuffer.
+
+Patch 3 moves resource size checks before aperture acquisition in
+simpledrm.
+
+Finally, patch 4 implements "handoff" option for efifb, and wires
+conditional EFI earlycon unregistration to devm_aperture_acquire_for_platform_device(),
+aperture_remove_conflicting_devices() and aperture_remove_conflicting_pci_devices().
+
+Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
+---
+Changes in v5:
+- move aperture acquisition after clock/regulator/genpd init in
+  simplefb (Sashiko)
+- Link to v4: https://patch.msgid.link/20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru
+
+Changes in v4:
+- fix typos in Patch 3 commit message
+- split the simpledrm change out of patch 2 into a separate patch
+- Link to v3: https://patch.msgid.link/20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru
+
+Changes in v3:
+- make config EFI_EARLYCON select APERTURE_HELPERS
+- rebase onto EFI tree
+- Link to v2: https://patch.msgid.link/20261210-efi-earlycon-v2-0-9d66cd4e5d4e@yandex-team.ru
+
+Changes in v2:
+- do not set earlycon_console=NULL in efi_earlycon_exit()
+- remove now unneeded READ_ONCE/WRITE_ONCE
+- adjust Patch 1 description
+- Link to v1: https://patch.msgid.link/20261125-efi-earlycon-v1-0-49ac2c0a430b@yandex-team.ru
+
+---
+Mikhail Rudenko (4):
+      efi: earlycon: unmap framebuffer when the console is unregistered
+      fbdev: acquire firmware framebuffer apertures before mapping
+      drm/simpledrm: validate framebuffer size before acquiring aperture
+      video: aperture: hand off EFI earlycon on aperture acquisition
+
+ Documentation/admin-guide/kernel-parameters.txt |  5 ++-
+ drivers/firmware/efi/Kconfig                    |  1 +
+ drivers/firmware/efi/earlycon.c                 | 45 +++++++++++++++++++++----
+ drivers/gpu/drm/sysfb/simpledrm.c               | 28 +++++++--------
+ drivers/video/aperture.c                        | 13 ++++++-
+ drivers/video/fbdev/efifb.c                     | 12 ++++---
+ drivers/video/fbdev/simplefb.c                  | 22 ++++++------
+ include/linux/efi.h                             |  7 ++++
+ 8 files changed, 96 insertions(+), 37 deletions(-)
+---
+base-commit: 3761befb80e3ddb736357aee306e09410a97faef
+change-id: 20261125-efi-earlycon-51cd4be4e8d3
+
+Best regards,
+--  
+Mikhail Rudenko <xyzzy@yandex-team.ru>
+
