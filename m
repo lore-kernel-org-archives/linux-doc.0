@@ -1,67 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419327;
-	b=SPV4uXlxpydsrtBLD8+aHw+0gxzArwyABGNf6Xqfw7PnFIv79C/xK9116chTo3xF/pwV
-	 AQT81OLoPYBWGsYDxbQMG8RbHoxM8mjJxx2HDq0Ij1AZB3njqlerMZU7zwx5sMHvjauMZ
-	 D0fdYCttEkS9XSN/zEQMDL7yPKaKVK3icI1DOO71POcEYQdsNcQCSJ0gUqEVaPWvUl75i
-	 DSHGpC7Grwjfm5ZZAa2PJXn6/Qm14ucNBXl/B3wewS2a+u0ElrrA13DoyRGAR7SODEmer
-	 IYKBuUMya+rGPea8htXfdtciyx0tkq+aPXS6+/pj4A12uNoU1GekfnwCSM2fUIF5jGg==
+	t=1797419799;
+	b=RBAH6rp+lYkKhs+zbHDZB7izoKX9PiM+sd1zgHC74zvQ2WbWyYFnZKxmrVJvF2PHsBY4
+	 usgAz8VJbay08c5gPwL0+QLRy6ZT/0ClL0XNC3JoNGMuop9a1RmUXIgImeqfNZzG8suaz
+	 ZBCdgIuEhUPtj9eb3dTGgL/BT8ECZ7Cs4FQ/LDDE2VL5ggkm9SvQjvtPm7PErnW/aUipK
+	 EOeqU+SsK9igUOE5tLwAAVIGxncFR2E73Kj16spL5oPD/ouRQOxrTx0Mt/eo4SHEqxUc/
+	 JaXv30j3oYWY+48i7WBOeu2kauAmWu/02+OV67wyWFLzd8ZJNzjlOyLz8Q6gpVxglhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419799;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=6TEWpEPs4RH3lBeDSlcJfZgTH8iv7XTyDr/wO2P1ffg=;
-	b=PqYyprqOmPbQtuu9fow/YwXZZW57GWx/DYp+b7xnZH4tVZQ4SH4NuY0EZYSIt8EV6kbd
-	 f6zUqEFtF1CkZgPl3RMj30s/uPnVKX9/XLkHwxpPdOAncNHnbETsuz3RW1RYxr65KzJX1
-	 VSBuJX1T/E9zAq8ABzrje7UOasQiOxAP0dKGWoBLoFU3SU9Xj1gRby5M7C8vO/sYXvfQx
-	 RjDYr3pTjjIVCYEYXxtZAHK3AoiI0oW9OJLkDPW+z9ok79wyfvQyZjjyerhJyvf8+qjJn
-	 I/Fpx+N6O/H9toco2bV24GwVCSEJG0fiHsM5SKT0YpVwJUwFyx4DAd+skxfz52XUzJg==
+	bh=HzSXzBQCqczt4mbncc5wBbFK5tCO8Ry49VzGEVICnrI=;
+	b=wqSzojwCnahJ/LrnSR2mEdEqkvKPMdhWgB5GOLAvj48ruHQF0uvb9N78ec0rDq0ptqHE
+	 ay10/K0qyg8zWDfr6r+UEQq6VrbvHV2pME6J0ch0g2CYpssUWIARywmIlo8sDmZF4epCM
+	 mHyaRlBIqtoFPwR6Ytus3cu/hNP7DS9+HF0i3yLPbOcEInn71BtwSh31GkelDxh18v9O4
+	 4AnoPqhl2nLsNvKduJwn2TE7vSGrG25aLNwq3/7X8McBAr3r1vzAOu3V5BHotOWymFlSi
+	 RR6JaSYxHeb4u99D0FQ0g0okGmHUXbTr/JMuAg9PNXqJ+oO9mtDYc4nxJ/m9RT4ld7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hmHfzUdr;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CtSQSi2G;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757C8606A320
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 11:08:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757C8606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C869A606A334
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 11:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C869A606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hmHfzUdr
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CtSQSi2G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797419325;
+	s=mimecast20190719; t=1797419797;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=6TEWpEPs4RH3lBeDSlcJfZgTH8iv7XTyDr/wO2P1ffg=;
-	b=hmHfzUdrIJ3pp6cRwdhLAF3fsH/Gv7yX14Mtjkk+BemV10KfODy/saE1zFQIhoL1iVl8xf
-	kQWRI1wr6o5W7wZb7EqosZkBBrUlHDFd3hX5lt2awDv/eP64P1aDeJL/yD0lcg/eZf5xlT
-	39WGyOJxHjCZjty3+nGbwcI01JFqtls=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=HzSXzBQCqczt4mbncc5wBbFK5tCO8Ry49VzGEVICnrI=;
+	b=CtSQSi2GZwB1LtpgzXU1D4t978MGdoqL/kFZZRiIrqPu9MFhdqE/QBxVgGUhFxfhojuGpt
+	0BgyNZXzsfhwFb/H6wylO+9JPMoSeZyRG/NPZ9jKloDxUm+vRif/YlXgznogcPTA0TWeqj
+	fZFXTlgZBiSHc7WIpZtY5fITITvWqmI=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-217-8MxONTkDMZicydVHnvLe0A-1; Wed,
- 16 Dec 2026 11:08:41 +0000
-X-MC-Unique: 8MxONTkDMZicydVHnvLe0A-1
-X-Mimecast-MFC-AGG-ID: 8MxONTkDMZicydVHnvLe0A_1797419319
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-443-3T3rnOV4P8u7rLFP2AF7TQ-1; Wed,
+ 16 Dec 2026 11:16:31 +0000
+X-MC-Unique: 3T3rnOV4P8u7rLFP2AF7TQ-1
+X-Mimecast-MFC-AGG-ID: 3T3rnOV4P8u7rLFP2AF7TQ_1797419789
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E30A9195608B;
-	Wed, 16 Dec 2026 11:08:38 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E794118003FD;
+	Wed, 16 Dec 2026 11:16:28 +0000 (UTC)
 Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 08705180047A;
-	Wed, 16 Dec 2026 11:08:33 +0000 (UTC)
-Message-ID: <cf0af45d-5b45-4774-b1bf-27c301172afe@redhat.com>
-Date: Wed, 16 Dec 2026 12:08:32 +0100
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 84F801956086;
+	Wed, 16 Dec 2026 11:16:24 +0000 (UTC)
+Message-ID: <13d516fc-e7b5-4082-90d6-0bcbef9d5e88@redhat.com>
+Date: Wed, 16 Dec 2026 12:16:23 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -72,7 +72,8 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v7 08/14] selftests: dpll: add pin priority test
+Subject: Re: [PATCH net-next v7 11/14] dpll: dpllsim: Add support to adjust
+ phase
 To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
 Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
  Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
@@ -84,7 +85,7 @@ Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
 References: <20261207120849.1074905-1-poros@redhat.com>
- <20261207120849.1074905-9-poros@redhat.com>
+ <20261207120849.1074905-12-poros@redhat.com>
 Content-Language: en-US
 From: Ivan Vecera <ivecera@redhat.com>
 Autocrypt: addr=ivecera@redhat.com; keydata=
@@ -130,122 +131,54 @@ Autocrypt: addr=ivecera@redhat.com; keydata=
  fAwoRK94g9NGxhBWornH401LNmWr7bfX1+Kyu+Vgs4T4EkPgAvEbZzBIVby6rxaTMj4yh0Yq
  pgtTyJ9i+RxmUz8fVAL77staEWMss8jDjw2uQqzomgnYTPn2rjPL2YmbaEOGnQMnZeQNmlpl
  fgQWLVA0n71yBxhjUGaWmF9HdAIy4SlFm04+hcrPQJXU1sEnJUI=
-In-Reply-To: <20261207120849.1074905-9-poros@redhat.com>
+In-Reply-To: <20261207120849.1074905-12-poros@redhat.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
 On 12/7/26 13:08, Petr Oros wrote:
-> Add a test that sets a new priority on an input pin, reads it back and
-> restores the original value. The range of priorities a device accepts is
-> not advertised over netlink, so the test tries the two values above the
-> current one first, none above 255 though, ice hands the priority to its
-> firmware as 8 bits and a larger value would turn into a small one that
-> ranks high. A lower value ranks higher, and in automatic mode a
-> selectable pin that outranks the reference takes over from it once its
-> signal qualifies, so one below the current value and the small values 1
-> and 7 are tried only when the selection does not consider the pin, in
-> manual mode or when the pin is disconnected. A driver may still refuse
-> all of the values for a constraint the interface does not tell, so that
-> is a skip on a device provided by the user, with the reason the tool
-> reported, and a failure on the device the script created, whose
-> simulator accepts every value the test tries. The state and the
-> operational state of the pin are read again before the values are tried,
-> the selection may have taken it since the spare check. A current value
-> the device does not take back could not be restored, so the test writes
-> it back once before it touches the pin, which changes nothing, and ends
-> there when that is refused. The test skips when the dpll tool lacks the
-> prio keyword of pin set, and the restore is deferred right after that
-> write so that an interrupted run restores the value too. A pin that does
-> not advertise the priority-can-change capability or does not report a
-> priority is a skip on a device provided by the user and a failure on the
-> device the script created, whose input pins have both.
-> 
-> The dpllsim_add_pin helper gains an optional priority argument, which is
-> written only when it is given, so that a pin without one keeps the
-> default of the simulator. A priority is accepted for input pins only,
-> so the callers pass one for those alone.
-> 
-> The standard device lays its inputs out as gnss0 with priority 0 and
-> ext0 with priority 1, the plain input pin every stress device has gets
-> priority 1 as well and its extra input pins get random ones. On the
-> device the script created the test checks first that the pin reports the
-> priority the layout configured.
+> Add support to get and set the phase adjustment of input and output
+> pins. The pins advertise a granularity of 100 ps and a symmetric range
+> whose ends are the largest multiples of the granularity that fit a
+> 32-bit signed value, so that the advertised ends themselves are
+> settable, the core validates the requested value against both and the
+> driver stores it. The adjustment is reset to zero every time the device
+> goes live, so that repeated deploy cycles start from a known state. It
+> becomes the baseline of the simulated phase offset measurements once
+> those exist. The documentation of the simulator describes the range, the
+> granularity and the reset, and says that a pin state set over netlink is
+> not kept across a live transition either.
 > 
 > Signed-off-by: Petr Oros <poros@redhat.com>
 > ---
 > v7:
-> - on the device the script created compare the priority found with the
->    one the standard layout configures for the pin, by its label. A
->    priority lost on its way from configfs to netlink passed before
-> - the layout takes its priorities from dpllsim_standard_pin_prio, which
->    the test asks as well, and the library gains a getter for the label
+> - no changes
 > 
 > v6:
-> - read the operational state of the pin in the re-check too, zl3073x
->    keeps reporting a taken reference as selectable, so the check sees a
->    pin the selection took since the spare check
-> - validate the priority read back as a number, like the frequency and
->    the phase adjust tests do
-> - the Reviewed-by given to v5 is not carried over, the test changed
+> - drop the Reviewed-by and the Acked-by, the documentation and the
+>    comments changed since they were given
 > 
 > v5:
-> - try the values above the current priority first and the ones that
->    rank higher only when the pin is out of the selection, a selectable
->    pin that outranks the reference could take over from it
-> - try no value above 255, ice truncates the priority to 8 bits and
->    256 would become 0, the highest one
-> - fail when the device does not report its mode or the pin its state
-> - check that the pin is still spare before the test, and fail when
->    its priority cannot be queried
-> - correct the commit message on the candidates and on the priorities
->    of the stress devices
-> - drop the claim about ice and 255 from the changelog and say that it
->    is the input pins of the created device that have a priority
-> - name the reason the tool reported when the restore fails
-> - report a value that cannot be read back as such, not as a wrong one
-> - add the priorities in dpllsim_add_standard_pins, the one copy of the
->    standard layout now
-> - say in the changelog that the plain input pin of the stress devices
->    gets priority 1
-> - skip the deferred restore once the test restored the priority itself,
->    ice refuses any write while it resets and a refused repeat would fail
->    the run
-> - leave the deferred restore out when nothing was changed, and take a
->    refused restore of the test like the state test does, a skip when
->    nothing failed before it, the deferred one tries again
-> - count the pin as changed from before the set of the new value, see
->    patch 6
-> - say why the last two candidates are 1 and 7, both lie in the 0 to 14
->    zl3073x accepts and one of them differs from the current value
-> - skip the test when the state read before the candidates is neither
->    disconnected nor selectable, as the state test does, the selection
->    may have taken the pin since the spare check
-> - the Reviewed-by and Acked-by of v4 are not carried over, the test
->    changed
+> - describe the phase adjust range, its granularity and its reset in
+>    the documentation, and that a pin state set over netlink is not
+>    kept across a live transition either
+> - give the phase adjust its own comment in the pin structure, it
+>    starts from 0 and has no configured value
+> - split the documentation sentence on values set over netlink, only an
+>    input pin takes a state and neither the state nor a phase adjust has
+>    a configfs attribute
 > 
-> v4:
-> - write the current priority back before the pin is touched and end
->    the test when the device refuses it, the pin could not be restored
-> - say that the simulator accepts every value the test tries, not every
->    priority, and drop "active reference" from the layout comment
-> - tell a failed capability query from a missing capability and log a
->    deferred restore that fails
-> 
-> v3:
-> - follow the move of the selftests to
->    tools/testing/selftests/drivers/dpll
-> 
-> v6: https://lore.kernel.org/all/20261202153223.2725780-9-poros@redhat.com/
-> v5: https://lore.kernel.org/all/20261125090522.3777494-9-poros@redhat.com/
-> v4: https://lore.kernel.org/all/20261112130359.840795-9-poros@redhat.com/
-> v3: https://lore.kernel.org/all/20261109093523.931201-9-poros@redhat.com/
-> v2: https://lore.kernel.org/all/20261105151852.1844305-9-poros@redhat.com/
-> v1: https://lore.kernel.org/all/20261103093910.596225-9-poros@redhat.com/
+> v6: https://lore.kernel.org/all/20261202153223.2725780-12-poros@redhat.com/
+> v5: https://lore.kernel.org/all/20261125090522.3777494-12-poros@redhat.com/
+> v4: https://lore.kernel.org/all/20261112130359.840795-12-poros@redhat.com/
+> v3: https://lore.kernel.org/all/20261109093523.931201-12-poros@redhat.com/
+> v2: https://lore.kernel.org/all/20261105151852.1844305-12-poros@redhat.com/
+> v1: https://lore.kernel.org/all/20261103093910.596225-12-poros@redhat.com/
 > ---
->   .../selftests/drivers/dpll/dpll_features.sh   | 170 ++++++++++++++++++
->   .../selftests/drivers/dpll/dpll_lib.sh        |  53 +++++-
->   .../selftests/drivers/dpll/dpll_stress.sh     |  11 +-
->   3 files changed, 224 insertions(+), 10 deletions(-)
+>   Documentation/driver-api/dpllsim.rst | 13 ++++++---
+>   drivers/dpll/dpllsim/dpll.c          | 40 ++++++++++++++++++++++++++++
+>   drivers/dpll/dpllsim/dpllsim.h       |  2 ++
+>   3 files changed, 51 insertions(+), 4 deletions(-)
+
 Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 
