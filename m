@@ -1,134 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385407;
-	b=TwA3SmP8znyqmiViN2uAxFSGtnTiDH7697ZeRWfN1KXuV5hLA4u0AEHxa1aEq1qZzNyi
-	 tl8jz+/7qMLV0yr3d/8IA0MhLA7yim1Rj29DLpszlAPy7T+PKWyhSS36alJtxhuF92zul
-	 OnQKYpy/5FbLo4c/Z0xxIA/WCSuR5TrqwGi9lTDkelaElU1sBU/BF4EZ2U6F7j+iLxgRd
-	 ykzJPExww3hZucqhn6Ff8zswleHzYYjMhFdXxTjHw+zZAiSENIDXFZd2qbXhvAPhURVNW
-	 IV2wdimeRfsuyG4Y49qEunmpVI8enW6tvfvqh7QTDsSjjKMN6zNvzJbFBcH53u1roLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385407;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:X-CID-P-RULE:
-	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
-	 X-UUID:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
-	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
-	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
-	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=zmg6bs1/+RK37DW9dEAzfJwyWFOKGs71ReOTTHg60/4=;
-	b=zspd2I/C9Kq34J0luAUiHG4md+Ifm3dM1L7YqOLvIyW031nHnT/vUyaDFD/89b0eCNoY
-	 87sKMmu/Cb8+a3JHJxd1dEZFot2+sFzYUDNNbsH+LdsJ3HNRVSDR7OLU9a6IXfZFTZ0iJ
-	 ApG/tfP2P+rqUr8eNnlEGuKOFxyyi48V+ZkjDiVJ5epCFv8jPXOzhM9PpiWx3M6LWrQ0W
-	 wTV3G31Ubvx8h/Jl3mKuyPZJi4C0UyMJrAKCWCcykwalN0R354LonN2V2sAToOcLHENaN
-	 VxYmhqtCtJXTZLLT+WDu/9PF9oBPayP4BLO+p+19bH35KClhnN6FV52+AFkXMcHsHuw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=compal.com;
-	spf=pass smtp.mailfrom=compal.com;
-	arc=none smtp.remote-ip=59.120.207.196
-Received: from tpecef21.compal.com (exmail3.compal.com [59.120.207.196])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797386384;
+	b=m6G8T72vHQMuKlSSHTMdYTSji3/VZoRhAh0/Z6DWCqeo4GbrAKdeYZZKfTa2k+75Fxw9
+	 lnUgWPQ0QqDEbNJpC6gUvUV1A2peTPn/6dofB+cYkY+6lrJAtECI4OdVwLD2NQPa+727e
+	 eOWfoHq/qwqhDJPEscT53wPxa/tKveDPqRSP0oGwv2F7HTNaUIBgmUDMM3XMFJpWlSFoY
+	 XsRPPHtkLJejaorafg4OQDUbvuY/uR68ExnLknLHcdANeVSgDp0CjqS5cFoD3sf+fkhEI
+	 GXh75aQGjl7KXGLM9Hz37QHubaW2FVQUEX1Za6Nlmcc/rTbuk4EUNRYtH0q4dkl1mrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386384;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
+	b=ZcA0kKMpQy425ThHJWzT8BuuzFAUQIItTxMLKNW/gY6n1wL3hjBLEa/JsRSWd9YYJjO8
+	 CFizQ8xN6GYh7Y+G6KZPYaPwr30fUx95YFYagKQRMfQ8Zh1RIfNMKd8Qhvbm0bEFC5ugS
+	 Zp6ZiTt9BscR+EFjROQ8U83tYYzJFllwBIcjLhrHxYqYgHVrj3JQvkTxTCyyyW58j7qmt
+	 RsRK1mTcCI/NdOZ+BBSkQNdltZDOju7kw/abKzsu03sooTdcE/5fe/Dp+/qeCiDi2ffgz
+	 rbBhRUhIBfcKOtNOJgcf20BGgIBT2ltVLrbuQUchXkOtHbuWuf7FKOvmxXU2TkIKfxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Ea0TOBKX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A72606A33B;
-	Wed, 16 Dec 2026 01:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A72606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
-X-UUID: 10a76a72f8f211f1b2470fb4f881575f-20261216
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.20,REQID:b3dbf8ff-51e8-4e83-a3f0-6bc4a4d30e1a,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:291e20b,CLOUDID:fe1dd9cc-f14d-4915-b97a-72e083d17f88,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
-	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
-	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
-	,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 10a76a72f8f211f1b2470fb4f881575f-20261216
-Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef21.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1185287832; Wed, 16 Dec 2026 09:43:17 +0800
-X-UUID: 0e72bef0f8f211f1907ca11d1ee29896-20261216
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.15,REQID:3da1375d-e0fa-471b-b776-fe6865f624f7,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:e276073,CLOUDID:7219db65-4590-48ff-b272-d50ba242e6dc,B
-	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
-	888|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0
-	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
-	RR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 0e72bef0f8f211f1907ca11d1ee29896-20261216
-Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg11.sdbg.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
-	with ESMTP id 122343797; Wed, 16 Dec 2026 09:43:13 +0800
-Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
- SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.58;
- Wed, 16 Dec 2026 09:43:10 +0800
-Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
- SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
- 15.02.2562.058; Wed, 16 Dec 2026 09:43:10 +0800
-From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
-	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
-	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
-	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>
-Subject: Re: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA
- interface
-Thread-Topic: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA
- interface
-Thread-Index: AQHdjP7O0L7mLAoGwUyljGQZm9ogLQ==
-Date: Wed, 16 Dec 2026 01:43:10 +0000
-Message-ID: <90b01206d7754a3aa45c1978cbb45f8c@compal.com>
-References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
- <20261209-t9xx_driver_v1-v15-3-14d1ca382e75@compal.com>,<CAFEp6-0_k21HmvWbGbLCGh6+RfyHb-MuzHf=2P7Ns_X-v-dA6g@mail.gmail.com>
-In-Reply-To: <CAFEp6-0_k21HmvWbGbLCGh6+RfyHb-MuzHf=2P7Ns_X-v-dA6g@mail.gmail.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30384.003
-x-tm-as-result: No-10--6.419900-8.000000
-x-tmase-matchedrid: 13nEecSBt9Euv++HU7VXryRFbfQbCufdN0X64jGy2dZa78hB0x+Gafm6
-	7EKzKVWWHe/Upp/4ecSMlGEH2R/hVEpkfzSvjFFV0RneM2u5ms8tGfgFYDdbMBxNrvNTirQw+TG
-	MHNztwxM+zqi/IYM6BGqzvhVH3bO6fL211YNHjw9zoxCmHXb7+q3ApMcnw0rN7UzgzdW7zuMxGT
-	BkKFHFxFkshyj9ICC784mGy1qnm/wB5C7yNiR0FLU8TmAPcrnvqfBR3V0kMFoPm15xyht8lST5U
-	3lJ4T8Kzu6zTBXvx+VaOxpgjiWHdfix+FT6Ulfr72P3/h4gq5LLih9+nHaiyDIUDuYYwjCVGXiU
-	OQjcNbTVZyW458kXlZ303p7+5LI6y08K7sVpJbI=
-x-tm-as-user-approved-sender: No
-x-tm-as-user-blocked-sender: No
-x-tmase-result: 10--6.419900-8.000000
-x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30384.003
-x-tm-snts-smtp: 306D08307BB901B89AFBC0B2EB48062DC457CA6698E41121238DB5B44A21FD542000:8
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCEA606A31D
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 01:59:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCEA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Ea0TOBKX
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5578d07096so276803666b.1
+        for <linux-doc@vger.kernel.org>; Tue, 15 Dec 2026 17:59:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797386382; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KDdGA/pkQxLMqE9xUAdiFttHTwFqJ/tm8/l9LbDbv9Tx/xOe9a7KHjOs0lERoURCv3
+         Dq7G916k9XC9wg23pZBJuxZX3LxCCwvhdqgy6Sa/S3hrJG2GUkrKsODI90CBePdtDAQw
+         lmj8lvZ2HyFcBZuZjDa4e3G37FDGOGLFZ5CMlprhn+ZJTLtQZITkOy9f6yI9wrX2VKUn
+         Ug5Hihb4HeOVNBjfqxv6KiXmaz3EhBbF6U/eg2w/WyM6IiPUhUOIBxZUEw9Ad1mjcjBJ
+         8Y1Y9H2+Kf+vVCB6sf/MA5enpBYlHsIiiZZYg3IssnHoqE/ecbCv7tsshoVQkMn3X1cc
+         Xmag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
+        fh=QbiQ0llfVn4vwi0gAGM1xCwpRdKTntQyeqf0q7FlS2k=;
+        b=BnxWzOGPG0oN6dAOwMqcaQrgLrnytArESf07wspUcZ/I34BnomiJsnrh/BSIMLCzTw
+         JvYNU5wjaWdsnuyoRpGNuu8UwREyUvui1W6/b/xLzvXF5Xo1K3KG4JwPLrnit7WSW+Ay
+         fcxbbiEncntMyO2pGpJVJUGbrMH4s5hrQlKUp8i0nfqgbwl2dRd4cBVqmaHe/V+L6j1r
+         Ml+JT3E4i0L32JkFovoUf12B2Mo2nM7mAXs22hWeob6yjDTaPzO2vW5HX8Vk2EOxl5EI
+         mHTrKG/dFO+il8EkeoWyIEip/RbOlJS6Xw8qd4Y6vMaDwFrBTBoriaNYtIIhHvZKqeCw
+         Dj8w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797386382; x=1797991182; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
+        b=Ea0TOBKXYtBO7KdK8GmF28vgUu2hQ0RZM+HobQQfXJwfWjVxQcaaEtzkvWBh9LYOpK
+         POpiYD6YBeG8GRVpBoKCrO67/A528e7Jd5NgiIDddws3S8dgvWZuVfZQWFyGCoSd6d7Z
+         C5QmCam+MgDet9a7EBSDPbIiDGg4JErSFgxzUw+rbzVed8a/eyseZ5vwzRukTmyN/aH4
+         DIHvz8rWVIZ7o+9TqHltrKkn1qvOWyUVLSRSf/nY2+wE+25aqSfqMt4tBjUt1N/P+23Q
+         qY4rQ1X6jBPPz34aMXW96ijjLWeWJIvPMWjI2zdfpVjPS6tEdCYkiMIlL89vr/ddF3Cz
+         eLaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797386382; x=1797991182;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QX7eAinTemj/SzqXjyITmNPMl5JfWSReSXamu9OwFMI=;
+        b=V8cRUtza9SdrSO+ycK9E71Y83jdYyTYJHCyBxUClbI030wnOJndG3m1B86mVRLmbIf
+         HLusc4UN3uomLkOtlSciI3Bthr+T/Bd/kWLSH4Ay2SFj0b/DWTKBNhIvcJhAn8USxhVd
+         w9GZZoe8jV4AN/DqihIEmVvnzmm26gi0aSNHritVCLmrEehXDbp23Zh11+yD8NhJfkz3
+         7QTNgoBLZU7iQT7OY2ThmBvCt32yZt+g4xxRuxkMpzI3E82i+2JZmKpuIS42yi09T/bg
+         i1RIPZod6oluLiy+gcjMrhdaP2kN9kAVbOOfWpc1wAhUhMZQqXmfV6pFzFq31Wx9jQnb
+         E3iw==
+X-Forwarded-Encrypted: i=1; AL+hErHbqACGpDcCZikF06di4NTwsH9fnk3OEGgGTd6t+jT/Il7Ohr1j8HRJwQrRKiWUFNBmKxPpgl17iAU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGMl3tTH2KqmOrmUKB5zj3gWq79bSimUGNuJduSHX4lYkYLuLJ
+	3YGAST5Qgh3V/Z7R6N413+YBCpJ1WbRSSX7/YAgWebFESnFPZD0Gum9paedLWO8jHcrB2T93Vwd
+	cy4c5kUoAcIS+uERqgzB9olKBYkMdWYM4POrH+c80eg==
+X-Gm-Gg: AZFdTZeolwnQ4X0y8oUhH8uEWwpimxDibHze4X80AmkfY3wFq0ab5fQYROJf9kGXnFE
+	dgUaT++Hcks8TBdKEadAzo1coVjs/3igMaTwXEWZeKgl6i49SO6O80K+fcPHxgakpk6cNZ4VH1W
+	WtDQ35gS6cyqPwwsFgTcgyS5F2CDYJdfPLAjVLjRaeic40rad9v1Cd4lDlhXgxZVz70BWw+s3ij
+	fp1OsNfdsu2Sf48zEB9Dh5hU9bWqukZrzfqbyw1+t2lRAs1M+/93luwTBnSGBugklHEJZGUldy+
+	SZuut/yImLw75XVMH8WOZUWW3Z4WdVs0O3JgGve/VXrlZ/7JBgg9M8aOK2gXGyZs2BkB+C0pz8r
+	dzRRHFDt8Oa6GbpQBJQPp7fNcMoasrJxMnZ87A5YIrqPB6l/18QuB6QoVmxOZGFxHqTp+dvA8ti
+	A38UDxju4qIA==
+X-Received: by 2002:a17:906:4fce:b0:c55:5ed1:4583 with SMTP id
+ a640c23a62f3a-c5674bb5557mr43913666b.7.1797386382073; Tue, 15 Dec 2026
+ 17:59:42 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -138,21 +105,151 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <cover.1794437052.git.babu.moger@amd.com> <CAEEQ3wn8n6R8CTxp4Z0ZWL+PZtgThCE4wbEbx6+M4vDqV3+6fg@mail.gmail.com>
+ <e7a33d55-a988-4e80-8986-db790e3e2376@amd.com> <CAEEQ3wmfHq6txCtD20Y3PQFe4x2RV3vpyxqM-wNv7GioPi_Yjw@mail.gmail.com>
+ <dc392f68-a402-472b-a1f2-9f701b016072@amd.com>
+In-Reply-To: <dc392f68-a402-472b-a1f2-9f701b016072@amd.com>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Wed, 16 Dec 2026 09:59:26 +0800
+X-Gm-Features: Aa3M54rJC-G4zWh6Jyhoe91j3oaUoKCHwKNu4VAS6rUYEwnxD3eJIn6sLLKcSCo
+Message-ID: <CAEEQ3wkZoifo938XQnARQ2+zO9KXJnk1rRfzV6Eo-UxH4SZpUg@mail.gmail.com>
+Subject: Re: [External] [PATCH v7 00/19] x86,fs/resctrl: Add kernel-mode
+ (e.g., PLZA) support to the resctrl subsystem
+To: "Moger, Babu" <bmoger@amd.com>
+Cc: Babu Moger <babu.moger@amd.com>, tony.luck@intel.com, reinette.chatre@intel.com, 
+	ben.horgan@arm.com, Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, 
+	dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com, 
+	rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com, 
+	dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com, 
+	jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com, 
+	binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com, 
+	peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com, 
+	prathyushi.nangia@amd.com, kim.phillips@amd.com, 
+	ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-T24gVHVlLCBEZWMgMTUsIDIwMjYgYXQgODoyMCBQTSBMb2ljIFBvdWxhaW4gPGxvaWMucG91bGFp
-bkBvc3MucXVhbGNvbW0uY29tPiB3cm90ZToNCj4gVG9vayBtZSBzb21lIHRpbWUgdG8gcmV2aWV3
-IHRoaXMsIGFuZCBvdmVyYWxsIGl0IGxvb2tzIGdvb2QuIE9uZSB0aGluZw0KPiBJJ20gbm90IGVu
-dGlyZWx5IHN1cmUgYWJvdXQgaXMgdGhlIG5lZWQgZm9yIHRoZSBpbnRlcm1lZGlhdGUNCj4gY2xk
-bWFfaHdfcmVncyB0YWJsZSB0byBzdG9yZSB0aGUgcmVnaXN0ZXIgb2Zmc2V0cywgYnV0IG1heWJl
-IHlvdQ0KPiBleHBlY3Qgc29tZSBodyB2YXJpYXRpb24gYXQgc29tZSBwb2ludC4NCj4NCj4gUmV2
-aWV3ZWQtYnk6IExvaWMgUG91bGFpbiA8bG9pYy5wb3VsYWluQG9zcy5xdWFsY29tbS5jb20+DQoN
-ClRoYW5rcyBhIGxvdCBmb3IgdGFraW5nIHRoZSB0aW1lIHRvIHJldmlldyB0aGlzLg0KDQpZb3Ug
-YXJlIHJpZ2h0IHRoYXQgdGhlIHRhYmxlIGlzIG5vdCBzdHJpY3RseSBuZWVkZWQgdG9kYXk6IG9u
-bHkgb25lDQpjaGlwIGlzIHN1cHBvcnRlZCwgc28gdGhlcmUgaXMgb25seSBvbmUgc2V0IG9mIG9m
-ZnNldHMuIEl0IGNvbWVzIGZyb20gYW4NCmVhcmxpZXIgZGVzaWduIHRoYXQgd2FzIG1lYW50IHRv
-IGNvdmVyIG1vcmUgdGhhbiBvbmUgY2hpcC4NCg0KSSB3b3VsZCBwcmVmZXIgdG8ga2VlcCBpdCBm
-b3Igbm93LiBJdCBkb2VzIG5vdCBjaGFuZ2UgaG93IHRoZSBkcml2ZXINCmJlaGF2ZXMsIGFuZCBp
-dCBrZWVwcyB0aGUgb2Zmc2V0cyBpbiBvbmUgcGxhY2Ugc2hvdWxkIGEgdmFyaWFudCB3aXRoIGEN
-CmRpZmZlcmVudCBsYXlvdXQgY29tZSB1cC4gQnV0IGlmIHlvdSB3b3VsZCByYXRoZXIgc2VlIGl0
-IHJlbW92ZWQsIHBsZWFzZQ0KbGV0IG1lIGtub3cgYW5kIEkgd2lsbCBkbyB0aGF0IGluIHRoZSBm
-b2xsb3ctdXAgc2VyaWVzLg0KDQpUaGFua3MsDQpKYWNrDQogICAg
+Hi Babu,
+
+On Wed, Dec 16, 2026 at 6:20=E2=80=AFAM Moger, Babu <bmoger@amd.com> wrote:
+>
+> Hi Yunhui,
+>
+> On 12/15/2026 5:02 AM, yunhui cui wrote:
+> > Hi Babu,
+> >
+> > On Sat, Dec 12, 2026 at 1:18=E2=80=AFAM Babu Moger <babu.moger@amd.com>=
+ wrote:
+> >>
+> >> Hi Yunhui,
+> >>
+> >>
+> >> On 11/26/26 06:33, yunhui cui wrote:
+> >>> Hi Babu,
+> >>>
+> >>> On Thu, Nov 12, 2026 at 6:56=E2=80=AFAM Babu Moger <babu.moger@amd.co=
+m> wrote:
+> >>>>
+> >>>>
+> >>>> Hi All,
+> >>>>
+> >>>> This series adds support for AMD's Privilege-Level Zero Association =
+(PLZA),
+> >>>> which allows the CPU to use a different CLOSID and/or RMID associati=
+on
+> >>>> while executing in kernel mode than it does in user mode.
+> >>>>
+> >>>> The implementation is integrated through a generic kernel mode ("kmo=
+de")
+> >>>> framework in fs/resctrl, enabling future architectures to support si=
+milar
+> >>>> functionality without requiring changes to the core resctrl code. Th=
+e
+> >>>> intent is to provide a common infrastructure that architecture-speci=
+fic
+> >>>> implementations can hook into, minimizing future resctrl core
+> >>>> modifications.
+> >>>>
+> >>>> The features are documented in:
+> >>>>
+> >>>>      AMD64 Zen6 Platform Quality of Service (PQOS) Extensions,
+> >>>>      Publication # 69193 Revision 1.00, Issue Date March 2026
+> >>>>
+> >>>> available at https://bugzilla.kernel.org/show_bug.cgi?id=3D206537
+> >>>>
+> >>>> The patches are based on top of commit (tip/master):
+> >>>>
+> >>>>     c6279551a44c Merge branch into tip/master: 'x86/sev'
+> >>>>
+> >>>> Any feedback is appreciated.
+> >>>>
+> >>>> Background
+> >>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >>>>
+> >>>> When memory bandwidth associated with a CLOSID is aggressively throt=
+tled,
+> >>>> and a task with that CLOSID moves into kernel mode, the kernel opera=
+tions
+> >>>> are also aggressively throttled. This can stall forward progress and
+> >>>> eventually degrade overall system performance.
+> >>>>
+> >>>> Privilege-Level Zero Association (PLZA) allows the user to specify a=
+ CLOSID
+> >>>> and/or RMID for execution at Privilege Level Zero. When PLZA is enab=
+led on
+> >>>> a CPU, kernel work at PL0 uses the CLOSID and/or RMID from MSR
+> >>>> PQR_PLZA_ASSOC; otherwise, the CPU uses the CLOSID and RMID from PQR=
+_ASSOC.
+> >>>
+> >>> Could you please share any available performance data on the benefits
+> >>> of enabling PLZA on your platform?
+> >>
+> >>
+> >> This feature helps prevent priority inversions in certain cases.
+> >>
+> >> Here is the text from PATCH 1.
+> >> "When memory bandwidth associated with a CLOSID is aggressively
+> >> throttled, and a task with that CLOSID moves into kernel mode, the
+> >> kernel operations are also aggressively throttled. This can stall
+> >> forward progress and eventually degrade overall system performance."
+> >>
+> >> Sorry, I don't have any performance data for this feature.
+> >
+> > In the RFC thread you mentioned "We have seen this happening in certain
+> > workloads" -- a throttled thread holding a global kernel lock, stalling
+> > a high-priority thread -- and earlier cover letters mentioned a
+> > customer-identified issue with QoS bandwidth control.
+> >
+> > Could you describe what that workload or scenario was, and what was
+> > observed after enabling PLZA? Even a qualitative before/after (workload
+> > type, symptom, whether the stall disappeared) is fine.
+>
+> Here is the generic scenario:
+>
+> While ago, a customer reported significant increase in softirq CPU
+> utilization was observed on AMD  systems when memory bandwidth limits
+> were applied using PQoS. A network-intensive online workload was running
+> alongside a bandwidth-limited offline workload. Softirq utilization
+> increased from approximately 10% to 30%.
+>
+> We identified this as a priority inversion issue, where the
+> bandwidth-limited offline workload negatively impacted the performance
+> of the higher-priority online workload. The issue was resolved by
+> applying the same maximum memory bandwidth limit to both workloads.
+
+Thanks for sharing the customer example. Could you include it in the
+cover letter for the next revision, along with any logs or
+measurements you can share? The increase in softirq CPU utilization
+from about 10% to 30% and the workaround you described give readers a
+concrete example of the problem that motivates the series.
+
+Thanks,
+Yunhui
+
+>
+> Thanks
+> Babu
