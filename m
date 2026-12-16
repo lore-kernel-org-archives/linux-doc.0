@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441910;
-	b=aqZbyWQE2WIk+8vrvcCh02yKKLOIXshlAMbvDig72l2bNVD3iNINzmHJxYVlzA2zYhBp
-	 6rwhwt4PJ81zlHyzziBqaFCMVVOaTxgfhzgDYjhBbZmDth8Bio94tdnVb1t7+88HXNj6H
-	 p51GC5y9VGDY0aPRjqUyq/orGgpaaT9JNgBxjcKDjTRozNkfL3wWhjmdENbRLfhhICNGQ
-	 G55WBsWvjraJCIXCjgDIi5vH1DuKzzaO3smAg5MtMg8n5h2pelhpgrp+F/MF881KRhQFr
-	 tBOzUdc8m8rrtqEkNqYmlXg94JzHglcIBLJ4D38bjQJM8rkAvtfTK9bUz5z0ybjDl+w==
+	t=1797442426;
+	b=DfpGfC59dRX0RWWQYPSs24t/4ZiaFsuFpkPeirB3IxtuzLkMRfFqHbu5nZXapugB0psv
+	 B9ip8BLZy1n1kCUwtntNycjmNiU3wt/3vAbp/BH3UV58jWv16s0+y1SNVyH4/o62zTgkO
+	 dLkhiHqo5tgXIfdG3F3eDhklL5chMZlwy73GslVjcQx3CoP9ISVDV76YxelBITNJkBeyZ
+	 raj1kzs9+HVb/aHOFXmzqj6E34PLUHtPgRWutgeqWfGW1ZKIAs2SQvm/ScNps8wGWRRkP
+	 TwN41R0HlgQ/mnqfxZwFSQHhhRb3ZU8RedmNinFvVz29BPC9OiHad1FPAwGfy5X0cXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442426;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=d0ifnlqcojvLEDWa5qMDZshvSaM2Rrz4fmPWnaA7LRQ=;
-	b=dujVYg+Nm0kRKdP/xejc6fONmxHw0BwTNLPvdlD2zIasCKSdTk8JGZHi66Afdo3W0vR2
-	 QwYktfdQof/ITBxTpcPe2xHDmBee0DRAQsG9x57Va94Ahkufilke5bYOJbSJfM6JJEs14
-	 eb/CAqCE4vr1cUj3z3dxv6C/tKaP63UU9qE0MWhkKq6K4S8koxuh2wF+pMAI6gNw5etxl
-	 wPBvXxOc9cw1cI5xxrQGeKD8bzfnAHSezlGcPLXR/YqOp2NBFv4HeTGfEkGnp+pWo7aZ6
-	 23Iwk/XfvypBgHOiizrmyLNLvyuCpLKCG9r4uk+ae5VEBBrbCf4LZGeorL6JNt7vOpg==
+	bh=yW6VVr+CTXV+a/xonsS0NzfVFhYgGywYD5e0Epl1Kl8=;
+	b=bI7KCYmbkPsDi4uVK+c5puyfrdIeOaFlA3I9NxEowID3Vl/tuRI3gEVNNGK5wTJ0S52S
+	 SbVkYRdTT3YZkghNLhKrW3wYDOrVq80IZO6MfTye0JxXbcI4NQQponlU49yNU+dC6vX/f
+	 NAq+i6nuGQnk1T9uW+/UuNrf2ii2z6KnV3UaWdhVn4A9oUW7ohfce0Qx52vD3m+Ft0mxZ
+	 E4cH2EzS7sA0zKG7toTZIxPoNL5rwwNzEEDR8XHgoMJQlCt/aBKeWodigDVsnWgtenMR2
+	 ZzK7RVVFAwhVW4jkGmL1NddxUbE/vUDV5F3wYzJF6XB/OqOwNr+7CDzLsela89c4QXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eGko4grJ;
-	arc=none smtp.remote-ip=74.125.230.135
-Received: from mail-qv2-f7.google.com (mail-qv2-f7.google.com [74.125.230.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Nyeb1/Ym";
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA3C606A31D
-	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 17:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DA3C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B2F606A31D
+	for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 17:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27B2F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eGko4grJ
-Received: by mail-qv2-f7.google.com with SMTP id 6a1803df08f44-9243f3868b0so2442966d6.1
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 09:25:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nyeb1/Ym
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f53ee71e36so100205ad.2
+        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 09:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797441909; x=1798046709; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d0ifnlqcojvLEDWa5qMDZshvSaM2Rrz4fmPWnaA7LRQ=;
-        b=eGko4grJCfSxiOMkoFSNDH13lcuA57ETuO47lZTaTxKNVeyjzLjCOL0myqkdhckQXU
-         8tD+SWDB6YdMQqMCXQc6wzQACnSjCnOX6vv2qRP/8imbJoA2pnRPpYhFkYoQLXvfppMQ
-         DV670PtCwM2IoQ3bag9OI5w30SCkYjUaQZR2oy/6bwwgGasoTzMZiwNkzLzOAAW0Zm9z
-         ZpfsYa2U3zPK1lwrJyuldH10zZbZTQejEPOOxptP49pvP+rK3lNNOqNalqogPHoqtkhu
-         7ZuUD327yWoNv+sCHm9C6vr0qAfAnOogGEgJYwPQx1+osS9xpOJQwdmr+Q+nh5Eaxgco
-         zz6A==
+        d=gmail.com; s=20260707; t=1797442424; x=1798047224; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yW6VVr+CTXV+a/xonsS0NzfVFhYgGywYD5e0Epl1Kl8=;
+        b=Nyeb1/YmFmDHuRgC3r3egMtPIRxFgoxdIWe9nKhEnJJMP74xJbosMrDpvT5m/9wZpk
+         RYNW5w+DBnxtXjF+YOZEZQPVPbIZDSS5DZUuAOnf0Z5mBqQsQt4tdxUvmU8qQEoDQFVr
+         dIVWBs72xHq6waFt1k6Q2U1pT6kqbqTnxHtTDjuTbaqHxjWVd+AbYGubay6cTtzxM6V7
+         fa0jh74NWchsgVSBlF5RrBNyPGJMAUpRr6GNpWzPRC9MS0/YgZChRQ+jU6ZzhaTulS6j
+         gGZ2uHAQme4HDcgWRzfENlMyIEGMy4hGAevR0zKlUlwsghOSjo/ZXr9vyhZ0fZn9ZqcR
+         oUqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441909; x=1798046709;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797442424; x=1798047224;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d0ifnlqcojvLEDWa5qMDZshvSaM2Rrz4fmPWnaA7LRQ=;
-        b=atYncgyyo6b51aMSZdXTSNCo0Yb3RRQVHytNBvd43UYhDoj8d2GkxlJydCtSOtyuPf
-         ATdqy0r/8JrkJ4hFaz1wMRyriECnxODnvHxVgL02/2+0eyoBYmUfisc4SVTaSOpyHbWR
-         zBwER0C7LyhMm+PuM5/4WYcFFGEV74FRAIhGr/DIGOO6tTywXbA42dtQHTBLIjTOGUaH
-         rgmKGCEOqmkM7q4h2pt/62XSg4m0W78ljUq8Gk54MfUA/AczpCGeBv768NTpbKRKJBw3
-         WQZ1zwobg9CAWz1Kno5yRsvfsz3l7yt/sUctTvh9SUKdgabpgNmBk+mRLwlPOHLE2aYQ
-         fc7w==
-X-Forwarded-Encrypted: i=1; AL+hErHfPD6scEFFU7wKkcOXLnKY+gvun2NcGrio4PbdrtIK/ruXVJLeNl5ySmPQonTVufHMvddKszherzs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuszPQzOdD3GeNpZe3gODjqkiRtGsC2Eo9Oree/t84YRF1OI1Y
-	cUExEy+BlUnUoysyixAgcF8yjG1e/Fy8bqyYMRpvahBhpPOt0Swy/5/B
-X-Gm-Gg: AZFdTZdGz+w+y6UtJ+q+3BZ8TmDGNawD1bkHPyVznNFdEcy5aHW2KBpy/5+ZPX/KyuJ
-	zm7G0AXbXe9S/9TrzC6/SyzWczEZXO2/5LWyuzE7xfedZnGQSBuAm7A8op+Kwq6R3JAEwuDtmnD
-	cRbI0nVeHk1lrDpCL7sId9LxX03rasAdO6N74TmSruB56rujR45LGPQHnlcjZnNExRe9oMXTezK
-	z9GsilMONXacQ+PVgQyEg9bhlbp39nt7GDSkzN1KyNP0H0Xf6bH4hIDpWYppy9Dy/XVO4lIY+9N
-	8llVHwyDomu8gvLSugIafzXnUMceJq4eQsXU4hAc7iS6YyACzDIGXGHVhuEzdtOQo4OefTCugte
-	lPFDR75/xu1cUKlB3BLztSkPmf94lwY28Bhvih8ftuBs/pg8dc+PDgfGSQPBZ1fqUZ+jpa3+OqG
-	JalJFTAq7qU95a8wUhgPsJQ1L2YsUHa+fqamXw+UxanfXmIpjWtW+QTFKINnv+uBeI6ndGH57DC
-	X9hmWHcx3MvpmMyRheb7tFM3LuMhinmeGGmtkBFY1+LCVBEL5W413OFJo1O2nm9c5AOGQ84/AC8
-	TSedcBXtG6OUP+SefS8IufyuU5dKZjXmW81A+fdvIWKVNxbb9Vlbj0DE+o9cWnI5RySHJ9VJfC7
-	Flw==
-X-Received: by 2002:a05:6214:3f92:b0:921:d4bc:944b with SMTP id 6a1803df08f44-924358f2fe1mr54683256d6.43.1797441908784;
-        Wed, 16 Dec 2026 09:25:08 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d3959sm23232496d6.10.2026.12.16.09.25.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 09:25:08 -0800 (PST)
-Message-ID: <fa5decd2-ee3b-4591-abdb-036fb13cb077@gmail.com>
-Date: Wed, 16 Dec 2026 12:25:06 -0500
+        bh=yW6VVr+CTXV+a/xonsS0NzfVFhYgGywYD5e0Epl1Kl8=;
+        b=l/xUupvhRa9OGp7ZUX1C7ewfq16zbEpgCoSLLOPJ0gWdUfxKuLtgDk60WIsYVHg9X3
+         C+V/Wn4d5IZd7bXicp3Eejo+zn8VIztrDozgBFqeug8fqslNBKQ5gkvBi0gjDVLkMagd
+         hdic6AH7sBCZeBgKy6TRF0QXgPIhuWmRz+RVgssvr34jLaHF0WropOQQET88APfM9Hld
+         aR/eHf7TQm6D3DPIbk824vZNznAEkwCfzEwovFJ/TxvjvNkIzRxEvx6W6CHzL9785vDa
+         nOwWDJ7zEEX0SP0Il99RrQgs3pNmhM5rt1iIJT9ddAUva/Y6LUjTt+ydxAcfQYG43Yua
+         DV4A==
+X-Forwarded-Encrypted: i=1; AL+hErFVzub6DKq/5ewkJByCvKZczjgtmzpixYkhpatSbRIVZrwczbnk+O2uNkBA4E7GH3uCrTU5nz2HrFA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkCBfmO95GQmzg65KimWjKIV0Ae5vp+GpCB3EXCe15aULI7yTM
+	alKLBG/CkYMAeXp7ZNSHpu2/HZRsFivfCwvvpOi2GISSMrehXiKM2rmN
+X-Gm-Gg: AZFdTZdnvVxADyhdJ4sZsMRm7ZCeduHA+SJLf8EVQzRgRgjfinmKbxMdrpJbsLYD1WQ
+	8XnzuPuP53ISS1rpozu/RivfjPgldo7dgEhhdbdnUITtrNDk9nNtfc4rTCDrBt0xNg9HdH278an
+	bHDJwUpiJhoADqYNcg8YlAzfkj2CMQ3MDSEvTOzwkovDl/POQmhx18LNYQlsvKtT5ldw+aMpq7P
+	hJfVgwW6k43hXMI3+KuBL/iNX0OjGmuY2Y62V/YZP8uOJE4u2mBeU4a0/Bbm6j3rJjbG7MwjXxQ
+	bgUjgL1pQw6tkozegqrToQdoRqDLcLou+iBxoSlHH/uEfk2KSYOLKQ0SEBrpYJD1b0HsxBt5J5z
+	tIh7AeiBRbb2+sUnL/d/qJlz787s16ya8Qo4iu7/nhsXHFRP7UhxzWqiPeIBZ8l7fObGuKHVbV/
+	axfqBGvddkHxaVRz2PLLewzMQhhPYPjv8oA/WoEPjBCACmMzckrSgz67/ojpV2HV+tdcl/Adl8x
+	ACIFvAj7xIHmcn9sprWc/6ey59CzCgmAjoY3P14swxF6mh2Y10c/qpGPae4JoZVsXJWNcL4sMWv
+	y/EZKqXRyQn/AoJImhr5rp2GEWbLZnrb1fjOQkuBj88/Qdo/E3G1BQPpqskutuBQmR4S6MM9CYe
+	Oaw==
+X-Received: by 2002:a17:902:d50a:b0:2f1:70a4:7ce with SMTP id d9443c01a7336-2f52132bee8mr28162725ad.48.1797442424214;
+        Wed, 16 Dec 2026 09:33:44 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac5:661e:3050::4d0:31])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56d11sm52497025ad.33.2026.12.16.09.33.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:33:43 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org
+Subject: [PATCH net-next v2] docs: net: fix claim about ndo_features_check
+Date: Thu, 17 Dec 2026 01:33:09 +0800
+Message-ID: <20261216173313.3128589-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,41 +104,50 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/11] nvme-auth: switch to use the kernel keyring
-To: Hannes Reinecke <hare@suse.de>, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <68e91edf-4b52-43f0-830f-75f6fc30785b@gmail.com>
- <1709ad56-de03-4e2a-be4f-71a0891fc9f5@suse.de>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <1709ad56-de03-4e2a-be4f-71a0891fc9f5@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+ndo_features_check is not called for every skb that reaches
+ndo_start_xmit: pktgen in start_xmit mode and teql call it directly,
+netpoll calls ndo_features_check but ignores its result except for VLAN
+tag insertion, and skbs produced by software GSO segmentation are not
+checked again.
 
+The statement "called for each skb" read as if ndo_start_xmit is
+guaranteed to receive a checked skb. Fix the statement.
 
-On 12/16/26 12:13, Hannes Reinecke wrote:
-> We need to fixup nvme-cli, though, as I've now added the 'kxchap_X'
-> sysfs attributes, and dropped the possibility to write a key description
-> into any of the attributes.
+Fixes: f7d7d7e2a53c ("docs: net: refresh netdev feature guidance")
+Signed-off-by: David Yang <mmyangfl@gmail.com>
+---
+v2:
+ - fix the statement by only claiming "xmit needs check"
+v1: https://lore.kernel.org/r/20261210204719.1097647-1-mmyangfl@gmail.com
+ Documentation/networking/netdev-features.rst | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-I can do the nvme-cli part, unless you already have plans for it.
-libnvme already links .nvme to the session keyring and finds the key by
-its name. It only needs to pass the serial in kxchap_host_key and
-kxchap_ctrl_key.
+diff --git a/Documentation/networking/netdev-features.rst b/Documentation/networking/netdev-features.rst
+index f9e1f3921f53..39d20158b691 100644
+--- a/Documentation/networking/netdev-features.rst
++++ b/Documentation/networking/netdev-features.rst
+@@ -83,11 +83,17 @@ bit in ``ethtool_ops::op_needs_rtnl``. The ethtool core then keeps
+ rtnl_lock held across those SET callbacks so the contract above still
+ holds.
+ 
+-ndo_features_check is called for each skb before that skb is passed to
+-ndo_start_xmit. Driver may perform any non-trivial checks (e.g. exact
++ndo_features_check is called in the core transmit path before the skb is
++passed to ndo_start_xmit. Driver may perform any non-trivial checks (e.g. exact
+ header geometry / length) and withdraw features like HW_CSUM or TSO,
+ requesting the networking stack to fall back to the software implementation.
+ 
++ndo_start_xmit must enforce hardware limits itself: not every skb that
++reaches it has passed ndo_features_check, and skbs produced by software
++GSO segmentation are not checked again. Driver must handle any skb that
++reaches ndo_start_xmit, either by falling back to software processing
++or by dropping it safely.
++
+ Part III: Implementation hints
+ ==============================
+ 
+-- 
+2.53.0
 
-I will skip v10 and test v11 when available.
-
-Thanks,
-Martin
