@@ -1,115 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551306;
-	b=wzDmzQDMwGxttuSJF/EkpsuZahPL+UOsdUNuYvUTgeineqgh8/TSd/PoOON5AgZV+LnQ
-	 fQHJRlMCqFhjoYt1mSyrdWctujYt2bBj8dlM/J8oJ8cQg5KoczQk1F/G/5SaLJAQVFLI6
-	 bMv/vetoYCFRKJjw+gU5HW92XskWF6ww4mAwTs8vmo2M2vE6M0mTNhTKINSkWmFMuReja
-	 x4h2VPnSBq6MGeWnCE1tt7m0OtRiU0Lc2ZMGHGEPoYwQCnjjFOsTfjeA02qgFaWpMpE8V
-	 Pz1hylEQv/Ovyj2G+ZRRSVDhYrmssOr6RYM7iBcgbBtBRVYz4b8Hd1Bd1r+2hkfZYjA==
+	t=1797551477;
+	b=rdWiluW7j6JNMLnoJz6zkX1iaN0DICIwsTeCOUpYlxwP6VZ8TA7vgXcUPYrKdhODOrK5
+	 h0/KaqjyVl9aGQOUS79ED15UePLD3Mi+rOEwuCJEexGQ3Sfdz9QGj5+bUr7k6CjpLZoae
+	 4p0qekLaUzGEKiNPeqdtEwm/5WM+8g504kOmtyjz5jRBt/g9zuuuslh7wPLTJXuViDWE9
+	 3I+R+G4TmwCCsqQFrhPz8My4nLkEINUNSFEr4GeJ/9QegBQhah0iUnwk6hll1lXN8cAXQ
+	 TuI+6eGF5Bv/3hKw8yct35X6oVFKX1/km/IJK+N2P4FgiwuaMtY8n/JmiRJBx8ecSzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551306;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=ScQHeRflkvnpgu1XqOrS9YpFaO7je/mPJHX5xKCGo+Q=;
-	b=qcDdVSHnS7HJlfun2OxoLmStfFEbwvPpyIkRDxJTnupEoS/GzvZR9rqrFXtskeHFk9uP
-	 wV++Y0a1HNN0QfHcQ7kbUciEHbYIUrxb/MSwdS2X8289BW7TZshE5DR99ll5BjNot2va9
-	 9Yr4M/fDaUzqOZPJIElTWaE/YTR8GV+wDcv/zdCjf0aHnPkNETnI3wOtrOKGYsFW2Ehxr
-	 iqlAVQw4NiM44MR+oAlUU85JXGTI2YhrkhYILX5bVs1RQApmcJ1UNrROUVHKqUWpM8hkJ
-	 CC7JHdbQ54QstR9OmoTyINzruwnA2JpNa8dEQNi0GgSmy02TCxswFIlFG7lBW+AL93g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551477;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zQINuH9Rj/gtvn82CE/9Rt9kMTTSP3ML8o3wVKrpj/Q=;
+	b=BIPgoJox7T33JVY5LGqAaxa7Uojnywak24E4V5hVyWGz0pZG4aKxcVRTbPR+fk21XnCu
+	 U1M0cQPlqUyOc4/6daGv7HZLWvAqxTGMR++oWsPvF9EB424KWx1IHVdxYIt9piLJMTGeS
+	 SOaQ2/mgDvWs/lOQND8g9PsUEp/q6lVH8E6xZ9SWqjP+jMwD0T95PrBXAtRU4hbe45XG5
+	 j9ibpBxOarWbWsokI5Qy1poO6yoN2bA/nt0WxCXXYV6XtgNGIjJmjDuk0uIYzdXC6NQo1
+	 gHcbhwUKiQQukYpfm0KCbHFLjmrAX5L6s6KtBf03z2cWHORq4ZoGyDudBQZ8tRY6sAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=cMgeqCfq;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1qcq2HO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C90960A5BDF;
-	Thu, 17 Dec 2026 23:48:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C90960A5BDF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F083B606A332;
+	Thu, 17 Dec 2026 23:51:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=cMgeqCfq
-Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHMMTOQ1658118;
-	Thu, 17 Dec 2026 15:47:54 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=ScQHeRflkvnpgu1XqOrS9YpFaO7je/mPJHX5x
-	KCGo+Q=; b=cMgeqCfqHHktPSRHKOf7gojkLngxFro0LNl8mrV5iQrQo9CffGmM8
-	WQreNY6AAdduetcvtPXWJ8hxLSWR7KEZlDKW9/VoT9wmR2k9qORXOHhSXJVdHplb
-	UyYmTX6Q8XKdkQSRPaZoX2Qpz9sGGSL71EFpyg5Bqco+AfPD6Nf1n0lFGrQmqUqx
-	IUfnjDvOPpkq4fccPboNKl0WeIPQPZlNIhkuhldegPSE0lRUjBZ59oCM2a+/l6O/
-	KyVqs5tPb4I8WY5B8TxHm6a9nNKI4iUVMP1jEFfNH7AOK6a1gyGipr9oXQwjbx7w
-	rl3Shz29B37bJ9mGPswyhZl6VYferB9EA==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jm3vcg2sw-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 17 Dec 2026 15:47:54 -0800 (PST)
-Received: from localhost (2620:10d:c0a9:76::b5d3) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Thu, 17 Dec
- 2026 23:47:52 +0000
-From: Todd Freed <toddfreed@meta.com>
-To: <netdev@vger.kernel.org>
-CC: "David S. Miller" <davem@davemloft.net>,
-        Andrew Lunn
-	<andrew+netdev@lunn.ch>,
-        =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?=
-	<bjorn@kernel.org>,
-        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu
-	<cratiu@nvidia.com>,
-        Daniel Zahka <daniel.zahka@gmail.com>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Dragos Tatulea <dtatulea@nvidia.com>,
-        Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Jamal Hadi Salim
-	<jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-        Leon Romanovsky
-	<leon@kernel.org>, <linux-doc@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>,
-        Paolo Abeni
-	<pabeni@redhat.com>,
-        Pedro Tammela <pctammela@mojatatu.com>,
-        Saeed Mahameed
-	<saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
-        Tariq Toukan
-	<tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
-        Willem de Bruijn
-	<willemdebruijn.kernel@gmail.com>,
-        Kuniyuki Iwashima <kuniyu@google.com>,
-        =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
-        Qingfang
- Deng <qingfang.deng@linux.dev>,
-        =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan
-	<skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Matthieu
- Baerts <matttbe@kernel.org>,
-        David Ahern <dsahern@kernel.org>,
-        =?UTF-8?q?Jonas=20K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
-        Hangbin Liu
-	<hangbin.liu@linux.dev>,
-        Alexandre Cassen <acassen@corp.free.fr>
-Subject: [PATCH net-next v5 10/12] selftests: tc-testing: add tests for the psp action
-Date: Thu, 17 Dec 2026 15:47:16 -0800
-Message-ID: <20261217234735.3362754-10-toddfreed@meta.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
-References: <20261217-psp-sockless-v5-0-toddfreed@meta.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1qcq2HO
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3ECC11F000DC;
+	Thu, 17 Dec 2026 23:51:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797551476;
+	bh=zQINuH9Rj/gtvn82CE/9Rt9kMTTSP3ML8o3wVKrpj/Q=;
+	h=From:To:Cc:Subject:Date;
+	b=m1qcq2HO3jaNcf4swLftcRD1RyNXR0jJB2eRRVxt27IyIDYSTDHniwk4YlJHpYJRe
+	 3TOXPPjti2h8dTwM3/B1usKkOYb/40VJ5Old6W/VTXyZwO+gVoeijUK8pQjVkiAcvd
+	 GunYTuTRPU9KiGVYl9MFYSgzFmb4eiko3xy2dArHLp5f9OJ532O9PuWEMKLAqjiDS2
+	 yY9niy5NxvF87qXYD5jm1z2A8adzSZzuER3xuj2ZH2o/BaU8ZiRlmx3322RgPDdl4G
+	 iuuBLe7F6Dxve1ka+ZGuNbr189GeU5oY1yP8a0dOk6ok51qXmqazzscgFe57r7SP9P
+	 /Strm4HMMzp7Q==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>,
+	Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
+Date: Fri, 18 Dec 2026 01:50:28 +0200
+Message-ID: <20261217235106.2732079-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -120,629 +87,475 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-Proofpoint-ORIG-GUID: _p59y0UiK9hQWRnwUObrWHrwRAl-39Eh
-X-Proofpoint-GUID: _p59y0UiK9hQWRnwUObrWHrwRAl-39Eh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfX5qz2obTN7Tw9
- aYvZAsYZJ3sfSFq59BhUvgNywJUN84WIwPL6eU5qwielfOy59DRLnxA2+LNnWWDFxghGnTXb4fE
- /fl1c11pz+IR7kQmBaKkxp219Zf4F9I=
-X-Authority-Analysis: v=2.4 cv=O6+sLx9W c=1 sm=1 tr=0 ts=6b2474aa cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=tpM8CJlwf7uhpglF1g9U:22 a=VabnemYjAAAA:8 a=cgAYVYslidG-imEsWtcA:9
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA5NCBTYWx0ZWRfX1/9OtQcbReSl
- VECbZj5/g9gIrEqE23NyDOWr31VfypW6loWmmGC2WNG2E9N8UC6ke6fHTO7jNMDAc1SVur2vXPh
- fwO/25OVo+Fl98wz5oV+w23kPN6UDjllejrX1s7e89ZxeJ2pYIxKdxwia6/GMCk0UeNtIFNzFRy
- /JXdP9exh+sESDE7KBBmHcr6+K//TXfpKIPZ5xrFaeUUioFj5GgxxJR36+snt0dgIPPYcbsEjmk
- v3aq0RMHOZ/AoUwniuOlHZO9SUGe83j9KcK0qcqwDPFPEcrtD6CKFR9oG0xDSZMtHgXY7N+fg1m
- T4mS/0DxmcgtygvtxWgLeVIkWkD04uilC4mLvgEf0mcurJWT33eK04BIOOUahwhkhVUQ962SWuR
- Fbs4hovwSewNPYAjM0VWy8OorLWxkrtBajCL54m7jIy1kVq3bfAxcTSwyD+9/wOPU2SMjQsOGj4
- oQa2iatp7XCNbmtX/rw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
 
-Add / delete / flush psp decap actions, check that replacing an action
-is refused, that encap without skip_sw is rejected, as an action or in a
-filter, that associations which don't exist are rejected, and that the
-outer addresses of encap must be of the same family, and add flower
-filters matching on psp_spi, psp_ver and psp_dev, out of range psp_ver
-and psp_dev rejected. Check that a netns can only have one PSP tunnel
-device.
+OVERVIEW
+========
 
-The tests of rejected actions and filters match the kernel's extack
-message, or ERANGE for flower's range checks, which have none, so that
-they don't pass on tc's own argument checks, or on another error. tc
-itself refuses decap with an association, and encap without one or
-without an outer destination, so those kernel checks aren't covered
-here.
+To unlock a disk with a PCR-bound trusted key, the initramfs currently
+sets up a TPM policy session and passes its handle to the kernel with
+policyhandle=. This series lets the initramfs load a TPMKey file [1]
+containing both the sealed disk key and the policy commands. The kernel
+checks the policy digest against authPolicy in the object's public area
+and replays the commands in its own session. The volume key stays in
+the kernel. Userspace gets the serial number of the trusted key.
 
-Creating associations takes the PSP netlink family and a PSP device,
-and encap takes a driver which offloads it: tests on hardware cover
-actions using them.
+My goal is to help standardize TPMKey. Loading files produced by
+independent implementations gives us a way to find ambiguities in the
+draft before we commit to a common format.
 
-The tests need a tc with the psp action and the flower psp_* keys.
-tdc.sh preloads act_psp and psp_tunnel.
+SCOPE OF THE SERIES
+===================
 
-Signed-off-by: Todd Freed <toddfreed@meta.com>
----
- tools/testing/selftests/tc-testing/config     |   3 +
- .../tc-testing/tc-tests/actions/psp.json      | 530 ++++++++++++++++++
- tools/testing/selftests/tc-testing/tdc.sh     |   2 +
- 3 files changed, 535 insertions(+)
- create mode 100644 tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
+The first 26 patches can be reviewed without the policy interpreter.
+They include fixes, TPM driver cleanups, shared TCG hash helpers and
+support for hierarchy parents. In particular, the TPM driver now builds
+commands in one 8 KiB buffer per chip and handles both HMACs in
+tpm_transmit_cmd(). TPM2_Shutdown and TPM2_FlushContext no longer need
+a fresh allocation.
 
-diff --git a/tools/testing/selftests/tc-testing/config b/tools/testing/selftests/tc-testing/config
-index f7724c463e56..96e28840177a 100644
---- a/tools/testing/selftests/tc-testing/config
-+++ b/tools/testing/selftests/tc-testing/config
-@@ -100,6 +100,9 @@ CONFIG_NET_ACT_TUNNEL_KEY=m
- CONFIG_NET_ACT_CT=m
- CONFIG_NET_ACT_MPLS=m
- CONFIG_NET_ACT_GATE=m
-+CONFIG_INET_PSP=y
-+CONFIG_NET_ACT_PSP=m
-+CONFIG_PSP_TUNNEL=m
- CONFIG_NET_IFE_SKBMARK=m
- CONFIG_NET_IFE_SKBPRIO=m
- CONFIG_NET_IFE_SKBTCINDEX=m
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json b/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
-new file mode 100644
-index 000000000000..e210d6ab62bb
---- /dev/null
-+++ b/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
-@@ -0,0 +1,530 @@
-+[
-+    {
-+        "id": "8357",
-+        "name": "Add psp decap action",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap index 1",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 1",
-+        "matchPattern": "action order [0-9]+: psp decap pipe.*index 1 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "7676",
-+        "name": "Add psp decap action with drop control",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap drop index 2",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 2",
-+        "matchPattern": "action order [0-9]+: psp decap drop.*index 2 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "9a26",
-+        "name": "Add psp decap action without index",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp decap pipe",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "156e",
-+        "name": "Replace a psp action",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 3"
-+        ],
-+        "cmdUnderTest": "$TC actions replace action psp decap pass index 3 2>&1 | grep -q \"can't be replaced\"",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 3",
-+        "matchPattern": "action order [0-9]+: psp decap pipe.*index 3",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "006b",
-+        "name": "Add psp action with an existing index",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 4"
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap pass index 4 2>&1 | grep -q 'PSP action already exists'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 4",
-+        "matchPattern": "action order [0-9]+: psp decap pipe.*index 4 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "3f41",
-+        "name": "Delete psp action",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 5"
-+        ],
-+        "cmdUnderTest": "$TC actions del action psp index 5",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "2b21",
-+        "name": "Flush psp actions",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 6",
-+            "$TC actions add action psp decap drop index 7"
-+        ],
-+        "cmdUnderTest": "$TC actions flush action psp",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "2d50",
-+        "name": "Add psp action without encap or decap",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp index 12 2>&1 | grep -q 'Missing PSP action, encap or decap'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "3203",
-+        "name": "Add psp encap action with an unknown assoc",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp encap assoc 4294967295 dst_ip 192.0.2.1 index 9 skip_sw 2>&1 | grep -q 'PSP association not found'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "5e8b",
-+        "name": "Add psp encap action without skip_sw",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp encap assoc 1 dst_ip 192.0.2.1 index 9 2>&1 | grep -q 'requires skip_sw'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "8c9c",
-+        "name": "Add psp encap action with outer addresses of different families",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp encap assoc 1 src_ip 2001:db8::1 dst_ip 192.0.2.1 index 9 skip_sw 2>&1 | grep -q 'must be of the same family'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "27ac",
-+        "name": "Add a second PSP tunnel device in a netns",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$IP netns add tdcpspprobe && $IP -n tdcpspprobe link add psptdc0 type psp; r=$?; $IP netns del tdcpspprobe; exit $r",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$IP link add psptdc0 type psp"
-+        ],
-+        "cmdUnderTest": "$IP link add psptdc1 type psp 2>&1 | grep -q 'already a PSP tunnel device'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$IP -br link show type psp",
-+        "matchPattern": "psptdc",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$IP link del psptdc0"
-+        ]
-+    },
-+    {
-+        "id": "a744",
-+        "name": "Add flower psp_spi filter with psp decap",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi && $TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_spi 0x1234 action psp decap",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_spi 0x1234.*psp decap pipe",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "be4e",
-+        "name": "Add flower psp_spi filter with mask",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ipv6 pref 1 flower psp_spi 0x80001234/0x8000ffff action drop",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_spi 0x80001234/0x8000ffff",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "4e1f",
-+        "name": "Add flower psp_spi, psp_ver and psp_dev filter with psp decap",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi && $TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_spi 0x1234 psp_ver 1 psp_dev 7 action psp decap",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_spi 0x1234.*psp_ver 1.*psp_dev 7.*psp decap pipe",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "c1d7",
-+        "name": "Add flower filter with psp encap without skip_sw",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q dst_ip",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower action psp encap assoc 1 dst_ip 192.0.2.1 2>&1 | grep -q 'requires skip_sw'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp encap",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "7c3a",
-+        "name": "Add flower psp_ver 0 filter",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ipv6 pref 1 flower psp_ver 0 action drop",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_ver 0",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "b58d",
-+        "name": "Add flower psp_ver filter with an invalid version",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_ver 4 action drop 2>&1 | grep -q 'Numerical result out of range'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_ver",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "2f96",
-+        "name": "Add flower psp_dev filter with an invalid device",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_dev 65536 action drop 2>&1 | grep -q 'Numerical result out of range'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_dev",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "d0fe",
-+        "name": "Add flower psp_dev filter with device 0",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_dev 0 action drop 2>&1 | grep -q 'Numerical result out of range'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_dev",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    }
-+]
-diff --git a/tools/testing/selftests/tc-testing/tdc.sh b/tools/testing/selftests/tc-testing/tdc.sh
-index d286e70ec987..914440b773b5 100755
---- a/tools/testing/selftests/tc-testing/tdc.sh
-+++ b/tools/testing/selftests/tc-testing/tdc.sh
-@@ -12,6 +12,7 @@ try_modprobe() {
- }
- 
- try_modprobe netdevsim
-+try_modprobe psp_tunnel
- try_modprobe act_bpf
- try_modprobe act_connmark
- try_modprobe act_csum
-@@ -24,6 +25,7 @@ try_modprobe act_mpls
- try_modprobe act_nat
- try_modprobe act_pedit
- try_modprobe act_police
-+try_modprobe act_psp
- try_modprobe act_sample
- try_modprobe act_simple
- try_modprobe act_skbedit
--- 
-2.53.1-Meta
+    $ git diff --shortstat next/master..tpm2-policy
+     49 files changed, 3558 insertions(+), 2674 deletions(-)
+
+That is 884 lines net. The selftests account for 669, documentation for
+101 and MAINTAINERS for 12. The remaining 32 files grow by 102 lines
+in total. In particular, drivers/char/tpm/ shrinks by 497 lines.
+Much of the churn comes from converting existing TPM commands to use
+the shared buffer and the common HMAC code.
+
+With CONFIG_TCG_TPM2_HMAC, bus protection is now opt-in. To retain the
+previous NULL hierarchy and SHA-256 settings, boot with:
+
+    tpm.integrity_hierarchy=null
+
+To use a salting primary under the owner hierarchy instead, for example:
+
+    tpm.integrity_hierarchy=owner tpm.integrity_hash=sha384
+
+The defaults are tpm.integrity_hierarchy=off and tpm.integrity_hash=sha256.
+Selecting a hierarchy enables bus protection. The TPMKey file specifies
+the storage parent, and the object's Name algorithm selects the policy
+session hash. PolicyAuthValue requires an HMAC even with encryption off.
+
+POLICY ENCODING
+===============
+
+Section 4.1.2 of the draft [1] defines commandPolicy as a "fully
+marshalled, TPM ordered, command body". For PolicyPCR the order on the
+wire differs from the order used to calculate the policy digest:
+
+    TPM command:    size || pcrDigest || pcrs
+    Policy hash:    pcrs || pcrDigest
+
+I chose policy hash order for commandPolicy to match Ken Goldman's
+tsspolicymaker in ibmtss [2] and files written by openssl_tpm2_engine
+[3]. This lets the kernel hash the PCR selection and digest as stored.
+
+For PolicyCounterTimer, tsspolicymaker hashes operandB || offset ||
+operation and uses that hash to extend the policy digest. The kernel
+reads those three fields from commandPolicy and adds the size prefix
+for operandB when it sends the command to the TPM.
+
+I propose documenting these two exceptions in section 4.2 of the draft.
+
+EXAMPLES
+========
+
+The examples use tpm2sh 1.5.1 [4] and an empty owner authorization.
+The parent handle 40000001 tells tpm2sh and the kernel to create the
+same TCG H-2 storage primary under the owner hierarchy. The kernel
+requires CAP_SYS_ADMIN for this.
+
+1. Unlock a disk from the initramfs
+
+Take a plain dm-crypt volume on /dev/vdc with a 64-byte AES-XTS key
+backed up offline as volume.key. On a system using systemd-stub, PCR 7
+measures the Secure Boot policy and PCR 11 covers the unified kernel
+image and boot phases. Seal the key at the point in the initramfs
+where the disk will be unlocked:
+
+    tpm2sh seal 40000001 sha256 -I volume.key -O volume.pem \
+        --policy 'pcr(sha256:7,11)'
+
+On subsequent boots, load volume.pem and refer to the trusted key by
+name in the dm-crypt table:
+
+    id=$(tpm2sh load 40000001 --kernel volume -I volume.pem)
+    sectors=$(blockdev --getsz /dev/vdc)
+    dmsetup create data --table \
+        "0 $sectors crypt aes-xts-plain64 :64:trusted:volume 0 /dev/vdc 0"
+    keyctl unlink "$id" @u
+
+dm-crypt copies the key when it loads the table, so /dev/mapper/data
+remains usable after the initramfs unlinks the key.
+
+2. Allow a recovery image to unlock the same disk
+
+Boot the recovery image and save the digest of PCRs 7 and 11 at the
+disk unlock step. Carry recovery.sum back to the normal image on
+trusted media:
+
+    bank=/sys/class/tpm/tpm0/pcr-sha256
+    cat "$bank/7" "$bank/11" | xxd -r -p | sha384sum > recovery.sum
+
+Seal the same volume key once for both boot paths. The first branch
+uses the current PCR values. The second uses the SHA-384 digest of
+the two saved SHA-256 PCR values:
+
+    recovery=$(cut -d ' ' -f1 recovery.sum)
+    tpm2sh seal 40000001 sha384 -I volume.key -O dual.pem \
+        --policy "pcr(sha256:7,11) or pcr(sha256:7,11:$recovery)"
+
+Both images load dual.pem instead of volume.pem in example 1. On a
+recovery boot the first PolicyPCR fails. The kernel issues PolicyRestart
+and tries the recovery measurements. The dm-crypt table is unchanged.
+
+3. Protect the EVM key across boots
+
+EVM needs the same HMAC key on each boot to verify file metadata.
+Seal a master key to the boot measurements and use it to wrap the
+kernel-generated EVM key:
+
+    head -c 32 /dev/urandom | tpm2sh seal 40000001 sha256 \
+        --policy 'pcr(sha256:7,11)' -O master.pem
+    tpm2sh load 40000001 --kernel master -I master.pem
+    evm=$(keyctl add encrypted evm-key 'new trusted:master 32' @u)
+    keyctl pipe "$evm" > evm.blob
+
+On subsequent boots, restore the two keys before enabling EVM:
+
+    tpm2sh load 40000001 --kernel master -I master.pem
+    keyctl add encrypted evm-key "load $(cat evm.blob)" @u
+
+4. Approve a new OS image without resealing the disk key
+
+A school issues laptops before it knows the PCR 11 value for next
+term's image B. Unlike the recovery image in example 2, B cannot be
+included in a PolicyOR at provisioning time.
+
+For a test machine running image A, use an EC test key in signer.pem.
+Sign the PCR 11 assertion and require PCR 7 to match for every image:
+
+    tpm2sh seal 40000001 sha384 -I volume.key -O A.pem \
+        --policy 'sha256:signer.pem:pcr(sha256:11)' \
+        --policy 'pcr(sha256:7)'
+
+On the signing machine, put B's expected PCR 11 value at unlock in
+pcr11-b.bin (32 raw bytes). The policy session uses the object's Name
+algorithm, SHA-384, even though the PCR bank and signer use SHA-256.
+For a 24-PCR bank, append B's approval offline, without the TPM or the
+volume key:
+
+    digest=$(sha384sum < pcr11-b.bin | cut -d ' ' -f1)
+    tpm2sh seal 40000001 sha384 --approve A.pem -O AB.pem \
+        --policy "sha256:signer.pem:pcr(sha256:11:$digest)"
+
+    policy:        PolicyAuthorize(K, ref, TPM_ALG_NULL), PolicyPCR(7)
+    authPolicy[0]: PolicyPCR(11, A), PolicyAuthorize(K, ref, sigA)
+    authPolicy[1]: PolicyPCR(11, B), PolicyAuthorize(K, ref, sigB)
+
+Only the list of approvals changes. Both images load AB.pem. A's
+signature remains valid even after its entry is removed. In production,
+keep the release signing key with the publisher.
+
+NVMe-oF AUTHENTICATION
+======================
+
+In the discussion of NVMe authentication [7, 8], Hannes Reinecke asked
+whether the host can look up a trusted key by serial in the session
+keyring.
+
+Test 0x10 demonstrates this lookup. It moves a PCR-bound trusted key
+from the user keyring to the session keyring and grants read and search
+to possessors only. A read by serial returns the sealed blob. The same
+read from a new session fails with EACCES. To run the test with an
+empty owner authorization:
+
+    cd tools/testing/selftests/trusted-keys
+    TRUSTED_KEYS_EMPTY_OWNER=1 ./validate.sh -t 0x10
+
+In v10, nvme_dhchap_lookup_key() calls lookup_user_key() with
+KEY_NEED_SEARCH and checks that the key has type "dhchap".
+
+The next step is to wrap the DH-HMAC-CHAP secret with a trusted master
+as in example 3. At boot, the kernel could unwrap the secret and create
+a "dhchap" key. The initramfs would pass that key's serial number as
+kxchap_host_key. The plaintext would stay in the kernel.
+
+HIBERNATION UNDER LOCKDOWN
+==========================
+
+Matthew Garrett's RFC [9] asks whether a hibernation key belongs in
+trusted keys. A PCR policy determines which boots may recover a secret.
+Lockdown also requires proof that the kernel created the image and that
+the image has remained intact since hibernation.
+
+The RFC can reuse the per-chip command buffer, bounds-checked response
+readers, hierarchy selection for the salting primary and the common
+path for computing command and response hashes. For instance, the
+response parsing in RFC patch 10 can build on tpm_buf_read*().
+
+The RFC still needs a way to establish kernel-only state across boots.
+It proposes an EFI measurement in PCR 5 and a reserved NV index. The
+TPM driver would need NV operations including TPM2_NV_ReadPublic, an
+attestation key and audited sessions to prove the signing key's origin.
+The PM code must sign the image, verify it before restoring memory and
+enforce the lockdown and virtual TPM restrictions.
+
+BACKGROUND
+==========
+
+James Bottomley included policy support in his 2019 ASN.1 work and
+posted a sealed key series in 2024 [5]. I started from James Prestwood's
+asymmetric TPM key series [6] and used tpm2-tpmkey and
+tpm2-policy-language [4] as references for the decoder and compiler.
+
+James Bottomley pointed out that the policy session must use the
+object's Name algorithm. James contributed the hash and HMAC helpers
+and changes to KDFa and session hashing. Following review by Eric
+Biggers and Jason Gunthorpe, the helpers use the crypto library in a
+shared TCG header to avoid a dependency on tpm.ko.
+
+BREAKDOWN
+=========
+
+  01-03  Validate key attributes and primaries. Fix the unseal session tag.
+  04-08  Reduce TPM space copies and reuse the per-chip command buffer.
+  09-16  Separate HMACs from bus encryption and validate TPM responses.
+  17-19  Share TCG algorithm identifiers and hash helpers.
+  20-26  Create hierarchy primaries and select bus protection at boot.
+  27-32  Decode, verify and replay policies. Size payloads to the blob.
+  33-34  Support PolicyOR and PolicyAuthorize alternatives.
+  35-37  Document the TPMKey format and policy commands.
+  38     Exercise key provisioning and recovery through trusted keys.
+
+REFERENCES
+==========
+
+[1] ASN.1 Specification for TPM 2.0 Key Files, sections 3.1.8, 4.1.2 and 5
+    https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
+[2] IBM TSS policy maker
+    https://github.com/kgoldman/ibmtss/blob/master/utils/policymaker.c
+[3] James Bottomley on policy hash order
+    https://lore.kernel.org/r/c63f807675e92ee291b9b4eff7f47658b24db654.camel@HansenPartnership.com/
+[4] tpm2-library and tpm2sh 1.5.1
+    https://github.com/puavo-org/tpm2-library/tree/1.5.1
+[5] James Bottomley's sealed key series
+    https://lore.kernel.org/r/20240524130459.21510-1-James.Bottomley@HansenPartnership.com/
+[6] James Prestwood's asymmetric TPM key series
+    https://lore.kernel.org/r/20200518172704.29608-1-prestwoj@gmail.com/
+[7] Hannes Reinecke, nvme-auth: switch to use the kernel keyring, v10
+    https://lore.kernel.org/r/20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org/
+[8] Hannes Reinecke on serial lookup in the session keyring
+    https://lore.kernel.org/r/c9679b24-c2a3-412a-b9cc-9560827cb076@suse.de/
+[9] Matthew Garrett, Make hibernation work with lockdown
+    https://lore.kernel.org/r/20261008132532.1155166-1-matthewg@nvidia.com/
+
+CHANGES
+=======
+
+v5:
+- Move hierarchy parent support before policy sessions.
+- Select bus protection with tpm.integrity_hierarchy and the session
+  hash with tpm.integrity_hash. Default to off and sha256, respectively.
+- Expose the salting primary's Name as integrity_name. Keep null_name
+  as an alias for the NULL hierarchy.
+- Serialize access to the shared command buffer on resume. Reject
+  non-transient primary handles and limit blobauth to the object's
+  digest size before sealing.
+- Replace the C selftest with Bash and tpm2sh 1.5.1. Test lookup by
+  serial in the session keyring. Check the trusted key backend before
+  reloading trusted.ko.
+
+v4:
+- Accept only policy hash order for PolicyPCR: the PCR selection followed
+  by the digest without a size prefix. Use TPM wire order only on replay.
+- Accept empty policy and authPolicy sequences in TPMKey files.
+- Skip signed branches whose PolicyCommandCode rules out TPM2_Unseal so
+  that a later branch can authorize the operation.
+- Serialize the ST33ZP24 resume self-test with other users of the per-chip
+  buffer. Propagate TPM errors from tpm2_init_bank_info().
+- Add the missing Fixes tag for the response session attribute check.
+  Use struct_size_t() for trusted key quota accounting.
+- Add regression tests for empty policy sequences and a signed
+  TPM2_Duplicate branch preceding TPM2_Unseal in a SHA-384 policy.
+- Probe module support at run time, handle TPM renumbering on rebind and
+  retry removal of busy dm-crypt mappings. Check for OpenSSL 3 using the
+  target headers and skip tests with missing prerequisites.
+
+v3:
+- Adapt PolicyAuthorize from James Bottomley's sealed key series [5].
+  Compute approved digests before taking the TPM and load the signer once
+  across retries. Allocate signer state only for signed policies.
+- Put PolicyOR or PolicyAuthorize first and run the common commands after
+  a branch succeeds. Drop nested PolicyOR and reject PolicyPassword in
+  embedded policies. External sessions still work with policyhandle=.
+- Reuse the TPM command buffer and copy only modified TPM space data.
+  Size trusted key payloads to avoid charging every key for a 2 KiB blob.
+- Add a trusted-keys selftest covering policy replay, dm-crypt and EVM
+  recovery, module reload and TPM driver rebinding.
+
+v2:
+- Use the object's name algorithm for policy verification and replay
+  (SHA-1, SHA-256, SHA-384 or SHA-512). Handle partial KDFa blocks.
+- Split the HMAC changes out of the policy session patch. Keep salting
+  and parameter encryption conditional on CONFIG_TCG_TPM2_HMAC.
+- Follow the policy digest order for PolicyPCR and PolicyCounterTimer.
+- Support nested PolicyOR branches with PolicyRestart. Raise the limits
+  to 24 commands and 2048 bytes to fit eight SHA-512 PCR branches.
+- Decode and verify the blob before acquiring the TPM. Check the primary
+  name, response session attributes and unseal parameter size.
+- Split up the preparatory changes and expand the TPMKey documentation.
+
+VERSIONS
+========
+
+[v1] https://lore.kernel.org/r/20261207163555.1045690-1-jarkko@kernel.org/
+[v2] https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+[v3] https://lore.kernel.org/r/20261216210111.2704474-1-jarkko@kernel.org/
+[v4] https://lore.kernel.org/r/20261217000802.3450604-1-jarkko@kernel.org/
+
+Cc: linux-crypto@vger.kernel.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
+Cc: Ard Biesheuvel <ardb@kernel.org>
+Cc: David Gstir <david@sigma-star.at>
+Cc: David Howells <dhowells@redhat.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: Hannes Reinecke <hare@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Kees Cook <kees@kernel.org>
+Cc: Matthew Garrett <matthewg@nvidia.com>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Roberto Sassu <roberto.sassu@huawei.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>
+
+James Bottomley (3):
+  tcg: Add hash and HMAC helpers for TCG algorithm identifiers
+  tpm2-sessions: Handle partial output blocks in tpm2_kdfa()
+  tpm2-sessions: Use the session hash for command and response HMACs
+
+Jarkko Sakkinen (35):
+  KEYS: trusted: Validate public_len before reading key attributes
+  tpm: Validate the primary before returning its handle
+  KEYS: trusted: Always use TPM2_ST_SESSIONS for TPM2_Unseal
+  tpm: Look up command attributes once per TPM space command
+  tpm: Copy only modified data in tpm2_save_space()
+  KEYS: trusted: Inline tpm2_buf_append_auth()
+  tpm2-sessions: Resolve handle names before building commands
+  tpm: Reuse a per-chip command buffer
+  tpm2-sessions: Drop TPM2_NAME_SIZE
+  tpm2-sessions: Decouple session HMACs from bus encryption
+  tpm: Handle session HMACs in tpm_transmit_cmd()
+  tpm-buf: Make tpm_buf_read*() fallible
+  KEYS: trusted: Allow TPM2 blobauth up to the largest name digest
+  KEYS: trusted: Accept short TPMKey unseal payloads
+  tpm2-sessions: Reject mismatched response session attributes
+  KEYS: trusted: Validate the TPM2_Unseal response parameter area
+  tcg: Move algorithm identifiers to linux/tcg.h
+  MAINTAINERS: Add an entry for the TCG headers
+  tpm: Use a static parameter body in tpm2_create_primary()
+  tpm: Export tpm2_create_primary()
+  tpm: Allow persistent hierarchies in tpm2_create_primary()
+  KEYS: trusted: Resolve TPMKey hierarchy parents
+  tpm2-sessions: Select the bus protection hierarchy and hash at boot
+  KEYS: trusted: Recognize optional TPMKey fields
+  tpm2-sessions: Add policy sessions using the object name algorithm
+  KEYS: trusted: Verify embedded TPMKey policies
+  KEYS: trusted: Decode TPMKey blobs before taking TPM operations
+  KEYS: trusted: Replay embedded TPMKey policies on unseal
+  KEYS: trusted: Size payloads for larger TPMKey policies
+  KEYS: trusted: Support TPMKey PolicyOR branches
+  KEYS: trusted: Support signed TPMKey policies with PolicyAuthorize
+  docs: trusted-encrypted: Correct the TPMKey field descriptions
+  docs: trusted-encrypted: Document TPMKey fields and hierarchy parents
+  docs: trusted-encrypted: Describe embedded TPMKey policies
+  selftests: trusted-keys: Exercise TPMKey policies and key recovery
+
+ Documentation/ABI/stable/sysfs-class-tpm      |   13 +
+ .../admin-guide/kernel-parameters.txt         |   15 +
+ .../security/keys/trusted-encrypted.rst       |  204 ++-
+ Documentation/security/tpm/tpm-security.rst   |   79 +-
+ MAINTAINERS                                   |   12 +
+ drivers/char/tpm/Kconfig                      |   14 +-
+ drivers/char/tpm/st33zp24/st33zp24.c          |    5 +-
+ drivers/char/tpm/tpm-buf.c                    |  229 +--
+ drivers/char/tpm/tpm-chip.c                   |    7 +-
+ drivers/char/tpm/tpm-interface.c              |   72 +-
+ drivers/char/tpm/tpm-sysfs.c                  |  103 +-
+ drivers/char/tpm/tpm.h                        |   68 +-
+ drivers/char/tpm/tpm1-cmd.c                   |   90 +-
+ drivers/char/tpm/tpm2-cmd.c                   |  646 ++++---
+ drivers/char/tpm/tpm2-sessions.c              | 1486 +++++------------
+ drivers/char/tpm/tpm2-space.c                 |  113 +-
+ drivers/char/tpm/tpm_tis_core.c               |   17 +-
+ drivers/char/tpm/tpm_vtpm_proxy.c             |   17 +-
+ include/keys/trusted-type.h                   |    8 +-
+ include/keys/trusted_tpm.h                    |   15 +-
+ include/linux/tcg.h                           |   24 +
+ include/linux/tcg_hash.h                      |  157 ++
+ include/linux/tpm.h                           |  104 +-
+ include/linux/tpm_buf.h                       |   40 +-
+ include/linux/tpm_command.h                   |   49 +-
+ lib/crypto/Kconfig                            |    9 +
+ security/integrity/ima/ima_crypto.c           |    4 +-
+ security/keys/trusted-keys/Makefile           |    3 +-
+ security/keys/trusted-keys/tpm2key.asn1       |   24 +
+ security/keys/trusted-keys/trusted_caam.c     |    2 +-
+ security/keys/trusted-keys/trusted_core.c     |  272 ++-
+ security/keys/trusted-keys/trusted_dcp.c      |    2 +-
+ security/keys/trusted-keys/trusted_tee.c      |    8 +-
+ security/keys/trusted-keys/trusted_tpm1.c     |  295 ++--
+ security/keys/trusted-keys/trusted_tpm2.c     |  695 ++++----
+ .../keys/trusted-keys/trusted_tpm2_policy.c   |  592 +++++++
+ .../keys/trusted-keys/trusted_tpm2_policy.h   |   70 +
+ tools/testing/selftests/Makefile              |    1 +
+ tools/testing/selftests/trusted-keys/Makefile |    9 +
+ .../testing/selftests/trusted-keys/common.sh  |   58 +
+ tools/testing/selftests/trusted-keys/config   |   12 +
+ tools/testing/selftests/trusted-keys/crypt.sh |   54 +
+ tools/testing/selftests/trusted-keys/evm.sh   |   42 +
+ .../selftests/trusted-keys/fixtures.sh        |   43 +
+ tools/testing/selftests/trusted-keys/keys.sh  |   40 +
+ .../selftests/trusted-keys/lifecycle.sh       |  103 ++
+ .../testing/selftests/trusted-keys/policy.sh  |   22 +
+ tools/testing/selftests/trusted-keys/tests.sh |  197 +++
+ .../selftests/trusted-keys/validate.sh        |   88 +
+ 49 files changed, 3558 insertions(+), 2674 deletions(-)
+ create mode 100644 include/linux/tcg.h
+ create mode 100644 include/linux/tcg_hash.h
+ create mode 100644 security/keys/trusted-keys/trusted_tpm2_policy.c
+ create mode 100644 security/keys/trusted-keys/trusted_tpm2_policy.h
+ create mode 100644 tools/testing/selftests/trusted-keys/Makefile
+ create mode 100644 tools/testing/selftests/trusted-keys/common.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/config
+ create mode 100644 tools/testing/selftests/trusted-keys/crypt.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/evm.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/fixtures.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/keys.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/lifecycle.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/policy.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/tests.sh
+ create mode 100755 tools/testing/selftests/trusted-keys/validate.sh
+
+
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+--
+2.47.3
 
