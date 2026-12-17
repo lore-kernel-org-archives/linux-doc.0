@@ -1,67 +1,103 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497301;
-	b=2R/+Yxrzp0qUPpBAXg5/xhBl1DvKLYhSTrpCx00irk39BLQWwvKYzLtsSl4i8TQVTVN4
-	 +70hk1xdP+L6/hRNWcuyd6gtQfPWUOYFTWl0i1bL1/9DcQ+GtlWSdJ50HLvKJQanSpYgo
-	 8hMDB4iwYBRvnCMM6qAg6SzrYdPXCoXkYVtDJUE7SQzxGBJxxioUivEixBd7AwJyhWuhD
-	 4Cu9b3Qg8cSLMpT0nIdP/2H3AiX1jnaZTS0ekniTJFoGnYXqq+ME+cFp5dYzMFylqrPGc
-	 5oryWuEa3ZbS4IEftqx8A0EV+YkfE+yEqMHfRT1dlVs8YrBZANahPfUKrjW+GLUUa8A==
+	t=1797497540;
+	b=5G54oEUIubW+19/3kW8yRLrt9pIsII/P32YNuT89qGjo4mCUnsOYvdYX+/M9HNY8LPYa
+	 5LqboshjhlFiQMgkfxjm/jfDr3M3XuA3Nm1hLKU7GB60RVfAlSHDqH7CXofRtrEIvCMQ2
+	 zKiidc+Km20aFL+e2zPbH/0bWc3Nto0HcPLCbTqtTOxVUZPps5QniMD/7x0WDSCg4NKnz
+	 9ER/btud7XkRh4d9nBBiNQYDq66C/UtCDT+2YQ4X4m8SEcxh/mYfXsYhaVrqt0hKXjTsR
+	 13J1MBkcpL1sa4l/erhRAWG0BjLOlAb/KoZhyNTfPS+TAR8mcrA6vImUgyuSyOELHeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497540;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lcdRRBthmetOaiiMNfKlICz9nLpCbZWfUO4+B4N0bVU=;
-	b=n1meEAxWBrRyhQTufMkjpLKejW41KFULYyt2dC/8XnTOlwH8zWYAEOdK9zlzmVPQgVU5
-	 5SGsLTNQyZBakgHp2MXoIMHLfAIjjaRbNJbqkP7HxziSNdGcEUUU+DDFHWAhk+OeJi5d7
-	 7h7UzDaJTWsBtqZaNKG1iEvrSKh3vrX7c4m4TgfjJMNPpG3EXS7l983mZYKkzfnpiP356
-	 XAUV0Bs2F6vw895+V+4lZSZ/pbWNy8Jz5emq/+Xf6Xq2EzhCnDaQ7tid4WN1GUlFX277l
-	 Vq7tYZkXW4HtQ8+cIEpW8Md3VxDdUHe60xyuVaj+WficatElu5JciyuwOl+7Gz23+tQ==
+	bh=bDx5RZ8rajYJLWmhPgmInnSU2EzSj5UgvOUbzl/RCnI=;
+	b=fBCr/5fC0I1gc5t5sssTvc5UX9MFfUO51rolGC3ETurH6ZrwgStH6k54NmUn390coVOV
+	 7MuvM234G+MdvElDDtbrmrOhXhYRFYvqAtnMoV1AUIOEE7kIFRNz9PCRitLhLqe2/BXgk
+	 U0t8QC+xHagC1WniUxZnShGtlaEppdBpC79YO8jHvlA8saToxW1aTbgaxhvY/YjpKSlUA
+	 HSn7aXIC/mvLFvKJJHab5Pd5zhpd/aGJ+HXJQpysRrq+CcOsxbVZT0CV/5g9Tc3/xuPoS
+	 XMxvLg/cn2yBxVx6UdCvuE3Q815fzgMW6AKbC0G49dnXBZajJwfvZEmGpKhWgU6DI9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYzrno75;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LeU/VUfM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E1B69606A681;
-	Thu, 17 Dec 2026 08:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7C3606A683;
+	Thu, 17 Dec 2026 08:52:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYzrno75
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BFA7A1F01564;
-	Thu, 17 Dec 2026 08:48:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeU/VUfM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9BE1F00936;
+	Thu, 17 Dec 2026 08:52:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497300;
-	bh=lcdRRBthmetOaiiMNfKlICz9nLpCbZWfUO4+B4N0bVU=;
+	s=k20260515; t=1797497540;
+	bh=bDx5RZ8rajYJLWmhPgmInnSU2EzSj5UgvOUbzl/RCnI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UYzrno75/SBQ1OOD5am4Yoay5D17j0SePC5JBX/S08mbDTI2G3CgqFYNK18qtyKnZ
-	 heC99/Ct59wxnqE0fF/G/xf1GrFQULiKJAbVIr7TO9MzOl4u62ZF9WQ4cpQA6o8AyJ
-	 9ykO53YXvCYGXlWQRndceo1LTabDR1zt1hljVYkHsaoo7ej2ObgFSzR4iNYC/feWcU
-	 w4fG8KHAzSWl/pKt1/pPDFerPR/ZrSpcxmtublzQ9+Yt6241/7X1Ev+VswWJJbnCTe
-	 1DBaT2Lwjo76URUkBkdsUdwJ8KS7vP/pDZZScakGh7QCapy9m3p19u4HJn95264E/2
-	 LENIb3fCruQ8Q==
-Date: Thu, 17 Dec 2026 10:48:16 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
-	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
-	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
-	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
-	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
-	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
-	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
-	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
-	serge@hallyn.com, skhan@linuxfoundation.org,
-	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
-Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayOh0N0rA4LCcEUx@kernel.org>
-References: <20261217000802.3450604-38-jarkko@kernel.org>
- <20261217074342.237968-1-jarkko@kernel.org>
- <ayOS3wBg816YgUDh@kernel.org>
+	b=LeU/VUfMErzt92cRzzEMo6jVIo0GYmPJsRJvXmL4rTkA1+oTTcfspz1oN/KgutIZ7
+	 NAx0J5uJmc9hSuYPtK2AyMvA08VCDWPe/nZvnkEoAx9Qyn9LPSvBaP6y5Urn++HRRv
+	 OHtDSdAUfEFF1qfaM8SlmBpFxNEEn3e9iQFBiBSKA/jW6U0u4YOU4itjO5tuuHnyh3
+	 uD8diwmP4wb/ciy4OImbWdCgTsdpJNj6OaKKck9J8nmGA4ttQKDI68ox7ukjx6ibW2
+	 AHm0aJIROwXij/3UlbiKk5qXwDxhfvMfWWvlICiwv0siLX4leBf8/TgttLcS87+2b4
+	 Z2w8EqAKpv+Og==
+Date: Thu, 17 Dec 2026 09:52:03 +0100
+From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Hongfu Li <lihongfu@kylinos.cn>,
+	Jinmeng Zhou <jinmengzhou22@gmail.com>,
+	Mina Almasry <almasrymina@google.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Mel Gorman <mgorman@suse.de>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Andy Whitcroft <apw@canonical.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Guillaume Morin <guillaume@morinfr.org>,
+	Yang Shi <shy828301@gmail.com>,
+	James Houghton <jthoughton@google.com>,
+	Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Peter Xu <peterx@redhat.com>, Sasha Levin <sashal@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
+	Hongbo Li <lihongbo22@huawei.com>,
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	David Rientjes <rientjes@google.com>,
+	Joern Engel <joern@lazybastard.org>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-mm@kvack.org,
+	linux-doc@vger.kernel.org, Gerd Hoffmann <kraxel@redhat.com>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [PATCH v3 19/33] mm/hugetlb: don't zap non-present entries when
+ unmapping a folio
+Message-ID: <ayOis6w7msA5Hd8M@localhost.localdomain>
+References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,53 +109,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayOS3wBg816YgUDh@kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org>
 
-On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
-> > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > 
-> > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
-> > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
-> > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
-> > 
-> > Use tpm2sh from Bash to build the policies and load the keys. Skip the
-> > tests if tpm2sh 1.4.6 or newer is unavailable.
-> > 
-> > For modular trusted keys, also test recovery after reloading trusted.ko
-> > and rebinding the TPM driver. Run these tests before dm-crypt pins
-> > trusted.ko and look up the default TPM again after a rebind.
-> > 
-> > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On Tue, Dec 08, 2026 at 03:50:11PM +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
 > 
-> This makes so much more sense.
+> When the owner of a private hugetlb mapping fails to allocate a folio
+> for COW, unmap_ref_private() unmaps the old folio from the forked
+> children, and marks them with HPAGE_RESV_UNMAPPED, so they get a SIGBUS
+> on their next access.
+> 
+> hugetlb_unmap_range() is supposed to only unmap that folio, but it
+> clears non-present page table entries unconditionally.
+> 
+> A child can silently lose its COWed folio while it is getting migrated,
+> or a hwpoison entry or uffd poison marker, without HPAGE_RESV_UNMAPPED
+> getting set. Consequently, it would not SIGBUS on the next access.
+> 
+> Let's fix it by ignoring non-present entries when unmapping a folio. As
+> the folio is locked, migration entries of that folio do not apply.
+> 
+> This has low urgency, as it requires a failing COW allocation in the
+> owner racing with migration or memory failure in the child. Let's not CC
+> stable.
+> 
+> Fixes: 8c4894c6bc79 ("hwpoison, hugetlbfs: fix "bad pmd" warning in unmapping hwpoisoned hugepage")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust comment and description ]
+> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Additional test [1].
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 
-serial_lookup()
-{
-       local key blob result
+ 
 
-       key=$(add sealed "$seal")
-       blob=$(keyctl pipe "$key")
-       unlink "$key"
-       blob=$(with_policy "$blob" "$policy")
-       key=$(load_policy "serial-$$-$RANDOM" "$blob")
-       ring_contains "$key"
-
-       keyctl setperm "$key" 0x0a000000
-       result=$(keyctl pipe "$key")
-       [[ $result == *"$policy"* ]]
-       if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
-          [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
-               echo 'Expected the other session to be denied access'
-               return 1
-       fi
-       unlink "$key"
-}
-
-[1] https://lore.kernel.org/linux-nvme/ayOeFw4YZpWJYdBr@kernel.org/
-
-Br, Jarkko
+-- 
+Oscar Salvador
+SUSE Labs
