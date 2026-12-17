@@ -1,125 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509017;
-	b=fJUmo8TTdFqqCLeYY87JafdtrguISywX173sNebBwMg49BU4+GX584Rho1hX3o0p74/a
-	 euoV57SMD56awr2aQ6vuzBhB9S2qIVDQe2pSSPD11/Ra6gDipwRrS57AAsZk2a6NtWFdA
-	 iDdIPdkNWgHio3NcLWONX3r+ZEFpj95aGsIQYm8VUJ/Ruik5I28MKR/YhH/d4ge2u/CVL
-	 51pkG20JHPEbK6p1teWnL7188uka7IwRQGoXmfFnw2hSGZpGuuukQMOT7ttSuZvy342BT
-	 enjPyIYgD4/zgQmBLHQI1cg5MNzQ84uG2g2Tz1NWpialIkXcTgne6HeQwYivC72uIVw==
+	t=1797512144;
+	b=n30q4wGX79V+zIf1BNGw+1o1NXO8TpH20lpApo8hxZZlfzgB5+kd7gH2cbGnQb/w3+mE
+	 OqxGmoHmwElIt68VZryWmgNf3WBum5BxfQqCTQF817vnc26mKlgK7jdd9VV0l4bC2caqa
+	 pgjUuQA7m68DWj2S8bCdG66CM3d/MAISDXZFMH+1QvlyRz7S8MDMtBoH8UjU7JRjc3u+i
+	 UKJvrnLHkXE4PwsFRf8r04JKQPFERVu7tJZmZ0NEkSJErDbzcf4omBOkIcJwtv3lyEgo0
+	 Ddo6kmHFK4WtPtk48ft3GTPAi1q16dxA3orEYe93rbmJFTDcChvKoSA7maBgkiGKlOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509017;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ugLKv//9rVZx567zfnbx353zzBJlb1YSaZ+Uz55k7FA=;
-	b=CRNwR7VRopZ7JoDhFfiSi5AvEIDzQPzhBvvMAt8CFonVV+UIglidc5No8uwZ2f5pumq9
-	 cgn1+hTImsDTEuODsc/Hlh1GnXkWVG15pgesjepZTgSg33LUnhqqZz1kZnzsnio9BWiZb
-	 If/KNJgBVNgKgpv+tQFvPPubA+24vkXoHe/VU9U0q3sNJ+pdfJKUqvFxXUb3HHWNN4YUf
-	 nPHGlOSLw8Zy2PKEk1CWOFkNfZmZT0pJuH5bjH9W0ddDEmkEpJmoldgRoovshMnqkP3+k
-	 G95l03cfIw6Uvbff68Z6n4e5lee+461FfiviUlr+A5MQh1z772aH+fsY+ZtCFKCjl1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512144;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=hKAO+9Yfy6BLMBFooFH3+o3AwrhZ+Xtn/jyW8+NG0hs=;
+	b=D+j4PA1/itx+LXP36gVNmkYxx7dU/zoFA9b7gDzp6UjKNjN0NNgvFJWPm5lA4p2oHIhe
+	 gmy5NOc/n1ChFmDQbe3mtdoiHA4NRtg1bMAZQPleU2T6l9p7dW3S3nhehOIQCqHiE72la
+	 ZL7GvsONQWYEtiUxT4bKVl7lVAuiFARycHcACT4A/Bv9BjyD6ZlxsBt3W5c3FVSmruKMU
+	 NtW+zUXzYtR70w3V49mDx1NwGskHbWwaR0EmPIbxYusrUleDtpJX+R06Hqx6fYkjSE9HG
+	 FH0c4gfi/Q/fUTAW3l2mjQGI1bgFpijwNnhD9E3m7f8rxXtp0JYy8uCUTQvPvKOYOMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F5gLDdAg;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yn1eIaJx;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ROUQ+vyD;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8436F606A329
-	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 12:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8436F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2982606A333
+	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 12:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2982606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F5gLDdAg
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8ef47d9a135so47853b3a.1
-        for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 04:03:36 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yn1eIaJx;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ROUQ+vyD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797512142;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=hKAO+9Yfy6BLMBFooFH3+o3AwrhZ+Xtn/jyW8+NG0hs=;
+	b=Yn1eIaJxyemYaUyKc6UHY3uoMtZCepJ/j30a9mLQENfxF3z6gDpdMUNS0z51IgQWBeGW7M
+	QUpmBTbui2EAknHSJKvY/MdxfpZmq2oE3Cdeej4w0Y85zfDjJQUZA5ixObaUFzDQh9vrED
+	ZZquj6SXi4bskzdd55mZAwgvuvgtKqw=
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com
+ [209.85.210.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-629-72LSQnDSNu-8XZ5ohaXRnQ-1; Thu, 17 Dec 2026 12:55:39 +0000
+X-MC-Unique: 72LSQnDSNu-8XZ5ohaXRnQ-1
+X-Mimecast-MFC-AGG-ID: 72LSQnDSNu-8XZ5ohaXRnQ_1797512138
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e263eb939aso1013027b3a.0
+        for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 04:55:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797509016; x=1798113816; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ugLKv//9rVZx567zfnbx353zzBJlb1YSaZ+Uz55k7FA=;
-        b=F5gLDdAgogVoz35QyjggzrpAkPjXVoMgpGxh7f8PCACpBNNGAOCM5CXrYZfjWKKYMX
-         hZH6De6+N2f4voG0cfrt0n4uQ0KtCdpSuc2ozfOG7K53Hk0Votclx+SYBux5m1AwK7iI
-         V6dT0k79NPzi0Jk6Ge8CeFO9OjJl4K7QNkp3E9QrWFiIW9DpozeZIPTfQkD3lOQ6xrkJ
-         B2RNPr4WaCxGe6VJj1v1N1YYCL5ZPNvfqd4lD2axYbuHueN25xZTCtV/MnEGk3PWNE4M
-         a1qWR9Ph9m6ydJzMxVfc9UNi4zi5hYyxhiwuonbfGufOSsPkKkNXsS5URFn3v4tfm2oe
-         qwew==
+        d=redhat.com; s=google; t=1797512138; x=1798116938; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hKAO+9Yfy6BLMBFooFH3+o3AwrhZ+Xtn/jyW8+NG0hs=;
+        b=ROUQ+vyDiEJd4/Cp0agIInbKkmcmKA0WUOGnSA5sHb6rpFq+aGE35BvnsBUc6n9dc0
+         1Wga7ZqbFP5V7HTsa37i0ANSs2waYYp0UJSGfgdWnpjtzbiznVkx6cgUuyM+KTXNDRFE
+         4MaklXs1ZaQkEFmDDuVUSLd3zENhUFjdSR0A6+AXG98SY7QbDypfNqIsxAC8QUN+GVN0
+         +QlDv0U9xDoNmfQeFrN5boerPjOBXge99iNm+DV5zoeOX2aBHlmXEDNRoe658PGeDyQR
+         /PmYy++N0DZILH2GEPidYQdr0qn6/ywG8NATf0VFEhazi6xsl/yGP/FWvhfALEajd2vT
+         WBmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797509016; x=1798113816;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ugLKv//9rVZx567zfnbx353zzBJlb1YSaZ+Uz55k7FA=;
-        b=RMr0RdR9QAIoKqGg3so8qJ3HL1Y9HRjsXgO5qsEZkmqdpOBmYu+e86XqPAZTMg47T+
-         6bk2tBFkl+8kTgJQ+hCjTMYfb+q7RY7Kwcep9hiXOuehQhPozQcfBwqLAiyFRpocBJbt
-         ehb9ta1xEW01/EJB5P6cu/AIs2gP+4sRbrBlavBqBixHNCj5JoAQJHi3sn8XXvOMxndh
-         1ICQsSoD2X2AoYad+AIiovzoLCzZZPC3bZHcA7RxBZvuDRS5jmEtkKhGBcLZwAP1dM5x
-         htXruI1egxXxffT8Pf3ya/xcWZ3WhjCXVK/OTl9yfEUNNWsTgauziJ/cRBOAUKNjGvfy
-         v0sg==
-X-Forwarded-Encrypted: i=1; AL+hErFoAjPm48IdIlz7CiyC2GYZZbE7fGLNjDobLW+tH+jR3VfWU89j66MA8tNe/WnzmImREepyeZUMxa0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHe9vEa740/vX9sg6lrxgCZ4gpXL5rqQ6Ue6CnO/nAdAXsc+V7m
-	oTIAvlQJM8b+bxyJM1vp+vnZs2r+A6n6hqIow2xdiSYdplehm8ii6UnR
-X-Gm-Gg: AZFdTZfyd/2EoMUgOr/dxNZSxQF6lw/JE3Y8Wr4vQrriI7SugLCwZgHzZCkwRoIwCPk
-	CSgZC5gxX4IhX9TrDhP91GPf2gwMGw0SSsYOq+UABP4sLGdOEEMeLHy9kqniYmcpFQP2MNP5JCp
-	Q4pivXOQdjVclpDOsh5IavpLOLO3LLMz5ePzKf6s6sBnZiGXFbqDg5OSSdrFr98OTMGKDfDA4AL
-	Lp31tU1Glamav4mV4iZL7x8Lqa8wW/BLxLEM3dDMrqnuKgA/7/IRKk2D+8LoHdL1X2zSmQEwnYg
-	wiPygsGi/YbMe15ZaiWW/bGaVU0k6oK/lG3uqYPPr22Bd+jCsN9Q6JSUpAw/4CixbOvKQzPHqNT
-	Camlnp3ct8FtujN0zf1UkbGCgdV3FxaFJCwG/Y/nECtlr8x4B0Te97SeGGE7KjFEeiAO13N9xFZ
-	SLPeN7t8jAednM+clhkzqkhLGjksK2n0kr5+h0CUXnNjPo+uy0QTvc5vtyeD5GXdRWvGh1fYHDj
-	KKx2t5Yg/FUY5zDovNaanrwzgsCC9uuvHmRx8le3k6MiVjPwcsLaBHcC639iobPxk8rGuUeVSj+
-	evbXbQg0057tzSHGtq2LTwq0YhXVs+z5hwkPbXHo3aA2KDZD5i3M/U2+RR/t4EyVs/MND8WCODI
-	UcWA5SkZW
-X-Received: by 2002:a17:90b:2243:b0:3a8:9db2:a59 with SMTP id 98e67ed59e1d1-3b96f3c0d6amr2228500a91.0.1797509015725;
-        Thu, 17 Dec 2026 04:03:35 -0800 (PST)
-Received: from mi-ThinkCentre-M760t.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b9a35csm15400537a91.0.2026.12.17.04.03.27
+        d=1e100.net; s=20260707; t=1797512138; x=1798116938;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hKAO+9Yfy6BLMBFooFH3+o3AwrhZ+Xtn/jyW8+NG0hs=;
+        b=VYa0Z5kBVVofGv48yKhPHHkhKUTwvHkOy7bAeZpcAv19mn5BdorEI1YEG6335b6D28
+         966+Nef5SDs/d2fwWrLpWJS1+jAVCPzjZzCmHYb1Lnf8v+D6VoZRZu3iYmkYsewbsNKW
+         h50OLK+Q4cIpW5XNjaHzPH+wonHbFqdjKIZRAyRsLMY9QGXRw2P/2l223GzlmFh3cF++
+         eRj4jBHMEomRMIvMX/8w26pW+JcqkESkMabwyGFdUmA5EPhbGSu0LAPmut/zO++UkjmE
+         fF0/9q7vHVMiYA7xOIxhF6W7VrLj+HJkCaP4wk4k+RJRAWZpeOSYjwu9v+sjF29irZ4B
+         F7hg==
+X-Forwarded-Encrypted: i=1; AL+hErFu0iXUjmWJmcGRJtqCXlZBf9Cy2RPuGubg7+n5VKIEmzWCJfHwExuJfGpeb/Yq73fYwM9xirVCUHw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1EYy9M4eMZZuyaLIKp4iW2fs5mq7nQfk7+fR6ykjOBGNoH7C3
+	fpsJuOOlZ0xZUSoASYJZ9eAX+cNVbXzLSgZmWWu7EwPxmffZz6UndQO/MZpxzYw/aKkpQ6ukP/x
+	etgLw0CzjQldqNJBIEbZzHr4dWyKxgS98U6R6PpAGGr7WlOiU3dWes/flK5LzBw==
+X-Gm-Gg: AZFdTZdKu7MKSZulDwsfR5hLOGdfsMbhvJTFGYEX4wPYF/dSq7toX2hvCkU89gfpXwu
+	E6asuTFMo8jyIV6YNZSt9tkS3qkPL3c/cx5hvn9eMDE2/dZ5+4e+AHr8mVlegYzRLigJLx620nd
+	02GF2h+juk42uT2FrpC9wIAB0Lr1zHmCqsWlBBISYyeLAriz+AXFkAr45XzDlUpf6sOs/nPfRFx
+	f2xfcN63jXmnFnS7S4rOcOYe5Rf/PgiVYpzaxqyvitn1pCHQzQw03JzGXs+fx9i3+m6Ji4g4vR3
+	9P+QDG3+6LITM5dSmatdqHIPF9G4gMZPxgPUopYzquArxfdlxMGuIZkOH7dabuW8f2vSnamAfk5
+	X5VgCJBCgMDUqAYgwVROcH3uBcc3rxhavCx4R0Fl77GW6li42CeEZlhBbUhVFcDZBXlGYQp6o47
+	c=
+X-Received: by 2002:a05:6a00:2c89:b0:890:92c9:9630 with SMTP id d2e1a72fcca58-8f212b9b190mr1380790b3a.60.1797512138239;
+        Thu, 17 Dec 2026 04:55:38 -0800 (PST)
+X-Received: by 2002:a05:6a00:2c89:b0:890:92c9:9630 with SMTP id d2e1a72fcca58-8f212b9b190mr1380772b3a.60.1797512137774;
+        Thu, 17 Dec 2026 04:55:37 -0800 (PST)
+Received: from [127.0.0.1] ([115.110.236.142])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5ad101sm8270505b3a.53.2026.12.17.04.55.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:03:35 -0800 (PST)
-From: Chuanhua Han <hanchuanhua802@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: Chuanhua Han <hanchuanhua@xiaomi.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	David Hildenbrand <david@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Michal Hocko <mhocko@kernel.org>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Jann Horn <jannh@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Yu Zhao <yuzhao@google.com>,
-	Kalesh Singh <kaleshsingh@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Zicheng Wang <wangzicheng@honor.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 4/4] mm/mglru: update the docs for the per-VMA lock walk
-Date: Thu, 17 Dec 2026 20:02:21 +0800
-Message-Id: <20261217120221.4124777-5-hanchuanhua802@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
-References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+        Thu, 17 Dec 2026 04:55:37 -0800 (PST)
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+Subject: [PATCH v3 0/3] arm64: kexec_file: load EFI zboot images directly
+Date: Thu, 17 Dec 2026 18:25:21 +0530
+Message-Id: <20261217-zboot-loader-v3-0-3937e270e58a@redhat.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -129,77 +111,106 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw7CIBQFf6VhLeZCbbWu/A/jgsfFYrQYQKI2/
+ XehbtTE5SRn5owkoLcYyLYaicdkg3VDhnpREdWL4YjU6syEA28Zh44+pXORnp3Q6ClC3WGzkS0
+ oIFm5ejT2Puf2hzeHmzyhiqVRFr0N0fnH/JdY2f1JJ0aBCt61zWoNsjVs51H3Ii6Vu5DSTvzDZ
+ vBj82wjE2CMEUqz7suepukFh59ZZPkAAAA=
+X-Change-ID: 20261209-zboot-loader-e039e58b60c0
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
+ Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
+ Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
+ Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ kexec@lists.infradead.org, Mukesh Pilaniya <mpilaniy@redhat.com>, 
+ linux-doc@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-From: Chuanhua Han <hanchuanhua@xiaomi.com>
+On arm64 with CONFIG_EFI_ZBOOT, the kernel a distribution installs as
+/boot/vmlinuz is an EFI zboot image: a PE/COFF wrapper around a compressed
+bare Image, with only the outer PE signed for Secure Boot. kexec_file_load()
+has no loader for that format -- arm64 only understands the bare Image -- so a
+zboot kernel is rejected at probe with -ENOEXEC and cannot be loaded. Under
+Secure Boot, where kexec_file_load() is the only interface that verifies the
+signature, this leaves kdump with no crash kernel.
 
-The aging walk no longer takes mmap_lock, and walks each VMA under
-its per-VMA read lock instead.
+This series adds a kexec_file loader for zboot: verify the PE signature
+over the whole file, decompress the payload in the kernel, and load the
+resulting Image through the existing arm64 Image loader. Both formats
+Makefile.zboot can emit are supported: gzip (default) and zstd
+(CONFIG_KERNEL_ZSTD), including images built before 0b2c29fb68f8 that
+used the zstd22 name and a trailing size word.
 
-Update the design doc, which says the walk calls walk_page_range()
-with each mm_struct, and describe the VMA lock handoff. In the admin
-guide, the page table walk no longer worsens mmap_lock contention,
-but it can still delay a writer to the VMA it walks: say so instead.
+  Patch 1 adds the loader and the CONFIG_KEXEC_ZBOOT option (gzip only).
+  Patch 2 registers it in the arm64 kexec_file loader list.
+  Patch 3 adds zstd support.
 
-Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+Testing (QEMU, aarch64), for gzip, zstd and legacy zstd22 zboot:
+  - with signature enforcement (lockdown on): the signed image loads,
+    unsigned and tampered images are rejected, and a crash kernel stages
+    (kexec_crash_loaded=1); with enforcement off all of them load.
+  - a malformed zstd payload is rejected before any allocation, even when
+    the PE signature over it is valid.
+  - the bare Image path still loads, confirming the loader list ordering
+    did not regress it.
+
+Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 ---
- Documentation/admin-guide/mm/multigen_lru.rst |  2 +-
- Documentation/mm/multigen_lru.rst             | 22 +++++++++++++------
- 2 files changed, 16 insertions(+), 8 deletions(-)
+Changes in v3:
+- Patch 1: make CONFIG_KEXEC_ZBOOT a hidden bool that defaults to y, since the prompt did not buy much
+- Patch 1: reject an Image whose image_size is smaller than the payload or
+  whose image_size + text_offset wraps, per Sashiko:
+  https://lore.kernel.org/all/sashiko-outbox-261131@kernel.org/
+- Patch 3: accept the legacy zstd22 compression type written by kernels before 0b2c29fb68f8
+- Link to v2: https://patch.msgid.link/20261210-zboot-loader-v2-0-e1a0fffacd19@redhat.com
 
-diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
-index e59621fb052f..c36e6de1a010 100644
---- a/Documentation/admin-guide/mm/multigen_lru.rst
-+++ b/Documentation/admin-guide/mm/multigen_lru.rst
-@@ -38,7 +38,7 @@ Values Components
- 0x0001 The main switch for the multi-gen LRU.
- 0x0002 Clearing the accessed bit in leaf page table entries in large
-        batches, when MMU sets it (e.g., on x86). This behavior can
--       theoretically worsen lock contention (mmap_lock). If it is
-+       delay a writer to the VMA being walked. If it is
-        disabled, the multi-gen LRU will suffer a minor performance
-        degradation for workloads that contiguously map hot pages,
-        whose accessed bits can be otherwise cleared by fewer larger
-diff --git a/Documentation/mm/multigen_lru.rst b/Documentation/mm/multigen_lru.rst
-index b532ce961371..c0b3a8e36a4d 100644
---- a/Documentation/mm/multigen_lru.rst
-+++ b/Documentation/mm/multigen_lru.rst
-@@ -118,8 +118,8 @@ generation when it finds them accessed through page tables; the
- demotion of cold pages happens consequently when it increments
- ``max_seq``. The aging uses page table walks and rmap walks to find
- young PTEs. For the former, it iterates ``lruvec_memcg()->mm_list``
--and calls ``walk_page_range()`` with each ``mm_struct`` on this list
--to scan PTEs, and after each iteration, it increments ``max_seq``. For
-+and walks the page tables of each ``mm_struct`` on this list to scan
-+PTEs, and after each iteration, it increments ``max_seq``. For
- the latter, when the eviction walks the rmap and finds a young PTE,
- the aging scans the adjacent PTEs. For both, on finding a young PTE,
- the aging clears the accessed bit and updates the gen counter of the
-@@ -163,11 +163,19 @@ An ``mm_struct`` list is maintained for each memcg, and an
- ``mm_struct`` follows its owner task to the new memcg when this task
- is migrated.
- 
--A page table walker iterates ``lruvec_memcg()->mm_list`` and calls
--``walk_page_range()`` with each ``mm_struct`` on this list to scan
--PTEs. When multiple page table walkers iterate the same list, each of
--them gets a unique ``mm_struct``, and therefore they can run in
--parallel.
-+A page table walker iterates ``lruvec_memcg()->mm_list`` and walks
-+each ``mm_struct`` on this list one VMA at a time, calling
-+``walk_page_range_vma()`` on each VMA it locks to scan PTEs. When
-+multiple page table walkers iterate the same list, each of them gets a
-+unique ``mm_struct``, and therefore they can run in parallel.
-+
-+A page table walker holds the per-VMA read lock of the VMA it walks,
-+not ``mmap_lock``, so a writer to an ``mm_struct`` only waits for the
-+walk of the VMA it modifies. It skips a VMA that it cannot lock
-+instead of waiting for it, and a later walk may age it. Within a
-+page table, it hands the VMA lock off to the next VMA in that table:
-+it locks the next VMA before it releases the current one, so the
-+page table stays valid.
- 
- Page table walkers ignore any misplaced pages, e.g., if an
- ``mm_struct`` was migrated, pages left in the previous memcg will be
--- 
-2.34.1
+Changes in v2:
+- Patch 1: fix Kconfig placement; fix header (load_size/static_assert/MAGIC/PE checks); harden gzip; add memsz overflow guard
+- Patch 3: fix zstd size discovery (FCS + legacy fallback) and help text ( Chris Down suggestion)
+- Link to v1: https://patch.msgid.link/20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com
+
+To: Catalin Marinas <catalin.marinas@arm.com>
+To: Will Deacon <will@kernel.org>
+To: Mark Rutland <mark.rutland@arm.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: Baoquan He <baoquan.he@linux.dev>
+To: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+To: Pratyush Yadav <pratyush@kernel.org>
+To: Nick Terrell <terrelln@fb.com>
+To: David Sterba <dsterba@suse.com>
+To: Jonathan Corbet <corbet@lwn.net>
+To: Shuah Khan <skhan@linuxfoundation.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: kexec@lists.infradead.org
+Cc: linux-doc@vger.kernel.org
+
+---
+Mukesh Pilaniya (3):
+      arm64: kexec_file: add EFI zboot image loader
+      arm64: kexec_file: register the EFI zboot loader
+      arm64: kexec_file: support zstd zboot images
+
+ arch/arm64/Kconfig                     |   1 +
+ arch/arm64/include/asm/kexec.h         |   3 +
+ arch/arm64/kernel/Makefile             |   1 +
+ arch/arm64/kernel/kexec_zboot.c        | 359 +++++++++++++++++++++++++++++++++
+ arch/arm64/kernel/machine_kexec_file.c |   3 +
+ kernel/Kconfig.kexec                   |  11 +
+ 6 files changed, 378 insertions(+)
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261209-zboot-loader-e039e58b60c0
+
+Best regards,
+--  
+Mukesh Pilaniya <mpilaniy@redhat.com>
 
