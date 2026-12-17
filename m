@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530907;
-	b=hzI/yHNWTt3nli6/SMWPEcUTkMFrzT3XMV9txjpI/bZBn8LVlG43hOBZBID8KhS9xUrQ
-	 RKdwx8auu/e3JoRtMHO6mA+YbU9JaLLsjNsI46xtG92C5eeN0g/2c0PReJ8UhMZysZ7pv
-	 yI3O0Iyf+KC4+UaKFkPBdKa2XOaP26ROZSVEUNMPg0aGuCE7fkrRf3bz+wT6onONUckS1
-	 0T0WKyJEPb6iCatT+qmWmr13F+JTRosjjBEYufRZXZ1nmcGmcjsxdef14Tbr2TEOIVuf+
-	 zfjRaTFUtX24j+OgfCV/pvGc36t6b5c2R4iEIEkuVEUgn3p52HLPt0YjypoRQo2b6VA==
+	t=1797531415;
+	b=nA8nNxlUZcPdQHWlFTEi1tPIwlklWCfFrOqqoN7TGg5q3BVfyRro88KYD1oSjsG2kyBI
+	 XlI58e72iCsKmyqz7oU1GUvJiD4lNKPc8jv47Ykffg6+wWhXeRUiCelRJYZJuTWtfA9je
+	 mSVTIG+0kchnPk5ggolA7QMDav3s3n903MI65lXEYUlY1ckexkXr3mHFY2moE6A+71DUe
+	 pvHZSS+wkhxxBLC+Ghp29x8KvHW8dG6nJ1v2BsSINKwUdjDtIEbdAYmMfoXDYsF1On+QE
+	 ljKclB/fEWUlr3bLAbjy0pruaep3OadMJ81W4uoQcCijYYZ9EpGowpS2WoAuWk0FKEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530907;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yMvWUSGZfNCxKjxOsTOIdYjQZhKsCrtL10t3w9DyUw4=;
-	b=UPoj0zXPo9sLvC6hm9rv3LbBtroRYSaF9yUAu7cGV+eZINc9NjOBFdVEzTfx20H8d6UW
-	 QFt06G4wEpub4tYt/RQ4RugWHlqY5k/RBBJqZGZlr7rW3XZTSiarM1IW+SHsjcUhXc8Wj
-	 1JMG8v7kQ/Z3bv+3SNTxCAGdgmwM5MZ4SWFcNfFY3WMt+flwK+eIc+Wa+fueh6nKzbPkd
-	 etujwK8Op6vLZ7+RZaAtUos3NOcu3qHJop4y6msmvvunhYdWkWBGJwQ1hCom59Sw3wCvR
-	 da7yNFAh3oUsb+F8fPXr5Kk+BmOlLvVkCaJcn1pDxw44qGjStipMqKSAMOtoVraeUkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531415;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CNSCCqEOClEHRKUTUmXWb7DPjVQdrdLj98lS6hZ8Aq8=;
+	b=JB0d/dJB9Wj4Iq9StAPV+qoJPl1BhZYzsLLOhDQsq86K5sTpf+3drnRRl8oyrYvDW1pM
+	 t5E7Rbba/tcdpYxkSs0n10/la/SXyqNOHlRsaCOqvi+KC7Z0wKTLjzPva6zyoVHL6PF5C
+	 4i3K1CNyhEKa/Lz+na5nLpj5uu8A4FIp5xBtVVmJs2mxMCDpeuQt4hX8NJVDzCLEq+35R
+	 Mv/Nuk82Bg0dEpdyv8CWz/rQlZTdcPYG7SesnLe0MLJS1wx3ZQATkLL5hqu0XZWzNxwWJ
+	 7F62R4dNyUyjtbwzcLV2TqsC6oEwUjhqRX4aIFdjMvYgABTH+Iw+rQcjm79coijI1Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ5cq9vy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCuQLz4z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9912606A31D;
-	Thu, 17 Dec 2026 18:08:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F141606A339;
+	Thu, 17 Dec 2026 18:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ5cq9vy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430601F000D9;
-	Thu, 17 Dec 2026 18:08:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCuQLz4z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 316231F000DB;
+	Thu, 17 Dec 2026 18:16:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530907;
-	bh=yMvWUSGZfNCxKjxOsTOIdYjQZhKsCrtL10t3w9DyUw4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MQ5cq9vyU+yopcI9Af70hUUgTdP4+FAu11crkxeMsIAUO97+3Sma/WlOmyDIQE9AX
-	 058eORbRRrno/ypL24INug3IYYw/PL5UOJzeibxpyExL8+NtRZcH54iPtbpYDTPfTb
-	 4C5w753Xwmw6t3mj+/s4gFGqVY4eSEc6EiVoZgMKtu3ECbEUlSDWQPFmKkqa+xsJEF
-	 c6u0hXI9yGziWr4GPXNpHF2kRuYRq5jCh2gkhLg6/Fd0troFyhrvCAJrAV0ziP9kQ7
-	 d53avA5ySF/nYPnsmguJC0OBC/gmPcFq5uW2EEaUCE7ipm59IJiPAwRFspu0g+1nmR
-	 jKJklk/sVQzZw==
-Date: Thu, 17 Dec 2026 12:08:25 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: kuba@kernel.org, netdev@vger.kernel.org, idosch@nvidia.com,
-	rafal@milecki.pl, conor+dt@kernel.org,
-	bcm-kernel-feedback-list@broadcom.com, davem@davemloft.net,
-	pablo@netfilter.org, phil@nwl.cc, linux-doc@vger.kernel.org,
-	jonas.gorski@gmail.com, linux-kernel@vger.kernel.org,
-	andrew+netdev@lunn.ch, bridge@lists.linux.dev,
-	skhan@linuxfoundation.org, krzk+dt@kernel.org, fw@strlen.de,
-	rdunlap@infradead.org, andrew@lunn.ch, corbet@lwn.net,
-	edumazet@kernel.org, coreteam@netfilter.org, olteanv@gmail.com,
-	horms@kernel.org, razor@blackwall.org,
-	netfilter-devel@vger.kernel.org, devicetree@vger.kernel.org,
-	pabeni@redhat.com
-Subject: Re: [PATCH net-next v3 1/8] dt-bindings: net: describe the Northstar
- flow accelerator
-Message-ID: <179753090441.622476.8926834397978768592.robh@kernel.org>
-References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
- <20261209203411.1103378-2-florian.fainelli@broadcom.com>
+	s=k20260515; t=1797531415;
+	bh=CNSCCqEOClEHRKUTUmXWb7DPjVQdrdLj98lS6hZ8Aq8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RCuQLz4zcnXxbKCP5R7iws43oR180/znhLcrRdFJazvhJJH3ubuoBCARr8ol5rct3
+	 2lUUy9InnfDcSMS6HNhBTIm/0yOtG4zzES5ExKgWfLjEvVq9gKSPwWyKQvUvmfKBFx
+	 U57ogYu4ZgS9MmBhMnogLiOrdksfdyiewvpvZznOMcEYy71J5UBcTNxramnASlbNlM
+	 fGLsw3FT2UylbscDCxFKEMiZirbTYd8USnZhU5hKeZNTevAVzcXxVOtvnJoM+iFtpZ
+	 XaXEmi9LNZR0O9BLZeMt7/tBhqFWutpilEBCmowKufPYj6lZkBgD06SpE0YZMHZMf/
+	 WqAVPJ6ZUat9w==
+Subject: Re: [PATCH RESEND net v10 10/10] can: rockchip_canfd: serialize
+ timecounter timestamp conversion
+From: netdev-bot+sashiko@kernel.org
+To: 1579567540@qq.com
+Cc: mkl@pengutronix.de, kernel@pengutronix.de, mailhol@kernel.org,
+ heiko@sntech.de, socketcan@hartkopp.net, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ wg@grandegger.com, linux-can@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Date: Thu, 17 Dec 2026 18:16:53 +0000
+Message-ID: <179753141375.3144.9802801215053634027@kernel.org>
+In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-10-5343c16241a2@qq.com>
+References: <20261216-rockchip-canfd-restart-close-v10-10-5343c16241a2@qq.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,49 +67,82 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209203411.1103378-2-florian.fainelli@broadcom.com>
 
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On Wed, 09 Dec 2026 12:34:04 -0800, Florian Fainelli wrote:
-> Describe the BCM4708/BCM53011/BCM53012 accelerator register resource and
-> the GMAC2 consumer phandle. The accelerator is inline on switch CPU port
-> 8 (IMP0); GMAC0 and GMAC1 bypass it. Document the additional port 5
-> (IMP1)/GMAC0 CPU connection for exceptions that cannot safely traverse
-> the inline lookup. Keep existing boards unchanged unless their topology
-> explicitly opts in.
-> 
-> The accelerator registers belong to the AXI MAC + flow accelerator block
-> and sit in the 4 KiB BCMA window of the GMAC3 core, outside of the range
-> described for the GMAC3 node. BCMA GMAC nodes have no compatible string,
-> so select the controller schema when the FA phandle is present.
-> Describe the complete node using the common Ethernet schema, one
-> required register range and the optional MDIO child. Reject unknown
-> properties and inherit the common Ethernet node-name constraints;
-> document GMAC2 eligibility without encoding its unit address.
-> 
-> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-> ---
-> Changes in v3:
->   - Address Rob Herring's review by replacing the FA-only fragment with a
->     complete BCMA GMAC controller schema. Reference the common Ethernet and
->     MDIO schemas, require one register range, and reject unevaluated
->     properties.
->   - Remove the exact ethernet@26000 node-name constraint and use plain
->     descriptions. Keep the GMAC2-only physical connection documented and
->     add a complete GMAC example.
->   - Validate both examples, 176 GMAC nodes from 44 existing Northstar board
->     DTBs, standard MAC/NVMEM/PHY/MDIO properties and malformed cases,
->     including the old unknown-property acceptance reproducer.
-> 
->  .../bindings/net/brcm,bcm4708-fa.yaml         | 52 ++++++++++++++++++
->  .../bindings/net/brcm,bcm5301x-gmac.yaml      | 55 +++++++++++++++++++
->  MAINTAINERS                                   |  2 +
->  3 files changed, 109 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
-> 
+Low priority / nit picks for your consideration:
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+- [Low] The patch carries `Fixes: 4e1a18bab124` and a plain `Cc:
+  stable@vger.kernel.org`, but it cannot build or work on top of…
 
+--
+
+can: rockchip_canfd: serialize timecounter timestamp conversion
+
+This patch takes timestamp_lock around timecounter_cyc2time() in
+rkcanfd_skb_set_timestamp(). The timestamp worker's timecounter_read()
+can then no longer race with the RX, TX completion and error-frame
+conversions. It also updates the comment on timestamp_lock in struct
+rkcanfd_priv.
+
+> diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+> index 7c7b95343aa8b..76d522ee972e7 100644
+> --- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+> +++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+> @@ -15,13 +15,16 @@ static u64 rkcanfd_timestamp_read(struct cyclecounter *cc)
+>  	return rkcanfd_get_timestamp(priv);
+>  }
+>  
+> -void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
+> +void rkcanfd_skb_set_timestamp(struct rkcanfd_priv *priv,
+>  			       struct sk_buff *skb, const u32 timestamp)
+>  {
+>  	struct skb_shared_hwtstamps *hwtstamps = skb_hwtstamps(skb);
+> +	unsigned long flags;
+>  	u64 ns;
+>  
+> +	spin_lock_irqsave(&priv->timestamp_lock, flags);
+>  	ns = timecounter_cyc2time(&priv->tc, timestamp);
+> +	spin_unlock_irqrestore(&priv->timestamp_lock, flags);
+
+[Severity: Low]
+Can this patch be backported on top of 4e1a18bab124 alone, as the tags
+suggest?
+
+The commit message has:
+
+    Fixes: 4e1a18bab124 ("can: rockchip_canfd: add hardware timestamping support")
+    Cc: stable@vger.kernel.org
+
+However, 4e1a18bab124 does not have priv->timestamp_lock. The field,
+its spin_lock_init() in rkcanfd_timestamp_work_init(), and the locking
+around timecounter_read() in rkcanfd_timestamp_work() all come from the
+previous patch in this series, "can: rockchip_canfd: prevent timestamp
+work from rearming after bus-off". So does the locking around
+timecounter_init() in rkcanfd_timestamp_start().
+
+Without that patch, a backport would not build because
+priv->timestamp_lock is undefined. If someone fixed the build by just
+adding the lock, the worker would still never take it, so the race
+would remain.
+
+The commit message also says the conversion uses "the same lock as
+timecounter_read() and timecounter_init()". That is only true once the
+prerequisite is applied.
+
+The prerequisite also carries Cc: stable and the same Fixes tag, so an
+in-order stable pickup would normally get both patches. Could the stable
+tag record the dependency anyway? Other CAN stable fixes do this with:
+
+    Cc: stable@vger.kernel.org # depends on "can: rockchip_canfd: prevent timestamp work from rearming after bus-off"
+
+>  
+>  	hwtstamps->hwtstamp = ns_to_ktime(ns);
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2%40qq.com
