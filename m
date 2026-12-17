@@ -1,67 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506764;
-	b=HsSAJKwcRX1tbJjz7EQxasdvjLSSxmIE7yp8YcTpFvmDh4WnmTm//8k1mtiZiAak6ilv
-	 Tlz3bx3vxCiC/hrEhXn1+8quhzqcO5+5GdM+xhguLPlHLjUbsyGFYB6we11F6TmKMEdSI
-	 YNDKwrh3+dVawsBFjDvNZ02xFUfCQfmFJgv65jQKA1is7J7u8UENW/pt8cWLx+Y3wdgI6
-	 ayhl5UhEWzCAoG9HnJx91aEbwmSsRAAGVvpPGY9UiuQZ9es945Xb2RI7vGJB6BrOwgNQi
-	 vPfH/o9mH25gP+t2MI8+6lmmX2rtTgezYnBN5VUI1Hw3GAjZrE7Q1PTpDMGNOvgPrAw==
+	t=1797507700;
+	b=OR0uRgFH87+RSqVtdLOPVfNJROCoczqj6XK8SyrBJiuPSpReNb2iQu2ueF5wiSTp1p7Z
+	 P49Qj48qZivTZ+2ZJJfPQqMWrsLsJuYXi/DfX+gbRukGW8lHue1MLc52nuPUugL0lUDca
+	 xxcHov9CF6EYGqnJAJ4AU0wSJ3oZH/BgGxfV2EM1c4kVQBJzxz6AIyb/YqlRt9Q2R9TCl
+	 6Sn5wIKUAFpCgxzDWw2EZvKk3+eBufQe5tqWfR5xCJ0s629gZfu8vJ+Z5C5NEiKF6zlJu
+	 X5yPNtxUd9NJJAWvxRr/lq4+8dQrsxtl77Mw9jFDgFE/wPgIw7P2dvTHjsMBTJ6FmMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506764;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=SqyMaXCmXCCT6njYn6nu586Cj5dHa4cpw6rGYV8E1Us=;
-	b=WTXRWiUfl7eAs5XAMSdMHHSUAlbhOAnFfEsFORxPFVjLLZYiz4LZu01zIMoyJ5Pxx7+L
-	 0ytMs1OPfheB/qRosaVaU8wNukFSNyRHBD7NRSjdw1jdpMtjVNQdXdxwhmZdAmVLr1VSp
-	 RTqjX+nYPTM14mpYKGjBtVzUSrwOrRGhKEwyGnPejZa6Bm/6SUPr8k5NWxx4poEAe5aRo
-	 VbFdBWtD6tX8lQ5LYy4XQ0tkIisQvzrdU+9XOldgyNueabnwwE900FmCg85RwDATdgxQP
-	 +gWdZZIi7ywMeE3CSB7hUy0Nj8mTn7pDJ42kfY7w2EqXLfFN/Tfj3P6jzm+wIEwrqrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507700;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=6Ihno+mN0hB76eNLgQSTYiaqOXFtj6tEEiUjVmFj3dI=;
+	b=gy916OVXnrvUA+oR6e3Y7AQDXGrT8poeFZo5iskYRQ7m0oXhvZJvl+n95FhB5JQhaJGj
+	 rT+F0+M5x6JnRZXpxcJOvYG8JfT/EZBlybZxCdVjSV108g26QfTJdIZhqvMp8KiasNJmU
+	 MhrJy0OAplZIwMKaayi2gmtFOb+Qg1TMivLkbEI+lW+TeWxHFPHeDBQGiIQB+4DmwGIgC
+	 KBnZpMNyWc0p5O5MRwEUmwFxMR/70ZCxmKB4F/mdXiiqKq/YV+vPJgxUnC9tpkCZilsrG
+	 trZzNKGVGmHXw8d4yKtUwjbpqsv9eNYRpxkYSYpmBaq2dgPDeMBK0q0SOqqjP7iNfDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tz7On99p;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dvH9QSJQ;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F80606A331;
-	Thu, 17 Dec 2026 11:26:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30B4606A329;
+	Thu, 17 Dec 2026 11:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30B4606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tz7On99p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A181F00936;
-	Thu, 17 Dec 2026 11:26:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506764;
-	bh=SqyMaXCmXCCT6njYn6nu586Cj5dHa4cpw6rGYV8E1Us=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Tz7On99pUwSetGjD/ReV+Pp0QcLNBUSWMjJqMcE5VNQtqgBlZFGnqvaC0aAhBjypj
-	 SNuHl/ni8TdX1yd4WgbtEkB2jXqeac3V70HI2pBqUVubNE54qC96AhLYmISC6ltfDl
-	 clla3dKzs0OI2VI2wt1mJ0Jh3+iEWJ6pQdsM9CRWs5VfuG5SNA2e8RtfnxZLChHr62
-	 xdDrvqr7VZBHazfWcijAsrKTummCnAkXo9bfSsLI4Pi8dHPs3i9Dk51/41/+d8Bi2A
-	 JOfRI54w4tWzFsdltpk88IW7c56ska0o/0H5bzuTSccAfr+G809d3sNa7dbgeowjU1
-	 +/TH4CEw9na+w==
-Subject: Re: [PATCH net-next v9 4/4] veth: implement Byte Queue Limits (BQL)
- for latency reduction
-From: netdev-bot+sashiko@kernel.org
-To: simon.schippers@tu-dortmund.de
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, j.koeppeler@tu-berlin.de,
- wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
- david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
- mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
- kernel-team@cloudflare.com
-Date: Thu, 17 Dec 2026 11:26:02 +0000
-Message-ID: <179750676238.3147.16866450202410176852@kernel.org>
-In-Reply-To: <20261213103051.48342-5-simon.schippers@tu-dortmund.de>
-References: <20261213103051.48342-5-simon.schippers@tu-dortmund.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dvH9QSJQ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 573C0C072A0;
+	Thu, 17 Dec 2026 11:41:55 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BB1BD604ED;
+	Thu, 17 Dec 2026 11:41:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B7B74103C1A0C;
+	Thu, 17 Dec 2026 12:41:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797507692; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=6Ihno+mN0hB76eNLgQSTYiaqOXFtj6tEEiUjVmFj3dI=;
+	b=dvH9QSJQW/GnKjfDIb0LewclWot5JI/a+TxZeOf3hrE3uW+K0zFh++OqjW3iuu10RnXHcA
+	XHvsiu0+xDzerCTbPfBDcpsF1pd2KnbLBlKsiekIbIVTZIeBQsfKKmBEY4pCI0k4XaXuOn
+	qleNxns/QqRJrT1GK/ByLARKyql9qeNlCcS68qHTCKuY18Ikk/tqI/JQX50WNEnzb8Sev3
+	mMUoCcZIbPk7MeUXRxOlvoNS4p7Z10ZhNA2W+/9USsxTvcBJbm3lF19aTLYxboiMz4Ga+K
+	NqRdKsShqG6/wYhSSGRer8NeTWsqhu9hI+wQCVEEPv+D2baJaqYT+bq0lqeZzA==
+Date: Thu, 17 Dec 2026 12:41:25 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, Marc Zyngier <maz@kernel.org>,
+ Gregory Clement <gregory.clement@bootlin.com>, Radu  Rendec
+ <radu@rendec.net>, Alexandre Mergnat <amergnat@baylibre.com>, Fil Dunsky
+ <filipp.dunsky@gmail.com>, Ghennadi Procopciuc
+ <ghennadi.procopciuc@oss.nxp.com>, Alex Elder <elder@riscstar.com>, Mark
+ Brown <broonie@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Talel
+ Shenhar <talel@amazon.com>, Bjorn Helgaas <bhelgaas@google.com>, Johan
+ Hovold <johan@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
+ linux-arch@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org
+Subject: Re: [patch 4/5] Documentation: irq/irq-domains: Document
+ setup/teardown ordering
+Message-ID: <20261217124125.345a8438@bootlin.com>
+In-Reply-To: <87mrq5dms5.ffs@fw13>
+References: <20261211162752.390735087@kernel.org>
+	<20261211163655.911058663@kernel.org>
+	<20261216103140.7bfacf1c@bootlin.com>
+	<87mrq5dms5.ffs@fw13>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,96 +83,60 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Thomas,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+On Wed, 16 Dec 2026 20:54:18 +0100
+Thomas Gleixner <tglx@kernel.org> wrote:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> On Wed, Dec 16 2026 at 11:20, Herve Codina wrote:
+> > On Fri, 11 Dec 2026 17:38:32 +0100
+> > Thomas Gleixner <tglx@kernel.org> wrote:  
+> >> +The exit() callback can be used to reset the chip into a default state. It
+> >> +is copied into the generic chip from gc_info. The only information
+> >> +available in the exit() callback is domain->host_data.  
+> >
+> > I am not sure that the only infomation in the exit() is domain->host_data.
+> >
+> > void (*exit)(struct irq_chip_generic *gc);
+> >
+> > All the irq_chip_generic is available. The chip will be removed after the
+> > exit() call.
+> >
+> > Driver specific data has to be retrieved from the gc
+> >   gc->domain->host_data
+> >   gc->private  
+> 
+> Right.
+> 
+> >> +On teardown the exit() callback is invoked first. It's not allowed to
+> >> +fail. The exit() callback pointer is copied from struct irq_domain_info
+> >> +into the domain.  
+> >
+> > Yes, exit() is called first and the sequence here after is not fully
+> > correct.  
+> 
+> You are right...
+> 
+> > ...  
+> >> +
+> >> +The ordering on domain removal is
+> >> +
+> >> +1) Unpublish domain
+> >> +2) Invoke irqdomain->exit() if not NULL  
+> 
+> .. but this would be the correct ordering. Let me have a look.
 
-- [Medium] veth: byte_queue_limits sysfs and BQL API overloaded with
-  packet counts
+Yes, I agree, unpublish should be done before exit() call.
 
---
+Looking again at the code, I think the irqdomain->exit() call can be done
+after the mutex locked block in irq_domain_remove() without any issue and
+so fix the "unpublish / call exit()" ordering issue.
 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-> @@ -322,15 +354,28 @@ static void __veth_xdp_flush(struct veth_rq *rq)
->  	preempt_enable_nested();
->  }
->  
-> -static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-> +static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb, bool do_bql,
-> +		       struct netdev_queue *txq)
->  {
->  	struct ptr_ring *ring = &rq->xdp_ring;
->  	int ret = NET_RX_SUCCESS; /* same as NETDEV_TX_OK */
->  
->  	spin_lock(&ring->producer_lock);
-> -	if (__ptr_ring_produce(ring, skb))
-> -		ret = NETDEV_TX_BUSY; /* signal qdisc layer */
-> -	else if (__ptr_ring_check_produce(ring) == -ENOSPC)
-> +	if (__ptr_ring_check_produce(ring)) {
-> +		spin_unlock(&ring->producer_lock);
-> +		return NETDEV_TX_BUSY; /* signal qdisc layer */
-> +	}
-> +
-> +	if (do_bql)
-> +		netdev_tx_sent_queue(txq, 1); /* one unit per packet */
-> +
-> +	/* __ptr_ring_produce() cannot fail here, as the slot was checked
-> +	 * above under the lock. Its smp_wmb() orders the BQL charge ahead of
-> +	 * the entry, so the peer NAPI cannot see the skb without its charge.
-> +	 * Pairs with the smp_rmb() in __dql_completed_batched().
-> +	 */
-> +	__ptr_ring_produce(ring, veth_skb_to_ptr(skb, do_bql));
-> +	if (__ptr_ring_check_produce(ring) == -ENOSPC)
->  		ret = VETH_RING_FULL;
->  	spin_unlock(&ring->producer_lock);
->  
+I let you double-check on your side.
 
-[Severity: Medium]
-veth now charges one unit per packet through netdev_tx_sent_queue().
-It also completes one unit per packet in veth_xdp_rcv() and
-veth_napi_del_range(). Every other BQL user passes bytes here, and
-both helpers document the argument as @bytes.
-
-Setting dev->bql in veth_setup() makes the generic byte_queue_limits
-directory appear under each veth tx queue. Nothing in dql_attrs tells
-userspace which unit a given device uses.
-
-A monitoring tool walking
-/sys/class/net/*/queues/tx-*/byte_queue_limits/ will report veth
-inflight as bytes. A tuning script that writes byte-sized values such
-as limit_min=1500 or limit_max=16384 ends up with a packet limit far
-above VETH_RING_SIZE. That effectively disables BQL on that queue,
-and nothing indicates it happened.
-
-The ABI update only adds a sentence under limit. The inflight,
-limit_max and limit_min entries still describe bytes. Once this is
-merged, the packet semantics become part of the sysfs ABI for veth.
-
-In the kernel, try_bulk_dequeue_skb() starts from
-qdisc_avail_bulklimit(txq) - skb->len and keeps subtracting nskb->len,
-so it compares frame lengths in bytes against headroom counted in
-packets. As the commit message says, it can't over-dequeue. But bulk
-dequeue is mostly suppressed until the packet headroom exceeds the
-frame length, which is a side effect of mixing units rather than a
-design choice.
-
-Was charging skb->len considered and rejected on measured grounds?
-If packet counting is really what veth wants, should the core grow a
-way to express it? For example, a unit attribute in byte_queue_limits,
-or a per-device flag that qdisc_avail_bulklimit() honours, instead of
-silently reusing the byte interface. It would be good to hear from
-the BQL and sched folks on whether overloading byte_queue_limits like
-this is acceptable.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213103051.48342-1-simon.schippers%40tu-dortmund.de
+Best regards,
+Hervé
