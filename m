@@ -1,116 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493688;
-	b=S2FRaEu57GawO/+vpV3lquBGqEVsfITnNHGeVOubGtvNFkYje2h+nYugKLqCOadKxbH9
-	 S2n8/3oWlkHVhAaK65xcMFN6+zYR+A+1VaoxyzPIGFBEq2wATsfPJLWEwthppU8bjJPAS
-	 6iJrR/KWmla0Y4DVKC5ZcXq5NTTKA58CUMrl9RPXJaFHysRblVtjxOzgGixL+nJsT5Eu1
-	 iachNpM4vW1aAKlloT2XTIdu0ZKIYQPu/HNcVAyRRk6pnyvIwQ/Uj0iz6rUfNpEhLgCei
-	 7ucQTe6cbU+Qq4RJmuTLUSiPr/wVJ1tUKe2FuHT7fNJTsQetLGsQTixsyqTFU2kE5ZA==
+	t=1797493734;
+	b=QfMvUBEYLlxW7dBYPlGuCIFJuZJa5rt4Sr0mA22e6PEN23NjnktQbXejdWv4RfgSxahW
+	 NuPjP/N/ez9ku/0dOZ1l1pOIZDv+YktCAEmLtHsk0Wf1SGpfjlDMWoLtzF96MkehcTeke
+	 sgPxyNL6Qfk13Dml9A8NFGYA1IIm+CDkWpohN5A3WUVhy6iyVm9mZDA+kbp5hHz4If2OU
+	 sAs+fQufD8/bn2y8QUzeRiEi2WFc+90IQELtE6SkiWClleT0EH45fTPb/KWBdm/ZjbfDQ
+	 E/TxvJiOSkRNjZQlVICSPE6hPxZgUT7AUFU0P+FiiqrgdR74htgJHFrlVdQaCXrIWWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493688;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9Asm50R6fYBWVjMPqjiTDxSY2MX8rW9g6HxqQY2BIkI=;
-	b=Q0V30bUQSMn/3cdPWfX98iXirw4qPtuePOIHhXDelBQVcSCi0ep/s40r8bAdy1u22avO
-	 mN2g0b+1Edo5G+QPiTYHvRlRSpkW1v4IVjcgUffV391xrPd57BI9+5+vePcVUXNPjPagd
-	 WHxs6KZID3vUs0Zp6N5PsZVXVf5f3aRvzUqy2omLWsT00OjxK1nIg5OB5ZTplZxpSX097
-	 mfUtc8/L/i4r5dP/6pFNOxwhClhI8nDGfYpU9Gi4NBOUfv1WgWsKhpDWrAMUWvcrLZBGe
-	 BGIVCNAX8D2jAG3MVf/MWtxCowRjb7LpbArRSF5HcOQJq57KgfT20+VkqjFJPpClDOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493734;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=A8XJkIirSTsyNQVUWiFt+UQivG9r80cTr/6D5LkjQug=;
+	b=UP6z/xXuKOLAuZJREJYu8iAjI96C8nv2zjELXTMx9rcr9TpxDAXZoGU+7GKf+m9gGgNV
+	 EYggQLwwi1C45d0l84Z+MwkaCwTKyuFUQ3ej1nuFxVQq/ZH3dxN/lQwNGNTs63yFzc2v5
+	 0bHZEOU8V6QdV+iKovP03D3pDNSOWwGHKTcbLw5dU7i3NKWdEhGZ9XX1FOCs7+9h8zZ0N
+	 qilxOieEP4mrdejoS0Wn6Xm77qZRZqNDBSsD/eXU3dNH39AMPrNBttJWIEUjNTFMKN4EL
+	 +lwLkwSggXfK75/jCzpcnMjIh6f1rdr6NlKzI7lnpZlSq8D9JM2Kr1FJiasKO3ZDUtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=UxAsOLbC;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=QlsngfF6;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="m0hFN/O9";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE3B606A31D;
-	Thu, 17 Dec 2026 07:48:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DE3B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B24B606A32C
+	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 07:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B24B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=UxAsOLbC;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=QlsngfF6
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1797493642; bh=9Asm50R6fYBWVjMPqjiTDxS
-	Y2MX8rW9g6HxqQY2BIkI=; b=UxAsOLbC5f8Z1hbthfvnY3gs86MlrSRk0MVCgxMILLPNxFJyIn
-	9tTU21S2SF002gK+ziLL2HOgQC61uZtdTgCQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1797493642; bh=9Asm50R6fYBWVjMPqjiTDxS
-	Y2MX8rW9g6HxqQY2BIkI=; b=QlsngfF6W7w2XKaObR468kmZv7Gp54w8iZanGzBGyaYvalV/wA
-	jYEVGFPEtleduj0RDnMLu/Ej4uTEP48VGuRyQjci6oomFCI3zMHPZva0Qa9Yg/pzEX1CTNTglxB
-	pyytTpxWigheaqYZeAa/AVPtCb8mJMEDbtLMwlSDVs/xIVkw7E7R37Il+XGMB6Rd6WuPG9UKAAU
-	9qi2QSCGo7CON9RGDadB1xpu8on/C8+BGVCYsMb2tZ3QqmKdzUtqVyPHU9TLAEqcVK36lQOozho
-	UsMB+QgcU16TV7jzR4EKBuaHH2P+UvcMeOa2uDb3XlfkfoObNBgCfRZv7i1IXjWlBIA==;
-Message-Instance: m=1; h=sha256:tl0ssyXLeYSyDoD9mG6eYZfZ4zFQCPRDOKjk5WQA
-	B1c=:rwnqQyj83JuXbnpqlRQVSLoSrYvQkM6npuJbT7KKpek=;
-DKIM2-Signature: i=1; m=1; t=1797493642; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+,PHJkdW5sYXBA
-	aW5mcmFkZWFkLm9yZz4=,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PHZrb3VsQGtlcm5lbC5vcmc+,
-	PHNraGFuQGxpbnV4Zm91bmRhdGlvbi5vcmc+,PGxpbnV4LW10ZEBsaXN0cy5pbmZyYWRlYWQu
-	b3JnPg==,PGNvcmJldEBsd24ubmV0Pg==,PHJpY2hhcmRAbm9kLmF0Pg==,PHZpZ25lc2hyQHRp
-	LmNvbT4=,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5r
-	ZXJuZWwub3JnPg==,PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWtlcm5lbEB2
-	Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:xAlMY7OgphXz7Bt4
-	Md58CZpVbCAD2xUx2KEcJ8DGmfbvbaZf45djgZXflJs5vO0Uf75zB/xB3N/bUikqk5Y2CQ==|
-	v2-mldsa44-20261206:mldsa44:wMotAKxV+/D4WA02DwEfGVeqki2S9jrfvnd4iAzA4dce
-	IGrY/ascecq/JylZMLEeDci3/uaXtJELLU1nf4btIRzhYkt/Hk5x0/nPQI87ckNQJOyVC7Ok
-	BOp+ZQRd4/4Lhn/F1DmuXloo8xIh7t720zNai+3siixhw4vawwT+ywp+97kdSxxqBhrCkRJQ
-	8i+WF7AOl4njR2mvwFlVcH0p5I315gLEdBU0v/F8GNrSYvdh8VsUTPeoeMAAB8Xy0q5gkX1h
-	Mcnu8G+s+mCBZ1nhvwzJxUDYDNTEUMqpYEAZ6D+N2NAq18y3ykXt2rpZA8anLUeJScD7Sslx
-	gPqCne8IiZicgk5PTYID/8/djmzvts5mM33zBcdtd/yE8yFujxkJx099ImMRCmz2OiYamHOj
-	Xh3G113jjoISMDd53akC5fzSRmOA5AGn29yoX82l7XoxUx+EktI/G/ahJgbghjGn89io+x1R
-	fn1AYi1u6JVTip1dUbAk5cgBoZgv/KevGWw2VIog78toQ6Y6R40kRYbrVJFQoEH/Kxi02bjI
-	UuD3KZd/dVgAUbE6vxX8aP0DrujLRHJCPfPUyayVJIw/vLJpLrsZV+wt6thQgLTwk5QlrZS+
-	d29TWqZ4K7y06/DdW2rrbUeGVczZdiLDeNi3vl7hi39RNFxfDPmJpfLOfHSuIvTEh8mBTlQS
-	zux7BoaAVPLOOFEvbREfdqSHU1OPwrOsrCyeA88NHved0IJd4Oj5R9mDHmAgk+KmxYf07aGn
-	sRrRgcHzvt0qv9BWh+OUmzGGfX6QoW0PP0/Ge7RnP9Fz4X9y9S9buvtSEh49zGfZAFmWxKtz
-	7w62J2ykPOXEJRD0XYsrnYkavsT6tDwI7VfA3dT65/ea2v3RZ6RWa5PeaO1w50vtowuTz5bP
-	QvgH2FwIdTWOGIaYxAoG9tDEm8Da1r/UtYtq1h+QtkynB/o3fEPsZACWhXXOgl9QWKE9VVgs
-	GTyx5bc1s3hxxIxk6tANv1bmvnPElUcsaptCzSxUt5XE7UFH+LRPf/SaWmxm/XoS7bsk/zyT
-	7j4adVf18BdLtWpjUsS/07Ep9WSvc4Vy/unY7bp0KmIUJZ3JeF7AQ5JPYRYT/lXrlWKKNBpz
-	9kJTEePXPl07cCYLQvJi9deqO9gYVgOw/w0SwBfhLTu0BM9NBZuelzUapuurXfOrzmZBX/rZ
-	u32YJYo3SJTz13Y5poYVg8O/+TXr1a+1inTUGFfKYJAMPdzS1hOtk3hogI9lz/mv2xNRWACl
-	/VVcKUlSJtXm3N4PhMkAtU4Po/xg0h+tqTenR5Z3l1/90SrR5PArpP3f/FCdOINFdXJC656X
-	OYtrv8cwE6wr/DKd+V3cRbNSjqOaDH2/4LCUHIDu+JFbTqQ/3YAhySYsviShABNPpmDvSC/l
-	ogQQlHTHUkLvHwP2R84R1n0LCVzvQa9+ti0BQqAt6YsNA90S43TTQuc3dNLW0n6249cNDIqE
-	QCv2IGarD07trv4Ii9HGG6wk+H/NpcAIQXRlrwH9HwLw7hUBaPgJA1rgPSp1jsIi2KAIAQVd
-	S493QrpjaPx686q4yDUfPw7AA1ygHFD0MIPqUFSU+zNC8n1eO3h0ddd63Sz2QPfaQYtibhDY
-	YoBKB6B1gBY4CYOx0niFAYDkWsFT86QfBR3W/f6IAUeMJFgK9YlvQtKpaTfuBNDhm9470NC8
-	rJlk48Fp10ryfI5Dh4feLQ1QZaGTmJJPHRqoIQ7pUBut+rKgLWsPP++4r2G/BRyeYb3GV4eP
-	UQ3TsvZAzedn8Rqhi3+MRp9jw9+Jj/gD6MkA5Iwug/23SILnIacu/1Z4ufwY8i75Wavfr6tX
-	V0zWAxoYUEMQfcrK+qinSqNNY0mtUxAabmJFQBGssECoJl4EE8ebBPTJcHGV4aq6b1Tdk9f7
-	88vzF+YItCrgcNKQwWrvp71lYUFqSEZ7ala0XhwB1asb3VpfWYwk41USJgAsC6pMIKMwipYR
-	cH6U8ltiLobhiMKXrvhxCwa5bzoPtYSbsw/2TOWepvWY4CwnMoAlHjXBxJ+F9NawiVYhalEQ
-	PuwS7Nl8Yb88ZI4uCCV0gChLu+BjitAVTBUUF+OUcbv0abMGBTq1vye2C8eRGfhsrsmb2aIz
-	L1piPFbfFV2x5YoJpR+sYgBfW9jO4yalR6W/aQILEOudEmjHkBcn+OMuUejrYVsFFOVaozPK
-	/r7SwRFKLbEcRGH/cStPzcRITaLPbQVvxXNY4I02wNrsaYx4+RKAN8IKAROMo966glsuPPb9
-	xfrIgs4HWc5T/zlha0WmQfsQjRwrnRmUn099PGyEl19eZyGQfGe5Dtd+WezU87j+1o7Y91dr
-	930Q03foqC5yylT307QId6z9P5OaX6vStaRsxXJLpkjjCBQB971rv1XOEKhQC3aqjhkKPwU7
-	wMEvY8tHD4XwPOFoB2VYfrlQZqD3WSuJBBLYU3i0hLSzUaoMYgcB7pEECxJUsdKaQj8+cFPX
-	0H+xCKExL9mzKldQrCCACG9dcG7YGS0gIscR5CibohLm8DPkUTN6y7SZP6nGlKLbHhAJV4t1
-	gZNv1iiMgfOOFuQqX21O0FCYUJtzMbu8iuYj/plcedT2Re6dcJRtA9Q91Dwb2iGWCxN5V6gX
-	shn1Ttq5Orgg8y6y/DM6cTPvg6IFT39lV+/fuuJrMAGSyGRJa22GVbw9ITgoYO3MIkjNvGnz
-	NlXv2NCJ7SunuTgSOhED93feJhRoYttx1ENDO3436GsLwlJw1bKLpBbkMWnsSIw4HzH0jPru
-	gGT3ImnmjVTf6cp/9ZuG3AtHWv0L/3By2e3gWNafE2ZuLBHPvMvHakMJl77i1gRdsiDlRJ0/
-	AdeyscQvOo66G5K354c6YxuTtw6AuNtY6Tb43M5d7e2i0rJynWCm8jse9lyWFajrDUwO2m4S
-	0MN9f9CMCFcdqbFjvkBBINY5GVrHJkk/oCTuK+bn/UP//tKazReHEwr8b3U38wM+nZB8j2S3
-	L/4e1xZmhq2irYER8ShgJEk22Fn7ZOh1Y/hBIx/+2UCdob2ej87mscBODgnNDxXgih92eoCa
-	Ecp6EAsoWKyTcGFdiRN/GfmM6MUeooBlhQP8mb959sTzgn4LGzE0OD1xd6Czutzw8vMJHR4o
-	Lz5DRFBceYmNqbbLz+H6DB00NT1dbXCnq+v3+wgUGi87WKvH6fIAAAAAAAAAAAAAAAAAAAAA
-	AAAAAAAAAA8iLzk=|v2-rsa-20261206:rsa-sha256:Lx6+8KcgRZ9lFfwLIq7ubd4dYquz
-	oS118rD3PggrlryAgqFL+MM1v4OoJP8jrM+TLpqPsZz+vf+9Og0yG8Kxkf50l1rvu/cdbmgh
-	Mk2UXemWU0zuFmXnzAAQrH9cLgVVXzEv+weW1FY00o/hYEekGS+Od89fFaMAjvtb3h4mBY2Z
-	SZwoR19m66UQ+4vbPiagnHISnOlKUcU83/F1PZhvZnCPUQ7u3P/VRsor+Zu+XuTufcDdSUaP
-	qdWUrjDe21VxcCnLFiR0QMUw31J5IL4lluDbhqxgSJoriKtvfTSmmq5IYKy61PN53Av6sXsg
-	rt2MMLbYsinWy3CRUPyxESzKHw==;
-Message-ID: <1fbb0a30-58a6-4124-8e8f-841fa747b487@mainlining.org>
-Date: Thu, 17 Dec 2026 10:47:21 +0300
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m0hFN/O9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797493733; x=1829029733;
+  h=date:from:to:cc:subject:message-id;
+  bh=A8XJkIirSTsyNQVUWiFt+UQivG9r80cTr/6D5LkjQug=;
+  b=m0hFN/O9zr2dHcrRmlT1e7gpQp/5tLKt90dy8khX8NUcOnVWfwFHenTY
+   M0j/c/CTurulbGECzeMsNrnhBWsGzNKAmhofkh0Fn+lgD2B8KrF/Bh+pb
+   0JGCaTp8m4mG80HhXQVjZCrMnKpKwcVSmi41TD2ShZ8Xd//l1lWggt6F8
+   t02i77Kmb3LI3e7ezRbjTomxZkBTvkiVSTOEKjsfKDWlvFUu+4i3cC9ad
+   ecVvPRZ0fChS417AF9ejaQdixI9iXFPmWBx5VcnV+AQ3/8oFGaQkp7TLH
+   FndH6TkvfAPnoI7TPOWec/3yvXo2+WouMkzBUX8AuO11uEY49MWepPKXa
+   Q==;
+X-CSE-ConnectionGUID: pfybZex6SRu5t7zCgT0htA==
+X-CSE-MsgGUID: ShZcNdI+RXWZe8TX4Pglqg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6491905"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6491905"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 23:48:52 -0800
+X-CSE-ConnectionGUID: QXyWqdHxRP6y7Jdqs0FlXA==
+X-CSE-MsgGUID: Hr2wbDHZTJCVHP08spHbLA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17356367"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa004.jf.intel.com with ESMTP; 16 Dec 2026 23:48:50 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xe6EJ-0000000045Z-3xan;
+	Thu, 17 Dec 2026 07:48:47 +0000
+Date: Thu, 17 Dec 2026 08:48:28 +0100
+From: kernel test robot <lkp@intel.com>
+To: Dongliang Mu <dzm91@hust.edu.cn>
+Cc: oe-kbuild-all@lists.linux.dev, Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org
+Subject: [linux-next:master 4671/22156] htmldocs: Warning:
+ Documentation/doc-guide/checktransupdate.rst references a file that doesn't
+ exist: Documentation/process/foo.rst
+Message-ID: <20261217084642.uLshrc1z-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -119,42 +81,40 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] dmaengine: Add support for immediate commands
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Richard Weinberger <richard@nod.at>,
- Vignesh Raghavendra <vigneshr@ti.com>, dmaengine@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org
-References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
- <871p7hb9ss.fsf@bootlin.com>
-Content-Language: ru-RU, en-US
-From: Nickolay Goppen <setotau@mainlining.org>
-In-Reply-To: <871p7hb9ss.fsf@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
+Hi Dongliang,
 
-16.12.2026 17:05, Miquel Raynal пишет:
-> Hi,
->
-> On 11/12/2026 at 00:13:05 +03, Nickolay Goppen <setotau@mainlining.org> wrote:
->
->> The IPA v2.x block, found on some older Qualcomm SoCs, uses BAM DMA to
->> send and receive packets from the AP. It also uses BAM to receive
->> commands from the AP (and possibly the modem). These commands are
->> encoded as "Immediate Commands".
-> How should these patches be applied? Can I take the mtd patch alone or
-> will it break? If I cannot, hopefully the first dma patch can be applied
-> this cycle, otherwise I'll need an immutable tag.
-You can apply the first patch and the mtd patch
-> Thanks,
-> Miquèl
+FYI, the error/warning still remains.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+head:   7689e5ba871e9f586cf016f475187f3a31f645bd
+commit: 64e0d8dcdce89129a075e765b640f5ffc46a3015 [4671/22156] docs: improve translation update checks across locales
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261217/20261217084642.uLshrc1z-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217084642.uLshrc1z-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   Warning: Documentation/devicetree/bindings/regulator/siliconmitus,sm5703-regulator.yaml references a file that doesn't exist: Documentation/devicetree/bindings/mfd/siliconmitus,sm5703.yaml
+>> Warning: Documentation/doc-guide/checktransupdate.rst references a file that doesn't exist: Documentation/process/foo.rst
+>> Warning: Documentation/doc-guide/checktransupdate.rst references a file that doesn't exist: Documentation/translations/zh_CN/process/foo.rst
+   Warning: Documentation/translations/it_IT/doc-guide/parse-headers.rst references a file that doesn't exist: Documentation/userspace-api/media/Makefile
+   Warning: Documentation/translations/ja_JP/SubmittingPatches references a file that doesn't exist: linux-2.6.12-vanilla/Documentation/dontdiff
+   Warning: Documentation/translations/ja_JP/process/submit-checklist.rst references a file that doesn't exist: Documentation/translations/ja_JP/SubmitChecklist
+>> Warning: Documentation/translations/zh_CN/doc-guide/checktransupdate.rst references a file that doesn't exist: Documentation/process/foo.rst
+>> Warning: Documentation/translations/zh_CN/doc-guide/checktransupdate.rst references a file that doesn't exist: Documentation/translations/zh_CN/process/foo.rst
+   Warning: Documentation/translations/zh_CN/doc-guide/parse-headers.rst references a file that doesn't exist: Documentation/userspace-api/media/Makefile
+   Warning: Documentation/translations/zh_CN/filesystems/gfs2-glocks.rst references a file that doesn't exist: Documentation/filesystems/gfs2-glocks.rst
+   Warning: Documentation/translations/zh_CN/filesystems/gfs2-uevents.rst references a file that doesn't exist: Documentation/filesystems/gfs2-uevents.rst
+   Warning: Documentation/translations/zh_CN/filesystems/gfs2.rst references a file that doesn't exist: Documentation/filesystems/gfs2.rst
+   Warning: Documentation/translations/zh_CN/how-to.rst references a file that doesn't exist: Documentation/xxx/xxx.rst
 
 -- 
-Best regards,
-Nickolay
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
