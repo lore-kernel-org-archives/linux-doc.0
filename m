@@ -1,75 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489077;
-	b=uXH0eFLaK5HuRRPIjTDM4OHi0hJzn4n3n9kGCYneiVh4dBNLWBdXG6TA34PvXRL5kmW7
-	 pxAkrUd71V4njy+E4jc8kiF3bWC5dMDKTcqBNsgKtg3lpmIxreT1yiXPJH6AKbsYyOSzM
-	 HZDS7r42NgzLMhGFE/N6ngYncldDKauMs+9l0krYdY2otGG+U3OZSD4S7rkdvorEbief/
-	 LQN4NT50wFPyqxPuK4ulQc1sQN0NRTbY3sXW4LVlsa+FDjsIZhSIe/PwpwgTlOeHXkeZj
-	 gBQdn+ytJQycG00bQBSgEvJT9/swMTw3IT3qGuFRAN3JYbscH6ju8yxRfHPr/g7yubw==
+	t=1797491610;
+	b=RjT7lSvsg1LWRV8eQQWNXrGa2qegdVh3nIO2k595g0J6ilNJPjx8fRKmq84/ewS6U1f/
+	 gIGJ286kR3JAQVt/zbWYwGBWfLzk7/rNdQyQzrjfkTRb8SeEiZmz2QwSC/8bSddtcJrd1
+	 S8bfRTpU07iAe7UpgwwkqUvDzHdEwuNWy1qF1NOrzGmbiA2vKMBMyXJLp+ac0hws+4tn7
+	 CP+VfKH0yGLpJ9KfzZyisV1aGi7BvsWpMwTFweYpx9DXdi0g4tbuxSqkYp2FNxhDhzWLd
+	 OR0aIYASnfVM1Rt1cVuDFYIMACROdTbMnILuFQVpmbrR+lDcWG58ymwr6YNdez2gC8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489077;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=b8uJj9vc8ltKWtSYeeyWR8cRLxNmVlXkHTBKJIUnKYY=;
-	b=nNnxrf26Z/aLqeV4A3Oby2xFPvGagteYW/X3nvyZIkIvGrJ5VUMC1zIYP8mdZ9zJTWkz
-	 dGrCNtZPKeui3SGXDNdTZ+kmFkjSXzNGS0M7QbDeawYJkQwO0MX25iYYaDsZqu5f3qCG1
-	 nMxSG3qbeOUWetCubr61UPpiyMlf8AVzb1KSUTfE2YV1QDIWV9GkqoFFTC08+nCcmg374
-	 EctTl5rJycx7hk8nRCvCsg0sPn6M0KN+ZSeJgHf9ToLGutxTLFykGFwcq9G6zwT9fxf3x
-	 nbPfrBOrnFTmCw2ClTdKNwuzP1V+6MYIY10GauY7P6gEcsTYs9rFLDQVZVQrtHVcJlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491610;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=EsqoLNoXieqZ2muid7wMpR3llLg6thA+NNuT9B4jZ0E=;
+	b=fnCtlzxukbEiFIrpTcXc3f35iUASe2uT1kjwiVDhU8QzJJpRyjA2oX7CPr9H+peG4xNL
+	 /1tA/oDX/+oDfKpZRNliRowAOK9T3pSnZprJBLMcs01CzLoG9XlQIiQbtnQIuBdrYbnTm
+	 qA1xJvnHmLhyZkb7E3Ewsne2Sz0dhW9ZySHNYk9YOUECFBS9sj5+XhKhf9M9O5M3Aeh/u
+	 PT4BHEXU4VnSuQ5uCP6VOqii6yRd15p0zXHjOtaSlySRyf/Bp4HsFW/KqzEH2Cm7iOH1J
+	 yJt+j5c8nnJSK49zrdAu/Fi15k6KgAP4DIBnaf4Vcsf1nGNelZdxqpvMJGu0nBE6J+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--starchang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ecmclfty;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=T5JtH6yJ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B18A606A322
-	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 06:31:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B18A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--starchang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08B8606A32D;
+	Thu, 17 Dec 2026 07:13:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08B8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ecmclfty
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57fc242db57so286957b6e.2
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 22:31:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797489076; x=1798093876; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b8uJj9vc8ltKWtSYeeyWR8cRLxNmVlXkHTBKJIUnKYY=;
-        b=ecmclftyCtonVfZJb1rinnrnvua/5FTdrjGvGUdIA0+CY/1iNS4Ll9LCVIArZanjQu
-         ERB7JNCOIDcPd683z4bwh7s4TwOsKHHgGKHSvbUN3CKO8eblAuTIwm2qgRm9Qiup/CPD
-         +9bzUTCqarkxRtzscyVERLEO2owPnnMgQKkFdZLl3JyR7tuwfafDF4PY8aVP+ACcSvgn
-         e903oi0mgsHCocNwVOrisJYLBAdafVGOvFm1Cmclvo8HbPFYThzdRF0ApGkHtBeX1Vq+
-         CslDZ33CEKeuPGwQcAFXElzfRocw5kW7ZKlvSs/wn7Eyb4gOhZTTKkOChWH/wLjA1xwu
-         bdKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797489076; x=1798093876;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b8uJj9vc8ltKWtSYeeyWR8cRLxNmVlXkHTBKJIUnKYY=;
-        b=RSe4zXVJA4EAsMF1MgBjSru0sI6KjPMAHLKAMF1tvvwCmyv8DSONWa7lCpbjhLCvns
-         WdsSWAiMWSUyhpjNiwMj3dXTiueHcFtmhijYlcdu6uutPAurAZ/d4ZboV1WdK0dAfRxG
-         XhvdlYtEkdFMJvgN0D4r3CTNhHKdbrZLkINmPYYGA9vEdsh4ycKIshoTmIK3g17tqJwZ
-         f0L8hLBYsS2hFljaT4nB3wVLKcmJjpU8WIek8AizQnosgq4OewNbI3JjGYrq0rs1W1JE
-         aozyl9QsE3FDBSWZD6wuAC0iFFHeOdRLZE93hQWZG2Mv9lxZI25BsYJpi1SxZANkj/HF
-         lUWg==
-X-Forwarded-Encrypted: i=1; AL+hErFXlvaCNt82MGwMh5DfVSKcRAdWxGxQJEgKTGPIMQnDNI15PpeV+dTIzQXzP6Eu+zsYPUAFLUEXAz4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKMbGR633JqKfY+aK898u2uDJGl6qQrqRbp6bGT2aSVPx+T71m
-	s+qUzDgWJKN47DgfeFkOVCJUNFtftanAUtL5JB8RbIlN5Pf7wkLkvvnc99Q+jUnFhPw3+ZcsrT7
-	BaHbHHHBatIokBWdjqg==
-X-Received: from jafm6-n1.prod.google.com ([2002:a05:6638:8c46:10b0:624:94c5:dc69])
- (user=starchang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:179f:b0:573:4ad5:7e4d with SMTP id 5614622812f47-582730cb554mr497711b6e.35.1797489075841;
- Wed, 16 Dec 2026 22:31:15 -0800 (PST)
-Date: Thu, 17 Dec 2026 06:31:05 +0000
-In-Reply-To: <20261217063105.1117356-1-starchang@google.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=T5JtH6yJ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id A9A814E419F8;
+	Thu, 17 Dec 2026 07:13:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 75A68604ED;
+	Thu, 17 Dec 2026 07:13:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 46FFC103C125C;
+	Thu, 17 Dec 2026 08:13:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797491604; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=EsqoLNoXieqZ2muid7wMpR3llLg6thA+NNuT9B4jZ0E=;
+	b=T5JtH6yJBFs4rj63slxxud17f6ocexgXMcibklxlYVQm/LpGGsEEE3qvaApUA14CPhDObs
+	u+jE5RcTlw4S/z83p0LYxo2yb59FAwpdiErUx9AaTHkL2bOTFi4a6JNJK9my9q1ZSr8t1f
+	i6I6Ht+afl0fTucyOWDO2dNyHu/wlUPlHwkBpRyme3JcirnozedBJZ3J5wbqd0a/0grHQq
+	9Q9IVM55G3pQsjbtAKyKaF5zCMgSR8nkojv1XqscdPpyHIZfA8l8gx9uaNSHlCe2tczPrZ
+	8/E9qL6eU4J8JQTsePsE0kkTXEB4h3bNZY5Qix1uQPrIB69LPu8DHd3gngXsnQ==
+Message-ID: <5ceb7e9f-6423-4ce7-ae22-2154cd241db9@bootlin.com>
+Date: Thu, 17 Dec 2026 08:13:16 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,244 +61,99 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217063105.1117356-1-starchang@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217063105.1117356-3-starchang@google.com>
-Subject: [PATCH net-next v9 2/2] selftests: net: Add arp_no_learn_l2_multicast test
-From: Star Chang <starchang@google.com>
-To: netdev@vger.kernel.org
-Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Julian Anastasov <ja@ssi.bg>, 
-	Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest for
+ ethtool EEE
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+ Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Russell King <linux@armlinux.org.uk>, Heiner Kallweit
+ <hkallweit1@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Florian Fainelli <f.fainelli@gmail.com>, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+ <20261210155631.149671-3-maxime.chevallier@bootlin.com>
+ <37e6bb37-9cd5-42e7-ae37-541fc4c451e8@lunn.ch>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <37e6bb37-9cd5-42e7-ae37-541fc4c451e8@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Check that with the knob cleared a broadcast gratuitous ARP updates an
-existing entry, and that with net.ipv4.conf.<dev>.arp_no_learn_l2_multicast
-set:
- - a broadcast gratuitous ARP does not change an existing entry,
- - a broadcast request for a local address is still answered, and
-   neither changes nor creates an entry for the sender,
- - a unicast reply to our own request is still learned.
 
-The settings in conf/{all,default} that affect these checks are cleared
-in both namespaces, so the results do not depend on the host.
 
-Signed-off-by: Star Chang <starchang@google.com>
----
- tools/testing/selftests/net/Makefile          |   1 +
- .../net/arp_no_learn_l2_multicast.sh          | 185 ++++++++++++++++++
- 2 files changed, 186 insertions(+)
- create mode 100755 tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
+On 12/15/26 14:26, Andrew Lunn wrote:
+>> +def eee_test_active(cfg):
+>> +    """ Validate that the EEE status matches what both ends advertise.
+>> +
+>> +    EEE is reported as active only when it's enabled, and when both the local
+>> +    device and the peer advertise it for the speed the link runs at.
+>> +
+>> +    Failing this test can happen if the MAC driver reports EEE as active
+>> +    without looking at the negotiation result.
+>> +    """
+>> +
+>> +    eee = eee_setup(cfg)
+>> +    link = ethtool(f"{cfg.ifname}", json=True)[0]
+>> +
+>> +    ret, lp_adv = get_local_eee_lp_advertising(cfg)
+>> +    if ret != 0:
+>> +        raise KsftSkipEx(f"{cfg.ifname} doesn't report the LP's advertising")
+> 
+> If we have got this far, we know the device under test has basic EEE
+> support. Rather than skip if LP is missing, maybe it should return a
+> failure, in order to encourage LP being provided?
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 5c9bec88f8c..e85134c884b 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -11,6 +11,7 @@ TEST_PROGS := \
- 	amt.sh \
- 	arp_ndisc_evict_nocarrier.sh \
- 	arp_ndisc_untracked_subnets.sh \
-+	arp_no_learn_l2_multicast.sh \
- 	bareudp.sh \
- 	big_tcp.sh \
- 	big_tcp_tunnels.sh \
-diff --git a/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
-new file mode 100755
-index 00000000000..a15fcb426e8
---- /dev/null
-+++ b/tools/testing/selftests/net/arp_no_learn_l2_multicast.sh
-@@ -0,0 +1,185 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Check that with arp_no_learn_l2_multicast set, ARP packets received in
-+# link-layer broadcast frames do not change neighbour entries, while
-+# requests for local addresses are still answered and unicast replies
-+# are still learned.
-+#
-+#   victim (veth0, 192.0.2.2) <-> attacker (veth1, uses gateway 192.0.2.1)
-+
-+source lib.sh
-+
-+VICTIM_ADDR=192.0.2.2
-+GW_ADDR=192.0.2.1
-+GW_MAC=02:00:00:00:00:01
-+ATTACKER_MAC=02:00:00:00:00:66
-+
-+ret=0
-+
-+cleanup()
-+{
-+	cleanup_ns "${VICTIM_NS}" "${ATTACKER_NS}"
-+}
-+
-+setup()
-+{
-+	local conf knob ns
-+
-+	setup_ns VICTIM_NS ATTACKER_NS || exit "$ksft_skip"
-+
-+	if ! ip netns exec "${VICTIM_NS}" sysctl -q \
-+		net.ipv4.conf.all.arp_no_learn_l2_multicast >/dev/null 2>&1; then
-+		echo "SKIP: arp_no_learn_l2_multicast is not supported"
-+		exit "$ksft_skip"
-+	fi
-+
-+	# A new netns may inherit conf/{all,default} from init_net, and the
-+	# veth devices inherit conf/default. Clear the knobs that affect the
-+	# checks below so that host settings cannot change the results.
-+	for ns in "${VICTIM_NS}" "${ATTACKER_NS}"; do
-+		for conf in all default; do
-+			for knob in arp_no_learn_l2_multicast drop_gratuitous_arp \
-+				    arp_ignore arp_filter; do
-+				ip netns exec "${ns}" \
-+					sysctl -qw "net.ipv4.conf.${conf}.${knob}=0"
-+			done
-+		done
-+	done
-+
-+	ip link add veth0 netns "${VICTIM_NS}" type veth \
-+		peer name veth1 netns "${ATTACKER_NS}"
-+	ip -n "${VICTIM_NS}" addr add "${VICTIM_ADDR}/24" dev veth0
-+	ip -n "${VICTIM_NS}" link set veth0 up
-+	ip -n "${ATTACKER_NS}" link set veth1 address "${ATTACKER_MAC}"
-+	ip -n "${ATTACKER_NS}" addr add "${GW_ADDR}/24" dev veth1
-+	ip -n "${ATTACKER_NS}" link set veth1 up
-+}
-+
-+set_knob()
-+{
-+	ip netns exec "${VICTIM_NS}" \
-+		sysctl -qw net.ipv4.conf.veth0.arp_no_learn_l2_multicast="$1"
-+}
-+
-+seed_gw()
-+{
-+	ip -n "${VICTIM_NS}" neigh replace "${GW_ADDR}" lladdr "${GW_MAC}" \
-+		dev veth0 nud stale
-+}
-+
-+gw_lladdr()
-+{
-+	ip -n "${VICTIM_NS}" neigh show "${GW_ADDR}" dev veth0 | \
-+		awk '{for (i = 1; i < NF; i++) if ($i == "lladdr") print $(i + 1)}'
-+}
-+
-+check_lladdr()
-+{
-+	local desc=$1
-+	local expected=$2
-+	local got
-+
-+	got=$(gw_lladdr)
-+	if [ "${got}" = "${expected}" ]; then
-+		echo "TEST: ${desc} [ OK ]"
-+	else
-+		echo "TEST: ${desc} [FAIL] (got '${got}', expected '${expected}')"
-+		ret=1
-+	fi
-+}
-+
-+# Gratuitous ARP (sip == tip), which overrides an existing entry regardless of
-+# locktime when it is accepted. The exit status is not checked: the arping
-+# variants differ there (Thomas Habets' arping exits 1 when no reply comes
-+# back), so the knob=0 test serves as the positive control instead.
-+send_garp()
-+{
-+	ip netns exec "${ATTACKER_NS}" \
-+		arping -A -c1 -I veth1 "${GW_ADDR}" >/dev/null 2>&1
-+	# A fixed delay, since the negative checks wait for an update that
-+	# must not happen
-+	sleep 0.5
-+}
-+
-+test_disabled()
-+{
-+	set_knob 0
-+	seed_gw
-+	send_garp
-+	check_lladdr "knob disabled: broadcast ARP updates entry" \
-+		"${ATTACKER_MAC}"
-+}
-+
-+test_bcast_garp_ignored()
-+{
-+	set_knob 1
-+	seed_gw
-+	send_garp
-+	check_lladdr "broadcast ARP does not update entry" "${GW_MAC}"
-+}
-+
-+test_bcast_request_answered()
-+{
-+	local desc="broadcast request for local address is answered"
-+
-+	set_knob 1
-+	seed_gw
-+	if ip netns exec "${ATTACKER_NS}" \
-+		arping -c1 -w2 -I veth1 "${VICTIM_ADDR}" >/dev/null 2>&1; then
-+		echo "TEST: ${desc} [ OK ]"
-+	else
-+		echo "TEST: ${desc} [FAIL]"
-+		ret=1
-+	fi
-+	check_lladdr "broadcast request does not update entry" "${GW_MAC}"
-+}
-+
-+test_bcast_request_no_create()
-+{
-+	local desc="broadcast request does not create entry"
-+
-+	set_knob 1
-+	ip -n "${VICTIM_NS}" neigh flush dev veth0
-+	# The reply shows that the victim processed the request
-+	if ! ip netns exec "${ATTACKER_NS}" \
-+		arping -c1 -w2 -I veth1 "${VICTIM_ADDR}" >/dev/null 2>&1; then
-+		echo "TEST: ${desc} [FAIL] (no reply)"
-+		ret=1
-+	elif [ -n "$(ip -n "${VICTIM_NS}" neigh show "${GW_ADDR}" dev veth0)" ]; then
-+		echo "TEST: ${desc} [FAIL]"
-+		ret=1
-+	else
-+		echo "TEST: ${desc} [ OK ]"
-+	fi
-+}
-+
-+test_unicast_reply_learned()
-+{
-+	set_knob 1
-+	ip -n "${VICTIM_NS}" neigh flush dev veth0
-+	ip netns exec "${VICTIM_NS}" ping -c1 -W2 "${GW_ADDR}" >/dev/null 2>&1
-+	check_lladdr "unicast reply is learned" "${ATTACKER_MAC}"
-+}
-+
-+if [ "$(id -u)" -ne 0 ]; then
-+	echo "SKIP: Need root privileges"
-+	exit "$ksft_skip"
-+fi
-+
-+if [ ! -x "$(command -v arping)" ]; then
-+	echo "SKIP: Could not run test without arping tool"
-+	exit "$ksft_skip"
-+fi
-+
-+trap cleanup EXIT
-+setup
-+
-+# Positive control first: without the knob, broadcast ARP does update entries
-+test_disabled
-+test_bcast_garp_ignored
-+test_bcast_request_answered
-+test_bcast_request_no_create
-+test_unicast_reply_learned
-+
-+exit "${ret}"
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Yes good point
+
+> 
+>> +@ksft_disruptive
+>> +def eee_test_advertise_disabled(cfg):
+>> +    """ Validate that we don't advertise EEE when it's disabled.
+>> +
+>> +    This runs with 'eee off', or as-is on devices that don't support EEE at
+>> +    all. In both cases the LP must not see any EEE mode from us.
+>> +
+>> +    Some PHYs advertise EEE out of reset. phylib clears the advertisement when
+>> +    EEE is disabled, which is also the case when the MAC driver never called
+>> +    phy_support_eee().
+>> +
+>> +    Failing this test likely means that the PHY keeps advertising EEE on its
+>> +    own, either because nothing clears its advertisement, or because the PHY
+>> +    driver uses the wrong register for it.
+> 
+> I can think of one more reason. The PHY device is doing EEE on its
+> own, without the help of the MAC, and without any controls. For
+> phylib, the PHY driver is missing the .disable_autonomous_eee callback
+> to turn this off.
+
+Ah true yes, I'll update that
+
+> 
+> EEE only works in full duplex modes. So you could check that:
+> 
+> 1: Local supported/advertised/LP never lists Half link modes.
+> 
+> 2: If both ends support a common Half link mode, start in a common
+> Full link mode with EEE enabled, and then cause the link to
+> renegotiate to the Half mode. Check that EEE is disabled. Then return
+> back to the Full mode and ensure EEE is enabled again and no settings
+> have changed.
+
+Ok for that too yes :)
+
+I was also wondering if we should throw-in some tests that would actually
+run traffic through the interfaces with LPI on/off on each end, as a poorly
+configured EEE can also create instabilities, but that would also substantially
+increase the tests's runtime...
+
+Maxime
+
 
