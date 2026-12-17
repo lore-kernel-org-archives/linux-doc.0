@@ -1,58 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.37.160.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500056;
-	b=suA53jLGN19vzeO6ZHvHuIIcfS3luFZ0mjqqd4OKPEmgAS8uTV/y54CH7GEBv3dpIxGr
-	 ks+Y2TcFAK8TjTCMEGe164NrpJSmo+HLbg+e7mp9MHfiRr72vK7chUpiUSC3wYKyX1J2d
-	 LWYbhFm26/xvje53My+0ttLldwkgpnJ47df5tR74BDei4W+i/OBw91kAacXTyHCsh8cji
-	 zTp/VuA6Vm+aIYVrF8xJT6F1rnivwQQGuJtkjtc++/lbaUxT28jZkLJJWDD+hQv2XV2Mh
-	 HGIGzbu/yM8mKiWMzQE2uC1jg5qsrOaHunnGBPCgjBi2TdpDLAD/9dOVdn/ILXG9Ifg==
+	t=1797500192;
+	b=e3lGXSGoQUTEs1VNG3xGCTLxwQRdmWwhg2aA/CWVtQtL46M8Bln1dZ2RqLgKxgbbX5Aw
+	 GRRoh5Pz1pocv+aXcnMtePM1f/PBXNQ3WHtL4ocftjwI194osK7eZS4iLaePjrW8Sh/XX
+	 I1MdN5PadvUo2zx/gn9c0a+ueya+b4T67c8A1dvt7g35phUGS8xveA4hlv1zG2fbljGSi
+	 5Z0lHKkirKd/uBqWQf8F49zfoIoAdd/5wYR9vwHkGT67V1ZFCh+gR+XQFA7Dn6ylzuNyt
+	 quucY0WkjEZG9MXCtWFZDyYKypVvF4qGinCjk6KYEMie9V5jsCpQL5SKiTWdY7JZl5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500056;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:Message-ID:Cc:References:
-	 To:Subject:In-Reply-To:From:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Sender;
-	bh=tMa7CwseVdBsLB6nMLQMR2f3pGvcBvGRykhGqo/HCQg=;
-	b=2ElAulnIBli5VgNjdRoAPlH8A0XdWskHEuTY3+QGV4rO3REEcuTxE914oCjJ3waQqL2H
-	 LxOYSltwdXDPaQWjPdE3d5hJfwe1IfcBvcQ166b5U0uEjhPl1lDoSKvnXEafA2g3GiSSi
-	 gMxTXNcMjV2Q7z3rkIsHDoNbNZAcUcsDJe5ErQw0nWmL/W27ZyuZooVKZP2EvGqPyuios
-	 ct62V5Nlrvi+wnml+CMECL6v1zPO7qakUw8tlMtzmuWr0t/6gJjNoO5NJEzuU8E3MPFxD
-	 e8lFL0TuSDjpWRwY8T9lrbQBR8olx1JnHrorDgeb6ZKNLcdXLsz4GnpXH7DOCOEVH1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500192;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LtWLoqtZNtPhLj47hSqBacrJxXrKlcae3HJX9Isw3NY=;
+	b=rDyO0j4Ssuax7Y/NLQZd3a8doD+E8FDqYFpdgoYd7LWvnsMpu9yt4wLZI6tgneupYwsk
+	 mpYlcVDixM+e2JNpYKvERLrpXp7BKve8imoqfl8B7tz6smiSugemNZ7ChRAIbLieW6UFd
+	 OfxOqgw8cqbAtyy9t7DVnEJEh1iN2AeDkAAANQc0ue0xCv5+31m+wJQPcYaUcH2DO6EkG
+	 8CWz853juJFAs5Lz8UbwduZ0lJpZdDMyv0qMvmdCzdsrOijuGZKBbOX4YovOulzkywV5s
+	 HaJv9h7/ze54ZlWuQkchZVvLT4/2Z92moQpnlXl5XVD8LpsvqtgB6E3mP/iQKdXsICQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codethink.co.uk;
-	spf=pass smtp.mailfrom=codethink.co.uk;
-	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=OZjSKKzO;
-	arc=none smtp.remote-ip=46.37.160.117
-Received: from imap6.mcr3.codethink.co.uk (imap6.mcr3.codethink.co.uk [46.37.160.117])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=cb5sQGLh;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7665606A33D;
-	Thu, 17 Dec 2026 09:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7665606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codethink.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codethink.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B18B606A329;
+	Thu, 17 Dec 2026 09:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B18B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=OZjSKKzO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=codethink.co.uk; s=imap6-20260915; h=Sender:Content-Transfer-Encoding:
-	MIME-Version:From:In-Reply-To:Subject:To:References:Cc:Message-ID:Date:
-	Reply-To; bh=tMa7CwseVdBsLB6nMLQMR2f3pGvcBvGRykhGqo/HCQg=; b=OZjSKKzOII8MD+O6
-	Uav8AeLaP43kedQaVV8eeNRjFYpIIxCOpTe7cp7XIFDGPbrLN8N6Jf08xxejMP8OwwUU6tlnLf1dG
-	5TyfSQP6xWsE9YJpPZoo5vuA8iscf5piRZHXsZq4/Jd5Ww4025GscWLf1n4AcgM1fBnuhxQvr08/L
-	lPWMW2MZebbUK6SMNnv+Sfex3ySl1WZLqdrQUunNF1apiVA4WfDPaiI3utryJGxwDfdz6Fx9nrtce
-	ISGKGOiLvZLJLx1o/YFFfGH+AQrWkLAGCnizGRR/eDBzT/AM4eiBDhl63Ul63u8cIZ9YkvE3RV3y/
-	aUuN3sZBYMOV5zcgJg==;
-Received: from host-82-48-39-119.retail.telecomitalia.it ([82.48.39.119] helo=localhost)
-	by imap6.mcr3.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
-	id 1xe7rt-006Ouv-Pk; Thu, 17 Dec 2026 09:33:45 +0000
-Date: Thu, 17 Dec 2026 10:33:45 +0100
-Message-ID: <d6b810bf1d16aef0600a5ea27180cfc8@codethink.co.uk>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, luca abeni <luca.abeni@santannapisa.it>, Yuri Andriaccio <yurand2000@gmail.com>, Yuri Andriaccio <yuri.andriaccio@santannapisa.it>, "Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal =?iso-8859-1?q?Koutn=FD?= <mkoutny@suse.com>, Qais Yousef <qyousef@layalina.io>, John Ogness <john.ogness@linutronix.de>
-References: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de> <20261214-sched_dl-v7-1-7f8335bb9521@linutronix.de>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, rcu@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v7 1/7] sched: Mark RT_GROUP_SCHED broken
-In-Reply-To: <20261214-sched_dl-v7-1-7f8335bb9521@linutronix.de>
-From: Matteo Martelli <matteo.martelli@codethink.co.uk>
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=cb5sQGLh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797500190; bh=PwALUzoN2VFXa1YZA6ptYE6knrw0I/iIrJuws3pWwKA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=cb5sQGLhK+6nHabTGR3JX5N0ZB9SSB0tQP1TGe9tYfAhR1wCTuDvLgwhLOINKM6qq
+	 vCFdAildIRCYX3+Rku+BeeUMelnIse7i7j+WjCFF9DF+2lrfyqnwYNazUzwH4QsjHE
+	 N/AQ9VR60oPov9bq37FiiMITejDF46EqallmBSnEIQeFARkb5EkkEJs2mJ1cS0Pyjj
+	 BX0zqc9iLku5lzuG+1kkYFTjGyxn8mReWFFuaw5G03Aump2f25jRHUekd39ylKEdyq
+	 yRVTyDzXqdGVaQ7hbDw3jTmIJ8oY7PHIw6zdnr0CTFqkMjGIHCzcqeEInGti5UDZTC
+	 QAUMTmRb7Vx8g==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 779B144C5A1B;
+	Thu, 17 Dec 2026 10:36:28 +0100 (CET)
+Message-ID: <080e0eba-c63d-4fc7-bc0f-ada0247205d3@corp.free.fr>
+Date: Thu, 17 Dec 2026 10:36:27 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -62,39 +56,63 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Sender: matteo.martelli@codethink.co.uk
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 2/6] net: flow_dissector: add a GTP-U TEID key
+Content-Language: en-US
+To: netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
+ donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261214180145.1290933-3-acassen@corp.free.fr>
+ <179746571930.3147.11158875256040973287@kernel.org>
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <179746571930.3147.11158875256040973287@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
-Hi Sebastian,
 
-On Mon, 14 Dec 2026 17:29:15 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
-> [...]
->  ---------------------
->  
->  The default values for sched_rt_period_us (1000000 or 1s) and
-> -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
-> +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
->  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
->  real-time tasks will not lock up the machine but leave a little time to recover
->  it.  By setting runtime to -1 you'd get the old behaviour back.
+On 12/17/26 1:01 AM, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> __skb_flow_dissect_gtpu() pulls 16 bytes, the UDP header plus the
+> mandatory part of the GTPv1 header, but never looks at hdr->udp.len.
+> Can a truncated datagram be classified here using bytes that are not
+> part of it?
+> 
+> On TC ingress, flower runs the dissector from sch_handle_ingress().
+> That happens before ip_rcv_core() trims the skb to iph->tot_len, and
+> before __udp4_lib_rcv() or __udp6_lib_rcv() trim it to the UDP
+> length. __skb_flow_dissect() does not clamp hlen to the IP length
+> either.
+> 
+> Take a UDP datagram to port 2152 with a length between 8 and 15, sent
+> in a minimum size 60 byte Ethernet frame. It still has enough bytes
+> after nhoff for __skb_header_pointer() to succeed. The GTP flags and
+> TEID are then read from the Ethernet padding, or from trailing bytes
+> past the datagram, and key_gtpu->teid is filled from them.
+> 
+> __skb_header_pointer() keeps the read inside the skb, so this is not a
+> memory safety problem. It does mean flower can match a TEID that the
+> GTP driver would never see, since gtp1u_udp_encap_recv() only gets the
+> trimmed datagram. __skb_flow_dissect_tcp() already refuses a header
+> whose doff is smaller than struct tcphdr.
+> 
+> Would checking ntohs(hdr->udp.len) >= sizeof(_hdr) be enough here?
 
-I think this text is very confusing now without mentioning fair servers here. So
-perhaps something like the following might be more clear?
+yes it can, as with every other key... The flow dissector checks no IP 
+or UDP length. flower even matches dst_port on an IP packet without a 
+UDP header when the Ethernet padding holds the ports. I will not add a 
+length check for this key alone.
 
-The default values for sched_rt_period_us (1000000 or 1s) and
-sched_rt_runtime_us (1000000 or 1s). This means that SCHED_OTHER (non-RT tasks)
-would never run (0% CPU time reservation) if the whole CPU bandwidth is taken by
-real-time tasks. However, note that fair servers are enabled by default to
-implement RT-throttling, and they reserve 5% of the CPU time for fair-class
-tasks (TODO reference to Fair Server section in sched-deadline.rst). These
-defaults were chosen so that a run-away real-time tasks will not lock up the
-machine but leave a little time to recover it. [...]
+The check would not protect anything. A sender can put any TEID in a 
+valid header. The GTP driver still drops the short datagram.
 
-And then add a reference to the fair server section in your later patch.
+v6 will make the GTP version part of the key. An empty datagram with 
+zero padding then no longer matches TEID 0. Only a datagram that starts 
+like a GTPv1 header still does.
 
-> [...]
-
-Thanks,
-Matteo Martelli
