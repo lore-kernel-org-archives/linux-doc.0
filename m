@@ -1,63 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531414;
-	b=A6NMdrkNGl2lvqJbsmRqhjFV3K0m7FvVG1U1i4dYoTTTo4RuI81n4AZaaTClIQnrZpJl
-	 dakNodRn3w5GIECPOeIfJBKuEMjdjMNzaEAcGZzPwy1XjledqSGYOaM/QVj/dJ3z7Sdi2
-	 sUbn75HBAJL5y10Nazdau27yJpCs+yA8aOzrWFz5V98FnGRmK5qvEkpP92uixeoXUo99T
-	 7kGRf8uiVjE2YLpSTVfUmwRnFdV8/ZWu1YgbjmdWF+QAFMo6Axb2b/AOc7KkUf9XiLZ2x
-	 jDkMhONdEEF4hL/PJYlRB1d+4QZJ2GgcAWQPytYqeaf5wRUcuQ7UAyOp7SzUTlM75dQ==
+	t=1797532713;
+	b=5MsY4NW+jxwtkzp9u8cU8tWaJHRuVL/F9LDDa6ShkVkCvE1KBkeqXA5vpB9BkuRmpfbA
+	 ea/seXmICIG2z3h89p6c06alvwCwxyMK4QNZHaDfvwPbZnVZiD2y64MAiCIyDyau8d5MJ
+	 4YJ13ytA1mA2AlxUoLOgV1VEn6ypdn6Q/2O7ovT7wcYm9y46oFH6fbrmVfz6Vg2joOJtn
+	 bTCsPkPD45X9bkhXhwu8UPcQa3catC9WpaFSwlOCAj/QS0s76GPfJDkjDWseDrkLwaBUk
+	 abM9BjAFtQcpaqBTfsHzbD64I6qXRxSfd/Jpn5HrDuNiaLbxO0NBiMxA010xKfv4ljw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531414;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=6izu3vDtvqc6rsqXcuse4MJ7rAqTEWh1EbIIyEvdoXc=;
-	b=mMyb0KI59ZbzshQPTkbgpexuCh+pNKlKVDaeJtLLZrAcPHxS7ju8JpPuaqcDRaqYoSqh
-	 EghGd0cX1qoV9Gui7e9dZ8dJGMyIF/r9qT3/wxuNA8vVAn1kvwXw2pN6lmIiNjxIgxnP/
-	 zD61C5eT4IfG8PRFYY+jGb3EStOFU33pya0/DeI62mHaVKB10+LaKaSOG9qe8D0T6nZ8F
-	 u8heEKI12cSIcA+ch+lNOLlEr9/W1nXFtOvgMC6eNBgvPweuX7jB6raVoxLmfX1DxOrzY
-	 +JbTkT71v7B/PlbCT7DkV4p9E243LGErxPoi7qXGE0y/z04Pp13FoB1aBgaUsnqvX4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532713;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=MUpHmjxfoF8hvNNDubKkF8QZ4NZ5sympuz8WWJlBFTM=;
+	b=z5TiaIs8Q1k0si2q2HOXmUT45CGfdJ4J5Oa+gQgEmAMImi6jn9ZGd7k8bO750GHRVljn
+	 iNAaGoz849qF5Cs/H9bbOCsNCfpncY9/94mnqa4E8ThVjJnVtuhKHH7EjhS48HhmwwXRj
+	 dWTGMRMponxv3EFcoZB6x+F55aYoD6i5lsY3Znpy+R67puUsvgG26aGHGC1EICfxTRpWA
+	 nggsi5smKVb1T6HV3mM3Q1DfFUXcywhcrAvo2TYr71UO5rUhd7rizaur+Lmehz5MZpnpe
+	 Eh3hsJqdfmZiISUXW0rEE+XlCVNaBwh5ISu5FOelD9rDfICmsBsevf/NW/U7SiK/rCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvZ6MWfi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYq2ROXI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7383606A32C;
-	Thu, 17 Dec 2026 18:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93024606A31D;
+	Thu, 17 Dec 2026 18:38:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvZ6MWfi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 983EB1F000DB;
-	Thu, 17 Dec 2026 18:16:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYq2ROXI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5C11F000D9;
+	Thu, 17 Dec 2026 18:38:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531413;
-	bh=6izu3vDtvqc6rsqXcuse4MJ7rAqTEWh1EbIIyEvdoXc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TvZ6MWfiQqTiGPG7r8F+gzrc+9OwI2tgR488p9kkW6b/a3RGg4oM77KEgNsqG/p/I
-	 W3TS67f7bvHz62Ylb0pL9uU3QG9eJM2EhJ4KmFn8HfybvxSwCAo9n5kAht5eGboxvR
-	 cZ7YOPrDfCg1StgfRDwbxLbPDAqc1xAMiqQyHQ0qvLAH4Qyyr66zyRPBcLTlDssiJa
-	 rytbZ4JCasNxXWYPlhlLUNq4MaRO34Qh+FIZSfl1ee9D7v1V3A7PBgLTYBxS5C/waH
-	 DclVwgULr+AuYrnA2178sJFZgPgC45jrvPvNAefRd80olaothq1GRT4fnVLit0oVeB
-	 GgCQfDXnQTx6Q==
-Subject: Re: [PATCH RESEND net v10 08/10] can: rockchip_canfd: retry the
- outstanding TX buffer
-From: netdev-bot+sashiko@kernel.org
-To: 1579567540@qq.com
-Cc: mkl@pengutronix.de, kernel@pengutronix.de, mailhol@kernel.org,
- heiko@sntech.de, socketcan@hartkopp.net, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- wg@grandegger.com, linux-can@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Date: Thu, 17 Dec 2026 18:16:52 +0000
-Message-ID: <179753141219.3144.5327008314506793874@kernel.org>
-In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-8-5343c16241a2@qq.com>
-References: <20261216-rockchip-canfd-restart-close-v10-8-5343c16241a2@qq.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797532713;
+	bh=MUpHmjxfoF8hvNNDubKkF8QZ4NZ5sympuz8WWJlBFTM=;
+	h=From:Date:Subject:To:Cc;
+	b=IYq2ROXIyPCsop4cPPLiYZKluocLFD7cWWERWSqhVsRA8nDtzVU+EH5R8eETZogZ6
+	 LS7irMnd2kLCAR0PsK8k/XOCZn0F7WJTFeF6/Hd61qU8csnxwkAbvn8YcAkzPH9EJs
+	 PUUZ9P94SrpeU1lR6/xRPB+p7ugipA25i8jInjqNy/6HatxMDYo4DJtsvLOHKclhWO
+	 NERPA+QX2ifF5k2xgeA87lRYugjAfeL+4psGAhY6h5VqqdwuPhej2VQ9wbPICqTya9
+	 QqklVUi5C6ydn0/92FkJIfpDKRzbHg2gjZPLqFRfntK8k1shT9QJI8Bu+WhzYGL/4S
+	 kUVbBkYLNEUIw==
+From: Jeff Layton <jlayton@kernel.org>
+Date: Thu, 17 Dec 2026 13:38:11 -0500
+Subject: [PATCH] nfsd: grant timestamp delegations only where writes honor
+ FMODE_NOCMTIME
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -67,200 +53,234 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-delegts-gate-v1-1-3de69649d638@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqAIBAFwKss71shhQq8SvRhutpCVKhEEN09a
+ A4wDyoX4QpHDwpfUuXY4cgoQlj9nllLhCPYzg7GmlFH3ji3qrNvrM24DMFG3yXfQxHOwknuv5v
+ m9/0Ae6+MJl4AAAA=
+X-Change-ID: 20261217-delegts-gate-17b6c2da0fa5
+To: Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Theodore Ts'o <tytso@mit.edu>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
+ Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-nfs@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-ext4@vger.kernel.org, 
+ linux-xfs@vger.kernel.org, linux-mm@kvack.org, 
+ Jeff Layton <jlayton@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8036; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=0OyI/DDTsRsM/TNl8te1jTrRCE4+t/alqtUY296WUJk=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJCwmXqoy7w0xdPKCzNwmUIJPv5YCPx6eIB9IB
+ /qAtHV7KX2JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayQsJgAKCRAADmhBGVaC
+ Ff6dD/434Qx5HynjY10aRYCItuVYU6YnG296oBzp+THATRlkEHbG53ui95GeCxy5r3+5aTOsuHu
+ g6zoPv2odaOeEV2c0vj6dQUFl4jTMJ3lVktaBBokCyF6CQufQAVzvBT0tSttKEFPsIpSQwO5Vvk
+ 1LOu5XKDg6TyEeG1yyI+h+bimiJKoYDlw8cJWLW51WFyVhFHmm+9Xv39CogQJdoNmHm6UAEjJQT
+ PRS/uKaOVly+vS6e6ulSerSV/JKDRnmBey08kdbPQMcsJODyAoIXv2eh/b0WTEz4nudJtcYu16h
+ F5dDZTKW9tCWGqXlTlpEWgQga0j2XkX8cofxs0fzhJgm+VM1v+pwKk0lSSlodMatBIrfVn/AkHk
+ jeEaLEiGrNKgbPRjjuOs5tQJm1a0YaYj7X1GIkEzojHKuOAT5UTqZWXT4tZQyK77U1R3lwcRNiq
+ EjNCi1hpflMRXnMa3Al+DV5xvANdXTHrQNkLsSfiPGJY+ThRcHqHl7DwC7wTqDwUyXMzlY5mdlG
+ l9Nqc92v0HqepfPWN7ZXlpJ4LgoGmYOzfj6bAmlgMv4FcLDmEHuKwW0yK+aZu7bgctPP9b/24K7
+ WRCGgoEzhtKN+Ks47BX96ulNzH0GdfRKnBcoucJ25OzzSsX4vKQIdO6icR2rEqLIs+YaFXKTQny
+ sZp7rBH48Z2W9Kg==
+X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
+ fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+While a client holds an OPEN_DELEGATE_WRITE_ATTRS_DELEG delegation, it
+sets the file's mtime and ctime, and NFSD sets FMODE_NOCMTIME on the
+delegation's file so that the holder's WRITEs don't stamp the server's
+time over the client's. The VFS checks that flag only in
+file_update_time() and its file_modified() and kiocb_modified()
+wrappers, and not every filesystem stamps its writes through them:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+- overlayfs writes through the real file, which doesn't have the flag,
+  so the upper filesystem stamps the time.
+- On a re-exported FUSE or orangefs mount, the server stamps the time.
+- btrfs_write_check() checks only the inode's S_NOCMTIME.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On those, the file's mtime moves with each WRITE under the delegation,
+and moves back to the holder's time when the delegation is returned.
+Over an overlayfs export, a local process saw the mtime go from
+.931 to .930.
 
-- [Medium] The retry guard does not cover the retried frame's own self-
-  received copy (RXSTX).
-- [Low] In rkcanfd_get_effective_tx_free()
-  (drivers/net/can/rockchip/rockchip_canfd-tx.c), the new comment "The…
+Add EXPORT_OP_HONOR_NOCMTIME, for a filesystem whose writes through a
+file with FMODE_NOCMTIME leave mtime and ctime alone, and grant
+timestamp delegations only on those. Elsewhere the client gets a plain
+write delegation, as it does when it doesn't ask for timestamps.
 
---
+Set the flag for ext4, xfs and tmpfs, whose writes stamp the time
+through file_update_time(), file_modified() or kiocb_modified(). The
+flag is opt-in, so that a filesystem nobody has checked doesn't get
+timestamp delegations.
 
-can: rockchip_canfd: retry the outstanding TX buffer
+Fixes: 6ae30d6eb26b ("nfsd: add support for delegated timestamps")
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+---
+We should also be able to enable this for btrfs once this patch series
+lands:
 
-This changes rkcanfd_xmit_retry() so the erratum 6 retransmission uses
-the tx_tail slot instead of tx_head. While a retry is pending, a new
-guard stops the queue and makes new submissions return NETDEV_TX_BUSY.
-A delayed worker polls the TX request bits and releases the guard once
-they clear. Retries are disabled on bus-off, restart and close.
+https://lore.kernel.org/linux-btrfs/20261105-delegts-btrfs-v1-0-a42a2b93cdc2@kernel.org/
+---
+ Documentation/filesystems/nfs/exporting.rst | 14 ++++++++++++++
+ fs/ext4/super.c                             |  1 +
+ fs/nfsd/nfs4state.c                         | 14 +++++++++++---
+ fs/xfs/xfs_export.c                         |  1 +
+ include/linux/exportfs.h                    | 14 ++++++++++++++
+ mm/shmem.c                                  |  1 +
+ 6 files changed, 42 insertions(+), 3 deletions(-)
 
-> diff --git a/drivers/net/can/rockchip/rockchip_canfd-tx.c b/drivers/net/can/rockchip/rockchip_canfd-tx.c
-> index 7e3f478422e0e..745029c23645e 100644
-> --- a/drivers/net/can/rockchip/rockchip_canfd-tx.c
-> +++ b/drivers/net/can/rockchip/rockchip_canfd-tx.c
-> @@ -39,6 +39,10 @@ unsigned int rkcanfd_get_effective_tx_free(const struct rkcanfd_priv *priv)
->  {
->  	lockdep_assert_held(&priv->tx_lock);
->
-> +	/* The original echo can precede completion of a retry. */
-> +	if (!priv->tx_retry_enabled || priv->tx_retry_pending)
-> +		return 0;
-> +
+diff --git a/Documentation/filesystems/nfs/exporting.rst b/Documentation/filesystems/nfs/exporting.rst
+index 4aa59b0bf253..72798fbe50f6 100644
+--- a/Documentation/filesystems/nfs/exporting.rst
++++ b/Documentation/filesystems/nfs/exporting.rst
+@@ -207,6 +207,20 @@ following flags are defined:
+     way should set EXPORT_OP_FLUSH_ON_CLOSE so that NFSD knows to skip
+     waiting for writeback when closing such files.
+ 
++  EXPORT_OP_HONOR_NOCMTIME - Writes honor FMODE_NOCMTIME
++    NFSD grants an NFSv4 client a delegation of a file's timestamps
++    (RFC 9754) only on filesystems that set this flag. While the client
++    holds it, the client sets the file's mtime and ctime, and NFSD sets
++    FMODE_NOCMTIME on the file it writes through, so that its writes do
++    not stamp the server's time over the client's. A filesystem should
++    set this flag only if writes through such a file leave mtime and
++    ctime alone: if it stamps them itself (as remote filesystems' servers
++    do) or writes through a different file (as stacking filesystems do),
++    a local process sees the file's times jump and then go back when the
++    delegation is returned. Changes to the file's size that the
++    filesystem stamps regardless, such as by truncate(2), are not
++    covered.
++
+ Signed Filehandles
+ ------------------
+ 
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664d6c04..4a5ef30d0a10 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -1774,6 +1774,7 @@ static const struct export_operations ext4_export_ops = {
+ 	.fh_to_parent = ext4_fh_to_parent,
+ 	.get_parent = ext4_get_parent,
+ 	.commit_metadata = ext4_nfs_commit_metadata,
++	.flags = EXPORT_OP_HONOR_NOCMTIME,
+ };
+ 
+ enum {
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index 45c105a1fd2b..f3618b2e0c60 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -7067,11 +7067,19 @@ nfsd4_verify_setuid_write(struct nfsd4_open *open, struct nfsd_file *nf)
+ /*
+  * Timestamp delegation was introduced in RFC7862. Runtime switch for disabling
+  * this feature is /sys/kernel/debug/nfsd/delegated_timestamps.
++ *
++ * The holder's times are the file's only if the holder's WRITEs don't stamp
++ * the server's: FMODE_NOCMTIME on the delegation's file keeps them from
++ * doing so, on filesystems that honor it. Elsewhere the client gets a plain
++ * delegation.
+  */
+-static bool nfsd4_want_deleg_timestamps(const struct nfsd4_open *open)
++static bool nfsd4_want_deleg_timestamps(const struct nfsd4_open *open,
++					const struct nfs4_file *fp)
+ {
+ 	if (!nfsd_delegts_enabled)
+ 		return false;
++	if (!exportfs_honors_nocmtime(fp->fi_inode->i_sb->s_export_op))
++		return false;
+ 	return open->op_deleg_want & OPEN4_SHARE_ACCESS_WANT_DELEG_TIMESTAMPS;
+ }
+ 
+@@ -7126,7 +7134,7 @@ nfs4_set_delegation(struct nfsd4_open *open,
+ 		    struct svc_fh *currentfh, u32 *held_type,
+ 		    u64 *grant_change)
+ {
+-	bool deleg_ts = nfsd4_want_deleg_timestamps(open);
++	bool deleg_ts = nfsd4_want_deleg_timestamps(open, stp->st_stid.sc_file);
+ 	struct nfs4_client *clp = stp->st_stid.sc_client;
+ 	struct nfsd_net *nn = net_generic(clp->net, nfsd_net_id);
+ 	struct nfs4_file *fp = stp->st_stid.sc_file;
+@@ -7413,7 +7421,7 @@ nfs4_open_delegation(struct svc_rqst *rqstp, struct nfsd4_open *open,
+ {
+ 	struct nfsd4_compoundres *resp = rqstp->rq_resp;
+ 	struct nfs4_openowner *oo = openowner(stp->st_stateowner);
+-	bool deleg_ts = nfsd4_want_deleg_timestamps(open);
++	bool deleg_ts = nfsd4_want_deleg_timestamps(open, stp->st_stid.sc_file);
+ 	struct nfs4_client *clp = stp->st_stid.sc_client;
+ 	struct svc_fh *parent = NULL;
+ 	struct nfs4_delegation *dp;
+diff --git a/fs/xfs/xfs_export.c b/fs/xfs/xfs_export.c
+index 9dd6dd8c27c8..127729bb1c21 100644
+--- a/fs/xfs/xfs_export.c
++++ b/fs/xfs/xfs_export.c
+@@ -243,6 +243,7 @@ const struct export_operations xfs_export_operations = {
+ 	.fh_to_parent		= xfs_fs_fh_to_parent,
+ 	.get_parent		= xfs_fs_get_parent,
+ 	.commit_metadata	= xfs_fs_nfs_commit_metadata,
++	.flags			= EXPORT_OP_HONOR_NOCMTIME,
+ #ifdef CONFIG_EXPORTFS_BLOCK_OPS
+ 	.block_ops		= &xfs_export_block_ops,
+ #endif
+diff --git a/include/linux/exportfs.h b/include/linux/exportfs.h
+index c835bc64f4fa..f3c74cac2f19 100644
+--- a/include/linux/exportfs.h
++++ b/include/linux/exportfs.h
+@@ -294,6 +294,7 @@ struct export_operations {
+ 						*/
+ #define EXPORT_OP_FLUSH_ON_CLOSE	(0x20) /* fs flushes file data on close */
+ #define EXPORT_OP_NOLOCKS		(0x40) /* no file locking support */
++#define EXPORT_OP_HONOR_NOCMTIME	(0x80) /* writes honor FMODE_NOCMTIME */
+ 	unsigned long	flags;
+ 
+ #ifdef CONFIG_EXPORTFS_BLOCK_OPS
+@@ -313,6 +314,19 @@ exportfs_cannot_lock(const struct export_operations *export_ops)
+ 	return export_ops->flags & EXPORT_OP_NOLOCKS;
+ }
+ 
++/**
++ * exportfs_honors_nocmtime() - check if writes honor FMODE_NOCMTIME
++ * @export_ops:	the nfs export operations to check
++ *
++ * Returns true if a write through a file with FMODE_NOCMTIME set leaves
++ * the inode's mtime and ctime alone.
++ */
++static inline bool
++exportfs_honors_nocmtime(const struct export_operations *export_ops)
++{
++	return export_ops->flags & EXPORT_OP_HONOR_NOCMTIME;
++}
++
+ extern int exportfs_encode_inode_fh(struct inode *inode, struct fid *fid,
+ 				    int *max_len, struct inode *parent,
+ 				    int flags);
+diff --git a/mm/shmem.c b/mm/shmem.c
+index a5713109c843..021f200b674f 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -4718,6 +4718,7 @@ static const struct export_operations shmem_export_ops = {
+ 	.get_parent     = shmem_get_parent,
+ 	.encode_fh      = shmem_encode_fh,
+ 	.fh_to_dentry	= shmem_fh_to_dentry,
++	.flags		= EXPORT_OP_HONOR_NOCMTIME,
+ };
+ 
+ enum shmem_param {
 
-[Severity: Low]
+---
+base-commit: 70b4a5412c602c818fd56003d094a852d819a629
+change-id: 20261217-delegts-gate-17b6c2da0fa5
 
-This isn't a bug, but the comment only explains the tx_retry_pending half
-of this condition.
-
-The !tx_retry_enabled half makes tx_retry_enabled a second TX gate next to
-tx_enabled. Whenever retries are disabled, it blocks every submission and
-every queue wake from rkcanfd_start_xmit(), rkcanfd_rxstx_filter() and
-rkcanfd_tx_retry_work().
-
-That covers two cases. One is the rkcanfd_stop() window before
-rkcanfd_tx_disable(). The other is a restart racing close. There,
-rkcanfd_tx_retry_start() sets tx_retry_enabled from netif_running(),
-which is false, while rkcanfd_chip_start_finish() sets tx_enabled to
-true.
-
-Could the comment say this?
-
-The new tx_retry_enabled and tx_retry_pending fields in struct
-rkcanfd_priv also have no comment. The tx_lock comment ("Serialize TX
-submission/completion with bus-off and restart.") was not updated to say
-that tx_lock now protects them.
-
->  	if (priv->devtype_data.quirks & RKCANFD_QUIRK_RK3568_ERRATUM_6 &&
->  	    rkcanfd_tx_tail_is_eff(priv))
->  		return 0;
-> @@ -46,6 +50,68 @@ unsigned int rkcanfd_get_effective_tx_free(const struct rkcanfd_priv *priv)
->  	return rkcanfd_get_tx_free(priv);
->  }
->
-> +static void rkcanfd_tx_retry_work(struct work_struct *work)
-> +{
-> +	struct rkcanfd_priv *priv = container_of(to_delayed_work(work),
-> +						 struct rkcanfd_priv, tx_retry_work);
-> +	const u32 tx_req = RKCANFD_REG_CMD_TX0_REQ | RKCANFD_REG_CMD_TX1_REQ;
-> +	unsigned long flags;
-> +	u32 reg_cmd;
-> +
-> +	spin_lock_irqsave(&priv->tx_lock, flags);
-> +	if (!priv->tx_retry_enabled || !priv->tx_retry_pending)
-> +		goto out_unlock;
-> +
-> +	reg_cmd = rkcanfd_read(priv, RKCANFD_REG_CMD);
-> +
-> +	if (reg_cmd & tx_req) {
-> +		schedule_delayed_work(&priv->tx_retry_work, 1);
-> +		goto out_unlock;
-> +	}
-> +
-> +	priv->tx_retry_pending = false;
-> +
-> +	if (rkcanfd_get_effective_tx_free(priv) >= RKCANFD_TX_START_THRESHOLD)
-> +		netif_wake_queue(priv->ndev);
-
-[Severity: Medium]
-
-Is it enough to release the guard based only on the TX request bits? The
-retried frame's own self-received copy may not be covered.
-
-With RKCANFD_REG_MODE_RXSTX_MODE set, the retry issued by
-rkcanfd_xmit_retry() puts its own self-received copy into the RX FIFO.
-Clear TX0_REQ and TX1_REQ bits only mean the retry has gone out on the
-bus. They do not mean that copy has been drained.
-
-Take the PREEMPT_RT delay case from the commit message:
-
-1. Extended frame E has already been sent. Its self-received copy E' is
-   still in the RX FIFO, behind a matching standard frame from another
-   node.
-
-2. rkcanfd_rxstx_filter() treats the standard frame as erratum 6, and
-   rkcanfd_xmit_retry() writes TX_REQ(tx_tail). E is sent a second time
-   (E2).
-
-3. E' then matches echo_skb[tx_tail], so E is completed and tx_tail
-   advances. The driver no longer holds an echo slot for E2.
-
-4. E2's self-received copy E2' lands in the RX FIFO.
-
-5. rkcanfd_tx_retry_work() sees both TX request bits clear, clears
-   tx_retry_pending and wakes the queue.
-
-If nothing is pending when E2' is processed, rkcanfd_handle_rx_int_one()
-skips the filter:
-
-drivers/net/can/rockchip/rockchip_canfd-rx.c:rkcanfd_handle_rx_int_one() {
-    ...
-	err = 0;
-	if (rkcanfd_get_tx_pending(priv))
-		err = rkcanfd_rxstx_filter(priv, cfd, header->ts, &tx_done);
-    ...
-}
-
-E2' is then delivered to local sockets as ordinary RX.
-
-If a different successor is at tx_tail, E2' fails the header/data
-compare. It then returns early from the erratum 6 path because it is an
-extended frame:
-
-drivers/net/can/rockchip/rockchip_canfd-rx.c:rkcanfd_rxstx_filter() {
-    ...
-	if (!(cfd_nominal->can_id & CAN_EFF_FLAG) ||
-	    (cfd_rx->can_id & CAN_EFF_FLAG))
-		return 0;
-    ...
-}
-
-so it is again delivered as RX.
-
-The commit message says:
-
-    In RK3588 tests, the peer
-    received the current extended frame twice and local sockets received the
-    extra copy as ordinary RX.
-
-The limitations paragraph at the end only mentions the duplicate seen by
-the peer. Is the local RX duplicate still expected in this case?
-
-Now suppose the guard has already been released and an identical
-successor S was queued, as with constant periodic traffic. Wouldn't E2'
-match echo_skb[tx_tail] == S? That would complete S's echo, BQL and stats
-while S is still pending in hardware:
-
-drivers/net/can/rockchip/rockchip_canfd-rx.c:rkcanfd_rxstx_filter() {
-    ...
-	if (rkcanfd_can_frame_header_equal(cfd_rx, cfd_nominal,
-					   cfd_rx->flags & CANFD_FDF) &&
-	    rkcanfd_can_frame_data_equal(cfd_rx, cfd_nominal,
-					 cfd_rx->flags & CANFD_FDF)) {
-		unsigned int frame_len;
-
-		rkcanfd_handle_tx_done_one(priv, ts, &frame_len);
-
-		WRITE_ONCE(priv->tx_tail, priv->tx_tail + 1);
-    ...
-}
-
-After that, the erratum 6 check in rkcanfd_get_effective_tx_free() (tail
-is EFF) no longer blocks TX. Another frame could then be written to the
-shared TX registers while S's TX_REQ is still set.
-
-Erratum 6 mangling of S could also no longer be detected or retried.
-S's real self-received copy would later be delivered as RX.
-
-The later patches in the series, which stop the timestamp work from
-rearming after bus-off and serialize timecounter timestamp conversion,
-do not appear to change the retry, echo or guard logic.
-
-> +
-> +out_unlock:
-> +	spin_unlock_irqrestore(&priv->tx_lock, flags);
-> +}
-
-[ ... ]
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2%40qq.com
+Jeff Layton <jlayton@kernel.org>
+
