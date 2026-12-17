@@ -1,103 +1,195 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494358;
-	b=z9ZESpcGaJvcT1aegJ3y1QydZap80T8fufijNHtobZ2klVucR6IjyJMrgIPMk23eV/pe
-	 6UlqC1sR87JP+eT8KuJ7sGGfwbsyz1JzAtP315iVUuKIH3SJrER5NA9zpqWBrbr3Zb/w5
-	 4nPfk10o7+j/om+HwWl1pey+N4ADzaYul96LlU89JUC+wHBn8jv5+h99pUOtMeeYRWqEI
-	 9UgxZ9k18eeRgH40mU8VYwu6kbE95Daogwqzzzc6TVGvU27WjwPJKLLWqzUom/mo/PPCd
-	 aFDlQpeiAXbNr1pi5yY+aGQBtIuufSxUtEP8t3a2hto33Va1DmtN9CjRm1Nj56P4I8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494358;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vaM7Jiil/0gHxhNsHHaOHPbsKm7lfwI72lLMQOb0go8=;
-	b=bXfoqaKMCXDXgGkXdScg7caojRFs1kHi8qQpO4y79kDvNfGGLsJ5rBFW4xDygtQEVP/t
-	 DRjkxAAucbW6FRpjPvSG7BSNIMHplrORTG4Eg0OFuZ7kRKxc+ecBtejDAanc0riow3f4G
-	 TpBhyHsL7tYKgmlHxLvm6rAVOROifLJWptq39UxDDoPybxkyLYQG7FPQ0sdRWLROUY3YH
-	 NBQ0YsaK4wD0/wpEbj54iWjtRl8W1/0MwdAnbaJVwpIESjxF1I+yogOs2q2oCgFZCNp2g
-	 G9fi+ZDqYfoj6BJT/ijDqU6aFHIiWT/oVlPclW2pAu9XIt++maELyPT6BauELitLrBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Zwc/+jXv";
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797494703;
+	b=lxU6gI5U2XFk5nMX50sOwkybrGI2xjnCD81HNuIfEIOvPmKP+1jFzAEfzH3qKWvUagoS
+	 gU3+aIrsJ14DOq4H0XGxIXuYi2QmcV2ZX52oGasViPiwfr7ivuv8F0FAGldbqTDj+lYuO
+	 yKOVussdjXX2zyJdtzB3LfM+57+LZEEIjrYa5RmOG0svT/xU87NwCaLj+x8GfGEaaqn9g
+	 ps3EDtow/XETLIkXexN58P8JaeJ3NHcTnGoZmWG9zCyHcEBGDbcof6kDqTKbUt5MuSTqv
+	 5lWfdMnLZLIau5wuYhQD6hremrNrNtqJUOtpUncFelP4LngRHjy/rJkVvBq1MTgcVIg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494703;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-CACHE:X-CID-P-RULE:
+	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
+	 X-UUID:Received:Received:Received:DKIM-Signature:Received:Received:
+	 From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-dg-rorf:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ld-processed:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=vbZi7tNuj8C1koqE1dURQOLm2jgpzPquNoAc3tYOEIw=;
+	b=szQLh9I02j16p6LamEKTGK2Vdv4r0RgschVjFvzKtIG2+hVTxQNilr3x1GG9xuCdvvpI
+	 5SN+2wNS9brUrUKxzM+LKKKG6n6IMt5GtyMT17yNu72Nnh8/6ca7TsOJHdDHaYd5vdLJt
+	 inBtsISxEroyQTnoNarONr3/rXIpOI0e37ZYzt3VRF+M6TuIUjc5pWylMNQvtcKzujzlN
+	 q/W+4Vl/Ah3frfvH3WDsuqF+WapdwstzPvuXA3OUBAAHCD1dg8Knv+gkQaoaJv+7qqveG
+	 9WjjtNNcCNVyzDSrUC866xYQKjiIzy6LZUSNCK2Tmu0t2DNmtW/BmC9HCygckvbk3uA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=enhxiJLI;
+	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=GBz2OfFJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1481F606A31D
-	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 07:59:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1481F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3D4606A31D;
+	Thu, 17 Dec 2026 08:05:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF3D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zwc/+jXv
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4eb1151b3easo297991f8f.3
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 23:59:17 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=enhxiJLI;
+	dkim=pass (1024-bit key, unprotected) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=GBz2OfFJ
+X-UUID: 8acd3058f9f011f1b9cf3d4034dccee2-20261217
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=vbZi7tNuj8C1koqE1dURQOLm2jgpzPquNoAc3tYOEIw=;
+	b=enhxiJLI53ngceJEMMg3aFQrg7ig6wWKPoDwNKtJHVvlUJkMFcz+YbkxuwirAfOIX3CLL6IgGYI2EsQzLPSSke16+18FCpoDhT/5s8gwZVx9KV8643Mhe6MG2NJCddUnrGyMmNGQzxp0yGjxzk1IS77z0T88mmyHN1+2tjXRwfo=;
+X-CID-CACHE: Type:Local,Time:202612171604+08,HitQuantity:1
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:9a525d6f-66aa-4271-b6ce-00c568c324ef,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:d36851b,CLOUDID:68df6fd4-0044-43bb-a2c6-bc47c0fbb17f,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
+	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
+	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
+	,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 8acd3058f9f011f1b9cf3d4034dccee2-20261217
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
+	(envelope-from <wen-zhi.huang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1572498282; Thu, 17 Dec 2026 16:04:54 +0800
+Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 17 Dec 2026 16:04:52 +0800
+Received: from SI4PR04CU002.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Thu, 17 Dec 2026 16:04:52 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Pn78Px3Gitce797AizB8QvXYp1Yo2zVAaaAYn4fTVD9GQd9hqPH0juzOo7+AquFjGw8Iyx2mMkPhwc78JtrxW52l19GiHQGEj4FMUHEsElc6drPi32qpWFAhe6JWwhWF2vEi92LoxgZJBpZQLHlLk0h/qdNaWvNQZ4XV6fJTEyobHPMgWQTEXrpZq5XdsPd+PlLZ+G7NbkuQHKx/SuT2/eTI+FSxzyT0vW8P5TO5yFY0VpP6K78mHV303+W2pO8twT81ZzC0u67kxB8jmSaNmC2D1qyiLnLbBICd27tKkQMXjBpSjte0yWvLKR1LHE/zl8tuQa2CTSv3Db9E7NHLSQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vbZi7tNuj8C1koqE1dURQOLm2jgpzPquNoAc3tYOEIw=;
+ b=xd1Mpw/2yXRhVHzmQJMGUJ5jw+q9snhNeDV/HUXYS6BS+bmWyaDvHSWFS1x9XFUJA6/CiajfC4Aynms393lVKF1fsTGIytoqBPBdUSH32BMqoe1VcsZDINAKmJiks09Q0V2fIGBkINWP792fMurG62FlTjmMLo6cnp5ZxTDQVsz4TFQNU8Vu8WNgRgehKdyVtkTUReOJlOYIpnG4+kHbSaK06nZ3xcptQaGbPg31MvcBHc8/2515NX0BfW0OopEhSQ87j39f5emJEG33YWAyg1RP8P/GzTsIEUkKtora5lCezw16pMN5eDya0ggt17BmuABesjpzGx/edxzh5nPJBw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797494356; x=1798099156; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vaM7Jiil/0gHxhNsHHaOHPbsKm7lfwI72lLMQOb0go8=;
-        b=Zwc/+jXvf72JZ6aT5JqkVi8cgRW/RLUd7U9yh6UNMEtqRUoPjbk/+XMMZGEUkkXzcJ
-         JBh6XnnJqgl2C+WI+f8ep5KFa4n3IA0PGY/eXGpqslHVp8nG1Wcb+IZ6yncWrG5gI3Eb
-         YBMjDXymnlf20fuVKlZGvQjwI1zl5e08Dw8RhIazuGQ7QTYeXOQTm2u1ovuPVY1ndg98
-         BiEQKDU9hOKfH47ppVMaktk+Jz2r0G3F1BD1Na7kJVkJ+P2+JjrDdMwrQuExdJLVw0yk
-         hkn7hHVYKP+IdOvuyvssm+OMfKX7eGgqr7bIlfH/FF2FuHCTD+1okVDiTEEQ2j3fFuaA
-         2WYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797494356; x=1798099156;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vaM7Jiil/0gHxhNsHHaOHPbsKm7lfwI72lLMQOb0go8=;
-        b=2rdDumVrBsYzaD4rwHZnyh873t72J7lcAX4m+J8nIoTHl7NccXDGk3rNnQh124jjkk
-         wFGWOuuYh2GWXkW/PnirLHbqmBNcoPF5Rh/bnsuaPJ7ifqeKyELIa5GaNjhEc5ElwqCw
-         eB21Lbj3Fie7zTyledOVBnYX4C1fbRCq62LceC+ILsXCfRd5M/waJL+sjb9keqqXfL/q
-         Oseyk9Xj/9Y3ieOZ+KXhhRm8Wdpllwgl7FKtA1g2Z3Ew3BMau7osdMoMfdlI8sVRb3zC
-         4QJS/VZZ9WXZBoU672a3Iaj1HLi7QY+Qf/u0DAjPiazWLYouICbI3zmZeP+KCGV9QOoZ
-         Feeg==
-X-Forwarded-Encrypted: i=1; AL+hErERirNvn7+MhZQTo4zKCznhPDv86IQsszjIFZLg9ADyJwykfJ8/maW5gcMiVxw9HgrON296RFOI/gc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPithyRLGf8ZiGpIRhCsI1iNzpM0CevxqIUAyqQ7s5fndi0VW9
-	x8W2c3xD5fv/gcFH0Y/lblCX0w3CGH2cKCe6oj+niK3yqRBEY1wjLbft
-X-Gm-Gg: AZFdTZfhoIPFs48sX5BIROT/QwK55jhIZDu7EzHbeEKAdgLH72V0F6pEQzJsxAfHwp4
-	1nmCzSLShV+oil8wEKiIE6+w1dNL50yTquG4jabPe9+7+iD2iBXEPD/KqwQ2dXmvb37Wfn/K3HA
-	tOiGNrmcjMyxWvtwYKS4ieUGVAz2GCdX3N8vFE01bmjTlm7Q/+PBCB7CS0GCDSnJJXNHXDREAC0
-	8r3mOqsWUUw6WElctSozffuitLh/OlXZjVXyqosunEpQRbh0bt/YAwKPwEtU6zdeasym05l16mG
-	YBZJhH7SpvdFnG5HVJjhVVZTWePxuaNCBS05hZFaMFN+dBFIDjI2WcccNz7cnrUF0CPRWghu6Vi
-	kAgzxO4Qz4HV1ZVS7y7DqEWr854NjT6HozHMzMnuQkKYtjxqm8kTi4SO5YHWxA6D5pDJkQkRUic
-	oa4VVcgoZIflVsu0SwvqepSt3r/qero0vKJJhSAmOxwKhq5r53fkhYXn69/7UH20ss7nO3TDPfy
-	ol75S1zhT+OzuHqEByuqvEjh5odZxIadfVlczm5y1UmZbppIG2EYmMfl+Edidfn5kDnJ3EyN42+
-	8+xVtrPm8615lWGhX34ADYaHKRiKQPOEzNlYIKViPXTWqXuMD3O6VqrQBn+qnKk=
-X-Received: by 2002:a5d:5d86:0:b0:4a8:647c:f963 with SMTP id ffacd0b85a97d-4ec1efbf6e7mr1995918f8f.51.1797494356048;
-        Wed, 16 Dec 2026 23:59:16 -0800 (PST)
-Received: from shan-YTG-XXX.. ([64.118.158.203])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ab0csm11590756f8f.7.2026.12.16.23.59.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:59:15 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: tglx@kernel.org
-Cc: tsbogend@alpha.franken.de,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	radu@rendec.net,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	paulburton@kernel.org,
-	paul@crapouillou.net,
-	maz@kernel.org,
-	linux-mips@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v5] irqchip/ingenic-tcu: Use direct MMIO access in IRQ path
-Date: Thu, 17 Dec 2026 15:59:09 +0800
-Message-ID: <20261217075909.392373-1-shanshanzhang711@gmail.com>
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vbZi7tNuj8C1koqE1dURQOLm2jgpzPquNoAc3tYOEIw=;
+ b=GBz2OfFJXGIgdi/8LL2Bum/1nTBn645YSvaiGQpdqpfISPYwYW0ViMQpm12Y2wvO3JLbx57Nuy+ofhok60CKgPZ3SzkK0+TypOsi2XcAJ8yK8pSTpHwuApIW9KgQRR7g7xXG2iOgIWMcKsL46rqjaPyYBpWFypkOEX5ijvQg9A8=
+Received: from JH0PR03MB7807.apcprd03.prod.outlook.com (2603:1096:990:3b::5)
+ by TYNPR03MB10227.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 08:04:48 +0000
+Received: from JH0PR03MB7807.apcprd03.prod.outlook.com
+ ([fe80::6a18:f36d:b1d2:7ea7]) by JH0PR03MB7807.apcprd03.prod.outlook.com
+ ([fe80::6a18:f36d:b1d2:7ea7%6]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 08:04:48 +0000
+From: =?utf-8?B?V2VuLVpoaSBIdWFuZyAo6buD5paH5b+XKQ==?=
+	<Wen-Zhi.Huang@mediatek.com>
+To: "jackbb_wu@compal.com" <jackbb_wu@compal.com>, Loic Poulain
+	<loic.poulain@oss.qualcomm.com>, Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	=?utf-8?B?U2hpLXdlaSBZZWggKOiRieWjq+e3ryk=?= <Shi-wei.Yeh@mediatek.com>,
+	=?utf-8?B?TWluYW5vIFRzZW5nICjmm77lmInptLsp?= <Minano.Tseng@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Robert Yu <robert_yu@compal.com>, Jeff Chang <Jeff_Chang@compal.com>, "Eric
+ Dumazet" <edumazet@kernel.org>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: RE: [PATCH net-next v15 1/6] net: wwan: t9xx: Add PCIe core
+Thread-Topic: [PATCH net-next v15 1/6] net: wwan: t9xx: Add PCIe core
+Thread-Index: AQHdjf1Ia1BZ4fRWiUC01/8LvH3MxA==
+Date: Thu, 17 Dec 2026 08:04:48 +0000
+Message-ID: <JH0PR03MB780710484EDC7FF2C7DDFB59DA5D2@JH0PR03MB7807.apcprd03.prod.outlook.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+ <20261209-t9xx_driver_v1-v15-1-14d1ca382e75@compal.com>
+In-Reply-To: <20261209-t9xx_driver_v1-v15-1-14d1ca382e75@compal.com>
+Accept-Language: en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-dg-rorf: true
+x-ms-traffictypediagnostic: JH0PR03MB7807:EE_|TYNPR03MB10227:EE_
+x-ms-publictraffictype: Email
+client-request-id: 5f52fa89-2917-4a69-b447-cdef52a0dd0b
+request-id: 287e3765-b469-473b-b02c-08df5c146b81
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|7416014|376014|4143699003|11063799006|6133799003|261021121427099003|921020|18002099003|22082099003|56012099006|261102123227099003|10067099003;
+x-microsoft-antispam-message-info: eQ+HHH0XyCANM55Lr3hwBTh7GBkQtX02TSe1LRBPQ/NcK6gsx7GJxFT5pGWBNLNtB0UHCpwxBTw6DO6zbzkvhvqyWmiMnl6GhFb1aAC/3l8XGEBib8Q5qisP4aVFX09iCCuIkzIp+5skox1ebHY9/WmDdRHq4vy0OLuxZdVPR9jawB6mTbXa3gDxaxIOSIS8MQBRcE5L2SIQL9Wc74BuI4Sdm/9dbi31smKBOigGWpIQBFoCVu1VpGJkExwH1Hu/v4b07+thK5+vptF74heyglD5qB37KS1M/O60//mYsuQI/5wTmowdRg4w4x8Q7YVWh8FQFbVYH/1bc9Z3HhysspTjy5uJGmJBfrSrTFyDKXwg4qg10BQplV2iqftLpvyeeQ6kKSIKiitVh7DfeemOLy6dr7Q0sytTAADipSqm0Tu66wl2VADNdsTKEApte7aCGJuqqLnglkzJQVv/Vyy414pIp8Gj1Wa2abQId3LRoICDL5McTh5k47mRWFYhd9dampJvncgcdC2LYJO/vaQT0ogs6H/CdKp0GQU8hPeT1b8uKWCTSFkJ0/sE0/Ysph1xjq4dkzfKKMIf7/ymjpbFJhbu4ix7uofk9lccppTBjg2osWem1aU9jFZFsrlfHRmQZ+NQf9o/hWjD/lcBCXwjQnQUNYsi/JCW6GMuwxkUWPnFe+BPLZt741CRVK19S+U+ZaWrxJbHRmoRjZy73VNWgw==
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(6133799003)(261021121427099003)(921020)(18002099003)(22082099003)(56012099006)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?UlpUNXVXODEzVnk1bGx1ZnlMaVpkek1pOW9NK0ZsRzhDYTB5d3FKeDVtS1g5?=
+ =?utf-8?B?ZHRmS0I5cTcrTkNVV2FUbnN1OFNqaWwrQnZOSkdZdTZ5eDRjVWRsZ0E0cUI5?=
+ =?utf-8?B?TCs1ejRtVVVEeVZBVEpJQldIWmlPUWM4V25uK0pIYk05QlcxVlhlV040UFhj?=
+ =?utf-8?B?TDNuWVprWGlvOCtub2hYdlh5NzlQamZ5WnY3MVRWZXdqbkE4OVpEWERqMjNO?=
+ =?utf-8?B?YWY0MlVmVENiYU9lZkVBTTdGU0tIZERFU3BYN1VIVHp3V09oTThQYkhJQmFB?=
+ =?utf-8?B?ZWxjSHJSbTFJbnJPUlJidGJnSC9nRFFseitlWWdYV0NnOFhHSGFueWNpU0Q4?=
+ =?utf-8?B?cGdJWHRQNEd0RUtFRnZqNEV3RDJqTnZQQ1dUa3pXNUxJTTZiWTR6QXJuN0NZ?=
+ =?utf-8?B?OVR4Yjhub0JCeGRCV2poRXdLZG5PV3lLempVaS9aYkNHNGY3Nm1jaGJEMXZm?=
+ =?utf-8?B?NmRaelpvc2lEVHZUZGU0NTdpdVF4U0taTHMvR0QvMXRySTBFOXd1ZlZ6UmVM?=
+ =?utf-8?B?cEJDenVWRG9IbXpUZjI4V2lzTzZrUUxMYmRITnRFdFZjOTJHYUtDMkRjakFO?=
+ =?utf-8?B?YVFhWEpqTXJZcFJRRHBuM0JiZjZ3ZW9YN1o3RGZ1WklQd1lUaFFYYkh4ZFJ2?=
+ =?utf-8?B?TUp3Z0dpeHVuRDVQQVZtajRraHBib0tkZE1jdTBxTldpZVk4eXU4b3pWa3NC?=
+ =?utf-8?B?OWg4eUtXVnVBaEpoMTJqY00zZTFPaTdGb3pscG5ibUh4cURKWFQyb2k0bDlC?=
+ =?utf-8?B?aG91QnVONmJ5YUN0RmhZMHJBdXcrMVJYS2hoKzVzRTJyY1BPV3o5bHowZGl2?=
+ =?utf-8?B?Z1ZucVNKTXdKZDlYOW02UXhnTGpoZ0VWbEZyZ0dBb0MwcHNYcjVaQTB5dTEy?=
+ =?utf-8?B?dnJZVnh6Ujl2RXltMWRmWGFUNktTdFBjYnhYNkxuczlFcTRDd1JGSHlLeFhF?=
+ =?utf-8?B?ZmpCeGJJenc3QWo1eWlRT2VsUzVHemRsbGx1UmpEVHFQY1QzaFh1dkRMTUFN?=
+ =?utf-8?B?czNObFF3YWVEclI0T3FZV2ZMRUZUTWNMTUxnbWlnQ092Y0U1dEFkWW1oZlMx?=
+ =?utf-8?B?YWhHVUNUaHJPSmNpOHlCVmdybXRYTTJzMVJTS3FSNXhWK3FRenFENHJtTDEr?=
+ =?utf-8?B?RUZWK0VMYnZURDlrUE9RR3ZrUmRKdWg3a00xb0x4QUxFV2R1cjViN01QZGtq?=
+ =?utf-8?B?eG5ZbjIxNFRrb0t1NnpvQmNDQU5jRVdWV0NBejdjTFFLVzBnVVBYOW96RUpm?=
+ =?utf-8?B?TmdQN1IxMVE0eGs0ZnBuZkFaVjgxbUlQS2M4a2J2cVYwbUFJVlFIMlg2OUZT?=
+ =?utf-8?B?T0YwSXhxU3MzdjRYOElnUWpOSVdqRnowMEJZdUpRMWplR2RZL241STRzd0tH?=
+ =?utf-8?B?Y01aMDdyQkNjbnpTUUZ1OGVseDFuYzJ2cG9XRGtNL0t3RXdwZkpLU0pjNDV5?=
+ =?utf-8?B?TUpHQjVkaVpNYzZWbDJIeDVEalJCSW9aRmZYQUcxSm5KZzdJSUVwd3lhS1g3?=
+ =?utf-8?B?S3hDaTg1QzJMb3NZRFpDUk1sWnNYMjVBZUZTcHRhNEE3MVZWcy8zb0UzSVpZ?=
+ =?utf-8?B?U0pFT1ZXR0dienNYWWpmSXpVYTVCVVVOTWZyT3RKS2ZYdUlZbWVDVDhaOHlR?=
+ =?utf-8?B?R3hYRURIWEpiRHErOWNBYzEzT0tqZFVCYWRPYklXUi9HWDBQRnByY0dNMWox?=
+ =?utf-8?B?WkphKzg0aGhpSVIxVlkwc2ljNSs1TVowd1ZPV0dXVE44UkFMKzN0K3Y5dXg0?=
+ =?utf-8?B?TUdVbFhsQmtidzFpSUZ2VUlITnl1ZUFjZHkrUWtEeFE0R29rbGFEQmFqallO?=
+ =?utf-8?B?ZkYxczRxZkF4cUc1MWhldUNCUkdpV3UzeGU4ZGs4Y2FQTG9PSUxMQVdqZ2pt?=
+ =?utf-8?B?bTIwM3hVNmkrSjRZaTFsb3JmWHdlcDlVa0s3bXJDVWxndEVGL3pLK1cwUUM5?=
+ =?utf-8?B?RGZackljZXdlOU5JRmdzYzVOMWJOc1U0bGJ3bDljM2pEOWlqQ3l4ckI1N1Bs?=
+ =?utf-8?B?V3A4RlNkYjZqUVRjZ1N3STdGWEFxSG1UWWJkTHowT1prNk8yaTZqaVJFUmlJ?=
+ =?utf-8?B?cmlxM2k4ajJaSVdqOVZ0SHpyM3hQb1FZWGJkcXZZMlNMa0RqSDBRMU0vVXlv?=
+ =?utf-8?B?bDBSRXA2cUJsSUN4TVc1UG80OEYwd3Y4ZFArcFVldDBVSHp2QVNxNXNVV3d0?=
+ =?utf-8?B?WWI3WkI5eG1HdElFMlViU0tjcDJkYVAraDFjcnVpRnJ5M3FiTlZaZk1LWGxj?=
+ =?utf-8?B?TUF2V1A1cnVMeGFkUndKSlB5dlNmb0lpK0xBcFVmWUZiNTJ3UnhBem5BSHBZ?=
+ =?utf-8?B?OFpzS3BuQStNN21DVWhiaVBmeWdUR3VVQXdTMGgveDJNVkNDT0FjUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -107,222 +199,28 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: fWhYpRCl255p1l/YQSXdRTpU4MMMnZcm/GL25bWLNAz144H7UFqa1AgyphCOE8uA2M8fl10ji2xZG/ZpREeSGRwNzNtTxTxt6hq8mx+p6V6m08jRhkDZtiOT5EqUifKOT19wWSd3IiUVaowiM/ckzSIJpPHyOeZJ7ueSah06l6pxU7qRicipAC8b/jb9MK6rk1qQR1uMTYuggNtAQ6+eLuYQrDKiFOkZGVuaZNruDc85dwdhnT8LfPXbykXxsQUGGl2vtJplre8y7ESdWPWLYec+egNi3pwFjfSeNqAu+bFaY6S9q25IuR+4QmmqfrNJQvJimSh5EMU1+0M779s6pA==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: JH0PR03MB7807.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 287e3765-b469-473b-b02c-08df5c146b81
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 08:04:48.2181
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: QzWs1cH8bFg0XqegNDxmFf0pPQx8rjlPMBk+Nwk8pMxdU0Sh7xF+7cNQE9TBtIzDsJ4u2jorzu8sRqXqOXkWIdR6MUr5Gf0vmTNDy3ThBVQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR03MB10227
 
-The TCU irq_chip callbacks call regmap_write() with gc->lock held.
-This nests the spinlock_t of the syscon regmap inside a raw spinlock,
-which violates the rules checked by CONFIG_PROVE_RAW_LOCK_NESTING.
-
-The cascade handler only reads the interrupt flags and mask. The
-callbacks set or clear individual bits by writing to separate set
-and clear registers. None of these accesses needs a read-modify-write
-on a register shared with other TCU drivers.
-
-Use the generic irqchip MMIO helpers for these accesses and leave
-the shared regmap to the other TCU drivers. The mask callback now
-does the same as irq_gc_mask_disable_reg(), so use it directly.
-
-I found this by static analysis and have no runtime trace.
-
-Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
-Hi Thomas and Sebastian,
-
-Sorry for the delay. I missed the guard_chained_irq() conversion
-when I prepared v4. Thanks for pointing this out.
-
-Changes in v5:
-- Rebase on tip irq/drivers and keep guard_chained_irq().
-- Move the declaration of base below that of tcu.
-- Explain the lock nesting and how I found it.
-
-Changes in v4:
-- Use irq_gc_mask_disable_reg(), drop the MFD_SYSCON selection and
-  update the TCU documentation.
-- Clarify the cascade handler's locking context.
-
-Changes in v3:
-- Correct the subject prefix and capitalization.
-
-Changes in v2:
-- Access the IRQ registers directly instead of publishing another
-  regmap for the shared TCU node.
-
-Previous version:
-https://lore.kernel.org/all/20261211020457.496198-1-shanshanzhang711@gmail.com/
-
- Documentation/arch/mips/ingenic-tcu.rst |  6 ++-
- drivers/irqchip/Kconfig                 |  1 -
- drivers/irqchip/irq-ingenic-tcu.c       | 54 +++++++++----------------
- 3 files changed, 23 insertions(+), 38 deletions(-)
-
-diff --git a/Documentation/arch/mips/ingenic-tcu.rst b/Documentation/arch/mips/ingenic-tcu.rst
-index 2ce4cb1314dc..22fe0663290f 100644
---- a/Documentation/arch/mips/ingenic-tcu.rst
-+++ b/Documentation/arch/mips/ingenic-tcu.rst
-@@ -64,8 +64,10 @@ watchdog     drivers/watchdog/jz4740_wdt.c
- ===========  =====
- 
- Because various functionalities of the TCU that belong to different drivers
--and frameworks can be controlled from the same registers, all of these
--drivers access their registers through the same regmap.
-+and frameworks can be controlled from the same registers, most of these
-+drivers access their registers through the same regmap. The interrupt
-+controller maps the registers directly to avoid taking the regmap lock
-+while holding the generic IRQ chip's raw spinlock.
- 
- For more information regarding the devicetree bindings of the TCU drivers,
- have a look at Documentation/devicetree/bindings/timer/ingenic,tcu.yaml.
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index 639c4c26d194..e798815fd56b 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -433,7 +433,6 @@ config INGENIC_TCU_IRQ
- 	bool "Ingenic JZ47xx TCU interrupt controller"
- 	default MACH_INGENIC
- 	depends on MIPS || COMPILE_TEST
--	select MFD_SYSCON
- 	select GENERIC_IRQ_CHIP
- 	help
- 	  Support for interrupts in the Timer/Counter Unit (TCU) of the Ingenic
-diff --git a/drivers/irqchip/irq-ingenic-tcu.c b/drivers/irqchip/irq-ingenic-tcu.c
-index 0cd0c74e2fc2..4a0db2cf2823 100644
---- a/drivers/irqchip/irq-ingenic-tcu.c
-+++ b/drivers/irqchip/irq-ingenic-tcu.c
-@@ -9,12 +9,10 @@
- #include <linux/irqchip.h>
- #include <linux/irqchip/chained_irq.h>
- #include <linux/mfd/ingenic-tcu.h>
--#include <linux/mfd/syscon.h>
-+#include <linux/of_address.h>
- #include <linux/of_irq.h>
--#include <linux/regmap.h>
- 
- struct ingenic_tcu {
--	struct regmap *map;
- 	struct clk *clk;
- 	struct irq_domain *domain;
- 	unsigned int nb_parent_irqs;
-@@ -26,13 +24,12 @@ static void ingenic_tcu_intc_cascade(struct irq_desc *desc)
- 	struct irq_chip *irq_chip = irq_data_get_irq_chip(&desc->irq_data);
- 	struct irq_domain *domain = irq_desc_get_handler_data(desc);
- 	struct irq_chip_generic *gc = irq_get_domain_generic_chip(domain, 0);
--	struct regmap *map = gc->private;
--	uint32_t irq_reg, irq_mask;
-+	u32 irq_reg, irq_mask;
- 	unsigned long bits;
- 	unsigned int i;
- 
--	regmap_read(map, TCU_REG_TFR, &irq_reg);
--	regmap_read(map, TCU_REG_TMR, &irq_mask);
-+	irq_reg = irq_reg_readl(gc, TCU_REG_TFR);
-+	irq_mask = irq_reg_readl(gc, TCU_REG_TMR);
- 
- 	guard_chained_irq(irq_chip, desc);
- 
-@@ -47,37 +44,23 @@ static void ingenic_tcu_gc_unmask_enable_reg(struct irq_data *d)
- {
- 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
- 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
--	struct regmap *map = gc->private;
- 	u32 mask = d->mask;
- 
- 	guard(raw_spinlock)(&gc->lock);
--	regmap_write(map, ct->regs.ack, mask);
--	regmap_write(map, ct->regs.enable, mask);
-+	irq_reg_writel(gc, mask, ct->regs.ack);
-+	irq_reg_writel(gc, mask, ct->regs.enable);
- 	*ct->mask_cache |= mask;
- }
- 
--static void ingenic_tcu_gc_mask_disable_reg(struct irq_data *d)
--{
--	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
--	struct irq_chip_type *ct = irq_data_get_chip_type(d);
--	struct regmap *map = gc->private;
--	u32 mask = d->mask;
--
--	guard(raw_spinlock)(&gc->lock);
--	regmap_write(map, ct->regs.disable, mask);
--	*ct->mask_cache &= ~mask;
--}
--
- static void ingenic_tcu_gc_mask_disable_reg_and_ack(struct irq_data *d)
- {
- 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
- 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
--	struct regmap *map = gc->private;
- 	u32 mask = d->mask;
- 
- 	guard(raw_spinlock)(&gc->lock);
--	regmap_write(map, ct->regs.ack, mask);
--	regmap_write(map, ct->regs.disable, mask);
-+	irq_reg_writel(gc, mask, ct->regs.ack);
-+	irq_reg_writel(gc, mask, ct->regs.disable);
- }
- 
- static int __init ingenic_tcu_irq_init(struct device_node *np,
-@@ -86,19 +69,19 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	struct irq_chip_generic *gc;
- 	struct irq_chip_type *ct;
- 	struct ingenic_tcu *tcu;
--	struct regmap *map;
-+	void __iomem *base;
- 	unsigned int i;
- 	int ret, irqs;
- 
--	map = device_node_to_regmap(np);
--	if (IS_ERR(map))
--		return PTR_ERR(map);
-+	base = of_iomap(np, 0);
-+	if (!base)
-+		return -ENOMEM;
- 
- 	tcu = kzalloc_obj(*tcu);
--	if (!tcu)
-+	if (!tcu) {
-+		iounmap(base);
- 		return -ENOMEM;
--
--	tcu->map = map;
-+	}
- 
- 	irqs = of_property_count_elems_of_size(np, "interrupts", sizeof(u32));
- 	if (irqs < 0 || irqs > ARRAY_SIZE(tcu->parent_irqs)) {
-@@ -127,19 +110,19 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	gc = irq_get_domain_generic_chip(tcu->domain, 0);
- 	ct = gc->chip_types;
- 
-+	gc->reg_base = base;
- 	gc->wake_enabled = IRQ_MSK(32);
--	gc->private = tcu->map;
- 
- 	ct->regs.disable = TCU_REG_TMSR;
- 	ct->regs.enable = TCU_REG_TMCR;
- 	ct->regs.ack = TCU_REG_TFCR;
- 	ct->chip.irq_unmask = ingenic_tcu_gc_unmask_enable_reg;
--	ct->chip.irq_mask = ingenic_tcu_gc_mask_disable_reg;
-+	ct->chip.irq_mask = irq_gc_mask_disable_reg;
- 	ct->chip.irq_mask_ack = ingenic_tcu_gc_mask_disable_reg_and_ack;
- 	ct->chip.flags = IRQCHIP_MASK_ON_SUSPEND | IRQCHIP_SKIP_SET_WAKE;
- 
- 	/* Mask all IRQs by default */
--	regmap_write(tcu->map, TCU_REG_TMSR, IRQ_MSK(32));
-+	irq_reg_writel(gc, IRQ_MSK(32), TCU_REG_TMSR);
- 
- 	/*
- 	 * On JZ4740, timer 0 and timer 1 have their own interrupt line;
-@@ -172,6 +155,7 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	irq_domain_remove(tcu->domain);
- err_free_tcu:
- 	kfree(tcu);
-+	iounmap(base);
- 	return ret;
- }
- IRQCHIP_DECLARE(jz4740_tcu_irq, "ingenic,jz4740-tcu", ingenic_tcu_irq_init);
-
-base-commit: 50116671ec4397e3d1cc6b90599b32afc8c2de33
--- 
-2.43.0
-
+T24gV2VkLCBEZWMgOSwgMjAyNiBhdCA1OjI1IFBNIEphY2sgV3UgdmlhIEI0IFJlbGF5DQo8ZGV2
+bnVsbCtqYWNrYmJfd3UuY29tcGFsLmNvbUBrZXJuZWwub3JnPiB3cm90ZToNCg0KT3ZlcmFsbCB0
+aGlzIGxvb2tzIGdvb2QgdG8gbWUuIEp1c3Qgb25lIHF1ZXN0aW9uIGZvciBteSBvd24NCnVuZGVy
+c3RhbmRpbmcsIG5vIGNoYW5nZSBuZWVkZWQuDQoNCj4gKwlyZXQgPSBtdGtfcGNpX3JlcXVlc3Rf
+aXJxKG1kZXYpOw0KPiArCWlmIChyZXQpDQo+ICsJCWdvdG8gZnJlZV9taGNjaWY7DQo+ICsNCj4g
+KwlpZiAoIW10a19wY2lfbGlua19jaGVjayhtZGV2KSkgew0KPiArCQlyZXQgPSAtRU5PTElOSzsN
+Cj4gKwkJZ290byBmcmVlX2lycTsNCj4gKwl9DQo+ICsNCj4gKwlwY2lfc2V0X21hc3RlcihwZGV2
+KTsNCg0KSSB0YWtlIGl0IHRoZSBsaW5rIGNoZWNrIGlzIHBsYWNlZCBoZXJlLCByYXRoZXIgdGhh
+biBiZWZvcmUgdGhlIGZpcnN0DQpNTUlPIGFjY2Vzcywgc28gdGhhdCBpdCBjb25maXJtcyB0aGUg
+ZGV2aWNlIHN1cnZpdmVkIHRoZSB3aG9sZSBpbml0DQpzZXF1ZW5jZSAodGhlIHBvc3RlZCBNTUlP
+IHdyaXRlcyBhYm92ZSBjYW4ndCByZXBvcnQgYSBsb3N0IGxpbmspIGJlZm9yZQ0KYnVzIG1hc3Rl
+cmluZyBhbmQgaW50ZXJydXB0cyBhcmUgZW5hYmxlZC4gTWFrZXMgc2Vuc2UgdG8gbWUuDQoNClJl
+dmlld2VkLWJ5OiBXZW56aGkgSHVhbmcgPHdlbi16aGkuaHVhbmdAbWVkaWF0ZWsuY29tPg0K
