@@ -1,155 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.108
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797542695;
-	b=oGiDLs+C39eLkK0gXk9hUXm9x9CoPmFivauHorituoC2cKIRJ1ljzUc71hIZBFtPUjvF
-	 mYzm1Xw575ehwp4kw0kToda8nBxBZQUlt+AN0f1iOaUpdaX30DXCEoynTzaFDKkd5ewkj
-	 F7FQ49qDcRu7Highy4HI/qO2Tbzj0OdssNb2nYZpHmExBE9mH7kT2qqh03j2ysaESgMnV
-	 HqjIlixLTdIS7FyvLG/EZSAE9ZwCbo5Jmgl2RWvGIuc4BOvHs+Gt7XUPo448/121uOzf2
-	 D4hra/apwwCnM+32vnybSXm41UA/jGHk3lw7cb8TVSHOBevx/IGjX4cI9yna7R8nOuQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542695;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 dlp-product:dlp-version:dlp-reaction:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1+b8PUsMX4l0PKPH3DCD/UtghrSdqPWvCP+In8sl5L8=;
-	b=tvB8UxX6WsCpwrc4RiQovrwIBg7KTNbQMmSLqby6pDjWDkxkinzh/omHDgOgiBtaXYRI
-	 39UCZfhAc5BpDfSg96/A81+jAadsgB8IAgteJ+IpqVrZ/fWTSCwc9lGQFCdUoJ+TEXMKl
-	 WBXyVmQ+pdYQF47Fp6zRxCHriyslNphGOYpIS4/podiUEIPvvPDJlToDWXj/AmK1lWi96
-	 KX5BBFd8E3uAle1eGoLR/CUU4yKH5Ly5YK/WnoySndy3ESXawBmM8U6HUTZAaSTDhiGeY
-	 y0vD661ZIKfyTlXilLZrzhlNWgFvfNsA4a6dM/FMpILDspVUT3lMuh3Bo6dciR53LCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rambus.com;
-	spf=fail smtp.mailfrom=rambus.com;
-	dkim=pass header.d=rambus.com header.i=@rambus.com header.a=rsa-sha256 header.s=selector1 header.b=CU3HHlnX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.108
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11020108.outbound.protection.outlook.com [40.93.198.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797543644;
+	b=y9WzL8z6BUUemS4rteSxgin1pDGwuvQsCHV/Zafl6mCSKI1qHoNuzY0pcQtkb3/DrxIj
+	 fBmWaDNeU8IIYvZ+ViOglLZs1nVguOtf0ERszcibC6XGfSf7qBFqMKPJhu6gt9h4Hq4h7
+	 doWLFfyz5FEnu7cCXTe/9MFpgNcksCxSI8Nna64jAm2yYduLBmpTnVkDs86rDkd0woCzp
+	 rbp+Q5j4JAZRsgNVHmC90wD+GgxaoVj4vo8t3tccAtkatnlI5vk3mQTNW9hT5eX0OLGJg
+	 D9uFqRjTXijSMiU/HY2jI4o1KwUsqCBJLeVr31d4lAoN77ZFYRLhcGMHqXwzin4ymmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543644;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vgwpg5N3QamJC2TZ6xHvO/8VbvzRnOQADQsiPNz0wdg=;
+	b=NFubyCWcsEUVEASLhENgCspNH6yw2OD91hjhySVlE/T1qyyS6wi55tCeVQsZDbv/5ypJ
+	 oL81GdWhlQUNOi+3LIXULCR2Ph82hqche+e9pNBpwwoXI+wQAiOCwQqjg/+gujAwfj26y
+	 Pv7JVZ+M7xLHN9015PpqLaKn1gzCBABv/0a/ZPcmzr5c/QodVYMzjxlgImZsaCJnixBNS
+	 sPsW0G6qWC7uu7WlBcOqZFfjxNG279JHjRPcQAOa3eqjtx9ga3dDmc9rNCDoy5rS7HIQU
+	 T2zHsLCW4K6DsRhw2UGDo+/ko/G4xuB8s35iuIEHe0YKvNPP+Uh+sdzTia0794D+bzg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ostpD6QR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415B6606A337;
-	Thu, 17 Dec 2026 21:24:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 415B6606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rambus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=rambus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCBA606A31D;
+	Thu, 17 Dec 2026 21:40:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rambus.com header.i=@rambus.com header.a=rsa-sha256 header.s=selector1 header.b=CU3HHlnX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aaJVWOlIib6kC1W+ra8AozLCB50nIVG1w13wSKa2FEeQfs453Fvs6oTn1ChI851GJnEoNq7LqA48fjBQ7f9XEwd2Q9IC2ZNtgvO/7+cI2nvgV9fRlgK7dl38MPa0+S3BG+cUMDIMnHBR/zPaDN7+BqF2Ubv77oDzNLItw553ZMaYRA0YnanwWVrKOMuRBEnoTsU1ipYzhmnYeTchfeUF3l19spMnhMsAo1wuNE22XsIvLpC/OohzpvQY8Iq2KnqBF9LdRsTw3MPho4t9xahRkP/KMhjjx16UxT347eFaQWLx6Dxm8ARpbJaxNrD8yhmHTDz6Igc59OKMjHj+jWFjng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1+b8PUsMX4l0PKPH3DCD/UtghrSdqPWvCP+In8sl5L8=;
- b=b/2aVoIq2yAhPrd3Al6Akawd+byUgcdwaRevmUrc93ky4HovHOMg/wdLodqmLJlrIG4AdF1Px2BEYTtaFXGw9tcfKrCY1oA9s/qnOymuONxdBew9/S5oT7aah4j4I3zb1fy75cw2nfeF1EoGg/mzyP5CmoEMYO/7mbCqCqL/O1EH7rnKcc4L7YS75eyDd5Rks/wLb35mZ1STWVIzn0DS8bBvQLCetncapyEAlsgiHmLbuFyEYhPGl1v9hwqP7djnBKanU3/qiZcaoRUWFeVZeaTbTF7BNJOc105E1lwltvDQLrlCSFjDpyUj5f7vTk0RIscgSSfea9YHqlfRy8QFGQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=rambus.com; dmarc=pass action=none header.from=rambus.com;
- dkim=pass header.d=rambus.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambus.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1+b8PUsMX4l0PKPH3DCD/UtghrSdqPWvCP+In8sl5L8=;
- b=CU3HHlnXIMvcKiJxPqM28KIbfNjW6PWe2NnfjtSamrA56xufEMlG8wcMNpO/VmQzHQ0AmfSKyiis9w8SWCgBpNMmFEVZyDjoIhOZc+ZW19yQCNuRi4/3jAwG6mUbxM/NxyICEWj7Id+oA7oNTw+D381tA4+Y4JJna4YjVWaSs2nDnKP1WeSXsKdJu0Or5Z3YJqk/F2oPUMr8Zp33j1hw3Q6VEJStR7e21bX0F+R4E5OOdmyGDeCxkBKj5I+toJQ6XT2d3f+HDwpRdQnzRkz5xnBE2d6W5DIp0ZeIXXH4XmBZnj4M31KCqeUFV/dso6eysGdMnPd3fFz2pCyBkwQYdw==
-Received: from CO6PR04MB8347.namprd04.prod.outlook.com (2603:10b6:303:136::22)
- by CH9PR04MB10094.namprd04.prod.outlook.com (2603:10b6:610:345::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 21:24:50 +0000
-Received: from CO6PR04MB8347.namprd04.prod.outlook.com
- ([fe80::b435:8025:e6cc:5233]) by CO6PR04MB8347.namprd04.prod.outlook.com
- ([fe80::b435:8025:e6cc:5233%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 21:24:50 +0000
-From: "Ousherovitch, Alex" <aousherovitch@rambus.com>
-To: Eric Biggers <ebiggers@kernel.org>
-CC: "Krishnamoorthy, Saravanakrishnan" <skrishnamoorthy@rambus.com>,
-	"Wittenauer, Joel" <Joel.Wittenauer@cryptography.com>, "Nguyen, Thi"
-	<thin@rambus.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S.
- Miller" <davem@davemloft.net>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jonathan
- Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	<rdunlap@infradead.org>, "linux-crypto@vger.kernel.org"
-	<linux-crypto@vger.kernel.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>
-Subject: RE: [PATCH v10 0/5] crypto: cmh - add Rambus CryptoManager Hub core
- driver and AES
-Thread-Topic: [PATCH v10 0/5] crypto: cmh - add Rambus CryptoManager Hub core
- driver and AES
-Thread-Index: AQHdgePxFnj54r095EGt/Z0e4bZEm7daLGEAgARIkFA=
-Date: Thu, 17 Dec 2026 21:24:50 +0000
-Message-ID:
- <CO6PR04MB83470DD7BC01B15711EDBEE2D75D2@CO6PR04MB8347.namprd04.prod.outlook.com>
-References: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
- <20261213002248.GC114276@quark>
-In-Reply-To: <20261213002248.GC114276@quark>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-dlp-product: dlpe-windows
-dlp-version: 11.14.1.396
-dlp-reaction: no-action
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=rambus.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO6PR04MB8347:EE_|CH9PR04MB10094:EE_
-x-ms-office365-filtering-correlation-id: 3664512a-23c6-4371-12a7-08df5c842f00
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|376014|56012099006|4143699003|11063799006|6133799003|38070700021|18002099003|22082099003|261021121427099003|261102123227099003|261021123027099003|261022075727099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|10067099003;
-x-microsoft-antispam-message-info:
- /e5T5HUKNwWC+2piDBwrOGw9MjHimrfs+QyPVMJ7/UoCH+aIhOzczexh1JF/mdqh9e6dpX3QdGdZakZdmjB3H+JJeQhxQbeui6bEjudqmkPMa/3fgomwuxhUkHyqpnUc0rzRPwIV4t70Nn6wEExPkowXqYafef111ytZlR03DsL+D1dzQl21VbtERzmo64yzJ65tMoMbOLTDfGjPDh64/jECrNjY2xA2tjI8mMa9GCnjkEq0BDbRkt7PXbQuQI/O/QY3f0ZtX8/RpU/ro+zSslEF7x4aBCCLlLT24MUgsOW+3N8E6IFfSSUZXOhF3SAUgsphTJZiJXD6oFrRG+PZnnv7GEcXP8HnDr+h6xlsqdTn2mdyQnwsxU8xTmkXZqItP5JoWHzOVTQScgodnz7OkGPdhVPmssDXDLsNSisAWARwyRqKEuat3ANkDjmu2AMy5mLDPb6kPV23aVnneD1aa28ODfhx6ff1PH4FA9V/+CFgvNF13RDDPM/sPJOa2bg0lfNWqfm5pL1TWXEO0iQ4IXdmBkinWxY0q9UirEv7jv1gIKh0PyBm4cN/hZhdbfeAmSLTbK9saY57LgeaEhKVa7pHmi2jMpxQAMgrNHzZJjoIydehrJGUv882W5KsVZWk3Wqo144uhAQvkz7wxWKi9GvJlSMgBtl3ZZsEXoHzXBhxoF4S2nNoJ9cxNFP52awyCb++3lKL90BSbVFmRIXvYbbDxEjsHRxWIocVnP9GNhE=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO6PR04MB8347.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(38070700021)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?IujrTCgai0TP8WgmcDc5qTFQoTs2/zI5u2avZCgf+rLaON0xrsXEG3bz0xgt?=
- =?us-ascii?Q?wBKH6jp1hOJsmzAwZ2pnobW9CWa2LDmGad091+0u/Bk4Zeu2F1kW326nvNYI?=
- =?us-ascii?Q?6TELHca8TiWwyxzIt3GLpzrBxxkxNeDq9DBDkejdhWGALXLmGOX5jQs50FLA?=
- =?us-ascii?Q?HEN7uGPdE0WOSCvVmxrE84GNF5fjkPQgLTQ7WkpEHiQuSXM03w4VqzkuXjm5?=
- =?us-ascii?Q?0yZ/qla+8z/Y3fLhU6ooukZ9Mfw4cHNIc2qGMJ9tLzi9MZSxzftbFY1RqvHA?=
- =?us-ascii?Q?vfHUDf7syNWeh+oeDsDrdPAEVbdxv/pBXfMeyI7yipti/fXSC44FReeOiV8b?=
- =?us-ascii?Q?A0wvn1MgK5bKSnrYWwjGq3h5o+DCnw23QMLdqvOLfE50aN3rgHni76LvrjVi?=
- =?us-ascii?Q?7h6B+IV3luldBUF3lAdZsfz+0w/ZfoV43HqTjGgr3Y4XqWnQPqdNPWCjYV+m?=
- =?us-ascii?Q?vxMBp9cljcjmLYY/13jcdYgpSntLqTdfbdwEFmo09+DIfNByN11szq6z2O6B?=
- =?us-ascii?Q?cCQbty2XjVf4gjaeH2d9GmtgXU3RVOTjSs+pT3z8kJ7vAvMgrnUsKk4zhmQr?=
- =?us-ascii?Q?ap3uXfoFwVn2W3qF8Zzr9ycYYJUMbqH12vQ3PYOma3vFAD1qtX6Hb00By5fK?=
- =?us-ascii?Q?IIzmN9XxPo2P1/yOxZIBh6Z7GAvhUDC0amaT3xQLmgiEc5WsM9G4I7AsX3YV?=
- =?us-ascii?Q?A9lQMMWseJ29OOr4PgS8eFlawxlWFbEWpWjztzrlgbcEE/1CC2YrH3Q2+3kl?=
- =?us-ascii?Q?HSsu6IDnERpP7khSviNlp7W5+86Lzo8AH0yKwy4bMmi2KmcDpWKV5XxtZcaW?=
- =?us-ascii?Q?DL6kJzR7y6pCjeOyZZNsJUoApqPlyyVWNK1u1C9sN1Z+uaqJ+gomHd3JYg+r?=
- =?us-ascii?Q?CJzcYW6Sbjap/yBOOhvdN8pPCSi2PPmoXmUDBEPrOFXiTzrmhZaeolmaCIsF?=
- =?us-ascii?Q?VOTzW4+2KrMRbEI8uAO5jqN4oTSAjt5Bjc4JT9XPfHA3yowPKyAejLsf1Bpk?=
- =?us-ascii?Q?CpP09jHbhlHB5qG1rDplmaGGp7GO5QZPZXAOViApv9y8cwnzNMH+n/vNf9bZ?=
- =?us-ascii?Q?yLYYrZHK3IwMNmljwlCdbMtACGG45NjCs1hZE+jCiy99S0Kg6kV0H6gpM6Gl?=
- =?us-ascii?Q?VJaGHD+T/UNBDlrPKSqpKhx5dwDyQFHeJO7O9Ea/XbgYtRuhne2cCX+LBPTA?=
- =?us-ascii?Q?annyjOH6CuAiBgEDjKRlTNfNBMPwd5Q5jQtyMBqafDcWEZVvFbQghrUGSCc2?=
- =?us-ascii?Q?zvOivDrveHsEu/u77f3/uAiAtsgZJeRMxHqwUXKxOEISQRtfg2vsmUa56lRp?=
- =?us-ascii?Q?Q7g9cMeGKDr0vQxEfHspDjVMeT6XQyV4Z/dImnKWg4bS4kb4xFPmAKhdC85i?=
- =?us-ascii?Q?3nSiJepr5EXcSUhuZVbcUXgb5GQk1CVumvdh1dr6O3eDPVCn/cXdJB1SP1PY?=
- =?us-ascii?Q?2BagCMAnDxk9gnFd/9ITAljbEyWTNQnKCc8AdolLWobG+uTb5TOESVrEQmyD?=
- =?us-ascii?Q?dh+MDpfEdE6ZO5EnV7vkfwanxLY+R9xQOUPUaub8M6DAhlVcmEC9NA486bIz?=
- =?us-ascii?Q?E7CByS0P/mswlj7H1nuyWaFMfVXPja9rTxCg8YZvPPwSdqik4TLJqUZHc6bT?=
- =?us-ascii?Q?6hNsr1DMld/6Qjjf0Y+icD//uRnukoa+tbSVPYfvHWwxNw0FSYNTUTcvBorn?=
- =?us-ascii?Q?MwxVtFpkHtv7uhUT6chI7aa3wDne4CGj2ETmHS5dENqnSz9jjVfMQev+FXI+?=
- =?us-ascii?Q?iAmJeTF9gQ=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ostpD6QR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991731F000D9;
+	Thu, 17 Dec 2026 21:40:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797543644;
+	bh=vgwpg5N3QamJC2TZ6xHvO/8VbvzRnOQADQsiPNz0wdg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ostpD6QRBBMWAp1C1s3JGiKl4bvhBwA6r+QWF/Msgd9rxZO+av8VEhNt33gnsV0BC
+	 E7qLB+3S1P/0H1IfWIUirUpcdz5j0ntIwoNuRLdj3azCb5FLVcW6+hjYwhabU8id4H
+	 4zgh4ZG5Ey0pw/PqjcaFuQTDoZiFPM9fPq/u0WhI6WRBOazA0gocqftuqKsZK1ZkWW
+	 OBgD0Q7EvR24rJToTV3GtMySmfzFA6IzpNT7HIhCfu4yquVXw8uxkTW2nABJGKFucx
+	 NMCz/D+FPU6ne0EZRpa5SK5LR3U+N17gJVo2cQDbCEYxJOmPJNZiVPE022GC+5jzgd
+	 Olbv5O90KG9FQ==
+Subject: Re: [PATCH net-next v3 1/2] net: kcm: account retained message memory
+From: netdev-bot+sashiko@kernel.org
+To: zihanx@nebusec.ai
+Cc: netdev@vger.kernel.org, linux-doc@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ kuniyu@google.com, rjethwani@purestorage.com, brauner@kernel.org,
+ runyu.xiao@seu.edu.cn, leitao@debian.org, jiayuan.chen@shopee.com,
+ zirajs7@gmail.com, tom@herbertland.com, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, vega@nebusec.ai,
+ kuba@kernel.org
+Date: Thu, 17 Dec 2026 21:40:43 +0000
+Message-ID: <179754364317.3147.17659239976190102817@kernel.org>
+In-Reply-To: <554bbafac5b3828dbff07e512a24fdb52f30a1c4.1796951967.git.zihanx@nebusec.ai>
+References: <554bbafac5b3828dbff07e512a24fdb52f30a1c4.1796951967.git.zihanx@nebusec.ai>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -159,101 +66,607 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: rambus.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO6PR04MB8347.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3664512a-23c6-4371-12a7-08df5c842f00
-X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 21:24:50.3656
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: bd0ba799-c2b9-413c-9c56-5d1731c4827c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: lpnpECYeMPECLp1a61dkT/CsaINn6PWY7Gdpk2dJEdFV5WKKOt6LJRCee8ZnxgIGPTuYa4sSOS3yGYesMXnVBPu7gBDRsd/LUs0pTCqjXsQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR04MB10094
 
-On Sat, Dec 12, 2026 at 04:22:48PM -0800, Eric Biggers wrote:
-> Is there any evidence showing this is actually useful, compared to just
-> using the existing well-tested and supported CPU-based crypto code?
->
-> In almost every other case, offloading the kernel's symmetric crypto
-> operations via drivers/crypto/ has been shown to not be worthwhile.
+Thank you for your contribution! Sashiko AI review found 9 potential
+issue(s) to consider.
 
-Thank you for the detailed review.
+Critical: 0 · High: 4 · Medium: 3 · Low: 2
 
-CMH is a hardware security IP block: its crypto cores implement
-side-channel (DPA) and fault-injection countermeasures that the CPU
-implementations do not provide.  The driver lets in-kernel users run
-their operations on those cores, with that protection.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> Most in-kernel users of symmetric crypto do not use or support this
-> obsolete style of offload at all
+- [High] When a new message's head skb cannot be charged, kcm_sendmsg()
+  goes to sleep without calling kcm_push() first, so messages queued…
+- [High] In kcm_wait_memory() (net/kcm/kcmsock.c:975-980), `err =
+  -sock_error(sk);` negates a value that is already negative.
+- [High] kcm_skb_has_folio() (net/kcm/kcmsock.c:57-75) takes quadratic
+  time in the number of frag_list skbs.
+- [High] net: kcm: double-charging same-folio fragments in kcm_sendmsg()
+- [Medium] On the non-splice path, kcm_sendmsg() charges the whole pfrag
+  allocation for the first chunk on a page: padding + copy ==…
+- [Medium] Splicing data from a large folio into KCM (splice()/sendfile()
+  with MSG_SPLICE_PAGES) charges the whole folio for the first page…
+- [Medium] net: kcm: commit message omits user-visible EMSGSIZE and
+  sndbuf changes
+- [Low] The new charging helpers call sk_wmem_schedule(), sk_mem_charge()
+  and sk_mem_uncharge(), but kcm_proto (net/kcm/kcmsock.c:1993-1997)…
+- [Low] The commit message for "net: kcm: account retained message
+  memory" does not describe the bug or its impact, and it leaves out…
 
-Kernel TLS, IPsec and MACsec accept asynchronous implementations, so
-they can use the driver.
+--
 
-> Is there any demand for this patchset from actual users, along with
-> benchmarking of it vs. the pre-existing code in a real use case?
+net: kcm: account retained message memory
 
-CMH is licensed as a security IP block.  A silicon manufacturer is
-integrating it into an SoC, planned for launch in Q1 2027; we will
-share the details when they are public.
+This patch charges skb metadata and page backing for KCM messages under
+construction against sk_wmem_queued, bounded by the sndbuf captured when
+the message starts, and uncharges on send, error and release paths. It
+also replaces skb_splice_from_iter() with a page-at-a-time
+kcm_splice_from_iter(), and sk_stream_wait_memory() with a private
+kcm_wait_memory().
 
-> Note that at least one of the claimed use cases (dm-crypt) does not
-> actually work with this driver, so that must not have been tested.
-> Earlier versions of this patchset also falsely claimed fscrypt as a
-> user
+Link: https://bugtracker.nebusec.ai/f/12034
 
-Both mentions were an honest mistake, and they have been removed.
+> Charge retained page backing and skb metadata while constructing KCM
+> messages, and release the charge on send and error paths.
 
-> Some of the proposed algorithms like "ecb(aes)" and "xts(aes)" are
-> effectively dead code.
+[Severity: Low]
+Could the commit message describe the bug being fixed and its impact?
 
-Agreed; the next version drops them.
+Before this patch, a continued seq_skb in kcm_sendmsg() jumped straight
+to start. The copy loop only checked sk_page_frag_refill() and
+sk_wmem_schedule(), and sk_wmem_schedule() is a no-op for KCM. An
+unprivileged user could therefore build an unbounded, unaccounted
+message.
 
-> Two other users, SMB3 and Ceph, that could
-> theoretically use this driver via "gcm(aes)" can pass messages > 1 MiB,
-> which this driver actually fails to handle correctly
+The patch also makes several changes that the message does not mention:
 
-The next version handles them: requests the hardware path does not
-take, including those over its size limit, run on a software fallback,
-as Herbert asked on v10.
+  - skb_splice_from_iter() is replaced with kcm_splice_from_iter()
+  - splice now honours sysctl_max_skb_frags
+  - kcm_wait_memory() is added as a private variant of
+    sk_stream_wait_memory(), with new EMSGSIZE exits and different backoff
+  - uncharge handling changes in kcm_write_msgs() and kcm_release()
 
-> The driver also has a lot of overhead, such as excessive memory
-> allocations which can fail, global spinlocks, and global kthreads
+The follow-up patch "net: kcm: document transmit memory budget" documents
+the new EMSGSIZE semantics. The DoS impact and the helper replacements are
+still undescribed, which makes it harder for stable backporters to judge
+the risk.
 
-A request whose buffers cannot be allocated now runs on the software
-fallback rather than failing.  The driver copies requests into buffers
-it owns because the device has no DMA-stop primitive; after a failed
-recovery the driver must be able to keep every buffer the device may
-still access.
+> diff --git a/net/kcm/kcmsock.c b/net/kcm/kcmsock.c
+> index ca789812124e8..bbb5fdf4a15db 100644
+> --- a/net/kcm/kcmsock.c
+> +++ b/net/kcm/kcmsock.c
 
-> There's also an idle 200ms watchdog timer
+[ ... ]
 
-Fixed: the watchdog now runs only while a request is on the device or
-a mailbox is recovering.
+> @@ -50,6 +53,195 @@ static inline struct kcm_tx_msg *kcm_tx_msg(struct sk_buff *skb)
+>  	return (struct kcm_tx_msg *)skb->cb;
+>  }
+>  
+> +/* Return true when @head already retains a fragment from @folio. */
+> +static bool kcm_skb_has_folio(const struct sk_buff *head,
+> +			      const struct folio *folio)
+> +{
+> +	const struct sk_buff *skb, *frag;
+> +	int i;
+> +
+> +	for (skb = head; skb; skb = skb->next) {
+> +		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+> +			if (page_folio(skb_frag_page(&skb_shinfo(skb)->frags[i])) ==
+> +			    folio)
+> +				return true;
+> +
+> +		skb_walk_frags(skb, frag)
+> +			if (kcm_skb_has_folio(frag, folio))
+> +				return true;
+> +	}
+> +
+> +	return false;
+> +}
 
-> There are a lot of indications that this was never tested with *any*
-> actual in-kernel user, besides maybe the crypto test suite.
+[Severity: High]
+Is this walk quadratic in the number of frag_list skbs?
 
-We now test the driver under kernel TLS and IPsec and check that their
-requests reach the device.  The tests pass on QEMU (riscv64 and arm64)
-and on an FPGA with the CMH IP.
+kcm_alloc_frag_skb() chains frag skbs as head->frag_list -> F1 -> F2 ...
+through ->next. When this is called on head, skb_walk_frags(head) visits
+each Fj and recurses into kcm_skb_has_folio(Fj). The outer loop of that
+call then walks Fj, Fj+1, ... Fk again through skb->next.
 
-> There's also been no indication that this driver would work on any
-> upstream SoC -- which is a requirement for upstreaming too.
+A miss therefore costs k(k+1)/2 skb visits. Each visit scans up to
+MAX_SKB_FRAGS (or sysctl_max_skb_frags) frags with page_folio().
 
-CMH is being integrated into an SoC by a large semiconductor
-manufacturer; the SoC is not public yet.  Meanwhile we test the driver
-on QEMU, with a model of the CMH, and on an FPGA with the CMH IP.
+The walk runs on every non-coalescing append, from
+kcm_page_backing_charge() in the splice path and from
+kcm_pfrag_backing_charge() in the copy path. It holds lock_sock() and
+kcm->tx_mutex and never calls cond_resched().
 
-> This hardware may be useful in other contexts (e.g., firmware, secure
-> boot, or hardware-isolated key storage), but that does not mean it is
-> useful to expose it through the Linux kernel crypto API.
+On the splice path userspace can make k large cheaply. 1-byte,
+non-adjacent segments from a folio already in the message cost 1 byte
+each, plus about one skb truesize per 17 frags. After that, each segment
+from a new folio forces a full miss walk.
 
-The side-channel and fault-injection protection applies to the
-operation itself, so the crypto API is where an in-kernel user can
-benefit from it.
+With the default wmem_max this is milliseconds per miss. With a tuned
+wmem_max of 16MB or more, k can reach tens of thousands. Can this cause
+soft lockups or RCU stalls on non-preemptible kernels? kcm_create() has no
+capability check, so an unprivileged user can trigger it.
 
-Thanks,
-Alex
+> +
+> +static size_t kcm_page_backing_charge(const struct sk_buff *head,
+> +				      struct page *page, size_t len)
+> +{
+> +	struct folio *folio = page_folio(page);
+> +
+> +	if (kcm_skb_has_folio(head, folio))
+> +		return 0;
+> +
+> +	/* A page reference pins the entire folio, regardless of @len. */
+> +	return folio_size(folio) - len;
+> +}
 
+[Severity: Medium]
+What happens when splice() or sendfile() gives KCM a subpage of a large
+folio? kcm_splice_from_iter() computes:
+
+	charge = kcm_page_backing_charge(head, page, part);
+	charge += part;
+
+That charge equals folio_size(folio). The function then fails hard:
+
+	if (txm->wmem_charge > txm->sndbuf ||
+	    charge > txm->sndbuf - txm->wmem_charge) {
+		err = -EMSGSIZE;
+		goto revert;
+	}
+
+filemap_splice_read() hands out subpages of page cache folios (XFS, ext4
+with large folios, tmpfs huge=always). vmsplice of anonymous THP behaves
+the same way.
+
+With a 2MB folio the charge is larger than any sndbuf an unprivileged
+user can set (2 * wmem_max, about 425984 by default). Every splice into
+AF_KCM from such data would then fail with EMSGSIZE:
+
+  sendfile(kcm_fd, file_fd)
+    splice_to_socket()
+      kcm_sendmsg(MSG_SPLICE_PAGES)
+        kcm_splice_from_iter()
+
+Folios of 64KB to 512KB also sharply limit each message. The dedup only
+applies within one message, so every message pays for the whole folio
+again.
+
+The follow-up patch "net: kcm: document transmit memory budget" mentions
+conservative backing charges in general. It does not say that splice from
+large-folio files becomes impossible. Is that intended?
+
+[ ... ]
+
+> +static bool kcm_wmem_charge(struct sock *sk, struct kcm_tx_msg *txm,
+> +			    size_t charge)
+> +{
+> +	int space = sk_stream_wspace(sk);
+> +
+> +	if (txm->wmem_charge < 0 || charge > INT_MAX ||
+> +	    charge > INT_MAX - txm->wmem_charge ||
+> +	    space < 0 || charge > (size_t)space ||
+> +	    txm->wmem_charge > txm->sndbuf ||
+> +	    charge > txm->sndbuf - txm->wmem_charge ||
+> +	    !sk_wmem_schedule(sk, (int)charge))
+> +		return false;
+> +
+> +	sk_wmem_queued_add(sk, (int)charge);
+> +	sk_mem_charge(sk, (int)charge);
+
+[Severity: Low]
+Do sk_wmem_schedule() and sk_mem_charge() do anything for KCM? kcm_proto
+does not set memory_allocated:
+
+static struct proto kcm_proto = {
+	.name	= "KCM",
+	.owner	= THIS_MODULE,
+	.obj_size = sizeof(struct kcm_sock),
+};
+
+So sk_has_account() is false. sk_wmem_schedule() always returns true, and
+sk_mem_charge() and sk_mem_uncharge() do nothing.
+
+That makes the !sk_wmem_schedule() term here unreachable. The same goes
+for this new branch in the copy path of kcm_sendmsg():
+
+	if (!sk_wmem_schedule(sk, copy)) {
+		if (padding)
+			kcm_wmem_uncharge(sk, txm, padding);
+		goto wait_for_memory;
+	}
+
+The only real effect is the sk_wmem_queued adjustment, which is checked
+against sk_sndbuf. Nothing is charged to the protocol or to memcg.
+
+The new struct comment ("Payload, skb metadata and conservative page
+backing charge") and the subject ("account retained message memory")
+read as if real memory accounting happens. Could the wording be adjusted,
+or the dead branches dropped?
+
+[ ... ]
+
+> @@ -750,12 +942,119 @@ static void kcm_push(struct kcm_sock *kcm)
+
+[ ... ]
+
+> +/* Wait for space without sleeping forever if sndbuf shrinks below head. */
+> +static int kcm_wait_memory(struct sock *sk, long *timeo_p,
+> +			   struct sk_buff *head, size_t min_space,
+> +			   bool memory_failure)
+> +{
+
+[ ... ]
+
+> +	add_wait_queue(sk_sleep(sk), &wait);
+> +	while (1) {
+> +		int space = sk_stream_wspace(sk);
+> +		size_t sndbuf = READ_ONCE(sk->sk_sndbuf);
+> +
+> +		sk_set_bit(SOCKWQ_ASYNC_NOSPACE, sk);
+> +
+> +		if (READ_ONCE(sk->sk_err)) {
+> +			err = -sock_error(sk);
+> +			if (!err)
+> +				err = -EPIPE;
+> +			goto out;
+> +		}
+
+[Severity: High]
+Does this return a positive errno? sock_error() already returns a
+negative value:
+
+	err = xchg(&sk->sk_err, 0);
+	return -err;
+
+So -sock_error(sk) becomes, for example, +EPIPE (32), and the !err check
+does not catch it.
+
+kcm_sendmsg() then goes to out_error. On SOCK_DGRAM, or SOCK_SEQPACKET
+with copied == 0, it frees the message. sk_stream_error() only rewrites
+-EPIPE, so sendmsg() returns 32 as if 32 bytes had been sent. The socket
+error has also been consumed by the xchg() and is never reported.
+
+kcm->sk.sk_err can be set by report_csk_error() from kcm_tx_work() while
+a sender sleeps here, because sk_wait_event() drops the socket lock. This
+is less likely in practice because kcm_write_msgs() only returns a
+negative value on its WARN paths.
+
+In-kernel callers trust the positive return. splice_to_socket() does
+"spliced += ret; len -= ret;" and then consumes ret bytes from the pipe
+ring. If the bvec held fewer bytes, can it walk past pipe->head and call
+pipe_buf_release() on a buffer whose ops are NULL?
+
+The old sk_stream_wait_memory() returned -EPIPE in this case.
+
+[ ... ]
+
+> @@ -767,35 +1066,80 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+
+[ ... ]
+
+>  	if (msg_data_left(msg)) {
+> -		/* New message, alloc head skb */
+> -		head = alloc_skb(0, sk->sk_allocation);
+> -		while (!head) {
+> -			kcm_push(kcm);
+> -			err = sk_stream_wait_memory(sk, &timeo);
+> +		for (;;) {
+> +			int space;
+> +
+> +			head = alloc_skb(0, sk->sk_allocation);
+> +			if (!head) {
+> +				err = kcm_wait_memory(sk, &timeo, NULL,
+> +						      SKB_TRUESIZE(0), true);
+> +				if (err)
+> +					goto out_error;
+> +				continue;
+> +			}
+> +
+
+[ ... ]
+
+> +			space = sk_stream_wspace(sk);
+> +			if (space >= 0 && (size_t)space >= skb_charge)
+> +				goto charge_head;
+> +
+> +			kfree_skb(head);
+> +			head = NULL;
+> +			err = kcm_wait_memory(sk, &timeo, NULL, skb_charge, false);
+>  			if (err)
+>  				goto out_error;
+> +			continue;
+>  
+> -			head = alloc_skb(0, sk->sk_allocation);
+> +charge_head:
+> +			kcm_tx_msg(head)->sndbuf = sndbuf;
+> +			kcm_tx_msg(head)->wmem_charge = 0;
+> +			if (kcm_wmem_charge(sk, kcm_tx_msg(head), skb_charge))
+> +				break;
+> +
+> +			kfree_skb(head);
+> +			head = NULL;
+> +			err = sk_stream_wait_memory(sk, &timeo);
+> +			if (err)
+> +				goto out_error;
+>  		}
+
+[Severity: High]
+Does this charge the same folio twice within one message?
+
+The commit message says "Avoid charging a folio repeatedly within
+one message". In practice, every fragment after the first one from a
+folio has its payload charged again, on top of a backing charge that
+already covered it.
+
+iov_iter_extract_pages() is called with maxpages = 1, so a splice of
+a multi-page folio arrives one subpage at a time. On the first
+subpage, kcm_page_backing_charge() returns folio_size(folio) - part,
+and adding part makes the charge the whole folio.
+
+On each later subpage of the same folio, skb_can_coalesce() is false
+because the struct page differs. kcm_skb_has_folio() now returns
+true, so the backing charge is 0, but charge += part still adds the
+payload a second time. Coalesced sub-page splices hit the same thing
+through charge = part.
+
+For a 128KB folio the message is charged 131072 + 31 * 4096 = 258048
+bytes for 128KB of retained memory. That is already more than the
+default sndbuf of 212992, so kcm_splice_from_iter() returns EMSGSIZE.
+
+The copy path in kcm_sendmsg() has the same shape. The first
+non-merging write into a pfrag charges padding = pfrag->size - copy
+through kcm_wmem_charge(). It also charges copy through
+skb_copy_to_page_nocache() and txm->wmem_charge += copy, which makes
+pfrag->size in total.
+
+Two kinds of later write charge copy again:
+
+  - a write that coalesces into the same pfrag (merge == true), for
+    example a MSG_MORE or non-EOR continuation
+  - a write that lands in the same folio after a frag_list rollover,
+    where kcm_pfrag_backing_charge() returns 0
+
+One 32KB pfrag can therefore be charged close to 64KB against
+txm->sndbuf and sk_wmem_queued.
+
+Everything is uncharged symmetrically, so nothing leaks. But messages
+that fit in sndbuf fail with EMSGSIZE, or wait for space they do not
+need.
+
+Was the intent that the backing charge reserves the unused remainder
+of the folio? In that case, bytes later placed into that remainder
+should consume the reservation instead of being added on top. If so,
+it looks like the padding charged per folio needs to be tracked, so
+that later fragments can be netted against it.
+
+[Severity: High]
+Can this sleep forever when earlier messages were queued with MSG_BATCH?
+
+The removed code always called kcm_push(kcm) before
+sk_stream_wait_memory(). The new loop calls kcm_wait_memory() directly.
+The fallback after a failed kcm_wmem_charge() also calls
+sk_stream_wait_memory() without a push.
+
+sendmmsg() sets MSG_BATCH on every message except the last. For those
+messages the eor path in kcm_sendmsg() only does this:
+
+	if (msg->msg_flags & MSG_BATCH) {
+		kcm->tx_wait_more = true;
+
+No psock is reserved, so psock_write_space() never queues tx_work. The
+kcm is not on mux->kcm_tx_waiters either, so psock_now_avail() will not
+queue it. The space held by the batched messages is only released by
+kcm_wmem_uncharge_msg() inside kcm_write_msgs(), and nothing calls it.
+
+Each batched message charges the head truesize plus a full 32KB pfrag
+page. If SO_SNDBUF is sized so that these leave less than one head
+truesize free, kcm_stream_has_space() can never become true. Variable-size
+traffic can reach the same state.
+
+With the default sk_sndtimeo of MAX_SCHEDULE_TIMEOUT, the task sleeps
+until a signal arrives. It holds kcm->tx_mutex the whole time, so every
+other sender on the socket blocks in mutex_lock(). This is reachable by
+unprivileged users.
+
+Should both waits here be preceded by kcm_push(kcm), as before?
+
+[ ... ]
+
+> @@ -809,65 +1153,129 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+
+[ ... ]
+
+>  		} else {
+> -			copy = min_t(int, msg_data_left(msg),
+> +			size_t padding = 0;
+> +
+> +			copy = min_t(size_t, msg_data_left(msg),
+>  				     pfrag->size - pfrag->offset);
+> -			if (!sk_wmem_schedule(sk, copy))
+> +			if (!merge) {
+> +				padding = kcm_pfrag_backing_charge(head, pfrag, copy);
+> +				if (padding > msg_space || copy > msg_space - padding) {
+> +					err = -EMSGSIZE;
+> +					goto out_error;
+> +				}
+
+[Severity: Medium]
+Can one transient sk_page_frag_refill() failure make every later non-splice
+send on this socket fail with EMSGSIZE?
+
+For the first chunk on a new pfrag page, padding + copy equals
+pfrag->size. That is 32KB, or PAGE_SIZE on the order-0 fallback, even for
+a 1-byte write.
+
+When sk_page_frag_refill() fails, it calls sk_stream_moderate_sndbuf():
+
+	val = min(sk->sk_sndbuf, sk->sk_wmem_queued >> 1);
+	...
+	WRITE_ONCE(sk->sk_sndbuf, max_t(u32, val, SOCK_MIN_SNDBUF));
+
+On an idle socket this leaves sk_sndbuf at about 4608 bytes. Nothing in
+net/kcm writes sk_sndbuf again; it stays that way unless userspace sets
+SO_SNDBUF, and moderation is skipped only when SOCK_SNDBUF_LOCK is set.
+
+msg_space is then about 4608 minus the head truesize, which is below
+4096. Every later non-splice sendmsg, and any pending seq_skb
+continuation, then gets EMSGSIZE from one of three places. The first is
+this padding check. The second is the loop-top check:
+
+		if (txm->wmem_charge >= txm->sndbuf ||
+		    txm->wmem_charge >= READ_ONCE(sk->sk_sndbuf)) {
+			err = -EMSGSIZE;
+			goto out_error;
+		}
+
+The third is the set of checks under wait_for_memory.
+
+Before this patch, moderation only made sk_stream_memory_free() block
+until the queue drained, and the socket then recovered.
+
+The follow-up patch "net: kcm: document transmit memory budget" covers
+small SO_SNDBUF values set by the user. It does not cover this
+kernel-internal moderation after a transient allocation failure. Should
+this case wait rather than fail permanently?
+
+[ ... ]
+
+> @@ -767,35 +1066,80 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+>  	/* Per tcp_sendmsg this should be in poll */
+>  	sk_clear_bit(SOCKWQ_ASYNC_NOSPACE, sk);
+>  
+> -	if (sk->sk_err)
+> -		goto out_error;
+> -
+>  	if (kcm->seq_skb) {
+>  		/* Previously opened message */
+>  		head = kcm->seq_skb;
+>  		skb = kcm_tx_msg(head)->last_skb;
+> -		goto start;
+> +		sndbuf = kcm_tx_msg(head)->sndbuf;
+>  	}
+>  
+> -	/* Call the sk_stream functions to manage the sndbuf mem. */
+> -	if (!sk_stream_memory_free(sk)) {
+> -		kcm_push(kcm);
+> -		sk_set_nospace(sk);
+> -		err = sk_stream_wait_memory(sk, &timeo);
+> -		if (err)
+> +	if (sk->sk_err)
+> +		goto out_error;
+> +
+> +	if (head) {
+> +		struct kcm_tx_msg *txm = kcm_tx_msg(head);
+> +
+> +		/* Do not let a message grow beyond its original sndbuf limit. */
+> +		if (msg_data_left(msg) &&
+> +		    (txm->wmem_charge > sndbuf ||
+> +		     msg_data_left(msg) > sndbuf - txm->wmem_charge)) {
+> +			err = -EMSGSIZE;
+>  			goto out_error;
+> +		}
+> +		goto start;
+> +	}
+> +
+> +	sndbuf = READ_ONCE(sk->sk_sndbuf);
+> +	if (msg_data_left(msg) > sndbuf) {
+> +		err = -EMSGSIZE;
+> +		goto out_error;
+>  	}
+>  
+>  	if (msg_data_left(msg)) {
+> -		/* New message, alloc head skb */
+> -		head = alloc_skb(0, sk->sk_allocation);
+> -		while (!head) {
+> -			kcm_push(kcm);
+> -			err = sk_stream_wait_memory(sk, &timeo);
+> +		for (;;) {
+> +			int space;
+> +
+> +			head = alloc_skb(0, sk->sk_allocation);
+> +			if (!head) {
+> +				err = kcm_wait_memory(sk, &timeo, NULL,
+> +						      SKB_TRUESIZE(0), true);
+> +				if (err)
+> +					goto out_error;
+> +				continue;
+> +			}
+> +
+> +			sndbuf = READ_ONCE(sk->sk_sndbuf);
+> +			skb_charge = head->truesize;
+> +			if (msg_data_left(msg) > sndbuf ||
+> +			    skb_charge > sndbuf - msg_data_left(msg)) {
+> +				kfree_skb(head);
+> +				head = NULL;
+> +				err = -EMSGSIZE;
+> +				goto out_error;
+> +			}
+> +
+> +			space = sk_stream_wspace(sk);
+> +			if (space >= 0 && (size_t)space >= skb_charge)
+> +				goto charge_head;
+> +
+> +			kfree_skb(head);
+> +			head = NULL;
+> +			err = kcm_wait_memory(sk, &timeo, NULL, skb_charge, false);
+>  			if (err)
+>  				goto out_error;
+> +			continue;
+>  
+> -			head = alloc_skb(0, sk->sk_allocation);
+> +charge_head:
+> +			kcm_tx_msg(head)->sndbuf = sndbuf;
+> +			kcm_tx_msg(head)->wmem_charge = 0;
+> +			if (kcm_wmem_charge(sk, kcm_tx_msg(head), skb_charge))
+> +				break;
+> +
+> +			kfree_skb(head);
+> +			head = NULL;
+> +			err = sk_stream_wait_memory(sk, &timeo);
+> +			if (err)
+> +				goto out_error;
+>  		}
+>  
+>  		skb = head;
+
+[Severity: Medium]
+Could the commit message describe what changes for applications
+calling sendmsg() on AF_KCM?
+
+As far as I can tell, kcm_sendmsg() never returned EMSGSIZE to
+userspace before this patch. An EMSGSIZE from skb_splice_from_iter()
+was turned into a wait. After this patch:
+
+  - a new message larger than sk_sndbuf fails at once with EMSGSIZE
+  - the sndbuf seen at message start is saved in txm->sndbuf, and a
+    continuation (MSG_MORE on SOCK_DGRAM, no MSG_EOR on
+    SOCK_SEQPACKET) that would grow the message past it fails with
+    EMSGSIZE
+  - wait_for_space, wait_for_memory and kcm_wait_memory() return
+    EMSGSIZE instead of blocking when the live sk_sndbuf drops below
+    what the pending message still needs
+  - on SOCK_DGRAM such a failure discards the whole pending message,
+    while SOCK_SEQPACKET keeps it open and may return a partial count
+
+The changelog only describes the internal charging. The patch carries
+a Fixes: tag, so it is likely to be backported to stable on its own,
+without the follow-up "net: kcm: document transmit memory budget"
+patch. The changelog is therefore where backporters and users will
+learn that existing applications can start seeing EMSGSIZE.
+
+I believe the v2 review also asked for the following to be spelled
+out here:
+
+  - the new per-message limit
+  - the EMSGSIZE cases
+  - the blocking and EAGAIN behaviour
+  - the SOCK_DGRAM versus SOCK_SEQPACKET difference
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796951967.git.zihanx%40nebusec.ai
