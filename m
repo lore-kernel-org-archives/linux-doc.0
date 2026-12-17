@@ -1,74 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496324;
-	b=01IW8pUDp4rceuEDF4GGQpQvS5g4XJHf1E4NNJrp9f22mYpeA/+uam+FmY+9DIpD04lr
-	 0Dm2/bnXHqRi5/wg+2KGMIhEnNW3i082D+8BQKiSlZFMw4fvzi/0DsUkYDslCpJ4t3FSH
-	 JC0jkuoj218hhP1/r+uSQ4kXETVj5WSKpVmljQWxdOEJenHD852bAr2o2u3jBzUy36FkB
-	 8w1KdcLO+FAqRSkLHNpGlisd/FoShV12yB2hEncwFYcFCJvJK5HlDKvkq5+t6nkqCQgtO
-	 D5HfhxOj1Fusrv/F7wQJGMjq2NPZbdx6KKi1+mgkhHOCPlxxq78IVNjgmS9kXT8MNGA==
+	t=1797496347;
+	b=OTp8ctkwyNwrGH+t3Av0tp7z6DE8YGxdwjKyTWZdU693bzbb8aPVMhuFHpoiG8IAbAxK
+	 FjUqPa3wjEue4B+GR7JorJb2HAM1EBkvwEADo3sonSXotol/pks3zGVwETz2n8tcWHIuT
+	 JBIsjD8zAFykhRp+tw854vM12qkVSmPSxAhs3b+VgVVadjS6YBmv2vV0peKSt9klZfrKw
+	 6TcsP2wp3xCOMoTgT/l2voQCeyq7iWqRULRtUfHGKp02n/drntcNVsH+2SQrw1AKZapgj
+	 KEnIKCTBQFYQVwZtJ1sjaIwydlSnP9JcEzYNepR6VuslIj8jkQFrh2Ty0hpiSiNibYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496324;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=dJ06uqUiB8TnE39e9D7gaue7eUiHvoTfYC5O8xkbVjI=;
-	b=X3TqEz03czl6I2UIjpNuRfjKgUSRO/sEp0My5dcu1AgvLkuEfAQ2/4Gv04ByvfWfDO02
-	 FHZtKQAZ9JxBuocULMdjn9UgQhoX7Mpafwm/yHNdq3fx0PUrfqJtL4Ff+1hO1qVoSeYvH
-	 +JUiGOkVjLJBrb14GQNqdrm+xhhYV7HGQTyNK5H6SgXb414R6iiJK7tk4XzfX5XMD4jZQ
-	 WOvURO8C+qOPuzyujkc/hJN13GqCU6vNP4U/SNezfdSPyTv3tDSJP5d2q351vhzK1mr4S
-	 2kwZbrpLGuYW+u+ubqvDRMmQNrNIffIi/R3iWQUSBGciPHcfHszZiB95pBfq0OOd1Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496347;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=FBwW+hguSf6MrPo9TXPY+Jk6XNRX+/DL7QptdtCTATc=;
+	b=OPLm0m82lBdZFHgD3kX/CURbPRPMJp8+Kkt0cP0XwokK43XJGshjdHNDbBhW/Q4/37a8
+	 FA5+XMzIipr6CebRFCJgA4ma8esXMdMC2YcDpmK++7QBNfKhn63zriOZbh7p99zeHGO1M
+	 vfp7uYe002bCI1M4sYp5LByFPxSmxM/+1PQOZIhqYeBQEMsLtKg6aGcr6x2p0vKI8Rb5B
+	 T8vi/oA5V32x+s/DzHzKkrR9KbvuI8NpNuPF2xxo+QujBMAnhR3ej/vtKeqQA/PmI//2H
+	 OAUjoYDkQv4hbj7Dvg9SZXnTvKk7kZOVUvt2Xz6RwjaC9qV7lYZIcTpc/XIlVIcPnnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wDKbJxzs;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kFK/jo0v";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F88C606A31D;
-	Thu, 17 Dec 2026 08:32:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F88C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7DA31606A331;
+	Thu, 17 Dec 2026 08:32:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wDKbJxzs
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 475724E419DA;
-	Thu, 17 Dec 2026 08:32:02 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0C40B604ED;
-	Thu, 17 Dec 2026 08:32:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 29CA6103C1F81;
-	Thu, 17 Dec 2026 09:31:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797496321; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=dJ06uqUiB8TnE39e9D7gaue7eUiHvoTfYC5O8xkbVjI=;
-	b=wDKbJxzsIKYgmh8ZYZnD+I59vi12L969NOnJg98jOLsrvwF85RZnHcMHZTWVi3jawVlPz3
-	GYYwG46H5FxcTtFIkH9UtdI+QPIaIjcsSGi+ueMFQDSLwqBdC8TcboArJRqFgRfj090SEU
-	IB0r4RbGs8hkJVWLrFOk+p+9T9VOrV4/AVv4vl0FMIzOc9lagSIdVMfwxo1MEsaGkzjCz9
-	gvkPKZUc/LPYOblbCctqhhpEtmkrct+Gi02gmM9Lgvl1vJ+oKjpiAQG1hwJWr6Xm6ptFko
-	SCPigtA2F+Tug1fyyMqcoIy1DDBOs+epteyfrvQD2OyugV8ZzsNEpxQFGs3BIA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Nickolay Goppen <setotau@mainlining.org>
-Cc: Vinod Koul <vkoul@kernel.org>,  Frank Li <Frank.Li@kernel.org>,
-  Jonathan Corbet <corbet@lwn.net>,  Shuah Khan
- <skhan@linuxfoundation.org>,  Randy Dunlap <rdunlap@infradead.org>,
-  Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  dmaengine@vger.kernel.org,  linux-doc@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  linux-arm-msm@vger.kernel.org,
-  linux-mtd@lists.infradead.org
-Subject: Re: [PATCH v3 0/3] dmaengine: Add support for immediate commands
-In-Reply-To: <1fbb0a30-58a6-4124-8e8f-841fa747b487@mainlining.org> (Nickolay
-	Goppen's message of "Thu, 17 Dec 2026 10:47:21 +0300")
-References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
-	<871p7hb9ss.fsf@bootlin.com>
-	<1fbb0a30-58a6-4124-8e8f-841fa747b487@mainlining.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 09:31:56 +0100
-Message-ID: <875wws71fn.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFK/jo0v
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A483B1F00936;
+	Thu, 17 Dec 2026 08:32:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797496347;
+	bh=FBwW+hguSf6MrPo9TXPY+Jk6XNRX+/DL7QptdtCTATc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kFK/jo0vOBDBlFu4nfw4WyBl86srBctywODoxdBOfkltSuLKf2/qW9c8xPYMDQ7UR
+	 hUHuLawkMYpBiek2WTL8JBLxe8i/bCfXf4/ZXxf5drLUnouaDCSMWMf7ZWtDKNyeun
+	 wyQGx+5u2WJGtMOlHk4ot8dPjvUvvLXz1aLrk9jqHkxO0ZJxSN/jGJlDdHLY7TChXK
+	 kMLYtM4n3c3SRjH6XzJP9Gg0nqPm9PzJEsFxprD3ogUfFrb6O1+ZOPKt1y2BjiUjzA
+	 ufHpnJ8QjY2z2tpOvlEBQ5iqCB1cOgWc82R+6IV2jwy4sMZNEYdsQUHF+//WeYJ5Gy
+	 TZGioi1pX15ww==
+Date: Thu, 17 Dec 2026 10:32:23 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Hannes Reinecke <hare@suse.de>
+Cc: Martin Belanger <martin.nvme.dev@gmail.com>,
+	Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v10 00/11] nvme-auth: switch to use the kernel keyring
+Message-ID: <ayOeFw4YZpWJYdBr@kernel.org>
+References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
+ <ayLcjNY4B3mUHORX@kernel.org>
+ <75b5470f-ee1a-41d6-99ee-3c8d1856ffe5@gmail.com>
+ <ayLjJVweTf-SlMY5@kernel.org>
+ <ayLotkoKqplCNUgI@kernel.org>
+ <c9679b24-c2a3-412a-b9cc-9560827cb076@suse.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,29 +74,75 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c9679b24-c2a3-412a-b9cc-9560827cb076@suse.de>
 
-On 17/12/2026 at 10:47:21 +03, Nickolay Goppen <setotau@mainlining.org> wro=
-te:
+On Thu, Dec 17, 2026 at 09:04:57AM +0100, Hannes Reinecke wrote:
+> On 12/16/26 8:38 PM, Jarkko Sakkinen wrote:
+> > On Wed, Dec 16, 2026 at 09:14:49PM +0200, Jarkko Sakkinen wrote:
+> > > On Wed, Dec 16, 2026 at 02:00:13PM -0500, Martin Belanger wrote:
+> > > > 
+> > > > 
+> > > > On 12/16/26 13:46, Jarkko Sakkinen wrote:
+> > > > > I think it would make sense to support provisioning a dhchap key from an
+> > > > > encrypted key backed by a TPM trusted key.
+> > > > 
+> > > > Some background on where the keys come from today. nvme-cli has a
+> > > > daemon, nvme-keysd, that adds the keys to the .nvme keyring. It gets
+> > > > them from a KMS (over KMIP) or from systemd credentials. A systemd
+> > > > credential can be bound to the TPM, including a PCR policy.
+> > > > 
+> > > > The plaintext is in user space for a short time in both cases. With your
+> > > > proposal, nvme-keysd could load an encrypted blob instead, and only the
+> > > > kernel would see the plaintext. That would help for locally stored keys.
+> > > > With a KMS, the secret arrives in user space anyway.
+> > > > 
+> > > > I think this can be a follow-up: another way to create a dhchap key,
+> > > > while the NVMe code still finds the key by its serial. Hannes, do you
+> > > > agree?
+> > > 
+> > > Thanks for very thoughtful response. The amount of work I request
+> > > is the amount of making it possible to extend the feature later;
+> > > or not doing anything that would block that path.
+> > > 
+> > > Keep in mind that I've not done a detailed look at your code, so
+> > > this a non-factual concern in that sense :-) I'll do this part
+> > > too later on.
+> > 
+> > With dm-crypt, trusted keys is the direction where we are at my work we
+> > are considering shifting the school laptop org-provisioning process
+> > (only provisioned laptops get to the cloud).  It's just so flexible at
+> > initramfs when you can pass on a serial gotten from payload.pem to
+> > dm-crypt, and after that just drain the trusted key out, and let the
+> > boot process continue forward.
+> > 
+> > I.e., while you can throttle your way out with e.g., /dev/tpmrm0,
+> > it's also management/flexibility update for all of this (which
+> > often tends to translate into better security overall).
+> > 
+> The only 'real' restriction with these patches is that keys are
+> lookup up by serial number in the session keyring via
+> user_key_lookup(). If that works with trusted keys we're good.
+> If not we'll have to work on that, but as a separate patchset.
+> With the current patchset we only should ensure that we don't
+> conflict with your series.
 
-> 16.12.2026 17:05, Miquel Raynal =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
->> Hi,
->>
->> On 11/12/2026 at 00:13:05 +03, Nickolay Goppen <setotau@mainlining.org> =
-wrote:
->>
->>> The IPA v2.x block, found on some older Qualcomm SoCs, uses BAM DMA to
->>> send and receive packets from the AP. It also uses BAM to receive
->>> commands from the AP (and possibly the modem). These commands are
->>> encoded as "Immediate Commands".
->> How should these patches be applied? Can I take the mtd patch alone or
->> will it break? If I cannot, hopefully the first dma patch can be applied
->> this cycle, otherwise I'll need an immutable tag.
-> You can apply the first patch and the mtd patch
+I don't believe there is conflict. Trusted keys are regular kernel keys,
+and lookup_user_key() is agnostic to the key type.
 
-First patch is for dmaengine, I cannot apply it without an explicit Ack
-from Vinod/whoever else might be in charge of that part.
+Once instantiated, it is just a trusted key with a serial number, as
+before.
 
-Miqu=C3=A8l
+> 
+> Cheers,
+> 
+> Hannes
+> -- 
+> Dr. Hannes Reinecke                  Kernel Storage Architect
+> hare@suse.de                                +49 911 74053 688
+> SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+> HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+
+Br, Jarkko
