@@ -1,85 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545102;
-	b=OZK9lLcJS1oTvZrXqJ5y4dVqsd42jSsUrct7z6AZ3zqVqINVPNfXwD8u5/I5fbqyWxlO
-	 +NdVMcmObx1T7wixCbyY+iY4uiIjfLHg7rnvCdFDugY4hlbBSkvNibmQElzRvt97ooTSq
-	 OxuZU5s27zZOPP2QRizo2VPQqnfrDPpg2Kn/hRmeCdYJycqtwjSPe+PPPtrSxH+iVtLAL
-	 iTAWYX+lcgHfOg3HJ33WlVaAJxncFJ6EJ4TLb6t7dxrz3GeXN0NCm4TtRFV0269nJDr6N
-	 bYTjMGoJxSMuc4xmxgI2xpGfpocyx6TpLqHTdRZHagZQOBuaMn/wgAOCnU1K2d66QoQ==
+	t=1797546680;
+	b=jiEHGN06hfJWNT6dXMeVP/qouB9F0APg01bbL5y4AtlHSBUn5rckeE0nNxtcqGweij/A
+	 tkpntXldkKl4glME289rsDRwdxrkDx28ePRqPxwfQsJ0CCovKPqp6F0P0AjlxcfuuOPL5
+	 64F8L3C8SPpvR9snMcJzlvfhuLmgQAsBe7fVYJ4NcDAdzTNX4AyqYxgR2GpOAG8owXblk
+	 K3RtobqWBiYV3lOMrrncuC4rLTlz6E74LOpZa81ZhFmm/lGBy9xl89MiFkUIBd58rr6l4
+	 LNVNyrdgGIWWhz27PorOV+pdM7cn5QPOK7T+wjNWH7AClQT4ZY7YbBXsGnMUgkJuuVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545102;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=puS/+yXvDREdIdWQbGyCqs3qwIE9xovpswT/98D5Sm4=;
-	b=Q/mhUPT6k1q2JQzYNx+fTbsOOIgUJGAIyVbW1Fyy4XZUh1NYOzazc3IupR6QkOm7CWnW
-	 nPGwkOQNMb2toGZ0yI2ntHLjvOKSZlGiJZBH6KwPub4nP3Q6ugXmitsU17PhfYel6o2cF
-	 5ReJFLyOPQtB7hZzxq9PyPAyGdaMywEynFQRTd470A4RSzRBE0EZWvxV2acXVC8ymFEra
-	 a+TIuJ48wKzN1b99I5puZfZW4BXKTXz407d7fj1Ph75FJ0EGZmn5Qqz9f64L1Gp6YpZTd
-	 1Q/CfaWIgqW2p3QTsa3bhr2Q69UlEZbnmVGOFVLbqdZfipK1pdPE9rDbw7rvEjT4D2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546680;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SwnDepMAaYICx81ST3+lueK0rTHR9xJ6/tpCni0gBNE=;
+	b=fY1T+oSetjM71BsfU4G2v25ZK8wSsHTOnZU/AcqnIczcZnEqKEX8YXnBq/6ANiX5CY4w
+	 qa+nlJy60uyeyI5ABj8JlZK7ix69vOy1JC5PXFrZWXcHOrQK5m7CJbzetcRialvVxu3s5
+	 kdBouyuzMbagVAq5wDL0++Q3HPTg9FO460jfHwnyVPT3Uj/wMe/kMVnpA9ZIf0sMARNdE
+	 1ckxnV7olk4iM6gUCvPO3mcQbUBGPx59uNpcBfUreXWrURMJn6ctmjMOV7MmXDt1dDd6T
+	 6qqyvg5e7RaIsstbMCa003oJC1zUoXXQ3CrfdDtRude0O0G7QeFNf0syTnV9EDdGWNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Z/z+btr6";
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ24rFRb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A3A606A32F
-	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 22:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11A3A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA49606A31D;
+	Thu, 17 Dec 2026 22:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z/z+btr6
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1ded16011so738039a12.1
-        for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 14:05:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797545101; x=1798149901; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=puS/+yXvDREdIdWQbGyCqs3qwIE9xovpswT/98D5Sm4=;
-        b=Z/z+btr62D60nC42d6Pd90hXDHXhNIbBPn4HOnbItUrrnYC3aSokue3v6rCAdp4Jmc
-         olG3GjGXkKepgKsbmcfqsIyyKkdz/VgIYdvrF8D1EKhSrCNml3I/hjkgh4EsmSY5LB1g
-         NF7oSRq17b99ddKjVNo/QGpudAPVV9CIITdBpAPMCbid9nKMpKCu64E24gwVC7yIkBGY
-         Cv07HrvN30rzoBZuecCxHxknU/KefwP+Yqnn/JSJToz4k0KkZoIBTywPANCGAAAjIDbt
-         /ikZDfx1DWBpcgEh5YKV57FS1qUVe0jycE0KQHFaMXYgDO/aH8ey/OA7HfBVFzH5BON0
-         PGbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797545101; x=1798149901;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=puS/+yXvDREdIdWQbGyCqs3qwIE9xovpswT/98D5Sm4=;
-        b=b5zei2lX9qKN7t8QqhQiSsJ53sk2DmeqZKhumXVk53Ix1Z7zSV2Evo9jrzzbwfeDBh
-         BPPNvWB9000g9NcsxaPolX1jyrT/F/Pqoxdu0mWNcmF/NWWjbFDQ7Gtd8Z0qRBgCuoft
-         rnxS1VNqvO4d7lA8G+1TyhuZCP5R7wOAPu7bulkz0Sfs6rDoB6w+e0x7WLLS28+09+Xg
-         LFefw+7l0k1tNj0QRg0KC8+EHHn+eG3eNyPW63o8olwsntoqHB4rIVWVXNEbt1vS5Ozk
-         TCOJVPFnqtTqSpP8Wa42gbxDtiWRsjGiNtSPLQGYKeabvMGfWCNNPm1L7JHtAJLxlU38
-         IbnA==
-X-Forwarded-Encrypted: i=1; AL+hErHDlieh8DHOtLWhqEYBxeay0H4Hhy7GpQ3aYQc6NAFBtXp9NsWn3iaxUmVIWz0dEMd7hnEynmmWx5c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE13/8UlVDL7ZNflem/Q7tojB55qwvnIMsrhGW6J/2vU20WlVcl
-	gKCRDyYBNc+WKH3PYFF2fXXcgOPuiKBJFIL6p3LjWaJ9oFP5wAd3M6ILVWyqZaV1aw==
-X-Gm-Gg: AZFdTZe4/PdLCPICnUiQAD/CZRfsfHgmhvptOynxITj/bWE3jRiDBs9QIq48y/Ec6RE
-	cuHcctQBF69YLmhJ9xRzhutyZ7FzvtpKfsl1QbK9jiKYZT8Tt2bvq7SME+gze1F+rbbsMXTePy3
-	eSz3YNovU8iAb8nTBjDM2NJK+a8q9LEsnEKCKzEALlrHdeOP41+nTV5m34HMj/Uga1Jv/jkT94m
-	vgYN8PvGsk6Vp4hI2V1dfXlAQJmkR6Df4x2l3taQep/bE7HVsmF97xsKwSGbDsp7gAg3sMX5gmd
-	vSeefqrU8dDIketLkEjf5MgJkO4kGeMmbM7yv2HRmzX7xslLBUVWe4S/ByG8XPiNGFnf0G/3g8S
-	3dMYEaXXrYialV/esoG8STj9jtQMMYHRlTs7PfWMzc/8z1yhVF6alD3uzmzV+CfYdFsYaPM0SkO
-	vP1eksluvLb+hdXlxswTtTlmq7DWrZiKzxbrsuQ0EKIf0qzM3xmVcXQD2J5QqdbrG9kUNoRrDuQ
-	wH1DTyKXaaX1UKo4u2Cjc314YQBAFrtKvh1U50YUdnBZ61ZPl2pBdc84LFWYj2wqegXNiJTwuEJ
-	jn0YT4VzHUzfMQrk2DHMZliMoelH7a47Z9MWrwbCXKS6kMZySERXKhJxkn+SoWqSLehpBRpX5Fw
-	7muf9+pxnR0h1Z4X9M/IQvG/xNW568d8xMV6+
-X-Received: by 2002:a05:6a21:8b0b:b0:3e2:5d77:4bf3 with SMTP id adf61e73a8af0-429e301af8dmr3451732637.0.1797545100796;
-        Thu, 17 Dec 2026 14:05:00 -0800 (PST)
-Received: from localhost (192.150.203.35.bc.googleusercontent.com. [35.203.150.192])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce403c9413csm692360a12.8.2026.12.17.14.04.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 14:05:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ24rFRb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20C11F000D9;
+	Thu, 17 Dec 2026 22:31:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797546680;
+	bh=SwnDepMAaYICx81ST3+lueK0rTHR9xJ6/tpCni0gBNE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MQ24rFRb/oLh/h/vzi7HWdvy2wtOTG4VQvn0ySuGcXVn8f07hwMaXxITj1YVMzQl/
+	 25008dqQlPs4Umav4dTP+045MuauOlAKdOuMihE0vgdSra70JMQzbehsvUdnHRdzRE
+	 f5ZSBN0eQ4/+gLY/Ghxj4MHY9yflPAfTXQbvS3rnz2Z+F+D8klrgIna6q6x+XspOm1
+	 Kv7IUHrzzBezrM8IuHJGXuhihrkblNrPcPRSxRPOwd6+BvGZ6wWZmBTEFsV9joXoDm
+	 +u6MZJjGhw4sgPGzKLHqTo/nRHNnTfO8K/Hc1UqGgNt7u075maaoYFn/iaJVxYdVwO
+	 mOPw2E3NQtSHQ==
+Date: Thu, 17 Dec 2026 22:31:18 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: "Ousherovitch, Alex" <aousherovitch@rambus.com>
+Cc: "Krishnamoorthy, Saravanakrishnan" <skrishnamoorthy@rambus.com>,
+	"Wittenauer, Joel" <Joel.Wittenauer@cryptography.com>,
+	"Nguyen, Thi" <thin@rambus.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
+Subject: Re: [PATCH v10 0/5] crypto: cmh - add Rambus CryptoManager Hub core
+ driver and AES
+Message-ID: <20261217223118.GA1493153@google.com>
+References: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
+ <20261213002248.GC114276@quark>
+ <CO6PR04MB83470DD7BC01B15711EDBEE2D75D2@CO6PR04MB8347.namprd04.prod.outlook.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -88,43 +71,61 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 14:04:59 -0800
-Message-Id: <DNNCK2PV921P.2YTQQAOX6VEWX@google.com>
-Cc: <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-doc@vger.kernel.org>
-Subject: Re: [PATCH 0/2] vfio: selftests: Add kernel config fragments
-From: "David Matlack" <dmatlack@google.com>
-To: "Vipin Sharma" <vipinsh@google.com>, "David Matlack"
- <dmatlack@google.com>, "Alex Williamson" <alex@shazbot.org>, "Shuah Khan"
- <shuah@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
-X-Mailer: aerc 0.21.0
-References: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
-In-Reply-To: <20261214-vfio-selftests-config-v1-0-bab31945668e@google.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CO6PR04MB83470DD7BC01B15711EDBEE2D75D2@CO6PR04MB8347.namprd04.prod.outlook.com>
 
-On Mon Dec 14, 2026 at 11:06 AM PST, Vipin Sharma wrote:
-> Add kselftest kernel config fragments for VFIO selftests and document
-> how to merge them into a kernel .config. Having these fragments in place
-> also gives upcoming VFIO selftests with extra Kconfig requirements --
-> such as the BAR write-fault test [1] (CONFIG_MEM_SOFT_DIRTY,
-> CONFIG_TRANSPARENT_HUGEPAGE) -- a place to declare them so they do not
-> silently skip.
+Hi Alex,
 
-> Vipin Sharma (2):
->       vfio: selftests: Add kernel config fragments
->       vfio: selftests: Document kernel configuration fragments
+On Thu, Dec 17, 2026 at 09:24:50PM +0000, Ousherovitch, Alex wrote:
+> On Sat, Dec 12, 2026 at 04:22:48PM -0800, Eric Biggers wrote:
+> > Is there any evidence showing this is actually useful, compared to just
+> > using the existing well-tested and supported CPU-based crypto code?
+> >
+> > In almost every other case, offloading the kernel's symmetric crypto
+> > operations via drivers/crypto/ has been shown to not be worthwhile.
+> 
+> Thank you for the detailed review.
+> 
+> CMH is a hardware security IP block: its crypto cores implement
+> side-channel (DPA) and fault-injection countermeasures that the CPU
+> implementations do not provide.  The driver lets in-kernel users run
+> their operations on those cores, with that protection.
 
-Thanks!
+The only mention of this in your patchset is in the dt-bindings, where
+side-channel protection is admitted to not be present in all
+configurations.  How are users meant to know which is the case?  Suppose
+it's a configuration without side-channel protection; won't users need
+to use the CPU's crypto instructions in that case to at least get
+timing-attack protection?
 
-Reviewed-by: David Matlack <dmatlack@google.com>
+Meanwhile, everywhere else in this patchset the benefit of this driver
+is claimed to be that it's an "accelerator".  That implies that
+performance is the primary motivation.  Yet no benchmarks were given.
 
-Some more things we could do to make VFIO selftests easier to run would
-be to handle the vfio-pci module parameters, e.g.:
+Longer term, note also that CPUs will eventually be able to protect from
+additional side channels including DPA (e.g., by implementing the RISC-V
+High Assurance Cryptography extension).  So I still don't expect that
+the possibility of gaining these protections will end up being a reason
+to resurrect this obsolete and problematic style of offload in Linux.
 
- - Make vfio_pci.disable_denylist writable from userspace.
- - Have setup.sh enable vfio_pci.disable_denylist and
-   vfio_pci.enable_sriov automatically, and cleanup.sh restore them back
-   to their original values.
+> Kernel TLS, IPsec and MACsec accept asynchronous implementations, so
+> they can use the driver.
+
+Do people want to use this in those specific use cases, and will they
+get a real-world benefit from it?  If the motivation is protection from
+DPA in a case where that is in the threat model, will the full stack
+actually be protected?
+
+> > Is there any demand for this patchset from actual users, along with
+> > benchmarking of it vs. the pre-existing code in a real use case?
+> 
+> CMH is licensed as a security IP block.  A silicon manufacturer is
+> integrating it into an SoC, planned for launch in Q1 2027; we will
+> share the details when they are public.
+
+That only says that someone is adding the hardware to their SoC, not
+that they want this Linux driver.  So it does not answer my question.
+
+- Eric
