@@ -1,97 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518133;
-	b=rxvMG7H6V2M+AJJjAklNmZVLO2TanlkJ3hVvuzbAZPFj3clLLxJAUJwIozNfgnyuPstg
-	 fluOH/pD5684PK6d0iT+pqGZbL8A9UhfQOLMDBp2PBYBX2wDOHUNExXLCZD274qt8UeJG
-	 rWRyoJowyjVCoT6cURkFKyMdvzu+kiOoW3BHWG6Z9eyNBSGB5Emr8tqdAAllU4b9SUjCu
-	 dTASDAlaQnCzD84mP7Ags40ksk1N9hLJRDjm8q7YkGQ0AuHYVac9Dft2WJCpoJnDfy9sb
-	 B3RTcL3rVfDSfrKAmu7HwQnsbFnFHMVEbuiqhytv8XQQ0YWHDrZENbLSgwpXYRE11kg==
+	t=1797518355;
+	b=467PayFvGYeHoOqz2lMw15a+my1za0896lAhMQRfz2hRpENOZuTTrIQxzM9f7BRYA4HW
+	 /1PfVD9HET+GnKKKoX6tWCpec8RyJRdMmgjm+CeoP+5+T1wuMVKfEW6RRxwdK0TNgqGS1
+	 Qyb4+wMR3ionnDA/fV4L76E0+KgZuJC1dHz5SJvA22SoXb5SI9XQklbPIuMJ0nTBm1mIA
+	 lF/uvSccM2wNq/O7W+qHgA6OGqCYOjWO7VmmRxo7eZRLOjDTuqy8iViR0l9F3475hWkxH
+	 sWnr5vrXA4Tm1vOAESWD3qjTM8yecDXTCXDB5lHf4fpqN2iA2Ow962dlNd3+8kyYlSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518133;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
-	b=yyMCA7t+UIv0OFGg/Uyqs5nahYuOTecWR8XS/BZ1r1VsmywYXWdpl8ZaOnbTk0UfHKz0
-	 OGPwOh1c06f0AP7nqlKgPR6uQK+8/s0a5TDZhHPpEWn0f10I2lTYj8dQ5mmdcwIBJrVsH
-	 YP+F5aQgvUvyslCGaAivf3mXXaePefVQXJ5lJBHPtfiH3c89/rAXIa42nDi4EiAQ69wXR
-	 Oo2bDekyNVXBWEvpmrd1I9EYwueQ7gerLJaMNVB8GlKT+ruvKhwByY0S9ru/BSiKlwD/e
-	 sPSK+NJ71bgoVCiqPVjVgNiR/j3atSPikfbjrRmNKOCDUS/J7ge90c8t1RM/a+uFjZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518355;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TOC1WJywUxhCtid586p5AKjphQeRDWXyBFWlIFrbOqo=;
+	b=kya3dtPKBox7Q4utvA6aP1SSGaEwCGAA6GMpG+ES3+m8I8sZQYBDBS2WcikWpm+qMqob
+	 1ZwcurUfjRijB8N6EuNVHxY8ZGKeieX5ejzZ9ROrLcv2LvrhuDGqhvVicMKUu+VE3U7DI
+	 lU3ssMFAacm8GwLLt/VCespj1C6NxLCIM77kobkPOKIGq3fqs4K8i/FzimLjvJQYoxi+M
+	 R0N9cnIrEG3yRKR/OR9J8MzUgPMzrK5VatoMgSBHiLmCJ6QnoMqfgG2LgSeAbkOxb+DnK
+	 78tvyV8FZJURMZvAQrXrgVSiVJyDxt3dnBiIqZhEc0YQ0SXhlXBwv3Fcd71b3ABI/Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fkJ1aYnD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f0rW7Lmm;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UVajJ3/1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED0F606A32C;
-	Thu, 17 Dec 2026 14:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED0F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B86606A31D;
+	Thu, 17 Dec 2026 14:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fkJ1aYnD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f0rW7Lmm
-Date: Thu, 17 Dec 2026 15:35:28 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797518131;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
-	b=fkJ1aYnDVW2p+8KSNU6lcFrsJTWyYHZ5ayGF1MGUF8qmrmU/jIsHvMysGLjdsjoRQ5Mxh1
-	QNbf/Zv/HsI07Hs8fbFW1fTY+FjNTbU3mXkCeOqp+ckkNpT96HQ30L2H6DbfOeRgTeoqTW
-	ZvVpX/WRIeph6nYo5sknSjj+wjnAl0fAC2zefX7JQVBCkjpkPyZfHrwIhxlFIZJ9huZR3O
-	UA1anUgYmQSR20wPvSVPdW8Gdrk7siAHlJKwf5vkzHDcgVgzhwwnHYLL45pBD5bbijEsZa
-	/UlmzST6skZjOql0E790ZX8MUMEZqvK7uzXS01I2eECT8JFkCFb605iWLKCi8Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797518131;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YMXOn6N91L8sZF3/9o5mYLVowiQ0GGRpdUMFglUIpig=;
-	b=f0rW7LmmEeSKZDrZRQpyDjqwExw5ndzF4PBDOCn6TXXT6oxFOjnUp1pZYwAHbA8TvQ9pmW
-	pVbC9pHdnZa+nkAQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Matteo Martelli <matteo.martelli@codethink.co.uk>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVajJ3/1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5EF81F00936;
+	Thu, 17 Dec 2026 14:39:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797518355;
+	bh=TOC1WJywUxhCtid586p5AKjphQeRDWXyBFWlIFrbOqo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UVajJ3/1lhTiKhk9uCH4+j6X2dF92DvNEtk9nEBn2wOkwGOu+rm9kf+9KmWwyOfW/
+	 G2AbyXkGyTHWVFTaQFLzqVWO0m5PUioDqP3Pg8nuwRUY04uq0pgDHtjr+W+XUYHnkQ
+	 qteM1dLvLmeaP8elaRDiUUr4c6Bjcd0fgV7Hn8BY2otpinaSQtoh2y/gbSpnGduTM4
+	 JGNf60Zws5phw3poepK+ySedxQmbdQGCoJJP3Psnq1hUjEzajMKELMfLDJ31pENsvh
+	 z0/iJztvWiG0/FaMpVvNkJr59Do9x7L+7dTjserjROGpfii1mMpLOIUc6bOUIF9Iw7
+	 4JTTO1qUrvAew==
+Date: Thu, 17 Dec 2026 16:39:06 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Mukesh Pilaniya <mpilaniy@redhat.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+	Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v7 1/7] sched: Mark RT_GROUP_SCHED broken
-Message-ID: <20261217143528.HDn3Jpgr@linutronix.de>
-References: <20261214-sched_dl-v7-0-7f8335bb9521@linutronix.de>
- <20261214-sched_dl-v7-1-7f8335bb9521@linutronix.de>
- <d6b810bf1d16aef0600a5ea27180cfc8@codethink.co.uk>
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] arm64: kexec_file: add EFI zboot image loader
+Message-ID: <ayP0Ch9YPwchStvI@kernel.org>
+References: <20261217-zboot-loader-v3-0-3937e270e58a@redhat.com>
+ <20261217-zboot-loader-v3-1-3937e270e58a@redhat.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,50 +67,60 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d6b810bf1d16aef0600a5ea27180cfc8@codethink.co.uk>
+In-Reply-To: <20261217-zboot-loader-v3-1-3937e270e58a@redhat.com>
 
-On 2026-12-17 10:33:45 [+0100], Matteo Martelli wrote:
-> 
-> Hi Sebastian,
-Hi Matteo,
+Hi Mukesh,
 
-> On Mon, 14 Dec 2026 17:29:15 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
-> > [...]
-> >  ---------------------
-> >  
-> >  The default values for sched_rt_period_us (1000000 or 1s) and
-> > -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
-> > +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
-> >  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
-> >  real-time tasks will not lock up the machine but leave a little time to recover
-> >  it.  By setting runtime to -1 you'd get the old behaviour back.
+On Thu, Dec 17, 2026 at 06:25:22PM +0530, Mukesh Pilaniya wrote:
+> On arm64 with CONFIG_EFI_ZBOOT the installed vmlinuz is an EFI zboot
+> image: a signed PE/COFF wrapper around a gzip-compressed bare Image.
+> kexec_file_load() only has a loader for the bare Image, so it rejects a
+> zboot file at probe with -ENOEXEC; under Secure Boot, where it is the
+> only interface that verifies the signature, this leaves kdump without a
+> crash kernel.
 > 
-> I think this text is very confusing now without mentioning fair servers here. So
-> perhaps something like the following might be more clear?
+> Add a kexec_file loader for zboot, enabled by the new CONFIG_KEXEC_ZBOOT
+> option: verify the PE signature over the whole file, decompress the gzip
+> payload in the kernel, and load the resulting Image through the existing
+> Image loader.
 > 
-> The default values for sched_rt_period_us (1000000 or 1s) and
-> sched_rt_runtime_us (1000000 or 1s). This means that SCHED_OTHER (non-RT tasks)
-> would never run (0% CPU time reservation) if the whole CPU bandwidth is taken by
-> real-time tasks. However, note that fair servers are enabled by default to
-> implement RT-throttling, and they reserve 5% of the CPU time for fair-class
-> tasks (TODO reference to Fair Server section in sched-deadline.rst). These
-> defaults were chosen so that a run-away real-time tasks will not lock up the
-> machine but leave a little time to recover it. [...]
-> 
-> And then add a reference to the fair server section in your later patch.
+> Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+> ---
+>  arch/arm64/Kconfig              |   1 +
+>  arch/arm64/kernel/Makefile      |   1 +
+>  arch/arm64/kernel/kexec_zboot.c | 271 ++++++++++++++++++++++++++++++++++++++++
+>  kernel/Kconfig.kexec            |  10 ++
+>  4 files changed, 283 insertions(+)
+>
+> diff --git a/kernel/Kconfig.kexec b/kernel/Kconfig.kexec
+> index b7e29e4d4ad0..46cc056acd8f 100644
+> --- a/kernel/Kconfig.kexec
+> +++ b/kernel/Kconfig.kexec
+> @@ -120,6 +120,16 @@ config KEXEC_BZIMAGE_VERIFY_SIG
+>  	help
+>  	  Enable bzImage signature verification support.
+>  
+> +config ARCH_SUPPORTS_KEXEC_ZBOOT
+> +	bool
+> +
+> +config KEXEC_ZBOOT
+> +	bool
+> +	default y if ARCH_SUPPORTS_KEXEC_ZBOOT
+> +	depends on KEXEC_FILE
+> +	select CRC32
+> +	select ZLIB_INFLATE
 
-That might mix up things. _THIS_ rt-throttling is only related to the
-group-RT scheduler. So if you never add tasks here then you will never
-experience it. Also the fair-server will not help here if your RT tasks
-run away.
-This is one of reasons why I want to nuke it away because it is
-confusing it its current form.
+A comment or a help section would be nice here even though it's not visible
+to the users. Other than that
 
-> > [...]
-> 
-> Thanks,
-> Matteo Martelli
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-Sebastian
+> +
+>  config ARCH_SUPPORTS_KEXEC_JUMP
+>  	bool
+
+-- 
+Sincerely yours,
+Mike.
