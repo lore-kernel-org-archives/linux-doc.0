@@ -1,68 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521400;
-	b=oLAjwhTZM9EXRszWXyEj3XQJnbxQN8c/SxaK3Fdjb3ulnlD3Vvbs5wvYsQgOcclO47o5
-	 DzZ1sc+kbjGjeK2WFUK+COzEY1XEB6BI1rkedn0ELmj+h2h+Aoi0ZIDaKgseUzawVDG3F
-	 Bf/KiLJXkBoWIwbqWJE/lNBLqF2/d6O5bZqqeDLJg1z2SivTWVx+CHok5h+xLhTJeBwxw
-	 OtIwqrytO9p0SVAHd2AR69ufRvJYEUZDKQrdJYd+YdDvsmJTEamAp6rVvbzkcBrVmDOaQ
-	 n8YXzSRj03dS8IYsCpvdxvcstqW+6wQ3aAHapcWuEGTU/4wiGBa5BvC6Cp0v/dMkWNA==
+	t=1797522592;
+	b=yJ/dwiYnsIMegR22NDAi8PpNGhBKYlE46IqffMtYIKaZenJiB84qJ0bM+rH5f0cfTMUa
+	 JtoeeRV9No6efo5dmi8zRCI6QZvaNoTo0bDYuw5UZdimcDYOKSj4rCdO7fLJ3DAv8F3th
+	 x0Tx72rU7t5JCDF0VieyXg/DFD46yuCBSii6Er71DcK5hkISiCApEcMIqvS/pgVdU/3/v
+	 G8WeUzYBRjzER1ArcLFn2bm9F13Y3oNwtboZ0hJfz84Zzzw+E/iC1QH4M3GbZ0drafGFN
+	 NNx38edw5ve8UHKGQr6JlxEz350Bvj15Ka6uldRz5YDEiCaEEjZ8At85bx83TWl7uhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521400;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Nwf0HEYp1q2yaOqPkAAzeHgI0qCPJDtI/GDlU8X1w88=;
-	b=RVBmMHT+3ovm+50uBbxDwGV/4VJ3O5VNyFvhHmqFebt2EJQVXPxR+abNEp3mfiHiusII
-	 OYPYWI2FHk1eL7lg5X+Z/ZsDkLhW3588i+hMTGpB/xK9GvwRBf7US/12UvLt7WMM/6P2L
-	 PPPyQSKSoFHUY+dPHfWHDXf/AdrS3+PIjZ7dhOXe+hOGOQJfYURszE7jDC+DYxlVizK7H
-	 Ia+4CrHo5yxjvwb+6YIAQG+iOX80hGluY0Y/HL2/B6TEZVGXgl/ejh3Ot6z4vKaLIlRWH
-	 So2PsUe5sSmr7diFxnY26K/Wq52awlXHo//jyBwWPxmFqrxBPS3ej49rdxqVkfSqOdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522592;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hdjMKNdiHCuXTo5M4PfNPllsUiGKMZ2P9vmhMA8XUdU=;
+	b=Ix2dLbqSuE8rxh6IA1jfQUQfUQUgHrgaH0Sd1vYk4Y0lLvHEnoUVwA/l2lQXxGGFhsel
+	 OiZ3OdO3tvjSxia48guARTa8Zwpi0470wnAFWpz0fehi3yO89ctHUpeHnkc9Jq1VdkHwH
+	 Ljberwg+QIRQUxdCjJul/rqxf4lzgcUlKe7cIKJ+SC/Q/JPfX9gtUPIt/dkD7VkslMi7S
+	 euDuCii8e63Fu3Hn4jeykY2YP8OgWOWB3sApx7DUxX1zwiQ9yAe3EKG7AJcye38ixOjmR
+	 CC9JIcfrNRGMyQWc3Ze+gw3LYcG5hWFV+1Wo5srexWxVtHxHoTWziTNFpigLH+TuZKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzFvdBqT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="TjC3F/4k";
+	arc=none smtp.remote-ip=203.205.221.209
+Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com [203.205.221.209])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EAD8C606A31D;
-	Thu, 17 Dec 2026 15:29:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF15606A31D;
+	Thu, 17 Dec 2026 15:49:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CF15606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzFvdBqT
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1AF151F000DD;
-	Thu, 17 Dec 2026 15:29:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521399;
-	bh=Nwf0HEYp1q2yaOqPkAAzeHgI0qCPJDtI/GDlU8X1w88=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jzFvdBqT7ioZUxeeO4Czi5SMJtHJ8pDpG/HrbKk7IoT+P5KFgnopjFv8VbAbYA9D1
-	 KqeVNjgMG+uzYizrdxbrhIFYLMNrbG+3XlKeshG/fBZCgf/iVsx+iHZP+TsxOPY3Ya
-	 RxG7GNYpkGiZz9Nku0mqdL/ALaF7gUiwkbR87niN1WaqssjyaHAkhTWLZA1XOmAr0y
-	 MaRn1GZXn4qWqOQh4aUDBsnT84I1+BhxOY1KtHKsKuQ+s+2PYFff5GTjNSu2QBnRRu
-	 fFAPGoWKIdAOtDDYUfcEQcf3mhUlr7CsiioLAYz+41q2vB0epZyizuf1FfS6YqNEAR
-	 oeNVEMS7KkaxA==
-Date: Thu, 17 Dec 2026 17:29:55 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
-	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
-	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
-	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
-	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
-	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
-	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
-	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
-	serge@hallyn.com, skhan@linuxfoundation.org,
-	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
-Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayP_88KSPe21y09f@kernel.org>
-References: <20261217000802.3450604-38-jarkko@kernel.org>
- <20261217074342.237968-1-jarkko@kernel.org>
- <ayOS3wBg816YgUDh@kernel.org>
- <ayOh0N0rA4LCcEUx@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=TjC3F/4k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797522581;
+	bh=hdjMKNdiHCuXTo5M4PfNPllsUiGKMZ2P9vmhMA8XUdU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TjC3F/4kACZ+MuYRFk+bm43EgYe/pZCdpxPo3WTmfgjQptGCuoalszYb6bhX/zBYB
+	 2LQLfu5r57VPSZaYcMmMbWkBsMJpnLja0ubD1n2cy+TnpTAYwgbTquZFVhzfH1+c4j
+	 t6QDzszR0YYUvi6/DrI/5u5/junFAPtL8wzjID5A=
+Received: from dDostalker ([122.224.70.37])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id C6538EFE; Thu, 17 Dec 2026 23:49:37 +0800
+X-QQ-mid: xmsmtpt1797522577t5gagpxfz
+Message-ID: <tencent_BDCABD691DA9C5044EBB89ED8C7C6C1AF006@qq.com>
+X-QQ-XMAILINFO: OYfs7Sg8y+Cvq0x7WzNopMWzU7J3jpH2i9R56GYQ3gQfo3A5+VIUzUxGxd9xjV
+	 efKPtaLHFgmb3SS5VAGqegcHIXJnL5QavgnmpMObZog0iZULbEnrEjCksN+W7gKTSQFgd7+ngiKC
+	 2qA5WXnaAJb9Deb7S3J3MNIR+ZA07fjc+8QjqgYAxxykz7oTU7vRhWg4jCFqzdaoVoz0MXboaTMn
+	 ZW3WzBF8QJbQv+PeWLutCs8cahYgKTPnxVFxlr8CQmXzltMVxCazLzGC/EjgDoYDOt3uGzBYkB/d
+	 okOvx3Qeh5c89TTqAgye/6Q6Q+/AMEn3BeXxHL+vPwXw+dEMH6dS4d7b2SRsdpY8wE8h34OR1Jsl
+	 uwVoyKlzYnANBWKL80lyJlIvryGR/3tD7xXBNtU2Lg1R/oJTWTF+5R2BQHzcu3+yVDd9inrksR26
+	 Qx+/FzaIG/CYpLpADYEmqXxtxYoSztdO686lojY37TkfaKQt7+bJSizfvowo3R0WDJ8xAMMtUJPl
+	 Y8Bf6AJ0pxmXkBrdMA8khbl3BTALj32wsWrtEM+YbDZlSSafrhoSjSeLTmQj3aEcU4rE9mRjRD3w
+	 ETANvbYKiEBLOp2l+ZLg4L8lxilShholBSijRyTN+3Z2IzGkvYfsGJy4ftXNSFnkemwZUwjtiF+T
+	 ikUHF1EaoZmqf6WV2+a4paCe63kjKVGdXX8OVFxDPVziFMw115eE99JA6/m5PWTEaWJpil9dHVmi
+	 vU3XaGz1kMV+KrE0XzuVJbYCxU8kjb/oy1bZhhhAw2c0a2KdSg/eFmfVjKFDOl9sfU1LdMhDgW7w
+	 5gQIrbh4xqaLlXfhhKMDmRL//NM7x3VNp1fdnbGWoEZF5FMJp/DgsndNrHZGA4NbcjBu9QXTiZjP
+	 vp3jT66krYkH8mV99AnCOmuGBb0PTIL3FB4wB6YS7AoYRoYfpFT2a/mpBI7yT2+JEWUIHiTmNPSW
+	 Xn8RhG1kWxKTPxU0qqMbyH+07pYTYt9Hgk2m2rZjoUCAEiEll//nMcfM4a9KBu79QIwbjH7/UgVT
+	 1Tjzjdg55/3OhkcmxfJfJoJhfkwo22+CGv9zaeaBeMqgek5TE4RgQEt9eLJaZ80X6zOGiLlUwboJ
+	 Q91CknRZNF1FUnLU0DTo2ofIj/MQ==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+Sender: ddostalker@foxmail.com
+From: Ronghan Yu <dDostalker@foxmail.com>
+To: alexs@kernel.org,
+	si.yanteng@linux.dev
+Cc: chao.liu@processmission.com,
+	wy@wyuan.org,
+	dzm91@hust.edu.cn,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ronghan Yu <dDostalker@foxmail.com>
+Subject: [PATCH v2 0/2] docs/zh_CN: translate perf security and LSM BPF docs
+Date: Thu, 17 Dec 2026 23:49:33 +0800
+X-OQ-MSGID: <20261217154935.111292-1-dDostalker@foxmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215172340.944876-1-dDostalker@foxmail.com>
+References: <20261215172340.944876-1-dDostalker@foxmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -72,62 +88,54 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayOh0N0rA4LCcEUx@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 10:48:20AM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
-> > On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
-> > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > 
-> > > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
-> > > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
-> > > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
-> > > 
-> > > Use tpm2sh from Bash to build the policies and load the keys. Skip the
-> > > tests if tpm2sh 1.4.6 or newer is unavailable.
-> > > 
-> > > For modular trusted keys, also test recovery after reloading trusted.ko
-> > > and rebinding the TPM driver. Run these tests before dm-crypt pins
-> > > trusted.ko and look up the default TPM again after a rebind.
-> > > 
-> > > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> > > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > 
-> > This makes so much more sense.
-> 
-> Additional test [1].
-> 
-> serial_lookup()
-> {
->        local key blob result
-> 
->        key=$(add sealed "$seal")
->        blob=$(keyctl pipe "$key")
->        unlink "$key"
->        blob=$(with_policy "$blob" "$policy")
->        key=$(load_policy "serial-$$-$RANDOM" "$blob")
->        ring_contains "$key"
-> 
->        keyctl setperm "$key" 0x0a000000
->        result=$(keyctl pipe "$key")
->        [[ $result == *"$policy"* ]]
->        if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
->           [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
->                echo 'Expected the other session to be denied access'
->                return 1
->        fi
->        unlink "$key"
-> }
+This series adds two Simplified Chinese translations. The first patch
+covers access controls and resource limits for perf events and links
+the translation from the admin guide.
 
-I'll post a new version because supporting signed policies via policy
-subcommand was not a great idea.
+The second patch describes how to write, load and attach LSM BPF
+programs. It adds the Chinese BPF and program type indexes so readers
+can find the translation from the subsystem API documentation.
 
-Thus signed_policy() bash function was still a mess, and my first trial
-for tpm2sh signed policies does not work in use.
+Codex helped prepare the indexes and patch descriptions, refine
+terminology and check the formatting.
 
-I'll upgrade tpm2sh and then the patch set.
+The new files follow the current header template, which no longer
+carries a Translator field (644fa4ac4115).
 
-Br, Jarkko
+Changes in v2:
+
+- Patch 1: add a missing verb and a missing comma, drop a duplicated
+  word, fix an adverbial particle (de) usage, add the missing space
+  after CAP_SYS_ADMIN and remove stray spaces around Chinese
+  punctuation.
+- Patch 2: add a TODOList listing the entries of the English BPF index
+  that are not translated yet.
+- Both patches: run a full "make cleandocs && make htmldocs" build
+  instead of a partial one; no new warnings or errors.
+
+Link to v1: https://lore.kernel.org/r/20261215172340.944876-1-dDostalker@foxmail.com
+
+Ronghan Yu (2):
+  docs/zh_CN: translate admin-guide/perf-security.rst
+  docs/zh_CN: translate bpf/prog_lsm.rst
+
+ .../translations/zh_CN/admin-guide/index.rst  |   3 +-
+ .../zh_CN/admin-guide/perf-security.rst       | 299 ++++++++++++++++++
+ .../translations/zh_CN/bpf/index.rst          |  46 +++
+ .../translations/zh_CN/bpf/prog_lsm.rst       | 152 +++++++++
+ .../translations/zh_CN/bpf/programs.rst       |  18 ++
+ .../translations/zh_CN/subsystem-apis.rst     |   2 +-
+ 6 files changed, 518 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/translations/zh_CN/admin-guide/perf-security.rst
+ create mode 100644 Documentation/translations/zh_CN/bpf/index.rst
+ create mode 100644 Documentation/translations/zh_CN/bpf/prog_lsm.rst
+ create mode 100644 Documentation/translations/zh_CN/bpf/programs.rst
+
+
+base-commit: 28ea7058275e78fdf512ade4a40f519552531394
+-- 
+2.56.1
+
