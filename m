@@ -1,58 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520678;
-	b=FSwL6cvlkgrC9uBr7lUKJEx1wKsxp8a/D0RRTnKiWqEMxyU6JzkrMspljuukvAI+W9AC
-	 bnjrXDv1UqC2XxOSVXWeM2xlKiL9QQrzHvV9XDnsTMmfZngxMTO9KsnQXV+Lgdtu5lU1T
-	 qsMb/PCnnQt4xMp9YZeJEEwuMPfiuOA7vmPaeHYPRGVjW1rLpGxa2HVWgK3Nkcatsl3bl
-	 jsQ5M5oHm8XEyBvYBm1+ISHKrkpK8Lm6f+n27xn2DDv4sI48OV5ynBm1NOuDabrk10paf
-	 zPqvAML+uCcOx5TIRUqGYhrk8P1XyhLESE6sFZde4d8JE9ycigOEpMuEobJ/gj2UY/g==
+	t=1797521400;
+	b=oLAjwhTZM9EXRszWXyEj3XQJnbxQN8c/SxaK3Fdjb3ulnlD3Vvbs5wvYsQgOcclO47o5
+	 DzZ1sc+kbjGjeK2WFUK+COzEY1XEB6BI1rkedn0ELmj+h2h+Aoi0ZIDaKgseUzawVDG3F
+	 Bf/KiLJXkBoWIwbqWJE/lNBLqF2/d6O5bZqqeDLJg1z2SivTWVx+CHok5h+xLhTJeBwxw
+	 OtIwqrytO9p0SVAHd2AR69ufRvJYEUZDKQrdJYd+YdDvsmJTEamAp6rVvbzkcBrVmDOaQ
+	 n8YXzSRj03dS8IYsCpvdxvcstqW+6wQ3aAHapcWuEGTU/4wiGBa5BvC6Cp0v/dMkWNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520678;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=OY1MSlLoU1h/dDLJJlCEf8sFdu02E1kqWI8ooSrJ3g4=;
-	b=FJO1Ce2y/GhZyMNbwSH+0Tyexz97vtNWOcWFgr+VpjMVFXGhCDBSW0e14tmu9XCcrthm
-	 fhnPU6BN8I/zp12rfsMk5qvtZ69hX+lSq5Blz1q6w7X7NZZINR2Hh9EENhNSd9CQTo1q/
-	 9QGVY1GArmCTUYHjuRtI7Y/B7ccsaWmE1ZYa5P0qKCBlvAMT8hIXWE6ZLO/9bhij9YUba
-	 aIgpX4QhEdaPlWiHDZ4BxcNkZOD6NMAxqswW367dE2g3l622eKFfKaqddJk5vgKM31n/2
-	 8VhZCEBOq3K0dIv9RGhbzWp1wJng7cmC6QoBEaXYFW5mjrfP8yrt3n8/WhyVDSuqCbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521400;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Nwf0HEYp1q2yaOqPkAAzeHgI0qCPJDtI/GDlU8X1w88=;
+	b=RVBmMHT+3ovm+50uBbxDwGV/4VJ3O5VNyFvhHmqFebt2EJQVXPxR+abNEp3mfiHiusII
+	 OYPYWI2FHk1eL7lg5X+Z/ZsDkLhW3588i+hMTGpB/xK9GvwRBf7US/12UvLt7WMM/6P2L
+	 PPPyQSKSoFHUY+dPHfWHDXf/AdrS3+PIjZ7dhOXe+hOGOQJfYURszE7jDC+DYxlVizK7H
+	 Ia+4CrHo5yxjvwb+6YIAQG+iOX80hGluY0Y/HL2/B6TEZVGXgl/ejh3Ot6z4vKaLIlRWH
+	 So2PsUe5sSmr7diFxnY26K/Wq52awlXHo//jyBwWPxmFqrxBPS3ej49rdxqVkfSqOdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=H1djetet;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D2D3606A334;
-	Thu, 17 Dec 2026 15:17:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D2D3606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzFvdBqT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EAD8C606A31D;
+	Thu, 17 Dec 2026 15:29:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=H1djetet
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8FE6A143D;
-	Thu, 17 Dec 2026 07:17:54 -0800 (PST)
-Received: from e142392.arm.com (e142392.arm.com [10.2.213.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DD33B3F632;
-	Thu, 17 Dec 2026 07:17:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797520677; bh=wdIki6mo3P0omd0M2evEEmVYTkTpyIrvrYj3vlM04v0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=H1djetetk6LXVlubVQnD9ThKyoRjTRpX8dMkBHGreGSwnms1wmIydhBuqYjMT4RHm
-	 OrpmUuItQH0LERNWDha9XqGnyaaLPyhIym1MC21tKlrX+Y/Ea6pyoBJIcsvuAnJRXA
-	 3qVDKZUw8esfSfMa9UBIwF7xmiUCiuyYthFHuQQs=
-Date: Thu, 17 Dec 2026 15:17:48 +0000
-From: Kristina =?utf-8?Q?Mart=C5=A1enko?= <kristina.martsenko@arm.com>
-To: Jinqian Yang <yangjinqian1@huawei.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	kvmarm@lists.linux.dev, linux-doc@vger.kernel.org, maz@kernel.org, oupton@kernel.org, 
-	yuzenghui@huawei.com, wangzhou1@hisilicon.com, zhengtian10@huawei.com, 
-	linuxarm@huawei.com, pbonzini@redhat.com, fuad.tabba@linux.dev, joey.gouly@arm.com, 
-	seiden@linux.ibm.com, prime.zeng@hisilicon.com
-Subject: Re: [RFC 0/6] KVM: arm64: Add support for virt TLBID
-Message-ID: <3el7wkjf4augutvbitrkrei64zu5sgfux6kj74jxriiztrjpg4@b3ttb3svm7t2>
-References: <20261030065617.4090073-1-yangjinqian1@huawei.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzFvdBqT
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1AF151F000DD;
+	Thu, 17 Dec 2026 15:29:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797521399;
+	bh=Nwf0HEYp1q2yaOqPkAAzeHgI0qCPJDtI/GDlU8X1w88=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jzFvdBqT7ioZUxeeO4Czi5SMJtHJ8pDpG/HrbKk7IoT+P5KFgnopjFv8VbAbYA9D1
+	 KqeVNjgMG+uzYizrdxbrhIFYLMNrbG+3XlKeshG/fBZCgf/iVsx+iHZP+TsxOPY3Ya
+	 RxG7GNYpkGiZz9Nku0mqdL/ALaF7gUiwkbR87niN1WaqssjyaHAkhTWLZA1XOmAr0y
+	 MaRn1GZXn4qWqOQh4aUDBsnT84I1+BhxOY1KtHKsKuQ+s+2PYFff5GTjNSu2QBnRRu
+	 fFAPGoWKIdAOtDDYUfcEQcf3mhUlr7CsiioLAYz+41q2vB0epZyizuf1FfS6YqNEAR
+	 oeNVEMS7KkaxA==
+Date: Thu, 17 Dec 2026 17:29:55 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
+	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
+	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
+	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
+	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
+	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
+	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
+	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
+	serge@hallyn.com, skhan@linuxfoundation.org,
+	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
+Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayP_88KSPe21y09f@kernel.org>
+References: <20261217000802.3450604-38-jarkko@kernel.org>
+ <20261217074342.237968-1-jarkko@kernel.org>
+ <ayOS3wBg816YgUDh@kernel.org>
+ <ayOh0N0rA4LCcEUx@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -64,31 +74,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261030065617.4090073-1-yangjinqian1@huawei.com>
+In-Reply-To: <ayOh0N0rA4LCcEUx@kernel.org>
 
-Hi Jinqian,
-
-I had a look through the series and had a few high-level questions.
-
-On Fri, Oct 30, 2026 at 02:56:11PM +0800, Jinqian Yang wrote:
-> This series adds virtual TLBID (vTLBID) support for KVM guests, built
-> on top of Kristina's TLBID domains RFC [1]. It lets a guest use TLBI
-> domains of its own, translated by KVM into physical domains via the
-> VTLBIDn_EL2 registers, so guest TLBIs only reach the physical CPUs
-> where the guest's vCPUs actually run.
-
-Do you also plan to use TLBI domains for guest stage 2 invalidations
-that KVM itself performs? For example in __kvm_tlb_flush_vmid_ipa().
-
-> Known limitations:
+On Thu, Dec 17, 2026 at 10:48:20AM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
+> > On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
+> > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > > 
+> > > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+> > > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+> > > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
+> > > 
+> > > Use tpm2sh from Bash to build the policies and load the keys. Skip the
+> > > tests if tpm2sh 1.4.6 or newer is unavailable.
+> > > 
+> > > For modular trusted keys, also test recovery after reloading trusted.ko
+> > > and rebinding the TPM driver. Run these tests before dm-crypt pins
+> > > trusted.ko and look up the default TPM again after a rebind.
+> > > 
+> > > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> > > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > 
+> > This makes so much more sense.
 > 
->  - VHE only: VTLBIDn_EL2 cannot be written from EL1, so vTLBID is
->    disabled on nVHE hosts.
+> Additional test [1].
+> 
+> serial_lookup()
+> {
+>        local key blob result
+> 
+>        key=$(add sealed "$seal")
+>        blob=$(keyctl pipe "$key")
+>        unlink "$key"
+>        blob=$(with_policy "$blob" "$policy")
+>        key=$(load_policy "serial-$$-$RANDOM" "$blob")
+>        ring_contains "$key"
+> 
+>        keyctl setperm "$key" 0x0a000000
+>        result=$(keyctl pipe "$key")
+>        [[ $result == *"$policy"* ]]
+>        if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
+>           [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
+>                echo 'Expected the other session to be denied access'
+>                return 1
+>        fi
+>        unlink "$key"
+> }
 
-Does this mean that vTLBID is also disabled on hVHE (and PKVM) hosts?
-Would it be possible to write VTLBIDn_EL2 during guest entry/exit,
-somewhere in __kvm_vcpu_run()?
+I'll post a new version because supporting signed policies via policy
+subcommand was not a great idea.
 
-Thanks,
-Kristina
+Thus signed_policy() bash function was still a mess, and my first trial
+for tpm2sh signed policies does not work in use.
 
+I'll upgrade tpm2sh and then the patch set.
+
+Br, Jarkko
