@@ -1,71 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494917;
-	b=AzbP6tgB/vXyExBw+O02/+3tP3diLp5awTRyWVuuNDmOWtUzY1ZiDf3kZHFmBXFOtzcV
-	 Ckmsmn5m2xDV0g4ztOSztuTkRLvhOTkhBmW9gLYfaLeQrJ8vqDwGItI4126RXDBNqpJXC
-	 rNWhHOuaTLoFp3ri97Clrp8XLyBG6nFTx6GVsvav3aimeRhFWaj+N9gFB8WHSNTUqfKZK
-	 YrCeOdEIxKu4r91MqN2dYZbgu3X3DBhZgpX3LU6fFq3xGcqYtIMx0ywjoQC/nKyKvnAmG
-	 C4GkccF5YX1aCCt+4y73JybE36lGD+5d3RObFhMdqitHNxzIb6SV6xZ5Ai3rAjv3e0A==
+	t=1797496324;
+	b=01IW8pUDp4rceuEDF4GGQpQvS5g4XJHf1E4NNJrp9f22mYpeA/+uam+FmY+9DIpD04lr
+	 0Dm2/bnXHqRi5/wg+2KGMIhEnNW3i082D+8BQKiSlZFMw4fvzi/0DsUkYDslCpJ4t3FSH
+	 JC0jkuoj218hhP1/r+uSQ4kXETVj5WSKpVmljQWxdOEJenHD852bAr2o2u3jBzUy36FkB
+	 8w1KdcLO+FAqRSkLHNpGlisd/FoShV12yB2hEncwFYcFCJvJK5HlDKvkq5+t6nkqCQgtO
+	 D5HfhxOj1Fusrv/F7wQJGMjq2NPZbdx6KKi1+mgkhHOCPlxxq78IVNjgmS9kXT8MNGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494917;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=KK6dGht11xYJ7A9fhFsNlnLo/5aTyHK+l0NvuDOF/wE=;
-	b=MVDkaS/ypuFFEgVfEgB2sJJxr8u8TMEu9fq6i0zqggCOzVn3ScBuL3WStQhSbEyalZbS
-	 JI0FzcDwVM6VXk1lIsGU0ElnSXo2NsUVkr4yZFinEzh4f9rHf7VyH9TAuN4Ns0/CFh86D
-	 TG5k4EKEoCzAiyJoxubd3bCqR5i7TBO+jsJQA47hYLpAv6H8R4RcQkSY7k7I2F+u7OGmU
-	 tIsOIDcAKtMD2fCpfogusnbWVxNC/axMvSRHzG48GHWJ3sS5RgYlFrPIWUJVt2DZRul4z
-	 9q0kglapNo+3HjcojbJZSkhxq3ZmAzOOSlHNYvgCFZm7+fn2bfAXJ311/n+K49OWjig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496324;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=dJ06uqUiB8TnE39e9D7gaue7eUiHvoTfYC5O8xkbVjI=;
+	b=X3TqEz03czl6I2UIjpNuRfjKgUSRO/sEp0My5dcu1AgvLkuEfAQ2/4Gv04ByvfWfDO02
+	 FHZtKQAZ9JxBuocULMdjn9UgQhoX7Mpafwm/yHNdq3fx0PUrfqJtL4Ff+1hO1qVoSeYvH
+	 +JUiGOkVjLJBrb14GQNqdrm+xhhYV7HGQTyNK5H6SgXb414R6iiJK7tk4XzfX5XMD4jZQ
+	 WOvURO8C+qOPuzyujkc/hJN13GqCU6vNP4U/SNezfdSPyTv3tDSJP5d2q351vhzK1mr4S
+	 2kwZbrpLGuYW+u+ubqvDRMmQNrNIffIi/R3iWQUSBGciPHcfHszZiB95pBfq0OOd1Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=r4vgYMys;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wDKbJxzs;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F16606A696;
-	Thu, 17 Dec 2026 08:08:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9F16606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F88C606A31D;
+	Thu, 17 Dec 2026 08:32:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F88C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=r4vgYMys
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=KK6dGht11xYJ7A9fhFsNlnLo/5aTyHK+l0NvuDOF/wE=;
-	b=r4vgYMys7ax8C7OrN6NfxIyOwyQNmW9wmvra6F9ytWeLJOX81JVIuheWbF4Zhx+kfK2tWZJ+F
-	yNekYn88hGbTSbiQI7GA7d7NuaoTFcLcd+GYY41nJTRJwA+vIwk/EKhIoTtY+4bpWv+A777HFOK
-	9Q4R0DzQvoNq7bmDfD9ZUjQ=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jqjzt0mPWzKm4N;
-	Thu, 17 Dec 2026 16:06:50 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 6F60540563;
-	Thu, 17 Dec 2026 16:08:24 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
- 2026 16:08:23 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
-	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
-	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
-	<rdunlap@infradead.org>, <bp@alien8.de>, <tan.shaopeng@fujitsu.com>,
-	<zengheng4@huawei.com>, <jic23@kernel.org>, <tglx@kernel.org>,
-	<vikas.shivappa@linux.intel.com>, <will@kernel.org>, <gshan@redhat.com>,
-	<x86@kernel.org>, <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v10 09/10] fs/resctrl: Set up the RMIDs after the CLOSIDs when mounting
-Date: Thu, 17 Dec 2026 16:08:15 +0800
-Message-ID: <20261217080816.1253135-10-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261217080816.1253135-1-ruanjinjie@huawei.com>
-References: <20261217080816.1253135-1-ruanjinjie@huawei.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wDKbJxzs
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 475724E419DA;
+	Thu, 17 Dec 2026 08:32:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0C40B604ED;
+	Thu, 17 Dec 2026 08:32:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 29CA6103C1F81;
+	Thu, 17 Dec 2026 09:31:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797496321; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=dJ06uqUiB8TnE39e9D7gaue7eUiHvoTfYC5O8xkbVjI=;
+	b=wDKbJxzsIKYgmh8ZYZnD+I59vi12L969NOnJg98jOLsrvwF85RZnHcMHZTWVi3jawVlPz3
+	GYYwG46H5FxcTtFIkH9UtdI+QPIaIjcsSGi+ueMFQDSLwqBdC8TcboArJRqFgRfj090SEU
+	IB0r4RbGs8hkJVWLrFOk+p+9T9VOrV4/AVv4vl0FMIzOc9lagSIdVMfwxo1MEsaGkzjCz9
+	gvkPKZUc/LPYOblbCctqhhpEtmkrct+Gi02gmM9Lgvl1vJ+oKjpiAQG1hwJWr6Xm6ptFko
+	SCPigtA2F+Tug1fyyMqcoIy1DDBOs+epteyfrvQD2OyugV8ZzsNEpxQFGs3BIA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Nickolay Goppen <setotau@mainlining.org>
+Cc: Vinod Koul <vkoul@kernel.org>,  Frank Li <Frank.Li@kernel.org>,
+  Jonathan Corbet <corbet@lwn.net>,  Shuah Khan
+ <skhan@linuxfoundation.org>,  Randy Dunlap <rdunlap@infradead.org>,
+  Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  dmaengine@vger.kernel.org,  linux-doc@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  linux-arm-msm@vger.kernel.org,
+  linux-mtd@lists.infradead.org
+Subject: Re: [PATCH v3 0/3] dmaengine: Add support for immediate commands
+In-Reply-To: <1fbb0a30-58a6-4124-8e8f-841fa747b487@mainlining.org> (Nickolay
+	Goppen's message of "Thu, 17 Dec 2026 10:47:21 +0300")
+References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+	<871p7hb9ss.fsf@bootlin.com>
+	<1fbb0a30-58a6-4124-8e8f-841fa747b487@mainlining.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 17 Dec 2026 09:31:56 +0100
+Message-ID: <875wws71fn.fsf@bootlin.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -75,65 +78,29 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Every mount calls setup_rmid_lru_list() before it applies the mount
-options and sets up the CLOSIDs. The first mount allocates the RMIDs
-there and later mounts reuse them.
+On 17/12/2026 at 10:47:21 +03, Nickolay Goppen <setotau@mainlining.org> wro=
+te:
 
-On MPAM the counter of an RMID is selected by the CLOSID it was
-allocated with, and the CDP state decides which counter a CLOSID
-selects. Checking the RMIDs against the CDP state of a mount thus
-needs that CDP state and the number of CLOSIDs the mount can
-allocate. Neither is known when setup_rmid_lru_list() runs.
+> 16.12.2026 17:05, Miquel Raynal =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> Hi,
+>>
+>> On 11/12/2026 at 00:13:05 +03, Nickolay Goppen <setotau@mainlining.org> =
+wrote:
+>>
+>>> The IPA v2.x block, found on some older Qualcomm SoCs, uses BAM DMA to
+>>> send and receive packets from the AP. It also uses BAM to receive
+>>> commands from the AP (and possibly the modem). These commands are
+>>> encoded as "Immediate Commands".
+>> How should these patches be applied? Can I take the mtd patch alone or
+>> will it break? If I cannot, hopefully the first dma patch can be applied
+>> this cycle, otherwise I'll need an immutable tag.
+> You can apply the first patch and the mtd patch
 
-Set up the RMIDs after the CLOSIDs, in preparation for putting every
-RMID in limbo when a mount changes the CDP state. Nothing in between
-uses the RMIDs.
+First patch is for dmaengine, I cannot apply it without an explicit Ack
+from Vinod/whoever else might be in charge of that part.
 
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
----
-v10:
-- Re-add: setup_rmid_lru_list() records the CDP state the RMIDs are handed
-  out under, which is only known after the mount applies it.
-- Link to v9: https://lore.kernel.org/all/20261210034738.4151622-1-ruanjinjie@huawei.com/
-v9:
-- Reword: this is preparation, not a fix, and the subject now says what
-  it does (Reinette).
-- Link to v8: https://lore.kernel.org/all/20261208120853.4042454-9-ruanjinjie@huawei.com/
----
- fs/resctrl/rdtgroup.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index 2cca14dcfc2f..235077ced9e0 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -3213,10 +3213,6 @@ static int rdt_get_tree(struct fs_context *fc)
- 	cpus_read_lock();
- 	mutex_lock(&rdtgroup_mutex);
- 
--	ret = setup_rmid_lru_list();
--	if (ret)
--		goto out;
--
- 	ret = rdtgroup_setup_root(ctx);
- 	if (ret)
- 		goto out;
-@@ -3233,6 +3229,10 @@ static int rdt_get_tree(struct fs_context *fc)
- 	if (ret)
- 		goto out_schemata_free;
- 
-+	ret = setup_rmid_lru_list();
-+	if (ret)
-+		goto out_closid_exit;
-+
- 	if (resctrl_arch_mon_capable())
- 		flags |= RFTYPE_MON;
- 
--- 
-2.34.1
-
+Miqu=C3=A8l
