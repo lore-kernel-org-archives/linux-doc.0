@@ -1,75 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527345;
-	b=Yoavd1aN0U9Zx6/WnWqOPIH51scJFP0pZ4wahjIh9/3cr2Gcd95lW8rwIgA6eRT9BfAY
-	 FXsgkpCQhSC/Q854Xj/9nhPuuB5PnTTe/Xa01stIYw6Coc8Di45xXikskNQGjMWl86Uat
-	 ktorjlIr8zarlelSv4vfZGcL/1wKNc+/pckJ+RIGum7PdnmVp0kX6xbFkKJfm5MKg0E+/
-	 WJfaBJHgDz/ozvbnp3W6AizAY4sGnMaihDwxJPZr70grjoPF4i/ig7rUCgqxEzT6RoclC
-	 FlCa26MNxWePxRAvNJGnEsCkfQz85mH2w5rZdeQOof3HfSkAQHFChwanEFl6TqldVQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527345;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=UohBQBBqudlRyWi5z3A6NpI20AYfTLbZozPDa9KmjAk=;
-	b=j+qob1GRfuTayyB2tFl8p5PauCEY7AsUz3E8LFManbLyWzL5G0EBMwA1pJOtsDkLYFDk
-	 gVWoRz5SEPBqLXQaKZ7pcJ7JpCGjHI+rIuvgRNlog+IvUylwXS9xda68GSCQ/c6QsCy/M
-	 z73pqnPtUo/pF3sYOEzNZYCMlZlaTJ2amfifKXm6cqBmzqzy531++l1l4G6o4D9kF4HmM
-	 0mz8lZoGed6p2fnCjY1un9Iy2eeF9+Erd70RGfatSEEtu9dg2wb8MzclCNphBVIqCgTS5
-	 ReXfxTFZ4bMS9bUwLGoCZA6cwD9UIKw86QcZDnAi4D0KLL6uaLUKUX/esqVrOgaqaYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="djYOBEf/";
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797527708;
+	b=09ycGTV3X5VRga4keuvQtuCw1Mq/cQZGGY0aR2KYromaujLY0QdSSTQpcjyCtQmyNNWU
+	 3eEE9qpObANQPTdTbv1UGwoQNV6WCOkQGCvSZtljV7oIwMgUkfqkLmcAS9SHIgdOBGU6k
+	 Qihxs5HPASt7CS18/hA8y8Q2R/wFYz+5IzZ77PgUv10ZoZ4pt1deSfFBWUVcY7lsClw0/
+	 7QWNjbMT65ViJt/Qf58JDpnibIxUF05k1fEil395D1AoqICeyGweaFwuWXcGwFojqsSXu
+	 emFSxXh/CKoZ5WKDy4ghXreHTjEkM3WGuPlPXLGOWU5NVrCDzB9v/x7pQtEky5T02qA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527708;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
+	bh=utLFDjRJ9z68Pl+8rVBPencttCJxdr/Y+B5046qJDvo=;
+	b=fjaGjz0smR3CFgiEPFatzZK0XxJJxQQywQF+JoN6qZSTt4XA0n3htmpBXHjA7lpaF6Ac
+	 3ibcHfQND0OyRBt2p5/jchH0/JG3NYVEfexKCHE/ABsMx/2R7BILCY8kjTMVKOtAhzgsg
+	 +y1Dz0IZvXsQPbdS1oyxG3PHPbfIpJik0ZyzTcy9tYj+1gKHPhAMmZowMhAR6Ze/x9yat
+	 IqkdjDsQK307VtvVmTixM5S1fMKLzFu2mBiRGhf3mEMJHgfgtAB2OUAiXHHUkNeKI/AO+
+	 BEV+pnbPvPv6wxyFzWm/0GK5C8/5oruGCAz094JxJBEbvYrLWup68SN4kJjUXjqqZ+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=rKDrgDJh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE19B60A2633
-	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 17:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE19B60A2633
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBBE3606A687;
+	Thu, 17 Dec 2026 17:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBBE3606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=djYOBEf/
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-862b2e1885cso1034338a34.3
-        for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 09:09:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797527344; x=1798132144; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UohBQBBqudlRyWi5z3A6NpI20AYfTLbZozPDa9KmjAk=;
-        b=djYOBEf/bNtUa5To0zHSTMDrPahHSa+dtmlqBDa93+A4v+sLsvkEJOjiciEDndRVrW
-         kdZtfk2+Ww/684qoy+DiNenZji2WH8fq5+L1AQ3/KBSPBvRtnuAlOSu1H+feXSXVRwqi
-         aiZVOJ8iMpbyqcEnkoXk+rcHkFGg0jLPb3k1VCLw+IulFF6/7tOC9xKaY3M1m3IXBds9
-         nPSqzri/IIag4VNRyCnS1Db5gN1VLix/NTkmdkkUaiDRvRjMHGFeJezK4pk/mOHitaDg
-         VNgziXddz6oNO0Ht6IY3KzMnrp6Sle2e2HaCBUroHX9iUNYzfWeZB8xrBoUpXBtb020S
-         g/7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527344; x=1798132144;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UohBQBBqudlRyWi5z3A6NpI20AYfTLbZozPDa9KmjAk=;
-        b=gBIDY6VSp0CppDqojGCWcQJPBHIctDhrAAvNi4rToBtgHiKvlt6dVKeY1tr+84c6dj
-         cgt3nK1bVM7Syzwl3mhROoCJkqy71jdD270NgmXhzuXISdSUB9B1H0z4zD+NzAhLQg6q
-         wAzmtFG3zR6UPlyElu1x3Jgxgs8o5WZKo2dkGQPpi/ASMcELOpXtU86wGl1SKdzdn6+m
-         BQCBMLbUXr2kNaXPBesj5DtshlXLUZCzsiY3zCv16Gw5LseGzp1X1xM8qCNyuGHxUiFe
-         uZ6z0rZBi1R+FKQ5VnEDHG4uaX6jsbYPzqeYFX9kXpRZzEgN6k/SxEdhSBnGyhF22qGv
-         CWdA==
-X-Forwarded-Encrypted: i=1; AL+hErGTP+j7wqdqKotPRGCXKyLXJkjvOD2BGmSri3C1H7MX0Bnfn8e+xUca97MxvlAnUF1aDlujMoS4V5M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+ZWXR9+AYloEhs1rKKdPn3kb6YDlWo+OALOJLCxEcHi6srdEZ
-	7UplfLiEX5aGNPq5dRylrJTQ+GvPFiATf43h0ciidSscHuchCYddZtpxTtEoD95TacaQOup+pWa
-	B8eysVLf6TpB8KWGDIw==
-X-Received: from oaec3.prod.google.com ([2002:a05:6870:1643:b0:4a9:9e93:8ee0])
- (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:8183:b0:71b:7deb:6544 with SMTP id 006d021491bc7-725dd2abb5emr1795775eaf.40.1797527342949;
- Thu, 17 Dec 2026 09:09:02 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:08:45 -0800
-In-Reply-To: <20261217170850.3003141-1-penghuang@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=rKDrgDJh
+ARC-Seal: i=1; a=rsa-sha256; t=1797527637; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=n0h4ellxlPYYN1uuFsdgMRtw1Ukk1dMiKopu7mcMs7yrZB2Elk0uwM0/9/JZNh7Bnbx/DxzdF8uJ4PAssKnAIAW4e/ySyOFfNF583LgRvih+hfL0cwaNDHH9E+fOMaGrWbS/JQLF1RvZt3DXJC1BJsnxbivF6Xuf9SUOzs8++HQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797527637; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=utLFDjRJ9z68Pl+8rVBPencttCJxdr/Y+B5046qJDvo=; 
+	b=OYts8yQP1dFKf9LvpARhFeK69DSx0KIIEdIX7W9TkaTi5Wh0o5NBp7LY/6j0trYRsEzvHWlZhxu1cPn7hWNF0uKVQgkO7dBnaylEODiLdG1b434F/S6GWo1iMFl5ZQqyVkg3M1Ab8H2o1r8YmAtMI4jPLgrmUMn27vO0HOrFCCU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=rKDrgDJh1Yvyeqe7s6Z/0T5fDNMSyc8QlToX0ejTmTlLGp2dVLKL6OtR1KdZr9P2Bw79+AuuUkhJfCPaUZMt3+5LlSQ0mIDghCXAqJh+9lPbmESqL3OLutq9fAzlzwguC+m6WnDTN87mDc730Qu0t8e8jKIiyvzjSX/Sad/uIDtTlvostVBgneV8qyxCHjBJ/4pPko3yh7U+iOgH/Sdh7+Mo4FOvgehvn8fn0An8wPZbVtqEswlyI3Xphnlt5EuRsJLvd3JXPoiwfkQlcnAAHK1Tpz3qeW6r/8/Sm1hcQ8GfJkQjIkPG+KZ7MjY3odbtqgKKisymoyJE6pz3vwqBIw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=utLFDjRJ9z68Pl+8rVBPencttCJxdr/Y+B5046qJDvo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797527635269472.01220474566276;
+	Thu, 17 Dec 2026 09:13:55 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,1728 +55,398 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217170850.3003141-1-penghuang@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217170850.3003141-7-penghuang@google.com>
-Subject: [RFC PATCH v3 6/6] locking/rwsem: Add KUnit tests for scheduler
- priority boost
-From: Peng Huang <penghuang@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, 
-	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-btrfs@vger.kernel.org, Peng Huang <penghuang@google.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Expose fan full speed
+ via pwm1_enable
+From: Rong Zhang <i@rong.moe>
+To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Antheas Kapenekakis <lkml@antheas.dev>, 
+ Aditya Dash <mradityadash@gmail.com>, 
+ Punnay Sharma <punnaysharma805@gmail.com>, 
+ Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com>
+References: <20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com>
+Date: Fri, 18 Dec 2026 01:13:43 +0800
+Message-Id: <179752762327.969794.12324754289861664185.b4-review@b4>
+X-Mailer: b4 0.17-dev-a1972
+X-ZohoMailClient: External
 
-Add a KUnit suite (16 cases, 20 tests) covering per-task slot tracking
-and sem->count priority packing (unlock order, overflow, untrack,
-runtime disable, killed queued readers), fair boost transitions
-(wakeup, downgrade_write, SCHED_IDLE, renice, fair/RT class switches,
-transitive chains, PELT sync on reweight, Proxy Execution blocked
-donors, no boost without contention), and a pinned-CPU A/B inversion
-test (nice -10 writer waits about 40 ms instead of about 2 s on UML).
+Hi Vladyslav,
 
-Passes on UML, x86_64 QEMU (-smp 4, PREEMPT_LAZY), and with
-CONFIG_SCHED_PROXY_EXEC=y.  Timing cases use KUNIT_CASE_SLOW; the
-fastpath benchmark runs only with rwsem_sched_boost_test.benchmark=1.
+Thanks for working on this.
 
-Signed-off-by: Peng Huang <penghuang@google.com>
----
- .../admin-guide/kernel-parameters.txt         |    6 +
- kernel/locking/Makefile                       |    1 +
- kernel/locking/rwsem_sched_boost_test.c       | 1619 +++++++++++++++++
- lib/Kconfig.debug                             |   17 +
- 4 files changed, 1643 insertions(+)
- create mode 100644 kernel/locking/rwsem_sched_boost_test.c
+> The Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) has no LENOVO_FAN_TEST_DATA
+> and its per-fan RPM setters are no-ops, so its fans are exposed
+> read-only. Its LENOVO_CAPABILITY_DATA_00 still advertises the global Fan
+> Full Speed switch, which toggles all fans between automatic control and
+> full speed.
+> 
+> When no fan channel is tunable and the switch is advertised with GET and
+> SET support and an initial read succeeds, expose pwm1_enable without
+> pwm1. Accept 0 (full speed) and 2 (auto) and return -EINVAL otherwise.
+> Per-channel control already owns pwmX_enable with 0 simulated through
+> the RPM setter, so prefer per-channel control whenever it is exposed.
+> 
+> SetFeatureValue() gives no reliable confirmation that a write took
+> effect (the no-op RPM setters on this laptop return 0), so read the
+> switch back after each write and return -EIO on a mismatch.
+> 
+> On the tested laptop, the EC retains the switch across platform profile
+> changes but acts on it only on AC power in the custom profile, where
+> both fans ramp to 5200 RPM. In other profiles or on battery, pwm1_enable
+> still reads 0 while the switch is set, even though the fans follow the
+> automatic curve. Do not gate writes on the GameZone thermal mode: the
+> HWMON code works without lenovo-wmi-gamezone, and GameZone still reports
+> custom on battery.
+> 
+> Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+> ---
+> Based on Rong Zhang's "Improve fan reporting and add simulated PWM
+> control" series [1]. 
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 2c5207dd9c53..7aa64f4adea1 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -6783,6 +6783,12 @@ Kernel parameters
- 			boosting when CONFIG_RWSEM_SCHED_BOOST=y.
- 			Defaults to 1 (enabled). Format: <bool>
- 
-+	rwsem_sched_boost_test.benchmark=
-+			[KNL] Run the opt-in uncontended fastpath
-+			benchmark in the rwsem_sched_boost KUnit suite
-+			when CONFIG_RWSEM_SCHED_BOOST_KUNIT_TEST is
-+			enabled. Defaults to 0 (disabled). Format: <bool>
-+
- 	S		[KNL] Run init in single mode
- 
- 	s390_iommu=	[HW,S390]
-diff --git a/kernel/locking/Makefile b/kernel/locking/Makefile
-index cee1901d4cff..3df6ae1f1707 100644
---- a/kernel/locking/Makefile
-+++ b/kernel/locking/Makefile
-@@ -37,4 +37,5 @@ obj-$(CONFIG_DEBUG_SPINLOCK) += spinlock_debug.o
- obj-$(CONFIG_QUEUED_RWLOCKS) += qrwlock.o
- obj-$(CONFIG_LOCK_TORTURE_TEST) += locktorture.o
- obj-$(CONFIG_WW_MUTEX_SELFTEST) += test-ww_mutex.o
-+obj-$(CONFIG_RWSEM_SCHED_BOOST_KUNIT_TEST) += rwsem_sched_boost_test.o
- obj-$(CONFIG_LOCK_EVENT_COUNTS) += lock_events.o
-diff --git a/kernel/locking/rwsem_sched_boost_test.c b/kernel/locking/rwsem_sched_boost_test.c
-new file mode 100644
-index 000000000000..4fdb885c4c64
---- /dev/null
-+++ b/kernel/locking/rwsem_sched_boost_test.c
-@@ -0,0 +1,1619 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * KUnit tests for rw_semaphore per-task hold tracking and scheduler
-+ * priority boosting.
-+ */
-+
-+#include <kunit/test.h>
-+#include <linux/atomic.h>
-+#include <linux/completion.h>
-+#include <linux/cpumask.h>
-+#include <linux/delay.h>
-+#include <linux/kthread.h>
-+#include <linux/ktime.h>
-+#include <linux/lockdep.h>
-+#include <linux/math64.h>
-+#include <linux/moduleparam.h>
-+#include <linux/mutex.h>
-+#include <linux/rwsem.h>
-+#include <linux/sched.h>
-+#include <linux/sched/cputime.h>
-+#include <linux/sched/signal.h>
-+#include <linux/slab.h>
-+#include <linux/smp.h>
-+#include <uapi/linux/sched/types.h>
-+
-+static bool rwsem_boost_used_at_init;
-+static bool saved_rwsem_boost_enabled;
-+
-+/* Opt-in benchmark: boot with rwsem_sched_boost_test.benchmark=1. */
-+static bool benchmark;
-+module_param(benchmark, bool, 0444);
-+MODULE_PARM_DESC(benchmark, "Run the uncontended fastpath benchmark");
-+
-+static int rwsem_boost_suite_init(struct kunit_suite *suite)
-+{
-+	/*
-+	 * Do not flip sticky rwsem_boost_used_key on if the kernel was
-+	 * booted with rwsem_sched_boost=0; tests skip cleanly instead.
-+	 */
-+	rwsem_boost_used_at_init = static_key_enabled(&rwsem_boost_used_key);
-+	if (rwsem_boost_used_at_init)
-+		saved_rwsem_boost_enabled = rwsem_boost_set(true);
-+	return 0;
-+}
-+
-+static void rwsem_boost_suite_exit(struct kunit_suite *suite)
-+{
-+	if (rwsem_boost_used_at_init)
-+		rwsem_boost_set(saved_rwsem_boost_enabled);
-+}
-+
-+static int rwsem_boost_test_init(struct kunit *test)
-+{
-+	if (!rwsem_boost_used_at_init)
-+		kunit_skip(test, "disabled via rwsem_sched_boost=0");
-+	return 0;
-+}
-+
-+static bool task_holds_rwsem(const struct task_struct *p,
-+			     const struct rw_semaphore *sem)
-+{
-+	int i;
-+
-+	for (i = 0; i < RWSEM_SCHED_BOOST_SLOTS; i++) {
-+		if (READ_ONCE(p->rwsem_boost.held[i]) == sem)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+/* Poll @cond every 1-2 ms until it holds or @timeout_ms expires. */
-+#define poll_until(cond, timeout_ms)					\
-+({									\
-+	unsigned long __deadline = jiffies + msecs_to_jiffies(timeout_ms); \
-+	bool __ok;							\
-+									\
-+	while (!(__ok = (cond)) && !time_after(jiffies, __deadline))	\
-+		usleep_range(1000, 2000);				\
-+	__ok;								\
-+})
-+
-+/*
-+ * Poll until a contender queues on @sem.  Check the wait list rather
-+ * than the published waiter priority, which stays MAX_PRIO while the
-+ * boost is disabled (the A/B control runs).
-+ */
-+static bool wait_for_rwsem_waiter(struct rw_semaphore *sem, int timeout_ms)
-+{
-+	return poll_until(rwsem_is_contended(sem), timeout_ms);
-+}
-+
-+static bool wait_for_waiter_prio(struct rw_semaphore *sem, int expected,
-+				 int timeout_ms)
-+{
-+	return poll_until(rwsem_top_waiter_prio(sem) == expected, timeout_ms);
-+}
-+
-+struct pelt_read_arg {
-+	const struct task_struct *p;
-+	u64 pelt_time;
-+};
-+
-+static void read_pelt_time_ipi(void *info)
-+{
-+	struct pelt_read_arg *arg = info;
-+
-+	/* Runs on @p's pinned CPU with IRQs off, avoiding 32-bit tearing. */
-+	arg->pelt_time = data_race(arg->p->se.avg.last_update_time);
-+}
-+
-+static u64 read_task_pelt_time_on_cpu(const struct task_struct *p,
-+				      unsigned int cpu)
-+{
-+	struct pelt_read_arg arg = { .p = p };
-+
-+	if (smp_call_function_single(cpu, read_pelt_time_ipi, &arg, true) != 0)
-+		return 0;
-+	return arg.pelt_time;
-+}
-+
-+static unsigned long read_task_load_weight(const struct task_struct *p)
-+{
-+	/* Lockless diagnostic read of rq->lock-owned load weight. */
-+	return data_race(p->se.load.weight);
-+}
-+
-+static bool wait_for_task_sleep(struct task_struct *tsk, int timeout_ms)
-+{
-+	return poll_until(READ_ONCE(tsk->__state) == TASK_UNINTERRUPTIBLE,
-+			  timeout_ms);
-+}
-+
-+/* Spin without sleeping until a tick or preemption applies @expected. */
-+static void spin_wait_boost_prio(int expected, int timeout_ms)
-+{
-+	unsigned long deadline = jiffies + msecs_to_jiffies(timeout_ms);
-+
-+	while (READ_ONCE(current->rwsem_boost.prio) != expected &&
-+	       !time_after(jiffies, deadline)) {
-+		cpu_relax();
-+		cond_resched();
-+	}
-+}
-+
-+static void test_basic_hold_and_release(struct kunit *test)
-+{
-+	struct rw_semaphore sem;
-+
-+	init_rwsem(&sem);
-+	KUNIT_ASSERT_EQ(test, current->rwsem_boost.nr_held, 0);
-+	KUNIT_ASSERT_EQ(test, rwsem_top_waiter_prio(&sem), MAX_PRIO);
-+
-+	down_read(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 1);
-+	KUNIT_EXPECT_TRUE(test, task_holds_rwsem(current, &sem));
-+	up_read(&sem);
-+
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 0);
-+	KUNIT_EXPECT_FALSE(test, task_holds_rwsem(current, &sem));
-+
-+	KUNIT_ASSERT_EQ(test, down_read_trylock(&sem), 1);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 1);
-+	up_read(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 0);
-+
-+	down_write(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 1);
-+	KUNIT_EXPECT_TRUE(test, task_holds_rwsem(current, &sem));
-+	up_write(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 0);
-+
-+	KUNIT_ASSERT_EQ(test, down_write_trylock(&sem), 1);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 1);
-+	up_write(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 0);
-+
-+	/* Unlock after a runtime disable must still clear the slot. */
-+	down_read(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 1);
-+	rwsem_boost_set(false);
-+	up_read(&sem);
-+	rwsem_boost_set(true);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 0);
-+	KUNIT_EXPECT_FALSE(test, task_holds_rwsem(current, &sem));
-+}
-+
-+static void test_interleaved_unlock(struct kunit *test)
-+{
-+	struct rw_semaphore sem_a, sem_b, sem_c;
-+
-+	init_rwsem(&sem_a);
-+	init_rwsem(&sem_b);
-+	init_rwsem(&sem_c);
-+
-+	down_read(&sem_a);
-+	down_read(&sem_b);
-+	down_read(&sem_c);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 3);
-+
-+	/* Release out of acquisition order: B, A, C. */
-+	up_read(&sem_b);
-+	KUNIT_EXPECT_FALSE(test, task_holds_rwsem(current, &sem_b));
-+	up_read(&sem_a);
-+	KUNIT_EXPECT_FALSE(test, task_holds_rwsem(current, &sem_a));
-+	up_read(&sem_c);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 0);
-+}
-+
-+static void test_recursive_read_and_untrack(struct kunit *test)
-+{
-+	struct rw_semaphore sem;
-+
-+	init_rwsem(&sem);
-+	down_read(&sem);
-+	if (!down_read_trylock(&sem)) {
-+		up_read(&sem);
-+		KUNIT_FAIL(test, "recursive down_read_trylock failed");
-+		return;
-+	}
-+	/* A recursive trylock gets its own slot, freed per unlock. */
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 2);
-+	up_read(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 1);
-+	KUNIT_EXPECT_TRUE(test, task_holds_rwsem(current, &sem));
-+
-+	/* Disown clears the slot for handoff; own restores it. */
-+	rwsem_disown_read(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 0);
-+	KUNIT_EXPECT_FALSE(test, task_holds_rwsem(current, &sem));
-+
-+	rwsem_own_read(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 1);
-+	KUNIT_EXPECT_TRUE(test, task_holds_rwsem(current, &sem));
-+	up_read(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 0);
-+}
-+
-+static void test_overflow_graceful(struct kunit *test)
-+{
-+	struct rw_semaphore sems[RWSEM_SCHED_BOOST_SLOTS + 3];
-+	int i;
-+
-+	BUILD_BUG_ON(ARRAY_SIZE(sems) > MAX_LOCKDEP_SUBCLASSES);
-+	for (i = 0; i < ARRAY_SIZE(sems); i++)
-+		init_rwsem(&sems[i]);
-+
-+	/* A subclass per lock keeps lockdep from seeing recursion. */
-+	for (i = 0; i < ARRAY_SIZE(sems); i++)
-+		down_read_nested(&sems[i], i);
-+
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held,
-+			RWSEM_SCHED_BOOST_SLOTS);
-+
-+	for (i = 0; i < ARRAY_SIZE(sems); i++)
-+		up_read(&sems[i]);
-+
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 0);
-+	for (i = 0; i < ARRAY_SIZE(sems); i++)
-+		KUNIT_EXPECT_FALSE(test, task_holds_rwsem(current, &sems[i]));
-+}
-+
-+static void test_downgrade_write(struct kunit *test)
-+{
-+	struct rw_semaphore sem;
-+
-+	init_rwsem(&sem);
-+	down_write(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 1);
-+	KUNIT_EXPECT_TRUE(test, task_holds_rwsem(current, &sem));
-+
-+	downgrade_write(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 1);
-+	KUNIT_EXPECT_TRUE(test, task_holds_rwsem(current, &sem));
-+
-+	up_read(&sem);
-+	KUNIT_EXPECT_EQ(test, current->rwsem_boost.nr_held, 0);
-+}
-+
-+struct boost_ctx {
-+	struct rw_semaphore sem;
-+	struct completion reader_locked;
-+	struct completion reader_done;
-+	bool holder_is_writer;
-+	bool holder_is_idle;
-+	bool downgrade_writer;
-+	bool wait_for_contender;
-+	bool saw_waiter;
-+	int observed_boost_prio;
-+	int observed_prio;
-+	int observed_nice;
-+	unsigned long base_weight;
-+	unsigned long waiter_weight;
-+	unsigned long observed_weight;
-+	unsigned long post_unlock_weight;
-+	int post_unrelated_boost_prio;
-+	int post_downgrade_boost_prio;
-+	int post_unlock_boost_prio;
-+	int post_unlock_prio;
-+};
-+
-+static int wakeup_holder_fn(void *arg)
-+{
-+	struct boost_ctx *ctx = arg;
-+	struct rw_semaphore unrelated;
-+
-+	init_rwsem(&unrelated);
-+	if (ctx->holder_is_idle) {
-+		struct sched_param sp = { .sched_priority = 0 };
-+
-+		sched_setscheduler_nocheck(current, SCHED_IDLE, &sp);
-+	} else {
-+		set_user_nice(current, 19);
-+	}
-+	ctx->base_weight = read_task_load_weight(current);
-+
-+	if (ctx->holder_is_writer)
-+		down_write(&ctx->sem);
-+	else
-+		down_read(&ctx->sem);
-+	complete(&ctx->reader_locked);
-+
-+	ctx->saw_waiter = wait_for_rwsem_waiter(&ctx->sem, 500);
-+	/* Sleep once so the wakeup enqueue applies any boost. */
-+	usleep_range(1000, 2000);
-+
-+	ctx->observed_boost_prio = READ_ONCE(current->rwsem_boost.prio);
-+	ctx->observed_prio = current->prio;
-+	ctx->observed_nice = task_nice(current);
-+	ctx->observed_weight = read_task_load_weight(current);
-+
-+	/* Cycling an unrelated rwsem must keep the boost. */
-+	down_read(&unrelated);
-+	up_read(&unrelated);
-+	ctx->post_unrelated_boost_prio = READ_ONCE(current->rwsem_boost.prio);
-+
-+	if (ctx->downgrade_writer) {
-+		downgrade_write(&ctx->sem);
-+		ctx->post_downgrade_boost_prio = READ_ONCE(current->rwsem_boost.prio);
-+		up_read(&ctx->sem);
-+	} else if (ctx->holder_is_writer) {
-+		up_write(&ctx->sem);
-+	} else {
-+		up_read(&ctx->sem);
-+	}
-+
-+	ctx->post_unlock_boost_prio = READ_ONCE(current->rwsem_boost.prio);
-+	ctx->post_unlock_prio = current->prio;
-+	ctx->post_unlock_weight = read_task_load_weight(current);
-+	complete(&ctx->reader_done);
-+	return 0;
-+}
-+
-+struct wakeup_case {
-+	const char *name;
-+	bool holder_is_writer;
-+	bool holder_is_idle;
-+	bool downgrade_writer;
-+	bool waiter_is_idle;
-+	int waiter_nice;
-+};
-+
-+static const struct wakeup_case wakeup_cases[] = {
-+	{ .name = "reader_holder", .waiter_nice = -10 },
-+	{ .name = "writer_holder", .holder_is_writer = true,
-+	  .waiter_nice = -10 },
-+	{ .name = "downgrade_unboost", .holder_is_writer = true,
-+	  .downgrade_writer = true, .waiter_nice = -10 },
-+	{ .name = "idle_holder_cap", .holder_is_idle = true,
-+	  .waiter_nice = 10 },
-+	{ .name = "idle_waiter_no_boost", .waiter_is_idle = true },
-+};
-+
-+KUNIT_ARRAY_PARAM_DESC(wakeup, wakeup_cases, name);
-+
-+/*
-+ * A nice +19 or SCHED_IDLE holder sleeps once with a waiter queued: the
-+ * wakeup must give it the waiter's weight and unlock must take it back.
-+ */
-+static void test_wakeup_boost(struct kunit *test)
-+{
-+	const struct wakeup_case *c = test->param_value;
-+	struct sched_param sp = { .sched_priority = 0 };
-+	unsigned long exp_weight;
-+	struct task_struct *holder;
-+	struct boost_ctx *ctx;
-+	int exp_boost, exp_prio;
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	ctx->holder_is_writer = c->holder_is_writer;
-+	ctx->holder_is_idle = c->holder_is_idle;
-+	ctx->downgrade_writer = c->downgrade_writer;
-+	init_rwsem(&ctx->sem);
-+	init_completion(&ctx->reader_locked);
-+	init_completion(&ctx->reader_done);
-+
-+	holder = kthread_run(wakeup_holder_fn, ctx, "rwsem_hld");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, holder);
-+
-+	wait_for_completion(&ctx->reader_locked);
-+	/* Each case runs in a new KUnit thread: nothing to restore. */
-+	if (c->waiter_is_idle)
-+		sched_setscheduler_nocheck(current, SCHED_IDLE, &sp);
-+	else
-+		set_user_nice(current, c->waiter_nice);
-+	/* A boosted holder runs with exactly the waiter's weight. */
-+	ctx->waiter_weight = read_task_load_weight(current);
-+	if (c->holder_is_writer) {
-+		down_read(&ctx->sem);
-+		up_read(&ctx->sem);
-+	} else {
-+		down_write(&ctx->sem);
-+		up_write(&ctx->sem);
-+	}
-+	wait_for_completion(&ctx->reader_done);
-+
-+	exp_prio = c->holder_is_idle ? DEFAULT_PRIO : NICE_TO_PRIO(19);
-+	exp_boost = NICE_TO_PRIO(c->waiter_nice);
-+	exp_weight = ctx->waiter_weight;
-+	if (c->waiter_is_idle) {
-+		/* A SCHED_IDLE waiter asks for no boost. */
-+		exp_boost = MAX_PRIO;
-+		exp_weight = ctx->base_weight;
-+	}
-+
-+	KUNIT_EXPECT_TRUE(test, ctx->saw_waiter);
-+	KUNIT_EXPECT_EQ(test, ctx->observed_boost_prio, exp_boost);
-+	KUNIT_EXPECT_EQ(test, ctx->post_unrelated_boost_prio, exp_boost);
-+	KUNIT_EXPECT_EQ(test, ctx->observed_weight, exp_weight);
-+	/* p->prio and user-visible nice must remain untouched. */
-+	KUNIT_EXPECT_EQ(test, ctx->observed_prio, exp_prio);
-+	KUNIT_EXPECT_EQ(test, ctx->observed_nice, c->holder_is_idle ? 0 : 19);
-+	if (c->downgrade_writer)
-+		KUNIT_EXPECT_EQ(test, ctx->post_downgrade_boost_prio, MAX_PRIO);
-+	KUNIT_EXPECT_EQ(test, ctx->post_unlock_boost_prio, MAX_PRIO);
-+	KUNIT_EXPECT_EQ(test, ctx->post_unlock_prio, exp_prio);
-+	KUNIT_EXPECT_EQ(test, ctx->post_unlock_weight, ctx->base_weight);
-+	KUNIT_EXPECT_EQ(test, rwsem_top_waiter_prio(&ctx->sem), MAX_PRIO);
-+	KUNIT_EXPECT_FALSE(test, rwsem_is_locked(&ctx->sem));
-+}
-+
-+struct packing_waiter {
-+	struct rw_semaphore *sem;
-+	int nice;
-+	bool is_writer;
-+	int prio_after_lock;
-+	struct completion ready;
-+	struct completion done;
-+};
-+
-+static int packing_waiter_fn(void *arg)
-+{
-+	struct packing_waiter *w = arg;
-+
-+	set_user_nice(current, w->nice);
-+	complete(&w->ready);
-+	if (w->is_writer) {
-+		down_write(w->sem);
-+		w->prio_after_lock = rwsem_top_waiter_prio(w->sem);
-+		up_write(w->sem);
-+	} else {
-+		down_read(w->sem);
-+		w->prio_after_lock = rwsem_top_waiter_prio(w->sem);
-+		up_read(w->sem);
-+	}
-+	complete(&w->done);
-+	return 0;
-+}
-+
-+/*
-+ * Verify the packed waiter priority at the nice +19 and -20 limits, as
-+ * writers queue and take the lock, and when downgrade_write() wakes a
-+ * reader; sem->count must be clean after the last unlock.
-+ */
-+static void test_waiter_prio_packing(struct kunit *test)
-+{
-+	struct rw_semaphore sem;
-+	struct packing_waiter wa = { .sem = &sem, .nice = 19, .is_writer = true };
-+	struct packing_waiter wb = { .sem = &sem, .nice = -20, .is_writer = true };
-+	struct packing_waiter rc = { .sem = &sem, .nice = -15, .is_writer = false };
-+	struct packing_waiter wd = { .sem = &sem, .nice = -5, .is_writer = true };
-+	struct packing_waiter we = { .sem = &sem, .nice = -10, .is_writer = true };
-+	struct task_struct *ta, *tb, *tc, *td, *te;
-+	bool a_first, b_first;
-+
-+	init_rwsem(&sem);
-+	init_completion(&wa.ready);
-+	init_completion(&wa.done);
-+	init_completion(&wb.ready);
-+	init_completion(&wb.done);
-+	init_completion(&rc.ready);
-+	init_completion(&rc.done);
-+	init_completion(&wd.ready);
-+	init_completion(&wd.done);
-+	init_completion(&we.ready);
-+	init_completion(&we.done);
-+
-+	/* Part 1: nice 19 and -20 encodings, multi-writer upgrade. */
-+	down_read(&sem);
-+	ta = kthread_run(packing_waiter_fn, &wa, "rwsem_pack_wa");
-+	if (IS_ERR(ta)) {
-+		up_read(&sem);
-+		KUNIT_FAIL(test, "failed to start writer A");
-+		return;
-+	}
-+	wait_for_completion(&wa.ready);
-+	KUNIT_EXPECT_TRUE(test, wait_for_waiter_prio(&sem, NICE_TO_PRIO(19), 500));
-+
-+	tb = kthread_run(packing_waiter_fn, &wb, "rwsem_pack_wb");
-+	if (IS_ERR(tb)) {
-+		up_read(&sem);
-+		wait_for_completion(&wa.done);
-+		KUNIT_FAIL(test, "failed to start writer B");
-+		return;
-+	}
-+	wait_for_completion(&wb.ready);
-+	KUNIT_EXPECT_TRUE(test, wait_for_waiter_prio(&sem, NICE_TO_PRIO(-20), 500));
-+
-+	up_read(&sem);
-+	wait_for_completion(&wa.done);
-+	wait_for_completion(&wb.done);
-+
-+	/* The first writer sees the other; the last clears the prio. */
-+	a_first = wa.prio_after_lock == NICE_TO_PRIO(-20) &&
-+		  wb.prio_after_lock == MAX_PRIO;
-+	b_first = wb.prio_after_lock == NICE_TO_PRIO(19) &&
-+		  wa.prio_after_lock == MAX_PRIO;
-+	KUNIT_EXPECT_TRUE(test, a_first || b_first);
-+	KUNIT_EXPECT_EQ(test, rwsem_top_waiter_prio(&sem), MAX_PRIO);
-+	KUNIT_EXPECT_FALSE(test, rwsem_is_locked(&sem));
-+	KUNIT_ASSERT_EQ(test, down_write_trylock(&sem), 1);
-+
-+	/* Part 2: downgrade_write() wakes C; prio falls to writer D. */
-+	tc = kthread_run(packing_waiter_fn, &rc, "rwsem_pack_rc");
-+	if (IS_ERR(tc)) {
-+		up_write(&sem);
-+		KUNIT_FAIL(test, "failed to start reader C");
-+		return;
-+	}
-+	wait_for_completion(&rc.ready);
-+	if (!wait_for_waiter_prio(&sem, NICE_TO_PRIO(-15), 500)) {
-+		up_write(&sem);
-+		wait_for_completion(&rc.done);
-+		KUNIT_FAIL(test, "reader C did not publish waiter prio");
-+		return;
-+	}
-+	if (!wait_for_task_sleep(tc, 500)) {
-+		up_write(&sem);
-+		wait_for_completion(&rc.done);
-+		KUNIT_FAIL(test, "reader C did not sleep on sem");
-+		return;
-+	}
-+
-+	td = kthread_run(packing_waiter_fn, &wd, "rwsem_pack_wd");
-+	if (IS_ERR(td)) {
-+		up_write(&sem);
-+		wait_for_completion(&rc.done);
-+		KUNIT_FAIL(test, "failed to start writer D");
-+		return;
-+	}
-+	wait_for_completion(&wd.ready);
-+	KUNIT_EXPECT_TRUE(test, wait_for_task_sleep(td, 500));
-+	KUNIT_EXPECT_EQ(test, rwsem_top_waiter_prio(&sem), NICE_TO_PRIO(-15));
-+
-+	downgrade_write(&sem);
-+	wait_for_completion(&rc.done);
-+	KUNIT_EXPECT_EQ(test, rc.prio_after_lock, NICE_TO_PRIO(-5));
-+	KUNIT_EXPECT_EQ(test, rwsem_top_waiter_prio(&sem), NICE_TO_PRIO(-5));
-+
-+	up_read(&sem);
-+	wait_for_completion(&wd.done);
-+	KUNIT_EXPECT_EQ(test, wd.prio_after_lock, MAX_PRIO);
-+	KUNIT_EXPECT_EQ(test, rwsem_top_waiter_prio(&sem), MAX_PRIO);
-+	KUNIT_EXPECT_FALSE(test, rwsem_is_locked(&sem));
-+	KUNIT_ASSERT_EQ(test, down_write_trylock(&sem), 1);
-+	up_write(&sem);
-+
-+	/* Part 3: runtime disable still clears queued prio bits. */
-+	down_read(&sem);
-+	te = kthread_run(packing_waiter_fn, &we, "rwsem_pack_we");
-+	if (IS_ERR(te)) {
-+		up_read(&sem);
-+		KUNIT_FAIL(test, "failed to start writer E");
-+		return;
-+	}
-+	wait_for_completion(&we.ready);
-+	KUNIT_EXPECT_TRUE(test,
-+			  wait_for_waiter_prio(&sem, NICE_TO_PRIO(-10), 500));
-+
-+	rwsem_boost_set(false);
-+	up_read(&sem);
-+	wait_for_completion(&we.done);
-+	rwsem_boost_set(true);
-+	KUNIT_EXPECT_EQ(test, rwsem_top_waiter_prio(&sem), MAX_PRIO);
-+	KUNIT_EXPECT_FALSE(test, rwsem_is_locked(&sem));
-+}
-+
-+struct queued_reader {
-+	struct rw_semaphore *sem;
-+	int nice;
-+	int ret;
-+	u8 nr_held_after;
-+	int boost_after;
-+	struct completion ready;
-+	struct completion done;
-+};
-+
-+static int queued_reader_fn(void *arg)
-+{
-+	struct queued_reader *r = arg;
-+
-+	allow_kernel_signal(SIGKILL);
-+	set_user_nice(current, r->nice);
-+	complete(&r->ready);
-+	r->ret = down_read_killable(r->sem);
-+	if (r->ret == 0)
-+		up_read(r->sem);
-+	r->nr_held_after = current->rwsem_boost.nr_held;
-+	r->boost_after = READ_ONCE(current->rwsem_boost.prio);
-+	complete(&r->done);
-+	return 0;
-+}
-+
-+/*
-+ * rwsem_mark_wake() grants the lock to queued readers before they run,
-+ * so a queued reader must already own its slot.  A killed reader must
-+ * drop the slot and any boost its wakeup took from it, and the top
-+ * waiter leaving must republish the next priority.
-+ */
-+static void test_queued_reader_slot(struct kunit *test)
-+{
-+	struct rw_semaphore sem;
-+	struct queued_reader low = { .sem = &sem, .nice = 0 };
-+	struct queued_reader top = { .sem = &sem, .nice = -10 };
-+	struct packing_waiter w = { .sem = &sem, .nice = 5, .is_writer = true };
-+	struct task_struct *lt, *tt, *wt;
-+
-+	init_rwsem(&sem);
-+	init_completion(&low.ready);
-+	init_completion(&low.done);
-+	init_completion(&top.ready);
-+	init_completion(&top.done);
-+	init_completion(&w.ready);
-+	init_completion(&w.done);
-+
-+	down_write(&sem);
-+	lt = kthread_create(queued_reader_fn, &low, "rwsem_q_low");
-+	if (IS_ERR(lt)) {
-+		up_write(&sem);
-+		KUNIT_FAIL(test, "kthread_create failed");
-+		return;
-+	}
-+	get_task_struct(lt);
-+	wake_up_process(lt);
-+	wait_for_completion(&low.ready);
-+	KUNIT_EXPECT_TRUE(test, wait_for_waiter_prio(&sem, NICE_TO_PRIO(0),
-+						     500));
-+	tt = kthread_create(queued_reader_fn, &top, "rwsem_q_top");
-+	if (IS_ERR(tt)) {
-+		up_write(&sem);
-+		wait_for_completion(&low.done);
-+		put_task_struct(lt);
-+		KUNIT_FAIL(test, "kthread_create failed");
-+		return;
-+	}
-+	get_task_struct(tt);
-+	wake_up_process(tt);
-+	wait_for_completion(&top.ready);
-+	KUNIT_EXPECT_TRUE(test, wait_for_waiter_prio(&sem, NICE_TO_PRIO(-10),
-+						     500));
-+	KUNIT_EXPECT_TRUE(test, task_holds_rwsem(lt, &sem));
-+	KUNIT_EXPECT_TRUE(test, task_holds_rwsem(tt, &sem));
-+
-+	wt = kthread_run(packing_waiter_fn, &w, "rwsem_q_wr");
-+	if (IS_ERR(wt)) {
-+		up_write(&sem);
-+		wait_for_completion(&low.done);
-+		wait_for_completion(&top.done);
-+		put_task_struct(lt);
-+		put_task_struct(tt);
-+		KUNIT_FAIL(test, "kthread_run failed");
-+		return;
-+	}
-+	wait_for_completion(&w.ready);
-+	KUNIT_EXPECT_TRUE(test, wait_for_task_sleep(wt, 500));
-+
-+	/* The kill wakeup boosts the low reader through its slot. */
-+	send_sig(SIGKILL, lt, 1);
-+	wait_for_completion(&low.done);
-+	put_task_struct(lt);
-+	KUNIT_EXPECT_EQ(test, low.ret, -EINTR);
-+	KUNIT_EXPECT_EQ(test, low.nr_held_after, 0);
-+	KUNIT_EXPECT_EQ(test, low.boost_after, MAX_PRIO);
-+	KUNIT_EXPECT_EQ(test, rwsem_top_waiter_prio(&sem), NICE_TO_PRIO(-10));
-+
-+	/* Kill the top waiter: the writer behind it becomes the top. */
-+	send_sig(SIGKILL, tt, 1);
-+	wait_for_completion(&top.done);
-+	put_task_struct(tt);
-+	KUNIT_EXPECT_EQ(test, top.ret, -EINTR);
-+	KUNIT_EXPECT_EQ(test, top.nr_held_after, 0);
-+	KUNIT_EXPECT_EQ(test, rwsem_top_waiter_prio(&sem), NICE_TO_PRIO(5));
-+
-+	up_write(&sem);
-+	wait_for_completion(&w.done);
-+	KUNIT_EXPECT_EQ(test, rwsem_top_waiter_prio(&sem), MAX_PRIO);
-+}
-+
-+static int hog_fn(void *arg)
-+{
-+	set_user_nice(current, (long)arg);
-+	while (!kthread_should_stop()) {
-+		cpu_relax();
-+		cond_resched();
-+	}
-+	return 0;
-+}
-+
-+static int busy_reader_fn(void *arg)
-+{
-+	struct boost_ctx *ctx = arg;
-+	int i;
-+
-+	set_user_nice(current, 19);
-+	ctx->base_weight = read_task_load_weight(current);
-+	down_read(&ctx->sem);
-+	complete(&ctx->reader_locked);
-+
-+	if (ctx->wait_for_contender)
-+		ctx->saw_waiter = wait_for_rwsem_waiter(&ctx->sem, 500);
-+
-+	/*
-+	 * Spin at least 20 rounds of 500 us (and >= 2 ticks on HZ=100)
-+	 * against nice 0 hogs so a boost tick always fires once the
-+	 * nice -10 writer queues.
-+	 */
-+	for (i = 0; i < max_t(int, 20, 2 * jiffies_to_usecs(1) / 500); i++) {
-+		u64 t0 = ktime_get_ns();
-+
-+		while (ktime_get_ns() - t0 < 500 * NSEC_PER_USEC)
-+			cpu_relax();
-+		cond_resched();
-+	}
-+
-+	ctx->observed_boost_prio = READ_ONCE(current->rwsem_boost.prio);
-+	ctx->observed_prio = current->prio;
-+	ctx->observed_nice = task_nice(current);
-+	ctx->observed_weight = read_task_load_weight(current);
-+
-+	up_read(&ctx->sem);
-+	ctx->post_unlock_boost_prio = READ_ONCE(current->rwsem_boost.prio);
-+	ctx->post_unlock_prio = current->prio;
-+	ctx->post_unlock_weight = read_task_load_weight(current);
-+	complete(&ctx->reader_done);
-+	return 0;
-+}
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(stop_hog_action, kthread_stop,
-+			    struct task_struct *);
-+
-+static struct task_struct *start_pinned_hog(struct kunit *test, int cpu,
-+					    int nice)
-+{
-+	struct task_struct *hog;
-+	int err;
-+
-+	hog = kthread_run_on_cpu(hog_fn, (void *)(long)nice, cpu,
-+				 "rwsem_hog/%u");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, hog);
-+	err = kunit_add_action_or_reset(test, stop_hog_action, hog);
-+	KUNIT_ASSERT_EQ(test, err, 0);
-+	return hog;
-+}
-+
-+static void start_pinned_hogs(struct kunit *test, int count, int cpu,
-+			      int nice)
-+{
-+	int i;
-+
-+	for (i = 0; i < count; i++)
-+		start_pinned_hog(test, cpu, nice);
-+}
-+
-+static u64 run_one_inversion_iter(struct kunit *test, struct boost_ctx *ctx,
-+				  int cpu)
-+{
-+	struct task_struct *reader;
-+	int saved_nice = task_nice(current);
-+	u64 wait_ns;
-+
-+	reinit_completion(&ctx->reader_locked);
-+	reinit_completion(&ctx->reader_done);
-+
-+	reader = kthread_run_on_cpu(busy_reader_fn, ctx, cpu, "rwsem_rdr/%u");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, reader);
-+
-+	wait_for_completion(&ctx->reader_locked);
-+	set_user_nice(current, -10);
-+	ctx->waiter_weight = read_task_load_weight(current);
-+	wait_ns = ktime_get_ns();
-+	down_write(&ctx->sem);
-+	wait_ns = ktime_get_ns() - wait_ns;
-+	up_write(&ctx->sem);
-+	set_user_nice(current, saved_nice);
-+
-+	wait_for_completion(&ctx->reader_done);
-+	return wait_ns;
-+}
-+
-+static void test_preemption_inversion_latency(struct kunit *test)
-+{
-+	struct boost_ctx *ctx;
-+	const int iters = 3;
-+	int cpu = cpumask_first(cpu_online_mask);
-+	u64 ctrl_sum = 0, treat_sum = 0;
-+	u64 ctrl_max = 0, treat_max = 0;
-+	int i;
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	ctx->wait_for_contender = true;
-+	init_rwsem(&ctx->sem);
-+	init_completion(&ctx->reader_locked);
-+	init_completion(&ctx->reader_done);
-+
-+	start_pinned_hogs(test, 4, cpu, 0);
-+
-+	rwsem_boost_set(false);
-+	for (i = 0; i < iters; i++) {
-+		u64 w = run_one_inversion_iter(test, ctx, cpu);
-+
-+		ctrl_sum += w;
-+		ctrl_max = max(ctrl_max, w);
-+		KUNIT_EXPECT_TRUE(test, ctx->saw_waiter);
-+		KUNIT_EXPECT_EQ(test, ctx->observed_boost_prio, MAX_PRIO);
-+		KUNIT_EXPECT_EQ(test, ctx->observed_weight, ctx->base_weight);
-+	}
-+
-+	rwsem_boost_set(true);
-+	for (i = 0; i < iters; i++) {
-+		u64 w = run_one_inversion_iter(test, ctx, cpu);
-+
-+		treat_sum += w;
-+		treat_max = max(treat_max, w);
-+		KUNIT_EXPECT_TRUE(test, ctx->saw_waiter);
-+		KUNIT_EXPECT_EQ(test, ctx->observed_boost_prio,
-+				NICE_TO_PRIO(-10));
-+		KUNIT_EXPECT_EQ(test, ctx->observed_weight, ctx->waiter_weight);
-+		KUNIT_EXPECT_EQ(test, ctx->observed_prio, NICE_TO_PRIO(19));
-+		KUNIT_EXPECT_EQ(test, ctx->post_unlock_boost_prio, MAX_PRIO);
-+		KUNIT_EXPECT_EQ(test, ctx->post_unlock_weight, ctx->base_weight);
-+	}
-+
-+	kunit_info(test,
-+		   "A/B (n=%d, 4 hogs on cpu%d): Control mean=%llu ms max=%llu ms | Treatment mean=%llu ms max=%llu ms\n",
-+		   iters, cpu,
-+		   div_u64(div_u64(ctrl_sum, iters), NSEC_PER_MSEC),
-+		   div_u64(ctrl_max, NSEC_PER_MSEC),
-+		   div_u64(div_u64(treat_sum, iters), NSEC_PER_MSEC),
-+		   div_u64(treat_max, NSEC_PER_MSEC));
-+
-+	KUNIT_EXPECT_LT(test, treat_sum, ctrl_sum);
-+}
-+
-+static void test_no_boost_uncontended(struct kunit *test)
-+{
-+	struct boost_ctx *ctx;
-+	struct task_struct *reader;
-+	int cpu = cpumask_first(cpu_online_mask);
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	init_rwsem(&ctx->sem);
-+	init_completion(&ctx->reader_locked);
-+	init_completion(&ctx->reader_done);
-+
-+	start_pinned_hogs(test, 2, cpu, 0);
-+
-+	reader = kthread_run_on_cpu(busy_reader_fn, ctx, cpu, "rwsem_rdr/%u");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, reader);
-+
-+	wait_for_completion(&ctx->reader_locked);
-+	/* No waiter blocks on ctx->sem. */
-+	wait_for_completion(&ctx->reader_done);
-+
-+	KUNIT_EXPECT_EQ(test, ctx->observed_boost_prio, MAX_PRIO);
-+	KUNIT_EXPECT_EQ(test, ctx->observed_prio, NICE_TO_PRIO(19));
-+	KUNIT_EXPECT_EQ(test, ctx->observed_nice, 19);
-+	KUNIT_EXPECT_EQ(test, ctx->observed_weight, ctx->base_weight);
-+}
-+
-+static noinline u64 bench_read_fastpath(struct rw_semaphore *sem, int iters)
-+{
-+	u64 start = ktime_get_ns();
-+	int i;
-+
-+	for (i = 0; i < iters; i++) {
-+		down_read(sem);
-+		barrier();
-+		up_read(sem);
-+	}
-+	return ktime_get_ns() - start;
-+}
-+
-+static noinline u64 bench_write_fastpath(struct rw_semaphore *sem, int iters)
-+{
-+	u64 start = ktime_get_ns();
-+	int i;
-+
-+	for (i = 0; i < iters; i++) {
-+		down_write(sem);
-+		barrier();
-+		up_write(sem);
-+	}
-+	return ktime_get_ns() - start;
-+}
-+
-+static void format_ns_per_op(u64 total_ns, u32 total_ops, u64 *whole, u32 *frac)
-+{
-+	u32 rem;
-+
-+	*whole = div_u64_rem(total_ns, total_ops, &rem);
-+	*frac = div_u64((u64)rem * 100, total_ops);
-+}
-+
-+/*
-+ * Time read lock/unlock of @sem while current holds @src for read and
-+ * is boosted by a nice -10 writer queued on @src.
-+ */
-+static u64 bench_boosted_read(struct kunit *test, struct rw_semaphore *src,
-+			      struct rw_semaphore *sem, int iters)
-+{
-+	struct packing_waiter w = {
-+		.sem = src,
-+		.nice = -10,
-+		.is_writer = true,
-+	};
-+	struct task_struct *t;
-+	u64 ns;
-+
-+	init_completion(&w.ready);
-+	init_completion(&w.done);
-+	down_read(src);
-+	t = kthread_run(packing_waiter_fn, &w, "rwsem_bench_wr");
-+	if (IS_ERR(t)) {
-+		up_read(src);
-+		KUNIT_FAIL(test, "failed to start the boosting writer");
-+		return 0;
-+	}
-+	wait_for_completion(&w.ready);
-+	KUNIT_EXPECT_TRUE(test, wait_for_rwsem_waiter(src, 500));
-+	/* Sleep once so the wakeup enqueue applies the boost. */
-+	usleep_range(1000, 2000);
-+	KUNIT_EXPECT_EQ(test, READ_ONCE(current->rwsem_boost.prio), NICE_TO_PRIO(-10));
-+
-+	ns = bench_read_fastpath(sem, iters);
-+
-+	KUNIT_EXPECT_EQ(test, READ_ONCE(current->rwsem_boost.prio), NICE_TO_PRIO(-10));
-+	up_read(src);
-+	wait_for_completion(&w.done);
-+	return ns;
-+}
-+
-+static void test_fastpath_overhead(struct kunit *test)
-+{
-+	struct rw_semaphore outer1, outer2, sem, src;
-+	const int rounds = 5;
-+	const int per_round = 200000;
-+	const u32 total_ops = rounds * per_round;
-+	u64 r_off = 0, r_on = 0, w_off = 0, w_on = 0, n_off = 0, n_on = 0;
-+	u64 b_on;
-+	u64 r0, r1, w0, w1, n0, n1, b1;
-+	u32 rf0, rf1, wf0, wf1, nf0, nf1, bf1;
-+	int i;
-+
-+	if (!benchmark)
-+		kunit_skip(test, "needs rwsem_sched_boost_test.benchmark=1");
-+
-+	init_rwsem(&outer1);
-+	init_rwsem(&outer2);
-+	init_rwsem(&sem);
-+	init_rwsem(&src);
-+
-+	/* Warmup instruction and branch caches. */
-+	bench_read_fastpath(&sem, 10000);
-+	bench_write_fastpath(&sem, 10000);
-+
-+	/*
-+	 * Runtime rwsem_boost_set(false) toggles rwsem_boost_key while
-+	 * keeping sticky rwsem_boost_used_key active; for the zero-load
-+	 * boot-disabled baseline, compare against rwsem_sched_boost=0.
-+	 */
-+	for (i = 0; i < rounds; i++) {
-+		rwsem_boost_set(false);
-+		r_off += bench_read_fastpath(&sem, per_round);
-+		w_off += bench_write_fastpath(&sem, per_round);
-+
-+		rwsem_boost_set(true);
-+		r_on += bench_read_fastpath(&sem, per_round);
-+		w_on += bench_write_fastpath(&sem, per_round);
-+	}
-+
-+	/* Nested read fastpath with two outer slots already in use. */
-+	for (i = 0; i < rounds; i++) {
-+		rwsem_boost_set(false);
-+		down_read(&outer1);
-+		down_read(&outer2);
-+		n_off += bench_read_fastpath(&sem, per_round);
-+		up_read(&outer2);
-+		up_read(&outer1);
-+
-+		rwsem_boost_set(true);
-+		down_read(&outer1);
-+		down_read(&outer2);
-+		n_on += bench_read_fastpath(&sem, per_round);
-+		up_read(&outer2);
-+		up_read(&outer1);
-+	}
-+
-+	/* Boosted holder cycling an unrelated, uncontended rwsem. */
-+	rwsem_boost_set(true);
-+	b_on = bench_boosted_read(test, &src, &sem, total_ops);
-+
-+	format_ns_per_op(r_off, total_ops, &r0, &rf0);
-+	format_ns_per_op(r_on, total_ops, &r1, &rf1);
-+	format_ns_per_op(w_off, total_ops, &w0, &wf0);
-+	format_ns_per_op(w_on, total_ops, &w1, &wf1);
-+	format_ns_per_op(n_off, total_ops, &n0, &nf0);
-+	format_ns_per_op(n_on, total_ops, &n1, &nf1);
-+	format_ns_per_op(b_on, total_ops, &b1, &bf1);
-+
-+	kunit_info(test,
-+		   "Fastpath (%u ops): read off=%llu.%02u on=%llu.%02u ns/op | write off=%llu.%02u on=%llu.%02u ns/op | nested2 read off=%llu.%02u on=%llu.%02u ns/op | boosted read on=%llu.%02u ns/op\n",
-+		   total_ops,
-+		   r0, rf0, r1, rf1,
-+		   w0, wf0, w1, wf1,
-+		   n0, nf0, n1, nf1,
-+		   b1, bf1);
-+}
-+
-+struct renice_ctx {
-+	struct rw_semaphore sem;
-+	struct completion locked;
-+	struct completion done;
-+	bool saw_waiter;
-+	unsigned long w_boosted;
-+	unsigned long w_after_nice;
-+	unsigned long w_after_unlock;
-+	int prio_boosted;
-+	int prio_after_nice;
-+	int prio_after_unlock;
-+};
-+
-+static int renice_holder_fn(void *arg)
-+{
-+	struct renice_ctx *c = arg;
-+
-+	set_user_nice(current, 19);
-+	down_read(&c->sem);
-+	complete(&c->locked);
-+	c->saw_waiter = wait_for_rwsem_waiter(&c->sem, 500);
-+	usleep_range(1000, 2000);
-+	c->w_boosted = read_task_load_weight(current);
-+	c->prio_boosted = READ_ONCE(current->rwsem_boost.prio);
-+	/* Own priority now outranks the nice -10 boost. */
-+	set_user_nice(current, -15);
-+	c->w_after_nice = read_task_load_weight(current);
-+	c->prio_after_nice = READ_ONCE(current->rwsem_boost.prio);
-+	up_read(&c->sem);
-+	c->w_after_unlock = read_task_load_weight(current);
-+	c->prio_after_unlock = READ_ONCE(current->rwsem_boost.prio);
-+	complete(&c->done);
-+	return 0;
-+}
-+
-+static void test_renice_boosted_holder(struct kunit *test)
-+{
-+	unsigned long w10, w15;
-+	struct task_struct *t;
-+	struct renice_ctx *c;
-+
-+	c = kunit_kzalloc(test, sizeof(*c), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, c);
-+	init_rwsem(&c->sem);
-+	init_completion(&c->locked);
-+	init_completion(&c->done);
-+
-+	set_user_nice(current, -15);
-+	w15 = read_task_load_weight(current);
-+	set_user_nice(current, -10);
-+	w10 = read_task_load_weight(current);
-+
-+	t = kthread_run(renice_holder_fn, c, "rwsem_renice_hld");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, t);
-+	wait_for_completion(&c->locked);
-+	down_write(&c->sem);
-+	up_write(&c->sem);
-+	wait_for_completion(&c->done);
-+
-+	KUNIT_EXPECT_TRUE(test, c->saw_waiter);
-+	KUNIT_EXPECT_EQ(test, c->prio_boosted, NICE_TO_PRIO(-10));
-+	KUNIT_EXPECT_EQ(test, c->w_boosted, w10);
-+	KUNIT_EXPECT_EQ(test, c->prio_after_nice, MAX_PRIO);
-+	KUNIT_EXPECT_EQ(test, c->w_after_nice, w15);
-+	KUNIT_EXPECT_EQ(test, c->w_after_unlock, w15);
-+	KUNIT_EXPECT_EQ(test, c->prio_after_unlock, MAX_PRIO);
-+}
-+
-+struct class_switch_ctx {
-+	struct rw_semaphore sem;
-+	struct completion locked;
-+	struct completion done;
-+	bool saw_waiter;
-+	bool unlinked_in_rt;
-+	int rt_err;
-+	int fair_err;
-+	int prio_boosted;
-+	int prio_in_rt;
-+	int prio_reboosted;
-+	int prio_after_unlock;
-+	unsigned long base_weight;
-+	unsigned long w_boosted;
-+	unsigned long w_in_rt;
-+	unsigned long w_reboosted;
-+	unsigned long w_after_unlock;
-+};
-+
-+static int class_switch_holder_fn(void *arg)
-+{
-+	struct sched_param fair_sp = { .sched_priority = 0 };
-+	struct sched_param rt_sp = { .sched_priority = 1 };
-+	struct class_switch_ctx *c = arg;
-+
-+	set_user_nice(current, 19);
-+	c->base_weight = read_task_load_weight(current);
-+	down_read(&c->sem);
-+	complete(&c->locked);
-+	c->saw_waiter = wait_for_rwsem_waiter(&c->sem, 500);
-+	usleep_range(1000, 2000);
-+	c->prio_boosted = READ_ONCE(current->rwsem_boost.prio);
-+	c->w_boosted = read_task_load_weight(current);
-+
-+	/* Leaving fair clears the boost and unlinks rq_node. */
-+	c->rt_err = sched_setscheduler_nocheck(current, SCHED_FIFO, &rt_sp);
-+	c->prio_in_rt = READ_ONCE(current->rwsem_boost.prio);
-+	c->w_in_rt = read_task_load_weight(current);
-+	c->unlinked_in_rt = list_empty(&current->rwsem_boost.rq_node);
-+
-+	/* Returning via ENQUEUE_CLASS re-boosts on the next tick. */
-+	c->fair_err = sched_setscheduler_nocheck(current, SCHED_NORMAL,
-+						 &fair_sp);
-+	spin_wait_boost_prio(NICE_TO_PRIO(-10), 500);
-+	c->prio_reboosted = READ_ONCE(current->rwsem_boost.prio);
-+	c->w_reboosted = read_task_load_weight(current);
-+
-+	up_read(&c->sem);
-+	c->prio_after_unlock = READ_ONCE(current->rwsem_boost.prio);
-+	c->w_after_unlock = read_task_load_weight(current);
-+	complete(&c->done);
-+	return 0;
-+}
-+
-+static void test_class_switch_clears_and_reboosts(struct kunit *test)
-+{
-+	struct class_switch_ctx *c;
-+	struct task_struct *t;
-+	unsigned long w10;
-+
-+	c = kunit_kzalloc(test, sizeof(*c), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, c);
-+	init_rwsem(&c->sem);
-+	init_completion(&c->locked);
-+	init_completion(&c->done);
-+
-+	set_user_nice(current, -10);
-+	w10 = read_task_load_weight(current);
-+
-+	t = kthread_run(class_switch_holder_fn, c, "rwsem_cls_hld");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, t);
-+	wait_for_completion(&c->locked);
-+	down_write(&c->sem);
-+	up_write(&c->sem);
-+	wait_for_completion(&c->done);
-+
-+	KUNIT_EXPECT_TRUE(test, c->saw_waiter);
-+	KUNIT_EXPECT_EQ(test, c->prio_boosted, NICE_TO_PRIO(-10));
-+	KUNIT_EXPECT_EQ(test, c->w_boosted, w10);
-+	KUNIT_EXPECT_EQ(test, c->rt_err, 0);
-+	KUNIT_EXPECT_EQ(test, c->prio_in_rt, MAX_PRIO);
-+	KUNIT_EXPECT_EQ(test, c->w_in_rt, c->base_weight);
-+	KUNIT_EXPECT_TRUE(test, c->unlinked_in_rt);
-+	KUNIT_EXPECT_EQ(test, c->fair_err, 0);
-+	KUNIT_EXPECT_EQ(test, c->prio_reboosted, NICE_TO_PRIO(-10));
-+	KUNIT_EXPECT_EQ(test, c->w_reboosted, w10);
-+	KUNIT_EXPECT_EQ(test, c->prio_after_unlock, MAX_PRIO);
-+	KUNIT_EXPECT_EQ(test, c->w_after_unlock, c->base_weight);
-+}
-+
-+struct chain_ctx {
-+	struct rw_semaphore sem1;
-+	struct rw_semaphore sem2;
-+	struct completion a_locked;
-+	struct completion b_locked;
-+	struct completion a_done;
-+	struct completion b_done;
-+	bool a_saw_prio;
-+	bool b_saw_waiter;
-+	int b_boost_before;
-+	int a_sem1_prio;
-+	int a_boost;
-+	int a_prio;
-+	int a_post_boost;
-+	int b_post_boost;
-+	unsigned long a_base_weight;
-+	unsigned long a_weight;
-+	unsigned long a_post_weight;
-+};
-+
-+static int chain_a_fn(void *arg)
-+{
-+	struct chain_ctx *c = arg;
-+
-+	set_user_nice(current, 19);
-+	c->a_base_weight = read_task_load_weight(current);
-+	down_read(&c->sem1);
-+	complete(&c->a_locked);
-+	c->a_saw_prio = wait_for_waiter_prio(&c->sem1, NICE_TO_PRIO(-10), 500);
-+	usleep_range(1000, 2000);
-+	c->a_sem1_prio = rwsem_top_waiter_prio(&c->sem1);
-+	c->a_boost = READ_ONCE(current->rwsem_boost.prio);
-+	c->a_weight = read_task_load_weight(current);
-+	c->a_prio = current->prio;
-+	up_read(&c->sem1);
-+	c->a_post_boost = READ_ONCE(current->rwsem_boost.prio);
-+	c->a_post_weight = read_task_load_weight(current);
-+	complete(&c->a_done);
-+	return 0;
-+}
-+
-+static int chain_b_fn(void *arg)
-+{
-+	struct chain_ctx *c = arg;
-+
-+	set_user_nice(current, 19);
-+	down_read(&c->sem2);
-+	complete(&c->b_locked);
-+	c->b_saw_waiter = wait_for_rwsem_waiter(&c->sem2, 500);
-+	/* Sleep once so the wakeup boosts B before it queues. */
-+	usleep_range(1000, 2000);
-+	c->b_boost_before = READ_ONCE(current->rwsem_boost.prio);
-+	down_write(&c->sem1);
-+	up_write(&c->sem1);
-+	up_read(&c->sem2);
-+	c->b_post_boost = READ_ONCE(current->rwsem_boost.prio);
-+	complete(&c->b_done);
-+	return 0;
-+}
-+
-+/*
-+ * Transitive boost across two rwsems: nice +19 A holds sem1, nice +19 B
-+ * holds sem2 while boosted by nice -10 C, then B blocks on sem1 and
-+ * propagates its boost to A.
-+ */
-+static void test_transitive_boost_chain(struct kunit *test)
-+{
-+	struct task_struct *ta, *tb;
-+	struct chain_ctx *c;
-+	unsigned long w10;
-+
-+	c = kunit_kzalloc(test, sizeof(*c), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, c);
-+	init_rwsem(&c->sem1);
-+	init_rwsem(&c->sem2);
-+	init_completion(&c->a_locked);
-+	init_completion(&c->b_locked);
-+	init_completion(&c->a_done);
-+	init_completion(&c->b_done);
-+
-+	set_user_nice(current, -10);
-+	w10 = read_task_load_weight(current);
-+
-+	ta = kthread_run(chain_a_fn, c, "rwsem_chain_a");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ta);
-+	wait_for_completion(&c->a_locked);
-+
-+	tb = kthread_run(chain_b_fn, c, "rwsem_chain_b");
-+	if (IS_ERR(tb)) {
-+		wait_for_completion(&c->a_done);
-+		KUNIT_FAIL(test, "failed to start chain B");
-+		return;
-+	}
-+	wait_for_completion(&c->b_locked);
-+
-+	down_write(&c->sem2);
-+	up_write(&c->sem2);
-+	wait_for_completion(&c->a_done);
-+	wait_for_completion(&c->b_done);
-+
-+	KUNIT_EXPECT_TRUE(test, c->b_saw_waiter);
-+	KUNIT_EXPECT_EQ(test, c->b_boost_before, NICE_TO_PRIO(-10));
-+	KUNIT_EXPECT_TRUE(test, c->a_saw_prio);
-+	KUNIT_EXPECT_EQ(test, c->a_sem1_prio, NICE_TO_PRIO(-10));
-+	KUNIT_EXPECT_EQ(test, c->a_boost, NICE_TO_PRIO(-10));
-+	KUNIT_EXPECT_EQ(test, c->a_weight, w10);
-+	KUNIT_EXPECT_EQ(test, c->a_prio, NICE_TO_PRIO(19));
-+	KUNIT_EXPECT_EQ(test, c->a_post_boost, MAX_PRIO);
-+	KUNIT_EXPECT_EQ(test, c->a_post_weight, c->a_base_weight);
-+	KUNIT_EXPECT_EQ(test, c->b_post_boost, MAX_PRIO);
-+}
-+
-+struct pelt_ctx {
-+	struct rw_semaphore sem;
-+	struct completion locked;
-+	struct completion done;
-+	atomic_t stop;
-+};
-+
-+static int pelt_holder_fn(void *arg)
-+{
-+	struct pelt_ctx *c = arg;
-+
-+	set_user_nice(current, 19);
-+	down_read(&c->sem);
-+	complete(&c->locked);
-+	while (!atomic_read(&c->stop)) {
-+		cpu_relax();
-+		cond_resched();
-+	}
-+	up_read(&c->sem);
-+	complete(&c->done);
-+	return 0;
-+}
-+
-+static void stop_pelt_holder_action(void *data)
-+{
-+	struct pelt_ctx *c = data;
-+
-+	atomic_set(&c->stop, 1);
-+	wait_for_completion(&c->done);
-+}
-+
-+/*
-+ * A queued holder kept off-CPU by a higher-priority hog (nice -17)
-+ * lags behind cfs_rq PELT.  When a nice 0 writer arrives and the
-+ * tick boosts the holder without running it (hog still holds a
-+ * ~45:1 weight advantage over the boosted holder), reweighting must
-+ * sync se.avg.last_update_time before reweight_entity().
-+ */
-+static void test_reweight_updates_pelt(struct kunit *test)
-+{
-+	struct task_struct *hog, *holder, *writer;
-+	int cpu = cpumask_first(cpu_online_mask);
-+	struct packing_waiter w = { .nice = 0, .is_writer = true };
-+	u64 exec_before, exec_after, pelt_before, pelt_after;
-+	struct pelt_ctx *c;
-+	int err;
-+
-+	c = kunit_kzalloc(test, sizeof(*c), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, c);
-+	init_rwsem(&c->sem);
-+	init_completion(&c->locked);
-+	init_completion(&c->done);
-+	w.sem = &c->sem;
-+	init_completion(&w.ready);
-+	init_completion(&w.done);
-+
-+	/* Stay above the nice -17 hog so the test runs freely. */
-+	set_user_nice(current, -20);
-+
-+	/*
-+	 * Register holder cleanup before starting the hog so KUnit's
-+	 * LIFO teardown always stops the hog first, then the holder.
-+	 */
-+	holder = kthread_run_on_cpu(pelt_holder_fn, c, cpu, "rwsem_ph/%u");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, holder);
-+	err = kunit_add_action_or_reset(test, stop_pelt_holder_action, c);
-+	KUNIT_ASSERT_EQ(test, err, 0);
-+	wait_for_completion(&c->locked);
-+
-+	hog = start_pinned_hog(test, cpu, -17);
-+
-+	/* Let the hog preempt the holder and advance PELT. */
-+	msleep(20);
-+	exec_before = task_sched_runtime(holder);
-+	pelt_before = read_task_pelt_time_on_cpu(holder, cpu);
-+	msleep(30);
-+
-+	writer = kthread_run(packing_waiter_fn, &w, "rwsem_pwr");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, writer);
-+	wait_for_completion(&w.ready);
-+	KUNIT_EXPECT_TRUE(test,
-+			  poll_until(READ_ONCE(holder->rwsem_boost.prio) ==
-+				     NICE_TO_PRIO(0), 2000));
-+
-+	exec_after = task_sched_runtime(holder);
-+	pelt_after = read_task_pelt_time_on_cpu(holder, cpu);
-+
-+	kunit_release_action(test, stop_hog_action, hog);
-+	kunit_release_action(test, stop_pelt_holder_action, c);
-+	wait_for_completion(&w.done);
-+
-+	KUNIT_EXPECT_EQ(test, exec_after, exec_before);
-+	KUNIT_EXPECT_GT(test, pelt_after, pelt_before);
-+}
-+
-+struct pe_ctx {
-+	/* Held by owner so holder blocks as a PROXY_EXEC donor. */
-+	struct mutex mtx;
-+	struct rw_semaphore sem;
-+	struct task_struct *holder;
-+	struct completion mtx_locked;
-+	struct completion sem_locked;
-+	struct completion mtx_unlocked;
-+	struct completion holder_done;
-+	struct completion owner_done;
-+	atomic_t stop_owner;
-+	atomic_t stop_holder;
-+	bool holder_stayed_on_rq;
-+	int prio_after_unlock;
-+};
-+
-+static int pe_mutex_owner_fn(void *arg)
-+{
-+	struct pe_ctx *c = arg;
-+	unsigned long deadline;
-+
-+	set_user_nice(current, 19);
-+	mutex_lock(&c->mtx);
-+	complete(&c->mtx_locked);
-+	wait_for_completion(&c->sem_locked);
-+
-+	if (atomic_read(&c->stop_owner) != 0) {
-+		mutex_unlock(&c->mtx);
-+		complete(&c->owner_done);
-+		return 0;
-+	}
-+
-+	/*
-+	 * Stay runnable (never sleep) while holding c->mtx so
-+	 * find_proxy_task() keeps blocked donor H on_rq instead of
-+	 * deactivating it.  Raise to nice -17 as soon as H blocks so
-+	 * owner outranks H's future nice-0 boost after waking in place.
-+	 */
-+	deadline = jiffies + msecs_to_jiffies(500);
-+	while (READ_ONCE(c->holder->__state) != TASK_UNINTERRUPTIBLE &&
-+	       time_before(jiffies, deadline)) {
-+		cpu_relax();
-+		cond_resched();
-+	}
-+
-+	set_user_nice(current, -17);
-+	deadline = jiffies + msecs_to_jiffies(20);
-+	while (time_before(jiffies, deadline)) {
-+		cpu_relax();
-+		cond_resched();
-+	}
-+	c->holder_stayed_on_rq = READ_ONCE(c->holder->on_rq) != 0;
-+
-+	mutex_unlock(&c->mtx);
-+	complete(&c->mtx_unlocked);
-+
-+	while (atomic_read(&c->stop_owner) == 0) {
-+		cpu_relax();
-+		cond_resched();
-+	}
-+	complete(&c->owner_done);
-+	return 0;
-+}
-+
-+static int pe_donor_holder_fn(void *arg)
-+{
-+	struct pe_ctx *c = arg;
-+
-+	set_user_nice(current, 19);
-+	down_read(&c->sem);
-+	WRITE_ONCE(c->holder, current);
-+	complete(&c->sem_locked);
-+
-+	/* Block on mtx while holding sem (PE keeps us on_rq). */
-+	mutex_lock(&c->mtx);
-+	mutex_unlock(&c->mtx);
-+
-+	while (atomic_read(&c->stop_holder) == 0) {
-+		cpu_relax();
-+		cond_resched();
-+	}
-+	up_read(&c->sem);
-+	c->prio_after_unlock = READ_ONCE(current->rwsem_boost.prio);
-+	complete(&c->holder_done);
-+	return 0;
-+}
-+
-+static void test_proxy_exec_blocked_donor(struct kunit *test)
-+{
-+	int cpu = cpumask_first(cpu_online_mask);
-+	struct packing_waiter w = { .nice = 0, .is_writer = true };
-+	struct task_struct *owner, *holder, *writer;
-+	u64 exec_before, exec_after;
-+	unsigned long w0, w_boosted;
-+	struct pe_ctx *c;
-+
-+	if (!sched_proxy_exec())
-+		kunit_skip(test, "needs sched_proxy_exec");
-+
-+	c = kunit_kzalloc(test, sizeof(*c), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, c);
-+	mutex_init(&c->mtx);
-+	init_rwsem(&c->sem);
-+	init_completion(&c->mtx_locked);
-+	init_completion(&c->sem_locked);
-+	init_completion(&c->mtx_unlocked);
-+	init_completion(&c->holder_done);
-+	init_completion(&c->owner_done);
-+	w.sem = &c->sem;
-+	init_completion(&w.ready);
-+	init_completion(&w.done);
-+
-+	set_user_nice(current, 0);
-+	w0 = read_task_load_weight(current);
-+	/* Stay above owner's nice -17 hog phase so the test runs freely. */
-+	set_user_nice(current, -20);
-+
-+	owner = kthread_run_on_cpu(pe_mutex_owner_fn, c, cpu,
-+				   "rwsem_pe_own/%u");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, owner);
-+	wait_for_completion(&c->mtx_locked);
-+
-+	holder = kthread_create_on_cpu(pe_donor_holder_fn, c, cpu,
-+				       "rwsem_pe_hld/%u");
-+	if (IS_ERR(holder)) {
-+		atomic_set(&c->stop_owner, 1);
-+		complete(&c->sem_locked);
-+		wait_for_completion(&c->owner_done);
-+		KUNIT_FAIL(test, "failed to start PE holder");
-+		return;
-+	}
-+	get_task_struct(holder);
-+	wake_up_process(holder);
-+	wait_for_completion(&c->mtx_unlocked);
-+
-+	/*
-+	 * Holder woke in place without enqueue_task_fair() and stays
-+	 * queued off-CPU behind owner (nice -17).  A nice 0 writer
-+	 * must boost holder via rq->cfs.rwsem_holders on the tick while
-+	 * holder does not run.
-+	 */
-+	exec_before = task_sched_runtime(holder);
-+	writer = kthread_run(packing_waiter_fn, &w, "rwsem_pe_wr");
-+	if (IS_ERR(writer)) {
-+		atomic_set(&c->stop_holder, 1);
-+		atomic_set(&c->stop_owner, 1);
-+		wait_for_completion(&c->owner_done);
-+		wait_for_completion(&c->holder_done);
-+		put_task_struct(holder);
-+		KUNIT_FAIL(test, "failed to start PE writer");
-+		return;
-+	}
-+	wait_for_completion(&w.ready);
-+	KUNIT_EXPECT_TRUE(test,
-+			  poll_until(READ_ONCE(holder->rwsem_boost.prio) ==
-+				     NICE_TO_PRIO(0) &&
-+				     read_task_load_weight(holder) == w0,
-+				     2000));
-+
-+	exec_after = task_sched_runtime(holder);
-+	w_boosted = read_task_load_weight(holder);
-+
-+	atomic_set(&c->stop_holder, 1);
-+	atomic_set(&c->stop_owner, 1);
-+	wait_for_completion(&c->owner_done);
-+	wait_for_completion(&c->holder_done);
-+	put_task_struct(holder);
-+	wait_for_completion(&w.done);
-+
-+	KUNIT_EXPECT_TRUE(test, c->holder_stayed_on_rq);
-+	KUNIT_EXPECT_EQ(test, exec_after, exec_before);
-+	KUNIT_EXPECT_EQ(test, w_boosted, w0);
-+	KUNIT_EXPECT_EQ(test, c->prio_after_unlock, MAX_PRIO);
-+}
-+
-+static struct kunit_case rwsem_sched_boost_test_cases[] = {
-+	KUNIT_CASE(test_basic_hold_and_release),
-+	KUNIT_CASE(test_interleaved_unlock),
-+	KUNIT_CASE(test_recursive_read_and_untrack),
-+	KUNIT_CASE(test_overflow_graceful),
-+	KUNIT_CASE(test_downgrade_write),
-+	KUNIT_CASE_PARAM(test_wakeup_boost, wakeup_gen_params),
-+	KUNIT_CASE(test_waiter_prio_packing),
-+	KUNIT_CASE(test_queued_reader_slot),
-+	KUNIT_CASE_SLOW(test_preemption_inversion_latency),
-+	KUNIT_CASE_SLOW(test_no_boost_uncontended),
-+	KUNIT_CASE(test_renice_boosted_holder),
-+	KUNIT_CASE(test_class_switch_clears_and_reboosts),
-+	KUNIT_CASE(test_transitive_boost_chain),
-+	KUNIT_CASE(test_reweight_updates_pelt),
-+	KUNIT_CASE(test_proxy_exec_blocked_donor),
-+	KUNIT_CASE_SLOW(test_fastpath_overhead),
-+	{}
-+};
-+
-+/* Cases that turn the boost off may abort: always turn it back on. */
-+static void rwsem_boost_test_exit(struct kunit *test)
-+{
-+	if (rwsem_boost_used_at_init)
-+		rwsem_boost_set(true);
-+}
-+
-+static struct kunit_suite rwsem_sched_boost_test_suite = {
-+	.name = "rwsem_sched_boost",
-+	.init = rwsem_boost_test_init,
-+	.exit = rwsem_boost_test_exit,
-+	.suite_init = rwsem_boost_suite_init,
-+	.suite_exit = rwsem_boost_suite_exit,
-+	.test_cases = rwsem_sched_boost_test_cases,
-+};
-+
-+kunit_test_suite(rwsem_sched_boost_test_suite);
-+
-+MODULE_LICENSE("GPL");
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638ec13a..5294aacbb945 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -1692,6 +1692,23 @@ config WW_MUTEX_SELFTEST
- 	  Say M if you want these self tests to build as a module.
- 	  Say N if you are unsure.
- 
-+config RWSEM_SCHED_BOOST_KUNIT_TEST
-+	bool "KUnit tests for rwsem scheduler priority boost" if !KUNIT_ALL_TESTS
-+	depends on KUNIT=y && RWSEM_SCHED_BOOST
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This builds KUnit tests for per-task rw_semaphore hold tracking,
-+	  the waiter priority packed into sem->count and the scheduler
-+	  boost of contended holders.  The tests are built in because they
-+	  call unexported rwsem and scheduler helpers.  Boot with
-+	  rwsem_sched_boost_test.benchmark=1 to also run the fastpath
-+	  benchmark.
-+
-+	  For more information on KUnit and unit tests in general, please
-+	  refer to the KUnit documentation in Documentation/dev-tools/kunit/.
-+
-+	  If unsure, say N.
-+
- config SCF_TORTURE_TEST
- 	tristate "torture tests for smp_call_function*()"
- 	depends on DEBUG_KERNEL
+The timing is not very good. We are close to the v7.4 final release. I
+don't want to introduce more non-trivial changes this late.
+
+Meanwhile, Punnay Sharma is also working on adding support for Fan
+Method, i.e., custom fan curves. I'd suggest you coordinate with them
+and add Fan Fullspeed + Fan Method support in the same series.
+
+See https://msgid.link/20261214044540.215275-1-punnaysharma805@gmail.com
+
+I will continue reviewing your changes though, see below.
+
+> Unlike the earlier Legion Go RFC [2], this probes
+> the switch through LENOVO_CAPABILITY_DATA_00 rather than a DMI table and
+> only exposes it when no fan channel has per-channel control.
+> 
+> Additional checks on AC power: tested all five platform profiles
+> (low-power, balanced, performance, max-power, custom); writing 2 clears
+> the switch in all of them, the fans still ramp on the automatic curve
+> under CPU load in balanced with the switch set, 
+
+> and pwm1_enable works
+> with lenovo-wmi-gamezone unloaded.
+
+What if the device boots with balanced mode selected?
+
+> 
+> On this model the EC retains the switch in every profile but acts on it
+> only in custom on AC, so pwm1_enable can read 0 while the fans follow
+> the automatic curve. Is reporting the stored switch state acceptable, or
+> should writes be refused outside custom?
+
+I suppose the limitation only exists on some devices, i.e., not all. I
+don't want to introduce more DMI quirk tables, so it's acceptable as
+long as the behavior is documented.
+
+> 
+> AI coding assistants (Gemini, Claude, and Codex) helped with code
+> drafting, review, and changelog editing; all changes were verified and
+> hardware-tested on the target laptop by the author.
+> 
+> [1] https://lore.kernel.org/platform-driver-x86/20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe/
+> [2] https://lore.kernel.org/platform-driver-x86/20260821214728.87773-2-mradityadash@gmail.com/
+> ---
+>  Documentation/wmi/devices/lenovo-wmi-other.rst |  15 ++-
+>  drivers/platform/x86/lenovo/wmi-other.c        | 126 +++++++++++++++++++++++++
+>  2 files changed, 138 insertions(+), 3 deletions(-)
+>
+> diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentation/wmi/devices/lenovo-wmi-other.rst
+> index 3e3723b19b4b..cc58440cd2df 100644
+> --- a/Documentation/wmi/devices/lenovo-wmi-other.rst
+> +++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
+> @@ -48,9 +48,9 @@ The following HWMON attributes are implemented:
+>   - pwmX: simulated PWM
+>   - pwmX_enable: fan speed control method
+>  
+> -When LENOVO_FAN_TEST_DATA is unavailable, only read-only attributes (fanX_div
+> -and fanX_input) are exposed by default; other attributes remain hidden unless
+> -both expose_all_fans and relax_fan_constraint are set.
+> +When LENOVO_FAN_TEST_DATA is unavailable, fanX_div and fanX_input are exposed
+> +by default; per-channel tuning attributes remain hidden unless both
+> +expose_all_fans and relax_fan_constraint are set.
+
+I will pick this hunk into my v2.
+
+>  
+>  Due to the internal RPM divisor, the current/target RPMs are rounded down to
+>  its nearest multiple. The divisor itself is not necessary to be a power of two.
+> @@ -67,6 +67,15 @@ Writing 0 (no fan speed control) to pwmX_enable sets the fan to the maximum
+>  mapped RPM, but reading back in this case will return 1 (manual) because the
+>  full speed behavior is simulated using manual control.
+>  
+> +If no fan channel is tunable and the firmware advertises a readable and
+> +writable global Fan Full Speed switch that can be read at registration,
+> +pwm1_enable is exposed without pwm1 and controls all fans at once. Writing 0
+> +requests full speed and writing 2 restores automatic control; other values
+> +return -EINVAL. Reading returns the switch state (0 or 2), which may differ
+> +from actual fan behavior: on Lenovo LOQ 16IRH8 the EC retains the switch
+> +across platform profile changes and honors it only on AC power in the custom
+> +profile.
+
+You don't need to mention the specific model here, or else it could
+become an endless list in the future.
+
+> +
+>  LENOVO_CAPABILITY_DATA_01
+>  -------------------------
+>  
+> diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
+> index c8e6a46fc267..d959113f8b0b 100644
+> --- a/drivers/platform/x86/lenovo/wmi-other.c
+> +++ b/drivers/platform/x86/lenovo/wmi-other.c
+> @@ -86,6 +86,7 @@ enum lwmi_feature_id_psu {
+>  	LWMI_FEATURE_ID_PSU_CHARGE_BEHAVIOUR =	0x02,
+>  };
+>  
+> +#define LWMI_FEATURE_ID_FAN_FULLSPEED 0x02
+>  #define LWMI_FEATURE_ID_FAN_RPM 0x03
+>  
+>  #define LWMI_TYPE_ID_CROSSLOAD	0x01
+> @@ -114,6 +115,10 @@ enum lwmi_feature_id_psu {
+>  #define LWMI_CHARGE_TYPE_STANDARD	0x00
+>  #define LWMI_CHARGE_TYPE_LONGLIFE	0x01
+>  
+> +#define LWMI_ATTR_ID_FAN_FULLSPEED                                      \
+> +	lwmi_attr_id(LWMI_DEVICE_ID_FAN, LWMI_FEATURE_ID_FAN_FULLSPEED, \
+> +		     LWMI_GZ_THERMAL_MODE_NONE, LWMI_TYPE_ID_NONE)
+> +
+>  #define LWMI_ATTR_ID_FAN_RPM(x)                                   \
+>  	lwmi_attr_id(LWMI_DEVICE_ID_FAN, LWMI_FEATURE_ID_FAN_RPM, \
+>  		     LWMI_GZ_THERMAL_MODE_NONE, LWMI_FAN_ID(x))
+> @@ -215,6 +220,8 @@ struct lwmi_om_priv {
+>  		bool capdata00_collected : 1;
+>  		bool capdata_fan_collected : 1;
+>  		bool has_fan_test_data : 1;
+> +		bool fullspeed_supported : 1;
+> +		bool fullspeed_exposed : 1;
+
+Why two flags? You can multiplex the same one at probe-time and at
+run-time. Let's call the unified one "expose_fullspeed".
+
+>  	} fan_flags;
+>  
+>  	enum power_supply_charge_behaviour charge_behaviour;
+> @@ -245,6 +252,10 @@ struct lwmi_om_priv {
+>   * 4. expose_all_fans skips the probe and keeps channels without a usable constraint;
+>   *    relax_fan_constraint makes fanX_target tunable, but only for channels kept by
+>   *    expose_all_fans.
+> + * 5. When no fan channel is tunable and capdata00 advertises LWMI_ATTR_ID_FAN_FULLSPEED,
+> + *    a single pwm1_enable (0=full speed, 2=auto) is exposed as a device-wide fallback.
+> + *    Per-channel tuning (including via expose_all_fans + relax_fan_constraint) takes
+> + *    precedence.
+>   */
+>  static bool expose_all_fans;
+>  module_param(expose_all_fans, bool, 0444);
+> @@ -314,6 +325,64 @@ static int lwmi_om_fan_get_set(struct lwmi_om_priv *priv, int channel, u32 *val,
+>  	return (retval == 0 || retval == 1) ? 0 : -EIO;
+>  }
+>  
+> +/**
+> + * lwmi_om_fan_fullspeed_get() - Get global fan Full Speed switch state
+> + * @priv: Driver private data structure
+> + * @enable: Output pointer for the current switch state
+> + *
+> + * Return: 0 on success, or an error code.
+> + */
+> +static int lwmi_om_fan_fullspeed_get(struct lwmi_om_priv *priv, bool *enable)
+> +{
+> +	struct wmi_method_args_32 args = {
+> +		.arg0 = LWMI_ATTR_ID_FAN_FULLSPEED,
+> +	};
+> +	u32 retval;
+> +	int err;
+> +
+> +	err = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_GET,
+> +				    (unsigned char *)&args, sizeof(args), &retval);
+> +	if (err)
+> +		return err;
+> +
+> +	if (retval > 1)
+> +		return -EIO;
+> +
+> +	*enable = retval;
+> +	return 0;
+> +}
+> +
+> +/**
+> + * lwmi_om_fan_fullspeed_set() - Set global fan Full Speed switch state
+> + * @priv: Driver private data structure
+> + * @enable: True to enable Full Speed, false to restore automatic control
+> + *
+> + * Updates the firmware's global fan Full Speed switch and reads it back to
+> + * verify that the firmware latched the switch.
+> + *
+> + * Return: 0 on success, or an error code.
+> + */
+> +static int lwmi_om_fan_fullspeed_set(struct lwmi_om_priv *priv, bool enable)
+> +{
+> +	struct wmi_method_args_32 args = {
+> +		.arg0 = LWMI_ATTR_ID_FAN_FULLSPEED,
+> +		.arg1 = enable,
+> +	};
+> +	bool readback;
+> +	int err;
+> +
+> +	err = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_SET,
+> +				    (unsigned char *)&args, sizeof(args), NULL);
+> +	if (err)
+> +		return err;
+> +
+> +	err = lwmi_om_fan_fullspeed_get(priv, &readback);
+> +	if (err)
+> +		return err;
+> +
+> +	return readback == enable ? 0 : -EIO;
+> +}
+> +
+>  /**
+>   * lwmi_om_hwmon_is_visible() - Determine visibility of HWMON attributes
+>   * @drvdata: Driver private data
+> @@ -333,6 +402,9 @@ static umode_t lwmi_om_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_t
+>  	bool visible = false;
+>  
+>  	if (type == hwmon_pwm) {
+> +		if (priv->fan_flags.fullspeed_exposed)
+> +			return (attr == hwmon_pwm_enable && channel == 0) ? 0644 : 0;
+
+Please utilize the switch statements below. For example:
+
+> +
+>  		switch (attr) {
+>  		case hwmon_pwm_input:
+
+		if (priv->fan_flags.expose_fullspeed)
+			return 0;
+
+		fallthrough;
+
+>  		case hwmon_pwm_enable:
+
+		if (priv->fan_flags.expose_fullspeed)
+			return channel == 0 ? 0644 : 0;
+
+> @@ -416,6 +488,18 @@ static int lwmi_om_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+>  	u32 retval = 0;
+>  	int err;
+>  
+> +	if (priv->fan_flags.fullspeed_exposed && type == hwmon_pwm &&
+> +	    attr == hwmon_pwm_enable && channel == 0) {
+
+Ditto.
+
+> +		bool fullspeed;
+> +
+> +		err = lwmi_om_fan_fullspeed_get(priv, &fullspeed);
+> +		if (err)
+> +			return err;
+> +
+> +		*val = fullspeed ? LWMI_FAN_PWM_ENABLE_FULL : LWMI_FAN_PWM_ENABLE_AUTO;
+> +		return 0;
+> +	}
+> +
+>  	if (type == hwmon_fan) {
+>  		switch (attr) {
+>  		/*
+> @@ -495,6 +579,24 @@ static int lwmi_om_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
+>  	u32 raw, min_rpm, max_rpm;
+>  	int err;
+>  
+> +	if (priv->fan_flags.fullspeed_exposed && type == hwmon_pwm &&
+> +	    attr == hwmon_pwm_enable && channel == 0) {
+
+Ditto.
+
+> +		bool fullspeed;
+> +
+> +		switch (val) {
+> +		case LWMI_FAN_PWM_ENABLE_FULL:
+> +			fullspeed = true;
+> +			break;
+> +		case LWMI_FAN_PWM_ENABLE_AUTO:
+> +			fullspeed = false;
+> +			break;
+> +		default:
+> +			return -EINVAL;
+> +		}
+> +
+> +		return lwmi_om_fan_fullspeed_set(priv, fullspeed);
+
+This should be inlined to eliminate the fullspeed variable.
+
+> +	}
+> +
+>  	lwmi_om_fan_get_constraint(priv, channel, &min_rpm, &max_rpm);
+>  
+>  	if (type == hwmon_pwm) {
+> @@ -632,6 +734,7 @@ static bool lwmi_om_fan_probe_ro(struct lwmi_om_priv *priv, int channel)
+>   */
+>  static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
+>  {
+> +	bool has_tunable = false;
+>  	int i, valid;
+>  
+>  	if (WARN_ON(priv->hwmon_dev))
+> @@ -658,6 +761,8 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
+>  			continue;
+>  
+>  		if (priv->fan_info[i].min_rpm >= 0 && priv->fan_info[i].max_rpm >= 0) {
+> +			if (priv->fan_info[i].supported & LWMI_SUPP_SET)
+> +				has_tunable = true;
+>  			valid++;
+>  			continue;
+>  		}
+> @@ -674,6 +779,8 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
+>  			continue;
+>  		}
+>  
+> +		if (tunable && (priv->fan_info[i].supported & LWMI_SUPP_SET))
+> +			has_tunable = true;
+>  		valid++;
+>  
+>  		if (!tunable) {
+> @@ -689,6 +796,17 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
+>  		return;
+>  	}
+>  
+> +	if (priv->fan_flags.fullspeed_supported && !has_tunable) {
+> +		bool fullspeed;
+> +		int err;
+> +
+> +		err = lwmi_om_fan_fullspeed_get(priv, &fullspeed);
+> +		if (err)
+> +			dev_dbg(&priv->wdev->dev, "failed to probe fan full speed: %d\n", err);
+> +		else
+> +			priv->fan_flags.fullspeed_exposed = true;
+> +	}
+
+	[Severity: Medium]
+	Should the fullspeed_supported probe run before the early return on
+	valid == 0?
+	
+	Right above this block, lwmi_om_hwmon_add() returns early when valid == 0.
+	If firmware advertises LWMI_ATTR_ID_FAN_FULLSPEED with no valid per-fan RPM
+	channels, this exits before lwmi_om_fan_fullspeed_get() and skips hwmon
+	registration, leaving pwm1_enable unexposed.
+	
+	Probing fullspeed_supported first and returning early only when
+	valid == 0 && !priv->fan_flags.fullspeed_exposed would expose pwm1_enable
+	whenever no fan channel is tunable, matching the documentation.
+	
+I believe you can shut Sashiko up by adding a comment. It's meaningless
+and fragile to expose pwm1_enable when fan reporting is unavailable.
+
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Thanks,
+Rong
 
