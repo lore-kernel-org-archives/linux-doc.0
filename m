@@ -1,122 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498801;
-	b=qMSbf5CA45sbwJin1oQrCoSDJq/VGIgr9ZNsuNaXyPYE/6wjmlp8elAyWRD8N4BWtLuv
-	 5QVawUzzygHJoak2aH0nReuVFKTTVY/SVY6LZIVnSGb5ZWpGs20skrtIVifUHl++GtP7Z
-	 Q7Icwgu3wQ/a1qWLV3zpMBvcaI3oBlkWpnwJe3BEGH7FMnWHtov6TckKvl3qhhNNhnU5k
-	 8o41LSbicxr23dYaW104miXuyLMjRvpuqGIBL+mGprcnjAgqCpMq9w5BkONFibM9vj3rT
-	 sF6UQ/wiRZknE1z59GzV4p2Xi6HQX23PjqQId0hyaRnMRuwQIoRM0v0snxMwQYF/sjg==
+	t=1797499654;
+	b=jZtm4JRg2W7eSs9bJcKV8I+xHHaIUihxVGs3FlQfm9Z4DqyeLAR2MPPQikbVl8bQnRhj
+	 V1MDNv6fvlInxeDiyIJnloPjGFykXPIpoFKHDKbfW59o03aIGtOyuu+1rweNj59Jybw/r
+	 Xko3vYLQ6m80+FyUBRYe78Nfd7XRYB/Vbb8I77JMQ/vaPs9AKPIb/2tAlnMVP8KRUHnkd
+	 1iPWJYB8vKbEP03kSj42rUx6mNvrbK45rzrT50xrQbx1/JEmaGMoAR/rqFrFvORJLQxzU
+	 bTYy89XgZjLDX+lp3l76jbbHYDuew0V4ubMRZ3IYktSQGIBs43dJTxV5vu0jlS5fsGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498801;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=npDgGfoCRD7v1jThRA30oAr9yoMae2uSmiJsJiMgfhw=;
-	b=WWyvyALk12o9C7GdbmmHktgyU7o7fSHUCDE1UR1nAa9tEyFMgQ2FGJdNd9LMmd+UIv1W
-	 uKWgAY3aEdIjcvY1XeZVSBHa3WiK8EYKJJ/BZQAq0HlF2uhCp7ZGvUiEAFfR0xjYUJsxZ
-	 vk3FXt19ZpUtEOsRpLxrkoPSshqk+DE4nfRVGV/Bf4o4Ost6R1ZY9rJRseMKROLwx0vDH
-	 +JGkZZcAMNyrRM8GIezqO5OYxwAXzKUw3X/Vq2Qa9SzSFgWoXL8+2dGzNkX5FVvG9e5zP
-	 uJ5B+ELgwkRxR+l2p9lZ02r962IBGUDdj1ILnsamMXlQLRepQPeSGjgrBir+Vx0CI7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499654;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pN8jMhl8InDi0N/0nZ1UdrRb2UDmqBM2kb6ZNPHqVKM=;
+	b=sY08ItIZVOcA3nrutwuvoKvc0paXwBibQHu5Z5M+arF9JhmL2rYjV7taOsKhFb9SiL8Z
+	 fs/rpiOvAfTt6TKgAVG5sPW6jJKF4L1p0DPj6EUtblZsIKO/7N3KJ/bJlZGH0epL8gXru
+	 a76qD650NrRTUl/aYWXuwwd/OjxESv49/dZbPnRpvTcNDaArGUYZk40sqmv/8tHolC+M+
+	 vRu5Yzvw1dCUne0gEiozlo0dq8D7SkXyBwWQ/GMX9cUX6NNFTU27EjuJ8NWJX4ngih33z
+	 RUPdRSbfUtwre+2Be71B+PvvdnWuvtrVE/2IqRfCkFd7+E7s8UTh6brXWQi3gAGubVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Hg8FRTAm;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Y5xInarI;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EFF606A329;
-	Thu, 17 Dec 2026 09:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5EFF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD40606A329;
+	Thu, 17 Dec 2026 09:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD40606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Hg8FRTAm
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797498796; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=npDgGfoCRD7v1jThRA30oAr9yoMae2uSmiJsJiMgfhw=;
-	b=Hg8FRTAmIK/Ud8j/6HyxyA0Wl0MdZm/7QSlSjiEPZ9FPdXbTdKJlwal1Fu/joumXK9ueuX8HvFyPoFU3gv1YCy62pH0mxnphwFPirOkWS2TNIZzh/brtz2qR1CpQ1LsoXkR1JshFM92QBGG9qdRD244NahUsVGbZclvQCrLRdTw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R691e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=87;SR=0;TI=SMTPD_---0XHbE8LX_1797498788;
-Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XHbE8LX_1797498788 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 17:13:11 +0800
-Date: Thu, 17 Dec 2026 17:13:07 +0800
-From: YinFengwei <fengwei_yin@linux.alibaba.com>
-To: Zi Yan <ziy@nvidia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Hugh Dickins <hughd@google.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Alistair Popple <apopple@nvidia.com>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Barry Song <baohua@kernel.org>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
-	Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
-	Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Nico Pache <nico.pache@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
-	Rakie Kim <rakie.kim@sk.com>, Rik van Riel <riel@surriel.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
-	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
-	linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
-	linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
-	Phillip Lougher <phillip@squashfs.org.uk>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
-	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Dan Williams <djbw@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Yoshinori Sato <ysato@users.sourceforge.jp>,
-	Rich Felker <dalias@libc.org>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Lyude Paul <lyude.paul@maintainer.cc>
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-Message-ID: <ayOno1uFQGmStsxV@U-V2QX163P-2032.local>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=Y5xInarI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1797499645; bh=So+RlECq3eCYLchaFYnyg3uVi/Xbhkx+DecVu4CCHS4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Y5xInarIYtpBGestQo3bjVWjGQkrfMFeNwSrPPhqKKlLzz3MGIyFoatZAsOCDpW5e
+	 5OoHJUpjalvEQx/3caIHUyHpx6IlzaIma5IC5Y0M75XhidZJZT+71W/ioizbbZUbbK
+	 XOFqUjxLlTbJyGbPD8BHhgCSVrUBvCNMcuWFS2Dv1vBaQ8yM17Ar8AEoaRqKG+Y+wW
+	 ynhl1JFYl/IXIXZM7PkPMWvvczp/aSPcnUAogsgEGGiFKokHz0eLidImwDW9HuTFgT
+	 CxSuwkD6zwSQ27hfGAbH7xQv57ZZB75e+3eUhLoB3K/pX2S7A5yb3EVqaZCw8XoeqE
+	 K0rpHiLKpSX5Q==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id E6BB244C56ED;
+	Thu, 17 Dec 2026 10:27:23 +0100 (CET)
+Message-ID: <49ebff7e-3907-4866-b292-29b6f3618f3f@corp.free.fr>
+Date: Thu, 17 Dec 2026 10:27:23 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -126,22 +56,142 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 1/6] net/mlx5e: TC, offload RX queue mapping
+ in NIC flows
+Content-Language: en-US
+To: netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
+ donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261214180145.1290933-2-acassen@corp.free.fr>
+ <179746571739.3147.17121266187633463565@kernel.org>
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <179746571739.3147.17121266187633463565@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi,
 
-On Wed, Dec 16, 2026 at 03:02:51PM -0500, Zi Yan wrote:
-> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
-> "mm/page-flags: remove PG_private") to identify pages belonging to
-> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
-> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
-> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
 
-For pages inserted via vm_insert_page(), memory_failure() can locate the mapping
-task through rmap. Why are these pages being filtered out here? Thanks.
+On 12/17/26 1:01 AM, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> Does anything keep act->rx_queue valid after this one-time check?
+> 
+> The check runs without rtnl or priv->state_lock, because mlx5e sets
+> unlocked_driver_cb. tc_act_parse_rx_queue() then stores a fixed direct
+> TIR number. mlx5e_add_offloaded_nic_rule() installs that number as a
+> MLX5_FLOW_DESTINATION_TYPE_TIR destination, and nothing re-targets it
+> later.
+> 
+> A later shrink with ethtool -L <dev> combined M, where M <= rx_queue,
+> seems to succeed. mlx5e_ethtool_set_channels() refuses channel changes
+> when HTB or MQPRIO channel mode depend on the channel layout. It has no
+> equivalent check for TC rx_queue rules. ethtool_check_max_channel() in
+> the core only knows about rxnfc and rxfh users.
+> 
+> mlx5e_rx_res_channels_deactivate() points every direct RQT at drop_rqn.
+> mlx5e_rx_res_channels_activate() then only re-points the remaining
+> channels:
+> 
+> 	for (ix = 0; ix < nch; ix++)
+> 		mlx5e_rx_res_channel_activate_direct(res, chs, ix);
+> 
+> That leaves the rule's TIR on the drop RQ.
+> 
+> There is also a window between the check and the install.
+> mlx5e_num_channels_changed() raises real_num_rx_queues with
+> netif_set_real_num_rx_queues(netdev, count). If
+> mlx5e_update_tc_and_tx_queues() then fails, it rolls the value back to
+> old_num_rxqs. A concurrent flower add can pass this check during that
+> window with rx_queue between the old and new counts.
+> 
+> Other users of the same direct TIRs are protected. ethtool ntuple
+> validate_flow() checks priv->channels.params.num_channels, and the
+> ethtool core will not shrink channels below a referenced ring. aRFS
+> re-targets its rules with mlx5_modify_rule_destination().
+> 
+> Software skbedit with an out-of-range rx queue does not drop the
+> packet, so the offloaded behaviour also differs from the software path.
+> 
+> The commit message says:
+> 
+>    "Removing the channel of a rule drops its traffic until the channel
+>    returns. ethtool refuses such a change for its own rules, not for TC
+>    rules."
+> 
+> Could mlx5e_ethtool_set_channels() refuse the shrink while a TC rx_queue
+> rule references a channel that would be removed, as it already does for
+> HTB and MQPRIO? Alternatively, could these rules be re-targeted the way
+> aRFS rules are?
 
-Regards
-Yin, Fengwei
+
+Not in this series, as on v3. The commit message and the
+documentation describe the drop. ice behaves the same. Tracking the
+queues of TC rules would help every driver that offloads queue mapping.
+That is a separate change.
+
+There is no software path to differ from. On receive, act_skbedit only
+takes queue_mapping with skip_sw.
+
+
+> [Severity: Medium]
+> Can this index past the end of priv->rx_res->channels[]?
+> 
+> The range check in tc_act_can_offload_rx_queue() reads
+> netdev->real_num_rx_queues. This line reads priv->rx_res separately.
+> mlx5e_rx_res_get_tirn_direct() has no bounds check against
+> res->max_nch:
+> 
+> 	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
+> 
+> TC flower adds run without RTNL. The only guard against detach is the
+> unlocked netif_device_present() check in mlx5e_setup_tc_block_cb(), and
+> it runs before the add starts.
+> 
+> A devlink reload or suspend/resume can run at the same time. In that
+> case mlx5e_cleanup_nic_rx() does the following without changing
+> real_num_rx_queues:
+> 
+> 	mlx5e_rx_res_destroy(priv->rx_res);
+> 	priv->rx_res = NULL;
+> 
+> mlx5e_attach_netdev() then recomputes max_nch ("max number of channels
+> may have changed"). It creates the new rx_res with that size, which can
+> be smaller.
+> 
+> For example, the check could pass against an old real_num_rx_queues of
+> 64. Then a re-attach could set max_nch to 32 before this parse runs. In
+> that case res->channels[50] is read past the end of the array, and the
+> value goes into a firmware flow rule as a TIR number. If the parse runs
+> while the device is detached, priv->rx_res is NULL.
+> 
+> The commit message says:
+> 
+>    "real_num_rx_queues never exceeds the number of direct TIRs."
+> 
+> That holds at any single instant. It does not hold across these two
+> separate reads if rx_res is re-created between them.
+> 
+> The window is narrow. The TC thread would have to be preempted across a
+> full detach and attach between can_offload() and parse_action(). The
+> hairpin path in en_tc.c also reads priv->rx_res without a lock, so the
+> race between unlocked adds and detach is not new. This patch adds an
+> indexed access that can go out of bounds, which the existing code did
+> not have.
+> 
+> Would it make sense to bound the index against the rx_res that is
+> actually being indexed, or to take one snapshot for both the check and
+> the lookup?
+No... rx_res cannot change while TC adds a rule:
+
+. Driver unload and devlink reload call unregister_netdev() before the
+   detach. It unbinds the TC block and waits for a running add.
+. An eswitch mode change is refused while an add runs. An add is refused
+   while the mode changes. (code in mlx5_esw_hold())
+
 
