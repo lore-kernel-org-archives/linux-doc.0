@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497174;
-	b=2qz+//CUKpltrsjhCO/xF98XLu/BgNSvUCZxQda2dXJunLACHbHSbDfmXFh+VGhLuPAI
-	 9ymlOeGcc4YltHab45k6x4UUEYw+txDW3TBobsLoz4x6i9YwX31VOcjUVXn2m0QbZZy/S
-	 +eAbbvj4yzhliRhrrjq4TEdWKfvNspW0ONCdyViduEObiRcDE17gQloh1Lwc8K6nO2dVq
-	 h8PFmDZ29T7rOp0+1A01dG49QhYeqfUUc02WIaPlLx9M0tNEDuRmHMjqsXV14vTrnt7Gr
-	 oXm8rnEh4kH137Bff7cxYCQ3ZnzUdFtdxA7oLW5Kt4Fp+vp1PnyyfxLbr7tBiKk7VrQ==
+	t=1797497234;
+	b=crPDT8nBH+WdVfUiSljUNIwRZsPDGgHZ05vGbR8CRbEsL//isHY/bHIvHho8ASwRiWNP
+	 /EAVtVjj88emHJijoSJdsTonl+Ljkzw5vM4oqk9Af5e5ZsipmY/p/Jtk+YYObyJ09Ukge
+	 LoVEONlDmRaShmqaZBfNcBAVfjrkcD6bfqlnamRXTgPcV9pZmT8jUzzGvY7CChDQhp/Z7
+	 RxeCP2ZDQMO6k12dwaDiPWAMgiC3HT/iybIkmpln7aoRkkSdG50kzx26fppg2/P9Outul
+	 OSSwntk/EMBvjMXA3937jFUdHgWV9HPxEsG4b1tKhC9HhIYf9nuTHgdU6rWB0UxDLPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497234;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2PPcxj5/2ZFmDhYa6vL6peodPrVB8BT7PhgC0E0swEk=;
-	b=e/s0Xuu0BotHgoNUnN8hWoc3tmiNgJWQIXNMpPKxelI/yG0h31TRGbaQ5FsVy+urq6Ph
-	 FkZhxFJBT4VcnHxVQVuM16TafwU43dLDu0gsA/fJYVJ96azELqpXdQqhWgaIrHZOaJBqy
-	 bgdcHWe8pe9QO33WqtMbtVmdFDUbhpumekFB25DCDxUEr+83yAKVPRo8tDAA79tB7rPb8
-	 Zb+JdxtSnU56BWNVeHIoPvjebOrlxJz5k/VqBZVI8u/iquPMocISd+sZZblbmk5i10Ww6
-	 DSupaUwsejfn4XTcZDNNa+evHlNU1A0im9Vqdj0XwVZXm0JPJ6qVK680ZcVutQsEL7Q==
+	bh=/dJT2CHCnug5VEjuuvwWqK00hecgrkzJX3RvHS3B3wI=;
+	b=qOH+rNBjkg9Mw95afOpYLKWz5w5v1VtzdVUgjQxX/0mv4G72XjSI1VEdxZC2EOe+Urur
+	 TOvhIjmii+9gxku9AiN3i926cPhL93cFxwCQzvVDQyH9n/1haO9enqFE7yPo44XIYdu+8
+	 70VdeJQR0Wc2dySGsYhSexGRcT8d/GrTlVn4DP06VavSj7rJw9mvTBioihDWzgk+beYvq
+	 FcXp5Y9TWQG4XuzHvsnFeV1tyHRJ4UnKWI0Y1nJqzsK89iKhBr00stTeLOS4J4WUEvnGi
+	 J7neIVx/RUqSvlnOCxuXWsYW2cfMbcA1u4kG27R/kbPeqEahkmF/JdrECL7M6+YfSoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rxh4A61S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dws+JVn+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4461B606A336;
-	Thu, 17 Dec 2026 08:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B803D606A695;
+	Thu, 17 Dec 2026 08:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rxh4A61S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29CA1F01564;
-	Thu, 17 Dec 2026 08:45:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dws+JVn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2268B1F00936;
+	Thu, 17 Dec 2026 08:47:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497173;
-	bh=2PPcxj5/2ZFmDhYa6vL6peodPrVB8BT7PhgC0E0swEk=;
+	s=k20260515; t=1797497234;
+	bh=/dJT2CHCnug5VEjuuvwWqK00hecgrkzJX3RvHS3B3wI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rxh4A61Sd+7fgAjy6mZzJPMtqj5ccUT2gU57QYQeaqgE2k3sGO+TjP8EjHg5BjwHc
-	 WJuSakx18XqjqwhqkPn9pDZJeF5xv+MC7qd6cMvFAutqm3el5B/U5YuUcGUZslzurh
-	 NYCXUVBt14exDNjbthmvB5N4wGtA7ISZYl+hsZWrQ7WVaA66MlZO5n9JO1YP0zDjzO
-	 6NvsNNQPeFFVbDBSpJ9b2KfvgLs4zrSApOH/wCiZOEBpXjOm8pOwSRdg15XhmzTuuc
-	 g2q85QLZO0r+hNMuk5FQfweeNhAzBQ0rMgu40PsamdwB3iHViwAVG5DoBZqB/gamg0
-	 rXDxLIfVo0iTw==
-Date: Thu, 17 Dec 2026 09:45:52 +0100
+	b=dws+JVn++zLpdF4ff1nBLAIGnij+rHzH5nmtgG1MNzmE+UzjR4wlpLPHzS4508Rhy
+	 3bb6mgyPV0fw2KtF/jYf7KDdB/MvwMxF9NpqGe13eTNCXMD7KvpS07mi4XcIwf6XHS
+	 eJnmEN/6Cxpv3nJrT5bU1yL34IZXy5xCuo9HbH8GwOswT5aypYrrWNpcUax6IkOTdd
+	 gKN/iwbvFAslUGgCnbXjKJv2QHUbaN8vsO8yPexLsJpJ0Fi4XFtDOpEpBhzI0SE/5E
+	 bmKPl/z2NwCBqoXS6DV167gqga4W0e29tguP4Dwn2ieWC52b4debWthD4U8M0V5udf
+	 LIIuWQl3BO0aw==
+Date: Thu, 17 Dec 2026 09:46:58 +0100
 From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>,
@@ -92,13 +92,12 @@ Cc: Muchun Song <muchun.song@linux.dev>,
 	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
 	Johannes Weiner <hannes@cmpxchg.org>,
 	Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
-	Sashiko <sashiko-bot@kernel.org>,
 	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH v3 16/33] hugetlbfs: don't overflow the pseudo VMA
- address in fallocate()
-Message-ID: <ayOhQGhYVUo7DipV@localhost.localdomain>
+Subject: Re: [PATCH v3 17/33] hugetlbfs: don't overflow the end of the unmap
+ range on 32-bit
+Message-ID: <ayOhglQnosbZMmuR@localhost.localdomain>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-16-c58829b0625c@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -110,29 +109,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-16-c58829b0625c@kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
 
-On Tue, Dec 08, 2026 at 03:50:08PM +0100, David Hildenbrand (Arm) wrote:
-> hugetlbfs_fallocate() allocates folios through a pseudo VMA that starts
-> at address 0 and file offset 0. It passes the file offset of the folio
-> as the address. The reservation code then derives the reserve map index
-> of the folio from that address. Confusing.
+On Tue, Dec 08, 2026 at 03:50:09PM +0100, David Hildenbrand (Arm) wrote:
+> When truncating a file or punching a hole, hugetlb_vmdelete_list() uses
+> vma_offset_end() to translate the end of the range in the file to an
+> address in the VMA, limited to the end of the VMA.
 > 
-> However, on 32-bit, that address overflows for file offsets at or above
-> 4 GiB, while we still add the folio to the page cache at the real index.
+> However, the end of the range can lie far beyond the end of the VMA, and
+> on 32-bit, calculating the address can overflow before we limit it.
 > 
-> Consequently, fallocate() of a single hugetlb folio at offset 4 GiB
-> consumes or restores the reservation at index 0, messing up the reservation
-> accounting on truncation and eviction.
+> Consequently, we might unmap only part of the VMA, or nothing at all. For
+> example, when punching a hole covering the first 4.5 GiB of a file that
+> is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
+> hugetlb_unmap_file_folio() later unmaps the page cache folios, but
+> anonymous folios in private mappings, and for example poison markers,
+> stay in the hole.
 > 
-> Let's fix it by setting the file offset of the folio in the pseudo VMA
-> instead, and passing address 0.
+> Let's fix it by checking whether the range ends beyond the VMA before
+> calculating the address, which also simplifies the code.
 > 
-> This has low urgency, as it only affects 32-bit kernels with hugetlb.
-> No need to CC stable.
+> This has low urgency, as it requires 32-bit and punching a hole that
+> extends 4 GiB or more past the start of a mapping. No need to CC stable.
 > 
-> Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to take a range to delete")
 > Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 > Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
