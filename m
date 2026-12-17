@@ -1,69 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526036;
-	b=YwTIowlhUiYP+trwetDfXZOOmThwsDD+gdvj5bFlhqHYgLwGtFr9mwyVBSVYnMp3WegQ
-	 2l1XQylqXRbZu4C0844BG1konnLdLUsmrtsr59AxAc3VtF/NwYnm7dUjmyEYPewYbCz7D
-	 2cRmfqyPLL3sg0U/rkz7cCj7tS4KhXMr0tt2ShnuA8DFweIaDq6rtDakeelo0PD8SAJ8+
-	 YfibQep+1UWkZdcv7e4F/Jhh6nsCSNwaI7vU6gYWuJhnJbj3RnMkf8dCOSrnNFSVZ2EK9
-	 M1AqKd0tMSeQt9URnWrqYh5b5nBAtNqo4kpQaZJiTkEjs6E2mUjT5zZU3sV4/XB7dAg==
+	t=1797526457;
+	b=jgWCUw3gLUL6H6z9X36LzXPsKs+WM4gIC4g6qbNnvvD7JdxZ61e2ARwf5SAuFxoSpHc8
+	 Utmj8itaEBpSEHd0fqP3PujdWclzxekczV9tVQBe9rsGIze+BB+ISCQ14+D4f9IoVPvzd
+	 k96VkTqQ9t+wmApNw1JXiZzV6E6VQPXMJm/MO7DNYNtf+dEtKMXNeAWkNdhxnq8elV4lw
+	 dmiZggB0DFOG5Vbs1S5J2zdXF2hz+VAW9WaxZxVrJafJFogyuHpnExwIi1uD142Z/K8gH
+	 XD1u+rJFyD1PKwoedChzQYZrGIofjSGZC3wK3Icnvw5rBrTVE5vOJ/Ej18wRwuW1z9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526036;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h67PGltCOf/FzINVGKaJa1+6YFJdmCjUQkG0CRaupUQ=;
-	b=N7eMVGL82YofDFMPDhRZj71FyY5FWTVcN//MkKCc3VwDjAUJBD5pNNtbZNrnTLm0Dvkc
-	 cVrPfAFaUg/CCRlyySkEvOx6FCxoXvccm+zJkzjOp5dHwI09Tyf2UAoLP4KNaSCZt29QB
-	 w3zQv4lM6EbpdONNnAslpGieWyUmVloNvuiAO/O0W/t/osp/gJR2vc38mdEKc27ijWW+W
-	 Ck8vAwLlKiFwpA99htarqflIlihgnNYFzddMXWXQDtG77rPcfwvrAAz4+pn+IbJ2LLpEX
-	 igQV/V4DYI6r00C/Zfqy5q0xNrdjfZwLzIjm9KhoMSdLJVMUX2xNncZJvqCv4uxGjAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526457;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=KbjhEvRoAiiW2oq3IYceNEjO/FpPOC/G81frtOMfmw8=;
+	b=pZccY7IGZ+Z/UKEyBbp9OP4Cqs6VhIDnKGUOEAWyBdbYou3YqD33mLjQ/TPN95nHyj7y
+	 HON+1thyovxsU9NQ/4jppyiuBPvVHoBRIzQLQWIG/L/qL/gEUnWALtXN90l/FtJkDUBrA
+	 E7U6yE/sBNNjmVbEuWsDJ+Nr9aj7QADhyOI3oy5pL3UZN9h0MFBynlm38cxoXHjqbL0L9
+	 mmGmTNgPDy2W4TCl9RggRfRK/RVWq67YfbozZPY7ZlbbjX7J+Oe2fvZmkt4OSLKnY1R3e
+	 q9m68TQVhCIjlcdipe+ADLoeS1DiAWKaP6xeWPI7Q2hA6MIQfa6W2Z3TAoLJK/Af+JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+jQpZUd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E1706606A31D;
-	Thu, 17 Dec 2026 16:47:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+jQpZUd
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C05181F000D9;
-	Thu, 17 Dec 2026 16:47:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526035;
-	bh=h67PGltCOf/FzINVGKaJa1+6YFJdmCjUQkG0CRaupUQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b+jQpZUddrqn30H1/w9AZSRRW8Upy6/3EFocRTx0RNWyuibCsDumGrHwgKQanptuo
-	 2iMdkXK6fU0ogITGPQKmhucL0gK6ecGPSxTCcGYP7VbGY2LrZuo5lvSdvjA7Hfv+Cu
-	 5SyB66tryTyrQKtk4FRvKDdiB84VrzMUnaJPU7b1CxEK8ZuDL/PSR3oU7bbPR3eBul
-	 NPmcXx/qwdVEBI1j9IK8fpFjAHwUineHQgV23WplB2KTz5pONbKg94CLvY3bAiOP3w
-	 zIgC5+qQCkkpznOLJ1XFHRzsobFy6NnG2O2SHQyE017yesF8qwp1P0/5E//z38kayr
-	 3Jpt7Grn/6++A==
-Date: Thu, 17 Dec 2026 18:47:11 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 97888606A32F;
+	Thu, 17 Dec 2026 16:54:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97888606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 57783C9336; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Jay Vosburgh <jv@jvosburgh.net>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
-	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
-	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
-	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
-	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
-	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
-	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
-	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
-	serge@hallyn.com, skhan@linuxfoundation.org,
-	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
-Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayQSDzqPPEf38i9Q@kernel.org>
-References: <20261217000802.3450604-38-jarkko@kernel.org>
- <20261217074342.237968-1-jarkko@kernel.org>
- <ayOS3wBg816YgUDh@kernel.org>
- <ayOh0N0rA4LCcEUx@kernel.org>
- <ayP_88KSPe21y09f@kernel.org>
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 03/15] um: vector: trim skbs before verifying the header
+Date: Fri, 18 Dec 2026 01:54:03 +0900
+Message-ID: <20261217165415.20980-4-zakinko@snowrabbit.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
+References: <20261217165415.20980-1-zakinko@snowrabbit.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,71 +72,67 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayP_88KSPe21y09f@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 05:30:00PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 17, 2026 at 10:48:20AM +0200, Jarkko Sakkinen wrote:
-> > On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
-> > > On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
-> > > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > > 
-> > > > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
-> > > > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
-> > > > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
-> > > > 
-> > > > Use tpm2sh from Bash to build the policies and load the keys. Skip the
-> > > > tests if tpm2sh 1.4.6 or newer is unavailable.
-> > > > 
-> > > > For modular trusted keys, also test recovery after reloading trusted.ko
-> > > > and rebinding the TPM driver. Run these tests before dm-crypt pins
-> > > > trusted.ko and look up the default TPM again after a rebind.
-> > > > 
-> > > > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> > > > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > 
-> > > This makes so much more sense.
-> > 
-> > Additional test [1].
-> > 
-> > serial_lookup()
-> > {
-> >        local key blob result
-> > 
-> >        key=$(add sealed "$seal")
-> >        blob=$(keyctl pipe "$key")
-> >        unlink "$key"
-> >        blob=$(with_policy "$blob" "$policy")
-> >        key=$(load_policy "serial-$$-$RANDOM" "$blob")
-> >        ring_contains "$key"
-> > 
-> >        keyctl setperm "$key" 0x0a000000
-> >        result=$(keyctl pipe "$key")
-> >        [[ $result == *"$policy"* ]]
-> >        if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
-> >           [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
-> >                echo 'Expected the other session to be denied access'
-> >                return 1
-> >        fi
-> >        unlink "$key"
-> > }
-> 
-> I'll post a new version because supporting signed policies via policy
-> subcommand was not a great idea.
-> 
-> Thus signed_policy() bash function was still a mess, and my first trial
-> for tpm2sh signed policies does not work in use.
-> 
-> I'll upgrade tpm2sh and then the patch set.
+From: "Michael S. Tsirkin" <mst@redhat.com>
 
-I'll do a new patch set version once I'll release tpm2h v1.5.
+The vector receive path over-allocates the skb and only trims it
+to the received length after the transport header is verified.
 
-tpm2sh v1.5 has better signed policy definition and also Windows support
-as someone contributed that to the project but it only lacks cli wiring,
-which I'm adding.
+A follow up patch will complete the packet checksum in software within
+virtio_net_hdr_to_skb so we need the packet trimmed (otherwise the
+checksum would be computed incorrectly over the unreceived tail of the
+buffer).
 
-Release pages will also contain prebuilt x64/arm64 Win32 executables.
+Trim first, so the import sees the packet as it was received.
 
-Br, Jarkko
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[showta: rebased on 7ea2308ccebc ("um: vector: Possible underflow and
+ races fixes"), which changed the conditions around the two calls]
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ arch/um/drivers/vector_kern.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index 232e0006a1f7..4f0b84c99942 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -875,6 +875,7 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 
+ 	if (skb != NULL) {
+ 		if (pkt_len > vp->rx_header_size) {
++			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			if (vp->rx_header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					vp->header_rxbuffer, skb, vp);
+@@ -887,7 +888,6 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			vp->dev->stats.rx_bytes += skb->len;
+ 			vp->dev->stats.rx_packets++;
+@@ -989,6 +989,8 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 	for (i = 0; i < packet_count; i++) {
+ 		skb = (*skbuff_vector);
+ 		if (mmsg_vector->msg_len > vp->rx_header_size) {
++			pskb_trim(skb,
++				mmsg_vector->msg_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					mmsg_vector->msg_hdr.msg_iov->iov_base,
+@@ -1013,8 +1015,6 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb,
+-				mmsg_vector->msg_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			/*
+ 			 * We do not need to lock on updating stats here
+-- 
+2.54.0 (Apple Git-157)
+
