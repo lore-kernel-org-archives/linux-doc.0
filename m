@@ -1,52 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797527708;
-	b=09ycGTV3X5VRga4keuvQtuCw1Mq/cQZGGY0aR2KYromaujLY0QdSSTQpcjyCtQmyNNWU
-	 3eEE9qpObANQPTdTbv1UGwoQNV6WCOkQGCvSZtljV7oIwMgUkfqkLmcAS9SHIgdOBGU6k
-	 Qihxs5HPASt7CS18/hA8y8Q2R/wFYz+5IzZ77PgUv10ZoZ4pt1deSfFBWUVcY7lsClw0/
-	 7QWNjbMT65ViJt/Qf58JDpnibIxUF05k1fEil395D1AoqICeyGweaFwuWXcGwFojqsSXu
-	 emFSxXh/CKoZ5WKDy4ghXreHTjEkM3WGuPlPXLGOWU5NVrCDzB9v/x7pQtEky5T02qA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527708;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=utLFDjRJ9z68Pl+8rVBPencttCJxdr/Y+B5046qJDvo=;
-	b=fjaGjz0smR3CFgiEPFatzZK0XxJJxQQywQF+JoN6qZSTt4XA0n3htmpBXHjA7lpaF6Ac
-	 3ibcHfQND0OyRBt2p5/jchH0/JG3NYVEfexKCHE/ABsMx/2R7BILCY8kjTMVKOtAhzgsg
-	 +y1Dz0IZvXsQPbdS1oyxG3PHPbfIpJik0ZyzTcy9tYj+1gKHPhAMmZowMhAR6Ze/x9yat
-	 IqkdjDsQK307VtvVmTixM5S1fMKLzFu2mBiRGhf3mEMJHgfgtAB2OUAiXHHUkNeKI/AO+
-	 BEV+pnbPvPv6wxyFzWm/0GK5C8/5oruGCAz094JxJBEbvYrLWup68SN4kJjUXjqqZ+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=rKDrgDJh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797528024;
+	b=GKgII7gNOwwER1/s/7LOwMF2zKmfYi2b75w6+3bGdKgpfL2kDkOYkcEwidAZVQdv7U8y
+	 ftDj6yoK59JQiGFJ3yuCuMlurjsIF9YmaxhQdBltnac7y5Xc7rMisgWewPm2yGpI2Gm/m
+	 KdSsH4UG1qgDhxNiCF+BqlHlL9lr+pkYRkmizXFmd903XjFoDpUKgBl7hAY8WrjhHzMaC
+	 8K8k+aocLNE/s/Hd1B6HA6dbp+n5HVM94i67qss5JXbOwPgUu97M4k4rXwblDyPKvbGwD
+	 nroAlvQ4OGZenUGbT2FJxjW9w7JXV8mkbCIQDYq9qP1Y7r93ciB1oTxU7f5SY6mwhHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528024;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Subject:From:To:
+	 Cc:Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=MKA/+fD4XrScixBQbaHruOPF+C781AunSFu1k9Fh0bM=;
+	b=g8NFxKYktP6BmvVRggfDdZh1opXUU5y4EBERgg+zsJVbssnYgzAWFw569Dui7VRJXJdC
+	 a0jpf7lvoyltJpm9PBMiG1evC/1fFTn+B+TCoOT+fiHZSOw+D+ZmxtTM9aJNy1TPS2FCw
+	 UDGFBdgJzqKVqPDB1DSNfrHlxbMxynqlijGXPQ7PitjQFjRwTVtcPNLqMMIVi3y7giN2C
+	 H9MdLCMBISH4Bk8jGWnMUhXgYRhpo+1lNDB6WALnjI137eAl9kAPgNflKQJ/5hiclCB8O
+	 dOOm0++nB12DN5QU7SZixW9bNV/n4kjYuPByaAiSVLdAn+XWpE0enkC+HBLqgNGXn1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.154
+Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBBE3606A687;
-	Thu, 17 Dec 2026 17:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBBE3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=rKDrgDJh
-ARC-Seal: i=1; a=rsa-sha256; t=1797527637; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=n0h4ellxlPYYN1uuFsdgMRtw1Ukk1dMiKopu7mcMs7yrZB2Elk0uwM0/9/JZNh7Bnbx/DxzdF8uJ4PAssKnAIAW4e/ySyOFfNF583LgRvih+hfL0cwaNDHH9E+fOMaGrWbS/JQLF1RvZt3DXJC1BJsnxbivF6Xuf9SUOzs8++HQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797527637; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=utLFDjRJ9z68Pl+8rVBPencttCJxdr/Y+B5046qJDvo=; 
-	b=OYts8yQP1dFKf9LvpARhFeK69DSx0KIIEdIX7W9TkaTi5Wh0o5NBp7LY/6j0trYRsEzvHWlZhxu1cPn7hWNF0uKVQgkO7dBnaylEODiLdG1b434F/S6GWo1iMFl5ZQqyVkg3M1Ab8H2o1r8YmAtMI4jPLgrmUMn27vO0HOrFCCU=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=rKDrgDJh1Yvyeqe7s6Z/0T5fDNMSyc8QlToX0ejTmTlLGp2dVLKL6OtR1KdZr9P2Bw79+AuuUkhJfCPaUZMt3+5LlSQ0mIDghCXAqJh+9lPbmESqL3OLutq9fAzlzwguC+m6WnDTN87mDc730Qu0t8e8jKIiyvzjSX/Sad/uIDtTlvostVBgneV8qyxCHjBJ/4pPko3yh7U+iOgH/Sdh7+Mo4FOvgehvn8fn0An8wPZbVtqEswlyI3Xphnlt5EuRsJLvd3JXPoiwfkQlcnAAHK1Tpz3qeW6r/8/Sm1hcQ8GfJkQjIkPG+KZ7MjY3odbtqgKKisymoyJE6pz3vwqBIw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=utLFDjRJ9z68Pl+8rVBPencttCJxdr/Y+B5046qJDvo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797527635269472.01220474566276;
-	Thu, 17 Dec 2026 09:13:55 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17669606A33E;
+	Thu, 17 Dec 2026 17:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17669606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.235])
+	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jqyF24VY3zsSHL;
+	Fri, 18 Dec 2026 01:19:02 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.157])
+	by mail.maildlp.com (Postfix) with ESMTP id 4937340577;
+	Fri, 18 Dec 2026 01:20:10 +0800 (CST)
+Received: from [10.204.63.22] (unknown [10.204.63.22])
+	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0Cmn96wGSRriWQZAA--.17898S2;
+	Thu, 17 Dec 2026 18:20:09 +0100 (CET)
+Message-ID: <05ce46dba9a85dff90fc56769cb0f5376a94db70.camel@huaweicloud.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+ viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+ mcgrof@kernel.org,  petr.pavlu@suse.com, da.gomez@kernel.org,
+ samitolvanen@google.com,  atomlin@atomlin.com, akpm@linux-foundation.org,
+ wufan@kernel.org,  paul@paul-moore.com, jmorris@namei.org,
+ serge@hallyn.com,  stephen.smalley.work@gmail.com, omosnacek@gmail.com,
+ mcoquelin.stm32@gmail.com,  alexandre.torgue@foss.st.com,
+ linux-fsdevel@vger.kernel.org,  linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org,  linux-api@vger.kernel.org,
+ linux-modules@vger.kernel.org,  linux-security-module@vger.kernel.org,
+ selinux@vger.kernel.org,  linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, zohar@linux.ibm.com,  dmitry.kasatkin@gmail.com,
+ eric.snowberg@oracle.com,  linux-integrity@vger.kernel.org,
+ pbrobinson@gmail.com, zbyszek@in.waw.pl,  hch@lst.de, mjg59@srcf.ucam.org,
+ pmatilai@redhat.com, jannh@google.com,  dhowells@redhat.com,
+ jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com, 
+ lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net, Roberto
+ Sassu <roberto.sassu@huawei.com>
+Date: Thu, 17 Dec 2026 18:19:42 +0100
+In-Reply-To: <20261212202451.GA8422@quark>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+	 <20261209030904.GC2380@sol>
+	 <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+	 <20261210214330.GA1983@quark>
+	 <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+	 <20261212202451.GA8422@quark>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1 
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -56,397 +82,338 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Expose fan full speed
- via pwm1_enable
-From: Rong Zhang <i@rong.moe>
-To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Antheas Kapenekakis <lkml@antheas.dev>, 
- Aditya Dash <mradityadash@gmail.com>, 
- Punnay Sharma <punnaysharma805@gmail.com>, 
- Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com>
-References: <20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com>
-Date: Fri, 18 Dec 2026 01:13:43 +0800
-Message-Id: <179752762327.969794.12324754289861664185.b4-review@b4>
-X-Mailer: b4 0.17-dev-a1972
-X-ZohoMailClient: External
+X-CM-TRANSID:nRC2B0Cmn96wGSRriWQZAA--.17898S2
+X-Coremail-Antispam: 1UD129KBjvAXoW3tF43JF4ftF1UXr1Dur18AFb_yoW8Gw43to
+	Z3u3y7Xw1fKw17CF4jkas7GrWkZa9Ygrn7XrWjgr15WF1vqFW7Ca4DCa1kXFZxJF40grs7
+	A34rJ398Ja93tF93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUY27kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
+	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
+	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF
+	7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26r4j6r4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
+	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
+	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07
+	j6a0PUUUUU=
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAQDWsjWOxnyQAAsN
 
-Hi Vladyslav,
+On Sat, 2026-12-12 at 12:24 -0800, Eric Biggers wrote:
+> On Fri, Dec 11, 2026 at 12:10:42AM +0100, Roberto Sassu wrote:
+> > > Opening files from the kernel is almost never a good idea.
+> >=20
+> > Yet, we do a kernel read in the following cases:
+> >=20
+> > 	id(FIRMWARE, firmware)		\
+> > 	id(MODULE, kernel-module)		\
+> > 	id(KEXEC_IMAGE, kexec-image)		\
+> > 	id(KEXEC_INITRAMFS, kexec-initramfs)	\
+> > 	id(POLICY, security-policy)		\
+> > 	id(X509_CERTIFICATE, x509-certificate)	\
+> > 	id(MODULE_COMPRESSED, kernel-module-compressed) \
+> >=20
+> > FIRMWARE, POLICY and X509_CERTIFICATE are opened by the kernel itself.
+>=20
+> Those are loaded at well-defined points (driver init, boot, or an
+> explicit administrative request), and some are legacy use cases that
+> should have done something else.
 
-Thanks for working on this.
+Kernel modules can be loaded at any time with request_module(),
+triggered by operations of arbitrary tasks (e.g. socket families,
+filesystem types, crypto algorithms).
 
-> The Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) has no LENOVO_FAN_TEST_DATA
-> and its per-fan RPM setters are no-ops, so its fans are exposed
-> read-only. Its LENOVO_CAPABILITY_DATA_00 still advertises the global Fan
-> Full Speed switch, which toggles all fans between automatic control and
-> full speed.
-> 
-> When no fan channel is tunable and the switch is advertised with GET and
-> SET support and an initial read succeeds, expose pwm1_enable without
-> pwm1. Accept 0 (full speed) and 2 (auto) and return -EINVAL otherwise.
-> Per-channel control already owns pwmX_enable with 0 simulated through
-> the RPM setter, so prefer per-channel control whenever it is exposed.
-> 
-> SetFeatureValue() gives no reliable confirmation that a write took
-> effect (the no-op RPM setters on this laptop return 0), so read the
-> switch back after each write and return -EIO on a mismatch.
-> 
-> On the tested laptop, the EC retains the switch across platform profile
-> changes but acts on it only on AC power in the custom profile, where
-> both fans ramp to 5200 RPM. In other profiles or on battery, pwm1_enable
-> still reads 0 while the switch is set, even though the fans follow the
-> automatic curve. Do not gate writes on the GameZone thermal mode: the
-> HWMON code works without lenovo-wmi-gamezone, and GameZone still reports
-> custom on battery.
-> 
-> Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-> ---
-> Based on Rong Zhang's "Improve fan reporting and add simulated PWM
-> control" series [1]. 
+> This series opens files, iterates directories, loads kernel modules,
+> etc. inside arbitrary VFS/LSM hooks (file_post_open, bprm_check,
+> mmap_file) triggered by file operations by arbitrary tasks.
 
-The timing is not very good. We are close to the v7.4 final release. I
-don't want to introduce more non-trivial changes this late.
+I'm not opposed to limiting the use of the Client API to a specific set
+of hooks for BPF LSM. For in-kernel callers, we will review case by
+case. But as you probably saw in the three use cases in my repository,
+you need to call the Integrity Digest Cache at very specific points.
 
-Meanwhile, Punnay Sharma is also working on adding support for Fan
-Method, i.e., custom fan curves. I'd suggest you coordinate with them
-and add Fan Fullspeed + Fan Method support in the same series.
+Opening files, or even more elaborate operations, are not unusual in
+the kernel. Think for example that overlayfs copies up data and
+metadata on modifications by using the mounter's credentials.
 
-See https://msgid.link/20261214044540.215275-1-punnaysharma805@gmail.com
+> That naturally causes a lot of reentrancy and locking problems, along
+> with hacks to try to work around those problems.
 
-I will continue reviewing your changes though, see below.
+The problem is well-defined, and the solution of assigning to the inode
+an exclusive role (outside/inside the Integrity Digest Cache) for the
+time of the reentrancy should be robust enough:
 
-> Unlike the earlier Legion Go RFC [2], this probes
-> the switch through LENOVO_CAPABILITY_DATA_00 rather than a DMI table and
-> only exposes it when no fan channel has per-channel control.
-> 
-> Additional checks on AC power: tested all five platform profiles
-> (low-power, balanced, performance, max-power, custom); writing 2 clears
-> the switch in all of them, the fans still ramp on the automatic curve
-> under CPU load in balanced with the switch set, 
+digest_cache_funcX(inode A)
+  set_outside(inode A)
+    inode B =3D any internal inode lookup()
+    set_inside(inode B)
+       ... reentrant code ...
+    unset_inside(inode B)
+  unset_outside(inode A)
 
-> and pwm1_enable works
-> with lenovo-wmi-gamezone unloaded.
+where set_X fails if the inode already has a role.
 
-What if the device boots with balanced mode selected?
+Sashiko warnings should disappear by applying this to parser loading.
 
-> 
-> On this model the EC retains the switch in every profile but acts on it
-> only in custom on AC, so pwm1_enable can read 0 while the fans follow
-> the automatic curve. Is reporting the stored switch state acceptable, or
-> should writes be refused outside custom?
+I asked Claude to develop a model of the Integrity Digest Cache,
+including the fix to use the roles also for parser loading. The model
+includes the blocking points relevant for re-entrancy: the module core
+idempotent wait (keyed on the inode), the IMA iint mutex held during
+the digest cache query, and the wait on INIT_IN_PROGRESS. It enumerates
+every configuration within the following bounds, and explores all
+interleavings of each one:
 
-I suppose the limitation only exists on some devices, i.e., not all. I
-don't want to introduce more DMI quirk tables, so it's acceptable as
-long as the behavior is documented.
+  inodes:   tlv.ko, rpm.ko (parser modules), A, B (files/digest lists)
+  listof:   for each inode, not covered by a digest cache, or
+            verified by the digest list A or B (self-reference
+            included)
+  formats:  A and B each in tlv or rpm format
+  builtin:  any subset of {tlv, rpm} already registered when the tasks
+            start (built in, or module already loaded); the others are
+            loaded from tlv.ko/rpm.ko on demand
+  tasks:    every multiset of up to 4 actions among open(X) for every
+            inode X, modprobe(tlv.ko) and modprobe(rpm.ko)
 
-> 
-> AI coding assistants (Gemini, Claude, and Codex) helped with code
-> drafting, review, and changelog editing; all changes were verified and
-> hardware-tested on the target laptop by the author.
-> 
-> [1] https://lore.kernel.org/platform-driver-x86/20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe/
-> [2] https://lore.kernel.org/platform-driver-x86/20260821214728.87773-2-mradityadash@gmail.com/
-> ---
->  Documentation/wmi/devices/lenovo-wmi-other.rst |  15 ++-
->  drivers/platform/x86/lenovo/wmi-other.c        | 126 +++++++++++++++++++++++++
->  2 files changed, 138 insertions(+), 3 deletions(-)
->
-> diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentation/wmi/devices/lenovo-wmi-other.rst
-> index 3e3723b19b4b..cc58440cd2df 100644
-> --- a/Documentation/wmi/devices/lenovo-wmi-other.rst
-> +++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
-> @@ -48,9 +48,9 @@ The following HWMON attributes are implemented:
->   - pwmX: simulated PWM
->   - pwmX_enable: fan speed control method
->  
-> -When LENOVO_FAN_TEST_DATA is unavailable, only read-only attributes (fanX_div
-> -and fanX_input) are exposed by default; other attributes remain hidden unless
-> -both expose_all_fans and relax_fan_constraint are set.
-> +When LENOVO_FAN_TEST_DATA is unavailable, fanX_div and fanX_input are exposed
-> +by default; per-channel tuning attributes remain hidden unless both
-> +expose_all_fans and relax_fan_constraint are set.
+With the roles, no deadlock was found in any of the 68,307
+configurations (about 139 million states, with symmetric configurations
+removed). Without the roles, the same search finds deadlocks in 5,737
+configurations already with up to 3 tasks, including the cases reported
+by Sashiko.
 
-I will pick this hunk into my v2.
+I can share the code if you are interested. I still need to review both
+the model and the numbers.
 
->  
->  Due to the internal RPM divisor, the current/target RPMs are rounded down to
->  its nearest multiple. The divisor itself is not necessary to be a power of two.
-> @@ -67,6 +67,15 @@ Writing 0 (no fan speed control) to pwmX_enable sets the fan to the maximum
->  mapped RPM, but reading back in this case will return 1 (manual) because the
->  full speed behavior is simulated using manual control.
->  
-> +If no fan channel is tunable and the firmware advertises a readable and
-> +writable global Fan Full Speed switch that can be read at registration,
-> +pwm1_enable is exposed without pwm1 and controls all fans at once. Writing 0
-> +requests full speed and writing 2 restores automatic control; other values
-> +return -EINVAL. Reading returns the switch state (0 or 2), which may differ
-> +from actual fan behavior: on Lenovo LOQ 16IRH8 the EC retains the switch
-> +across platform profile changes and honors it only on AC power in the custom
-> +profile.
+> > > > > If this feature is really needed it should work via a "push" mode=
+l
+> > > > > instead, where userspace explicitly loads this data ahead of time=
+ via a
+> > > > > UAPI for that purpose.  That's how everything else works.
+> > > >=20
+> > > > That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, =
+it is not
+> > > > the most efficient design, because it forces you to load all the di=
+gest
+> > > > lists in memory, since you don't know which ones will be used.
+> > > >=20
+> > > > The Integrity Digest Cache solves this problem by loading the diges=
+t lists
+> > > > on demand, and by making them evictable at any time together with t=
+he
+> > > > inodes.
+> > >=20
+> > > Mutable files on a live filesystem should not be treated as an in-ker=
+nel
+> > > security database.
+> >=20
+> > Sure, digest lists can be protected by fsverity, and this is actually h=
+ow
+> > IPE verifies them. For IMA, fsnotify takes care of invalidating the
+> > integrity evaluations done with the modified digest lists.
+>=20
+> I was not suggesting using fsverity for this.  It protects only the
+> file's contents, not what file exists at the path -- resulting in this
+> series using fsnotify marks, xattr generation counters, etc.
+>=20
+> And even if immutable, it's still a file on a live filesystem that the
+> kernel should not be pulling security policy from.
 
-You don't need to mention the specific model here, or else it could
-become an endless list in the future.
+I think it is not exceptional for LSMs to react to changes on a live
+system, for example when file metadata changes.
 
-> +
->  LENOVO_CAPABILITY_DATA_01
->  -------------------------
->  
-> diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
-> index c8e6a46fc267..d959113f8b0b 100644
-> --- a/drivers/platform/x86/lenovo/wmi-other.c
-> +++ b/drivers/platform/x86/lenovo/wmi-other.c
-> @@ -86,6 +86,7 @@ enum lwmi_feature_id_psu {
->  	LWMI_FEATURE_ID_PSU_CHARGE_BEHAVIOUR =	0x02,
->  };
->  
-> +#define LWMI_FEATURE_ID_FAN_FULLSPEED 0x02
->  #define LWMI_FEATURE_ID_FAN_RPM 0x03
->  
->  #define LWMI_TYPE_ID_CROSSLOAD	0x01
-> @@ -114,6 +115,10 @@ enum lwmi_feature_id_psu {
->  #define LWMI_CHARGE_TYPE_STANDARD	0x00
->  #define LWMI_CHARGE_TYPE_LONGLIFE	0x01
->  
-> +#define LWMI_ATTR_ID_FAN_FULLSPEED                                      \
-> +	lwmi_attr_id(LWMI_DEVICE_ID_FAN, LWMI_FEATURE_ID_FAN_FULLSPEED, \
-> +		     LWMI_GZ_THERMAL_MODE_NONE, LWMI_TYPE_ID_NONE)
-> +
->  #define LWMI_ATTR_ID_FAN_RPM(x)                                   \
->  	lwmi_attr_id(LWMI_DEVICE_ID_FAN, LWMI_FEATURE_ID_FAN_RPM, \
->  		     LWMI_GZ_THERMAL_MODE_NONE, LWMI_FAN_ID(x))
-> @@ -215,6 +220,8 @@ struct lwmi_om_priv {
->  		bool capdata00_collected : 1;
->  		bool capdata_fan_collected : 1;
->  		bool has_fan_test_data : 1;
-> +		bool fullspeed_supported : 1;
-> +		bool fullspeed_exposed : 1;
+kernel_read_file() already takes into account the fact that it can be
+called from a live filesystem, since it denies write access to the file
+for the duration of the read, or fails.
 
-Why two flags? You can multiplex the same one at probe-time and at
-run-time. Let's call the unified one "expose_fullspeed".
+fsnotify notifies the Integrity Digest Cache of file writes, so any
+change occurring afterwards causes the digest cache to be reset, which
+requires it to be created again. The same happens if the digest list or
+digest list directory are moved.
 
->  	} fan_flags;
->  
->  	enum power_supply_charge_behaviour charge_behaviour;
-> @@ -245,6 +252,10 @@ struct lwmi_om_priv {
->   * 4. expose_all_fans skips the probe and keeps channels without a usable constraint;
->   *    relax_fan_constraint makes fanX_target tunable, but only for channels kept by
->   *    expose_all_fans.
-> + * 5. When no fan channel is tunable and capdata00 advertises LWMI_ATTR_ID_FAN_FULLSPEED,
-> + *    a single pwm1_enable (0=full speed, 2=auto) is exposed as a device-wide fallback.
-> + *    Per-channel tuning (including via expose_all_fans + relax_fan_constraint) takes
-> + *    precedence.
->   */
->  static bool expose_all_fans;
->  module_param(expose_all_fans, bool, 0444);
-> @@ -314,6 +325,64 @@ static int lwmi_om_fan_get_set(struct lwmi_om_priv *priv, int channel, u32 *val,
->  	return (retval == 0 || retval == 1) ? 0 : -EIO;
->  }
->  
-> +/**
-> + * lwmi_om_fan_fullspeed_get() - Get global fan Full Speed switch state
-> + * @priv: Driver private data structure
-> + * @enable: Output pointer for the current switch state
-> + *
-> + * Return: 0 on success, or an error code.
-> + */
-> +static int lwmi_om_fan_fullspeed_get(struct lwmi_om_priv *priv, bool *enable)
-> +{
-> +	struct wmi_method_args_32 args = {
-> +		.arg0 = LWMI_ATTR_ID_FAN_FULLSPEED,
-> +	};
-> +	u32 retval;
-> +	int err;
-> +
-> +	err = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_GET,
-> +				    (unsigned char *)&args, sizeof(args), &retval);
-> +	if (err)
-> +		return err;
-> +
-> +	if (retval > 1)
-> +		return -EIO;
-> +
-> +	*enable = retval;
-> +	return 0;
-> +}
-> +
-> +/**
-> + * lwmi_om_fan_fullspeed_set() - Set global fan Full Speed switch state
-> + * @priv: Driver private data structure
-> + * @enable: True to enable Full Speed, false to restore automatic control
-> + *
-> + * Updates the firmware's global fan Full Speed switch and reads it back to
-> + * verify that the firmware latched the switch.
-> + *
-> + * Return: 0 on success, or an error code.
-> + */
-> +static int lwmi_om_fan_fullspeed_set(struct lwmi_om_priv *priv, bool enable)
-> +{
-> +	struct wmi_method_args_32 args = {
-> +		.arg0 = LWMI_ATTR_ID_FAN_FULLSPEED,
-> +		.arg1 = enable,
-> +	};
-> +	bool readback;
-> +	int err;
-> +
-> +	err = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_SET,
-> +				    (unsigned char *)&args, sizeof(args), NULL);
-> +	if (err)
-> +		return err;
-> +
-> +	err = lwmi_om_fan_fullspeed_get(priv, &readback);
-> +	if (err)
-> +		return err;
-> +
-> +	return readback == enable ? 0 : -EIO;
-> +}
-> +
->  /**
->   * lwmi_om_hwmon_is_visible() - Determine visibility of HWMON attributes
->   * @drvdata: Driver private data
-> @@ -333,6 +402,9 @@ static umode_t lwmi_om_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_t
->  	bool visible = false;
->  
->  	if (type == hwmon_pwm) {
-> +		if (priv->fan_flags.fullspeed_exposed)
-> +			return (attr == hwmon_pwm_enable && channel == 0) ? 0644 : 0;
+> > > Your Documentation/filesystems/digest_cache/performance.rst cites
+> > > ~124000 files across 1883 packages on a Fedora VM.  A flat array of
+> > > SHA-256 digests would be under 4 MiB, which is not prohibitive.
+> >=20
+> > It is not the memory that worries me, even if we should always care, it=
+ is
+> > more the overhead at boot, while all digest lists are sequentially pars=
+ed. I
+> > already tried that route [1], and from my experience the system gets st=
+uck
+> > for a few seconds at boot before it moves forward.
+>=20
+> That isn't inherent to a push model.  That 2019 prototype processed
+> ~1900 separate lists, and it did a kmalloc(), lookup, and insert in a
+> hash table for each of ~124000 digests.  That hash table was
+> substantially undersized, and the chosen hash function considered only
+> the first byte of each digest, so there were at most 256 hash buckets,
+> degenerating into linked lists of length ~500.  When measuring, it also
+> did a TPM extend per list.  (practical_examples.rst likewise notes that
+> measuring all the digest lists causes a noticeable boot delay.)
 
-Please utilize the switch statements below. For example:
+Ok, I agree that the 2019 prototype could have been optimized better,
+but I think the PCR extend delay still dominates the overhead of the
+non-optimal implementation (an IMA measurement with a PCR extend is 10
+times slower than one without, excluding the HMAC protection) and the
+number of extends depends on the number of signed packages, which is
+what makes vendor signatures usable (see below).
 
-> +
->  		switch (attr) {
->  		case hwmon_pwm_input:
+Yes, practical_examples.rst said that, but I spent a fair amount of
+time trying to explain in the performance tuning guide (in admin-guide)
+how the pull model combined with the prefetching mechanism basically
+makes the problem disappear.
 
-		if (priv->fan_flags.expose_fullspeed)
-			return 0;
+Without prefetching, the worst case is that you have to iterate on all
+the directory entries before finding the digest you need. Prefetching
+allows you to reorder the iteration on the directory entries based on
+how they are effectively accessed during boot (where there is the bulk
+of digest lists creation).
 
-		fallthrough;
+That means that even in the case parallel boot changes the access
+sequence a bit, practically the penalty will be instantiating 1-2 more
+digest caches before you find the digests. That is not possible with
+the push model, you have to add everything.
 
->  		case hwmon_pwm_enable:
+> As a flat array, loading and sorting 124000 SHA-256 digests would take
+> milliseconds, and lookups are just a binary search.
 
-		if (priv->fan_flags.expose_fullspeed)
-			return channel == 0 ? 0644 : 0;
+Sorry, I don't find the concept of loading everything at the beginning
+sound anymore for a modular Linux distribution. You still need to
+handle the software that is installed after boot.
 
-> @@ -416,6 +488,18 @@ static int lwmi_om_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
->  	u32 retval = 0;
->  	int err;
->  
-> +	if (priv->fan_flags.fullspeed_exposed && type == hwmon_pwm &&
-> +	    attr == hwmon_pwm_enable && channel == 0) {
+My proposal includes an rpm plugin that automatically extracts the
+header and the signature and stores them in a digest list. The digest
+cache is created on demand when the new software is used. At the same
+time, the rpm plugin deletes the old digest list causing the old digest
+cache to be reset, and the evaluations done with that are invalidated.
 
-Ditto.
+If you want to delete the old digests from the kernel with the push
+model, you have to send the digest list again to the kernel, look up
+the passed digests and delete them. DIGLIM v3 [1] did a bit better than
+IMA Digest Lists v4, by storing which digest list a digest belongs to,
+so that it can implement a proper rollback if adding digests fails in
+the middle. In the current design, the digest cache is simply thrown
+away if there are intermittent errors.
 
-> +		bool fullspeed;
-> +
-> +		err = lwmi_om_fan_fullspeed_get(priv, &fullspeed);
-> +		if (err)
-> +			return err;
-> +
-> +		*val = fullspeed ? LWMI_FAN_PWM_ENABLE_FULL : LWMI_FAN_PWM_ENABLE_AUTO;
-> +		return 0;
-> +	}
-> +
->  	if (type == hwmon_fan) {
->  		switch (attr) {
->  		/*
-> @@ -495,6 +579,24 @@ static int lwmi_om_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
->  	u32 raw, min_rpm, max_rpm;
->  	int err;
->  
-> +	if (priv->fan_flags.fullspeed_exposed && type == hwmon_pwm &&
-> +	    attr == hwmon_pwm_enable && channel == 0) {
+In addition to that, BPF LSM programs can be more specialized than the
+system-wide LSMs, and might use the Integrity Digest Cache only for a
+specific task. With the current design, a digest cache is created when
+needed and can be evicted afterwards, while the verification results
+remain cached for the verified files. With the push model, the digests
+would have to be loaded and removed explicitly every time.
 
-Ditto.
+> The per-list costs (signature verification, TPM extend) come from
+> splitting the digests across ~1900 separate lists rather than from using
+> a push model.
 
-> +		bool fullspeed;
-> +
-> +		switch (val) {
-> +		case LWMI_FAN_PWM_ENABLE_FULL:
-> +			fullspeed = true;
-> +			break;
-> +		case LWMI_FAN_PWM_ENABLE_AUTO:
-> +			fullspeed = false;
-> +			break;
-> +		default:
-> +			return -EINVAL;
-> +		}
-> +
-> +		return lwmi_om_fan_fullspeed_set(priv, fullspeed);
+Yes, and we should go a bit back to the problem of why it is the case.
+From my previous email, I would have liked a comment on whether it is
+more secure relying on the Linux distributions signing the packages and
+just verifying the authenticity of the information with their public
+key, or requiring users to maintain their own PKI, generating and
+signing a single digest list, and repeating the process when they
+install new software. Given your suggestion below, I assume you still
+prefer the first alternative (I commented on that).
 
-This should be inlined to eliminate the fullspeed variable.
+> On-demand loading doesn't save much memory either.  Per performance.rst,
+> each cached digest costs 64 bytes (vs. 32 in a flat array) plus a
+> 128-byte mark per accessed inode.
 
-> +	}
-> +
->  	lwmi_om_fan_get_constraint(priv, channel, &min_rpm, &max_rpm);
->  
->  	if (type == hwmon_pwm) {
-> @@ -632,6 +734,7 @@ static bool lwmi_om_fan_probe_ro(struct lwmi_om_priv *priv, int channel)
->   */
->  static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
->  {
-> +	bool has_tunable = false;
->  	int i, valid;
->  
->  	if (WARN_ON(priv->hwmon_dev))
-> @@ -658,6 +761,8 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
->  			continue;
->  
->  		if (priv->fan_info[i].min_rpm >= 0 && priv->fan_info[i].max_rpm >= 0) {
-> +			if (priv->fan_info[i].supported & LWMI_SUPP_SET)
-> +				has_tunable = true;
->  			valid++;
->  			continue;
->  		}
-> @@ -674,6 +779,8 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
->  			continue;
->  		}
->  
-> +		if (tunable && (priv->fan_info[i].supported & LWMI_SUPP_SET))
-> +			has_tunable = true;
->  		valid++;
->  
->  		if (!tunable) {
-> @@ -689,6 +796,17 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
->  		return;
->  	}
->  
-> +	if (priv->fan_flags.fullspeed_supported && !has_tunable) {
-> +		bool fullspeed;
-> +		int err;
-> +
-> +		err = lwmi_om_fan_fullspeed_get(priv, &fullspeed);
-> +		if (err)
-> +			dev_dbg(&priv->wdev->dev, "failed to probe fan full speed: %d\n", err);
-> +		else
-> +			priv->fan_flags.fullspeed_exposed = true;
-> +	}
+I did a test in my personal workstation, which is closer to a real user
+experience, rather than relying on a clean minimal installation in a
+VM.
 
-	[Severity: Medium]
-	Should the fullspeed_supported probe run before the early return on
-	valid == 0?
-	
-	Right above this block, lwmi_om_hwmon_add() returns early when valid == 0.
-	If firmware advertises LWMI_ATTR_ID_FAN_FULLSPEED with no valid per-fan RPM
-	channels, this exits before lwmi_om_fan_fullspeed_get() and skips hwmon
-	registration, leaving pwm1_enable unexposed.
-	
-	Probing fullspeed_supported first and returning early only when
-	valid == 0 && !priv->fan_flags.fullspeed_exposed would expose pwm1_enable
-	whenever no fan channel is tunable, matching the documentation.
-	
-I believe you can shut Sashiko up by adding a comment. It's meaningless
-and fragile to expose pwm1_enable when fan reporting is unavailable.
+Well, in order to have my KDE running, I measured 1715 files (just with
+the execution policy) out of 386526. So, effectively you need to load a
+much smaller portion (I don't have the number of the digest lists right
+now, I can send later).
 
--- 
-Thanks,
-Rong
+> > > As Christoph noted, adding in-tree hooks (let alone a custom in-kerne=
+l
+> > > module loader) to support an out-of-tree module is a non-starter.
+> > >=20
+> > > More fundamentally, package-manager formats like RPM headers do not
+> > > belong in the kernel at all, whether in-tree or out-of-tree.  If this
+> > > feature is added, the kernel should accept a single, simple, flat bin=
+ary
+> > > digest-list format whose parser is tiny and always built in.
+> > >=20
+> > > Converting distribution metadata into that format belongs in userspac=
+e /
+> > > build tooling, not in the kernel.
+> >=20
+> > That means that a system administrator is always involved in doing the
+> > conversion in user space, signing the converted digest list with their =
+own
+> > key and loading that key in the MOK keyring. Would you trust this proce=
+ss in
+> > the same way you trust software vendors signing their packages with the=
+ir
+> > HSM? Would RPM maintainers/Linux distribution vendors be willing to gen=
+erate
+> > a custom digest list for every package and inject it into the RPM?
+>=20
+> As your use_cases.rst notes, verifying the vendor's signature on an RPM
+> header requires in-kernel PGP key and signature support, which isn't
+> upstream.  So practical_examples.rst already does exactly what you
+> describe: it generates a TLV digest list locally and relies on a local
+> key.
+
+Yes, for the sake of a demo, those steps are enough. Definitely not for
+daily use.
+
+> Reusing vendor RPM signatures would require in-kernel PGP, plus either
+> an in-kernel RPM parser or in-tree hooks for an out-of-tree one.  The
+> latter two have already been rejected.
+
+Yes, I know. Again, I'm not sure why requiring changes to an entire
+Linux ecosystem is better than accepting 200 LOC for the parser and
+having an appraisal execution policy enforceable right away on any RPM-
+based distribution, once the PGP kernel support goes in, considering
+that the kernel already parses signatures, certificates, LSM policies,
+eBPF bytecode and so on.
+
+> Vendors who want to vouch for files can sign a simple digest list, or
+> ship per-file signatures, which Fedora/RHEL already do.
+
+I actually implemented injecting a digest list in the rpm, in the
+format that the kernel supports. It works in the following way: since
+the digest list is not in the rpm spec, I modified the rpm internals to
+generate a list of files for which a digest list must be generated,
+pass the list to an external rpm hook invoked when creating the rpm,
+generate the digest list and include it in the generated rpm, then
+modify the rpm header to inject the digest of the generated digest list
+as if it belongs to the package.
+
+For signing the digest list, you need to use the same method used for
+appending a signature to kernel modules (I only know how SUSE does it).
+In order to sign kernel modules, the build service takes the original
+rpm with unsigned files, generates a new rpm spec for repackaging
+including the instructions for the signing service to sign the kernel
+modules, and finally repackages the rpm with the signed files.
+
+All of that needs to be repeated for every package. If we consider
+Fedora/RHEL separately, which supports file signatures, re-signing the
+files in the package won't be necessary (the first part still applies).
+
+Regarding file signatures, you probably saw the performance evaluation,
+which shows up to ~70% improvement of the Integrity Digest Cache
+compared to the per file signatures. This is due to the fact that
+verifying a signature per package and doing hash table lookups is much
+more efficient than verifying the signature of individual files. The
+problem will become even worse when migrating to post-quantum
+algorithms, which have a much bigger signature size (e.g. 3,309 bytes
+for ML-DSA-65), as also mentioned by David Howells [2].
+
+Thanks
+
+Roberto
+
+[1]
+https://lore.kernel.org/linux-security-module/20210914163401.864635-1-rober=
+to.sassu@huawei.com/
+[2]
+https://lore.kernel.org/linux-security-module/501216.1749826470@warthog.pro=
+cyon.org.uk/
 
