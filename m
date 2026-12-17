@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472882;
-	b=3+5VBDwbcTHAm5LGvyYW+lG4woA4esxfLaNITF3gBByWr+US3nKqZ2MtNfey0K1pr0An
-	 DUkfGkwSF+R4Prt9fkehJqAH1HC93VtSKGpWgDPcPVRYB62wCnNCx4eZ6kdFhwdN30ZGw
-	 hcVHf9i4GavOkNQ9U4Dw7tIknDI4TG3iBiBUacyDO8oKD3iRi9JLAyXBXZVWz8b8gBYb+
-	 t23zIPjQO5EB0Odr051yn8E11/oHmxTuZMFlAqa38gQGJxSNtK3Omdq/ZDTEiS8a4s072
-	 TzvHW6shpqqxu2nkZrOWbMFU8kzyg1HHwYThMFGHqUDYy9nxyJzvd0kMf8Zc+9XDYCA==
+	t=1797472887;
+	b=c76QPjMweiTHEXjyxqa2WW+xYfgeVkM4NVev3t5KZFU5JRrp3FpRgHyPpkysAUA77mUN
+	 5UyBCwDnukEzUgVbMJShjgIgV3c1mE415NbwXErMabRV3jHUEMyqhw7Ir/5iYaMaRx1sW
+	 eN18a13jCoESzG1QXrZXmDMiTNKc3rLjkpCu4yF0wwS/6AhxV75OjX/HkqpOhxMIkgQov
+	 r2OkMEsh4Rf5Lt3GkwG+ivMnMXXtxm41ClqLHmptsZvbom71GsuBAi+n+muJz0cHA27vh
+	 L/EwXFG8LPcLPijabxN9fALfOLg40mGCKPk1/sbVk8bK/vZrpNFPcB3zbmTtYCqSMBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472887;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yUv6+2UVzXFy+jR1mikUAftwbgGW9JIMoiSSUq35HFU=;
-	b=C1+OeW+COgQ5F8zQcHze3KDlupqtHlbn2EKA6GFoevrj0Aupz6EPQAWyW55LvP9q05oW
-	 s1DRjuqrbPKcY5Rnkj0CMx+VjMhbvn6ob34Z2+tgzlEDBLJvk/HI39ijAiMJSA/jZWi5T
-	 A7zby7v/y5YOX2fAMcPoU69zP2pkuwD88TDWbIXyhwN91hf4qN1u8q6lmLeHTLVczGTqH
-	 4AxATkI4XJ+dClgBJXjgTL17YafbDjGEK8JAAIz5bOOgrgJllU2p1Ey21fulfOhuYFYJ3
-	 vMYYeDXRNPgOSk30aSLgBiw6yrMIU72LI/IulXDLGblk9aN4i5MuI3U1Dge47OaHT2g==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FsT1ROqZfUggdPbVTHZxP4cJgmwfkWlmDvPuWWZL6J8=;
+	b=s7D9SlTo23k6Osmx6d4zix2+o9wKE7l/zbxFEJh/bWy6TOD0x7RP0bEQmgGNtgmrJTvh
+	 QEomdKsNuytpKz/ofy49GH4MyQ7APdOatVef5KRUiZ2+tE2c4w3/GiMHLzWsCNOLxho9N
+	 4IFH+AzOuuvrAAuwfOLRsxGpNkeBPHycYqBIf4CXgHGcbnl4gVs6/bYiVQ1AsdCVapebp
+	 wMl1MJMIlKcKFJfYKfMkd74JDtCdMSnq2pcGhxdRN0ZCGx9CbCti1G+uq7wgj+/L7VJIN
+	 Z6xmec0MAPiEtvkLrG01G3SX2hko0FULl8uMICORSXgy3F9ZrNG8eFgTz9iNf0GB9Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wyHkT5Y+;
-	arc=none smtp.remote-ip=95.215.58.64
-Received: from mta1.migadu.com (out-64.mta1.migadu.com [95.215.58.64])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="iJZE28A/";
+	arc=none smtp.remote-ip=95.215.58.65
+Received: from mta1.migadu.com (out-65.mta1.migadu.com [95.215.58.65])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA175606A326
-	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 02:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA175606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D599606A320
+	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 02:01:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D599606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wyHkT5Y+
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iJZE28A/
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=QGSue9lmnMt3Pv2tNfLhwLP7hhrZgx9ZBUmRY5Iq+v4=;
+DKIM-Signature: a=rsa-sha256; bh=yDaPbAnBAAs6OoZ8uoK0clY+bUTrx0UtOlCdA5i0gsI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797472879; v=1; x=1798077679;
- b=wyHkT5Y+Pb+q6k2qU0lCHxE2h4BilpgKLwPm1Pcc0IsZhC5ukFOjuUmax/fBK79IiYXsiaU4
- B+ANs67QTRCGC+dgD9C5Ghkr3f/zwAXQrp7nRbGVsUu7QiIuAWVm1ryMFYX9pBiqJIrdA1TCkJq
- i30EuL6nJyz9oJQBA2x7N9S8=
+ t=1797472884; v=1; x=1798077684;
+ b=iJZE28A/vlZ+HbgqL2akdMbnb00TBIShU6YTxb/yNu6oQ2/o46BqUTnY+zzcucwzqvHY9qBZ
+ c10hEDlMGM71f7y2BxCHiJQI0eNJqxPOFpfonbqxMMHVajRBxIAaQjhWLKXNj/VOt50HXAlk0Qy
+ gwXES0NWd3eHW1FQGUTXPcqg=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 19f396faab05f402;
-	Thu, 17 Dec 2026 02:01:19 +0000
-X-Mizu-Trace-ID: 19f396faab05f402
+Received: by smtp.migadu.com with ESMTPS id a8dd94c884d7039f;
+	Thu, 17 Dec 2026 02:01:24 +0000
+X-Mizu-Trace-ID: a8dd94c884d7039f
 X-Migadu-Flow: FLOW_OUT
 From: Daniel Pereira <daniel.pereira@linux.dev>
 To: Jonathan Corbet <corbet@lwn.net>
 Cc: linux-doc@vger.kernel.org
-Subject: [PATCH 0/2] MAINTAINERS, docs: pt_BR: switch to my linux.dev address
-Date: Wed, 16 Dec 2026 23:01:11 -0300
-Message-ID: <20261217020113.75906-1-daniel.pereira@linux.dev>
+Subject: [PATCH 1/2] MAINTAINERS: update Daniel Pereira's email address
+Date: Wed, 16 Dec 2026 23:01:12 -0300
+Message-ID: <20261217020113.75906-2-daniel.pereira@linux.dev>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217020113.75906-1-daniel.pereira@linux.dev>
+References: <20261217020113.75906-1-daniel.pereira@linux.dev>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -64,23 +67,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Jon,
+Switch the pt_BR translation entry to my linux.dev address, and map my
+old Gmail address to it in .mailmap.
 
-Gmail keeps mangling my replies, so I got a linux.dev account and will
-use it for kernel work from now on.
+Signed-off-by: Daniel Pereira <daniel.pereira@linux.dev>
+---
+ .mailmap    | 1 +
+ MAINTAINERS | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-Thanks,
-Daniel
-
-Daniel Pereira (2):
-  MAINTAINERS: update Daniel Pereira's email address
-  docs: translations: pt_BR: update the maintainer's email address
-
- .mailmap                                   | 1 +
- Documentation/translations/pt_BR/index.rst | 2 +-
- MAINTAINERS                                | 2 +-
- 3 files changed, 3 insertions(+), 2 deletions(-)
-
+diff --git a/.mailmap b/.mailmap
+index 0d05be949eff..8c8713fac587 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -250,6 +250,7 @@ Daniel Lezcano <daniel.lezcano@kernel.org> <daniel.lezcano@linaro.org>
+ Daniel Lezcano <daniel.lezcano@kernel.org> <daniel.lezcano@free.fr>
+ Daniel Lezcano <daniel.lezcano@kernel.org> <daniel.lezcano@linexp.org>
+ Daniel Lezcano <daniel.lezcano@kernel.org> <dlezcano@fr.ibm.com>
++Daniel Pereira <daniel.pereira@linux.dev> <danielmaraboo@gmail.com>
+ Daniel Thompson <danielt@kernel.org> <daniel.thompson@linaro.org>
+ Daniele Alessandrelli <daniele.alessandrelli@gmail.com> <daniele.alessandrelli@intel.com>
+ Danila Tikhonov <danila@mainlining.org> <danila@jiaxyga.com>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3ee846e37066..3033d827fcc3 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -22198,7 +22198,7 @@ F:	drivers/pnp/
+ F:	include/linux/pnp.h
+ 
+ PORTUGUESE (BRAZILIAN) TRANSLATION
+-M:	Daniel Pereira <danielmaraboo@gmail.com>
++M:	Daniel Pereira <daniel.pereira@linux.dev>
+ L:	linux-doc@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/translations/pt_BR/
 
 base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
 -- 
