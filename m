@@ -1,104 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494704;
-	b=SOigdPovzUivKm+GrWl4uMB7QWC0jVypVZW2ciY17FsUWsMZI+J18JSrZ7R1ItVxcn2o
-	 kTqYyZvf9KvHXjKmdfvZQexvU8kvX/dWvCgj0fd5jrBMJbVM2ekuEPBYsu8Ox/8h9HZvx
-	 7qbCQsFUoHSTs4CVNb9gb0nzQCPRczNhHZbRnCsgeErOTu3SLUToM4IBKzWvSUDfGbXO2
-	 arDm9kISLbuxxuvzAItC8fXBeXUwrTvH56c84HaYMktOIw5WamEZr4OUnkJB9leq/RO8F
-	 XA1fjQEwSyaa1KuqyhTbxKdhb3y/BpB/MURKYMfyD2bhzqE5wy/rZVCnIZlieqopbug==
+	t=1797494905;
+	b=j4UQbJ0ipT8yp7A9XYlFXzTgCYpIEcZYQW5Vj+XFJ9ZYwE7v+tdnrhHV2DUZfeZlmDhS
+	 PXvc0m4lkGN2okCGO2Pr7NWct8+KA3K2VgGUw1bAP3I2xpk2iBm7QPAExzRFHrCOAbVbc
+	 hvuFkLplGDcF6YlaeaMUoqFtRObwk94gkG7K8HTgF36GrqQ2ZUDQuyqLSJGC6c/VpKZn/
+	 pC7cnPJUMC0FrbFVw8vz1RfanrL9oGn6OjiqqC/70xbhra9fsFGkZZOGfNDSXwMeZGZNQ
+	 xg7q5/v5dY84L1jDiFvyJPsC4OLpzI6b/+fRJQQ1B70eRviGT074jfamr7+FexqnEMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494704;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
-	 X-Spam-Level:X-Spam-Score;
-	bh=TZAPbcgSL/tPeJ6M+1iGstvjaI8q/uQfmriRMdn9SOI=;
-	b=FN2I7SYk2S7amktmFZIn7GZyUWHo3C5ctWgbcjIc6jBs2PUpleypYYel7uXvdtzJPWOp
-	 U5C3T2EybMnLx/iBBosPmCjSl2pbjuwc9fx46LbJAc65rqctEZMilA7LHJSerL4ISkj81
-	 yunpbrRouA+AQaQCTVrzrHsz6ONt3it+zgsnWMGJ0UTF69zPX4IW5ncu1gv63t46ypnOI
-	 kJWgeJ4tUsQAyG3tixerXVIC/URdPDnl3i3BeO+sPgjJ5wZZusY7fS9hpEjsLc6AKDPQ+
-	 1g6VMxq3JPr/SC78kmOEIoADymf+0SNXjLSIDWSJz+9kVQhuRoWmbwIqbrVbrT+hQIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494905;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=CgY+dPEEInDuLO9NKTUI9gvih4Cw3PlufAJ3uRbwzr8=;
+	b=s1xL0Pkw7ugGj1Xqj+zRMjRQFyZZ5mD4DhPECPsvf6bdyXV5fwjvKj2ksZYWuC+kHK9J
+	 KFHcdqYOcJKh3vGodn0/H0ovt5reRwNGn6wwHK2PJ78OGIq1mKzwOmQ/n0FMDNqWD6kQF
+	 S9mySGRRVAjpNE/GeeiCL6451gioi/DtPSbj3Bq8bM/EA2dsc/SWrOBnN70LUu+jRysuQ
+	 E1ZdaeV6PJ30pXbAOg2yQpkhiN/D6gVy9mrozWTRppM0FdWXYrspGVURviAUx3NZaOwV6
+	 KNmKlhABL+KeistIZZkG2hlisp1Bk+JwrWoo+8y48EOvcvAkE4H/1sau7ts8BeHUH2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iSpHxMjr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IkTgPTGr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iSpHxMjr;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IkTgPTGr;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3bXOcA+6;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DF6606A329;
-	Thu, 17 Dec 2026 08:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73DF6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B835A606A32C;
+	Thu, 17 Dec 2026 08:08:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B835A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iSpHxMjr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IkTgPTGr;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=iSpHxMjr;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=IkTgPTGr
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 8DF1C22463;
-	Thu, 17 Dec 2026 08:04:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797494698; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TZAPbcgSL/tPeJ6M+1iGstvjaI8q/uQfmriRMdn9SOI=;
-	b=iSpHxMjrxjBpbgbsjRmJ8u455Pv4LmNSBcFy7FG1A+hZwv6D2j06bRHRiDK3tX2auDvk5D
-	gsA62XiTeY9wpXx6wvTvdag4kMnVHDovNy7DfZMwxaZCcAK2L1z432x/zDsDVCmizGBf6x
-	oAn/EgHQvVZNXVXU8Di1nXqiFyLiFsI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797494698;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TZAPbcgSL/tPeJ6M+1iGstvjaI8q/uQfmriRMdn9SOI=;
-	b=IkTgPTGrMEmxwObO8tvYdsl2DiTPTUXs8ZdqWM5ZAwI/zKABXDfwrp/FP8w25uhuLdYUWz
-	Um975EaZrkYfhBBQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=iSpHxMjr;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=IkTgPTGr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797494698; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TZAPbcgSL/tPeJ6M+1iGstvjaI8q/uQfmriRMdn9SOI=;
-	b=iSpHxMjrxjBpbgbsjRmJ8u455Pv4LmNSBcFy7FG1A+hZwv6D2j06bRHRiDK3tX2auDvk5D
-	gsA62XiTeY9wpXx6wvTvdag4kMnVHDovNy7DfZMwxaZCcAK2L1z432x/zDsDVCmizGBf6x
-	oAn/EgHQvVZNXVXU8Di1nXqiFyLiFsI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797494698;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TZAPbcgSL/tPeJ6M+1iGstvjaI8q/uQfmriRMdn9SOI=;
-	b=IkTgPTGrMEmxwObO8tvYdsl2DiTPTUXs8ZdqWM5ZAwI/zKABXDfwrp/FP8w25uhuLdYUWz
-	Um975EaZrkYfhBBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 993661348F;
-	Thu, 17 Dec 2026 08:04:57 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id L0lAIamXI2udAgAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 17 Dec 2026 08:04:57 +0000
-Message-ID: <c9679b24-c2a3-412a-b9cc-9560827cb076@suse.de>
-Date: Thu, 17 Dec 2026 09:04:57 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3bXOcA+6
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=CgY+dPEEInDuLO9NKTUI9gvih4Cw3PlufAJ3uRbwzr8=;
+	b=3bXOcA+656bN3Y7Ij4OCNcGY294pX09sJQzl707DZs1Ar4eYCRb8EEvKzdkGOda4QDZL493co
+	GgqlIjPqnHWIV6kZdZ7k5x34BOCwhc8xKJl9Xo9L2Ujq9xpMfARXOl4kqSZ8lr3qCVGk/zQIpdE
+	yslHy6Qe9qJ64sHFDcdgrfs=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jqjzh0BYnzLlWv;
+	Thu, 17 Dec 2026 16:06:40 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 7547640573;
+	Thu, 17 Dec 2026 16:08:19 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
+ 2026 16:08:18 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
+	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
+	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <bp@alien8.de>, <tan.shaopeng@fujitsu.com>,
+	<zengheng4@huawei.com>, <jic23@kernel.org>, <tglx@kernel.org>,
+	<vikas.shivappa@linux.intel.com>, <will@kernel.org>, <gshan@redhat.com>,
+	<x86@kernel.org>, <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH v10 02/10] fs/resctrl: Disallow monitor group move when the RMID index changes
+Date: Thu, 17 Dec 2026 16:08:08 +0800
+Message-ID: <20261217080816.1253135-3-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261217080816.1253135-1-ruanjinjie@huawei.com>
+References: <20261217080816.1253135-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -108,119 +75,132 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 00/11] nvme-auth: switch to use the kernel keyring
-To: Jarkko Sakkinen <jarkko@kernel.org>,
- Martin Belanger <martin.nvme.dev@gmail.com>
-Cc: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
- <ayLcjNY4B3mUHORX@kernel.org>
- <75b5470f-ee1a-41d6-99ee-3c8d1856ffe5@gmail.com>
- <ayLjJVweTf-SlMY5@kernel.org> <ayLotkoKqplCNUgI@kernel.org>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <ayLotkoKqplCNUgI@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 8DF1C22463
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[20];
-	FREEMAIL_TO(0.00)[kernel.org,gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:email,suse.de:dkim]
-X-Spam-Level: 
-X-Spam-Score: -13.00
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-On 12/16/26 8:38 PM, Jarkko Sakkinen wrote:
-> On Wed, Dec 16, 2026 at 09:14:49PM +0200, Jarkko Sakkinen wrote:
->> On Wed, Dec 16, 2026 at 02:00:13PM -0500, Martin Belanger wrote:
->>>
->>>
->>> On 12/16/26 13:46, Jarkko Sakkinen wrote:
->>>> I think it would make sense to support provisioning a dhchap key from an
->>>> encrypted key backed by a TPM trusted key.
->>>
->>> Some background on where the keys come from today. nvme-cli has a
->>> daemon, nvme-keysd, that adds the keys to the .nvme keyring. It gets
->>> them from a KMS (over KMIP) or from systemd credentials. A systemd
->>> credential can be bound to the TPM, including a PCR policy.
->>>
->>> The plaintext is in user space for a short time in both cases. With your
->>> proposal, nvme-keysd could load an encrypted blob instead, and only the
->>> kernel would see the plaintext. That would help for locally stored keys.
->>> With a KMS, the secret arrives in user space anyway.
->>>
->>> I think this can be a follow-up: another way to create a dhchap key,
->>> while the NVMe code still finds the key by its serial. Hannes, do you
->>> agree?
->>
->> Thanks for very thoughtful response. The amount of work I request
->> is the amount of making it possible to extend the feature later;
->> or not doing anything that would block that path.
->>
->> Keep in mind that I've not done a detailed look at your code, so
->> this a non-factual concern in that sense :-) I'll do this part
->> too later on.
-> 
-> With dm-crypt, trusted keys is the direction where we are at my work we
-> are considering shifting the school laptop org-provisioning process
-> (only provisioned laptops get to the cloud).  It's just so flexible at
-> initramfs when you can pass on a serial gotten from payload.pem to
-> dm-crypt, and after that just drain the trusted key out, and let the
-> boot process continue forward.
-> 
-> I.e., while you can throttle your way out with e.g., /dev/tpmrm0,
-> it's also management/flexibility update for all of this (which
-> often tends to translate into better security overall).
-> 
-The only 'real' restriction with these patches is that keys are
-lookup up by serial number in the session keyring via
-user_key_lookup(). If that works with trusted keys we're good.
-If not we'll have to work on that, but as a separate patchset.
-With the current patchset we only should ensure that we don't
-conflict with your series.
+From: Peter Newman <peternewman@google.com>
 
-Cheers,
+A MON group can be moved into the mon_groups directory of another
+CTRL_MON group to move its tasks to that group's allocation while
+keeping their monitoring data. Where the RMID is only meaningful
+together with the CLOSID, as on arm64 MPAM where the RMID is a PMG that
+extends the PARTID, the move changes the RMID index of the group. The
+move succeeds, but:
 
-Hannes
+- The group's monitoring data is reset. Its counters are identified by
+  the CLOSID and RMID together, so after the move the group reads the
+  counters of the new CLOSID instead of the ones its tasks used.
+
+- The group uses an RMID index that was never allocated to it. When
+  the group is removed, free_rmid() puts an RMID index of the new CLOSID
+  into limbo without checking that the group owns it. If another group
+  of that CLOSID holds the index, the limbo handler tests and frees an
+  RMID that is still in use, while the RMID index allocated to the
+  moved group is never freed. If no other group holds it, the index is
+  in use while it is considered free for allocation.
+
+- The tasks are not moved. mongrp_reparent() sets the new parent and
+  CLOSID of the group before rdt_move_group_tasks() looks for the tasks
+  to update, and the search then matches on the new CLOSID, which none
+  of the tasks carries yet. The tasks keep the old CLOSID and the old
+  CTRL_MON group's allocation, and the group does not count them.
+
+Fixing the task move does not make the move work. The RMID index is the
+hardware ID the counters count for, so a group whose CLOSID changes
+cannot keep its monitoring data, and it would need a new RMID index
+allocated for the new CLOSID, which fails when every RMID index of that
+CLOSID is in use. The documentation promises that a move keeps the
+monitoring data, so the move cannot be supported, as decided in the
+thread at the Link tag.
+
+Reject the move with -EOPNOTSUPP when it changes the RMID index of the
+group, and document that a move is not allowed when the monitoring data
+or assigned tasks would be impacted. Leave the move allowed where the
+RMID does not depend on the CLOSID, such as on x86, and leave renaming
+within the same CTRL_MON group allowed everywhere; neither changes the
+RMID index.
+
+Fixes: 3e9b35823aab ("arm_mpam: resctrl: Add rmid index helpers")
+Signed-off-by: Peter Newman <peternewman@google.com>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Reinette Chatre <reinette.chatre@intel.com>
+Reviewed-by: Ben Horgan <ben.horgan@arm.com>
+Reviewed-by: Fenghua Yu <fenghuay@nvidia.com>
+Tested-by: Fenghua Yu <fenghuay@nvidia.com>
+Cc: <stable@vger.kernel.org>
+Link: https://lore.kernel.org/lkml/3a637631-c8ec-4e26-a03c-5ac80d16fab3@arm.com/
+---
+v6:
+- Describe the RMID index that is used while it is considered free, and
+  keep the last paragraph imperative (Reinette).
+v5:
+- Retitle as the RMID index changes, not the RMID, and a rename within
+  the same CTRL_MON group is still allowed.
+- Describe the RMID index that is freed without having been allocated,
+  and why the move cannot be fixed instead of being rejected.
+- Drop the parent and resctrl_arch_mon_capable() checks, which the RMID
+  index comparison and the MON group check already cover.
+- Use the resctrl.rst terms in the last_cmd_status message.
+- Drop the stable version range and the Link tags the changelog did not
+  refer to, and link the decision to reject the move instead.
+- Link to v2: https://lore.kernel.org/all/20261105123524.2282090-1-ruanjinjie@huawei.com/
+v2:
+- Drop the Suggested-by tag.
+- Describe the systems by whether the RMID depends on the CLOSID rather
+  than by MPAM, in both the changelog and resctrl.rst.
+- Explain that moving a monitor group is already broken on these systems
+  because the tasks are not moved, so no existing user relies on it.
+- v1: https://lore.kernel.org/all/20261104101913.586595-1-ruanjinjie@huawei.com/
+---
+ Documentation/filesystems/resctrl.rst |  8 ++++----
+ fs/resctrl/rdtgroup.c                 | 13 +++++++++++++
+ 2 files changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
+index 2750f2eabf70..5a4d62c55895 100644
+--- a/Documentation/filesystems/resctrl.rst
++++ b/Documentation/filesystems/resctrl.rst
+@@ -566,10 +566,10 @@ will automatically remove all MON groups below it.
+ 
+ Moving MON group directories to a new parent CTRL_MON group is supported
+ for the purpose of changing the resource allocations of a MON group
+-without impacting its monitoring data or assigned tasks. This operation
+-is not allowed for MON groups which monitor CPUs. No other move
+-operation is currently allowed other than simply renaming a CTRL_MON or
+-MON group.
++without impacting its monitoring data or assigned tasks. This operation is
++not allowed for MON groups which monitor CPUs, or when the monitoring data
++or assigned tasks would be impacted. No other move operation is currently
++allowed other than simply renaming a CTRL_MON or MON group.
+ 
+ All groups contain the following files:
+ 
+diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+index 57ab090072c2..208382306bc6 100644
+--- a/fs/resctrl/rdtgroup.c
++++ b/fs/resctrl/rdtgroup.c
+@@ -4395,6 +4395,19 @@ static int rdtgroup_rename(struct kernfs_node *kn,
+ 		goto out;
+ 	}
+ 
++	/*
++	 * Moving the group to another CTRL_MON group changes its CLOSID.
++	 * Where the RMID is only meaningful together with the CLOSID, this
++	 * changes the RMID index and the monitor state cannot follow the
++	 * move. A rename within the same CTRL_MON group keeps the index.
++	 */
++	if (resctrl_arch_rmid_idx_encode(rdtgrp->closid, rdtgrp->mon.rmid) !=
++	    resctrl_arch_rmid_idx_encode(new_prdtgrp->closid, rdtgrp->mon.rmid)) {
++		rdt_last_cmd_puts("Moving a MON group to a new CTRL_MON group is not supported\n");
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
++
+ 	/*
+ 	 * If the MON group is monitoring CPUs, the CPUs must be assigned to the
+ 	 * current parent CTRL_MON group and therefore cannot be assigned to
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+2.34.1
+
