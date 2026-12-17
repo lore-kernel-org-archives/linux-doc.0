@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472887;
-	b=c76QPjMweiTHEXjyxqa2WW+xYfgeVkM4NVev3t5KZFU5JRrp3FpRgHyPpkysAUA77mUN
-	 5UyBCwDnukEzUgVbMJShjgIgV3c1mE415NbwXErMabRV3jHUEMyqhw7Ir/5iYaMaRx1sW
-	 eN18a13jCoESzG1QXrZXmDMiTNKc3rLjkpCu4yF0wwS/6AhxV75OjX/HkqpOhxMIkgQov
-	 r2OkMEsh4Rf5Lt3GkwG+ivMnMXXtxm41ClqLHmptsZvbom71GsuBAi+n+muJz0cHA27vh
-	 L/EwXFG8LPcLPijabxN9fALfOLg40mGCKPk1/sbVk8bK/vZrpNFPcB3zbmTtYCqSMBg==
+	t=1797472889;
+	b=2RXqKaKiLW5K4H6Y0OBkaVMLsvU5KaTtBhXM97/2im8hlugn3z40Njif0/BiOetrAKI+
+	 SpujPyMld5H8KTWWFypIxNvVzQuXfIjoANFUIaY+gh4qOYG9tQgzwjZ1x5y1MiWWYUXiP
+	 uTIiYyKoHLp++biOv5VzrfRrFcVhIMuY9H3t035nIAAi2CyE14Sx7BKn9/CFLR3zQkqXz
+	 AnEAop9GGgT59/2330bazDROqI7/smw1MSvGMHaMHreW6bQZC5U5MAycBnMkOnLX+snIq
+	 jG1gWdpPkWfi+nkwn1R+mHK7qzWsl9knlsd2G1jd59I7Q7PsfGdXubmdaknlM6RhZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472889;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FsT1ROqZfUggdPbVTHZxP4cJgmwfkWlmDvPuWWZL6J8=;
-	b=s7D9SlTo23k6Osmx6d4zix2+o9wKE7l/zbxFEJh/bWy6TOD0x7RP0bEQmgGNtgmrJTvh
-	 QEomdKsNuytpKz/ofy49GH4MyQ7APdOatVef5KRUiZ2+tE2c4w3/GiMHLzWsCNOLxho9N
-	 4IFH+AzOuuvrAAuwfOLRsxGpNkeBPHycYqBIf4CXgHGcbnl4gVs6/bYiVQ1AsdCVapebp
-	 wMl1MJMIlKcKFJfYKfMkd74JDtCdMSnq2pcGhxdRN0ZCGx9CbCti1G+uq7wgj+/L7VJIN
-	 Z6xmec0MAPiEtvkLrG01G3SX2hko0FULl8uMICORSXgy3F9ZrNG8eFgTz9iNf0GB9Hg==
+	bh=yX4GC7VAWzw6iGyUm8Nvhq8q00RUnAiblB8ZnGt5CsU=;
+	b=t+tZ5pdCo+177x18bw01XxKNvQzDUoZ8LY+vf7T1DJyU8hCjr1cnEtzreDW3GRI9+rDt
+	 Uh4yHDD9req85n0xwYSb8/FNEDeXNQIyC6XWbyCVm3pZiwZ4zSvTdt8l5Xh+0y2jLh8om
+	 QRR66/QHKDCUI7xqS9tHysf2C87awwgnM0DQ1rIT/n8aHPNFwQTRgh12chR4GANPc69En
+	 mHpVPPkd+kmAQcIYZQhBirQN1MWW48A3WtwNLPkdKPxNHCiZM0m8OZxbxdLi5Fs4w7xk8
+	 gAkZnr5nMr684Lg5TvFPDepAbVBsymanJYo5QUKLcrjrjk4m4GiF7EIh3dsTZQWg0Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="iJZE28A/";
-	arc=none smtp.remote-ip=95.215.58.65
-Received: from mta1.migadu.com (out-65.mta1.migadu.com [95.215.58.65])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nk6eh9zc;
+	arc=none smtp.remote-ip=91.218.175.209
+Received: from mta0.migadu.com (out-209.mta0.migadu.com [91.218.175.209])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D599606A320
-	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 02:01:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D599606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814A0606A31D
+	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 02:01:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 814A0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iJZE28A/
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nk6eh9zc
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=yDaPbAnBAAs6OoZ8uoK0clY+bUTrx0UtOlCdA5i0gsI=;
+DKIM-Signature: a=rsa-sha256; bh=2+9dRWM4eGFZx/s8jlprqOlvRaIRfXpthfJaG5LI+qE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797472884; v=1; x=1798077684;
- b=iJZE28A/vlZ+HbgqL2akdMbnb00TBIShU6YTxb/yNu6oQ2/o46BqUTnY+zzcucwzqvHY9qBZ
- c10hEDlMGM71f7y2BxCHiJQI0eNJqxPOFpfonbqxMMHVajRBxIAaQjhWLKXNj/VOt50HXAlk0Qy
- gwXES0NWd3eHW1FQGUTXPcqg=
+ t=1797472886; v=1; x=1798077686;
+ b=Nk6eh9zcDIG4TBB0F+xH/RfUktjhg/JP/tTfNb7jHTYYRTrJ357So4QLUC9jZ36coAFcnSQr
+ TsaiSkamICcXA6BJ3ivGXwj7A2y8ONZJ9WJEdsvZy53rWleUpzNwPU3fa6lbkksPdqSGEVmCC+X
+ CHFOs82P8huk+ksL5DQ1NFyE=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a8dd94c884d7039f;
-	Thu, 17 Dec 2026 02:01:24 +0000
-X-Mizu-Trace-ID: a8dd94c884d7039f
+Received: by smtp.migadu.com with ESMTPS id e7005b5201bd5b40;
+	Thu, 17 Dec 2026 02:01:26 +0000
+X-Mizu-Trace-ID: e7005b5201bd5b40
 X-Migadu-Flow: FLOW_OUT
 From: Daniel Pereira <daniel.pereira@linux.dev>
 To: Jonathan Corbet <corbet@lwn.net>
 Cc: linux-doc@vger.kernel.org
-Subject: [PATCH 1/2] MAINTAINERS: update Daniel Pereira's email address
-Date: Wed, 16 Dec 2026 23:01:12 -0300
-Message-ID: <20261217020113.75906-2-daniel.pereira@linux.dev>
+Subject: [PATCH 2/2] docs: translations: pt_BR: update the maintainer's email address
+Date: Wed, 16 Dec 2026 23:01:13 -0300
+Message-ID: <20261217020113.75906-3-daniel.pereira@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217020113.75906-1-daniel.pereira@linux.dev>
 References: <20261217020113.75906-1-daniel.pereira@linux.dev>
@@ -65,44 +65,30 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch the pt_BR translation entry to my linux.dev address, and map my
-old Gmail address to it in .mailmap.
+Use the same address as the MAINTAINERS entry for the Brazilian
+Portuguese translation.
 
 Signed-off-by: Daniel Pereira <daniel.pereira@linux.dev>
 ---
- .mailmap    | 1 +
- MAINTAINERS | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ Documentation/translations/pt_BR/index.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.mailmap b/.mailmap
-index 0d05be949eff..8c8713fac587 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -250,6 +250,7 @@ Daniel Lezcano <daniel.lezcano@kernel.org> <daniel.lezcano@linaro.org>
- Daniel Lezcano <daniel.lezcano@kernel.org> <daniel.lezcano@free.fr>
- Daniel Lezcano <daniel.lezcano@kernel.org> <daniel.lezcano@linexp.org>
- Daniel Lezcano <daniel.lezcano@kernel.org> <dlezcano@fr.ibm.com>
-+Daniel Pereira <daniel.pereira@linux.dev> <danielmaraboo@gmail.com>
- Daniel Thompson <danielt@kernel.org> <daniel.thompson@linaro.org>
- Daniele Alessandrelli <daniele.alessandrelli@gmail.com> <daniele.alessandrelli@intel.com>
- Danila Tikhonov <danila@mainlining.org> <danila@jiaxyga.com>
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3ee846e37066..3033d827fcc3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -22198,7 +22198,7 @@ F:	drivers/pnp/
- F:	include/linux/pnp.h
+diff --git a/Documentation/translations/pt_BR/index.rst b/Documentation/translations/pt_BR/index.rst
+index c33a6f6954c0..035cee1743fc 100644
+--- a/Documentation/translations/pt_BR/index.rst
++++ b/Documentation/translations/pt_BR/index.rst
+@@ -10,7 +10,7 @@ Documentação do Kernel Linux em Português
  
- PORTUGUESE (BRAZILIAN) TRANSLATION
--M:	Daniel Pereira <danielmaraboo@gmail.com>
-+M:	Daniel Pereira <daniel.pereira@linux.dev>
- L:	linux-doc@vger.kernel.org
- S:	Maintained
- F:	Documentation/translations/pt_BR/
-
-base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
+ 	\kerneldocCJKoff
+ 
+-:mantenedor: Daniel Pereira <danielmaraboo@gmail.com>
++:mantenedor: Daniel Pereira <daniel.pereira@linux.dev>
+ 
+ Este é o nível principal da documentação do kernel em língua portuguesa (Brasil).
+ A tradução ainda está em seu estágio inicial e incompleta; você notará avisos
 -- 
 2.56.1
 
