@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797514507;
-	b=mTtCNKSQJOe3Uds2w7Q3nFwpdIqg9m464yjcqfD7eI0Ss1QF4/3WBj0OYgShGvXg8Q8v
-	 rcxug724OKMstb2Ovbex5rXxxwBKRvD2pYyXM307SW7vIOUhT9oR15cfwUZLKDQVMINfC
-	 V21VqMJV6hdjDRS+uiHtqCWHVnWSTpcvVkE6ZOMf+jSO9sdSyJJQrePs3PxNkZpJ7Ot+u
-	 cWkvETPLlYb9oyuoqzlSkTUnl8GMdb9qqd6LJiRt57wz+ZrNcbUVCgPEPTREdtL4k6ain
-	 EN2lk5f2V92Cz7cyZEoDmmYDAu1pGq6PlmaURp5LjLgr48cJ5pPLyY9W/aJjzgumh/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514507;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=psUBrHvIm+JK9tD3SxBl4YYY8j4Fl/7nj4Lcc54v3E0=;
-	b=vo0ucVLsegBUNwIzXx9eEIlHwuy6zapR+khuvFhX8QCcEMoJbtVP6NN2MCI1UzgTTNxi
-	 6dyy/RXps1+FrGl3kz7oCt5DHzGW5Ai5j44pBce6Ej7RWMsuVUOCcsSn+3JSS9IkcJi2U
-	 MP594eDNeWoI8HpBh21XQ68TEwGQbgOTwpnv/OYl5cbknZF9TvoZ6efRdQ19vgK30vsqv
-	 Zj4e1jf9+CQcM2giLe6tbFzovWRap55YeeSEiOPpqy4jln4Oqahhcj8m9DzrUXZhsZ19g
-	 13OCg3DOiQEodpnkk7xglZevsdqh94HcYtESgplcdV/JY1U1WE3Iqbn9xthNEgHj2xw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BypgECU3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797515057;
+	b=OmXGwUaPD1dp/2z22HhaRyNTg8znUmXLY/f7GscYFP7pbaiqmCrGFmvxqrn7yytnz5u5
+	 hSl3e7Otg76xv34kUZSXH4p9S+7dkiA5TvjnH3cAfNN0wCc1ANx272iy45RycPXnF3Msv
+	 QRnektng+e0gk17XlVRFQ4GAKwqILKOHiM9Go5w2cp5j2STX7UhAjJhHtT+qkI66coTEy
+	 5x2wkxLHgf1NiuyfGLXME/FVeewnvGD1VtAeRHVBwFBm3DJJ6oaQCeVhXcqL05RbSW2qQ
+	 SmAFrlEu+YL9v9N3TAFyxRrDtucK+IPC5+YYvEglAan16tX1GEMUNJa1MqGKTksb7Gw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515057;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jtN2Az5F1bZ8MFiT7ooPVFCtfYFL7iWKuOE9C0a9V5s=;
+	b=wHtXeBvmDPc1rVfaAjWwSyJo7aNNMM9mFhLSL904khpdRLgjFpmuLCoUdkjq694/l+nz
+	 0iaChvv4I90Q8DNqBc+WGo204GCAOeb3xhXj/bHjGpoI0wE0LzjaDKbIdx/shsxO3oJIS
+	 kJoVEDH0fcAjJPcOICoG7itYemuM7JeHEtCD+qz2L7uWw5f2V51E3JuySDbvmQgI1ZABE
+	 RHWTAxZEykoOtu6XR0VolyAKbuFB2CkloNPoP9SSznIp63REN/+O5X9prVn4PqIrkXP/I
+	 yjpqXJIUBa3ZTR3ue2tZ+/I/s6ww+sEbMCtYQMvdngL7QjwbAWCGZMZJ3Lg/uW8kYnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+DBTRs1;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE483606A334;
-	Thu, 17 Dec 2026 13:35:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ED7606A31D;
+	Thu, 17 Dec 2026 13:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BypgECU3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797514507;
-	b=TmGt8PFyvG9ENWvh/xMkP9Ei16hMTmRuEjHqzais8cnSCNKKsWKga+xlkjRxALbtWRj0
-	 QWMGyou9GM96zOPu9jfU79c2jJz2SVlZ10pqwl7JvlVlC2JsgxmrGTfyve4LU3J8XryXp
-	 0eUFpffowR4URmP7igUR2dD22nON0b+6Wpy7Ck6xmquSX0zFdGCA4lelIEY7jYo6twIQH
-	 LGhrUUPtejKdXbOBZ/RslQ27qC/3lWiX+CtPADnbdX3qO9P0IOIRocqQuP9t6sAgwCAEU
-	 F/20B4XwpjPCXhqSlBKrquIQMmgAc4aAIIwmsitssmTXM17eilp+Oqg2wT3mjWVMw3A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514507;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=psUBrHvIm+JK9tD3SxBl4YYY8j4Fl/7nj4Lcc54v3E0=;
-	b=ZC/R50V0wA0Dfnb3k8W5R4J9PEc00dcVYG48SZnDc4TXPZ6/TVBNjk21gaWus6yTATqt
-	 Bl5GNdZ2I7Rg9/otIB6Wp5HPbsxu+Mo0lZgOicZDHzzqIJJLTtnIFFdi8mInf802BAA/m
-	 9001OBgQwp6RkpfP0vHs/0eEoYNUilQFcttoaHQlP3Tw1fguvxSBhry92QkCL90VeVPuS
-	 In9IB3A1Qd2FJd9d2ygSRk7oYr5e86KCjl1KDUHRAF3mwggO2CofM4Nj5zy036hc7I83W
-	 l0NhlXRX8ZwedLam6xdLI7GCZb7cPyZenadyBbADTJigNVlErPA8emYTGwe9jw7bDdg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0EC171F01564;
-	Thu, 17 Dec 2026 13:35:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+DBTRs1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3BD31F00936;
+	Thu, 17 Dec 2026 13:44:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514507;
-	bh=psUBrHvIm+JK9tD3SxBl4YYY8j4Fl/7nj4Lcc54v3E0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BypgECU36voF5dyxvFGu1yEGUXPAxHDEiR3E6JdCFTKW3iC2yGt6MMeljQXAqMyA8
-	 IJpcmHN6hbHxOtpdz8vuV6SWuLOwvf58C+EI3tV+g4YBvXo28lhrqW77ht72YEgA7z
-	 iLQG8YQBy+CSryTru1rzAojG2OBT6sNrjauB/FsOVs/5Fp2zfIDkg4gaFhUUc2//1W
-	 xlz262lAi83iBQC8mPaGf0E7jr3ODowhgrmD/e/XSQ5Jjx1MSJTyFTquZI3oBcnJEq
-	 +dER0NJB4AFlWtFUgjklIV1jeAZwkZeoc8ZvF0fQd56lP2tdZVLmnhDTz7yFGHkx5S
-	 EiYLMr9rd7SKg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8E47854CD9;
-	Thu, 17 Dec 2026 13:35:05 +0000 (UTC)
-From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
-Date: Thu, 17 Dec 2026 08:34:58 -0500
-Subject: [PATCH v6 4/4] iomap: don't stop zeroing for a fatal signal unless
- requested
+	s=k20260515; t=1797515057;
+	bh=jtN2Az5F1bZ8MFiT7ooPVFCtfYFL7iWKuOE9C0a9V5s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G+DBTRs1VYFlFuoaqOS7p5NLCtZErTJz8KIl4alEDQ6oZgr0SIgoxJ56CayEA/6+i
+	 xgTOCkxjhw9ayzDFc2xwWKndx9Fx6biHX2R78FjrgDZaUHQJMF3gkiE+L4BrTYd225
+	 d9zNvmdLt8eJ1qNJEvBBshnGLpPUEjkzMfTysSfXLRf9gS64JXrzbctUJaPGagySMo
+	 eCVbZ+yRBUV0dZ21FZ/Msfz72jtcC181V/CFxb89nMnP/wR9oQDj/04uz0tJbMqIJ7
+	 ePjNltakNMwidK5Wfz8Elq20dJLpWoM6+7snydoYc04hQzDFXi/wigjJ02XHWLbVHO
+	 DmgXvrQsx5CnQ==
+Date: Thu, 17 Dec 2026 15:44:08 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Mukesh Pilaniya <mpilaniy@redhat.com>, Jonathan Corbet <corbet@lwn.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	kexec@lists.infradead.org, kernel-team@meta.com
+Subject: Re: [PATCH] mm/memtest: don't overwrite KHO preserved memory
+Message-ID: <ayPnKKOKxFps9886@kernel.org>
+References: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
+ <17071821-3202-4010-9e69-11786b35192e@redhat.com>
+ <axmSHD658nhKrC8r@chrisdown.name>
+ <6ec93cc3-c6a0-42b1-9e01-23526ee7e13a@redhat.com>
+ <axxK87BxpolmhEgv@chrisdown.name>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,80 +66,65 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-b4-ext4-eintr-v6-4-f54730d2cbb5@northecho.dev>
-References: <20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev>
-In-Reply-To: <20261217-b4-ext4-eintr-v6-0-f54730d2cbb5@northecho.dev>
-To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
- Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
- Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
- Andreas Gruenbacher <agruenba@redhat.com>, 
- Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
- Zhan Xusheng <zhanxusheng1024@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
- linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- linux-doc@vger.kernel.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
- ntfs@lists.linux.dev, exfat@lists.linux.dev, 
- Christopher Lusk <clusk@northecho.dev>, Christoph Hellwig <hch@lst.de>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514504; l=1400;
- i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
- bh=/zGHP0lfsQZvo9Ko45H9a1zVcxL/9ZkHSwz/zbdudo4=;
- b=Tt6YToQgHuEa5AIQreYNgp+URND+dO1/nWVcIjVidSgeUWdjEPOI8m6pOC6U+ADS6UiJrdoWv
- 42eYumANiByC/sga36oSeDj962fTLohZ06tjH9U8ag41fUC0MrXvvEx
-X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
- pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
-X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
- auth_id=1681
-X-Original-From: Christopher Lusk <clusk@northecho.dev>
-Reply-To: clusk@northecho.dev
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axxK87BxpolmhEgv@chrisdown.name>
 
-From: Christopher Lusk <clusk@northecho.dev>
+On Fri, Dec 11, 2026 at 02:11:47PM -0500, Chris Down wrote:
+> Hi Mukesh,
+> 
+> Mukesh Pilaniya writes:
+> >I hadn't checked your other patch at the time. Feel free to use
+> >Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+> 
+> Thanks for the review!
+> 
+> We may also want to hold to see what people think about my other patch [0].
+> It makes for_each_free_mem_range() only walk memory that memblock itself
+> can allocate, so it fixes this for everything that uses the walk rather
+> than only for memtest, and then memtest.c doesn't need to know about KHO at
+> all.
+> 
+> If we go that way then this patch isn't needed, so I think it should wait
+> until Mike has said which way to go.
+>
+> The two do behave differently for users, but not in a way that matters too
+> much: with this patch memtest= is skipped on a KHO boot and with the other
+> it still runs, but it only tests the KHO bootmem.
 
-iomap_write_begin() returns -EINTR when a fatal signal is pending.
-Commit d1908f52557b ("fs: break out of iomap_file_buffered_write on
-fatal signals") added this for large buffered writes, but it also
-stops zeroing.
+I don't think it makes sense to memtest KHO bootmem, but OTOH a KHO
+condition in early_memtest goes against David's preferences.
 
-With buffered_iomap, an ext4 truncate-down zeroes the EOF block after
-recording the new size, and the -EINTR is reported through
-ext4_std_error(), which can remount the filesystem read-only.
+I like the idea to have a free memory iterator that walks the same regions
+as memblock uses for allocation, but I wasn't happy with the proposed
+implementation [1].
 
-Only stop when IOMAP_KILLABLE is set. Zeroing that doesn't pass it,
-including all XFS zeroing, no longer stops for a fatal signal.
+Let's revisit it next year :)
 
-Found by LLM-driven ext4 concurrency testing.
+And I think there are other related issues that we need to solve so that we
+won't be piling fixes on fixes on fixes.
 
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Fixes: 68738d77ce86 ("ext4: implement partial block zero range path using iomap")
-Signed-off-by: Christopher Lusk <clusk@northecho.dev>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
----
- fs/iomap/buffered-io.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- cma_declare_contiguous_multi() is quite a hack and we need to deal with
+  it so that we could abstract hugetlb_cma allocations similarly to how
+  Pratyush abstracted "normal" hugetlb.
 
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index c736777d7ce2..203d11f3ffb9 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -1045,7 +1045,7 @@ static int iomap_write_begin(struct iomap_iter *iter,
- 	*foliop = NULL;
- 	*plen = 0;
+- It's not entirely clear what calc_nr_kernel_pages() should count. The
+  only user of the counters it sets is alloc_large_system_hash() that's
+  supposed to scale the large hashes according to system capacity. But that
+  capacity does not take into account things like hugetlb or ZONE_MOVABLE
+  that could significantly reduce the amount of memory available to the
+  kernel. I'm looking into cleanups in that area and will post something
+  after the merge window. This might eliminate memblock scan from
+  calc_nr_kernel_pages() or whatever it becomes.
+
+[1] https://lore.kernel.org/all/ax6gvorystz9ohV6@kernel.org/
  
--	if (fatal_signal_pending(current))
-+	if ((iter->flags & IOMAP_KILLABLE) && fatal_signal_pending(current))
- 		return -EINTR;
- 
- 	folio = __iomap_get_folio(iter, write_ops, len);
+> Thanks!
+> 
+> Chris
+> 
+> [0]: https://lore.kernel.org/r/21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name
 
 -- 
-2.56.1
-
-
+Sincerely yours,
+Mike.
