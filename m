@@ -1,100 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797492876;
-	b=AvkqiD7uSGi7JyQAO4RS2AGnev/ag+BqlcXN1cDVkwQh13FmN5ncekXbLuaJk9odVoR/
-	 gM7R6SQy/2Ucmq5Zz2/2uzP+h8T7mC3BEtxFUrEROzSIMYPwH/xCdXFVEdhmjHsc5zeav
-	 AxCgEc2MjX4ZsuWw0sxuynyctvGpc3vXKOwWL8Z7VB+HYdtawsPZNa/G+GazoKMn0m4Nq
-	 UUF53PqaTddc72H6p9iwi/i5XCF6jZgtwqG80clSgWTgjrIWbzFrYlL78A3FRFhvLq/Oy
-	 ioWwGwPkxMDhswv2Om9FDXYtLJGQ35v5ZQe+IDu+lqWfES7FOfXD/lOZJHSV2ZUS1sw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492876;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SQL+MeULaEYYOf1Q8MgzbqYz8ZcGVyvuGHqDGjIPocU=;
-	b=qGKIE+XgudyuGR0zuR14lh5jvPSYAAPyV2N7x0gVS3/5fOCT4GfeUtpoVkSeCvsBhK/U
-	 WSiblxKmxx1jwCpFhSVOCFK2aPoHC9kNFA+Z7wFRyVE5e0DYcPr1Sb7CAwCiXTirqA2SS
-	 y8rbmbO5ES6mXLed4N/VCFzCM5BiljXcxYWQq/Im746UX59Xyu8bfnCLo/IUcUdclP90N
-	 RaS3zsk1TxhH/UYyTcecQOMGWTTtED0d4AZw4ZErhcm8rdAVvo85urazOjvHQ1VcLxg3H
-	 ZsFk9NfFF3xm/eVgAZ7TiIy7JYZWleOdappCtGr1NEzZurWrX08+lqOXrNifgexPKXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yh3yzE63;
-	arc=fail smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797492959;
+	b=zY8eEzZNZV6h6nhTGqW4zIs/zts/HhLtGy0xE31ReRS2kNgiXxRw9neAWSBm6NRkUSFy
+	 eyEoLt97ZYCcENiNXggIR8ltIP9u84pGE0ZJQ5PtcWNaxEFEuWEhPb9L/9o7dGi4mzJiw
+	 S8GGyKpd2ecR/PQVkTckg1sevb8WUV+ip99X1+nCc+MWrUn/1uFr+Nmg5+JOh2vAbjczk
+	 EHsQj/i+lN7ne13u4gInKy8vdfcUSSYmwm0kglJQuXdyTT7DRDh97qa1nosnGSP9nMDYI
+	 SCA3kx6wxDe2QWaIjZI61p+tGV944KpysbQd/qPTKZidwzKnFEyMl+6RMLdfGf9y+Cg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492959;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=zZgDhFEeXeGb++7PcIkBz2w9pIotT81cMz9qU+HbY60=;
+	b=MV9jQxKJPrej/zf2xHK4FvPGz+QtGp/NpfRNOANIag/I0wW85rpdOEpO1p0DEhcmMjj8
+	 XmdVdpKH2S6XCsoUx5AdvSgfMp4qe8ZHO2rubW1y++ud9mbvY3+vGVIpxCUlBLHKsKENG
+	 IRR7Cd/ceYnCuJu8SitF4VsQ1AcOE85IPtFLGjAIPpxd7urSs3ILwT9eT3IW6RvxO4l+m
+	 ji5SRyS5P9UZpWJzsOenE039Fx3Z0Gerkpav59SfpMhb2+V1UNVK/P3sFbkI1wWMm3mK+
+	 jmEoi+Qj4PtkH2WnfZhXC7gakZMWYmmGsxKx29G3U9MgjV1e8KHBPxTvg96jiVRvKYg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=joshtriplett.org;
+	spf=pass smtp.mailfrom=joshtriplett.org;
+	dkim=pass header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm1 header.b=njd3QsiD;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PHlYl8Rm;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB62606A329
-	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 07:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DB62606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F73606A329
+	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 07:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85F73606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshtriplett.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=joshtriplett.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yh3yzE63
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b471f641e1so5079091fa.1
-        for <linux-doc@vger.kernel.org>; Wed, 16 Dec 2026 23:34:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797492874; cv=none;
-        d=google.com; s=arc-20260327;
-        b=M8xJQjJ7paDSV3EsxRKjrVkX903CLuz7CfJWn7ZMqSNbKrPzBMMf7X6MWDyBs1VFER
-         KR6EniVB1rdYoOKasARZt/8w6uOROpja0H9qGGANL2EH63h37zuCD0DAqePwRX3xvPUI
-         RUDermr1no1pGd1DPb+VVR69Gf7gJU50C1pZldc/S5xnCLsmQJbSHL008jWUppcAqaHg
-         yD0TCDfvjujWltzAoKTyD/oGSQdtbRSsU+qfQ9JX9sXMzalw7FQWAGkkmbbkr6YNKX17
-         fYTQ/MEwx85X/mkwGdz4TyoBnttPGE1L6kYf6J80lwzEhgvAPU6XCeOUmvr289ClzxBp
-         E6KA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SQL+MeULaEYYOf1Q8MgzbqYz8ZcGVyvuGHqDGjIPocU=;
-        fh=RLE96my3rcFyQ055AFR6sarvwMRvphH+z5mwGo1ZUC0=;
-        b=crM/wnI6HDDNRtou6pdc+nELLTMnbqMBIYfLTuprpWdl9XipBHA7HX++2XZcGtTJN0
-         fIMfqYXU2pu6BUaV1hM/GBRDc3h0nB72/XvyxGBKLA9ByZWe7w4CvATKgUOJNEqsDb93
-         fFlrqvo1wc4UQ2Zzxod/S8KXekbadTGVZDes3CYOt3UK07Bagabwh77WUNQSXgDJj3mi
-         MzuoK6vH/WLw7eTyt6iT1B7LJLHiZlEFveZ7N7rLJGC2EjSrFGSxR1lowHzkudSmbbO9
-         II1o5OFc3xQ7TyLMmfwA2QaewdF/iQUPZHbVnOsseROw5Ap+b/5KdBcrgBrM9L/iMe/y
-         q5+g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797492874; x=1798097674; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SQL+MeULaEYYOf1Q8MgzbqYz8ZcGVyvuGHqDGjIPocU=;
-        b=Yh3yzE63jAXN+Y4tOfh3oSvTgNj9fX9OOPyfENfiHueo2Bz7S35m8tT1kbpZcskjyj
-         VKXLqcp7FDUKITePDj5mxZc7IYQs7qeWXa4FkTojbkSErqVEEjqzrg8cndd9eQtjGItj
-         oo6VvYR9cLGDZzIxyHRowqpvqLoJ4qY8jcGf60gpbJIN/MGxT8damdABSoWFJ7bNALp9
-         jj1uaVt4ilECzSArZKrs7rIxzY6dtBVEimRgVYNy55j7fJJvT8EAfd81VK0C1Yd1JTpb
-         aeDFzYVzt5ab00/QciYlXvVXMkl9jUF7YpqTiupGhDTXTWf99R5OmMssHwZLEpUdo2bB
-         iGoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797492874; x=1798097674;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SQL+MeULaEYYOf1Q8MgzbqYz8ZcGVyvuGHqDGjIPocU=;
-        b=S+NQEL1JORRLeh266z5u9MdpJicKn3pCyuc7jKE15BaeZyOi/yVsS4DTDsMGARWypW
-         8Cz63cpHc19cng9yaiF3uGhc32ygnXGgWlyp9k4PsUmzeJg+C0zQeiM+08OeFLhjg9qL
-         spuo9+KhUrXj2lhIXAV6UdQl60CzALXmQ01/LjB6uMLtPUdWXUP/nGA0Gz0lZOtQXHm+
-         1HspkhmvG6HXVv/6gmIc1Wu5dkHzZCeH2E+kxvENb1QMTQuIFdMEIUmUMJFHyMWD7tVc
-         OtO5/btzP8nFT5sXZ/dAxYu+ftBo2Ipf62nP71wO2EF3qvFqz7OJuCiDMovP2VEWv6wp
-         JnJw==
-X-Forwarded-Encrypted: i=1; AL+hErGes8fGaKf686j9TV5V61TheeYlnBCP1G2US1jnDESo9scUblGJgg6Ip7vjCdW97wefxMMaYDeHl60=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGiD5BK51366S9Pw8o7utQaI0qNtda0pYnizTnL7HnOF//DAq6W
-	v5c/bezHZvqcAhtbMn9UVIcm984oOclz8ZHf6J+8/7JUvCyQ69eY23Cy3VY3ANqlLiAajzkJwtN
-	kzBlgrsBNBPlEyNAKehCEGbFH/6iUTBA=
-X-Gm-Gg: AZFdTZcU8L5xJGXR/SsHsO57ngT6G4RVm9dxwNxS2aBbkqL/s/iGoy1PPFo3r1Ghos7
-	dDnUknTenEkIBdry0Ael0uNbj5jeNkq4Dt9M1Yd+YKfvUOUajTmN3ESwFpFBNqsdlSQOdejUlSo
-	N4iyaP+c+1q4Kon0L2spTPOrfIoxYjf01dapg6f7MJaIWU8r/fIVUJjr7wYMSKMQjSi2xL05fKa
-	pzfIAcC40IwoCHZWqqgEoM0mqOA2clA/CH3hTlFppV+a50R9gKmnw9nN/QTEulbrf6AqsRL0Vr4
-	UQ+nS4Wg6cqkieaZqeS/k4RY2fFHUfk2nu+Xq/K1MMZTdKDt025+dCyDyaCijtg0C2AIVoQMtNH
-	qtzjY2dpU7AWdRa+6zjkXVrQrrVHZWHV8/wuP1aG70jxXWT3KNghJjt36kxc=
-X-Received: by 2002:a05:651c:a346:b0:3ab:3607:df9e with SMTP id
- 38308e7fff4ca-3bba57f45e6mr2330021fa.13.1797492874032; Wed, 16 Dec 2026
- 23:34:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm1 header.b=njd3QsiD;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PHlYl8Rm
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 8F1ED140024F
+	for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 02:35:57 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-08.internal (MEProxy); Thu, 17 Dec 2026 02:35:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	joshtriplett.org; h=cc:content-type:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm1; t=1797492957; x=1797579357; bh=zZgDhFEeXe
+	Gb++7PcIkBz2w9pIotT81cMz9qU+HbY60=; b=njd3QsiDTeDs4lWOs5El9s2kbK
+	tUhBGAew/gHbpdnSQ8zAdHNeq+N+IZgjAJQmGBaAI6HMtiSvF/fz4mZ/5KpmzeOG
+	y3BXDWBO/nd/62lXlpWZW+t36+cJlgJFb3AGYGvSyddeyUYA1ymdBa7S6wqUouEX
+	Qi8MfSORfEQCsrEqg3zBYOshat3pfOLVy+2jCZiMvfzasQKNNnEzmax4XNvpMb+F
+	UEAv9AlEtVQHVNNIJfVLT6WQecLNbUYK7zHHaBUBvL5iw/BsJ8MhTxK7jU4Nd5Ru
+	seK6ZoPxeQpBQFu37GttRT4/siwbr0u2tqwc9jSKRafoHguRiobhFgFX0rYQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:message-id
+	:mime-version:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797492957; x=
+	1797579357; bh=zZgDhFEeXeGb++7PcIkBz2w9pIotT81cMz9qU+HbY60=; b=P
+	HlYl8RmI4JviYflzohGYUhpvP6/zBWBk6eyVZSIK6G/7OQSNKvSTg5FHI9+4PfAy
+	iqag7RvHCiSnUgzKKUjvLO+JOhEAEv9byVoke0YlImWCVj1zMCCwNd61a/XHYOMJ
+	pMY42Ib1Y21bOwnigFoZd0seSLS9VQYfbULQcEKL57ey1e0CT/Wl9e2S5bPsNx+D
+	cX79e9FOWg3rQG4Hha/lUhJUUvjq5cS/r+TbK9Y+Z0z7UZMDQUWpRi2HGg3SmD7/
+	SGTurjgnGjb5CRTvkf8MKu5Fu/dT36M1REqOJL/oJ82+yzBGZ/EGX2nllQUnQ3Up
+	kFzvx39YytmBz8zyP7wIA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=joshtriplett.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797492957; d=joshtriplett.org;
+	mf=PGpvc2hAam9zaHRyaXBsZXR0Lm9yZz4=;
+	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:T/Pq+6TEwW9UkyuQ281AGNNtZhtnWvgfVh08KomBNSv1gm5
+	4fXnYQgGEQGc8ClFc/XyApVgAcaJGsrmHq0RvbBeu5F8LWkSO6Xln9/kzf7dhtoe
+	sA6yLgwTDbNwOOP6B8iU0aHOzsnV4pSVVAQki5+DesxIz5GF47xoUIgC+9j9ytgq
+	J9NNRdr69BAtLGNO+K9X42Afx8inmGTZUH4TlZYc8sy40zjch7e0MJucx2xbuHn8
+	F7E3/0CYnI77/3kU3vVfRv2gWZPR6kV0zBUXv653QtpMHTSuiCpI86shSWzFfLSq
+	1Rpt92bHHb/s1HoN7HGDQti8za/xmqTrhe5sHhg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=content-disposition,content-type,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:DFf593OGHQwqji0pYjeY4n+GAxGMrRVTsDWVlXMxfIs=:x+6jIH5+ojtDWaEQOSplnh7I6kmJ10Im4B18sHdLU24=;
+X-ME-Sender: <xms:3JAja4qkr3yEp7HyURqCTY8rY7iGvhZPlc4Jk6ykziYdYo1EgoXwdQ>
+    <xme:3JAjayX-mt30r4oJOKSokXYLtMC3gCApUNAMyX9XuqYkoeOowGEDdpPUUo5t8WJuQ
+    XYpQhBRIPO10edc4HATw0lf7-lAnKds8YEYZ1IOI0gQsVa9XCO9kuY4>
+X-ME-Received: <xmr:3JAja13B5sKMCnrgHVhQ1BXA9QMEoVxklYc3B_zyL2KcaCb58_p5Ofqn8Q>
+X-ME-Proxy-Cause: dmFkZTEiAsNpGzLo2v8xfmmfOhU9blPfOM5WGDrgPyoyT8Zhpho1aasc9wOafJ+zl1HxLd
+    IosXfb6T/yTniv36uvhWH1nh8NYyqO/hOWM2silIR3y//VMlbe6Vz7p3363z0fJ+96ouJx
+    +HVP/nBrWSl7ehmKaMLW+aThdlqNMlYUvsV/X24LULaKZZD2zBWDAyoVT6nKZ0JxHyqlDz
+    j7bX/dL8XgnObB2PIzV317ig61+//gyBzWigEWI06FGDjv/ji3Pq8nddEL6qyBOYOWf33p
+    p2GoDg8llMwWCaD6mCZKFRQtxTLCnomm6yiYESntf6urG/30LBZyd5+PwMO2m1yQvA82Ii
+    ik4uEpQ54/Nn87gj82L49VZBWO5RhHt5ut7idNwz1HMZ1m613WyydEwHn10jHhOkEBZ4Xn
+    JFOOnocU0Yh1vWAI2j1WYxXFc5CnlyTe54nvqS7Q4B5PtIodh/Za+WGPGrOfvlIxaomizB
+    8PFAdQysS6jFPgoIET5JX+nnkVQ7ZnSieV8x5B5U1LQC1vrvi1Bw2SRUnGUg8HZf13mP4P
+    Ib2PklRDgqPzFwP82fzTt6Qh+YONifhZ5RL+OinmN6AbvidgLIjBvNL8tFPjYb5Z81tWmB
+    AzYgtKaENt+9oen/sankXGWn375LWRgKFn1Z7rwB659r0p17kd5Zq+OkNnjw
+X-ME-Proxy: <xmx:3JAjaxQqNmZSkGevBH9ida7-A-KIxIdcLkkr23vMuln-fiu5Is_MoA>
+    <xmx:3JAja5RquHCvD7OmuJY8oUO_lGX7LJuUDBTTwRWfjau7lQjoSlfr-w>
+    <xmx:3JAjayWY1OTmqd6aTiZ7fuK5OZfzLskUgo2yvG4AtF1DRac5YUpewA>
+    <xmx:3JAjazKZzakoBGEEsZAQ__vNN8vlFIcVHtzJrx_UP_S-RfmoPR4fXg>
+    <xmx:3ZAja--JmDw0-xefcXDfnLRQtxIovSJu1bRC1Kb9O5oPyWI_hKLhoars>
+Feedback-ID: i83e94755:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 02:35:54 -0500 (EST)
+Date: Wed, 16 Dec 2026 23:35:53 -0800
+From: Josh Triplett <josh@joshtriplett.org>
+To: Borislav Petkov <bp@alien8.de>, Bjorn Helgaas <bhelgaas@google.com>,
+	Lukas Wunner <lukas@wunner.de>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
+	x86@kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] pci: Prefer MMCONFIG for all config space accesses on
+ x86-64, if available
+Message-ID: <dc509bc1924dbefaf9f791c4ee0ae6b5ab78ee54.1797492790.git.josh@joshtriplett.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,52 +126,226 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203084635.5694-1-syhuang3@nuvoton.com> <20261203084635.5694-3-syhuang3@nuvoton.com>
- <4e2da860-7e01-4ddf-ad55-10ba666cfc60@roeck-us.net> <CACW=pY5xxR_NiRVDTO27QaFD4Q8GOii_6cm3GadcgzbbRcwk8A@mail.gmail.com>
- <2c64d7cb-45dc-42c1-8792-c61efe3bfb4d@roeck-us.net>
-In-Reply-To: <2c64d7cb-45dc-42c1-8792-c61efe3bfb4d@roeck-us.net>
-From: Sheng-Yuan Huang <hsyemail2@gmail.com>
-Date: Thu, 17 Dec 2026 15:34:22 +0800
-X-Gm-Features: Aa3M54oBhAZeTyizntLbbM81HMY1pGkzcD8_RUr9776PHKjJ0lK8fKERX2HDOz8
-Message-ID: <CACW=pY54Ve-iNwM47qrUTsjavTbmMWZBTjdBJmChTvo55F7wjw@mail.gmail.com>
-Subject: Re: [PATCH v1 2/2] hwmon: (tmp401) Add support for Nuvoton NCT7719W
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Sheng-Yuan Huang <syhuang3@nuvoton.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Guenter Roeck <linux@roeck-us.net> =E6=96=BC 2026=E5=B9=B412=E6=9C=8817=E6=
-=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8A=E5=8D=8811:58=E5=AF=AB=E9=81=93=EF=BC=9A
+Even when MMCONFIG is available, PCIe currently defaults to IO-based
+accesses for the first 256 bytes of config space.
 
-> >>> Signed-off-by: Sheng-Yuan Huang <syhuang3@nuvoton.com>
-> > Thank you very much for the feedback. I'll look into folding this into =
-emc1403
-> > instead of tmp401.
-> > Also, I'm busy with other work at the moment, so it may take a while be=
-fore
-> > I can send out the next version. I'll review emc1403 and work on the po=
-rt as
-> > soon as I have some time. Thanks for your patience.
-> >
->
-> No problem; it is too late for v7.5 anyway. Sorry it took so long
-> to provide feedback.
->
-> Alternatively, please let me know if you want me to submit the patches
-> (after all, the AI did the work already). In that case all you'd
-> have to do is to review and test the code.
+IO-based accesses are serialized, and can cause substantial scalability
+issues when initializing a large number of devices on a system with many
+CPUs. (Those often coincide, because many systems have PCIe devices per
+CPU.) On x86-64, MMCONFIG doesn't require serialization.
 
-Thank you very much for offering to do this. That would be a big help.
-Please feel free to submit the patches (including the dt-binding update).
-At the moment, it looks like it may take about two or three weeks before
-I can review and test them on the hardware.
-Thank you again for your help and time.
+Prefer MMCONFIG on x86-64, even for the first 256 bytes of config space.
 
->
-> Thanks,
-> Guenter
->
+Some K8 systems have a BIOS that advertises MMCONFIG, but it fails for
+northbridge devices; disable this on such systems. Also disable it on
+any system with a pre-2015 BIOS.
+
+Provide a `pci=no_prefer_mmconf` in case people encounter any issues.
+
+Tested on an AWS c8i.48xlarge system, with 192 CPUs, over five boots
+with and five boots without.
+
+Without:
+PCI init 266ms
+Boot to minimal /init 726ms
+
+With:
+PCI init 213ms (~20% faster)
+Boot to minimal /init 661ms (~9% faster)
+
+Signed-off-by: Josh Triplett <josh@joshtriplett.org>
+---
+
+I think this state is now ready for the merge window.
+
+v4:
+- Change X86 to X86-64 in parameter documentation, since it has no effect on
+  32-bit.
+- Use `bool` for `pci_no_prefer_mmconf` rather than `int`.
+- Mark `pci_no_prefer_mmconf` as `__ro_after_init`.
+- Fix inaccurate boot-time message. (Message left as `printk` to avoid
+  gratuitous unreltaed conversion to `pr_info` in a file that does not
+  yet use it.)
+- Note: Sashiko also flagged a race condition in the PCIe ECAM handling, and an
+  issue if any caller passes a negative PCI register, but both of those are
+  pre-existing issues not caused by this patch. They'd be worth addressing
+  separately, but they're not related to this patch and they'd be an unrelated
+  change.
+
+v3: Disable on x86-32, where mmcfg takes pci_config_lock. Disable with a
+    pre-2015 BIOS out of caution, as suggested by Lukas Wunner.
+
+v2: Remove Kconfig option, as suggested by Borislav Petkov. Add quirk
+    for K8 systems.
+
+ .../admin-guide/kernel-parameters.txt         |  2 +
+ arch/x86/include/asm/pci_x86.h                |  6 ++
+ arch/x86/pci/common.c                         | 58 ++++++++++++++++++-
+ arch/x86/pci/direct.c                         |  3 +-
+ arch/x86/pci/init.c                           |  2 +
+ 5 files changed, 66 insertions(+), 5 deletions(-)
+
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 0b3c140babd9..2dd5f3efe949 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -5079,6 +5079,8 @@ Kernel parameters
+ 				disable the use of PCIE advanced error reporting.
+ 		nodomains	[PCI] Disable support for multiple PCI
+ 				root domains (aka PCI segments, in ACPI-speak).
++		no_prefer_mmconf	[X86-64] Don't prefer use of MMCONFIG for
++				base (<256) config space accesses.
+ 		nommconf	[X86] Disable use of MMCONFIG for PCI
+ 				Configuration
+ 		check_enable_amd_mmconf [X86] check for and enable
+diff --git a/arch/x86/include/asm/pci_x86.h b/arch/x86/include/asm/pci_x86.h
+index 70533fdcbf02..eca53d27e99d 100644
+--- a/arch/x86/include/asm/pci_x86.h
++++ b/arch/x86/include/asm/pci_x86.h
+@@ -138,6 +138,12 @@ static inline int pci_direct_probe(void) { return -1; }
+ static inline  void pci_direct_init(int type) { }
+ #endif
+ 
++#ifdef CONFIG_PCI_MMCONFIG
++extern void pci_quirk_no_prefer_mmconf(void);
++#else
++static inline void pci_quirk_no_prefer_mmconf(void) { }
++#endif
++
+ #ifdef CONFIG_PCI_BIOS
+ extern void pci_pcbios_init(void);
+ #else
+diff --git a/arch/x86/pci/common.c b/arch/x86/pci/common.c
+index 63105b29fbf5..7b17482ab71e 100644
+--- a/arch/x86/pci/common.c
++++ b/arch/x86/pci/common.c
+@@ -26,6 +26,9 @@ unsigned int pci_probe = PCI_PROBE_BIOS | PCI_PROBE_CONF1 | PCI_PROBE_CONF2 |
+ 
+ static int pci_bf_sort;
+ int pci_routeirq;
++#ifdef CONFIG_PCI_MMCONFIG
++static bool pci_no_prefer_mmconf __ro_after_init;
++#endif
+ int noioapicquirk;
+ #ifdef CONFIG_X86_REROUTE_FOR_BROKEN_BOOT_IRQS
+ int noioapicreroute = 0;
+@@ -40,9 +43,20 @@ const struct pci_raw_ops *__read_mostly raw_pci_ext_ops;
+ int raw_pci_read(unsigned int domain, unsigned int bus, unsigned int devfn,
+ 						int reg, int len, u32 *val)
+ {
++	bool tried_mmconf = false;
++
++#ifdef CONFIG_PCI_MMCONFIG
++	if (!pci_no_prefer_mmconf && raw_pci_ext_ops == &pci_mmcfg) {
++		int ret = raw_pci_ext_ops->read(domain, bus, devfn, reg, len, val);
++
++		if (ret != -EINVAL)
++			return ret;
++		tried_mmconf = true;
++	}
++#endif
+ 	if (domain == 0 && reg < 256 && raw_pci_ops)
+ 		return raw_pci_ops->read(domain, bus, devfn, reg, len, val);
+-	if (raw_pci_ext_ops)
++	if (!tried_mmconf && raw_pci_ext_ops)
+ 		return raw_pci_ext_ops->read(domain, bus, devfn, reg, len, val);
+ 	return -EINVAL;
+ }
+@@ -50,9 +64,20 @@ int raw_pci_read(unsigned int domain, unsigned int bus, unsigned int devfn,
+ int raw_pci_write(unsigned int domain, unsigned int bus, unsigned int devfn,
+ 						int reg, int len, u32 val)
+ {
++	bool tried_mmconf = false;
++
++#ifdef CONFIG_PCI_MMCONFIG
++	if (!pci_no_prefer_mmconf && raw_pci_ext_ops == &pci_mmcfg) {
++		int ret = raw_pci_ext_ops->write(domain, bus, devfn, reg, len, val);
++
++		if (ret != -EINVAL)
++			return ret;
++		tried_mmconf = true;
++	}
++#endif
+ 	if (domain == 0 && reg < 256 && raw_pci_ops)
+ 		return raw_pci_ops->write(domain, bus, devfn, reg, len, val);
+-	if (raw_pci_ext_ops)
++	if (!tried_mmconf && raw_pci_ext_ops)
+ 		return raw_pci_ext_ops->write(domain, bus, devfn, reg, len, val);
+ 	return -EINVAL;
+ }
+@@ -455,6 +480,30 @@ void __init dmi_check_pciprobe(void)
+ 	dmi_check_system(pciprobe_dmi_table);
+ }
+ 
++#ifdef CONFIG_PCI_MMCONFIG
++void __init pci_quirk_no_prefer_mmconf(void)
++{
++	/*
++	 * Disallow this on 32-bit, where mmcfg serializes on pci_config_lock.
++	 */
++	if (IS_ENABLED(CONFIG_X86_32))
++		pci_no_prefer_mmconf = true;
++
++	/*
++	 * Some K8 systems advertise MMCONFIG but it fails for the northbridge.
++	 */
++	if (boot_cpu_data.x86_vendor == X86_VENDOR_AMD &&
++	    boot_cpu_data.x86 == 0x0f)
++		pci_no_prefer_mmconf = true;
++
++	/*
++	 * Out of caution, only allow this for sufficiently new systems.
++	 */
++	if (dmi_get_bios_year() < 2015)
++		pci_no_prefer_mmconf = true;
++}
++#endif
++
+ void pcibios_scan_root(int busnum)
+ {
+ 	struct pci_bus *bus;
+@@ -551,7 +600,10 @@ char *__init pcibios_setup(char *str)
+ 	}
+ #endif
+ #ifdef CONFIG_PCI_MMCONFIG
+-	else if (!strcmp(str, "nommconf")) {
++	else if (!strcmp(str, "no_prefer_mmconf")) {
++		pci_no_prefer_mmconf = true;
++		return NULL;
++	} else if (!strcmp(str, "nommconf")) {
+ 		pci_probe &= ~PCI_PROBE_MMCONF;
+ 		return NULL;
+ 	}
+diff --git a/arch/x86/pci/direct.c b/arch/x86/pci/direct.c
+index a51074c55982..c2878321b0f6 100644
+--- a/arch/x86/pci/direct.c
++++ b/arch/x86/pci/direct.c
+@@ -264,8 +264,7 @@ void __init pci_direct_init(int type)
+ {
+ 	if (type == 0)
+ 		return;
+-	printk(KERN_INFO "PCI: Using configuration type %d for base access\n",
+-		 type);
++	printk(KERN_INFO "PCI: Configuration type %d available\n", type);
+ 	if (type == 1) {
+ 		raw_pci_ops = &pci_direct_conf1;
+ 		if (raw_pci_ext_ops)
+diff --git a/arch/x86/pci/init.c b/arch/x86/pci/init.c
+index 0bb3b8b44e4e..f452adc25c37 100644
+--- a/arch/x86/pci/init.c
++++ b/arch/x86/pci/init.c
+@@ -13,6 +13,8 @@ static __init int pci_arch_init(void)
+ 
+ 	type = pci_direct_probe();
+ 
++	pci_quirk_no_prefer_mmconf();
++
+ 	if (!(pci_probe & PCI_PROBE_NOEARLY))
+ 		pci_mmcfg_early_init();
+ 
+-- 
+2.55.0
+
