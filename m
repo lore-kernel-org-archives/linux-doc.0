@@ -1,146 +1,155 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.65
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.108
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797540465;
-	b=xOM/PSx5BjlxwiCmllHM2Ce4IOK4ahxdSo4XJw/NmU6dfqofyFmAe5DJPBLBHTkIDnrk
-	 j2naCEX3IhMKac25tctwmSWYgptMTnyocEdyLpjwSYMRL2JD3haPzfNKNIXdwT73aFIJ3
-	 f+GUmlxxU+ZK1msAi1ehiWZb/xLf4kry0eNfH7mMWRNTavosVR9B/wnzT5Xwr2D0Hbb3G
-	 L1GviZhlQWoop5lIpkAytsyh1GmJE3KOZ8g5Au4ksqTivmw11oObTeqRVkVPWV2Qz3yn3
-	 lgUKVigAvH5TInI2r9RaNhsJQKnNtge0S+88wFUxsVAYq6wkmPfv++xpym/Q/OA0iXw==
+	t=1797542695;
+	b=oGiDLs+C39eLkK0gXk9hUXm9x9CoPmFivauHorituoC2cKIRJ1ljzUc71hIZBFtPUjvF
+	 mYzm1Xw575ehwp4kw0kToda8nBxBZQUlt+AN0f1iOaUpdaX30DXCEoynTzaFDKkd5ewkj
+	 F7FQ49qDcRu7Highy4HI/qO2Tbzj0OdssNb2nYZpHmExBE9mH7kT2qqh03j2ysaESgMnV
+	 HqjIlixLTdIS7FyvLG/EZSAE9ZwCbo5Jmgl2RWvGIuc4BOvHs+Gt7XUPo448/121uOzf2
+	 D4hra/apwwCnM+32vnybSXm41UA/jGHk3lw7cb8TVSHOBevx/IGjX4cI9yna7R8nOuQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540465;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542695;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 dlp-product:dlp-version:dlp-reaction:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rtCbEhlQEpAMRvIsof2Sfv2u0n4R4FF6/xXVmKGfMtM=;
-	b=hLpYFYL2nPhJB/vHq0LC6QdUfugVpL/XtaJ6fRksiHBhOAGIaSZ+JU4cxNl7SNIn+2Kz
-	 6Nn0T+vdbM2/XQAPTys35YFfVR0Ql9rtg7ODgsyT0L+bdritj7+7Ug0ky5DZVC4yY4b/J
-	 X4Dh/V51r20wT+PremJcSdWRR0q+rfuo6farkfLBDxT90XrDmIspyaFS1UMfdZApnHx5C
-	 aoMDUFGyNOYbC02ePCJ1Jq9UNCNYD06/x1M2RE3gbdsjTWNatHvafypsldKK+S1CQ6OIE
-	 eFvRnHH7LGXUzRxbeBrpoHNSWHEy3fPnJZdFzyOXGTomhwYP7uM2WU9IZ5wTi/bKDIg==
+	bh=1+b8PUsMX4l0PKPH3DCD/UtghrSdqPWvCP+In8sl5L8=;
+	b=tvB8UxX6WsCpwrc4RiQovrwIBg7KTNbQMmSLqby6pDjWDkxkinzh/omHDgOgiBtaXYRI
+	 39UCZfhAc5BpDfSg96/A81+jAadsgB8IAgteJ+IpqVrZ/fWTSCwc9lGQFCdUoJ+TEXMKl
+	 WBXyVmQ+pdYQF47Fp6zRxCHriyslNphGOYpIS4/podiUEIPvvPDJlToDWXj/AmK1lWi96
+	 KX5BBFd8E3uAle1eGoLR/CUU4yKH5Ly5YK/WnoySndy3ESXawBmM8U6HUTZAaSTDhiGeY
+	 y0vD661ZIKfyTlXilLZrzhlNWgFvfNsA4a6dM/FMpILDspVUT3lMuh3Bo6dciR53LCQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qPRjdOQH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.65
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011065.outbound.protection.outlook.com [52.101.57.65])
+	dmarc=pass header.from=rambus.com;
+	spf=fail smtp.mailfrom=rambus.com;
+	dkim=pass header.d=rambus.com header.i=@rambus.com header.a=rsa-sha256 header.s=selector1 header.b=CU3HHlnX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.108
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11020108.outbound.protection.outlook.com [40.93.198.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01526606A690;
-	Thu, 17 Dec 2026 20:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01526606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415B6606A337;
+	Thu, 17 Dec 2026 21:24:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 415B6606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rambus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=rambus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qPRjdOQH
+	dkim=pass (2048-bit key, unprotected) header.d=rambus.com header.i=@rambus.com header.a=rsa-sha256 header.s=selector1 header.b=CU3HHlnX
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=el4PXDcheujxVo2t1Wqiqmu8zLTQIOJLNKOf7yx6EISP789FYN6jIR8FJsmih3DCFxlj+4rPyPTL3DTP/g98X5wPIt5hjZ4rr/DZO8QuXzTjA9P/+/A9ARIW/XaP40Opfl7dV+Ycw2USKjilfIOB969p+AR5NcY0pQLELFYpxFA0LkyVNKA+5QOH0YKh6V1RjeCRE0J3eDeRZyovd/s9URvnmrnPPvRyn6bzg4J6g8rpvOr2MozzNtn0sC2omksMYyg/i3NRXpSoUCKGT/JNj3/FhZYSth/mOicIFKfY0/pofDk98DlCXMHZM/V1MS5gcryc7cIEtL4BiqSTLx8DtQ==
+ b=aaJVWOlIib6kC1W+ra8AozLCB50nIVG1w13wSKa2FEeQfs453Fvs6oTn1ChI851GJnEoNq7LqA48fjBQ7f9XEwd2Q9IC2ZNtgvO/7+cI2nvgV9fRlgK7dl38MPa0+S3BG+cUMDIMnHBR/zPaDN7+BqF2Ubv77oDzNLItw553ZMaYRA0YnanwWVrKOMuRBEnoTsU1ipYzhmnYeTchfeUF3l19spMnhMsAo1wuNE22XsIvLpC/OohzpvQY8Iq2KnqBF9LdRsTw3MPho4t9xahRkP/KMhjjx16UxT347eFaQWLx6Dxm8ARpbJaxNrD8yhmHTDz6Igc59OKMjHj+jWFjng==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rtCbEhlQEpAMRvIsof2Sfv2u0n4R4FF6/xXVmKGfMtM=;
- b=fotj2ee0qMui6yiQZdU2bEwAd4x7CQXuNWEW965G11Ry6x5dE69YPwD1QB1vdiFZY/PpCwNVKKQTrheZgjW5yFAqWQqdjuLNiJEVNLQ4vfjzOBrRA1dgpKT40tBb4cJbFBfq2A1+SOy2eiYbqXq+W2dxVtONLppzW4z5EINVcOgWdytHmOkKdWFq0BujneKN1tEyCLPCrvCATid+h2iXvePunkycBaPHgC56tJ2en56NTxFzLL3CKPfF+SWNsibjdinRUzyMefPxKlHxvVLD22W3P2tpQKsc+OegUa5rMEgnQIQhVeLX4zSRrbm2pqRDtnZgtDpwMtEhiYmfEuYSkQ==
+ bh=1+b8PUsMX4l0PKPH3DCD/UtghrSdqPWvCP+In8sl5L8=;
+ b=b/2aVoIq2yAhPrd3Al6Akawd+byUgcdwaRevmUrc93ky4HovHOMg/wdLodqmLJlrIG4AdF1Px2BEYTtaFXGw9tcfKrCY1oA9s/qnOymuONxdBew9/S5oT7aah4j4I3zb1fy75cw2nfeF1EoGg/mzyP5CmoEMYO/7mbCqCqL/O1EH7rnKcc4L7YS75eyDd5Rks/wLb35mZ1STWVIzn0DS8bBvQLCetncapyEAlsgiHmLbuFyEYhPGl1v9hwqP7djnBKanU3/qiZcaoRUWFeVZeaTbTF7BNJOc105E1lwltvDQLrlCSFjDpyUj5f7vTk0RIscgSSfea9YHqlfRy8QFGQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ smtp.mailfrom=rambus.com; dmarc=pass action=none header.from=rambus.com;
+ dkim=pass header.d=rambus.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambus.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rtCbEhlQEpAMRvIsof2Sfv2u0n4R4FF6/xXVmKGfMtM=;
- b=qPRjdOQH8M/h7S8JOtvpdPXDYxveezs12KRWmnn3dSNn//S9/YszcaIzVPnlxbcmlqEbL1lPj5RdrVdHUhyoxp/Nwlzpm7sX+VzrJ32nUIlx5CZulmLhUx8/oCEOJYLjaVX4wkgPdSaTie/8go2e/EoLd9qh7nM5kaR0joB9q2stp/4y0t0AfM/5BeTLt+RFVqr3P1kT8vktAHD+enH4UZRZX0Q8JYKSLTXwgpuuPc6A3OQHEhcYC5sVqlwNzpvzIk3ShHNpRhBgsnee8tl4zwa9amA2tXc4yScuwX3kBSk3cx4/4IqP7VU00zookI5iQSpi/CHFbZ2qqJnu3Xf3YQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by SN7PR12MB7275.namprd12.prod.outlook.com (2603:10b6:806:2ae::9) with
+ bh=1+b8PUsMX4l0PKPH3DCD/UtghrSdqPWvCP+In8sl5L8=;
+ b=CU3HHlnXIMvcKiJxPqM28KIbfNjW6PWe2NnfjtSamrA56xufEMlG8wcMNpO/VmQzHQ0AmfSKyiis9w8SWCgBpNMmFEVZyDjoIhOZc+ZW19yQCNuRi4/3jAwG6mUbxM/NxyICEWj7Id+oA7oNTw+D381tA4+Y4JJna4YjVWaSs2nDnKP1WeSXsKdJu0Or5Z3YJqk/F2oPUMr8Zp33j1hw3Q6VEJStR7e21bX0F+R4E5OOdmyGDeCxkBKj5I+toJQ6XT2d3f+HDwpRdQnzRkz5xnBE2d6W5DIp0ZeIXXH4XmBZnj4M31KCqeUFV/dso6eysGdMnPd3fFz2pCyBkwQYdw==
+Received: from CO6PR04MB8347.namprd04.prod.outlook.com (2603:10b6:303:136::22)
+ by CH9PR04MB10094.namprd04.prod.outlook.com (2603:10b6:610:345::10) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 17 Dec
- 2026 20:47:28 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 20:47:28 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Hugh Dickins <hughd@google.com>,
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, linux-sh@vger.kernel.org,
- linux-doc@vger.kernel.org, Phillip Lougher <phillip@squashfs.org.uk>,
- Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-Date: Thu, 17 Dec 2026 15:47:24 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <ADE7CB21-7DD5-4C27-AC11-534F66FAAC70@nvidia.com>
-In-Reply-To: <809ce62e-d7b6-4ab5-879e-3911c3c69526@kernel.org>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <0F796BAD-D4C2-4857-BCAE-B134D5E780BB@linux.dev>
- <4857F316-E9B3-406E-83AA-4A1155890D09@nvidia.com>
- <D28F2AEA-B037-433B-9A2A-D189089805E0@linux.dev>
- <809ce62e-d7b6-4ab5-879e-3911c3c69526@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-MS-Reactions: disallow
-X-ClientProxiedBy: IA4P220CA0012.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:208:558::17) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 21:24:50 +0000
+Received: from CO6PR04MB8347.namprd04.prod.outlook.com
+ ([fe80::b435:8025:e6cc:5233]) by CO6PR04MB8347.namprd04.prod.outlook.com
+ ([fe80::b435:8025:e6cc:5233%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 21:24:50 +0000
+From: "Ousherovitch, Alex" <aousherovitch@rambus.com>
+To: Eric Biggers <ebiggers@kernel.org>
+CC: "Krishnamoorthy, Saravanakrishnan" <skrishnamoorthy@rambus.com>,
+	"Wittenauer, Joel" <Joel.Wittenauer@cryptography.com>, "Nguyen, Thi"
+	<thin@rambus.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S.
+ Miller" <davem@davemloft.net>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jonathan
+ Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+	<rdunlap@infradead.org>, "linux-crypto@vger.kernel.org"
+	<linux-crypto@vger.kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: RE: [PATCH v10 0/5] crypto: cmh - add Rambus CryptoManager Hub core
+ driver and AES
+Thread-Topic: [PATCH v10 0/5] crypto: cmh - add Rambus CryptoManager Hub core
+ driver and AES
+Thread-Index: AQHdgePxFnj54r095EGt/Z0e4bZEm7daLGEAgARIkFA=
+Date: Thu, 17 Dec 2026 21:24:50 +0000
+Message-ID:
+ <CO6PR04MB83470DD7BC01B15711EDBEE2D75D2@CO6PR04MB8347.namprd04.prod.outlook.com>
+References: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
+ <20261213002248.GC114276@quark>
+In-Reply-To: <20261213002248.GC114276@quark>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+dlp-product: dlpe-windows
+dlp-version: 11.14.1.396
+dlp-reaction: no-action
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=rambus.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO6PR04MB8347:EE_|CH9PR04MB10094:EE_
+x-ms-office365-filtering-correlation-id: 3664512a-23c6-4371-12a7-08df5c842f00
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|376014|56012099006|4143699003|11063799006|6133799003|38070700021|18002099003|22082099003|261021121427099003|261102123227099003|261021123027099003|261022075727099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|10067099003;
+x-microsoft-antispam-message-info:
+ /e5T5HUKNwWC+2piDBwrOGw9MjHimrfs+QyPVMJ7/UoCH+aIhOzczexh1JF/mdqh9e6dpX3QdGdZakZdmjB3H+JJeQhxQbeui6bEjudqmkPMa/3fgomwuxhUkHyqpnUc0rzRPwIV4t70Nn6wEExPkowXqYafef111ytZlR03DsL+D1dzQl21VbtERzmo64yzJ65tMoMbOLTDfGjPDh64/jECrNjY2xA2tjI8mMa9GCnjkEq0BDbRkt7PXbQuQI/O/QY3f0ZtX8/RpU/ro+zSslEF7x4aBCCLlLT24MUgsOW+3N8E6IFfSSUZXOhF3SAUgsphTJZiJXD6oFrRG+PZnnv7GEcXP8HnDr+h6xlsqdTn2mdyQnwsxU8xTmkXZqItP5JoWHzOVTQScgodnz7OkGPdhVPmssDXDLsNSisAWARwyRqKEuat3ANkDjmu2AMy5mLDPb6kPV23aVnneD1aa28ODfhx6ff1PH4FA9V/+CFgvNF13RDDPM/sPJOa2bg0lfNWqfm5pL1TWXEO0iQ4IXdmBkinWxY0q9UirEv7jv1gIKh0PyBm4cN/hZhdbfeAmSLTbK9saY57LgeaEhKVa7pHmi2jMpxQAMgrNHzZJjoIydehrJGUv882W5KsVZWk3Wqo144uhAQvkz7wxWKi9GvJlSMgBtl3ZZsEXoHzXBhxoF4S2nNoJ9cxNFP52awyCb++3lKL90BSbVFmRIXvYbbDxEjsHRxWIocVnP9GNhE=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO6PR04MB8347.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(38070700021)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?IujrTCgai0TP8WgmcDc5qTFQoTs2/zI5u2avZCgf+rLaON0xrsXEG3bz0xgt?=
+ =?us-ascii?Q?wBKH6jp1hOJsmzAwZ2pnobW9CWa2LDmGad091+0u/Bk4Zeu2F1kW326nvNYI?=
+ =?us-ascii?Q?6TELHca8TiWwyxzIt3GLpzrBxxkxNeDq9DBDkejdhWGALXLmGOX5jQs50FLA?=
+ =?us-ascii?Q?HEN7uGPdE0WOSCvVmxrE84GNF5fjkPQgLTQ7WkpEHiQuSXM03w4VqzkuXjm5?=
+ =?us-ascii?Q?0yZ/qla+8z/Y3fLhU6ooukZ9Mfw4cHNIc2qGMJ9tLzi9MZSxzftbFY1RqvHA?=
+ =?us-ascii?Q?vfHUDf7syNWeh+oeDsDrdPAEVbdxv/pBXfMeyI7yipti/fXSC44FReeOiV8b?=
+ =?us-ascii?Q?A0wvn1MgK5bKSnrYWwjGq3h5o+DCnw23QMLdqvOLfE50aN3rgHni76LvrjVi?=
+ =?us-ascii?Q?7h6B+IV3luldBUF3lAdZsfz+0w/ZfoV43HqTjGgr3Y4XqWnQPqdNPWCjYV+m?=
+ =?us-ascii?Q?vxMBp9cljcjmLYY/13jcdYgpSntLqTdfbdwEFmo09+DIfNByN11szq6z2O6B?=
+ =?us-ascii?Q?cCQbty2XjVf4gjaeH2d9GmtgXU3RVOTjSs+pT3z8kJ7vAvMgrnUsKk4zhmQr?=
+ =?us-ascii?Q?ap3uXfoFwVn2W3qF8Zzr9ycYYJUMbqH12vQ3PYOma3vFAD1qtX6Hb00By5fK?=
+ =?us-ascii?Q?IIzmN9XxPo2P1/yOxZIBh6Z7GAvhUDC0amaT3xQLmgiEc5WsM9G4I7AsX3YV?=
+ =?us-ascii?Q?A9lQMMWseJ29OOr4PgS8eFlawxlWFbEWpWjztzrlgbcEE/1CC2YrH3Q2+3kl?=
+ =?us-ascii?Q?HSsu6IDnERpP7khSviNlp7W5+86Lzo8AH0yKwy4bMmi2KmcDpWKV5XxtZcaW?=
+ =?us-ascii?Q?DL6kJzR7y6pCjeOyZZNsJUoApqPlyyVWNK1u1C9sN1Z+uaqJ+gomHd3JYg+r?=
+ =?us-ascii?Q?CJzcYW6Sbjap/yBOOhvdN8pPCSi2PPmoXmUDBEPrOFXiTzrmhZaeolmaCIsF?=
+ =?us-ascii?Q?VOTzW4+2KrMRbEI8uAO5jqN4oTSAjt5Bjc4JT9XPfHA3yowPKyAejLsf1Bpk?=
+ =?us-ascii?Q?CpP09jHbhlHB5qG1rDplmaGGp7GO5QZPZXAOViApv9y8cwnzNMH+n/vNf9bZ?=
+ =?us-ascii?Q?yLYYrZHK3IwMNmljwlCdbMtACGG45NjCs1hZE+jCiy99S0Kg6kV0H6gpM6Gl?=
+ =?us-ascii?Q?VJaGHD+T/UNBDlrPKSqpKhx5dwDyQFHeJO7O9Ea/XbgYtRuhne2cCX+LBPTA?=
+ =?us-ascii?Q?annyjOH6CuAiBgEDjKRlTNfNBMPwd5Q5jQtyMBqafDcWEZVvFbQghrUGSCc2?=
+ =?us-ascii?Q?zvOivDrveHsEu/u77f3/uAiAtsgZJeRMxHqwUXKxOEISQRtfg2vsmUa56lRp?=
+ =?us-ascii?Q?Q7g9cMeGKDr0vQxEfHspDjVMeT6XQyV4Z/dImnKWg4bS4kb4xFPmAKhdC85i?=
+ =?us-ascii?Q?3nSiJepr5EXcSUhuZVbcUXgb5GQk1CVumvdh1dr6O3eDPVCn/cXdJB1SP1PY?=
+ =?us-ascii?Q?2BagCMAnDxk9gnFd/9ITAljbEyWTNQnKCc8AdolLWobG+uTb5TOESVrEQmyD?=
+ =?us-ascii?Q?dh+MDpfEdE6ZO5EnV7vkfwanxLY+R9xQOUPUaub8M6DAhlVcmEC9NA486bIz?=
+ =?us-ascii?Q?E7CByS0P/mswlj7H1nuyWaFMfVXPja9rTxCg8YZvPPwSdqik4TLJqUZHc6bT?=
+ =?us-ascii?Q?6hNsr1DMld/6Qjjf0Y+icD//uRnukoa+tbSVPYfvHWwxNw0FSYNTUTcvBorn?=
+ =?us-ascii?Q?MwxVtFpkHtv7uhUT6chI7aa3wDne4CGj2ETmHS5dENqnSz9jjVfMQev+FXI+?=
+ =?us-ascii?Q?iAmJeTF9gQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -150,93 +159,101 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SN7PR12MB7275:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5d05df5c-60a6-4940-c197-08df5c7ef667
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|376014|1800799024|23010399003|4143699003|11063799006|56012099006|22082099003|18002099003|10067099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003|261022105027099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	puNaXh3EyCZ7ji9OAyJKUj++5f0ZURnNcz0RPeqI/L72pDUSb7TSnn4nmTtLmu2cJgJpYBexmG20qP9Si8Cf9KOUdQYI6Cpzag0JaB/9XCYy8ymYe0wvmboViPMaN18bDlNXPUxNCELJ8E8fi1Qf4ztLiU73Fjk+mTd5mIatjvLSMXttnwQLThxivFfBnufliAmXUfueDEn5pPijNsLWmTA6Jtn0hKi01v/PqCB+LJs04HZkerGr5y4e7QriDdLX0DagD5gbYQEMhTQe6nvowvKdPIQVo2PEfNCUu18h5yx3Apx7A8yGpVeWVE0d7dLGp4LUuFCcphI58r/DIG+U4dv7mn+X9aS7MRBVsSLYaHMFpvLTgEDRn0BPsnp1yyldw0o6dIGVxxztMtsm5RU4XrGdCl5RAIlOz8zbtpA/eZ/Whq3k6G+V3zSVHSFCQLOoyJtbz2Ik/nn8NCscUHYrcB6oYs9Y+2NoEbTyAKuvLOZAyuDCdS4krTCOjI2k0OCkh4M5fOuXH6owphldLkykEIQLR9muM1zJj4MBptwJ/tYCDNo7O17gmqmausrfE6yglR5mXCMAKbl+Q0cxxLLXRg26NeTR2m05TJv3X2Pj9/qhMHKyblA+HkTl4HkwI7pIuHmSZRZelMgsNWYf2POJNRSA5T0R3Mvay4HsznW1ZSU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(23010399003)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(10067099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003)(261022105027099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SHl5R093V250eUZySnAyS0Mxb0tYVVlGMGR2bDduRjRrODMvT3E4UUg2dUU3?=
- =?utf-8?B?dUxZMnRGdkMvRDVtVkFQQlRkOUZDanczZTZHQkVuUXk1RUpNaTlRN1VVRWtW?=
- =?utf-8?B?alZHcDE0RDVsY2hjVzZVaXVqTVRBVVVHN21RNmF1R0pqWjhiVTQrU1pPRVJM?=
- =?utf-8?B?em1IWGIwbDh1bVJUUkVFM0JJdWZ2M0dEWVIrdlBmMllXVGphS3F4c25JbjNO?=
- =?utf-8?B?bHAyS2FMY1NkOUwzNnVxYU5BNS9NZmJBWW1NOVpVYy9BUzZrNUdJL005VDdo?=
- =?utf-8?B?N3lIS0JKclRXRkwxK3loNzdpZmNvSTdqYmJibmc3THZVNml1SktJK0FLbEVv?=
- =?utf-8?B?OHJ6OXM0N0FLTzE5bUd1UjlLdHVmeTNkeXBYa1VjODdYdTNaRlFMcmhCMG9Z?=
- =?utf-8?B?a2syQmxxOElEYi9vR1BKZkxJdnJxVWpPTlpGUEZ6ZlpLK2U0RjFmdmRLa20y?=
- =?utf-8?B?VTlPa1Q1QkZua2FsUmUxNkgxL2pBVkRKby9raHNrYit2VUI4cFdpYjVCU3JP?=
- =?utf-8?B?YlNzeUtqWi8vclhoUVVNMWpCZmJ0enRsOVNrVVBTUnN3NHhaWWZZTTJnYmN5?=
- =?utf-8?B?Rm1DWGZFdTFNSHdYR1Q3RFMrNTRDYnlyYmVydUp0YW1nOWl1U3dMcTBZdVBQ?=
- =?utf-8?B?S3RDNGhrWUtMa2ZhUVI5ZXlDWDZtR2FXU0djYkVWWW11Q0RmeUtnMXM5bTZP?=
- =?utf-8?B?UjBtWC9MbURIaWg0bUhVWSs4NzdPejRrcjRTYnlOQW52MTlXQ3hBVExwWTg0?=
- =?utf-8?B?MWZLTUJocU0zcnpxc3Z2dHpEeTVxN0pUUUI2QUFJcGxsRCs2VmdqeFhCRzI1?=
- =?utf-8?B?UWU3alR6UVdsYjJvNXRoWUExR3pXRGQxTkVFYmpoYjRHaldKcVFuK1VqUUR2?=
- =?utf-8?B?MWdGU1hwMk1PcEJBYU5WTURaQ1ZlcitnTXg4Y0UrdU5XMmF1UjdSM0NBWFJ3?=
- =?utf-8?B?eFU5RGNmelZCV0pLbnZ3R202ajF6bExMNjZ6L3IvTzdaWkMwSzZEQmxzbHFZ?=
- =?utf-8?B?b0ZzNE8xbGhKVHZDeEFmUkE3bXgwemtmTnphelNpK3p4aEtQUHZ3RzdIU1h6?=
- =?utf-8?B?bDduNmw5bVNMQ1dLT2ZzRk1iMy9YdkpyNUI1VjFsMXNhemt2T25oRmpUQmdq?=
- =?utf-8?B?a2RoTkZMUWUyZ3BQalI2WmN5dDZPSHl0UW1SdEhGdUhOdEdPYmdBS2JKVVRr?=
- =?utf-8?B?dEtuK0JtTG9lbFVLdHJ1WjRhZUNiKzVHTzlTNE1TSHhMTzZ6Q0NWUUpIU1Uv?=
- =?utf-8?B?OWtiWkV5R2VIY3dUdmd4V3V3MVAxalFGdXRGTGp6bFA3N3VISVlaQVdNWlpZ?=
- =?utf-8?B?RmxvQjc1L0dhTkw3V1Z3cnZzWU5lYUlOSU93ZFVNblQ4eW1DNHRMUkZoNHhG?=
- =?utf-8?B?ZERwcThLZ1pSQ3VROGZzZDBETk5JR2h3MFlDSDhFNko2T1kzWnI5emZrUTJQ?=
- =?utf-8?B?elFxOWY3RTZ1U2VsYXVGNHg5d0VibXFPMHJvbFUwTVQvcnNkZUpiSUtWQjVF?=
- =?utf-8?B?dDJYTGgyQlcrM2JqNU40VEh2RElQY214QUgzYjlDeUphcWdyOHNiZXUyOFIx?=
- =?utf-8?B?YUlrUE5QUjlJRVI2OXBUOFBYYUVvR3lZODVCZVpHSVZYak5jNXFnbk9ncjY5?=
- =?utf-8?B?d29pZWh4MVlZUW9DR202RERSUEhtOXh1SFNQcEl1SW85K1VjdVBzc2g1S0NO?=
- =?utf-8?B?VlhNenI1NEp5eWFGR2hSZGlveDlzMmoxbU1KeTA0aXlqVTd0TWVMVmNibUFo?=
- =?utf-8?B?UGJzMGI1Rm4xQ3F2RGVOZmdZMUg3aFk3Y2RwdEx5UUNwTjAyWmZPZGorNkQv?=
- =?utf-8?B?UGdMUTBHLzJaMjBScktZQmYvOXNsTEtMenIraUdRNHd0WGxxSFpaa2Mxalhw?=
- =?utf-8?B?c25LcDZFcWZGa2lEaWhtZ09CZVJ6azFPbEpqNGNzNWdLZG45M3lHWXQ2bDhI?=
- =?utf-8?B?dldsdVM5eEhHVExHNDZCOHpQZmRQcU5OYVJaeHg4VEtKSXFKWFJ1SlNpT0Vp?=
- =?utf-8?B?a05odEpudHdGM3U3NGVMUkJhQ1g5T0J5dS9TOG9KZnBjUmMwMUNUL2pieVR6?=
- =?utf-8?B?Q2txM25SZHZZb005emQvMUl4b2JDQWZsN0E3ck03cndSREMrV2JBNzdjcStT?=
- =?utf-8?B?SklxV01KdVh2UTFUV29qM3ZTTFc3ZG9reXFubStJczJNVHNQbHRBRHBxODFY?=
- =?utf-8?B?SXB0YTk2cHJHU0pEWmVPTWVHYVdDSnZqZU5ua01rRHZwTCtnUHF5K2RneVhq?=
- =?utf-8?B?R0RBQU9SR3lkSDI0L1o5LzlCeGRtRXFRTFJsR044elF5ZjhzUjRLU3pzWHJ0?=
- =?utf-8?Q?gptLthrXqKUwIUd56p?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5d05df5c-60a6-4940-c197-08df5c7ef667
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-OriginatorOrg: rambus.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:47:28.1958
+X-MS-Exchange-CrossTenant-AuthSource: CO6PR04MB8347.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3664512a-23c6-4371-12a7-08df5c842f00
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 21:24:50.3656
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Iq7NX4lN+SqPyabiRFxthTN5RC6shepMdr3HOthUXmt4muOv9c28zx8ppeSPiDZM
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7275
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: bd0ba799-c2b9-413c-9c56-5d1731c4827c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: lpnpECYeMPECLp1a61dkT/CsaINn6PWY7Gdpk2dJEdFV5WKKOt6LJRCee8ZnxgIGPTuYa4sSOS3yGYesMXnVBPu7gBDRsd/LUs0pTCqjXsQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR04MB10094
 
-On 17 Dec 2026, at 4:28, David Hildenbrand (Arm) wrote:
-
->>
->> Again, this is really frustrating.
->>
->>>
->>> Why do you want hugetlb to get PG_folio?
->>
->> Just curious. Because as you said PG_folio is meant to rmappable memory, but
->> hugetlb is also rmappable.
+On Sat, Dec 12, 2026 at 04:22:48PM -0800, Eric Biggers wrote:
+> Is there any evidence showing this is actually useful, compared to just
+> using the existing well-tested and supported CPU-based crypto code?
 >
-> Yeah, if it's a folio, it should later have PG_folio.
->
-> IIRC back when I discussed the rmappable thing with Willy, we agreed that it
-> should also be set for hugetlb. But I think the added implementation effort made
-> him not set it for now. But it's something that should be handled I think.
+> In almost every other case, offloading the kernel's symmetric crypto
+> operations via drivers/crypto/ has been shown to not be worthwhile.
 
-I discussed this with willy in today’s THP cabal meeting and confirmed
-that hugetlb will get PG_folio.
+Thank you for the detailed review.
 
-My plan is to get this patchset merged then come up with a new series of
-adding PG_folio to hugetlb. That probably would add folio_test_hugetlb()
-in a few places in core-mm.
+CMH is a hardware security IP block: its crypto cores implement
+side-channel (DPA) and fault-injection countermeasures that the CPU
+implementations do not provide.  The driver lets in-kernel users run
+their operations on those cores, with that protection.
 
-Best Regards,
-Yan, Zi
+> Most in-kernel users of symmetric crypto do not use or support this
+> obsolete style of offload at all
+
+Kernel TLS, IPsec and MACsec accept asynchronous implementations, so
+they can use the driver.
+
+> Is there any demand for this patchset from actual users, along with
+> benchmarking of it vs. the pre-existing code in a real use case?
+
+CMH is licensed as a security IP block.  A silicon manufacturer is
+integrating it into an SoC, planned for launch in Q1 2027; we will
+share the details when they are public.
+
+> Note that at least one of the claimed use cases (dm-crypt) does not
+> actually work with this driver, so that must not have been tested.
+> Earlier versions of this patchset also falsely claimed fscrypt as a
+> user
+
+Both mentions were an honest mistake, and they have been removed.
+
+> Some of the proposed algorithms like "ecb(aes)" and "xts(aes)" are
+> effectively dead code.
+
+Agreed; the next version drops them.
+
+> Two other users, SMB3 and Ceph, that could
+> theoretically use this driver via "gcm(aes)" can pass messages > 1 MiB,
+> which this driver actually fails to handle correctly
+
+The next version handles them: requests the hardware path does not
+take, including those over its size limit, run on a software fallback,
+as Herbert asked on v10.
+
+> The driver also has a lot of overhead, such as excessive memory
+> allocations which can fail, global spinlocks, and global kthreads
+
+A request whose buffers cannot be allocated now runs on the software
+fallback rather than failing.  The driver copies requests into buffers
+it owns because the device has no DMA-stop primitive; after a failed
+recovery the driver must be able to keep every buffer the device may
+still access.
+
+> There's also an idle 200ms watchdog timer
+
+Fixed: the watchdog now runs only while a request is on the device or
+a mailbox is recovering.
+
+> There are a lot of indications that this was never tested with *any*
+> actual in-kernel user, besides maybe the crypto test suite.
+
+We now test the driver under kernel TLS and IPsec and check that their
+requests reach the device.  The tests pass on QEMU (riscv64 and arm64)
+and on an FPGA with the CMH IP.
+
+> There's also been no indication that this driver would work on any
+> upstream SoC -- which is a requirement for upstreaming too.
+
+CMH is being integrated into an SoC by a large semiconductor
+manufacturer; the SoC is not public yet.  Meanwhile we test the driver
+on QEMU, with a model of the CMH, and on an FPGA with the CMH IP.
+
+> This hardware may be useful in other contexts (e.g., firmware, secure
+> boot, or hardware-isolated key storage), but that does not mean it is
+> useful to expose it through the Linux kernel crypto API.
+
+The side-channel and fault-injection protection applies to the
+operation itself, so the crypto API is where an in-kernel user can
+benefit from it.
+
+Thanks,
+Alex
+
