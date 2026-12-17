@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493019;
-	b=dZT/V4lW6uQ0YXYLKmsdXYIpCdGo/n3/0hZzkVn8ixhv7q9Eitgg+v+F4XhsB0WcAacv
-	 83npHCQ8rhaMHd1CNOpN2gFaIf5ka4t3FRzJanWRYcw5HIFFpZh9ROWd7dQiHOCPqCK42
-	 dWu/uofR7hbWD3tuagWkX+NFAFLTCI30nnm4CXvca1PDiTQQoW0bA8MnDYa4bwIHYd5et
-	 /JRxCi8OiJAEPa38DVBJPJuJrokulHhmFizEmgbZlrrkVos0hU9xpg/iibVNPuNNISZcz
-	 O+iGC/YG5NBzA9jLFsy8a2/RV1exp+wn+0JAUFmRSq2rqkOT24G7k0B67XEZDkZUt3w==
+	t=1797493295;
+	b=hcNjxlbVlsxSJUHf7veWifJLe4wPw6BWfcmXN5kpdme/vRGKEUVePMMVj+7esORg6KCB
+	 y9no4TeXZVKRqUV3TR+YA0B9vrxazHLm9rlsjdwRlPreTLlBt4kkyTwt3PvcdrEH9MQkI
+	 7Fp+lV73HXnoT08hXx12LPpor/lQQALFh/RLFyHMue+mSXRHG++ruoXuCft/h+eGWsowm
+	 VARkXXXfpVp/oTxYp9UskA/0OAXnWW4CZn+q+4C+8KBce316zgJd7LMO+PDD3Nvb5nPYA
+	 PyOyVxDF97d1zyBXGalxH4IBTK9vafakXNW1UdiQwl+fMCqjo54rJ9IXWeKVftaOcZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493019;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=GT+6stTAGShecyEkd0C+uxl3xxcJkCXCRBQZcWJwofE=;
-	b=bNYXTw8c+F35PVbSby0M39rPqEUOFjQVC81Ao1PQva+KlapAlr4KGYgK2IDqa8O43hPN
-	 CYsRjtGmPjLfMzYERncnx9/7g46ms2Lm5MKTvUJqDfuzFikuAIUjSco8lH5ru9vDJXP9o
-	 e4LZKfBKCM2QyHfPprK1HaJiDc5Vqaayym1luPY44PggosueC8s9XQNQxRyMMaP2nUf9v
-	 oGaj4nmgkgc81u8ZbwIPjboSqfEI4F7irUywW9fSfvXUBFhIuY8y9iCz0Ef3+dCbaBMEx
-	 t1KPUKbY6eRoSRxSv3gMzhroV/UeqSv2JN95ihbybzt0+NoYdHDUAJm7Fq+l1g9z/yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493295;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=PcOhnZFj2jrGj4F0Ct8Y4shcOUcrjNA0e4Q4e+t1RIY=;
+	b=OxIvhJCF6FFtQuV92eAIfUqfSY3KKZjAsl7yofObxICuZi47MxNTiq9wFKHB7ltYbI7k
+	 eUwKPLElq46MynqyMJmn8Jbookp3i6SzhU4uAcsSQG6Dg6AW+nF//Y//wGu6pi9lgCtmp
+	 qNOFDwRbuQhq2uidlxG4lozkPl6IaLPG1IFHzJ/umXIIY/Cc8llZk+XJY3zWOqvtZnt1F
+	 rb8YxZd9GuLw9Rvk/rkSDwIQ849JqGZYX+woNA7DsGcBS3WUcflFojGSgaYP0v6JqOymq
+	 qOfsCPtzIHpDXTjGwt0MiCj9xCFd7S556NLXPnEqy7wTfXNStX1uU1+RfBsi3L8CTQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vLlrOY62;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="LD9oKC/W";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8D2606A31D;
-	Thu, 17 Dec 2026 07:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA8D2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E57606A31D;
+	Thu, 17 Dec 2026 07:41:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E57606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vLlrOY62
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id B63EF4E419F8;
-	Thu, 17 Dec 2026 07:36:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7ADF7604ED;
-	Thu, 17 Dec 2026 07:36:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EFB26103C1FFB;
-	Thu, 17 Dec 2026 08:36:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797493015; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=GT+6stTAGShecyEkd0C+uxl3xxcJkCXCRBQZcWJwofE=;
-	b=vLlrOY62JELBB/8ht7czGdQ4xE96yf/6tZ98qA05Z9EMyX8Z8hV9vFaAOUOUsGjAUseOoL
-	rVnoSVFdiBzwvYQm0BplHuLB24G72Qj0sAOXVCt9Q3nINZ5JP4RggRzlJqZpSaBUP+xt7c
-	7VmKgn0ODovSeZdeCCFemfdWxopX9GwZOGCwA1woDzoavv9oltDuXSrN5pNZdDhzWLvlWN
-	1rNXMnGr++kynex4kyX8qIR3tU0Jot/VwaVz75aSvVZvpy3iKA2hNeS5nTJsk0daycJTD8
-	rKm+QFEmwf68vjkXqovU1BOxyPbpbzNArrGwuB+U3KvAAVge+TwvErRAcxCLqA==
-Message-ID: <e6bc3cbd-acd1-4c6f-8d9b-03ee3e993f4b@bootlin.com>
-Date: Thu, 17 Dec 2026 08:36:48 +0100
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LD9oKC/W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Pc
+	OhnZFj2jrGj4F0Ct8Y4shcOUcrjNA0e4Q4e+t1RIY=; b=LD9oKC/W7j2SNp2CiZ
+	Ks1dBzDl7/ja7M/oqDdjyy6njmU+uKQA3C4jNnzw9hCgRLFRnSjP8LaMxSVfaKJ/
+	OW2KrxUciDIewS3xZtVIAogjrpA7tnxrRGL1dnPfua3Ob9kKnbhbguO9RrNP3j8d
+	t0TFIhpM6H/Eqq/cpRyCt3EzE=
+Received: from atx2 (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD335XSkSNrrbSQPg--.10086S2;
+	Thu, 17 Dec 2026 15:40:13 +0800 (CST)
+From: Xionggui Chen <evers_chen@163.com>
+To: jason.wessel@windriver.com,
+	danielt@kernel.org,
+	corbet@lwn.net
+Cc: gregkh@linuxfoundation.org,
+	jirislaby@kernel.org,
+	dianders@chromium.org,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	kgdb-bugreport@lists.sourceforge.net,
+	linux-serial@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	workflows@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	evers_chen@163.com,
+	Xionggui Chen <chenxionggui@lanxincomputing.com>
+Subject: [PATCH] docs: kgdb: Recommend a dedicated port with nokgdbroundup
+Date: Thu, 17 Dec 2026 15:39:56 +0800
+Message-ID: <20261217073956.16265-1-evers_chen@163.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -62,49 +70,51 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest for
- ethtool EEE
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
- Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Russell King <linux@armlinux.org.uk>, Heiner Kallweit
- <hkallweit1@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Oleksij Rempel <o.rempel@pengutronix.de>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Florian Fainelli <f.fainelli@gmail.com>, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
- <20261210155631.149671-3-maxime.chevallier@bootlin.com>
- <37e6bb37-9cd5-42e7-ae37-541fc4c451e8@lunn.ch>
- <5ceb7e9f-6423-4ce7-ae22-2154cd241db9@bootlin.com>
- <81eff0ba-ec42-47a5-92dd-5f8aca93cfd7@lunn.ch>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <81eff0ba-ec42-47a5-92dd-5f8aca93cfd7@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD335XSkSNrrbSQPg--.10086S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr18CF4UXr47XFy8Xr45GFg_yoW8ArW3pa
+	yqkr1fK3sxt3WUC3s7Z3W8Jry3ZF95Ga17Kw1qk3WrZ3Z0v34S9r1ftw1aqFW8WrWIyay8
+	ZFZ8ZFyj9F17Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pir-PUUUUUU=
+X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7B8-SWsjkd-ZXwAA3F
 
+From: Xionggui Chen <chenxionggui@lanxincomputing.com>
 
+The kgdboc documentation describes how to share a serial port with
+the system console. With nokgdbroundup, other CPUs keep running and
+can service receive interrupts on that port while kgdboc polls it.
 
-On 12/17/26 08:33, Andrew Lunn wrote:
->> I was also wondering if we should throw-in some tests that would actually
->> run traffic through the interfaces with LPI on/off on each end, as a poorly
->> configured EEE can also create instabilities, but that would also substantially
->> increase the tests's runtime...
-> 
-> Is it possible to actually determine if LPI is being signalled? I
-> don't think there are any standardised counters we can use.  It seems
-> to me actually testing EEE is working is pretty hard. I ideally wanted
-> these tests to find the issues being pointed out by review. Review
-> cannot actually say EEE works, just that the negotiation looks O.K.
+On a four-CPU RISC-V QEMU guest, GDB failed to connect in seven of
+eight boots when the UART interrupt and KGDB ran on different CPUs
+with roundup disabled. All eight attempts with roundup enabled
+succeeded.
 
-Some drivers report these kind of stats, but we don't have an EEE stats
-group :( maybe we should, but for later then
+Recommend a dedicated serial port next to the description of console
+sharing so users can take this into account when configuring kgdboc.
 
-Maxime
+Link: https://lore.kernel.org/r/20261216120825.1396323-1-evers_chen@163.com
+Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
+---
+ Documentation/process/debugging/kgdb.rst | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/Documentation/process/debugging/kgdb.rst b/Documentation/process/debugging/kgdb.rst
+--- a/Documentation/process/debugging/kgdb.rst
++++ b/Documentation/process/debugging/kgdb.rst
+@@ -145,6 +145,13 @@ built-in or a kernel loadable module. You can only make use of
+ ``kgdbwait`` and early debugging if you build kgdboc into the kernel as
+ a built-in.
+ 
++.. note::
++
++   With ``nokgdbroundup``, use a dedicated serial port for kgdboc.
++   If you share the port with the system console, another CPU may
++   handle receive interrupts and read characters intended for kgdboc.
++   This can disrupt communication with GDB.
++
+ Optionally you can elect to activate kms (Kernel Mode Setting)
+ integration. When you use kms with kgdboc and you have a video driver
+ that has atomic mode setting hooks, it is possible to enter the debugger
+-- 
+2.53.0
 
