@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589340;
-	b=LOx1SCrUHoydoRfOMeOya5Wus87SiIJqVmYpku0fOiy1cL1Tr4vHl/dMLSMGvfsgYFdB
-	 SLOlweYCKXeBOB5QcC4CyVTMWq/pdnj462OhhJ7WO20EocxhqKRFDNoypRR25K5JMG7ED
-	 91dOm+s+DgcofXPfHfxeqKDfhqbUQav5pAz1U+RtG5lji9wepjFBvf5UW4ea6ees15fyh
-	 riFm34+89VBiskl0Kz3BgfDNVMDJNu3xOPE04JUbEjhbwRSxbT1z03TwBNpa8y/N2f0QM
-	 TXJmRbAl6M2cvq9zmX39f2VF8tWDb3cFScOFJ2cWoBm1ZTBgkn1hs1xlAs+O6x8ag2A==
+	t=1797589341;
+	b=Hlaxomced7DhHQPjZ1Y7jiCl/xQRpDtQeOC9qdQvagHh+j+lA//7ypbZbY+9lueUNfj7
+	 71uiWnIhgLdXBWz5ldCNpiU9wjzS/mGoaHa7ix0B5Gv2kPgLsLsWOZdiiYzu5rxJzWJ8i
+	 QSHT6dWqTzcycqetTrdwFaf8Jplicqv/A3PJi72G9ruGHTCTFy56/zodiYY8KH4zbdcza
+	 N75oojsD9/PCMDIM46/k4eWBkpNRR9zmFjxVM5j6ovwx7xu2RdAVSohigG4I9CGXwU+/q
+	 80gl2mixDRPCsiBULAITepTymOsuoCbJvbaayqQKDhuI9sfJYEN7qHw939SUiG46rJw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589340;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=IKu7TxCJUeJMHPyqJ+XoWntHs9h/bQ0ito4juQqulFA=;
-	b=eIQfPyp7MG12O9lik6tK2egptrEKEAZ63YjNcjMB+QC/lp1VdPE5prjTArltaWmqVYQr
-	 Jf2GovYa/3Julxnyoikekgvx5YWqfRGhQZ5gVVsb66xiHotq9uUcXUl7jVmIycc/I4qmG
-	 oMQXFJzu+J0jGABfvYS1PCeWVvawT1Dmmu+4RDZiPoW6HcgiuyrFgk8uM7SdLmhWOCIe2
-	 UcFNdvraXe9MqXJ0EL3A7/m+N2fe+/Hw4fHNfHstmhg8WIIUtuRuy7Eu0m6WLkuEHbVNd
-	 6MwVXzJRT0gdvu5q7shV7xgQYq+sRF4IfXQaSLNKAi9ukz2R72q37p5H14OeQ/Q+sgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589341;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aGJmm2VB7Xtr4pb8ADuhgaFfEtFnEt0uDou770VHtT8=;
+	b=fOGvZD5NF4D13ip/GSL+8W5WX/TUrCRbi32OsDSkU4AcEYCGu9nysW/SB7UaN/3wsEru
+	 h3cE1P0JCYVXv9l4ydpJelPLdTK17HtQVpTefdf0WUC+FTLL2rWU9FbsST3D+aeqN4ulu
+	 UDh8dvoe37Fx8F/nGUuV/Cd4KAKhiISjnHOmdvsgxMPYemSu4VoWd14/COrhn6CGLpbGF
+	 5AgntKUzU6bDmIvS8WA5UoB1jGsChB9PolgRuIu6UAFS/KMuNginFrnw4Bfrk+58qCcCI
+	 nQqgxD/gl4L6PhLHXaql6AcExvRkF+Meegdx7BS1drCKCwVh4oSR/w4sS+eUCboQXSA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSghAEK9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iNp/JJXG";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D34606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB9A606A334;
 	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSghAEK9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNp/JJXG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797589340;
-	b=C6bZQIsxoMdbVxsgPS/MZ+3Dm3QyDKokOLw7dalJuDbeWB8v/OPcOkEgZPO6FQGcL/U5
-	 ipSWnY+mEAhGXjQtU8Wwi/Upd/54kwEt7kfGASADeWuPIz25eV8RRvR0x/8AAQvvPD6/T
-	 INWiteVrnE8/oiK7SCLBVRMjJwbwUfgzIS1kHiDdJlqmXXoBalqeZtwA4SsigYCboJAOQ
-	 4YhNU1KQY3NA4jw5X1JdEXEzAZ9vNDGCS3wfVum2CS2V+5rV13xzo6ETiHinY5xuDoB85
-	 efjEc6QWlWPMsb88EOVD++5RMtg3iJ4j1yii0bO47b2CA4ttkSGC/qAb2HaHqNwj/bw==
+	b=ZnO2I1fTe1IBwmea3vObG4NxRof+o9mdFyzOlhbynZwHnzpGVXkxARoIRmrl9RN5Xyb1
+	 CquWodnRD9Vz9OsOR7xOqiLTCVMOnO9TwbCNyjjP4tcxUE5hT15M91cWiHNoaxqZYhmIq
+	 QGpZlgQ9xwAEJobTTI1igbr7r/o+hwHZR3a8JdOhjtGFcrBL/7FCsfAkH9U0ZoBF2jf7I
+	 AzWcW6T9pxNL7SD80ojURdYXCspfQs5gLWRfsyNCGBKiJXWrDcOgDabq2VrhJjcugwNN+
+	 afGzPBdgKemlmW7Ok12jpjsL/gGHr57aK7hCernbVH8fkQIIBY5Ffc35l2DVUz5/OLg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797589340;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=IKu7TxCJUeJMHPyqJ+XoWntHs9h/bQ0ito4juQqulFA=;
-	b=jVBJNNQ4l53oJuTA3/MpnaYn54l1tTSRq7rnCruEQepseJuxsEBK99mxtFHkkSoU0Erh
-	 p/yqr06e93L7sh8MvibIPBYwCLb9RHI+vCxD2jMPnThpBsqh3aYYg+BCuYwCoSWwx9iHT
-	 0M/dmvd9zzYOIJVHUyFtTJmP/ga5A2MgdbF0xCzV9XxWfbDNTnpbAUyZA7NkOpYxHdYJ0
-	 ULYLvWLz6PE8W/tjT34pGZHmph55P/Ke7L5phKTYZUTucL7HkrvWU7LImgLYT2qcEhKb4
-	 XEuaQELi+pRAgWSqUcSJIbX2uIRB996tPIYicvtvKHwr6i6QyVY34tCCpA+H23AMlvQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aGJmm2VB7Xtr4pb8ADuhgaFfEtFnEt0uDou770VHtT8=;
+	b=GO20b2Mab3rpfOdv1F5pISa+t+vh9sB66HjAY6WDLkkP28Bwr+w4abwTlqsXR/3IWhWl
+	 vClzX1bx5jCUGVK1fDxcD26x8d7NUpLp6rZkNvH1s6Re/IMWvQadJUojlN2ZcK5HNsSjd
+	 QsLYQbV2HESgR0GqntPbnl27VlgJ3MVWTP1IgV4th52RH8jmp7QWOd2Y109JaTv6AlKKW
+	 qs4j6X3HBuGJeGzchybh7p7X++5m9ZxUlDl6SY0K2ckXGSMKqzzULxKRlRHOGewxFWwSi
+	 T4lN1TUNvo4jNfz2SXtYGLTJ/M9zwWAE2o2SbPRBYExXLZNOeyTaXpSN7kLziyN28Iw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DB0D81F000D9;
-	Fri, 18 Dec 2026 10:22:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 20F631F000DA;
+	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797589340;
-	bh=IKu7TxCJUeJMHPyqJ+XoWntHs9h/bQ0ito4juQqulFA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=kSghAEK9ATWKb/3K7kbVnyUBwLX3AkkhjqpmMARGMY3BWSn3sG2mdvvSrUFQS3D1J
-	 JYD7ExBg4DFZZRQWwaaTydWB5SvdmSeZgQ1w7+R2kgxnSKDEPELLgaQ8YLDKQh+We7
-	 I5T0wBddTbmdRqvnt8pL8AUZ2UgYfIahTX4D5AzCR3ne+Cf/eN8+/VrJEKzXR3eEXI
-	 l511kHwBYl7Rwj60bz9/7/DSii1Rz+5zhE3MAAUDqKk98hFWbAFhm/2cPr6NLNIfs2
-	 Z5F5i0ACwYkq2B5wbUwOlVVVbhuprYqaL8oGgwSdgDLtPuQYsTSd8mHkmV3r3uTedK
-	 gjQs37ILclNgA==
+	bh=aGJmm2VB7Xtr4pb8ADuhgaFfEtFnEt0uDou770VHtT8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=iNp/JJXG8K0dBrlAwTcFNe7wCJrWBh1oYEy4gDgCHST5BwJwfXY+Yo5AryPS7O13m
+	 ASzN7WNi6+/kjsmOoSvR3cchXxJbq7uDCTmkGds7W5SPhke6/64ue8K8H2gq7Q/R7w
+	 clbCX/3b6lc+O63jhwH6WbnflDI039ct4kXXYiEC/NWu05aXgYr1h52TCrawwmbs7k
+	 Ihg400WS7AWRuQ9t+XFMhdFeBGxZkybdpDu5tJpUvAWUVK+Fde6A3tVA0EjK5MSaAq
+	 FkycqyX722MRGV6V9YuUDSM0Nyzb1KOC5kV0NxOaSNys60bbwmssn3Hnb+1b5l1IaC
+	 KejRY13iGI1NA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6C0DC5522F;
+	by lkml.kernel.org (Postfix) with ESMTP id A5A8855238;
 	Fri, 18 Dec 2026 10:22:19 +0000 (UTC)
 From: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>
-Subject: [PATCH v3 0/3] regulator: Add Maxim MAX17135 E-paper PMIC driver
-Date: Fri, 18 Dec 2026 11:22:02 +0100
-Message-Id: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+Date: Fri, 18 Dec 2026 11:22:03 +0100
+Subject: [PATCH v3 1/3] regulator: dt-bindings: Add Maxim MAX17135
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,12 +83,9 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAEoJJWsC/22NzQ6DIBAGX8VwLg2giPbU92h64GdVmioNWGJjf
- PeCvXjoZZNJZr5dUQBvIaBLsSIP0QbrpgTlqUB6kFMP2JrEiBFW03TwKBcqaMkxgVarSnDWNR1
- K+stDZ5d96nb/cXirB+g599kYbJid/+y/Is3en9lIMcEKJNRKEMMFv/ajtM+zdiPKs5Edw/YQs
- hQ2pRamAlIZJY/htm1fb2wZnusAAAA=
-X-Change-ID: 20261202-max17135-0e9cb4752f8f
+Message-Id: <20261218-max17135-v3-1-812e15abee9d@gmail.com>
+References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+In-Reply-To: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
 To: Michiel van Beers <michielvanbeers@gmail.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -100,112 +96,214 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
  Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589338; l=4796;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589338; l=6283;
  i=michielvanbeers@gmail.com; s=20261107; h=from:subject:message-id;
- bh=oLywWkGSU/qF6PnhsxHooGA6nM7zaJn8Hrap3jF37vg=;
- b=FwbFWUwrSE7rJ72+3ryfWBwNkZh0Mm84Y4O020tUFO6uQKKR831EaksfJcdzOhuzlFqD6XspS
- vmZYJNCvTH6D71quRO3hAvYj7JyFAUZuHqby2RgvFij3pQXVCq6lMQg
+ bh=+xBlm3kQB9gOUlT5oBJRBPa/esmeuvXDPU63sQxRy0o=;
+ b=vT3pQq4LJhP5G+WWErnv22zNL0I7nqtwWWW5bF3k0fyp9eoYobUNgDOsdArNbnlbd+TNlaJK1
+ yudnSNveJKsBdo4WyTn/13PC66nDZeOLe9xMuFlbqORGnAYNvbj3CY5
 X-Developer-Key: i=michielvanbeers@gmail.com; a=ed25519;
  pk=C+lOje7u3+2x3o2NLMXrwz2veP2++eXfIi9MtYsUo4k=
 X-Endpoint-Received: by B4 Relay for michielvanbeers@gmail.com/20261107
  with auth_id=1444
 X-Original-From: Michiel van Beers <michielvanbeers@gmail.com>
 Reply-To: michielvanbeers@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds support for the Maxim MAX17135, a power management IC
-for E-paper displays. It provides the source and gate driver rails, a
-VCOM amplifier and a temperature sensor. My use case is the Onyx Boox
-Leaf e-reader (SDM636). The board devicetree is not upstream yet.
+From: Michiel van Beers <michielvanbeers@gmail.com>
 
-The layout follows the TPS65185, FP9931 and SY7636A drivers. Patch 1
-adds the binding, patch 2 the regulator driver and patch 3 the hwmon
-driver, which needs the header that patch 2 adds.
+The MAX17135 is a power management IC for E-paper displays. It provides
+the source and gate driver rails, a VCOM amplifier with a non-volatile
+preset and a temperature sensor.
 
-The chip keeps VCOM and the sequencing delays in a non-volatile memory
-that survives only a few writes. The driver never writes it; both are
-only set through the volatile registers.
+Describe the whole chip, including the pins and settings that a first
+driver does not use yet.
 
-Testing:
-- Onyx Boox Leaf, 7.2.y kernel (sdm660-mainline) with this series and
-  two local patches: devm_kzalloc() instead of devm_kzalloc_obj(), which
-  7.2 lacks, and a board specific supply and preset check. 14 display
-  updates, one of them after a suspend to idle and resume, all drew
-  correctly. The die temperature reads 22.5 to 25.5 degrees C.
-  With the v2 change: two more display updates, one of them after a
-  suspend to idle and resume, drew correctly, and VCOM kept its value.
-  With the v3 changes: 13 more display updates, one of them after a
-  suspend to idle and resume, drew correctly, and the registers read
-  the same as with v2.
-- dt_binding_check, arm64 build with W=1 and sparse, x86_64 build with
-  W=1 and CONFIG_OF disabled, htmldocs: no warnings.
-
-Not tested, as this board does not use them: switching with the EN and
-CEN GPIOs, an active-low power good GPIO, and setting VCOM and the
-delays from the devicetree. The board keeps the chip powered in suspend,
-so restoring the registers after a power loss is not tested either, nor
-is hibernation. The power good timeout and fault paths did not trigger.
-
-AI disclosure: I prepared this series with Claude Code (Anthropic,
-Claude Fable 5.2). It drafted the binding, the drivers and the commit
-messages from the datasheet and my requirements. The builds and tests
-above were run under my supervision; I checked the display in the
-hardware tests, reviewed every line, and take responsibility for the
-patches.
-
+Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
 ---
-Changes in v3:
-- Patch 1: separate vin-supply (IN) and vinn-supply (INN), and require
-  vdd-supply. Dropped Rob's Reviewed-by because of this change.
-- Patch 1: describe each sequencing delay.
-- Patch 2: leave EN and CEN as found at probe, and no longer switch the
-  rails off on unbind and at shutdown.
-- Patch 2: add a register cache. On resume, restore the registers and
-  the enables if the chip lost power, also after hibernation.
-- Patch 2: drop the VCOM calibration check; warn at probe instead.
-- Patch 2: do not report a power good timeout when the interrupt is
-  late, and follow the polarity of the power good GPIO.
-- Patch 2: switching off clears both the GPIO and the register bit.
-- Patch 2: clear the shutdown bit at probe.
-- Patch 2: only use single register transfers.
-- Patch 2: depend on GPIOLIB || COMPILE_TEST.
-- Patch 2: C++ style header comment.
-- Link to v2: https://patch.msgid.link/20261209-max17135-v2-0-83c7d4e04dba@gmail.com
+ .../bindings/regulator/maxim,max17135.yaml         | 173 +++++++++++++++++++++
+ 1 file changed, 173 insertions(+)
 
-Changes in v2:
-- Patch 2: a voltage that the regulator core applies at registration no
-  longer counts as a chosen VCOM. The core does this when the chip's
-  value is outside a devicetree range. Whether the chip is calibrated is
-  now read once, before the regulator is registered. Reported by
-  sashiko-bot.
-- Patch 2: always restore DVR on resume.
-- Patch 1: collected Reviewed-by from Rob Herring.
-- Patch 3: collected Acked-by from Guenter Roeck.
-- Link to v1: https://patch.msgid.link/20261202-max17135-v1-0-beae6b70d575@gmail.com
+diff --git a/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml b/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
+new file mode 100644
+index 000000000000..b6f29ea77b01
+--- /dev/null
++++ b/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
+@@ -0,0 +1,173 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/regulator/maxim,max17135.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Maxim MAX17135 Power Management IC for E-Paper Displays
++
++maintainers:
++  - Michiel van Beers <michielvanbeers@gmail.com>
++
++description: |
++  The MAX17135 powers an electrophoretic (E-paper) display. It provides the
++  source driver rails POS and NEG (+15 V and -15 V), the gate driver rails
++  GVDD and GVEE, a VCOM amplifier with a non-volatile preset, and a
++  temperature sensor with an internal and an external diode channel.
++
++  POS, NEG, GVDD and GVEE are sequenced together and are described as one
++  regulator, vposneg. VCOM is a second regulator supplied by the first.
++
++  Datasheet:
++  https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
++
++properties:
++  compatible:
++    const: maxim,max17135
++
++  reg:
++    maxItems: 1
++
++  enable-gpios:
++    description:
++      EN pin. Starts the power-up sequence of the display rails. If absent,
++      the rails are switched through the Enable register and the pin must be
++      low or unconnected.
++    maxItems: 1
++
++  vcom-ctrl-gpios:
++    description:
++      CEN pin. Enables the VCOM output. If absent, VCOM is switched through
++      the Enable register and the pin must be low or unconnected.
++    maxItems: 1
++
++  pwr-good-gpios:
++    description:
++      POK pin. High when all display rails are in regulation.
++    maxItems: 1
++
++  interrupts:
++    description:
++      FLT pin. Open drain, low while a fault is latched.
++    maxItems: 1
++
++  vin-supply:
++    description:
++      Supply of the IN pin, the power input of the chip (2.7 V to 5.5 V).
++
++  vinn-supply:
++    description:
++      Supply of the INN pin, the power input of the inverting converter
++      (2.7 V to 5.5 V).
++
++  vdd-supply:
++    description:
++      Supply of the VDD pin, the logic and I2C supply (1.6 V to 5.5 V).
++
++  maxim,power-up-delays-ms:
++    description:
++      Delays of the power-up sequence. Each one runs from the moment the
++      internal converters have started. If absent, the values preset in the
++      non-volatile memory are used.
++    items:
++      - description: t1, the delay before GVEE starts
++        maximum: 255
++      - description: t2, the delay before NEG starts
++        maximum: 255
++      - description: t3, the delay before POS starts
++        maximum: 255
++      - description: t4, the delay before GVDD starts
++        maximum: 255
++
++  maxim,power-down-delays-ms:
++    description:
++      Delays of the power-down sequence. Each one runs from the moment the
++      rails are switched off. If absent, the values preset in the
++      non-volatile memory are used.
++    items:
++      - description: t5, the delay before GVDD is discharged
++        maximum: 255
++      - description: t6, the delay before POS is discharged
++        maximum: 255
++      - description: t7, the delay before NEG is discharged
++        maximum: 255
++      - description: t8, the delay before GVEE is discharged
++        maximum: 255
++
++  regulators:
++    type: object
++    additionalProperties: false
++
++    properties:
++      vposneg:
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          The display rails POS, NEG, GVDD and GVEE.
++
++      vcom:
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          The VCOM output. The voltage is negative; it is given as a
++          positive magnitude from 500000 to 3050000 microvolts. If no
++          voltage is given, the value preset in the non-volatile memory is
++          used.
++
++        properties:
++          vposneg-supply:
++            description:
++              The vposneg regulator of this chip.
++
++        required:
++          - vposneg-supply
++
++required:
++  - compatible
++  - reg
++  - pwr-good-gpios
++  - vin-supply
++  - vinn-supply
++  - vdd-supply
++  - regulators
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pmic@48 {
++            compatible = "maxim,max17135";
++            reg = <0x48>;
++            pwr-good-gpios = <&gpio2 7 GPIO_ACTIVE_HIGH>;
++            enable-gpios = <&gpio2 8 GPIO_ACTIVE_HIGH>;
++            vcom-ctrl-gpios = <&gpio2 9 GPIO_ACTIVE_HIGH>;
++            interrupts-extended = <&gpio2 0 IRQ_TYPE_LEVEL_LOW>;
++            vin-supply = <&reg_epd_3v3>;
++            vinn-supply = <&reg_epd_3v3>;
++            vdd-supply = <&reg_1v8>;
++            maxim,power-up-delays-ms = <30 60 90 120>;
++            maxim,power-down-delays-ms = <30 60 90 120>;
++
++            regulators {
++                epd_vposneg: vposneg {
++                    regulator-name = "epd-vposneg";
++                };
++
++                vcom {
++                    regulator-name = "epd-vcom";
++                    regulator-min-microvolt = <1250000>;
++                    regulator-max-microvolt = <1250000>;
++                    vposneg-supply = <&epd_vposneg>;
++                };
++            };
++        };
++    };
 
----
-Michiel van Beers (3):
-      regulator: dt-bindings: Add Maxim MAX17135
-      regulator: Add Maxim MAX17135 driver
-      hwmon: Add Maxim MAX17135 temperature sensor driver
-
- .../bindings/regulator/maxim,max17135.yaml         | 173 +++++
- Documentation/hwmon/index.rst                      |   1 +
- Documentation/hwmon/max17135.rst                   |  37 ++
- MAINTAINERS                                        |  10 +
- drivers/hwmon/Kconfig                              |  11 +
- drivers/hwmon/Makefile                             |   1 +
- drivers/hwmon/max17135-hwmon.c                     | 135 ++++
- drivers/regulator/Kconfig                          |  15 +
- drivers/regulator/Makefile                         |   1 +
- drivers/regulator/max17135.c                       | 714 +++++++++++++++++++++
- include/linux/regulator/max17135.h                 |  18 +
- 11 files changed, 1116 insertions(+)
----
-base-commit: b19c571ddc0aa041ffc10e6f655e12c82fe3aff3
-change-id: 20261202-max17135-0e9cb4752f8f
-
-Best regards,
---  
-Michiel van Beers <michielvanbeers@gmail.com>
+-- 
+2.43.0
 
 
