@@ -1,89 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.93.131.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593639;
-	b=3wfgWQis12ZlZsmG4wsUfV2P6dXS1p3Ty/TeJ9TSGwIM4o6KU9SFAkmiytn3yOMZqHEw
-	 8WPhYmjOzXIsnqmfgys+q6bkt1TqIzd9rCqFynfgpTL3c66588nMjDlDGh/f6MDSUHxbg
-	 ute7nI0g54qVJ0KD0ZWIyeIdiY50oYFME/YT+ufKnAmdjXUz9/LCgKTTH0Le+aF5u7UAV
-	 xGDoi6rVbyZYh9s77VQqwYwHItek0FteCMHneRWXrMn+qMyv4aG63p7w8oj8I4hRw5UVk
-	 vDaJ1Tqv71w7XHRnLemaJY/D2ZYygP/H3oId0heTWMorKBKk9sWmIVNYgttkXwl1ktg==
+	t=1797593932;
+	b=GBFUJ639BxsuSsF1TtrPYJbmltQW8Qzd+971UjirvnvbaHUwi12wY7S4N3LhH8DOkVkZ
+	 D0Cchor9bE2H50B+leJg9P1asFYcTm/SVZLmzhNqtcIuKW4lpZsL5Xrl4iIlu9NJGdBoQ
+	 ubTTTPv8BwHDNInl3K0i+2PQUuSlxeuUpaOSNnOJvxEFg6zGrUj8rrX9yrxZ4+e3HWSYQ
+	 ac2RKqpx1FlC17ulB7Yl3reiNfjA+OyXejHk59OkUnKX0TUlHtjPoZkwEED1wMX5w1Smr
+	 lAaWyxWCcxXXhmPASV5AbtX80Q/5Nm/CjAi3KZSxiXpkyJVMfEt9bu8016PrS3/xMsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593639;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=DeCOBZjjMOPPkZVYhhKSTFqdbMrjrCuRFEvpOf/eJkI=;
-	b=Wh3BD9wUlgKm5i4eJj5hTKiL9AM4qLqKLfC91S/tSrNvgCG9CqBMcCYkwx6SDeEQdZMk
-	 gAULpyAE2q6KIAoHiuSfUQICMy/4j3vpH969bGlnqFt+n/LQ7CI2X9d1OgopUBsuw3NIv
-	 reG5JYFUbB5lFS4RnRnwqrnOy2KxVkps4Ql51yW7kBP+FYezuMjCcnHqUlClbEqEbYG0g
-	 f6oxrZ8wj0y0sIXsYa+giuWTvj2PpReZTMFVqrDvxNVILDk5TkzQPLncSRAwn9ubcaITR
-	 XugZXL3z1WAbyvHVRrxFL5NrPbOJ4PzoD2k1LUHmLeCI0HHXRofr3QzLKT//Pt7iISg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593932;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=OXbBNqr3MjcooBB+f9ldGv14kmtATkxU0a1S4jXbvqs=;
+	b=2nKiHbBtVyZIKyJL09a/WjS5XoSzdGbfyow9EuTHYZsJ54tOT8FwUFY8/vq0NJyBmj0o
+	 PrFv5yjE4mxkX+ynHzZ/TkGo4EgbkX5QZfWMbNrsgpp+HQQgwpXP0fzekYi9d+Zeg2uQ3
+	 Mfr8wG70IoB3O+q/FazQxcZ0LRNffeIsusswAHdcC/d5jEqq0XLqmdP30iBpl3K+ZKLBG
+	 6ApH+bagWYpLgDhKEfOCEjzF7wPFYFb65jYP8twe++Mf76vvu3qt2k/7T6XiDCiupVNAT
+	 7nKJ56bJvw+o1gec0CYcMpbYqfdBD2hIk5iov4KUDhVoEcCmsEBjbagim0Egth6bGSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=earth.li;
-	spf=pass smtp.mailfrom=earth.li;
-	dkim=pass header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=XK3W98Ob;
-	arc=none smtp.remote-ip=93.93.131.124
-Received: from the.earth.li (the.earth.li [93.93.131.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAKfgPfe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92379606A32D;
-	Fri, 18 Dec 2026 11:33:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92379606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=earth.li
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=earth.li
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E9D606A32D;
+	Fri, 18 Dec 2026 11:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=XK3W98Ob
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=earth.li;
-	s=the; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:
-	Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=DeCOBZjjMOPPkZVYhhKSTFqdbMrjrCuRFEvpOf/eJkI=; b=XK3W98ObtUqzsjBmue2V064x0o
-	/oWaA/mkpZXi0jSXUmbqCv/favdZnTdp1YBjzSDUqquKaaEa9fKneL/OFVBdRyxWTHMmOqZN48uay
-	vsiF2ajDFpq1QLjXTvoSqtkmLcVmdWaD4cV79Q4NDba/Io2QGrmojzYOawtzzKyf+J3lg0o5y60D5
-	sM4dI0EsPAXjYUUgUxvc4Z7D5MuU0luuriWB4Q9qLb8BZIaFpZrhM6Xr68pFpsYke0p5vwxEl4TMy
-	hAfrgj2pn8Tgkt4QEXejITMlx1D1xhBhTvwn1dqkuj3hXnZnQF4o+LxU9fwfSWxxG2uUC8baUlPdi
-	KpCNL85w==;
-Received: from noodles by the.earth.li with local (Exim 4.98.2)
-	(envelope-from <noodles@earth.li>)
-	id 1xeWDP-0000000CO5u-01st;
-	Fri, 18 Dec 2026 11:33:35 +0000
-Date: Fri, 18 Dec 2026 11:33:34 +0000
-From: Jonathan McDowell <noodles@earth.li>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v5 01/38] KEYS: trusted: Validate public_len before
- reading key attributes
-Message-ID: <ayUaDmI4FQd0nw1a@earth.li>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-2-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAKfgPfe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8101F000D9;
+	Fri, 18 Dec 2026 11:38:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797593932;
+	bh=OXbBNqr3MjcooBB+f9ldGv14kmtATkxU0a1S4jXbvqs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kAKfgPfenrpW5+NPKPItuNffqCsgXefTaup92+ikjkRmRWFLaDvYkbhM7QYLbITr9
+	 1GJH8LEdZ3x68W5JMl0RfnX8oVQICdSU5601+Z/eK7QzQfW5sMHVhxD6q6oPpiCmkI
+	 RqucMkjMYpANt14i1CL/l7dWnAGWmv35UDPIn2u9WfdVGSRDZndHyOSTAn/411QrbP
+	 1v8ivvGVaikFajnqhwYHgIPdXpRVqe/f0gBZlFMskCwDLAw/dH1KAFkIBQyBQTTTVI
+	 rX7htyqCgY/rkzlshLGgblW3j0apNOqoCEE2unMvrrNdAyZntaiSbKCbFyNSGhgxwE
+	 Qe1zvQX+F+5sw==
+Subject: Re: [PATCH net-next v14 02/15] Documentation: networking: Add
+ timestamp related APIs to OA TC6 framework
+From: netdev-bot+sashiko@kernel.org
+To: Selvamani.Rajagopal@onsemi.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ parthiban.veerasooran@microchip.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, richardcochran@gmail.com,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ edumazet@kernel.org, piergiorgio.beruto@gmail.com, willemb@google.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ jerry.ray@microchip.com, ciprian.regus@analog.com
+Date: Fri, 18 Dec 2026 11:38:49 +0000
+Message-ID: <179759392999.3147.17284785564974662200@kernel.org>
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-2-75475944266b@onsemi.com>
+References: <20261214-s2500-mac-phy-support-v14-2-75475944266b@onsemi.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,46 +69,86 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-2-jarkko@kernel.org>
 
-On Fri, Dec 18, 2026 at 01:50:29AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> The objectAttributes field occupies bytes 4 through 7 of TPMT_PUBLIC.
-> Reject shorter public areas before tpm2_load_cmd() reads the field.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: e5fb5d2c5a03 ("security: keys: trusted: Make sealed key properly interoperable")
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
+Low priority / nit picks for your consideration:
 
-> ---
->  security/keys/trusted-keys/trusted_tpm2.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-> index 30188a0ec676..621f8ffba17e 100644
-> --- a/security/keys/trusted-keys/trusted_tpm2.c
-> +++ b/security/keys/trusted-keys/trusted_tpm2.c
-> @@ -425,6 +425,9 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
->  	if (private_len + 2 + public_len + 2 > blob_len)
->  		return -E2BIG;
+- [Low] At this commit, Documentation/networking/oa-tc6-framework.rst
+  documents six OA TC6 exports that do not yet exist:…
+
+--
+
+Documentation: networking: Add timestamp related APIs to OA TC6 framework
+
+This commit documents new OA TC6 framework APIs for the hardware
+timestamp feature from the OPEN Alliance 10BASE-T1x MAC-PHY serial
+interface specification. It also documents the existing
+oa_tc6_read_register_mms() and oa_tc6_write_register_mms() helpers.
+
+> diff --git a/Documentation/networking/oa-tc6-framework.rst b/Documentation/networking/oa-tc6-framework.rst
+> index 2545ef694016f..12d87cfc285bd 100644
+> --- a/Documentation/networking/oa-tc6-framework.rst
+> +++ b/Documentation/networking/oa-tc6-framework.rst
+> @@ -153,6 +153,13 @@ OPEN Alliance TC6 Framework
+>  - Forwards the received Ethernet frame from 10Base-T1x MAC-PHY to n/w
+>    subsystem.
 >  
-> +	if (public_len < 8)
-> +		return -EINVAL;
+> +- If supported and enabled, timestamps are stored in the skb. Transmit
+> +  timestamps are requested via the TSC header field and read from
+> +  timestamp capture register A, B or C. If the next capture register is busy,
+> +  the frame is transmitted without requesting a timestamp and the TX
+> +  timestamp error counter is incremented. Receive timestamps are
+> +  prepended to the frame when the RTSA footer bit is set.
 > +
->  	pub = blob + 2 + private_len + 2;
->  	/* key attributes are always at offset 4 */
->  	attrs = get_unaligned_be32(pub + 4);
-> -- 
-> 2.47.3
-> 
-> 
 
-J.
+[ ... ]
+
+> @@ -496,3 +503,74 @@ the MAC-PHY.
+>  Zero align receive frame feature can be enabled to align all receive ethernet
+>  frames data to start at the beginning of any receive data chunk payload with a
+>  start word offset (SWO) of zero.
+> +
+> +.. c:function:: int oa_tc6_ptp_register(struct oa_tc6 *tc6, \
+> +                                        struct ptp_clock_info *info)
+
+[Severity: Low]
+This isn't a bug, but should this patch come after the implementation in
+the series rather than before it?
+
+At this commit, none of these documented functions exist yet:
+
+  oa_tc6_ptp_register()
+  oa_tc6_ptp_unregister()
+  oa_tc6_get_ts_info()
+  oa_tc6_hwtstamp_get()
+  oa_tc6_get_ts_stats()
+  oa_tc6_hwtstamp_set()
+
+include/linux/oa_tc6.h has no prototypes for them, and oa_tc6.c has no
+TX/RX timestamp path. That path would be the TSC header request, capture
+registers A/B/C, RTSA footer handling and the TX timestamp error counter
+described in the hunk above.
+
+They are added later in the series by "net: ethernet: oa_tc6: Support
+for hardware timestamp", and the final code matches what is documented
+here. For example, oa_tc6_hwtstamp_set() returns -EOPNOTSUPP when there
+is no PTP clock and -EIO when the interface is down.
+
+The documentation build doesn't need the symbols to exist, so nothing
+breaks. The docs and the code are only out of sync between this patch
+and the one that adds the implementation.
+
+Would it make sense to move this patch after the implementation patch,
+or to fold it into that patch?
+
+> +
+> +Registers the PTP hardware clock (PHC) with the kernel. Returns 0 immediately
+> +when the MAC-PHY does not support hardware timestamp. Otherwise it sets the
+
+[ ... ]
 
 -- 
-Just because I'm paranoid doesn't mean they're *not* out to get me.
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-s2500-mac-phy-support-v14-0-75475944266b%40onsemi.com
