@@ -1,58 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797553670;
-	b=PMgDl3qgAJ9f9ktm1rwxm3c4sSnpxN1nZjyiDNKqhEhFDtAtn+MsVGzESFr0DknDJKV0
-	 Aekk8yJlnjwtAKh0IgrSsFTDXtU7Dq9elAkCRfA1Mi/NZnOAyz+zWtJhOTKdmjG20xSfV
-	 vKPX5PgbRXhVO7ykuILRDJMWO4l7bR2Qv6WCmb/MLqfcQl2s4J8u6hSD1PU7jMm0g1a/0
-	 QU82lEmWxn0WxNwC6waFNbK4zTlD980eIAkMczALanmrVTimqv4umWi415qV+AtfriLDm
-	 yp3JarNO8wfH7F5KUZQjcECcus43FbLjklsSQR6XXcJQjydpCVwDNDaoOjrjBaLxaPA==
+	t=1797555462;
+	b=dMG3Q5y4O5bel1wnz3D4wxMZmZiDE649DbKCgA6ReIACEy7z9SsEqtwbZL/lH6NS/0D6
+	 84r042sFbCpFFgdiB/wEUYImx0kG+O4S0RwP6s0C3pxMM3ss36vTJLny9nTNA78YfyID8
+	 iODQVOEQx7ptYpCeLTzN/zBUTID7VSmEAt74dC8qbBjBJF0FQQOMDO/wvWrcXUg52e5/n
+	 DqxYimv3Ad5FzZqlstyR5B1l5TbZHVRo6WywJYXCY6ekZRToYloro83YrN7gvL3p3TfNZ
+	 kVtHz12BwBGoY037orWFkoQkHU3ZbJ10sjfpqtXcVd/Azb/IG4eUdZXi8f3ytLjUukA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797553670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555462;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TLTv0d8gTf6kclub4Rzq8XZIywLH2WBBpTSaMWJ/sp8=;
-	b=JcL8LNppzbfTEIDJhQ7JaGxyJB6oA6IWyfsTQcoLmJ+jOZAlc3j7xmjACoahcB/q2PvB
-	 Fb2LbkxDsnlCEXSlWp2GicP0HTG8C7sIdqwauqN/EnUe2oktsWMs91aW0m+u+JXuDIUgk
-	 XfEhkqu+ep3fgx9dNmQm4NhPEM6k+5YEb1TtVXlghsSXWHarVR4gsqn5Wudz+4nG8vpoI
-	 2WC3DIj5zxwJThANeZEyIiqWxPKfigsQMjy6WesMmsabWEOXMMHCo4ymPxTqBRT0g7SgZ
-	 tQ2zYeri1aGCN0sVsV8yHJovS3gma+daKFrXyUjFP5nD5a4e9eOVLweviQMjsqAQEcQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RBg/jD5MZCW6odOAz+fxM1mkHgfdqxsWpwtNjIGto50=;
+	b=GJsv0MrCQjOLC0H5xmrOioMysTGyVrDLDdJKU/Yx7hxumXYwbVoxFl0fMrAK/jmDKuFb
+	 jWfi3TK30U/l3sEwjhRIBIPyrsk1QN9QlqhNWC1EU2wXOzqN+bGfcwcvcV37uV2CTTSnB
+	 VLuG0nRH1UUoCQnGs/c4zyPShqUeu92vgbh3aLjjDAWOcCvBXyXwbgWjkPRwFkAll4t/0
+	 Aze4OMxPaMbZiZl08UHoxgMfi/eEr3iZtrZV0Qmmsxc+dbL1iseY95rPoMs+x8gbsxZ8D
+	 rFj1xcElgmlNAyi8t0Xm/cd16DuEzvPwVVCz96jL0LsBu3nz+Mjr0cle558yLiebqkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/I9oM82";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMj8Of1y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AA4606A323;
-	Fri, 18 Dec 2026 00:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7BB7B606A31D;
+	Fri, 18 Dec 2026 00:57:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/I9oM82
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A3571F00ACA;
-	Fri, 18 Dec 2026 00:27:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMj8Of1y
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 83BA01F000D9;
+	Fri, 18 Dec 2026 00:57:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797553670;
-	bh=TLTv0d8gTf6kclub4Rzq8XZIywLH2WBBpTSaMWJ/sp8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Q/I9oM82Cfpix6LHGV7uZ1g2mzUGdHBW/FzB3gAKbdrtfEJlYstWIIr2unqGAoFiN
-	 EPpsSG9iKwfeKnupigpq9eYhkDKjQGhlLAbX1kJak5E43PQUZmXDGuOb1A2FdXnAJp
-	 7emthHwfiGvOLOTFtvQ0TIpcZg6jP8vfvPKbPm8elOzMhszjkYyz8q+wQRUjS8b1BT
-	 tzrunGRIdD+RijQ7aswMn2AguPrdvcFbiZJlUW6gwbbvP/qR5BQaGrYYvm+ioMRXqJ
-	 4nw+rG6lbUhnm52g351KuZnA7JnPlS1IEtidVsmrMROBbET60zbuFxYzqq2k/rRDKm
-	 n//Md2Awv5F8w==
-Date: Thu, 17 Dec 2026 16:27:49 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: <dri-devel@lists.freedesktop.org>, <netdev@vger.kernel.org>,
- <intel-xe@lists.freedesktop.org>, <linux-doc@vger.kernel.org>, "Donald
- Hunter" <donald.hunter@gmail.com>, "Riana Tauro" <riana.tauro@intel.com>,
- Simona Vetter <simona@ffwll.ch>, Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?=
- <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH 1/3] tools: ynl: apply display-hint to uint and sint
-Message-ID: <20261217162749.3aaa221b@kernel.org>
-In-Reply-To: <20261211195431.3860301-6-rodrigo.vivi@intel.com>
-References: <20261211195431.3860301-5-rodrigo.vivi@intel.com>
-	<20261211195431.3860301-6-rodrigo.vivi@intel.com>
+	s=k20260515; t=1797555462;
+	bh=RBg/jD5MZCW6odOAz+fxM1mkHgfdqxsWpwtNjIGto50=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PMj8Of1yxrcWmDM6MEncXw0MkAf9xLyuEl2TonhCjp/styQXfPNJbF/lPNDBaU6BR
+	 WdggFpovrYThtkYDkRirMflDCTMV/C0DgdTMPfr2/pTtPYlhxmje7LwqdJy/asVKys
+	 w5NN02ZVyju01lPrUYEGJGRE9jK45YKYx+NBdtIIC7xVbs3LS+qhYf6HU6B49i55et
+	 VD5APTzNeh7aaLbfDch7Aw0E1PKDUjdjSlhl/hMvfziK2Tl4TIWffMctA0gSv6Zsa9
+	 lau9n/TgYxe1v2VErF66zWCxilvxRmO4CAJ+5oI0Uy0Qz24AMeR8jYD5e8rAE3OJ6+
+	 E0yh/aBjMyX3g==
+Date: Fri, 18 Dec 2026 02:57:38 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <aySFAiD6byH5-1Zs@kernel.org>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -62,24 +78,16 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217235106.2732079-1-jarkko@kernel.org>
 
-On Fri, 11 Dec 2026 14:54:33 -0500 Rodrigo Vivi wrote:
-> The display-hint of an attribute is applied to the fixed width scalars
-> when decoding, but not to the variable width uint and sint ones, which
-> are still printed as plain integers. Encoding already accepts the
-> formatted string for them.
-> 
-> Apply the display-hint to uint and sint too, so for instance an address
-> with display-hint: hex is shown in hex.
-> 
-> Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> ---
->  tools/net/ynl/pyynl/lib/ynl.py | 2 ++
+On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
+> ...
 
-patches to YNL itself need to go via networking trees, please
+Mind the few minor Sashiko issues, I think this is the first version I
+can fully stand behind.
 
-Could you split this out and post separately to netdev?
-The series doesn't apply for us as is due to conflicts on the DRM
-side so our CI couldn't gobble patch 1 up.
+And it also pushes forward lockdown-hibernate progress.
+
+Br, Jarkko
