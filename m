@@ -1,82 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797556952;
-	b=d1D6ig9TfoXMhM9Nj7IasHX0ZUj9AKmRiNr+wJgAQRhQ1JKBt+4nL9jEubJIW2jA+HiM
-	 WTocw7S/cDAHRNuv8yJpPRlpM50jmsmen+h3SHRv/jh7OJi9mVBcXppcxp6I6LFyBe9QC
-	 R+nyTag0tooDjV34igw0mM7ATPih6jPby28XetFZI0bYFajfvk+pmjMj0h3IGr163GZNv
-	 6+V5tVncu4mBYqanuSF1JmcFjWPD52j94o+f4iomS0sCtED5NH2tvIhHxTpmQifROet1j
-	 BFFYxui7lqzPvM3OYktjcz82osdiwxS1yN4Hpu4bbHYM4rGYI5Q+SzrTxb/LDX1Xtfg==
+	t=1797560191;
+	b=oU+2769lXJ9BovmUjyr+7GG6m90C4biuvzG+lokrOCK1SMfFUopt1yD5+G2NBz5d6mva
+	 VNArBGGhP4jmnO1dsJu6YOyCHTDJBMU0chHdOfSLYKAYX4T8ucQlmaVIg+5EX9vGslndM
+	 w2xDJWAmvkt8EPAZHojBI1wWkYTDqMl1LkagkD3W+sjT4tAqm6sR6JqYS048M9ukh1YWU
+	 rVNj68pTek9GjPZ/S7vHDp1hY75qssn2BxJCsG2iPYgfPdzFR3q/h696CB19pmnj83Q2t
+	 JMtJ5lum4FKO0mY6y7R7MPdo73PWTLIuRfWLegLOMFiBRia0ykBylFu8Eu3AM2Y/bZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797556952;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=wl4/cVoEwT2j4cDxdrJk18IOuWdhQlyStDjOEtFOE6Y=;
-	b=Nu7IWYkyvv470OX99OQKdyaN+f/wZ3oiwX7ZV69lwcS7MrbCmWVMy7nhw26HJ3Zf30H2
-	 MLakFqPEOujHu54dF0cjuQkTJ2Tb6IiC40iHjbEgztgeMksBVIgcnzhNR1Gy2IX1NCUde
-	 sai7MHP0dX5sTMeC6LjcL2+41zr4cY1DwxyxHUu8onpek+T23Pwo1Ugv3+nj4Oh9WijHt
-	 QJos9SpUXJs28/aQMYtPIe+VqbVS8aSITcJaH2UZO7YuWaJCetJQaMDEeWWkD4ztrEnhv
-	 1ylWwFtxbDs07RbWGJuiibmIlPwyiuPE8I5evLUd3jQhG/j+pHUg7T84FGGrOYXeozA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560191;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=N/vgiNrQbXqeNRX8nRBNIAdixeCRkBaZuMl233bg1nA=;
+	b=KXzczH1HhnFIS0KdoKzJC25z3fV9Em6g9aYXVUzCDREb9eaijf+S0Lk4JIHw5PA7XgSJ
+	 he5k/xh1McnAi5MHpvJxOBW9G6sCdnY+d9sn5dNItzZdyaSTj1t+9Win7b0OwCspKYXbu
+	 mc7M97dw6N9y+KONhQ3utYGgv+HFT3dXeihpNnbfnLz2uFMXKZ5PvScl0orF64hhz48zv
+	 SGVcnxTDydbrSYXzBtqI0mFw1RNzLcTEHPUIsVuOCxJsyraKayKOTjZn9wQMrhXqq8X5R
+	 Udhk5Fb8OiaygX5CIBIotHCqL0axD0jeXn0CdfN+gV9VeWw5CI6YJlQjzByttfDMheQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="bu/FcUSN";
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EXvMm9D4;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50521606A31D
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 01:22:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50521606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A65D606A32E;
+	Fri, 18 Dec 2026 02:16:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A65D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bu/FcUSN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797556952; x=1829092952;
-  h=date:from:to:cc:subject:message-id;
-  bh=mw3tY1bsRXebYD63xCsr8KHZ16Gsw//QGxAN6V1ukBI=;
-  b=bu/FcUSNC2UFjwGzBhShnnuVFY3OrjPK0VDaIC0g324c4+1E2Y+ZtTXl
-   Or937+tfl7jUonrZLoVXj+eJcBgxqmB2DNiApL9CYQLkIot8w3/7FludH
-   wTZDyZBeP/6P+eY0wAhMVsDQA3Ah36pOLW+Sy2YDZe9rs+1PWR5FTjT+n
-   aq1cJcUk9LbsbMkQQ+iICUQQvFIPhl46Am1R4WXA8slZ1qYTqqvFrgh5r
-   a8Osp5HSYVF9C576K69S8lmET/0AJjVXZb/gOvWi3QNqqRodgbwwpa4FA
-   2GBk27tAxQW1Y5vyMksxlJvAv8JytmWgc68NmJUeThGqBp7u2Uie7qWZ9
-   Q==;
-X-CSE-ConnectionGUID: OeCIcvyVQDqtf2d0lwIL2w==
-X-CSE-MsgGUID: gCKeiB0jTVinHS41+NlCeg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="825620"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="825620"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:22:32 -0800
-X-CSE-ConnectionGUID: 2dRbJwEOQXa6odHPlOnMdw==
-X-CSE-MsgGUID: 892y4m2WRdao90WXPD7+Jg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17945052"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 17 Dec 2026 17:22:29 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeMfz-000000004Nl-0I5u;
-	Fri, 18 Dec 2026 01:22:27 +0000
-Date: Fri, 18 Dec 2026 02:22:22 +0100
-From: kernel test robot <lkp@intel.com>
-To: Mukul Joshi <mukul.joshi@amd.com>
-Cc: oe-kbuild-all@lists.linux.dev,
- Alex Deucher <alexander.deucher@amd.com>,
- Kent Russell <kent.russell@amd.com>,
- Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
- linux-doc@vger.kernel.org
-Subject: [linux-next:master 21079/22923] htmldocs:
- Documentation/gpu/amdgpu/module-parameters:7:
- ./drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:799: WARNING: Block quote ends
- without a blank line; unexpected unindent. [docutils]
-Message-ID: <20261218021536.WXhsLkuO-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EXvMm9D4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=N/vgiNrQbXqeNRX8nRBNIAdixeCRkBaZuMl233bg1nA=;
+	b=EXvMm9D4Kb8OWp3hgy4mF7SVjrvORqLpagsUrtERmaqiykKlPU/9DAi+Soj7CO
+	jIfHAQvdt/Si79tyKHf6B0LqejBlK4Jqinvtxm7DG2/irP1nbLjmRelk3k47jLGt
+	VRzIZGYKWWt3pr1G26eB0v3odg6Y0sEvkzv919qpOZB8I=
+Message-ID: <5ac0c3a9-096d-436c-8655-5dd918c681b9@163.com>
+Date: Fri, 18 Dec 2026 10:15:29 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -85,34 +50,114 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] docs: kgdb: Recommend a dedicated port with nokgdbroundup
+To: Doug Anderson <dianders@chromium.org>
+Cc: jason.wessel@windriver.com, danielt@kernel.org, corbet@lwn.net,
+ gregkh@linuxfoundation.org, jirislaby@kernel.org, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, kgdb-bugreport@lists.sourceforge.net,
+ linux-serial@vger.kernel.org, linux-doc@vger.kernel.org,
+ workflows@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Xionggui Chen <chenxionggui@lanxincomputing.com>
+References: <20261217073956.16265-1-evers_chen@163.com>
+ <CAD=FV=VYOd-ZGCP-soyqTACoBe3cSiaxK8LV3NF6UZdzbx-Z7g@mail.gmail.com>
+Content-Language: en-US
+From: Xionggui Chen <evers_chen@163.com>
+In-Reply-To: <CAD=FV=VYOd-ZGCP-soyqTACoBe3cSiaxK8LV3NF6UZdzbx-Z7g@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3399BlyRrF0JKPw--.2604S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWF13GFyxXw4kJF17Jw1xuFg_yoW5KFWfpa
+	yDKw1fKFZ3J3W3G3s7A3WxJrySvrZ5Ka17Kw1DJryDGFn0yrna9r4ft34Y9a48WrW09ay0
+	qFWqvFyY9F42yrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UIZXrUUUUU=
+X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7APZ42skl0PowAAA3m
 
-Hi Mukul,
+Hi Doug,
 
-First bad commit (maybe != root cause):
+Thanks for the feedback.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-head:   4ec6bc80cce1534fe02ad10f031a47952b7affa7
-commit: 61b43cf7076234a488409506a6e75e7437dedcd1 [21079/22923] drm/amdgpu: make halt_if_hws_hang a bitmask of halt points
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218021536.WXhsLkuO-lkp@intel.com/reproduce)
+I agree that documenting nokgdbroundup alongside the regular kgdboc
+configuration could give the impression that it is a supported mode
+of operation.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218021536.WXhsLkuO-lkp@intel.com/
+My intention was to make the UART receive conflict easier to diagnose
+for anyone debugging CPU roundup problems.
 
-All warnings (new ones prefixed by >>):
+Updating the existing comment in debug_core.c sounds like a better
+place to capture this limitation while preserving the warning about
+the intended use of nokgdbroundup.
 
-   AMD plane color pipeline
-   ------------------------ [docutils]
-   WARNING: ./drivers/gpu/drm/amd/display/dc/dc.h:2259 union member 'bits' not described in 'dc_probe_outstanding_req'
-   WARNING: ./drivers/gpu/drm/amd/display/dc/dc.h:2259 union member 'bits' not described in 'dc_probe_outstanding_req'
-   Documentation/gpu/amdgpu/module-parameters:7: ./drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:797: ERROR: Unexpected indentation. [docutils]
->> Documentation/gpu/amdgpu/module-parameters:7: ./drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:799: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
-   Documentation/gpu/driver-uapi:31: ./include/uapi/drm/xe_drm.h:2554: ERROR: Unexpected section title.
+I'll send a v2 with the comment updated instead.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Xionggui
+
+On 12/18/26 08:27, Doug Anderson wrote:
+> Hi,
+>
+> On Wed, Dec 16, 2026 at 11:40 PM Xionggui Chen <evers_chen@163.com> wrote:
+>> From: Xionggui Chen <chenxionggui@lanxincomputing.com>
+>>
+>> The kgdboc documentation describes how to share a serial port with
+>> the system console. With nokgdbroundup, other CPUs keep running and
+>> can service receive interrupts on that port while kgdboc polls it.
+>>
+>> On a four-CPU RISC-V QEMU guest, GDB failed to connect in seven of
+>> eight boots when the UART interrupt and KGDB ran on different CPUs
+>> with roundup disabled. All eight attempts with roundup enabled
+>> succeeded.
+>>
+>> Recommend a dedicated serial port next to the description of console
+>> sharing so users can take this into account when configuring kgdboc.
+>>
+>> Link: https://lore.kernel.org/r/20261216120825.1396323-1-evers_chen@163.com
+>> Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
+>> ---
+>>   Documentation/process/debugging/kgdb.rst | 7 +++++++
+>>   1 file changed, 7 insertions(+)
+>>
+>> diff --git a/Documentation/process/debugging/kgdb.rst b/Documentation/process/debugging/kgdb.rst
+>> --- a/Documentation/process/debugging/kgdb.rst
+>> +++ b/Documentation/process/debugging/kgdb.rst
+>> @@ -145,6 +145,13 @@ built-in or a kernel loadable module. You can only make use of
+>>   ``kgdbwait`` and early debugging if you build kgdboc into the kernel as
+>>   a built-in.
+>>
+>> +.. note::
+>> +
+>> +   With ``nokgdbroundup``, use a dedicated serial port for kgdboc.
+>> +   If you share the port with the system console, another CPU may
+>> +   handle receive interrupts and read characters intended for kgdboc.
+>> +   This can disrupt communication with GDB.
+> Hmmm. Documenting this here seems like it makes `nokgdbroundup` an
+> officially supported way to run kdb/kgdb. I'm not actually convinced
+> it is. In general, I wouldn't expect kdb/kgdb to work particularly
+> well in this mode. The debugger, for the most part, assumes that all
+> the CPUs are stopped. While things might sorta work OK if they're not,
+> I wouldn't rely on it and wouldn't suggest it to anyone.
+>
+> Grepping for `nokgdbroundup` today shows zero hits in the
+> Documentation directory. The only hit is in code, which it looks
+> pretty clear that people shouldn't _really_ use this option unless
+> they're actively debugging roundup problems.
+>
+> /*
+>   * If you are debugging a problem where roundup (the collection of
+>   * all other CPUs) is a problem [this should be extremely rare],
+>   * then use the nokgdbroundup option to avoid roundup. In that case
+>   * the other CPUs might interfere with your debugging context, so
+>   * use this with care:
+>   */
+>
+> This makes it feel like this isn't truly a documented / expected way
+> to run kgdb, and thus it sorta feels like it doesn't belong in
+> Documentation? ...or it should be couched with a lot more warnings.
+>
+> Maybe it would be better just to update the in-code comment warning
+> that if you use the option, you shouldn't use it together with a
+> console on the same serial port.
+>
+> -Doug
+
