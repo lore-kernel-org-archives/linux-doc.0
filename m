@@ -1,63 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599343;
-	b=bdxjdfNc4slYvOyT195D/Z+pH3xmpLJAt6u+Wt3RBiG2mkSdfVOkXrC9C3Wzj6yETjuP
-	 3Mu0LJ9OerUNI1GkWdeFP8vvutlbbe6EOwi6/EGd5HvhXL9bwgRZXGIOY8MM8VC8anY6m
-	 xlqvQPz+PlE8RD8xga+wUaCp+bR9341DET2635QJTNy9zPqNx0JX9e5ObpTngDC4O4/5K
-	 pQb+2ANk+AJRwkCFnfpM5kvtd969auBycDcnh0IpdYL0MLjMPMJcD0DIC7rV8vEsZy+tL
-	 M/ThaJIWpwyFP+v+8yQdkOsiix6NU4AKOvgL6lyGLv9Y6egrMCmMUzQGqNE1neXqrig==
+	t=1797599454;
+	b=qwB5znB3mc8FOUgUxNEbL7odDVpKJv9bipc0Taf3dFwX5By88ywBqzuH964eQRgBkCtI
+	 n3wXJdLQTtxfp0rSXCyMyAsuvDM+/VqjoDaxX5Xmsdk1xmc89eGCSaIcIQ5aV3A+2uhVn
+	 RUOlkKh9g+LOdffiJysy+zwWaHAqwYUvzPxQ9WLdUHO+n8GtdrmIbbxZgeHwjQJ0iRcEh
+	 MMzguOb5z9Gx5AZhBMPSRVC5o6YM/mch2cbVun7su2f3eCwMD0NMAkT9E1VBUtGKgGB2A
+	 IaosZhwa5zOJuKkoM6BuurEvN0DQ5FF7v1DBrtSUnPxWc9lR/darg2LdvuhbVn8+3Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599343;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N1vb7VU7MSeeS/zUCgOs5QFhalCNEFSL5yQBjnywsts=;
-	b=m5FV2LgViLUOjAyzv0gglf2QdJ/+NcUQXHacxMyrw7eds1jJO9B/kQ2XR0hdlWqYFeo6
-	 Xbgh8atefDtfUDXNEqvAyDO3/CRMhNHhisOZXuHSmkuNrA4YYydsQY1cnNnUSrRRlv7fB
-	 yzSb3ZYXvgH1WjDbjmO2/P9HCgAjx6RsG1XZNnSVMgqPLBe2ZKxncnxsUl9HZHmdhR6gR
-	 bBZhZtq9GOnbsqrfDgufo0XQZN68U3E2QFc8/0oeZITPOdHehuTqgJm3tdgopLTH/mj7b
-	 NOzIudp13PmfdSyO6ULS+Fta+W8Yw+iVgFK80fliG+0TJTm6JATEuUeKq+ig7kpyu8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599454;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=DYXMC43Pkko8TZbGzlRJsDG4/tDWx8moxrpCAwDYRFE=;
+	b=EBAsHlu49dN9BDJ7x/gykERtkxzHsrtb2vfveGuG0BAWd9h5NavWBqukNVI3CRgLQ+D1
+	 euY89PRrw0CPl6yPTU1ndUduOlzt+A+tZ2zBJ3jNZ4t98cmqrUBWA24Zsv3Ioco4jdQLA
+	 +gpqmTQjRgycGAWcn/j7us3Sv+wIGHfpMY9GiRlZMncyBDDsQTvkdSsDuoLX2USJq4AEp
+	 b4FKcmO6uRgAJid25yJy0ThCdev3yPPk76P52FMTcCb3CitaSeeN8OJCAXyW2IzWR4DQW
+	 7DPib+vNr5HaPydgOWNK3k3pIUlSJmwg9XjKKCMmV1FtHK4cW2ABtzoHlZ2iOrw0hqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO6ZftjP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pe37I5ih;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6CEEF606A697;
-	Fri, 18 Dec 2026 13:09:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27AC606A688
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 13:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F27AC606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO6ZftjP
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BEAAC1F000DB;
-	Fri, 18 Dec 2026 13:09:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599343;
-	bh=N1vb7VU7MSeeS/zUCgOs5QFhalCNEFSL5yQBjnywsts=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QO6ZftjPmpx/lcZzsqJTAF6/qewAivtKv304iZhFnafOwHx8zQS8gMIAFxer/iHja
-	 Uqcz5vlyXWG87jbMaNJ24p5a+CBz16e6OCZKTygwZN1J0b68dLyQiji7erVaXMMPB8
-	 tk11hVUnSLqKvfp5ivtcqNVxpBR5+OwlQDnMVikh0a8QtE5WNomfXVSh82/X4LC7gg
-	 2gz+POxiVtgqk7OdUYh6rAOH8cDDnxj9WBo4YOJGV0D+1JRz4zRBqpfb1ijNZVX2OA
-	 4WPmSXdpdZr0MEoQpMIT7chWo+PnS3C0xZMFhK/TH745TWOZEACs9RZOLpaF/t9UP2
-	 0g87KXy9gT+sQ==
-Date: Fri, 18 Dec 2026 15:08:59 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v11 03/11] nvme-keyring: drop nvme_tls_psk_revoked()
-Message-ID: <ayUwa-6vXpsE_R3G@kernel.org>
-References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
- <20261218-dhchap-keyring-v4-v11-3-4f55c49de35a@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pe37I5ih
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso18417655e9.3
+        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 05:10:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797599451; x=1798204251; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=DYXMC43Pkko8TZbGzlRJsDG4/tDWx8moxrpCAwDYRFE=;
+        b=pe37I5ihAElEPJWG+PFJwkk4YFuu3EGdVTKAMQg24CXNoTp3L1eV4A+9oLLpNQKKG+
+         gmX+Ys/+zbeDGSfx9WC+jfHYRuW0onkLMViv45YgEXtB1bfdR2q7CQ9vVekE48ljxgsa
+         K3IicrQD158/iI1jMA5yfqdOa4foqrgdHDbZLDUM0ptSQO7XElKGD9ufutCR4QrSZXRd
+         hvWzCDmr5cmrpqiLZgTzi7u9xOcBa/ze+eC1fyppltP0VTBJ0WurMZpUUqhDtsSSNrW3
+         RzbzzBW+iOAg8HCp6eTI2tXy5287h1VSUBXZetAoPXKg9SPc0U1duAZitokV1B+Os8Yu
+         4NCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797599451; x=1798204251;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=DYXMC43Pkko8TZbGzlRJsDG4/tDWx8moxrpCAwDYRFE=;
+        b=fQoMwvZuyDwLfRnpRVAfMTMTmWthohWENr0ruJu/UBqTrUaMzvOJFPfYeHloiQb6k8
+         eSTPtELhdSG7BuJnGVvCy4kL7sxX+ZxWCV9XsnW50oLZpDY2amTh5IagkhKE1HZI1SN7
+         Tz04DOquCnwQsJHu0sFqzgApwjV3lwIW2NCYdr6fITcFEMEzjcRczbHOzYRb0rkTJQMY
+         d9y4FQ9NyuH96ECBBJLxAx0zd6Fo64IkC4qg/3xlCIm1VExbgjZl2U+Pqh11b5FfCw3q
+         51Fh2sTY91RTwYl+bTB/oWun+QWU1/36pFwNtzXbbZCCZNzY8PRn4gZLIrrJi/RknVup
+         Yzew==
+X-Forwarded-Encrypted: i=1; AL+hErHfmAFLatn7b6nbKXqWbHTBf1OZZQVr+mOMiBrXxbZO0fHBvmR+zX6EoZoJyeIg4Eh4E10rWwoywTU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuX1hagF8i846ukB+Iee9gRZj+t9wPKkPx7dUuysBGy80YpwYA
+	8qaY2Kd3/nh4ZF/JMuN9+Pgk8PGIMw0th5AaNzxarQq2dLpFO1y+iby6
+X-Gm-Gg: AZFdTZeUK3QnyNNNiB4A1Ga2wVn3xxHYq/iktYRi9FgaOAY8X3J/EUo7QOH6G7wK+rM
+	d1Echac9JSbUMf+64FGDGgdZO7uRH21jlgaHfjTcS/3NqI1khkDF5U6YYr54EUjqPKaGVgnYzCw
+	PU2AWszzSiWfpUS25q+hrh0uZ68WUDdYu3sel2MYSgwaD+hoQPV8jkR1Yho6NBncLoP832KOl3p
+	lkPBjMnnFL0k3qnCk7llMreO1s2JnHMkPdWHnXDjYicXofy6Zl0DF345Gz84MlDUTOhQ8p+/1w4
+	AdKNPQ/ZPchgmvN2ROiQEqZQ4+XgafjE3bWbghZoyNVsBQE3GXAchEnxZCNVTMa0097scew+nIf
+	d19tgYa8qA3/czP2hTvh8NEZqmfBxk17tfSLJV9RGn1JU2cvGjYuMbfXrjREsM6Vp5G8t55APAU
+	dQ7MgNiGYmuj3dAlC6AJlSQ6H+VSOKFRbXyoITWICtUbKULwz18azo6dxLnpnFtIgumlUJgjUN8
+	28c7zSozrcvp2xSgaWuqHosQF16XnRaa7qrdTtx7hTqYszJAok2H7zerJVjl4LKPqgYLeGID1XO
+	ISIpwANKC/hX3jhPG7REHEUqSA+etWZ9Wxje7FZ7yi/wsTWBowzre/AfYTL/p4dAVOOpGhNn5n+
+	MGj/SNntWK3l2D0ZPGLSMCCBf78aXlFcRrbOyw5CC8XKTqA==
+X-Received: by 2002:a05:600c:4e54:b0:4bd:8a16:c794 with SMTP id 5b1f17b1804b1-4bda5f3fe98mr33466535e9.11.1797599451103;
+        Fri, 18 Dec 2026 05:10:51 -0800 (PST)
+Received: from dev.local ([158.47.184.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd92e49c51sm202439005e9.6.2026.12.18.05.10.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 05:10:50 -0800 (PST)
+From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+Date: Fri, 18 Dec 2026 14:10:50 +0100
+Subject: [PATCH v2] platform/x86: lenovo-wmi-other: Expose fan full speed
+ via pwm1_enable
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -67,311 +93,354 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-dhchap-keyring-v4-v11-3-4f55c49de35a@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-feat-lenovo-wmi-other-fullspeed-v2-1-63d0446ed3f1@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42QS26EMBBEr4K8TkduAyZmlXtEs2jj9uCI32DDJ
+ Bpx9wATKdssn1SqV90PEXkOHEWdPcTMa4hhHHZQL5loWhquDMHtLJRUGhVq8EwJOh7GdYR7H2B
+ MLc/gl66LE7MD71BVZF1VKRZ7yzSzD1+n4ePy5LjYT27SUfubmPm27Or0jP2Z64w8a12yhe6Qe
+ Rpguvdg3ywW0hgrtapXdbRYigzN2Pch1RnnpEnmVjExFliRlkTemJJRo8GmqHIjqSnFsagNMY3
+ z9/mCFc8B/752RUDYLb5gZxuH+v3aU+he9yHism3bD0+alxJgAQAA
+X-Change-ID: 20261216-feat-lenovo-wmi-other-fullspeed-fd127abd772e
+To: Punnay Sharma <punnaysharma805@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Antheas Kapenekakis <lkml@antheas.dev>, 
+ Aditya Dash <mradityadash@gmail.com>, Guenter Roeck <linux@roeck-us.net>, 
+ platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797599450; l=12197;
+ i=karpenkovladyslav227@gmail.com; h=from:subject:message-id;
+ bh=p7RR28atkKdn177wM/PAk0BSnI9BSeQaL3pyw27tbgc=;
+ b=manVza+2xFX1fkZcP2DO4gG7stqI2wkffmz+HqLgbH8y3dj8YNFb3jTKu0Fk+vEs6LZaZta2z
+ oduJYRBfLDtD8JoagOqsFSMroN0pr2ebTGJHUe0tAzf/wj3KCcs4Vea
+X-Developer-Key: i=karpenkovladyslav227@gmail.com; a=ed25519;
+ pk=w7IGqmD9QlFJxWxRLOSj23do9QEIuVMCQHSHtzenNJI=
 
-On Fri, Dec 18, 2026 at 01:58:32PM +0100, Hannes Reinecke wrote:
-> Replace nvme_tls_psk_revoked() with the built-in function key_validate()
-> and implement nvme_tls_psk_validate_key() to separate lookup from
-> validation of TLS PSK keys. With that the original nvme_tls_key_lookup()
-> function can be dropped, and callers should use key_lookup() followed by
-> nvme_tls_psk_validate_key(). It also adds a check to the correct key type
-> to nvme_tls_psk_validate_key(), so it also adds a new function
-> nvme_keyring_validate() to correctly validate a keyring.
-> It changes the return values of ->tls_err to carry the actual error
-> codes from key validation instead of the generic -ENOKEY.
-> 
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
-> ---
->  drivers/nvme/common/keyring.c | 61 +++++++++++++++++++++++++++----------------
->  drivers/nvme/host/fabrics.c   | 47 ++++++++++++++++++++++++++++-----
->  drivers/nvme/host/tcp.c       | 23 +++++++++++-----
->  drivers/nvme/target/tcp.c     | 13 +++++++--
->  include/linux/nvme-keyring.h  | 11 +++++---
->  5 files changed, 114 insertions(+), 41 deletions(-)
-> 
-> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
-> index 04dc2f6007f2576519d6c7eec112fc37137cbbd0..b546f7c91f239ef5cc5c45d265385258c526b36e 100644
-> --- a/drivers/nvme/common/keyring.c
-> +++ b/drivers/nvme/common/keyring.c
-> @@ -18,29 +18,6 @@ key_serial_t nvme_keyring_id(void)
->  }
->  EXPORT_SYMBOL_GPL(nvme_keyring_id);
->  
-> -static bool nvme_tls_psk_revoked(struct key *psk)
-> -{
-> -	return test_bit(KEY_FLAG_REVOKED, &psk->flags) ||
-> -		test_bit(KEY_FLAG_INVALIDATED, &psk->flags);
-> -}
-> -
-> -struct key *nvme_tls_key_lookup(key_serial_t key_id)
-> -{
-> -	struct key *key = key_lookup(key_id);
-> -
-> -	if (IS_ERR(key)) {
-> -		pr_err("key id %08x not found\n", key_id);
-> -		return key;
-> -	}
-> -	if (nvme_tls_psk_revoked(key)) {
-> -		pr_err("key id %08x revoked\n", key_id);
-> -		key_put(key);
-> -		return ERR_PTR(-EKEYREVOKED);
-> -	}
-> -	return key;
-> -}
-> -EXPORT_SYMBOL_GPL(nvme_tls_key_lookup);
-> -
->  static bool nvme_tls_psk_match(const struct key *key,
->  			       const struct key_match_data *match_data)
->  {
-> @@ -117,6 +94,28 @@ static struct key *nvme_tls_psk_lookup(struct key *keyring,
->  	return key_ref_to_ptr(keyref);
->  }
->  
-> +int nvme_tls_psk_validate_key(struct key *key)
-> +{
-> +	int ret = -ENOKEY;
-> +
-> +	if (IS_ERR_OR_NULL(key))
-> +		return -ENOKEY;
-> +	down_read(&key->sem);
-> +	if (key_is_positive(key))
-> +		ret = key_validate(key);
-> +	/*
-> +	 * Map EKEYEXPIRED to ENOKEY so as not
-> +	 * to break TLS rekeying.
-> +	 */
-> +	if (ret == -EKEYEXPIRED)
-> +		ret = -ENOKEY;
-> +	if (!ret && key->type != &nvme_tls_psk_key_type)
-> +		ret = -EKEYREJECTED;
-> +	up_read(&key->sem);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(nvme_tls_psk_validate_key);
-> +
->  /**
->   * nvme_tls_psk_refresh - Refresh TLS PSK
->   * @keyring: Keyring holding the TLS PSK
-> @@ -246,6 +245,22 @@ key_serial_t nvme_tls_psk_default(struct key *keyring,
->  }
->  EXPORT_SYMBOL_GPL(nvme_tls_psk_default);
->  
-> +int nvme_keyring_validate(struct key *keyring)
-> +{
-> +	int ret = -ENOKEY;
-> +
-> +	if (IS_ERR_OR_NULL(keyring))
-> +		return -ENOKEY;
-> +	down_read(&keyring->sem);
-> +	if (key_is_positive(keyring))
-> +		ret = key_validate(keyring);
-> +	if (!ret && keyring->type != &key_type_keyring)
-> +		ret = -EKEYREJECTED;
-> +	up_read(&keyring->sem);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(nvme_keyring_validate);
-> +
->  static int __init nvme_keyring_init(void)
->  {
->  	int err;
-> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-> index 5ed91557f07065a284e664950a9c71d771614ec2..54c52043663d346e112c582f329dd7d221f86fe2 100644
-> --- a/drivers/nvme/host/fabrics.c
-> +++ b/drivers/nvme/host/fabrics.c
-> @@ -592,7 +592,9 @@ bool nvmf_should_reconnect(struct nvme_ctrl *ctrl, int status)
->  	if (status > 0 && (status & NVME_STATUS_DNR))
->  		return false;
->  
-> -	if (status == -EKEYREJECTED || status == -ENOKEY)
-> +	if (status == -EKEYREJECTED ||
-> +	    status == -EKEYREVOKED ||
-> +	    status == -ENOKEY)
->  		return false;
->  
->  	if (ctrl->opts->max_reconnects == -1 ||
-> @@ -657,20 +659,53 @@ static struct nvmf_transport_ops *nvmf_lookup_transport(
->  	return NULL;
->  }
->  
-> +static struct key *nvmf_parse_keyring(int key_id)
-> +{
-> +	struct key *key;
-> +	int ret;
-> +
-> +	if (!IS_ENABLED(CONFIG_NVME_TCP_TLS)) {
-> +		pr_err("TLS is not supported\n");
-> +		return ERR_PTR(-EINVAL);
-> +	}
-> +
-> +	key = key_lookup(key_id);
-> +	if (IS_ERR(key)) {
-> +		pr_err("keyring id %08x not found\n", key_id);
-> +		return ERR_CAST(key);
-> +	}
-> +	ret = nvme_keyring_validate(key);
-> +	if (ret < 0) {
-> +		pr_err("keyring id %08x invalid\n", key_id);
-> +		key_put(key);
-> +		return ERR_PTR(ret);
-> +	}
-> +	pr_debug("Using keyring id %08x\n", key_serial(key));
-> +	return key;
-> +}
-> +
->  static struct key *nvmf_parse_key(int key_id)
->  {
->  	struct key *key;
-> +	int ret;
->  
->  	if (!IS_ENABLED(CONFIG_NVME_TCP_TLS)) {
->  		pr_err("TLS is not supported\n");
->  		return ERR_PTR(-EINVAL);
->  	}
->  
-> -	key = nvme_tls_key_lookup(key_id);
-> -	if (IS_ERR(key))
-> +	key = key_lookup(key_id);
-> +	if (IS_ERR(key)) {
->  		pr_err("key id %08x not found\n", key_id);
-> -	else
-> -		pr_debug("Using key id %08x\n", key_id);
-> +		return ERR_CAST(key);
-> +	}
-> +	ret = nvme_tls_psk_validate_key(key);
-> +	if (ret < 0) {
-> +		pr_err("key id %08x invalid\n", key_id);
-> +		key_put(key);
-> +		return ERR_PTR(ret);
-> +	}
-> +	pr_debug("Using key id %08x\n", key_serial(key));
->  	return key;
->  }
->  
-> @@ -990,7 +1025,7 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  				ret = -EINVAL;
->  				goto out;
->  			}
-> -			key = nvmf_parse_key(key_id);
-> +			key = nvmf_parse_keyring(key_id);
->  			if (IS_ERR(key)) {
->  				ret = PTR_ERR(key);
->  				goto out;
-> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-> index 62a594b8ab9bfa51a6f47b10ef2400839f9dd18e..55710558b4ea74da3a7ec7f96ccf83f30cfe2ca3 100644
-> --- a/drivers/nvme/host/tcp.c
-> +++ b/drivers/nvme/host/tcp.c
-> @@ -2028,6 +2028,7 @@ static void nvme_tcp_tls_done(void *data, int status, key_serial_t pskid)
->  	struct nvme_tcp_ctrl *ctrl = queue->ctrl;
->  	int qid = nvme_tcp_queue_id(queue);
->  	struct key *tls_key;
-> +	int ret;
->  
->  	dev_dbg(ctrl->ctrl.device, "queue %d: TLS handshake done, key %x, status %d\n",
->  		qid, pskid, status);
-> @@ -2037,18 +2038,26 @@ static void nvme_tcp_tls_done(void *data, int status, key_serial_t pskid)
->  		goto out_complete;
->  	}
->  
-> -	tls_key = nvme_tls_key_lookup(pskid);
-> +	tls_key = key_lookup(pskid);
->  	if (IS_ERR(tls_key)) {
-> -		dev_warn(ctrl->ctrl.device, "queue %d: Invalid key %x\n",
-> +		dev_warn(ctrl->ctrl.device, "queue %d: key %08x not found\n",
->  			 qid, pskid);
->  		queue->tls_err = -ENOKEY;
-> -	} else {
-> -		queue->tls_enabled = true;
-> -		if (qid == 0)
-> -			ctrl->ctrl.tls_pskid = key_serial(tls_key);
-> +		goto out_complete;
-> +	}
-> +	ret = nvme_tls_psk_validate_key(tls_key);
-> +	if (ret) {
->  		key_put(tls_key);
-> -		queue->tls_err = 0;
-> +		dev_warn(ctrl->ctrl.device, "queue %d: key %08x invalid\n",
-> +			 qid, pskid);
-> +		queue->tls_err = ret;
-> +		goto out_complete;
->  	}
-> +	queue->tls_enabled = true;
-> +	if (qid == 0)
-> +		ctrl->ctrl.tls_pskid = key_serial(tls_key);
-> +	key_put(tls_key);
-> +	queue->tls_err = 0;
->  
->  out_complete:
->  	complete(&queue->tls_complete);
-> diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-> index 8a2e0e056131b3d0f1f1c91f3a5023d8c63880cd..4e3cfbbe8448eeff288abe42ad133cd679f3aa6a 100644
-> --- a/drivers/nvme/target/tcp.c
-> +++ b/drivers/nvme/target/tcp.c
-> @@ -1868,7 +1868,7 @@ static int nvmet_tcp_try_peek_pdu(struct nvmet_tcp_queue *queue)
->  static int nvmet_tcp_tls_key_lookup(struct nvmet_tcp_queue *queue,
->  				    key_serial_t peerid)
->  {
-> -	struct key *tls_key = nvme_tls_key_lookup(peerid);
-> +	struct key *tls_key = key_lookup(peerid);
->  	int status = 0;
->  
->  	if (IS_ERR(tls_key)) {
-> @@ -1877,7 +1877,16 @@ static int nvmet_tcp_tls_key_lookup(struct nvmet_tcp_queue *queue,
->  		spin_lock_bh(&queue->state_lock);
->  		queue->state = NVMET_TCP_Q_FAILED;
->  		spin_unlock_bh(&queue->state_lock);
-> -		status = PTR_ERR(tls_key);
-> +		return PTR_ERR(tls_key);
-> +	}
-> +	status = nvme_tls_psk_validate_key(tls_key);
-> +	if (status) {
-> +		pr_warn("%s: queue %d invalid key %08x\n",
-> +			__func__, queue->idx, peerid);
-> +		spin_lock_bh(&queue->state_lock);
-> +		queue->state = NVMET_TCP_Q_FAILED;
-> +		spin_unlock_bh(&queue->state_lock);
-> +		key_put(tls_key);
->  	} else {
->  		pr_debug("%s: queue %d using TLS PSK %x\n",
->  			 __func__, queue->idx, peerid);
-> diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
-> index ab8971afa9734a276d9197076b780321460dddc2..8032beccbe6fc703572a12cc8e00cd949715a3ec 100644
-> --- a/include/linux/nvme-keyring.h
-> +++ b/include/linux/nvme-keyring.h
-> @@ -17,7 +17,8 @@ key_serial_t nvme_tls_psk_default(struct key *keyring,
->  		const char *hostnqn, const char *subnqn);
->  
->  key_serial_t nvme_keyring_id(void);
-> -struct key *nvme_tls_key_lookup(key_serial_t key_id);
-> +int nvme_tls_psk_validate_key(struct key *key);
-> +int nvme_keyring_validate(struct key *keyring);
->  #else
->  static inline struct key *nvme_tls_psk_refresh(struct key *keyring,
->  		const char *hostnqn, char *subnqn, u8 hmac_id,
-> @@ -34,9 +35,13 @@ static inline key_serial_t nvme_keyring_id(void)
->  {
->  	return 0;
->  }
-> -static inline struct key *nvme_tls_key_lookup(key_serial_t key_id)
-> +static inline int nvme_tls_psk_validate_key(struct key *key)
->  {
-> -	return ERR_PTR(-ENOTSUPP);
-> +	return -EKEYREJECTED;
-> +}
-> +static inline int nvme_keyring_validate(struct key *keyring)
-> +{
-> +	return -EKEYREJECTED;
->  }
->  #endif /* !CONFIG_NVME_KEYRING */
->  #endif /* _NVME_KEYRING_H */
-> 
-> -- 
-> 2.51.0
-> 
+The Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) has no LENOVO_FAN_TEST_DATA
+and its per-fan RPM setters are no-ops, so its fans are exposed
+read-only. Its LENOVO_CAPABILITY_DATA_00 still advertises the global Fan
+Full Speed switch, which toggles all fans between automatic control and
+full speed.
 
-Looks broadly good to me but I'll hold subsystem maintainer's comments
-with this.
+When no fan channel is tunable and the switch is advertised with GET and
+SET support and an initial read succeeds, expose pwm1_enable without
+pwm1. Accept 0 (full speed) and 2 (auto) and return -EINVAL otherwise.
+Per-channel control already owns pwmX_enable with 0 simulated through
+the RPM setter, so prefer per-channel control whenever it is exposed.
 
-Br, Jarkko
+SetFeatureValue() gives no reliable confirmation that a write took
+effect (the no-op RPM setters on this laptop return 0), so read the
+switch back after each write and return -EIO on a mismatch.
+
+On the tested laptop, the EC retains the switch across platform profile
+changes but acts on it only on AC power in the custom profile, where
+both fans ramp to 5200 RPM. In other profiles or on battery, pwm1_enable
+still reads 0 while the switch is set, even though the fans follow the
+automatic curve. Do not gate writes on the GameZone thermal mode: the
+HWMON interface does not depend on lenovo-wmi-gamezone, and GameZone
+still reports custom on battery.
+
+Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+---
+Rebased on v2 of Rong Zhang's "Improve fan reporting and add simulated
+PWM control" series [1] for Punnay Sharma to carry in the Fan Method
+series.
+
+AI coding assistants (Gemini, Claude, and Codex) helped with code
+drafting, review, and changelog editing; all changes were verified and
+hardware-tested on the target laptop by the author.
+
+[1] https://lore.kernel.org/platform-driver-x86/20261218-lwmi-fan-pwm-v2-0-f2546bdfa010@rong.moe/
+
+Changes in v2:
+- Rebase on v2 of Rong Zhang's fan reporting / simulated PWM series and
+  drop the documentation hunk picked up there.
+- Merge fullspeed_supported and fullspeed_exposed into a single
+  expose_fullspeed flag.
+- Move Full Speed handling into the hwmon_pwm switch blocks and call
+  lwmi_om_fan_fullspeed_set() directly in lwmi_om_hwmon_write().
+- Document the valid == 0 guard with an inline comment.
+- Replace the specific laptop model in lenovo-wmi-other.rst with
+  "on some devices".
+- Link to v1: https://patch.msgid.link/20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com
+---
+ Documentation/wmi/devices/lenovo-wmi-other.rst |   8 ++
+ drivers/platform/x86/lenovo/wmi-other.c        | 127 +++++++++++++++++++++++++
+ 2 files changed, 135 insertions(+)
+
+diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentation/wmi/devices/lenovo-wmi-other.rst
+index 78475ce49..a2616dbca 100644
+--- a/Documentation/wmi/devices/lenovo-wmi-other.rst
++++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
+@@ -70,6 +70,14 @@ Writing 0 (no fan speed control) to pwmX_enable sets the fan to the maximum
+ mapped RPM, but reading back in this case will return 1 (manual) because the
+ full speed behavior is simulated using manual control.
+ 
++If no fan channel is tunable and the firmware advertises a readable and
++writable global Fan Full Speed switch that can be read at registration,
++pwm1_enable is exposed without pwm1 and controls all fans at once. Writing 0
++requests full speed and writing 2 restores automatic control; other values
++return -EINVAL. Reading returns the switch state (0 or 2), which may differ
++from actual fan behavior: on some devices the EC retains the switch across
++platform profile changes and honors it only on AC power in the custom profile.
++
+ LENOVO_CAPABILITY_DATA_01
+ -------------------------
+ 
+diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
+index c25cd969a..4b55e8580 100644
+--- a/drivers/platform/x86/lenovo/wmi-other.c
++++ b/drivers/platform/x86/lenovo/wmi-other.c
+@@ -86,6 +86,7 @@ enum lwmi_feature_id_psu {
+ 	LWMI_FEATURE_ID_PSU_CHARGE_BEHAVIOUR =	0x02,
+ };
+ 
++#define LWMI_FEATURE_ID_FAN_FULLSPEED 0x02
+ #define LWMI_FEATURE_ID_FAN_RPM 0x03
+ 
+ #define LWMI_TYPE_ID_CROSSLOAD	0x01
+@@ -114,6 +115,10 @@ enum lwmi_feature_id_psu {
+ #define LWMI_CHARGE_TYPE_STANDARD	0x00
+ #define LWMI_CHARGE_TYPE_LONGLIFE	0x01
+ 
++#define LWMI_ATTR_ID_FAN_FULLSPEED                                      \
++	lwmi_attr_id(LWMI_DEVICE_ID_FAN, LWMI_FEATURE_ID_FAN_FULLSPEED, \
++		     LWMI_GZ_THERMAL_MODE_NONE, LWMI_TYPE_ID_NONE)
++
+ #define LWMI_ATTR_ID_FAN_RPM(x)                                   \
+ 	lwmi_attr_id(LWMI_DEVICE_ID_FAN, LWMI_FEATURE_ID_FAN_RPM, \
+ 		     LWMI_GZ_THERMAL_MODE_NONE, LWMI_FAN_ID(x))
+@@ -215,6 +220,7 @@ struct lwmi_om_priv {
+ 		bool capdata00_collected : 1;
+ 		bool capdata_fan_collected : 1;
+ 		bool has_fan_test_data : 1;
++		bool expose_fullspeed : 1;
+ 	} fan_flags;
+ 
+ 	enum power_supply_charge_behaviour charge_behaviour;
+@@ -245,6 +251,10 @@ struct lwmi_om_priv {
+  * 4. expose_all_fans skips the probe and keeps channels without a usable constraint;
+  *    relax_fan_constraint makes fanX_target tunable, but only for channels kept by
+  *    expose_all_fans.
++ * 5. When no fan channel is tunable and capdata00 advertises LWMI_ATTR_ID_FAN_FULLSPEED,
++ *    a single pwm1_enable (0=full speed, 2=auto) is exposed as a device-wide fallback.
++ *    Per-channel tuning (including via expose_all_fans + relax_fan_constraint) takes
++ *    precedence.
+  */
+ static bool expose_all_fans;
+ module_param(expose_all_fans, bool, 0444);
+@@ -314,6 +324,64 @@ static int lwmi_om_fan_get_set(struct lwmi_om_priv *priv, int channel, u32 *val,
+ 	return (retval == 0 || retval == 1) ? 0 : -EIO;
+ }
+ 
++/**
++ * lwmi_om_fan_fullspeed_get() - Get global fan Full Speed switch state
++ * @priv: Driver private data structure
++ * @enable: Output pointer for the current switch state
++ *
++ * Return: 0 on success, or an error code.
++ */
++static int lwmi_om_fan_fullspeed_get(struct lwmi_om_priv *priv, bool *enable)
++{
++	struct wmi_method_args_32 args = {
++		.arg0 = LWMI_ATTR_ID_FAN_FULLSPEED,
++	};
++	u32 retval;
++	int err;
++
++	err = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_GET,
++				    (unsigned char *)&args, sizeof(args), &retval);
++	if (err)
++		return err;
++
++	if (retval > 1)
++		return -EIO;
++
++	*enable = retval;
++	return 0;
++}
++
++/**
++ * lwmi_om_fan_fullspeed_set() - Set global fan Full Speed switch state
++ * @priv: Driver private data structure
++ * @enable: True to enable Full Speed, false to restore automatic control
++ *
++ * Updates the firmware's global fan Full Speed switch and reads it back to
++ * verify that the firmware latched the switch.
++ *
++ * Return: 0 on success, or an error code.
++ */
++static int lwmi_om_fan_fullspeed_set(struct lwmi_om_priv *priv, bool enable)
++{
++	struct wmi_method_args_32 args = {
++		.arg0 = LWMI_ATTR_ID_FAN_FULLSPEED,
++		.arg1 = enable,
++	};
++	bool readback;
++	int err;
++
++	err = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_SET,
++				    (unsigned char *)&args, sizeof(args), NULL);
++	if (err)
++		return err;
++
++	err = lwmi_om_fan_fullspeed_get(priv, &readback);
++	if (err)
++		return err;
++
++	return readback == enable ? 0 : -EIO;
++}
++
+ /**
+  * lwmi_om_hwmon_is_visible() - Determine visibility of HWMON attributes
+  * @drvdata: Driver private data
+@@ -335,7 +403,14 @@ static umode_t lwmi_om_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_t
+ 	if (type == hwmon_pwm) {
+ 		switch (attr) {
+ 		case hwmon_pwm_input:
++			if (priv->fan_flags.expose_fullspeed)
++				return 0;
++
++			fallthrough;
+ 		case hwmon_pwm_enable:
++			if (priv->fan_flags.expose_fullspeed)
++				return channel == 0 ? 0644 : 0;
++
+ 			type = hwmon_fan;
+ 			attr = hwmon_fan_target;
+ 			break;
+@@ -467,6 +542,18 @@ static int lwmi_om_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+ 						       clamp_val(retval, min_rpm, max_rpm));
+ 			return 0;
+ 		case hwmon_pwm_enable:
++			if (priv->fan_flags.expose_fullspeed) {
++				bool fullspeed;
++
++				err = lwmi_om_fan_fullspeed_get(priv, &fullspeed);
++				if (err)
++					return err;
++
++				*val = fullspeed ? LWMI_FAN_PWM_ENABLE_FULL
++						 : LWMI_FAN_PWM_ENABLE_AUTO;
++				return 0;
++			}
++
+ 			*val = priv->fan_info[channel].last_target == LWMI_FAN_RPM_AUTO
+ 				? LWMI_FAN_PWM_ENABLE_AUTO : LWMI_FAN_PWM_ENABLE_MANUAL;
+ 			return 0;
+@@ -508,6 +595,17 @@ static int lwmi_om_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
+ 						      val);
+ 			break;
+ 		case hwmon_pwm_enable:
++			if (priv->fan_flags.expose_fullspeed) {
++				switch (val) {
++				case LWMI_FAN_PWM_ENABLE_FULL:
++					return lwmi_om_fan_fullspeed_set(priv, true);
++				case LWMI_FAN_PWM_ENABLE_AUTO:
++					return lwmi_om_fan_fullspeed_set(priv, false);
++				default:
++					return -EINVAL;
++				}
++			}
++
+ 			switch (val) {
+ 			case LWMI_FAN_PWM_ENABLE_FULL:
+ 				val = max_rpm;
+@@ -632,6 +730,7 @@ static bool lwmi_om_fan_probe_ro(struct lwmi_om_priv *priv, int channel)
+  */
+ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
+ {
++	bool has_tunable = false;
+ 	int i, valid;
+ 
+ 	if (WARN_ON(priv->hwmon_dev))
+@@ -658,11 +757,15 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
+ 			continue;
+ 
+ 		if (priv->fan_info[i].min_rpm >= 0 && priv->fan_info[i].max_rpm >= 0) {
++			if (priv->fan_info[i].supported & LWMI_SUPP_SET)
++				has_tunable = true;
+ 			valid++;
+ 			continue;
+ 		}
+ 
+ 		if (expose_all_fans) {
++			if (relax_fan_constraint && (priv->fan_info[i].supported & LWMI_SUPP_SET))
++				has_tunable = true;
+ 			warn_disabled = (!relax_fan_constraint &&
+ 					 (priv->fan_info[i].supported & LWMI_SUPP_SET));
+ 		} else if (!priv->fan_flags.has_fan_test_data && lwmi_om_fan_probe_ro(priv, i)) {
+@@ -684,12 +787,29 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
+ 		}
+ 	}
+ 
++	/* Do not expose global Full Speed when fan reporting is unavailable. */
+ 	if (valid == 0) {
+ 		dev_warn(&priv->wdev->dev,
+ 			 "fan reporting/tuning is unsupported on this device\n");
+ 		return;
+ 	}
+ 
++	if (priv->fan_flags.expose_fullspeed) {
++		if (has_tunable) {
++			priv->fan_flags.expose_fullspeed = false;
++		} else {
++			bool fullspeed;
++			int err;
++
++			err = lwmi_om_fan_fullspeed_get(priv, &fullspeed);
++			if (err) {
++				dev_dbg(&priv->wdev->dev,
++					"failed to probe fan full speed: %d\n", err);
++				priv->fan_flags.expose_fullspeed = false;
++			}
++		}
++	}
++
+ 	priv->hwmon_dev = hwmon_device_register_with_info(&priv->wdev->dev,
+ 							  LWMI_OM_HWMON_NAME, priv,
+ 							  &lwmi_om_hwmon_chip_info,
+@@ -749,6 +869,7 @@ static void lwmi_om_fan_info_init(struct lwmi_om_priv *priv)
+ 	priv->fan_flags.capdata00_collected = false;
+ 	priv->fan_flags.capdata_fan_collected = false;
+ 	priv->fan_flags.has_fan_test_data = false;
++	priv->fan_flags.expose_fullspeed = false;
+ }
+ 
+ /**
+@@ -767,6 +888,12 @@ static void lwmi_om_fan_info_collect_cd00(struct lwmi_om_priv *priv)
+ 		priv->fan_info[i].supported = err ? 0 : capdata00.supported;
+ 	}
+ 
++	err = lwmi_cd00_get_data(priv->cd00_list, LWMI_ATTR_ID_FAN_FULLSPEED, &capdata00);
++	if (!err &&
++	    (capdata00.supported & (LWMI_SUPP_VALID | LWMI_SUPP_GET | LWMI_SUPP_SET)) ==
++	    (LWMI_SUPP_VALID | LWMI_SUPP_GET | LWMI_SUPP_SET))
++		priv->fan_flags.expose_fullspeed = true;
++
+ 	priv->fan_flags.capdata00_collected = true;
+ 	lwmi_om_hwmon_add(priv);
+ }
+
+---
+base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
+change-id: 20261216-feat-lenovo-wmi-other-fullspeed-fd127abd772e
+prerequisite-change-id: afe665eb-lwmi-fan-pwm-b8b14099b062:v2
+prerequisite-patch-id: b951b3f5c2af854d2084e512abd935b10ed3d42e
+prerequisite-patch-id: c5e39018bf02afb3762cffa3e05d05c444b4fbdd
+prerequisite-patch-id: 8c670d08a1ebfb2820c02a47f0a202f612886335
+prerequisite-patch-id: 4d5cbc42ace1acbce84067cf27adb83bf4bd3fa9
+prerequisite-patch-id: 76efe569dc9a5d6f53154c1f9ae9e7fa26efc617
+prerequisite-patch-id: b0839fd08c0ddf10e065264f268ae09a36a1881d
+
+Best regards,
+--  
+Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+
