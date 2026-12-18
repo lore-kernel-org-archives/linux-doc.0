@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598025;
-	b=lNbOzGaUbcoCe7sVAlyxB0FZmt9/txCncQKzeFrRHhDk/qC8aIQucde7Cz+wYLxinkPX
-	 kPzrORk5EBwT98gfM4kwo3MLKpyQOIkWL9KfUiWGDAdlWueIRGORvEDRYSzRDwpFF2YDh
-	 tAhAMiA8Ir9YjQUaUyZkv3kfmJskvmDpts1/EhEfSNRlgcxI/lhiVrpv2+9lQ3dl7jv1q
-	 7nlsAkon4qDzD7z0wo6mQtK9Uot7RfBzlQCWLjMtljNb+bVdey7TplOqqHMn8mxNG/kd7
-	 1+b6egOLN0Fqzqej5/NvxslOla3oFp9QN/A0KCxeFh6cE4g4Z3v7Lb/zuuAkFD9eOhA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598025;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Cxf8H9iXkIaJfinAZPqsW7DtjS5JdXQfnFwGEDoNBdE=;
-	b=IkOVQTDX2VeEt9gNnN2Dze61TgMW6U7+9gq6u6zYhBCyvU6m5ibhE1HuKZ96jFpWmCGb
-	 Y2MRMGOMUsGvKeXSd31wwYPDguMXn2MDUTXpD5DZ14JqelCBUcftU6XDmXcZPYaq+VzzH
-	 qZEOvdgyVq9SGaitQq5D8oI0O1KF/GThic3vyyJoixeEf1fMJ4habLyyB+DhnhimsAE5j
-	 8Sgx1yxRvm4I35FtZysX/kmdHRF2oNtxIwN6wa4k9lgs9T1S3dSc581t/7TzhvgVHeVk3
-	 N91IoraLLeQt6fuFw+RglHo1gzJ3krTU4F+fjdsvQFScMqCPUSvyEo4rfmRCxztq9PQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJxTEr1Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797598184;
+	b=0U3zh5kRSVp56bq/Q5Et0gUv8nTbjOKzlt4D0vvjH2P4++D5nrUga5VyDbP+Ht1/L3Wt
+	 MzirOD68OJw0ZTs3FqWUAWIdXRU16XQmR74+XCtMG5UdYR8KpW0jFMZtAAgSTOohTXK0t
+	 7x0S2Xbz4P7d8wvvRz6BKQok418rsEEnFmQKHxweJ74cT6/D3Asn5b45ijZ+m1OCzNNOz
+	 N7s0hYIQiSoUipE4NlrdNHcasPRuPgsgGTXqhZ+7PtTKTaxzbT3tU1zwxhH7LRSWtyiSm
+	 FAWhGf09s2VevmTtB0FGCUoX6CzEQN50lJ7/kbprMucmT2HJnpCgnXW56NBzssuL7Fg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598184;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=wv5RSY6TdjgVaw1lwomnDtldTLd/kfymRjFeEpabn+Y=;
+	b=F9V20mRWDO7ffQQnpwledRux0/BevETmeo10cvBINVJwbBgiQ69hdAgpAKCBHywyINmC
+	 HFkyOUTLkQGbXoevwhdRujAm/d3kuCjJ1XTuewJBVedme7mQRzUqgNFYtxJLc3lmuY1J0
+	 fo4Z4nPqoFaoyoEMf0iaOIILhI2Mpx9wPKcuAwxZjE/QEO6KdekcRCWu2f5WNT32FT2Ov
+	 aGznx0Tvc3V7Ywb8nBIKZi+aBHeUpH2eLSFlpCmWlyR/S7M/kTh40It55vJcAtoVnwJXW
+	 Gp1V3pud/GnhpaYCSoXc3npTuaYYUVc/EtajsCmVAv1Umv7Sn7cQu2YkjFK4MRJouIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pp034pkV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00857606A69B;
-	Fri, 18 Dec 2026 12:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D969606A6B4
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 12:49:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D969606A6B4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJxTEr1Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0A3C1F000DB;
-	Fri, 18 Dec 2026 12:47:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598024;
-	bh=Cxf8H9iXkIaJfinAZPqsW7DtjS5JdXQfnFwGEDoNBdE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=mJxTEr1YjgCnDugS1XSMtpMKEBxGmWAVIVejfyCrwVtWelY8ShfFv5ZUmJjk0HiMG
-	 9SinMZsPUrq8ziN7W1CI9muTUAqf5GbKl4lrFKbQizpoZaoM09swxbtmHZCPf/WV5m
-	 0XdUD83FrpyNuzjsGrKCQHxllPjKtXjnsRzneT3impHGS6sgTb7CSEjHUeBLSA1sZC
-	 NcPp6YNIvRbyiBLhjeMYf4pX84i4OamIkW8NyeZC3uLMzKd9asqWMq7mtFOFbXvrBV
-	 PCeM3z2rMDuv1OCS6c66mRyqc3G1APGANMdk6BMKpZCrGbpTUDQ3DjsxnA6LlepOlH
-	 RwFDZEBTgPU2Q==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 18 Dec 2026 07:46:34 -0500
-Subject: [PATCH v3 25/26] NFS: add tracepoints for delegation returns that
- wait for writeback
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pp034pkV
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67ea52372f7so570583d50.1
+        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 04:49:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797598183; cv=none;
+        d=google.com; s=arc-20260327;
+        b=h/zSpnUUfktyztUD6/t4qch/yDtepYcJiSNV0lHIulqQcusnCGwGJTONu9i73HYJjM
+         DmTJQaoXwYzpoqbPjfWgIjhvAJIfB9cxRn8AiCP2kooknFX0DdYFExFcqKcKHwYYKhS+
+         Oll6nwZsiHhrYayU0u/YjrcezKmH9lJE936OKKocGjbjv23IWiS7MnQKSm33+ID88OB+
+         OoevbrRaYss/yigB3vocx7TdhIaDYTrnS6gj5QmrcKgZ0ZahkvfBdLYCPG0HTZTOo/40
+         PTXtusjAipEwQmXwsOXlXvVZ9ichhbdZZxZLS+KdhHEy22EXa7gV6p1ouwjCSrVFQkxy
+         PI9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=wv5RSY6TdjgVaw1lwomnDtldTLd/kfymRjFeEpabn+Y=;
+        fh=0cFxY73bDCQvjH+VD+NMiJgLEu8j1jUq3HwepBb6+f0=;
+        b=UBoAsoglY/DPKjXli69pKWnlYPRFymoRS5iNRqxV13UmPzKl11DWf03d1gPjbQ7Fk/
+         LJkRa/LTus2akciDJnU1YY4fuhlTwGDSlM4R66lr8zAKF55cmGCCU/AKhtV5zusiX+wn
+         LOgapJhs/NHlmVYb/Mpte67X1nmdR2eNLMWvHqDhhW5zO5WLNONRTxuIglaZ1Wxe6XOx
+         cDbNoCkBAcYCrus+N47isDxMqFbjIrS62NU8ectbRElFWsx13iCgzSdd+nWUOEfHGK5I
+         4WIsmBE30wjaLbGTKl+uZH6GR9aQSv0TvzeWQpwgwtaA0/gmAPb5wFmqvHOC0H/u83Gi
+         jjnA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797598183; x=1798202983; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wv5RSY6TdjgVaw1lwomnDtldTLd/kfymRjFeEpabn+Y=;
+        b=pp034pkVK8Dyen1qWmdleDR3sTHyUcW8YUK1XlKJvz3pnm3V3SxsYE9zu8OLdQ5bgF
+         PEESHq4+uQp/qzaQOJwu7JHlcfq4GOWJqDv+8F//Pr4CpOjLSevraBkBEk1vicR5U7PJ
+         5ALdnMEa6OLvIMrKXj55zVQBfX1UJ4tYn+UESH2lWGoMN504OOE0JK4WFnx6QT0dEPMW
+         cpIA+4rYPFHWdzC809PHCNPx0IezjHEStmMex50ZeyjmXSEf9GTO+0qmB+90nsmosrVE
+         AClAMbb3GCSeO8Oo54l3DjuOS9fFaPTEZaZ2Fcu57k3L/ZVgpCqXccXmovJbNwVMgRsE
+         5t+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797598183; x=1798202983;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wv5RSY6TdjgVaw1lwomnDtldTLd/kfymRjFeEpabn+Y=;
+        b=UXcbiSi8gJcMc/L1nZfUmw9HLKGngJIJ+SpGmgMad5sIXww+CqUh1WJEo4r9t9e6nK
+         FzS25dSWXTyEK6OLQot/4wkHRnAAqSV0FhcsxJX1NKKiWPZdAx5cp/hRvzPQZVuabYXV
+         dsfoaRxGtckFY2pT2HFg3tgVLdGNXE+V2jUKS37rwcshy9i+M2cWlsJcz81o7g8wu2dT
+         zcK2WmKL65DNy7yxJ15TCnWzTmSyiJZ0NuM/4qMVQWkSqXqx2BWO/r1DuOGW+Mo6SHm9
+         VhlNYA/cjQRMwNQMFdAuxdYnw/udY9vA8QFE9170NEGG5LHBI/Ut8ZVbkSemMA1M6Ukd
+         rRQg==
+X-Forwarded-Encrypted: i=1; AL+hErE4vsnFAnUmDJMRE53HPYkImwnUtmZ1yXaR+KG3e/nZktIl+qLEh2Je0gG9SeshqlRTSGCTbh32NiA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvoET2FUnB/XOa8IE5LAeyGCHmC916gXfqMsEr1iajWTglqXgE
+	vbkjI0OgazK2Gjs/yVmykvpIGrTBwllJt2MYWNt8eqCGLstWPbPA7BMw7ttlivZUJ8Zb1HnpYW0
+	hhmBdYmrGbJNw52wzpPOVCwLhoAq6ZPo=
+X-Gm-Gg: AZFdTZck4iLjSAr6OpHynTPFd/OIL4iAcSq12HOc80wTNQ1k3/LbhM9OgZwXSI5Ryn3
+	tksGIHrEWycAQwDwPU5CXlj8xxzegTo6UoPZzdVNIDhXtdttIhOUz8Gjiuvu0G2zPG5PxjX3u7o
+	+P0Ka+mdhPgcejwYOeOzfctO3WT7MxzRkuIUbHsraHs9JMD77oamsXwrxfoKHzf5zzRf8AMiQYL
+	dW2Mn5L0Yh/YLb+prolOIPaVMzrG5zzcPiZmdcMaCW3mkPCtAz3xbs4ZrfQtf3fxB9PDAzSd1OR
+	KztE0/IOe+6yveGN9JyzQKIQ1uUYlSd6eT58T6hGAkPIatuJhCNct7r6IkoAjz1g3wrYBRTDJwt
+	kbvVOQieaT3FDbPe6u6PznnPWYmkTJ0bwmRh/0HjvTbsjZyyQSJTanR7TNj4+BQ0/YixzubeKpf
+	orww6v4LR/TgwiThuDoPUZ9zPMHZ929P0ew94UEfiuq4vEGTYK
+X-Received: by 2002:a05:690e:1aa8:b0:679:2d53:618f with SMTP id
+ 956f58d0204a3-680bd5e67ffmr1603219d50.36.1797598182917; Fri, 18 Dec 2026
+ 04:49:42 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,208 +104,48 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nfs-write-congestion-v3-25-1da701b0b38a@kernel.org>
-References: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
-In-Reply-To: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Benjamin Coddington <bcodding@hammerspace.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Tim Menninger <tmenninger@everpuredata.com>, 
- Gary Kim <gakim@janestreet.com>, Jan Kara <jack@suse.cz>, 
- Sagi Grimberg <sagi@grimberg.me>, Jeff Layton <jlayton@kernel.org>, 
- linux-nfs@vger.kernel.org, linux-doc@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6629; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=sgFaICZxyIwZvpJKJHS8PZuh4fvdXcLZsGmQ4n5Nsh8=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSspQx+iMGpeuN2HDJGY2jHdhGfTMfhSmy9Xw
- VV4rfJrEyaJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrKQAKCRAADmhBGVaC
- FcgED/9f9eCpBZLizdn0JoJ7F7Rul1GGIudZW7wC5Qvl/gUqhVzvqgcQwJi4Reg1MWLlNAXFedv
- ENNKYZph/Bo6kISR+NAu6NxJWI7hMiUXrNZwK/pdX9oocwbeZBSnsuLsLAbtXUmUyWUP1F1LpCk
- lacu7kixDjemLbCUGnXFs5Jwfkn0nNanOCQS0BUZwlKZpr0zxYRKq6uihXq6Rih7nkd/T18ZhcD
- k4VQ6pvwpcOpM8fYEP5vFxzlcTE0n7Xqlf3hPrcZAMS/Ig7ZARk2BqbNL3mNbZczEDBBT+Fh/Cn
- /5aLkowBv+2Z1rgq1pSwjkLJ2D2SEI6rXv4b2eZ8N/xH5l4PohYbdw4ukMZ0TPrOhGfdrFv+t2H
- Xp7XjdLNNvaiyvoPoklY30NLPGzfKWj2JOwciiNF3zfR+bcORGjdELTk1hKyZc2t9Zq82E7eHI/
- YyVaHj8qGPSthoGjPuZiMDyLa9pnkCEvCpHMwgMbS4d9xAeFx7dWjnjs7t3ue0sZHdoMnMQV+Gr
- 2SKrwEbmKDe0vcK4CsUiuM49D6Z6uVIFeN9ssNlF9TYd8YWT+Rl0PLTa+bCpqW8G3qS+bcDsVNh
- T5ARNHMEl4N9Po5Jm37oozMjYECRAgms5R0V3ss8kwhxWbT2Yd3mApDRCG/6tiiCL9Cwm4O4reA
- /6PXynxgDThCJRQ==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
+References: <20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com>
+ <179752762327.969794.12324754289861664185.b4-review@b4> <20261217173152.992378-1-karpenkovladyslav227@gmail.com>
+In-Reply-To: <20261217173152.992378-1-karpenkovladyslav227@gmail.com>
+From: Punnay Sharma <punnaysharma805@gmail.com>
+Date: Fri, 18 Dec 2026 18:19:31 +0530
+X-Gm-Features: Aa3M54rUhRrSgaKEoXhPJ_pU87j-sGROE5DxZXZPBlPArDokMx042uuce8GEuns
+Message-ID: <CANw-i3mLu6eA-aRGSh7skx8m0Z_-SKxhtw9a=B-6skOrC4Ni5A@mail.gmail.com>
+Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Expose fan full speed via pwm1_enable
+To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+Cc: Rong Zhang <i@rong.moe>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
+	"Derek J. Clark" <derekjohn.clark@gmail.com>, Armin Wolf <W_Armin@gmx.de>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Antheas Kapenekakis <lkml@antheas.dev>, Aditya Dash <mradityadash@gmail.com>, 
+	Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add three tracepoints for returns of write delegations held back until
-writeback completes: nfs4_delegreturn_writeback_defer when the return
-is deferred, nfs4_delegreturn_writeback_done when the writeback has
-completed and the return is queued, and
-nfs4_delegreturn_writeback_timeout when the return goes ahead because
-two thirds of a lease period have passed. The last one marks a file for
-which close-to-open consistency may have been broken, so it fires at
-most once per delegation, until a reclaim after a server reboot resets
-the return clock.
+Hi Vladyslav,
 
-Each reports the file, the delegation stateid, the time since the
-return clock started, the lease period, the number of outstanding
-write requests, and how many of them hold data written before the last
-close(), which the return waits for.
+On Thu, Dec 17, 2026 at 05:31:52PM +0000, Vladyslav Karpenko wrote:
+> Punnay, my LOQ 16IRH8 exposes both Fan Method and Fan Table Data WMI
+> devices (without Fan Test Data), so I can test your series on it as
+> well. Once Rong's v2 is out, I can rebase the reworked Full Speed patch
+> and send it for you to carry in your series, or post it on top of yours,
+> whichever you prefer.
 
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
----
- fs/nfs/delegation.c | 22 +++++++++++++++++--
- fs/nfs/delegation.h |  1 +
- fs/nfs/nfs4trace.h  | 62 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 83 insertions(+), 2 deletions(-)
+I prefer you send it to me and I'll carry it in my series.
 
-diff --git a/fs/nfs/delegation.c b/fs/nfs/delegation.c
-index 0801550f1a7a..0c1172830349 100644
---- a/fs/nfs/delegation.c
-+++ b/fs/nfs/delegation.c
-@@ -285,6 +285,7 @@ static void nfs_delegation_reset_return_clock(struct nfs_delegation *delegation)
- 	lockdep_assert_held(&delegation->lock);
- 	clear_bit(NFS_DELEGATION_RETURN_DEADLINE, &delegation->flags);
- 	clear_bit(NFS_DELEGATION_RECALLED, &delegation->flags);
-+	clear_bit(NFS_DELEGATION_RETURN_TIMED_OUT, &delegation->flags);
- }
- 
- /**
-@@ -715,6 +716,15 @@ static int nfs_end_delegation_return(struct inode *inode,
- 	return err;
- }
- 
-+/* The return stopped waiting for writeback: close-to-open may be broken */
-+static void nfs_delegation_return_timed_out(struct inode *inode,
-+					    struct nfs_delegation *delegation)
-+{
-+	if (!test_and_set_bit(NFS_DELEGATION_RETURN_TIMED_OUT,
-+			      &delegation->flags))
-+		trace_nfs4_delegreturn_writeback_timeout(inode, delegation);
-+}
-+
- static void nfs_delegation_wb_work(struct work_struct *work)
- {
- 	struct nfs_delegation_wb *wb = container_of(to_delayed_work(work),
-@@ -748,8 +758,12 @@ static void nfs_delegation_wb_work(struct work_struct *work)
- 	 * in now that return_wb is clear, so cancel that one.
- 	 */
- 	cancel_delayed_work(&wb->work);
--
-+	/* A revoked delegation doesn't go back, so it has no outcome */
- 	if (!detached && !test_bit(NFS_DELEGATION_REVOKED, &delegation->flags)) {
-+		if (done)
-+			trace_nfs4_delegreturn_writeback_done(inode, delegation);
-+		else
-+			nfs_delegation_return_timed_out(inode, delegation);
- 		nfs_mark_return_delegation(server, delegation);
- 		nfs4_schedule_state_manager(server->nfs_client);
- 	}
-@@ -876,8 +890,10 @@ static bool nfs_delegation_defer_return(struct nfs_server *server,
- 	}
- 	deadline = nfs_delegation_start_return_clock(server, delegation);
- 	now = jiffies;
--	if (time_after_eq(now, deadline))
-+	if (time_after_eq(now, deadline)) {
-+		nfs_delegation_return_timed_out(inode, delegation);
- 		return false;
-+	}
- 
- 	wb = kmalloc_obj(*wb, GFP_NOFS);
- 	if (!wb)
-@@ -909,6 +925,8 @@ static bool nfs_delegation_defer_return(struct nfs_server *server,
- 	/* No new opens under this delegation: it would collect more data */
- 	set_bit(NFS_DELEGATION_RETURN_PENDING, &delegation->flags);
- 	nfs_delegation_unthrottle(inode, delegation);
-+	/* Before the work item can run and report the outcome */
-+	trace_nfs4_delegreturn_writeback_defer(inode, delegation);
- 	/* The allocation may have slept */
- 	now = jiffies;
- 	queue_delayed_work(nfsiod_workqueue, &wb->work,
-diff --git a/fs/nfs/delegation.h b/fs/nfs/delegation.h
-index 6942ee8b953b..459ecc33a2ea 100644
---- a/fs/nfs/delegation.h
-+++ b/fs/nfs/delegation.h
-@@ -49,6 +49,7 @@ enum {
- 	NFS_DELEGATION_RETURN_PENDING,
- 	NFS_DELEGATION_RETURN_DEADLINE,
- 	NFS_DELEGATION_RECALLED,
-+	NFS_DELEGATION_RETURN_TIMED_OUT,
- };
- 
- int nfs_inode_set_delegation(struct inode *inode, const struct cred *cred,
-diff --git a/fs/nfs/nfs4trace.h b/fs/nfs/nfs4trace.h
-index de26df04da09..3353449543ea 100644
---- a/fs/nfs/nfs4trace.h
-+++ b/fs/nfs/nfs4trace.h
-@@ -1300,6 +1300,68 @@ DECLARE_EVENT_CLASS(nfs4_inode_stateid_event,
- 
- DEFINE_NFS4_INODE_STATEID_EVENT(nfs4_setattr);
- DEFINE_NFS4_INODE_STATEID_EVENT(nfs4_delegreturn);
-+
-+DECLARE_EVENT_CLASS(nfs4_delegreturn_writeback_event,
-+		TP_PROTO(
-+			const struct inode *inode,
-+			const struct nfs_delegation *delegation
-+		),
-+
-+		TP_ARGS(inode, delegation),
-+
-+		TP_STRUCT__entry(
-+			__field(dev_t, dev)
-+			__field(u32, fhandle)
-+			__field(u64, fileid)
-+			__field(int, stateid_seq)
-+			__field(u32, stateid_hash)
-+			__field(unsigned int, elapsed_ms)
-+			__field(unsigned int, lease_ms)
-+			__field(unsigned long, nrequests)
-+			__field(unsigned long, owed)
-+		),
-+
-+		TP_fast_assign(
-+			__entry->dev = inode->i_sb->s_dev;
-+			__entry->fileid = inode->i_ino;
-+			__entry->fhandle = nfs_fhandle_hash(NFS_FH(inode));
-+			__entry->stateid_seq =
-+				be32_to_cpu(delegation->stateid.seqid);
-+			__entry->stateid_hash =
-+				nfs_stateid_hash(&delegation->stateid);
-+			__entry->elapsed_ms = jiffies_to_msecs(jiffies -
-+					READ_ONCE(delegation->return_start));
-+			__entry->lease_ms = jiffies_to_msecs(NFS_SERVER(inode)->
-+					nfs_client->cl_lease_time);
-+			__entry->nrequests =
-+				atomic_long_read(&NFS_I(inode)->nrequests);
-+			__entry->owed =
-+				READ_ONCE(NFS_I(inode)->nreq_before_close);
-+		),
-+
-+		TP_printk(
-+			"fileid=%02x:%02x:%llu fhandle=0x%08x stateid=%d:0x%08x "
-+			"elapsed_ms=%u lease_ms=%u nrequests=%lu owed=%lu",
-+			MAJOR(__entry->dev), MINOR(__entry->dev),
-+			(unsigned long long)__entry->fileid,
-+			__entry->fhandle,
-+			__entry->stateid_seq, __entry->stateid_hash,
-+			__entry->elapsed_ms, __entry->lease_ms,
-+			__entry->nrequests, __entry->owed
-+		)
-+);
-+
-+#define DEFINE_NFS4_DELEGRETURN_WRITEBACK_EVENT(name) \
-+	DEFINE_EVENT(nfs4_delegreturn_writeback_event, name, \
-+			TP_PROTO( \
-+				const struct inode *inode, \
-+				const struct nfs_delegation *delegation \
-+			), \
-+			TP_ARGS(inode, delegation))
-+
-+DEFINE_NFS4_DELEGRETURN_WRITEBACK_EVENT(nfs4_delegreturn_writeback_defer);
-+DEFINE_NFS4_DELEGRETURN_WRITEBACK_EVENT(nfs4_delegreturn_writeback_done);
-+DEFINE_NFS4_DELEGRETURN_WRITEBACK_EVENT(nfs4_delegreturn_writeback_timeout);
- DEFINE_NFS4_INODE_STATEID_EVENT(nfs4_open_stateid_update);
- DEFINE_NFS4_INODE_STATEID_EVENT(nfs4_open_stateid_update_wait);
- DEFINE_NFS4_INODE_STATEID_EVENT(nfs4_open_stateid_update_skip);
+Rong's v2 is out now, so you can go ahead. I'd also recommend using
+b4 and setting Rong's v2 as the dependency, so the base commit and
+the prerequisite are recorded:
 
--- 
-2.56.1
+  change-id: afe665eb-lwmi-fan-pwm-b8b14099b062:v2
+  base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
 
+I'd be more than happy if you test and review the series as well.
+
+Considering the current cycle timing I'm thinking of posting it after
+v7.5-rc1, so there's no rush.
+
+Thanks,
+Punnay
