@@ -1,108 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585140;
-	b=bjzQP4X9srCgX/lsThtxu5v8UghwtZ6gX71bLNlqn8LNvA8D075ro2Fh/SFTEI2ksGSz
-	 HRevr3vWe5PvvAxv8NJazJSRdo1Y34A6Qk+NytwV6E+GaEjX47C5J2GvcvuQXoo0QbYKa
-	 bDv6Qyx7b/vRpa3rGKUWVidQklWz0AWLCxF/drzOj8xxW1szSj2Rjb4eZj0wJQMKHa1P6
-	 QVCWENtuuFkHiFQOrijux9fooovHymwNlBxeILVOs6YyRV+U6hFFvzNNdUCiJ2NJFrmS7
-	 yLDbVctCyOl15FGNVSAAFs+bdxAEzOHN4JfeBPxkFoWRbVfLoTb4CNItgbkwOczl5aA==
+	t=1797585146;
+	b=nVqudnbx4v7Ii8BhX12A5SLCgdX/TCslf7Y3gKi4tqGdpaMTt/8K/gRrUhLOp0Aga6YF
+	 Eh/0WNkI/yxQJSbelj83+wARN9RROxvtoYpitkLVAbmbD8zK/p/cAHHkoeYh4DIepj6mk
+	 q2xF1+sRuyVZoN4CW0OcGQFFPuAXsBg3ZqR7DvvhX+w8zr2bwZC9ja8zZfoIHuk3GP4/4
+	 nGOCnVDYEA+KlvfTaLEaokk8PH0hDyaYKCWjt9tAaq5rgbbmy/ohg3IkPYsaxYNMNoYml
+	 lQBEk5lcXsBE06o+PFb2lF2MKEQ30SbAuH7MnQ9e40qtVbNtfc5ZIEMvYpIjqaTTYuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585146;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=SQlHXWUBexmVbPqvyJD6JX35M48AemHf90t/arW4X7k=;
-	b=elucqkY590mqWV9HAga1nQSQeAT1iex5R7lGH++ggoDj3Q18orbp4J7x4r9loacYf5Ls
-	 sKAkk6liV0d/ckjhbl+mc7P/HC3uEwyd4gpF4m9tMoxebcJDG7sTP0FCFnIGmcHqUUMF8
-	 /NKNH0q/tYPZm1TAk8O2Gpgis2jvgHymHhwfddbHOcHO9AkCKc2xvSkpYjvbnJKRTBgeG
-	 CtLYtFl5U+0rjIW1A30uig2+83wcCcKPtDRXqL/jBnQAXD5y57fkWY/axkBXnzFep9m5a
-	 oMaXJJKSb2PSR27zm9iXBgLrC5tC2FX686REHUHMFI5xEbYJ77XfF59cjIjHqDVbAwA==
+	bh=6ZWdYv+Z2bm8fuAP5zs4aWQWrAolhutLAfic/aI0VZM=;
+	b=uIXobFGlTnOq5ULM5GOapyoz6Ct5cEL79oQ/BFMurT174JRoRV3A5ZG5DVWchvTbNuXl
+	 EE8DXwF123IbiAhyMCv1LlvtqipfiwXffKP66H0A/EeL0tT0H9h24DUzTFLm4259ACNzQ
+	 txHQdIlJWjXFHCqhVYTeg1SDVs+H1pjAYZmgHUgFDA0vSXsrkTjd24GHOuwDMyGAGhs5G
+	 POlwurDJcvCKr44A2NY7ilOasoweU5mOyDVH7uRP33PJBkGOQ83p/oe5JV/ezHjty0mBi
+	 68Ne5YUSWLwV3NAa2PAd9nx+tXmkCPHSuzwvjSIndRRmURpCj+VkPtquIaryiPcaCkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gYS4W0mO;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jWDiDhUx;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IthB3tgr;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mdsTvs5C;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08051606A32F
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 09:12:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08051606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AF7606A33C
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 09:12:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7AF7606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gYS4W0mO;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jWDiDhUx
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IthB3tgr;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mdsTvs5C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797585139;
+	s=mimecast20190719; t=1797585144;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=SQlHXWUBexmVbPqvyJD6JX35M48AemHf90t/arW4X7k=;
-	b=gYS4W0mOBY2apaiX6OX6YbCONbnsgqw7LdLWsNwuM4Cfvm+FCfx2lnqyhy30Mj4t3OMB2t
-	PwYmkhh7EOtDvj02acaMKTs64TDV7MMDhiybr+kpZvU2JdkO4vihBj/9N0qUZfN/CqfGfO
-	R/JXCMBFmSdvH1hqGCV1xhrvxEl5o0Y=
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
- [209.85.216.70]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=6ZWdYv+Z2bm8fuAP5zs4aWQWrAolhutLAfic/aI0VZM=;
+	b=IthB3tgrRm8C1RhUWPkilidQ71+mAEiBL3y+MSpu6WU5IZMJxk5LaX5Jsit987Zeez9MBp
+	/9jEXb+58o5HWgPBj0mg3cggV0YZTC1DPn4r5jwT+FWiCu/2IkIbUe6jDCNkrZYPoJZBWY
+	kzuEBl38AZEkMRQZICXrwAXIA2XfDAA=
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com
+ [209.85.210.199]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-695-x5kff_pJPyK0QkIM1CAoJQ-1; Fri, 18 Dec 2026 09:12:17 +0000
-X-MC-Unique: x5kff_pJPyK0QkIM1CAoJQ-1
-X-Mimecast-MFC-AGG-ID: x5kff_pJPyK0QkIM1CAoJQ_1797585136
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so2468373a91.2
-        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 01:12:17 -0800 (PST)
+ us-mta-128-LdxmJezZO3O2o51QsifiJg-1; Fri, 18 Dec 2026 09:12:23 +0000
+X-MC-Unique: LdxmJezZO3O2o51QsifiJg-1
+X-Mimecast-MFC-AGG-ID: LdxmJezZO3O2o51QsifiJg_1797585142
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e0d2faaaccso1277507b3a.1
+        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 01:12:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797585136; x=1798189936; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797585142; x=1798189942; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SQlHXWUBexmVbPqvyJD6JX35M48AemHf90t/arW4X7k=;
-        b=jWDiDhUxSe0DddBbTkD9Qwwa8GrNK1XHRXzJ7PjHc6NCEdkmfD82nRCo4/M+Xjtmsr
-         VootvCfFbaCRZPmgOnEUiwkVWtIqbhkiQ4AktW5xmhcWi4MF+e6KNZXEUfDSCd42oXLU
-         RFs9WxmKtCFkOeSdgHgi9cR/Pv7LoAq4gFjqGMe6Dmt1XKyBfhK19PG3PFTc4GAtI4R1
-         MlqDtt4WtfR35Fvf554oeVbI/a1ouyPKhCB6m80VSu1z4k+bzvKv0zSZc4SsWobAoNAv
-         oWbOdMnsTzu7QX1Az64hRj82dmGbc1FkPbb7FmtNDf03lAyujgX3b4xnSqWzSB6u9w5U
-         QF2w==
+        bh=6ZWdYv+Z2bm8fuAP5zs4aWQWrAolhutLAfic/aI0VZM=;
+        b=mdsTvs5CA4XnrGbM2kbri0qBCFOzXyLfKGzM6vwZmRgm+wMYxW9CIpLicrBwWaNw8R
+         5umF18mSYGNUBWdP9jCP9hFQ38L0+fRSOA3jEmYXQgi9r5MEw+AAB+1OvQ5GRAe7LVcF
+         yJvIV43De2E/uFV/XTsXYE8XXRI8GtACS2en10wcnvzn7d1+7xueEBe9leVuxlg9aFrV
+         CsooSm1EKPKE8wKzAanqNSHAy7vV41sLylcZCV25y9jVw32oFSAjzX+Ba5kbvBnNbN3j
+         +/tmS+8QFD8n7jbYBx4a1xz29Kgr6WWoNT+bA4/fZo2UR+XdiCF2hOwBAY5ymka4tqcQ
+         OF6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797585136; x=1798189936;
+        d=1e100.net; s=20260707; t=1797585142; x=1798189942;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SQlHXWUBexmVbPqvyJD6JX35M48AemHf90t/arW4X7k=;
-        b=zQTdakpbtNfpI4s+kFIiDv96NomyZIbidxPZ43uxycrtg/vv1W5CsbMtpPW3OJcgT3
-         YCkjL1N8tnVY15oxdwWFEyzO3EeKkSbXhuegre8Y5L7JMUxFR/Dzt8tRVYD1y6uzTF9u
-         gZx5xDTDL77/LTBTi4ziFtModiAS8g05cpA3d+ulI1OHA2ggTKbtIuITm0nPlt2hw2zg
-         EvSjVyvJzYaGYyjBeK/BH02VZa7OUaqVwIETMSSy9zpvzHFDDbxrV4DAFgHCrroETmp1
-         JxKft+Kka7wHB+jGT10dOVyFO1/SxxKaARemT8vcS9qLoF+Ca9GjjnEEnm24xVppsn/5
-         xKSA==
-X-Forwarded-Encrypted: i=1; AL+hErHSTaaTiym4kt9lbpR1FAA/RHCO2ieWYL4Yfuu8f1aaGltoUEF3RUPCdFVcc5mQU6A/X8MAWfxXLaQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjPAEvLdmRb0e638HlIimtQVxLZRZqPGnXMfvl9IYx5iin8a3k
-	1fLVR9/UduzRbMz8QosSLUr1jcQMfGKPebhNleIicOKmCkWj4BLgsi1ssMW7PnsrS3wHGYCTQXR
-	DqH4kF/E+QeJnH6OvOXtznkTBhHW2lDaRpmwzGTqtHn9fBQi5ulztAeCPkwhnCA==
-X-Gm-Gg: AZFdTZcdfk2q7TOWg6qOLL0uOgoccU0i3ZssQrKKaAhEQuVbuMIvuMl8Q9rqwGaP+Xm
-	QzSz0ZfIaJGifhDgP0u2HCMF+eSmZtl1YjsjtphEeiXFNA4AGCQGuwCCleEzFMtxlP4egL1YsQt
-	iFg79p3RDfECV4vopjdRLSDJ5EYynChLq+8ZZl4znVPrDcOzwRizjGWZuBo4j52TF23etry5pZE
-	kvARCdPE4KArmKzZXYjZVvKyl3n+4NOsqjcg/e2E3hiU78jPLDdLGzvuqcZxyC4lE0GiTa7a+5T
-	MYxvyPQMKsaMSg9YvW88VYGG9UGWn5rHPd9glquL2Yc65C5RWI9UcCEVi13ZHpBz55W0ifm5Qnx
-	ZwgxM42WT7bIuxCrgNxuiv5eAV5j6S5pneHPTdTqGOwDUm4XzHvCU+GgMg+FYe4gXbm1BLKQY3J
-	oWMN/7njA=
-X-Received: by 2002:a17:90b:1d0d:b0:3a4:f75d:d194 with SMTP id 98e67ed59e1d1-3b96fe7d47emr4043664a91.36.1797585136351;
-        Fri, 18 Dec 2026 01:12:16 -0800 (PST)
-X-Received: by 2002:a17:90b:1d0d:b0:3a4:f75d:d194 with SMTP id 98e67ed59e1d1-3b96fe7d47emr4043558a91.36.1797585134867;
-        Fri, 18 Dec 2026 01:12:14 -0800 (PST)
+        bh=6ZWdYv+Z2bm8fuAP5zs4aWQWrAolhutLAfic/aI0VZM=;
+        b=re6BuS3YHiVj2q4QzAm6GmQP4ztFgYeY+M0ClEYvXtwMhD/OYKIpF4//vQ2RMXta6b
+         FXE4ysxMcvDYq4PYbVzDFVWf00s8kbtWOJ38HLkCUalIznXazIcApl8k+DDJ+m4F1v68
+         BbY5O2qQuA4RtRK2PzK4kkXpgKI7YrMIcj9JrGrWC2TJO422XbtxY7Yt0hWkIcx4dQ4k
+         6z9xyERQZzTDauY8tABpRIfgood9tEnvw58WloEAqGJjythcyF9i2LAIbAo4ylx9iXG3
+         W8UkvoONzyUIP2F06OK16xYZtQ1i/QNpRE3uPXciWYcFfpikuLMf3zXK60C+E4bQTrfl
+         OR1Q==
+X-Forwarded-Encrypted: i=1; AL+hErGMlZiflnuOBVa0EUwtq9yNk5KKv5e87AV1dCTrXD+A/AN07uYf3DD8Y7owu6kHV/F8l0zt0Ssb3YY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKrrxYUmvF3YP5+bZJXjIzf20QSpUvGDP78hmB0jBeuAOCf6PG
+	TiFKEFpDAUnlosC9UYX2MyolJHjH5PKuxZ+ZzwApWsxY/QUCPoUj+RMtgz/3aCA4IA6CoJOHGdv
+	TYLVBiGRkGyFPn7ffXXmK3ZQTWbr3J2k8q+hlDLwb2Xr7MO8yxy5fy34GbQsEKw==
+X-Gm-Gg: AZFdTZcui5UYMQ3n5/oVsqpDVTAJd4F0M5yBWVi6a7mpPuG4ZV5etZfab5+ZdHhaHAo
+	Pn99FdPEbNhUql9HQZHwbch7aovsn9+u84nrAVYb12uCCnkjMimHinc71OIUa/lPm1XgL+GNao2
+	iARh0GOZm6Arg59xpoYMagZe03+1XuHQPIKvQInMshTlJsRJYyD2+MSTio9J4N/4np5UCW73GzO
+	e2mi4sYECS7gEr8M3uTqqEsDVjYvvfOiVuwKgsR+eddrFmoQ3IOOPHWT9NGtNy+j8EFi7YDHN/v
+	lo7ZV5g8qs3dLpT7YcTMJTpMOJ/tPiQt0bzPYTUD0q7mcemWpJR/viaQ9CMFHoNCWKUKhS5yedC
+	6hFCxJtLqjcQ2Zgx/enoAy6VW8rfP72MO3yXAeFdbjqhRbccrLNjvNdtFxcLnKz6j4WxCSGM6I+
+	KYwD/c3I0=
+X-Received: by 2002:a05:6a00:2e92:b0:8ef:1d06:75d2 with SMTP id d2e1a72fcca58-8f2123b417bmr3554640b3a.47.1797585141961;
+        Fri, 18 Dec 2026 01:12:21 -0800 (PST)
+X-Received: by 2002:a05:6a00:2e92:b0:8ef:1d06:75d2 with SMTP id d2e1a72fcca58-8f2123b417bmr3554604b3a.47.1797585141401;
+        Fri, 18 Dec 2026 01:12:21 -0800 (PST)
 Received: from [127.0.0.1] ([2401:4900:1cc4:f16a:5ac:de56:d230:4043])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2f7dsm10661122b3a.29.2026.12.18.01.12.08
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2f7dsm10661122b3a.29.2026.12.18.01.12.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:12:14 -0800 (PST)
+        Fri, 18 Dec 2026 01:12:20 -0800 (PST)
 From: Mukesh Pilaniya <mpilaniy@redhat.com>
-Date: Fri, 18 Dec 2026 14:41:47 +0530
-Subject: [PATCH v4 2/3] arm64: kexec_file: register the EFI zboot loader
+Date: Fri, 18 Dec 2026 14:41:48 +0530
+Subject: [PATCH v4 3/3] arm64: kexec_file: support zstd zboot images
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -114,7 +114,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-zboot-loader-v4-2-40c431cd185c@redhat.com>
+Message-Id: <20261218-zboot-loader-v4-3-40c431cd185c@redhat.com>
 References: <20261218-zboot-loader-v4-0-40c431cd185c@redhat.com>
 In-Reply-To: <20261218-zboot-loader-v4-0-40c431cd185c@redhat.com>
 To: Catalin Marinas <catalin.marinas@arm.com>, 
@@ -131,44 +131,247 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Add the zboot loader to the arm64 kexec_file loader list, ahead of the
-bare Image loader, so kexec_file_load() accepts and verifies a signed
-zboot image.
+A CONFIG_KERNEL_ZSTD build packages the Image as a zstd rather than a
+gzip zboot payload. Recognise zstd (and the legacy zstd22 name) and
+decompress it with the in-kernel zstd decompressor, taking the size from
+the frame header or, for older images, the trailing word. Payloads that
+are not a plain zstd frame are rejected.
 
 Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 ---
- arch/arm64/include/asm/kexec.h         | 3 +++
- arch/arm64/kernel/machine_kexec_file.c | 3 +++
- 2 files changed, 6 insertions(+)
+ arch/arm64/kernel/kexec_zboot.c | 125 +++++++++++++++++++++++++++++++++++-----
+ kernel/Kconfig.kexec            |   1 +
+ 2 files changed, 110 insertions(+), 16 deletions(-)
 
-diff --git a/arch/arm64/include/asm/kexec.h b/arch/arm64/include/asm/kexec.h
-index 0be042ec22c1..5290bff41944 100644
---- a/arch/arm64/include/asm/kexec.h
-+++ b/arch/arm64/include/asm/kexec.h
-@@ -122,6 +122,9 @@ struct kimage_arch {
+diff --git a/arch/arm64/kernel/kexec_zboot.c b/arch/arm64/kernel/kexec_zboot.c
+index e7b4315d4594..2fc3c9ff0880 100644
+--- a/arch/arm64/kernel/kexec_zboot.c
++++ b/arch/arm64/kernel/kexec_zboot.c
+@@ -1,10 +1,9 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+  * Kexec loader for EFI zboot images (vmlinuz.efi): a signed PE/COFF wrapper
+- * around a gzip-compressed arm64 Image. Verify the signature over the whole
+- * file, decompress the payload, and load the Image with the arm64 Image
+- * loader. zlib is used directly as the lib/decompress_* helpers are __init
+- * only.
++ * around a compressed arm64 Image. Verify the signature over the whole file,
++ * decompress the payload, and load the Image with the arm64 Image loader.
++ * zlib/zstd are used directly as the lib/decompress_* helpers are __init only.
+  */
  
- #ifdef CONFIG_KEXEC_FILE
- extern const struct kexec_file_ops kexec_image_ops;
-+#ifdef CONFIG_KEXEC_ZBOOT
-+extern const struct kexec_file_ops kexec_zboot_ops;
-+#endif
- 
- int arch_kimage_file_post_load_cleanup(struct kimage *image);
- #define arch_kimage_file_post_load_cleanup arch_kimage_file_post_load_cleanup
-diff --git a/arch/arm64/kernel/machine_kexec_file.c b/arch/arm64/kernel/machine_kexec_file.c
-index 14f453dd0946..58a8a6e67dca 100644
---- a/arch/arm64/kernel/machine_kexec_file.c
-+++ b/arch/arm64/kernel/machine_kexec_file.c
-@@ -23,6 +23,9 @@
+ #define pr_fmt(fmt)	"kexec_file(zboot): " fmt
+@@ -23,6 +22,7 @@
+ #include <linux/unaligned.h>
  #include <linux/vmalloc.h>
+ #include <linux/zlib.h>
++#include <linux/zstd.h>
  
- const struct kexec_file_ops * const kexec_file_loaders[] = {
-+#ifdef CONFIG_KEXEC_ZBOOT
-+	&kexec_zboot_ops,
-+#endif
- 	&kexec_image_ops,
- 	NULL
+ #include <asm/image.h>
+ 
+@@ -33,7 +33,7 @@ struct arm64_zboot_header {
+ 	__le32	payload_offset;
+ 	__le32	payload_size;
+ 	__le64	load_size;		/* decompressed Image size */
+-	char	compression_type[32];	/* "gzip" */
++	char	compression_type[32];	/* "gzip" or "zstd" */
+ 	__le32	linux_magic;		/* LINUX_PE_MAGIC */
+ 	__le32	pe_header_offset;
  };
+@@ -47,16 +47,23 @@ static_assert(sizeof(struct arm64_zboot_header) == 0x40);
+ /* Sanity bound on the decompressed Image size. */
+ #define ZBOOT_MAX_IMAGE_SIZE	SZ_1G
+ 
++enum zboot_comp {
++	ZBOOT_COMP_GZIP,
++	ZBOOT_COMP_ZSTD,
++};
++
+ /* Kept alive until the loaded segments have been copied. */
+ struct arm64_zboot_loader_data {
+ 	void *image_buf;
+ };
+ 
+-/* Validate the header and locate the gzip payload. */
++/* Validate the header and locate the payload. */
+ static int zboot_parse(const char *buf, unsigned long len,
+-		       const u8 **payload, unsigned long *payload_len)
++		       const u8 **payload, unsigned long *payload_len,
++		       enum zboot_comp *comp)
+ {
+ 	const struct arm64_zboot_header *h = (const void *)buf;
++	enum zboot_comp c;
+ 	u32 off, size;
+ 
+ 	if (!buf || len < sizeof(*h))
+@@ -69,27 +76,37 @@ static int zboot_parse(const char *buf, unsigned long len,
+ 	    le32_to_cpu(h->pe_header_offset) >= len)
+ 		return -ENOEXEC;
+ 
+-	if (strncmp(h->compression_type, "gzip", sizeof(h->compression_type)))
++	if (!strncmp(h->compression_type, "gzip", sizeof(h->compression_type)))
++		c = ZBOOT_COMP_GZIP;
++	/* Pre-0b2c29fb68f8 kernels recorded "zstd22"; the layout is the same. */
++	else if (!strncmp(h->compression_type, "zstd", sizeof(h->compression_type)) ||
++		 !strncmp(h->compression_type, "zstd22", sizeof(h->compression_type)))
++		c = ZBOOT_COMP_ZSTD;
++	else
+ 		return -ENOEXEC;
+ 
+ 	off = le32_to_cpu(h->payload_offset);
+ 	size = le32_to_cpu(h->payload_size);
+ 
+-	/* Payload (with gzip framing) must lie within the file. */
+-	if (off < sizeof(*h) || off > len || size > len - off ||
+-	    size < GZIP_HEADER_LEN + GZIP_TRAILER_LEN)
++	/* The payload must lie within the file. */
++	if (off < sizeof(*h) || off > len || size > len - off)
++		return -ENOEXEC;
++	if (c == ZBOOT_COMP_GZIP ? size < GZIP_HEADER_LEN + GZIP_TRAILER_LEN
++				 : size < 8)
+ 		return -ENOEXEC;
+ 
+ 	if (payload) {
+ 		*payload = (const u8 *)buf + off;
+ 		*payload_len = size;
+ 	}
++	if (comp)
++		*comp = c;
+ 	return 0;
+ }
+ 
+ static int zboot_probe(const char *kernel_buf, unsigned long kernel_len)
+ {
+-	return zboot_parse(kernel_buf, kernel_len, NULL, NULL);
++	return zboot_parse(kernel_buf, kernel_len, NULL, NULL, NULL);
+ }
+ 
+ /* Inflate a gzip stream into a pre-sized buffer and check its CRC. */
+@@ -164,6 +181,68 @@ static int zboot_gunzip(const u8 *in, unsigned long in_len,
+ 	return 0;
+ }
+ 
++/* Decompress one zstd frame; it carries its own integrity checksum. */
++static int zboot_unzstd(const u8 *in, unsigned long in_len,
++			void *out, unsigned long out_len)
++{
++	zstd_dctx *dctx;
++	void *workspace;
++	size_t wslen, rc;
++	int ret = -EIO;
++
++	wslen = zstd_dctx_workspace_bound();
++	workspace = vmalloc(wslen);
++	if (!workspace)
++		return -ENOMEM;
++
++	dctx = zstd_init_dctx(workspace, wslen);
++	if (dctx) {
++		rc = zstd_decompress_dctx(dctx, out, out_len, in, in_len);
++		if (!zstd_is_error(rc) && rc == out_len)
++			ret = 0;
++	}
++
++	vfree(workspace);
++	return ret;
++}
++
++/*
++ * Older images (pre-9bb15b6bedd5) append the uncompressed size after the
++ * frame instead of recording it in the frame header.
++ */
++static int zboot_zstd_isize(const u8 *payload, unsigned long payload_len,
++			    const u8 *buf_end, u32 *isize)
++{
++	zstd_frame_header hdr;
++	size_t rc;
++
++	rc = zstd_get_frame_header(&hdr, payload, payload_len);
++	if (rc)
++		return -EINVAL;
++	/* hdr is only valid on success, and must be a plain frame. */
++	if (hdr.frameType != ZSTD_frame)
++		return -EINVAL;
++
++	/* zstd_decompress_dctx() also accepts trailing frames. */
++	rc = zstd_find_frame_compressed_size(payload, payload_len);
++	if (zstd_is_error(rc) || rc != payload_len)
++		return -EINVAL;
++
++	if (hdr.frameContentSize != ZSTD_CONTENTSIZE_UNKNOWN) {
++		if (!hdr.frameContentSize ||
++		    hdr.frameContentSize > ZBOOT_MAX_IMAGE_SIZE)
++			return -EINVAL;
++		*isize = hdr.frameContentSize;
++		return 0;
++	}
++
++	if (buf_end - payload < payload_len + sizeof(*isize))
++		return -EINVAL;
++
++	*isize = get_unaligned_le32(payload + payload_len);
++	return 0;
++}
++
+ static void *zboot_load(struct kimage *image,
+ 			char *kernel, unsigned long kernel_len,
+ 			char *initrd, unsigned long initrd_len,
+@@ -173,17 +252,28 @@ static void *zboot_load(struct kimage *image,
+ 	struct arm64_image_header *h;
+ 	const u8 *payload;
+ 	unsigned long payload_len;
++	enum zboot_comp comp;
+ 	void *image_buf, *ret;
+ 	u64 image_size, text_offset, memsz;
+ 	u32 isize;
+ 	int rc;
+ 
+-	rc = zboot_parse(kernel, kernel_len, &payload, &payload_len);
++	rc = zboot_parse(kernel, kernel_len, &payload, &payload_len, &comp);
+ 	if (rc)
+ 		return ERR_PTR(rc);
+ 
+-	/* The gzip trailer's last 4 bytes hold the uncompressed size. */
+-	isize = get_unaligned_le32(payload + payload_len - 4);
++	if (comp == ZBOOT_COMP_GZIP) {
++		/* The gzip trailer's last 4 bytes hold the uncompressed size. */
++		isize = get_unaligned_le32(payload + payload_len - 4);
++	} else {
++		rc = zboot_zstd_isize(payload, payload_len,
++				      kernel + kernel_len, &isize);
++		if (rc) {
++			pr_err("zstd payload has no recorded size\n");
++			return ERR_PTR(rc);
++		}
++	}
++
+ 	if (isize < sizeof(struct arm64_image_header) ||
+ 	    isize > ZBOOT_MAX_IMAGE_SIZE) {
+ 		pr_err("Implausible decompressed size %u\n", isize);
+@@ -194,7 +284,10 @@ static void *zboot_load(struct kimage *image,
+ 	if (!image_buf)
+ 		return ERR_PTR(-ENOMEM);
+ 
+-	rc = zboot_gunzip(payload, payload_len, image_buf, isize);
++	if (comp == ZBOOT_COMP_GZIP)
++		rc = zboot_gunzip(payload, payload_len, image_buf, isize);
++	else
++		rc = zboot_unzstd(payload, payload_len, image_buf, isize);
+ 	if (rc) {
+ 		pr_err("Failed to decompress payload: %d\n", rc);
+ 		goto err_free_buf;
+diff --git a/kernel/Kconfig.kexec b/kernel/Kconfig.kexec
+index 7c88bfb63e92..95993a09dfe3 100644
+--- a/kernel/Kconfig.kexec
++++ b/kernel/Kconfig.kexec
+@@ -129,6 +129,7 @@ config KEXEC_ZBOOT
+ 	depends on KEXEC_FILE
+ 	select CRC32
+ 	select ZLIB_INFLATE
++	select ZSTD_DECOMPRESS
+ 	help
+ 	  Enable loading EFI zboot images with kexec_file_load(). The
+ 	  signature is verified over the whole PE/COFF wrapper and the
 
 -- 
 Git-155)
