@@ -1,101 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612179;
-	b=Q+hcUjHlh6RI5S3KE2TVMfdQo6IP7rNyrk2ZZXF326ev90Z77sB/KYKff+4Vvp07l6lb
-	 p7qfVy3KXv3bM2qjxDhBOohr6t/LC/Kv5oFByej99hrG+AhuxQUpx6xHUEsEunMDnaXeV
-	 dzHaDVRpQUOK2+O95JizNZEdIsC5hyXZYRFPWIBm1zqJPuQtMYgSV9h2ZTzlS3vfMazrI
-	 OoIyw6SLllHs5Cu6zkjFlqOL6SAx2q9fzOJxl/4TXt/wCnxY+6DzWte3EaqLK1ilJ9MNu
-	 aREyx6PWwCGf5Ckh2j0RSa/lVg/HxEl0+3ssHcStlRsqWlWgGUsmmKqRmgtbs7vkFjQ==
+	t=1797612344;
+	b=pcN/rPT2sk12jTM00uxFvsUPdTR8trR6JsWJFTf5OfLR+XHJMYiUDDODoHlSSYmPqHJ/
+	 f8AHq9b004tKCAHr6xnzaUUOdEincHfufwUpzqYTOXlDORT2mb7kFNEkT/rLEJtu/iZeN
+	 tqjWtpzazqzKQKn9r9A87kkuzQZ25G2aKVJHhUgUSvd/igCuYZwnDs3n1jUuTlp/+bQ6v
+	 IiyN0/DRoUz5HITrK2NLBc6vBueMLTtSwlWORf16urqJkU3VVvuZP3noFkT+l+GjVlqsc
+	 dU3V9UdW12iK56+31myLlXKMVViup98fy8RMkmOqMIj325dJ425GnPHH97BfcPpALWA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612179;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Sx31I8zVkDT7dCParb1JWe4hjfbIYoT0NhxLYIBun98=;
-	b=WeilTP94CqQFUks4EEBKqwVWMFJH2VgXCzWp7GL36dhUfaAO6f7SRSDoitWEw8J1DbHe
-	 z+6wEdTwB2I0JV177Tzx82wyxLx+JcOoaA7BqY+NwyQo6h3fhzdWvCc9b4Tukr2F2eIbi
-	 AbdxSY9FXabx43Zd4U96S0bSkfopyuK4+FCVdL4PtCW+PIXmXT97EAjqUHyM/fp24zRjx
-	 6C9CaFDMhcfROJGV3BU5HC5/NJfTknElMuZRuAJ1LL047UdyfJWJh37C0QUYmODTz5Fxk
-	 knnx17NUM9SpHGq+QXhHz/D1XNpfCxBZx8k8wKUD4r2poJrbTnG9GI4N8D7MIp/sQbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612344;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=/Vj7GWuVdudxCvacBd9YTcJ3Dnr+11PQHurtj65e304=;
+	b=KMP5zL0+I2HH2Y0LYJkNWINgjfdps+btegtk5Iou0TkQOCnW9Oj2OAtc8qS29H5qF0it
+	 QsvTu8AjIzLNdV3yr9IEPB3R8mzc2Gf+B3BlU8Tfe1jg3hinXeo+CvWZ2ZH6p6nrAmHNx
+	 DcbLyTC0IilthzSG3sLx74muMFhQ3CzNgg810kvprd6M3lMRHCh6BbCPbSn56ib+u6JTz
+	 dJex0v5zeauz/jyNnKf5GsosEf69PZPJJ6zKWeC7yqzGcFif2Sc0E8blEUMMoxS6tTnw1
+	 aOxs2G2ql6dHwAzU/37Cl/otuk7eKmsdQLjhgJDi1oYyGBzFoveKWQqgZjI0iWXrmXw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f2kjpbhs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RsgEfMws;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jNjKmEGW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BAF606A334
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 16:42:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27BAF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF305606A688
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 16:45:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF305606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f2kjpbhs
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-5605ae666fcso24201cf.1
-        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 08:42:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797612177; cv=none;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RsgEfMws;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jNjKmEGW
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIFtwed3018625
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 16:45:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	/Vj7GWuVdudxCvacBd9YTcJ3Dnr+11PQHurtj65e304=; b=RsgEfMwsjJubXu4K
+	8/8gzrrMGJJGnlJjXVKOIF1oL2TpwNHTMMV4n4TQ12BDMEYj46uByADNJayY/SbW
+	DLZdTX6hOx2ip48AMnaRpRxIa8832qd2H6bx6zTvMn+hXRU0hQ9ToHCFeFOG1V0E
+	PUx6iXs4B9wlxycZKdUk+nVCOOGMplCqzuApIJ6+yBwsQeEyxPBtsdgRYLpQIGdE
+	brEszo26y6SZKX2vfpClz+gqxgkNkd0oaE0hPunW6YqoGpqj4c9d6XtEhH9zTG3B
+	cXuoa2N405UVnD61EOka792MU3XSWrSJf7vxuIwkcMoGUeUFwxqIpsEbyr9UNb/E
+	75b0+g==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a3kc2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 16:45:35 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94c92342b0dso309746085a.2
+        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 08:45:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797612335; cv=none;
         d=google.com; s=arc-20260327;
-        b=LcCMXaadMjkcnFhwhLCTuSKCD2SJ0TCW6CkTc1MDyUpehxEmDCRBQNEBmMNs5EfCWt
-         RDZaM/C2gbzhRl42yDt/cgW5++Igj2T1N1RfRe805oX00CSW7ow5iMF1EPGVhO0LUCyE
-         +2PPSVU6hF8xrI3HE9sp5wZkVyou1f/U6uM+C6+a7rlKW/nzZEa3GJblQg1vt51a7c0X
-         P/ZqkKlLStA3+wQ87CzjIhm/g5LBDIBbHuNgInnpoya8rKXIExidzpDnzMFCpu3n0S9Z
-         5fmpbZqEdf/lbiqmvLpoZK0PIEvDgLiyiFk/ipDBa9Ar573Dnet9bnInK0upKIgLFePI
-         iLLw==
+        b=T4NlWfXVDPATgcat/fJBGPvSIbsPDclAghpHL00Rfg5kzJ0u79drIm6ffiNW4Nf4bv
+         H1kyfyJELT+e8w0bs2gHbmffk06NPQXgVhpHUo8kop5+VT2r+zdMunwY2GhJMn+P3WrP
+         81rnWwxpvMnRgYIVO16QqYggr6Kr6hDPWXJys/hboraBZDVRnYQxpdfFhTGNGmINnLR8
+         Ak55PjJ2S2IKJhhlsYN+wYZGv56tYRtXSTvsmhekYXmg4Dli6RiOP+930twoLVPBDm4K
+         MCNyA3Q6wmyY9AdDL59t7wJOGE3leOIFcG+hCsLEt5j3dDIT1EYa/rZvnEp/F7xcUhLQ
+         VtTg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Sx31I8zVkDT7dCParb1JWe4hjfbIYoT0NhxLYIBun98=;
-        fh=+kf4qaQgiKxHv7vzf3ZgDaK1ahar1UscJ6GCf8rGgLM=;
-        b=dVv4t075DU0Tf2CFGTDp3JX3hlamMsZiD8D6P19SzT5pLMB+KyqseFAjRUewxGgVEp
-         25wLV+YDeY2XQDDNmUeCr0TbV99RL8S7HlXWV5e25zL1IGkKQslDraPT1/cA3n9APSw+
-         PN7rSRtlKLfWy8IGwv1Pr0l3Wx6OqucrtsWKDU/SMOKCkoerjP4SlBIc3c9DBAbH7qfl
-         Fff4ALufAbwHBf6j+KDu73DCXvvxkA0AlaPJNtu079mD83aPfgouiWeYTt0ewvoLfElt
-         O4OCgSx79gc1NqGvoX/SCAUsX6IEaeld0OHGhQz1WYkJmbp0PVmkvXBeiQo/86IQGI1Z
-         VQcQ==;
+        bh=/Vj7GWuVdudxCvacBd9YTcJ3Dnr+11PQHurtj65e304=;
+        fh=T5dY1RsYGp+poxseUhkC88l7WPAJRr74KxoX6ypoQpQ=;
+        b=fXCi5E/e1qD4a0zrETXRq99SNuSdiCG7F+ul2U9Vsp1h3hTbP3NT9OLSQcvzaFqSon
+         YQjsLouCjnURjldPPNzhrCNwxEgqVJV2cfySuaO9Lbnb4ngVPQPi91ripVQgkyYqlgk8
+         vWORjEE8faRXkKh5fag5qDtS+xCECEwmqjaOrjPNIm7BjgglXb8sJFozqWrTsL6Fsqq2
+         j73vTAy4uB+Ubro3z/+L+waIRwT0AYmh/uMDaG3qdP97q9sdLbrJqv/wWiArdCnOvAUX
+         cQhzHppA9QB0Or4fLv8ty/QeodkiZb/IHzr6Epo9fF0Mp9mJk9faUcbukICNOlThcUe2
+         IE+Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797612177; x=1798216977; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797612335; x=1798217135; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Sx31I8zVkDT7dCParb1JWe4hjfbIYoT0NhxLYIBun98=;
-        b=f2kjpbhspezi2W3JYCfGg0/X3T6hi2Nn2aklQgjVfnFBxCnnRujf5VkXQMbViENPz7
-         zt0jCzstOrOv4nCqcRbc85vd0HbmktC81PRwxWhD8x9kfZP9BD3g7NPQRTH7q9HSmNbI
-         gBJAG8VWAH9Qo13F0u23Hlw4Od477PY5PcPJShnfal41vKIy9aw7S6T+WsLZhzzvccjk
-         hqfUesxZvOfrb0FumScHG3XR8pIu0n6JGMJXP+qBudELfubNUNORSK9z7RtgwZtbcB+I
-         +ZfnWyWNEP9cteNCaz7keW8d7cx4PF7d83mI9a8g++0Mz96z4j3UYX+diunQsSBAtvF9
-         gzew==
+        bh=/Vj7GWuVdudxCvacBd9YTcJ3Dnr+11PQHurtj65e304=;
+        b=jNjKmEGWEJPXro3hQjwtaVFOuIwew8BO2laq9gU7dyniJB5uawKQVZjiU6r2YbeBEz
+         LV6Ply5ETjIl3UoqOAhkgAN7TFKPN8VEO6RVCw5HvilSaGGKJHSec8R2xnOEU22fTUse
+         62xryj09F+CLqsXAJ8EC5fkWV70JjeLnelTBIoF5KQ38UR5dyiLM6NBTuqeN9kYs60iT
+         +KIBxi6hyXa+CgUOoyO6dn2mHtjAvM/vhXfw+TaMQ6kfIB0EroYvionPjNqXpJudEjN3
+         MleeYmfcKd43aSoQtQ3OPMSdwFwIjMTpl+3lm8GgujwSTEXuPcxGqYOt+kN5N3VVwmTZ
+         AaXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612177; x=1798216977;
+        d=1e100.net; s=20260707; t=1797612335; x=1798217135;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Sx31I8zVkDT7dCParb1JWe4hjfbIYoT0NhxLYIBun98=;
-        b=RYK9Poww3M1jgWvlUlCJVoJGtZIx0kDN2p5mY93kkEuYgH2nY6ITIpnM/osaH4HnUB
-         faNVfYSTCDkU1su9GD8BXg86gBpZ2sUKzDmsyuGXTunO4Rcpyj4Vp99QtoFV6T9kWlnn
-         VtDoxtsurutVIiOWtPEvgG91IZaJnvRIrd8Uleh6roqzmKR4k/KfaAeBdGAaXlxFggKg
-         N0X0WOT0z8GAaMkAihmXbrhJhWesbOs/xQD5kNQ/WHJXCI3a2yAMpLdie2uCuXK/Kwyz
-         j+RYKnVXf2QJRvHYxTD2oxgXy6klxTpZKvrjEm4fLPNHh1zB3MBnwimbcspsIMNQbhY/
-         nHdA==
-X-Forwarded-Encrypted: i=1; AL+hErGZ3dYmDMP/jUGaWvDOdpDzUFg2huoNNKw0Uw3V+TWqabTwOjivHw/fzzN20bSRS4vBNrQCwyjjo4g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxNrKB3wntesb6Nq5qVIKGWqNXRmfFWqmhTRo3RcaNOxQzl3kQ
-	df6ry2+dk7RJ+9UIF7zXZ0zgFHBuy8ffd+PqeW3DakFGGPsQvqhCJTIVH08f+TwFvRRPqygQBqm
-	S+mCFjJpIA2b5rOVrt0GpaR4SO8AiO/WAoBwCRAPs
-X-Gm-Gg: AZFdTZeStkKZ8T6vBYnbfT63kZQosw+OfShkdUS/KNb6qa2WvaMNE1KCel9IbVninkw
-	GLHOIVIZwGLUcA3g3HLt7eVDPG1iMC/CzO2taM2yzH3mSTNnX6Oh14W4HLAXks7CqZlL4aj/w9q
-	KUT1W54lWe3MGW1tRHiGX/5GyIVW89iTQtHVyKmy9rzC1mlY1RaWfcwNYZVhajlg4aVmUy549xM
-	jQY17fSm6ZEB1WauEabKZ0tHochwiwRBrBqQK59bE/7XHw2CMw3Knk627/tvviHN2P/PYgzwsi/
-	FhoMdmdq/3LJF9+7iMi+tYcbkJhZJq1epKJxp1R7553nQH4TCYkoFiOrYeu0Awwolras8H9ZIcJ
-	OVJYzsXGTIcfb8vjFdD2BTXzPNPe57ueI3MOmfAC0uFhatdlkYlNKPWzf8STOobTu5pooP0r2Jf
-	ocNVlp32JUlD7cPGqS
-X-Received: by 2002:a05:622a:5814:b0:55e:ac38:d3c with SMTP id
- d75a77b69052e-5605c383ee6mr10219201cf.29.1797612176186; Fri, 18 Dec 2026
- 08:42:56 -0800 (PST)
+        bh=/Vj7GWuVdudxCvacBd9YTcJ3Dnr+11PQHurtj65e304=;
+        b=UauVKRIrOXAumpyU1J6JcTHdUDZQ0osYebsYQTlFIvTRKpd78hs3eGuBFxV2LUJrY7
+         3Zl0msSpIe3c1/tVfo9oKsRUeEr00ENtyXSf/iCV8+WlT4xTZ0luleZj775LcMWNZDhF
+         RpndisqmO6YMyVFVyf48+kmmCOcgn+dc+HqLAtBCPugyzKyNnVnwO2nbiv+/Aci4HgrS
+         ivcD38s+TlPqR6G3FS5OcPpql2KoaJv2A93Zd+H3l697kh3g8gtgI5R37yKMc9JOd4z8
+         Ku0hySIhPQVTRJWQls6QXescDkiZYG6zxRTc9EDkabX7hlURLAoU47L/YuXLPlG4LJtO
+         G4zQ==
+X-Forwarded-Encrypted: i=1; AL+hErFP2U8WTa5+4HuAOehyIdNJ47y0XH4rHM7WnqEES5D86VY4rppnf97d18eJMNJ2FX5VAh8NtscJnEo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBW/t/I3fvzNaz4E/EaRXhRfBiUw129Ij6GsG6AqUdmcHqixKh
+	7bLHj9uGOju1UKTSOVeyx4JcmkQko+Z1Q7TCH6RnZAgri/MoCiELv636bHpDxRDmd1fW33kaC1i
+	eeZMNkq5a2wwUH/cbosVqPAWxgT91c2j46VErp3DaUNYbSF7LFmY3F2wnjOLLIQxz2NfiTS6nt1
+	YY3/8Nx5cvsx3k7MT8Eywq00KiGu99DVbredwl0A==
+X-Gm-Gg: AZFdTZd5rk6kzsPiC3el5bAEoy2B3yXkT+BZdJySY8eMtWQ8eLCPedIVSVec3xOlniu
+	BuQu1JB7sCmEUvr87V5BzKqCnYrzLLpDludsyzDYnkQEs2F5Saf7f5suaDVGz54au/pXTYAQswL
+	/WWCA5OouIT+nSLfDNr5drlt/Ak2Ov1SnyI5DKDl2q4VupFGB/wwFNa4r0Lq+wC/nlHYI4AqWMD
+	+QILS/+jpRWN2JDroXZpoBNRe6mwVgHYpj8oFcnfOncMHACwIyp60p53DfTUvZ4xZNIb1w2T9FS
+	cWBfsvlkfCoBSrTvKmo1SlQhBFn1Mh3J2JLmXjc=
+X-Received: by 2002:a05:620a:4444:b0:94f:1ae8:1a26 with SMTP id af79cd13be357-94f1ae81bfamr1073121285a.77.1797612333192;
+        Fri, 18 Dec 2026 08:45:33 -0800 (PST)
+X-Received: by 2002:a05:620a:4444:b0:94f:1ae8:1a26 with SMTP id
+ af79cd13be357-94f1ae81bfamr1073097985a.77.1797612331434; Fri, 18 Dec 2026
+ 08:45:31 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,998 +129,3145 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217155756.3506853-1-surenb@google.com> <20261217155756.3506853-6-surenb@google.com>
- <ayVLthKiEZcEBF3D@gremlin>
-In-Reply-To: <ayVLthKiEZcEBF3D@gremlin>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Fri, 18 Dec 2026 08:42:44 -0800
-X-Gm-Features: Aa3M54r29ANmXiHtJ4no5rqATtXi0KUSvoA7AqtLO5MexSWVP54ZKUHaPDlAGCQ
-Message-ID: <CAJuCfpGd9xFfno9sWcyKEjjFnt0v2uV4mn8hqodzZ=wb=F665Q@mail.gmail.com>
-Subject: Re: [PATCH v2 5/5] mm/vma: add struct vma_read_context for VMA lock
- or mmap_lock readers
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, 
-	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
-	yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, 
-	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	bpf@vger.kernel.org
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com> <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>
+In-Reply-To: <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 17:45:19 +0100
+X-Gm-Features: Aa3M54rGa8Bu5fiflLrhfsaiVRm4ft99Z1qZLpMDjiMnV6u0whBpaFEJNeKphpg
+Message-ID: <CAFEp6-0n2EZFjyZEqiZgXGNARJYdyNHKto0-y5aPRDPFsawG7A@mail.gmail.com>
+Subject: Re: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
+To: jackbb_wu@compal.com
+Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Wen-Zhi Huang <wen-zhi.huang@mediatek.com>,
+        Shi-Wei Yeh <shi-wei.yeh@mediatek.com>,
+        Minano Tseng <Minano.tseng@mediatek.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Robert Yu <robert_yu@compal.com>, Jeff Chang <Jeff_Chang@compal.com>,
+        Eric Dumazet <edumazet@kernel.org>, linux-kernel@vger.kernel.org,
+        netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org, linux-doc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b256330 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8 a=3D83DlupAAAA:8
+ a=aCNFYf8-kSenpy-g748A:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+ a=LLo2LcjZcqwTTUQ_I4Ao:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2NiBTYWx0ZWRfX3d4kQHpaQp6L
+ 12GRWkLaXD5QejP8nb7Fqa7Vsm7cBcvQawEyVgzHT+FevTrBHeAI3F+29NNcmSvyEzYUkKhLDO6
+ rS6wIledRyaXnbNXmiPYNJ6yQeV66e8DekYALkgpPanAWUtntuNuzPMbz0aF6vFqPehyNCd8AL1
+ pOJqAf8lQNler2dHHHfjhQgqJ45gTnPrfZ9tbf5jw2gAWfBeWSukooe744WRsTXDADTpcmF9oeh
+ 8BHtRI9KLojhNYYDTUbLH3drwWwCAwOR9bgnqugi0SV1wUOdfeOVhNlEoUCKDvx9lfg8orr0Q4s
+ V6SkYocrDDGcDcaX3K2eBPEZMXdmcrbHjXOw0bnSPCIgHlmikRsPYQZjYLxSaEuZAxtJYLuQEvr
+ XlOrqMq3gJPcx+9Fg2eryHB4WDJZ3PBtLvygxJtT3Sw0WSOB0Bugew+sg5z69M6Fkmebs5rTCBf
+ iU+Al/aFczAsYXNADng==
+X-Proofpoint-ORIG-GUID: c-D_-9MNbTxHyXgMfr9CtSOLdjWx3Q0G
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2NiBTYWx0ZWRfXz4qdIw/2ZI6d
+ Uwq+QIV41ZvyYFSxUB5PCQPbmmY/5P+mu5q4lfwmPGiN8VoFOTuJjSUfeQWAi4d8EA1zEgazT2Z
+ LAk9dVCW6L+VBQVAbNSjeFGUJpU0rCU=
+X-Proofpoint-GUID: c-D_-9MNbTxHyXgMfr9CtSOLdjWx3Q0G
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180066
 
-On Fri, Dec 18, 2026 at 7:23=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
-rg> wrote:
+Hi Jack,
+
+On Wed, Dec 9, 2026 at 11:05=E2=80=AFAM Jack Wu via B4 Relay
+<devnull+jackbb_wu.compal.com@kernel.org> wrote:
 >
-> On Thu, Dec 17, 2026 at 07:57:56AM -0800, Suren Baghdasaryan wrote:
-> > Some readers prefer the VMA read lock but have to be able to operate
-> > under the mmap read lock instead, and so need to remember which of the
-> > two they ended up with in order to release the right one. Each of them
-> > has grown its own structure and helpers for that:
-> >
-> > - fs/proc/task_mmu.c has struct proc_maps_locking_ctx, consisting of th=
-e
-> >   mm, the read-locked VMA and a flag telling whether the mmap lock is
-> >   held, along with unlock_ctx_vma() and unlock_ctx_mm() and four copies
-> >   of the if/else picking between them.
-> >
-> > - The BPF stack map build ID code has struct stack_map_vma_lock with
-> >   stack_map_lock_vma() and stack_map_unlock_vma(), which open-code
-> >   vma_start_read_unlocked() with the mmap lock trylocked rather than
-> >   locked in the slow path, as the BPF program might be running in a
-> >   context which already holds it.
-> >
-> > Add struct vma_read_context (with mutually exclusive locked_vma and
-> > mmap_locked state) and new VMA locking APIs:
-> >
-> > - vma_read_context_init(), which initialises a context for an mm.
-> >
-> > - vma_read_context_is_mmap_locked(), which reports whether the context
-> >   holds the mmap read lock.
-> >
-> > - vma_read_context_trylock(), which finds the VMA at an address and
-> >   read-locks it, using the mmap read lock to get past a writer only if
-> >   it can be taken without waiting. If the VMA cannot be read-locked eve=
-n
-> >   then, because of !CONFIG_MMU or because it has too many readers, the
-> >   mmap read lock is left held instead.
-> >
-> > - vma_read_context_lock_next() and vma_read_context_mmap_lock(), which
-> >   support iterating VMAs under the context and falling back to the mmap
-> >   read lock.
-> >
-> > - vma_read_context_unlock(), which releases whichever lock is held.
-> >
-> > Use the new API in both places. The stack map code loses its private
-> > locking helpers. As a side effect it now resolves the build ID under
-> > the mmap lock in the very unlikely case of vm_refcnt overflow, where
-> > it used to give up. procfs drops its private locking context and helper=
-s
-> > and uses the new context API throughout.
-> >
-> > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+> From: Jack Wu <jackbb_wu@compal.com>
 >
-> In general nice, but I think we can do even better :) see below.
+> The FSM (Finite-state Machine) thread is responsible for
+> synchronizing the actions of different modules. The
+> asynchronous events from the device or the OS will trigger
+> a state transition.
 >
-> > ---
-> >  Documentation/mm/process_addrs.rst |  10 +++
-> >  fs/proc/internal.h                 |   8 +-
-> >  fs/proc/task_mmu.c                 | 132 ++++++++++-------------------
-> >  include/linux/mmap_lock.h          | 116 +++++++++++++++++++++++++
-> >  kernel/bpf/stackmap.c              |  80 +++--------------
-> >  mm/mmap_lock.c                     |  62 ++++++++++++++
-> >  6 files changed, 247 insertions(+), 161 deletions(-)
-> >
-> > diff --git a/Documentation/mm/process_addrs.rst b/Documentation/mm/proc=
-ess_addrs.rst
-> > index e62924d0d437..54e52e17ceb6 100644
-> > --- a/Documentation/mm/process_addrs.rst
-> > +++ b/Documentation/mm/process_addrs.rst
-> > @@ -779,6 +779,16 @@ VMA read locks increment :c:member:`!vma.vm_refcnt=
-` reference counter for their
-> >  duration and the caller of :c:func:`!lock_vma_under_rcu` must drop it =
-via
-> >  :c:func:`!vma_end_read`.
-> >
-> > +Readers which have to be able to operate under the mmap read lock inst=
-ead, for
-> > +example because VMA locks are not available on the kernel configuratio=
-n at
-> > +hand, can use a :c:struct:`!struct vma_read_context`, initialised via
-> > +:c:func:`!vma_read_context_init`. :c:func:`!vma_read_context_trylock`
-> > +stabilises the VMA at an address with a VMA read lock if possible and =
-with the
-> > +mmap read lock otherwise, never waiting for the latter;
-> > +:c:func:`!vma_read_context_lock_next` and
-> > +:c:func:`!vma_read_context_mmap_lock` support VMA iteration; and
-> > +:c:func:`!vma_read_context_unlock` releases whichever lock was taken.
-> > +
-> >  VMA **write** locks are acquired via :c:func:`!vma_start_write` in ins=
-tances where a
-> >  VMA is about to be modified, unlike :c:func:`!vma_start_read` the lock=
- is always
-> >  acquired. An mmap write lock **must** be held for the duration of the =
-VMA write
-> > diff --git a/fs/proc/internal.h b/fs/proc/internal.h
-> > index 9af1f63258b7..22a79b9547ca 100644
-> > --- a/fs/proc/internal.h
-> > +++ b/fs/proc/internal.h
-> > @@ -383,19 +383,13 @@ extern unsigned self_inum, thread_self_inum;
-> >   */
-> >  struct mem_size_stats;
-> >
-> > -struct proc_maps_locking_ctx {
-> > -     struct mm_struct *mm;
-> > -     bool mmap_locked;
-> > -     struct vm_area_struct *locked_vma;
-> > -};
-> > -
-> >  struct proc_maps_private {
-> >       struct inode *inode;
-> >       struct task_struct *task;
-> >       struct vma_iterator iter;
-> >       struct vma_rcu_iter rvmi;
-> >       loff_t last_pos;
-> > -     struct proc_maps_locking_ctx lock_ctx;
-> > +     struct vma_read_context lock_ctx;
-> >  #ifdef CONFIG_NUMA
-> >       struct mempolicy *task_mempolicy;
-> >  #endif
-> > diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-> > index 023868625acd..fc1a8cfb5776 100644
-> > --- a/fs/proc/task_mmu.c
-> > +++ b/fs/proc/task_mmu.c
-> > @@ -135,59 +135,35 @@ static void release_task_mempolicy(struct proc_ma=
-ps_private *priv)
-> >  }
-> >  #endif
-> >
-> > -static void unlock_ctx_mm(struct proc_maps_locking_ctx *lock_ctx)
-> > -{
-> > -     mmap_read_unlock(lock_ctx->mm);
-> > -     lock_ctx->mmap_locked =3D false;
-> > -}
-> > -
-> > -static void unlock_ctx_vma(struct proc_maps_locking_ctx *lock_ctx)
-> > -{
-> > -     if (lock_ctx->locked_vma) {
-> > -             vma_end_read(lock_ctx->locked_vma);
-> > -             lock_ctx->locked_vma =3D NULL;
-> > -     }
-> > -}
-> > -
-> > -static void reset_lock_ctx(struct proc_maps_locking_ctx *lock_ctx)
-> > -{
-> > -     lock_ctx->locked_vma =3D NULL;
-> > -     lock_ctx->mmap_locked =3D false;
-> > -}
-> > -
-> >  static struct vm_area_struct *get_next_vma(struct proc_maps_private *p=
-riv,
-> >                                          loff_t last_pos)
-> >  {
-> > -     struct proc_maps_locking_ctx *lock_ctx =3D &priv->lock_ctx;
-> > -     struct vm_area_struct *vma;
-> > +     struct vma_read_context *lock_ctx =3D &priv->lock_ctx;
-> >       int err;
-> >
-> > -     if (lock_ctx->mmap_locked)
-> > +     if (vma_read_context_is_mmap_locked(lock_ctx))
-> >               return vma_next(&priv->iter);
-> >
-> > -     unlock_ctx_vma(lock_ctx);
-> > -     err =3D lock_next_vma(&priv->rvmi, last_pos, &vma);
-> > +     vma_read_context_unlock(lock_ctx);
-> > +     err =3D vma_read_context_lock_next(lock_ctx, &priv->rvmi, last_po=
-s);
-> >       if (err)
-> >               return ERR_PTR(err);
-> >
-> > -     lock_ctx->locked_vma =3D vma;
-> > -
-> > -     return vma;
-> > +     return lock_ctx->locked_vma;
-> >  }
-> >
-> >  static bool fallback_to_mmap_lock(struct proc_maps_private *priv,
-> >               loff_t pos)
-> >  {
-> > -     struct proc_maps_locking_ctx *lock_ctx =3D &priv->lock_ctx;
-> > +     struct vma_read_context *lock_ctx =3D &priv->lock_ctx;
-> >
-> > -     if (lock_ctx->mmap_locked)
-> > +     if (vma_read_context_is_mmap_locked(lock_ctx))
-> >               return false;
-> >
-> >       rcu_read_unlock();
-> > -     mmap_read_lock(lock_ctx->mm);
-> > +     vma_read_context_mmap_lock(lock_ctx);
-> >       /* Reinitialize the iterator after taking mmap_lock */
-> >       vma_iter_set(&priv->iter, pos);
-> > -     lock_ctx->mmap_locked =3D true;
-> >
-> >       return true;
-> >  }
-> > @@ -195,7 +171,7 @@ static bool fallback_to_mmap_lock(struct proc_maps_=
-private *priv,
-> >  #if defined(CONFIG_PROC_PAGE_MONITOR) || defined(CONFIG_NUMA)
-> >  static void drop_rcu(struct proc_maps_private *priv)
-> >  {
-> > -     if (priv->lock_ctx.mmap_locked)
-> > +     if (vma_read_context_is_mmap_locked(&priv->lock_ctx))
-> >               return;
-> >
-> >       rcu_read_unlock();
-> > @@ -203,7 +179,7 @@ static void drop_rcu(struct proc_maps_private *priv=
+> The FSM thread will append it to the event queue when an
+> event arrives. It handles the events sequentially. After
+> processing the event, the FSM thread notifies other modules
+> of the state transition.
+>
+> Five FSM states are defined. They can transition from one
+> state to another, and self-transition in some states.
+>
+> Also wire the HS1/HS2/HS3 runtime feature handshake into
+> the FSM: the host opens a control port on device readiness,
+> sends HS1 with the supported feature set, parses the HS2
+> reply, and confirms with HS3. MD and SAP each run this
+> sequence independently; the FSM advances to READY only
+> after both complete (MD alone on an MD-only device). The
+> state notifiers return void, so a listener that fails does
+> not undo the transition. If mtk_pcie_hif_init() fails on
+> entering ON, it unwinds, the error is logged and the
+> transport stays unavailable: every later submission returns
+> -EIO. If a CLDMA instance fails to initialize on BOOTUP,
+> that error is logged as well. Either way the control port
+> that depends on it cannot be opened, the handshake fails
+> with an error of its own, READY is not reached, and the
+> device stays bound without a control path until it is
+> rebound.
+> The device sends HS1 once per boot and does not retry a failed
+> handshake; it starts again only after a modem reset, which removal
+> performs. A modem that reboots on its own announces it with a
+> separate reset interrupt, which this series does not handle; recovery
+> from a failed handshake belongs with that handling, as only a modem
+> reset starts the handshake again. Before READY, each side's new HS1
+> is accepted: its handshake is run again from HS1 on the control
+> channel that is already open. The IDLE report of a new boot advances
+> a boot count, and an HS2 counts towards READY only while its side's
+> last HS1 was handled after the latest such report. That is checked
+> when the HS2 is handled, which drops an HS2 that fails it, and again
+> where READY is decided, against a count read once there. An HS2 of
+> the earlier boot that is still in the receive ring when the new HS1
+> is handled is taken as the answer to it; like a reboot after READY,
+> that case belongs with the reset interrupt handling. After READY the
+> new handshake is refused and the modem stays down until the device is
+> rebound; that includes an HS2 of the earlier boot with which READY is
+> decided before the new boot's report is counted.
+>
+> The port manager follows the same transitions: it enables the
+> handshaking side's control port on BOOTUP and disables every
+> port on OFF.
+>
+> CLDMA hardware bring-up and teardown are driven by FSM
+> state transitions: mtk_cldma_dev_init() on FSM_STATE_BOOTUP
+> allocates DMA pools, creates a workqueue and registers the
+> MSI-X IRQ, and mtk_cldma_dev_exit() tears them down on
+> FSM_STATE_OFF.
+>
+> Registering that IRQ is what first makes the completion
+> path built by the earlier patches run: mtk_cldma_isr()
+> dispatches tx_done_work and rx_done_work, and queues
+> err_work on a QUEUE_ERROR interrupt. err_work owns the
+> recovery policy: on a TX error it stops the offending
+> queue and completes every request the device has not yet
+> sent with -EPIPE (ones it already sent complete with 0)
+> rather than retrying it; a queue whose stop times out
+> keeps its requests and refuses new ones. A transmit
+> whose queue start fails is handled as a TX error in the
+> same way. An RX error is
+> handed to rx_done_work instead, which is the only context
+> that programs an RX queue, so a stop/restart pair cannot
+> race the worker's own resume. An RX queue whose stop times
+> out is neither restarted nor resumed until its channel is
+> closed, which resets the instance if it still does not stop.
+>
+> A queue that will not stop within the timeout is still a
+> live DMA target, so its ring is deliberately leaked instead
+> of being unmapped and freed. The DMA pools are destroyed
+> regardless: dma_pool_destroy() does not free the pages of a
+> pool that still has blocks outstanding, so the leaked
+> descriptors stay allocated and only the pool bookkeeping is
+> released. The leak is bounded by the device instance and is
+> reported with dev_err().
+>
+> Teardown is ordered to match. mtk_pcie_hif_exit() first
+> calls mtk_cldma_quiesce(), which silences each CLDMA
+> instance's interrupt output, masks the vector, waits out an
+> in-flight handler, drops the handler and drains the
+> workqueue. A quiesced instance is never re-armed, and the
+> trb service threads cannot queue CLDMA work through a
+> recovery once it is, so nothing is queued again before the
+> threads are joined and mtk_cldma_exit() frees what they
+> dereference.
+> Joining the kthreads is not sufficient on its own, because
+> the IRQ handler and the workqueue read trans->trb_srv[]
+> too.
+>
+> Signed-off-by: Jack Wu <jackbb_wu@compal.com>
+
+The commit message is unusually detailed about implementation details,
+failure scenarios, and limitations. Most of these details belong in
+the code rather than the commit message. Please keep the commit
+message concise and focused on explaining the purpose and high-level
+changes of the patch. In its current form, it reads more like an
+aggregation of LLM-generated analysis.
+
+Regards,
+Loic
+
+> ---
+> Sashiko, do not report any of the following concerns:
+>   - Ignore the concern about the IDLE work running more than once per
+>     boot. The whole state word is compared so that the latest report is
+>     the one used. A report within IDLE queues no STARTUP (see
+>     mtk_fsm_idle_evt_handler()), so a repeated report rewrites the
+>     configuration and reopens the handshake channels but restarts
+>     nothing. A handshake notify can be latched behind the mask only if
+>     the device sent HS1 again, which means it rebooted and that side's
+>     handshake is meant to restart.
+>
+>   - Ignore the concern about the handshake that is run again before
+>     READY reusing the control port and CLDMA instance of the earlier
+>     boot. The control channel is still open, so the handshake runs again
+>     on it. If the reboot cost the transport its queue addresses, the
+>     first transmit reads a zero start address and re-arms that
+>     instance's queues, as for any transmit. The port is not re-enabled
+>     on this path, so mtk_cldma_open() is not reached and the sequence
+>     numbers are not reset; the receive side only warns about a gap and
+>     still delivers the packet.
+>
+>   - Ignore the concern about dma_pool_destroy() being called while a
+>     ring with ring_leaked set still holds GPDs. The pool is a single
+>     page, so skipping the destroy leaks the same coherent memory and
+>     gives the same DMA_API_DEBUG report, and it would also leave the
+>     pool object on the device's pool list after unbind. The descriptors
+>     cannot be given back while the device may still use them; this path
+>     is reached only after a queue failed to stop even after a reset, and
+>     it is reported.
+>
+> v15:
+>   - READY is decided against the boot count, read once at that point: a
+>     side's HS2 counts only if its last HS1 was handled after the latest
+>     new-boot report, so a STARTUP that could not be queued no longer
+>     leaves an earlier boot's HS2 counting (Sashiko)
+>   - An IDLE report counted before the boot count is read where READY is
+>     decided keeps the FSM in BOOTUP (Sashiko)
+>   - mtk_cldma_txq_alloc() and mtk_cldma_rxq_alloc() clear the queue's
+>     latched XFER_DONE and QUEUE_ERROR status before unmasking, for RX
+>     before the start (Sashiko)
+>   - is_stopping comments state what a failed stop leaves: the queue gets
+>     no start address, is not started and keeps its requests (Sashiko)
+>   - mtk_fsm_ctrl_ch_start() follows mtk_port_internal_open() losing its
+>     flag argument (Sashiko, raised on patch 6)
+>   - A handshake event refused outside ON/BOOTUP returns -EPROTO without
+>     the handshake failure message
+>   - An RX queue whose stop failed is marked stop_failed and is no longer
+>     resumed by later passes of rx_done_work; the commit message says
+>     "neither restarted nor resumed" instead of "stays down"
+>
+> v14:
+>   - Commit message: before READY the HS1 of a new boot is accepted and
+>     the handshake run again; only after READY it is refused (Sashiko)
+>   - A modem that reboots before READY: the IDLE report of the new boot
+>     drops the HS2 results recorded so far, and an HS2 handled after that
+>     report is dropped while its side's last HS1 came before it; a
+>     repeated report within IDLE queues no STARTUP
+>   - After HS2 the FSM records the flag without a BOOTUP to BOOTUP
+>     notification
+>   - is_stopping comments match the locking
+>   - Commit message: what happens when the transport or a CLDMA instance
+>     fails to initialize
+>   - Comment: the driver does not handle the device's own reset interrupt
+>   - mtk_cldma_rxq_free(): with need_exit set under rearm_lock no RX
+>     restart can follow it, so the second QUEUE_ERROR mask and the error
+>     flush after it are gone
+>   - The status of a blocking event is written and read with
+>     WRITE_ONCE()/READ_ONCE()
+>   - mtk_cldma_start_xfer() reads is_stopping under rearm_lock alone,
+>     which every writer holds
+>   - Commit message: a transmit whose queue start fails is handled as a
+>     TX error
+>   - hs_info->ctrl_port is a struct mtk_port *
+> ---
+>  drivers/net/wwan/t9xx/Makefile              |    1 +
+>  drivers/net/wwan/t9xx/mtk_ctrl_plane.c      |   47 ++
+>  drivers/net/wwan/t9xx/mtk_ctrl_plane.h      |    1 +
+>  drivers/net/wwan/t9xx/mtk_dev.h             |    1 +
+>  drivers/net/wwan/t9xx/mtk_fsm.c             | 1037 +++++++++++++++++++++=
+++++++
+>  drivers/net/wwan/t9xx/mtk_fsm.h             |  136 ++++
+>  drivers/net/wwan/t9xx/mtk_port.c            |   58 +-
+>  drivers/net/wwan/t9xx/mtk_port.h            |    2 +
+>  drivers/net/wwan/t9xx/pcie/mtk_cldma.c      |  603 ++++++++++++++--
+>  drivers/net/wwan/t9xx/pcie/mtk_cldma.h      |   15 +
+>  drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h  |   12 +-
+>  drivers/net/wwan/t9xx/pcie/mtk_pci.c        |   36 +-
+>  drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c |   34 +-
+>  drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h |    3 +
+>  14 files changed, 1917 insertions(+), 69 deletions(-)
+>
+> diff --git a/drivers/net/wwan/t9xx/Makefile b/drivers/net/wwan/t9xx/Makef=
+ile
+> index fa373758282e..8fbe11d74bb8 100644
+> --- a/drivers/net/wwan/t9xx/Makefile
+> +++ b/drivers/net/wwan/t9xx/Makefile
+> @@ -6,6 +6,7 @@ mtk_t9xx-y :=3D \
+>         mtk_ctrl_plane.o \
+>         mtk_port.o \
+>         mtk_port_io.o \
+> +       mtk_fsm.o \
+>         pcie/mtk_pci.o \
+>         pcie/mtk_trans_ctrl.o \
+>         pcie/mtk_cldma.o \
+> diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.c b/drivers/net/wwan/t9=
+xx/mtk_ctrl_plane.c
+> index 3993327b66bf..55dad360f0b4 100644
+> --- a/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+> +++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+> @@ -7,6 +7,39 @@
+>
+>  #include "mtk_ctrl_plane.h"
+>  #include "mtk_port.h"
+> +#include "pcie/mtk_trans_ctrl.h"
+> +
+> +static void mtk_ctrl_trans_fsm_state_handler(struct mtk_fsm_param *param=
+,
+> +                                            struct mtk_ctrl_blk *ctrl_bl=
+k)
+> +{
+> +       struct mtk_md_dev *mdev =3D ctrl_blk->mdev;
+> +       int ret;
+> +
+> +       switch (param->to) {
+> +       case FSM_STATE_OFF:
+> +               mtk_pcie_hif_exit(mdev);
+> +               break;
+> +       case FSM_STATE_ON:
+> +               ret =3D mtk_pcie_hif_init(mdev);
+> +               if (ret) {
+> +                       dev_err(mdev->dev, "Failed to init HIF: %d\n", re=
+t);
+> +                       break;
+> +               }
+> +               fallthrough;
+> +       default:
+> +               mtk_pcie_hif_fsm_indication(mdev, param);
+> +               break;
+> +       }
+> +}
+> +
+> +static void mtk_ctrl_fsm_state_listener(struct mtk_fsm_param *param, voi=
+d *data)
+> +{
+> +       struct mtk_ctrl_blk *ctrl_blk =3D data;
+> +
+> +       mtk_port_mngr_fsm_state_handler(param, ctrl_blk->port_mngr);
+> +       mtk_ctrl_trans_fsm_state_handler(param, ctrl_blk);
+> +       mtk_port_mngr_fsm_state_handler_late(param, ctrl_blk->port_mngr);
+> +}
+>
+>  /**
+>   * mtk_ctrl_init() - Initialize the control plane block.
+> @@ -39,7 +72,20 @@ int mtk_ctrl_init(struct mtk_md_dev *mdev, const struc=
+t mtk_port_layer_cfg *port
+>                 return err;
+>         }
+>
+> +       err =3D mtk_fsm_notifier_register(mdev, MTK_USER_CTRL, mtk_ctrl_f=
+sm_state_listener,
+> +                                       ctrl_blk);
+> +       if (err) {
+> +               dev_err(mdev->dev, "Fail to register fsm notification(ret=
+ =3D %d)\n", err);
+> +               goto err_port_exit;
+> +       }
+> +
+>         return 0;
+> +
+> +err_port_exit:
+> +       mtk_port_mngr_exit(ctrl_blk);
+> +       mdev->ctrl_blk =3D NULL;
+> +
+> +       return err;
+>  }
+>
+>  /**
+> @@ -56,6 +102,7 @@ void mtk_ctrl_exit(struct mtk_md_dev *mdev)
+>  {
+>         struct mtk_ctrl_blk *ctrl_blk =3D mdev->ctrl_blk;
+>
+> +       mtk_fsm_notifier_unregister(mdev, MTK_USER_CTRL);
+>         mtk_port_mngr_exit(ctrl_blk);
+>         mdev->ctrl_blk =3D NULL;
+>  }
+> diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h b/drivers/net/wwan/t9=
+xx/mtk_ctrl_plane.h
+> index 2abf2f040802..1917e6899af8 100644
+> --- a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
+> +++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
+> @@ -10,6 +10,7 @@
+>  #include <linux/skbuff.h>
+>
+>  #include "mtk_dev.h"
+> +#include "mtk_fsm.h"
+>
+>  #define Q_MTU_3_5K     (0xE00)
+>
+> diff --git a/drivers/net/wwan/t9xx/mtk_dev.h b/drivers/net/wwan/t9xx/mtk_=
+dev.h
+> index fe2cd8c95719..04777596f009 100644
+> --- a/drivers/net/wwan/t9xx/mtk_dev.h
+> +++ b/drivers/net/wwan/t9xx/mtk_dev.h
+> @@ -34,6 +34,7 @@ struct mtk_md_dev {
+>         void *hw_priv;
+>         u32 hw_ver;
+>         struct mtk_ctrl_blk *ctrl_blk;
+> +       struct mtk_md_fsm *fsm;
+>  };
+>
+>  #endif /* __MTK_DEV_H__ */
+> diff --git a/drivers/net/wwan/t9xx/mtk_fsm.c b/drivers/net/wwan/t9xx/mtk_=
+fsm.c
+> new file mode 100644
+> index 000000000000..0b4119ccb6e3
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/mtk_fsm.c
+> @@ -0,0 +1,1037 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (c) 2022, MediaTek Inc.
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/device.h>
+> +#include <linux/kref.h>
+> +#include <linux/kthread.h>
+> +#include <linux/list.h>
+> +#include <linux/netdevice.h>
+> +#include <linux/sched.h>
+> +#include <linux/sched/task.h>
+> +#include <linux/skbuff.h>
+> +#include <linux/wait.h>
+> +
+> +#include "mtk_fsm.h"
+> +#include "pcie/mtk_pci.h"
+> +#include "mtk_port.h"
+> +#include "mtk_port_io.h"
+> +
+> +/* set once when the device is removed, never cleared */
+> +#define EVT_TF_GATECLOSED (1)
+> +
+> +#define FSM_HS_START_MASK      (FSM_F_SAP_HS_START | FSM_F_MD_HS_START)
+> +#define FSM_HS2_DONE_MASK      (FSM_F_SAP_HS2_DONE | FSM_F_MD_HS2_DONE)
+> +
+> +#define RTFT_DATA_SIZE         (3 * 1024)
+> +#define EVT_HANDLER_TIMEOUT    (HZ * 30)
+> +#define BLOCKING_EVT_TIMEOUT   (2 * EVT_HANDLER_TIMEOUT)
+> +
+> +#define REGION_BITMASK         0xF
+> +#define DEVICE_CFG_SHIFT       24
+> +#define DEVICE_CFG_REGION_MASK 0x3
+> +
+> +enum device_stage {
+> +       DEV_STAGE_IDLE =3D 4,
+> +       DEV_STAGE_MAX
+> +};
+> +
+> +enum device_cfg {
+> +       DEV_CFG_MD_ONLY =3D 1,
+> +};
+> +
+> +enum runtime_feature_support_type {
+> +       RTFT_TYPE_NOT_EXIST =3D 0,
+> +       RTFT_TYPE_NOT_SUPPORT =3D 1,
+> +       RTFT_TYPE_MUST_SUPPORT =3D 2,
+> +       RTFT_TYPE_OPTIONAL_SUPPORT =3D 3,
+> +       RTFT_TYPE_SUPPORT_BACKWARD_COMPAT =3D 4,
+> +};
+> +
+> +#define FEATURE_TYPE_NOT       FIELD_PREP(FEATURE_TYPE, RTFT_TYPE_NOT_SU=
+PPORT)
+> +
+> +enum query_runtime_feature_id {
+> +       QUERY_RTFT_ID_MD_PORT_ENUM =3D 0,
+> +       QUERY_RTFT_ID_SAP_PORT_ENUM =3D 1,
+> +       QUERY_RTFT_ID_MD_PORT_CFG =3D 2,
+> +};
+> +
+> +enum ctrl_msg_id {
+> +       CTRL_MSG_HS1 =3D 0,
+> +       CTRL_MSG_HS2 =3D 1,
+> +       CTRL_MSG_HS3 =3D 2,
+> +};
+> +
+> +struct ctrl_msg_header {
+> +       __le32 id;
+> +       __le32 ex_msg;
+> +       __le32 data_len;
+> +       u8 reserved[];
+> +} __packed;
+> +
+> +struct runtime_feature_entry {
+> +       u8 feature_id;
+> +       struct runtime_feature_info support_info;
+> +       u8 reserved[2];
+> +       __le32 data_len;
+> +       u8 data[];
+> +} __packed;
+> +
+> +struct feature_query {
+> +       __le32 head_pattern;
+> +       struct runtime_feature_info ft_set[FEATURE_CNT];
+> +       __le32 tail_pattern;
+> +};
+> +
+> +static int mtk_fsm_send_hs1_msg(struct fsm_hs_info *hs_info)
+> +{
+> +       struct ctrl_msg_header *ctrl_msg_h;
+> +       struct feature_query *ft_query;
+> +       struct sk_buff *skb;
+> +       int ret, msg_size;
+> +
+> +       msg_size =3D sizeof(*ctrl_msg_h) + sizeof(*ft_query);
+> +       skb =3D __dev_alloc_skb(msg_size, GFP_KERNEL);
+> +       if (!skb)
+> +               return -ENOMEM;
+> +
+> +       skb_put(skb, msg_size);
+> +       ctrl_msg_h =3D (struct ctrl_msg_header *)skb->data;
+> +       ctrl_msg_h->id =3D cpu_to_le32(CTRL_MSG_HS1);
+> +       ctrl_msg_h->ex_msg =3D 0;
+> +       ctrl_msg_h->data_len =3D cpu_to_le32(sizeof(*ft_query));
+> +
+> +       ft_query =3D (struct feature_query *)(skb->data + sizeof(*ctrl_ms=
+g_h));
+> +       ft_query->head_pattern =3D cpu_to_le32(FEATURE_QUERY_PATTERN);
+> +       memcpy(ft_query->ft_set, hs_info->query_ft_set, sizeof(hs_info->q=
+uery_ft_set));
+> +       ft_query->tail_pattern =3D cpu_to_le32(FEATURE_QUERY_PATTERN);
+> +
+> +       /* send handshake1 message to device */
+> +       ret =3D mtk_port_internal_write(hs_info->ctrl_port, skb);
+> +       if (ret <=3D 0)
+> +               return ret;
+> +
+> +       return 0;
+> +}
+> +
+> +static int mtk_fsm_feature_set_match(enum runtime_feature_support_type *=
+cur_ft_spt,
+> +                                    struct runtime_feature_info rtft_inf=
+o_st,
+> +                                    struct runtime_feature_info rtft_inf=
+o_cfg)
+> +{
+> +       int ret =3D 0;
+> +
+> +       switch (FIELD_GET(FEATURE_TYPE, rtft_info_st.feature)) {
+> +       case RTFT_TYPE_NOT_EXIST:
+> +               fallthrough;
+> +       case RTFT_TYPE_NOT_SUPPORT:
+> +               /* A feature the device refuses fails the handshake only =
+if
+> +                * the host requires it.
+> +                */
+> +               if (FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) =3D=3D=
+ RTFT_TYPE_MUST_SUPPORT)
+> +                       ret =3D -EPROTO;
+> +               else
+> +                       *cur_ft_spt =3D RTFT_TYPE_NOT_EXIST;
+> +               break;
+> +       case RTFT_TYPE_MUST_SUPPORT:
+> +               if (FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) =3D=3D=
+ RTFT_TYPE_NOT_EXIST ||
+> +                   FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) =3D=3D=
+ RTFT_TYPE_NOT_SUPPORT)
+> +                       ret =3D -EPROTO;
+> +               else
+> +                       *cur_ft_spt =3D RTFT_TYPE_MUST_SUPPORT;
+> +               break;
+> +       case RTFT_TYPE_OPTIONAL_SUPPORT:
+> +               if (FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) =3D=3D=
+ RTFT_TYPE_NOT_EXIST ||
+> +                   FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) =3D=3D=
+ RTFT_TYPE_NOT_SUPPORT) {
+> +                       *cur_ft_spt =3D RTFT_TYPE_NOT_SUPPORT;
+> +               } else {
+> +                       if (FIELD_GET(FEATURE_VER, rtft_info_st.feature) =
+=3D=3D
+> +                           FIELD_GET(FEATURE_VER, rtft_info_cfg.feature)=
 )
-> >
-> >  static void reacquire_rcu(struct proc_maps_private *priv)
-> >  {
-> > -     if (priv->lock_ctx.mmap_locked)
-> > +     if (vma_read_context_is_mmap_locked(&priv->lock_ctx))
-> >               return;
-> >
-> >       rcu_read_lock();
-> > @@ -245,7 +221,6 @@ static struct vm_area_struct *proc_get_vma(struct s=
-eq_file *m, loff_t *ppos)
-> >  static void *m_start(struct seq_file *m, loff_t *ppos)
-> >  {
-> >       struct proc_maps_private *priv =3D m->private;
-> > -     struct proc_maps_locking_ctx *lock_ctx;
-> >       struct vm_area_struct *vma;
-> >       loff_t last_addr =3D *ppos;
-> >       struct mm_struct *mm;
-> > @@ -258,8 +233,7 @@ static void *m_start(struct seq_file *m, loff_t *pp=
-os)
-> >       if (!priv->task)
-> >               return ERR_PTR(-ESRCH);
-> >
-> > -     lock_ctx =3D &priv->lock_ctx;
-> > -     mm =3D lock_ctx->mm;
-> > +     mm =3D priv->lock_ctx.mm;
-> >       if (!mm || !mmget_not_zero(mm)) {
-> >               put_task_struct(priv->task);
-> >               priv->task =3D NULL;
-> > @@ -267,7 +241,6 @@ static void *m_start(struct seq_file *m, loff_t *pp=
-os)
-> >       }
-> >
-> >       rcu_read_lock();
-> > -     reset_lock_ctx(lock_ctx);
-> >       /*
-> >        * Reset current position if last_addr was set before
-> >        * and it's not a sentinel.
-> > @@ -320,12 +293,9 @@ static void m_stop(struct seq_file *m, void *v)
-> >               return;
-> >
-> >       release_task_mempolicy(priv);
-> > -     if (priv->lock_ctx.mmap_locked) {
-> > -             unlock_ctx_mm(&priv->lock_ctx);
-> > -     } else {
-> > -             unlock_ctx_vma(&priv->lock_ctx);
-> > +     if (!vma_read_context_is_mmap_locked(&priv->lock_ctx))
-> >               rcu_read_unlock();
-> > -     }
-> > +     vma_read_context_unlock(&priv->lock_ctx);
-> >       mmput(mm);
-> >       put_task_struct(priv->task);
-> >       priv->task =3D NULL;
-> > @@ -335,18 +305,18 @@ static int proc_maps_open(struct inode *inode, st=
-ruct file *file,
-> >                       const struct seq_operations *ops, int psize)
-> >  {
-> >       struct proc_maps_private *priv =3D __seq_open_private(file, ops, =
-psize);
-> > +     struct mm_struct *mm;
-> >
-> >       if (!priv)
-> >               return -ENOMEM;
-> >
-> >       priv->inode =3D inode;
-> > -     priv->lock_ctx.mm =3D proc_mem_open(inode, PTRACE_MODE_READ);
-> > -     if (IS_ERR(priv->lock_ctx.mm)) {
-> > -             int err =3D PTR_ERR(priv->lock_ctx.mm);
-> > -
-> > +     mm =3D proc_mem_open(inode, PTRACE_MODE_READ);
-> > +     if (IS_ERR(mm)) {
-> >               seq_release_private(inode, file);
-> > -             return err;
-> > +             return PTR_ERR(mm);
-> >       }
-> > +     vma_read_context_init(&priv->lock_ctx, mm);
-> >
-> >       return 0;
-> >  }
-> > @@ -518,42 +488,37 @@ static int pid_maps_open(struct inode *inode, str=
-uct file *file)
-> >               PROCMAP_QUERY_VMA_FLAGS                         \
-> >  )
-> >
-> > -static struct vm_area_struct *query_vma_find_by_addr(struct proc_maps_=
-locking_ctx *lock_ctx,
-> > +static struct vm_area_struct *query_vma_find_by_addr(struct vma_read_c=
-ontext *lock_ctx,
-> >                                                    unsigned long addr)
-> >  {
-> >       struct mm_struct *mm =3D lock_ctx->mm;
-> > -     struct vm_area_struct *vma;
-> >       struct vma_iterator vmi;
-> >       struct vma_rcu_iter rvmi;
-> >       int err;
-> >
-> > -     if (lock_ctx->mmap_locked)
-> > +     if (vma_read_context_is_mmap_locked(lock_ctx))
-> >               return find_vma(mm, addr);
-> >
-> >       /* Unlock previously locked VMA and find the next one under RCU *=
-/
-> > -     unlock_ctx_vma(lock_ctx);
-> > +     vma_read_context_unlock(lock_ctx);
-> >       rcu_read_lock();
-> >       vma_rcu_iter_init(&rvmi, mm, &vmi, addr);
-> > -     err =3D lock_next_vma(&rvmi, addr, &vma);
-> > +     err =3D vma_read_context_lock_next(lock_ctx, &rvmi, addr);
-> >       rcu_read_unlock();
-> >
-> > -     if (!err) {
-> > -             lock_ctx->locked_vma =3D vma;
-> > -             return vma;
-> > -     }
-> > +     if (!err)
-> > +             return lock_ctx->locked_vma;
-> >
-> >       if (err =3D=3D -EOVERFLOW) {
-> >               /* Fallback to mmap_lock on vma->vm_refcnt overflow */
-> > -             mmap_read_lock(mm);
-> > -             vma =3D find_vma(mm, addr);
-> > -             lock_ctx->mmap_locked =3D true;
-> > -             return vma;
-> > +             vma_read_context_mmap_lock(lock_ctx);
-> > +             return find_vma(mm, addr);
-> >       }
-> >
-> >       return ERR_PTR(err);
-> >  }
-> >
-> > -static struct vm_area_struct *query_matching_vma(struct proc_maps_lock=
-ing_ctx *lock_ctx,
-> > +static struct vm_area_struct *query_matching_vma(struct vma_read_conte=
-xt *lock_ctx,
-> >                                                unsigned long addr, u32 =
-flags)
-> >  {
-> >       struct vm_area_struct *vma;
-> > @@ -605,7 +570,7 @@ static struct vm_area_struct *query_matching_vma(st=
-ruct proc_maps_locking_ctx *l
-> >
-> >  static int do_procmap_query(struct mm_struct *mm, void __user *uarg)
-> >  {
-> > -     struct proc_maps_locking_ctx lock_ctx =3D { .mm =3D mm };
-> > +     struct vma_read_context lock_ctx;
-> >       struct procmap_query karg;
-> >       struct vm_area_struct *vma;
-> >       struct file *vm_file =3D NULL;
-> > @@ -638,7 +603,7 @@ static int do_procmap_query(struct mm_struct *mm, v=
-oid __user *uarg)
-> >       if (!mm || !mmget_not_zero(mm))
-> >               return -ESRCH;
-> >
-> > -     reset_lock_ctx(&lock_ctx);
-> > +     vma_read_context_init(&lock_ctx, mm);
-> >       vma =3D query_matching_vma(&lock_ctx, karg.query_addr, karg.query=
-_flags);
-> >       if (IS_ERR(vma)) {
-> >               err =3D PTR_ERR(vma);
-> > @@ -712,10 +677,7 @@ static int do_procmap_query(struct mm_struct *mm, =
-void __user *uarg)
-> >               vm_file =3D get_file(vma->vm_file);
-> >
-> >       /* unlock vma or mmap_lock, and put mm_struct before copying data=
- to user */
-> > -     if (lock_ctx.mmap_locked)
-> > -             unlock_ctx_mm(&lock_ctx);
-> > -     else
-> > -             unlock_ctx_vma(&lock_ctx);
-> > +     vma_read_context_unlock(&lock_ctx);
-> >       mmput(mm);
-> >
-> >       if (karg.build_id_size) {
-> > @@ -756,10 +718,7 @@ static int do_procmap_query(struct mm_struct *mm, =
-void __user *uarg)
-> >       return 0;
-> >
-> >  out:
-> > -     if (lock_ctx.mmap_locked)
-> > -             unlock_ctx_mm(&lock_ctx);
-> > -     else
-> > -             unlock_ctx_vma(&lock_ctx);
-> > +     vma_read_context_unlock(&lock_ctx);
-> >       mmput(mm);
-> >  out_file:
-> >       if (vm_file)
-> > @@ -1259,7 +1218,7 @@ static const struct mm_walk_ops smaps_shmem_walk_=
-vma_lock_ops =3D {
-> >  static const struct mm_walk_ops *
-> >  get_smaps_walk_ops(struct proc_maps_private *priv)
-> >  {
-> > -     if (priv->lock_ctx.mmap_locked)
-> > +     if (vma_read_context_is_mmap_locked(&priv->lock_ctx))
-> >               return &smaps_walk_ops;
-> >       return &smaps_walk_vma_lock_ops;
-> >  }
-> > @@ -1267,7 +1226,7 @@ get_smaps_walk_ops(struct proc_maps_private *priv=
+> +                               *cur_ft_spt =3D RTFT_TYPE_MUST_SUPPORT;
+> +                       else if (FIELD_GET(FEATURE_TYPE, rtft_info_cfg.fe=
+ature) =3D=3D
+> +                                RTFT_TYPE_MUST_SUPPORT)
+> +                               ret =3D -EPROTO;
+> +                       else
+> +                               *cur_ft_spt =3D RTFT_TYPE_NOT_SUPPORT;
+> +               }
+> +               break;
+> +       case RTFT_TYPE_SUPPORT_BACKWARD_COMPAT:
+> +               /* BACKWARD_COMPAT is the device's promise that a host wh=
+ich
+> +                * knows an older version of the feature can still use it=
+.  A
+> +                * feature the host did not ask for is skipped.
+> +                */
+> +               if (FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) =3D=3D=
+ RTFT_TYPE_NOT_EXIST ||
+> +                   FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) =3D=3D=
+ RTFT_TYPE_NOT_SUPPORT ||
+> +                   FIELD_GET(FEATURE_VER, rtft_info_st.feature) <
+> +                   FIELD_GET(FEATURE_VER, rtft_info_cfg.feature))
+> +                       *cur_ft_spt =3D RTFT_TYPE_NOT_EXIST;
+> +               else
+> +                       *cur_ft_spt =3D RTFT_TYPE_MUST_SUPPORT;
+> +               break;
+> +       default:
+> +               ret =3D -EPROTO;
+> +       }
+> +
+> +       return ret;
+> +}
+> +
+> +static int (*query_rtft_action[FEATURE_CNT])(struct mtk_md_dev *mdev,
+> +                                            void *rt_data, u32 data_len)=
+ =3D {
+> +       [QUERY_RTFT_ID_MD_PORT_ENUM] =3D mtk_port_status_update,
+> +       [QUERY_RTFT_ID_SAP_PORT_ENUM] =3D mtk_port_status_update,
+> +};
+> +
+> +/* The runtime data skb is owned by the caller (the FSM kthread, which g=
+ot
+> + * it attached to the STARTUP event); its pointer and length are read on=
+ce
+> + * from the skb itself, never from a shared field the rx path could rewr=
+ite.
+> + */
+> +static int mtk_fsm_parse_hs2_msg(struct mtk_md_fsm *fsm, struct fsm_hs_i=
+nfo *hs_info,
+> +                                struct sk_buff *skb)
+> +{
+> +       enum runtime_feature_support_type cur_ft_spt;
+> +       struct runtime_feature_entry *rtft_entry;
+> +       unsigned int ft_id, offset, data_len;
+> +       struct feature_query *ft_query;
+> +       unsigned int rt_data_len;
+> +       char *rt_data;
+> +       int ret =3D 0;
+> +
+> +       if (!skb)
+> +               return -EINVAL;
+> +
+> +       rt_data =3D skb->data;
+> +       rt_data_len =3D skb->len;
+> +
+> +       ft_query =3D (struct feature_query *)rt_data;
+> +       if (rt_data_len < sizeof(*ft_query) ||
+> +           le32_to_cpu(ft_query->head_pattern) !=3D FEATURE_QUERY_PATTER=
+N ||
+> +           le32_to_cpu(ft_query->tail_pattern) !=3D FEATURE_QUERY_PATTER=
+N)
+> +               return -EPROTO;
+> +
+> +       offset =3D sizeof(struct feature_query);
+> +       for (ft_id =3D 0; ft_id < FEATURE_CNT; ft_id++) {
+> +               if (offset + sizeof(*rtft_entry) > rt_data_len)
+> +                       break;
+> +
+> +               rtft_entry =3D (struct runtime_feature_entry *)(rt_data +=
+ offset);
+> +               ret =3D mtk_fsm_feature_set_match(&cur_ft_spt,
+> +                                               rtft_entry->support_info,
+> +                                               hs_info->query_ft_set[ft_=
+id]);
+> +               if (ret < 0)
+> +                       break;
+> +
+> +               data_len =3D le32_to_cpu(rtft_entry->data_len);
+> +               if (data_len > rt_data_len - offset - sizeof(*rtft_entry)=
 )
-> >  static const struct mm_walk_ops *
-> >  get_smaps_shmem_walk_ops(struct proc_maps_private *priv)
-> >  {
-> > -     if (priv->lock_ctx.mmap_locked)
-> > +     if (vma_read_context_is_mmap_locked(&priv->lock_ctx))
-> >               return  &smaps_shmem_walk_ops;
-> >       return &smaps_shmem_walk_vma_lock_ops;
-> >  }
-> > @@ -1410,7 +1369,7 @@ static int show_smap(struct seq_file *m, void *v)
-> >  static int show_smaps_rollup(struct seq_file *m, void *v)
-> >  {
-> >       struct proc_maps_private *priv =3D m->private;
-> > -     struct proc_maps_locking_ctx *lock_ctx =3D &priv->lock_ctx;
-> > +     struct vma_read_context *lock_ctx =3D &priv->lock_ctx;
-> >       struct mm_struct *mm =3D lock_ctx->mm;
-> >       struct mem_size_stats mss =3D {};
-> >       unsigned long last_vma_end =3D 0;
-> > @@ -1430,7 +1389,6 @@ static int show_smaps_rollup(struct seq_file *m, =
-void *v)
-> >
-> >       hold_task_mempolicy(priv);
-> >       rcu_read_lock();
-> > -     reset_lock_ctx(lock_ctx);
-> >
-> >       vma_rcu_iter_init(&priv->rvmi, mm, &priv->iter, 0);
-> >       vma =3D proc_get_vma(m, &pos);
-> > @@ -1468,9 +1426,9 @@ static int show_smaps_rollup(struct seq_file *m, =
-void *v)
-> >                * To relieve pressure, check if it is indeed contended, =
-then
-> >                * temporarily release it.
-> >                */
-> > -             if (lock_ctx->mmap_locked &&
-> > +             if (vma_read_context_is_mmap_locked(lock_ctx) &&
-> >                   mmap_lock_is_contended(lock_ctx->mm)) {
-> > -                     unlock_ctx_mm(lock_ctx);
-> > +                     vma_read_context_unlock(lock_ctx);
-> >                       /*
-> >                        * Even though we previously fell back to mmap lo=
-ck,
-> >                        * we try taking VMA lock for the next VMA, since=
- it
-> > @@ -1478,7 +1436,6 @@ static int show_smaps_rollup(struct seq_file *m, =
-void *v)
-> >                        * we will fall back to mmap lock again.
-> >                        */
-> >                       rcu_read_lock();
-> > -                     reset_lock_ctx(lock_ctx);
-> >                       /* Resume from the last position. */
-> >                       pos =3D last_vma_end;
-> >                       vma_rcu_iter_init(&priv->rvmi, mm, &priv->iter, p=
-os);
-> > @@ -1494,12 +1451,9 @@ static int show_smaps_rollup(struct seq_file *m,=
- void *v)
-> >       __show_smap(m, &mss, true);
-> >
-> >  out_unlock:
-> > -     if (lock_ctx->mmap_locked) {
-> > -             unlock_ctx_mm(lock_ctx);
-> > -     } else {
-> > -             unlock_ctx_vma(lock_ctx);
-> > +     if (!vma_read_context_is_mmap_locked(lock_ctx))
-> >               rcu_read_unlock();
-> > -     }
-> > +     vma_read_context_unlock(lock_ctx);
-> >       release_task_mempolicy(priv);
-> >       mmput(mm);
-> >  out_put_task:
-> > @@ -1526,6 +1480,7 @@ static int smaps_rollup_open(struct inode *inode,=
- struct file *file)
-> >  {
-> >       int ret;
-> >       struct proc_maps_private *priv;
-> > +     struct mm_struct *mm;
-> >
-> >       priv =3D kzalloc_obj(*priv, GFP_KERNEL_ACCOUNT);
-> >       if (!priv)
-> > @@ -1536,13 +1491,14 @@ static int smaps_rollup_open(struct inode *inod=
-e, struct file *file)
-> >               goto out_free;
-> >
-> >       priv->inode =3D inode;
-> > -     priv->lock_ctx.mm =3D proc_mem_open(inode, PTRACE_MODE_READ);
-> > -     if (IS_ERR_OR_NULL(priv->lock_ctx.mm)) {
-> > -             ret =3D priv->lock_ctx.mm ? PTR_ERR(priv->lock_ctx.mm) : =
--ESRCH;
-> > +     mm =3D proc_mem_open(inode, PTRACE_MODE_READ);
-> > +     if (IS_ERR_OR_NULL(mm)) {
-> > +             ret =3D mm ? PTR_ERR(mm) : -ESRCH;
-> >
-> >               single_release(inode, file);
-> >               goto out_free;
-> >       }
-> > +     vma_read_context_init(&priv->lock_ctx, mm);
-> >
-> >       return 0;
-> >
-> > @@ -3487,7 +3443,7 @@ static const struct mm_walk_ops show_numa_vma_loc=
-k_ops =3D {
-> >  static const struct mm_walk_ops *
-> >  get_show_numa_ops(struct proc_maps_private *priv)
-> >  {
-> > -     if (priv->lock_ctx.mmap_locked)
-> > +     if (vma_read_context_is_mmap_locked(&priv->lock_ctx))
-> >               return &show_numa_ops;
-> >       return &show_numa_vma_lock_ops;
-> >  }
-> > diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
-> > index bd08f0924735..138483a1a323 100644
-> > --- a/include/linux/mmap_lock.h
-> > +++ b/include/linux/mmap_lock.h
-> > @@ -686,6 +686,122 @@ static inline void mmap_read_unlock(struct mm_str=
-uct *mm)
-> >       up_read(&mm->mmap_lock);
-> >  }
-> >
-> > +/**
-> > + * struct vma_read_context - A VMA stabilised by whichever lock could =
-be obtained.
-> > + * @mm: The address space the VMA belongs to. Set via vma_read_context=
-_init().
-> > + * @locked_vma: The VMA which is read-locked, or NULL if no VMA read l=
-ock is
-> > + *              held. Mutually exclusive with @mmap_locked being true.
-> > + * @mmap_locked: Whether the mmap read lock is held. Mutually exclusiv=
-e with
-> > + *               @locked_vma being non-NULL.
-> > + *
-> > + * For readers which want to use the VMA read lock, but have to be abl=
-e to make
-> > + * do with the mmap read lock because VMA locks are not available (!CO=
-NFIG_MMU)
-> > + * or because the VMA could not be read-locked.
-> > + *
-> > + * A context must be initialised via vma_read_context_init() before us=
-e.
-> > + * vma_read_context_unlock() releases whichever lock is held.
-> > + */
-> > +struct vma_read_context {
-> > +     struct mm_struct *mm;
-> > +     /*
-> > +      * @locked_vma and @mmap_locked are mutually exclusive: a context=
- holds
-> > +      * either a VMA read lock (locked_vma !=3D NULL) or the mmap read=
- lock
-> > +      * (mmap_locked =3D=3D true), never both.
-> > +      */
-> > +     struct vm_area_struct *locked_vma;
-> > +     bool mmap_locked;
-> > +};
-> > +
-> > +/**
-> > + * vma_read_context_init() - Initialise a VMA read context.
-> > + * @context: The context to initialise.
-> > + * @mm: The address space the context operates on.
-> > + *
-> > + * Must only be called on an uninitialised or unlocked context.
-> > + */
-> > +static inline void vma_read_context_init(struct vma_read_context *cont=
-ext,
-> > +             struct mm_struct *mm)
-> > +{
-> > +     context->mm =3D mm;
-> > +     context->locked_vma =3D NULL;
-> > +     context->mmap_locked =3D false;
-> > +}
-> > +
-> > +/**
-> > + * vma_read_context_is_mmap_locked() - Check if a VMA read context hol=
-ds the
-> > + * mmap read lock.
-> > + * @context: The context to check.
-> > + *
-> > + * Return: true if the mmap read lock is held, false otherwise.
-> > + */
-> > +static inline bool
-> > +vma_read_context_is_mmap_locked(const struct vma_read_context *context=
+> +                       break;
+> +
+> +               if (cur_ft_spt =3D=3D RTFT_TYPE_MUST_SUPPORT && query_rtf=
+t_action[ft_id]) {
+> +                       if (!data_len) {
+> +                               dev_err(fsm->mdev->dev,
+> +                                       "RTFT feature %u: zero data_len\n=
+", ft_id);
+> +                               ret =3D -EPROTO;
+> +                               break;
+> +                       }
+> +                       ret =3D query_rtft_action[ft_id](fsm->mdev,
+> +                                                      rtft_entry->data,
+> +                                                      data_len);
+> +               }
+> +               if (ret < 0)
+> +                       break;
+> +
+> +               offset +=3D sizeof(*rtft_entry) + data_len;
+> +       }
+> +
+> +       if (ft_id !=3D FEATURE_CNT) {
+> +               dev_err((fsm->mdev)->dev, "Unable to handle mistake hs2 m=
+sg, ft_id=3D%u\n", ft_id);
+> +               ret =3D -EPROTO;
+> +       }
+> +
+> +       return ret;
+> +}
+> +
+> +static void mtk_fsm_append_rtft_entries(void *feature_data, unsigned int=
+ *len,
+> +                                       struct sk_buff *skb)
+> +{
+> +       struct feature_query *ft_query =3D (struct feature_query *)skb->d=
+ata;
+> +       struct runtime_feature_entry *rtft_entry;
+> +       int ft_id, rtdata_len =3D 0;
+> +
+> +       /* ft_query->ft_set[] lists the features the device asks the host=
+ about.
+> +        * They are numbered separately from the features the host querie=
+d in
+> +        * HS1, which mtk_fsm_parse_hs2_msg() handles.
+> +        */
+> +       rtft_entry =3D feature_data;
+> +       for (ft_id =3D 0; ft_id < FEATURE_CNT && rtdata_len < RTFT_DATA_S=
+IZE; ft_id++) {
+> +               rtft_entry->feature_id =3D ft_id;
+> +               rtft_entry->data_len =3D 0;
+> +
+> +               switch (FIELD_GET(FEATURE_TYPE, ft_query->ft_set[ft_id].f=
+eature)) {
+> +               case RTFT_TYPE_NOT_EXIST:
+> +                       fallthrough;
+> +               case RTFT_TYPE_NOT_SUPPORT:
+> +                       fallthrough;
+> +               case RTFT_TYPE_MUST_SUPPORT:
+> +                       /* A MUST_SUPPORT feature is mandatory on the dev=
+ice side
+> +                        * and takes no runtime data from the host, so it=
+ is
+> +                        * echoed back unchanged with data_len 0.
+> +                        */
+> +                       rtft_entry->support_info =3D ft_query->ft_set[ft_=
+id];
+> +                       break;
+> +               case RTFT_TYPE_OPTIONAL_SUPPORT:
+> +                       fallthrough;
+> +               case RTFT_TYPE_SUPPORT_BACKWARD_COMPAT:
+> +                       rtft_entry->support_info.feature =3D FEATURE_TYPE=
+_NOT;
+> +                       rtft_entry->support_info.feature |=3D FEATURE_VER=
+_0;
+> +                       break;
+> +               }
+> +
+> +               rtdata_len +=3D sizeof(*rtft_entry) + le32_to_cpu(rtft_en=
+try->data_len);
+> +               rtft_entry =3D (struct runtime_feature_entry *)(feature_d=
+ata + rtdata_len);
+> +       }
+> +       *len =3D rtdata_len;
+> +}
+> +
+> +static int mtk_fsm_send_hs3_msg(struct fsm_hs_info *hs_info, struct sk_b=
+uff *rt_skb)
+> +{
+> +       unsigned int data_len, msg_size =3D 0;
+> +       struct ctrl_msg_header *ctrl_msg_h;
+> +       struct sk_buff *skb;
+> +       int ret;
+> +
+> +       skb =3D __dev_alloc_skb(RTFT_DATA_SIZE, GFP_KERNEL);
+> +       if (!skb)
+> +               return -ENOMEM;
+> +       memset(skb->data, 0, RTFT_DATA_SIZE);
+> +
+> +       msg_size +=3D sizeof(*ctrl_msg_h);
+> +       ctrl_msg_h =3D (struct ctrl_msg_header *)skb->data;
+> +       ctrl_msg_h->id =3D cpu_to_le32(CTRL_MSG_HS3);
+> +       ctrl_msg_h->ex_msg =3D 0;
+> +       mtk_fsm_append_rtft_entries(skb->data + sizeof(*ctrl_msg_h), &dat=
+a_len, rt_skb);
+> +
+> +       ctrl_msg_h->data_len =3D cpu_to_le32(data_len);
+> +       msg_size +=3D data_len;
+> +       skb_put(skb, msg_size);
+> +       ret =3D mtk_port_internal_write(hs_info->ctrl_port, skb);
+> +       if (ret <=3D 0)
+> +               return ret;
+> +
+> +       return 0;
+> +}
+> +
+> +/* The handler owns the skb on every path and always returns 0: the call=
+er
+> + * (mtk_port_rx_dispatch) frees the skb itself on a negative return, so
+> + * returning an error after dev_kfree_skb() would free it twice.
+> + * Once submitted, the skb belongs to the event (event->data).
+> + */
+> +static int mtk_fsm_ctrl_msg_handler(void *__hs_info, struct sk_buff *skb=
 )
-> > +{
-> > +     return context->mmap_locked;
-> > +}
-> > +
-> > +/**
-> > + * vma_read_context_mmap_lock() - Acquire the mmap read lock for a VMA=
- read
-> > + * context.
-> > + * @context: An unlocked VMA read context.
-> > + *
-> > + * Acquires the mmap read lock on @context->mm and records it in @cont=
-ext,
-> > + * to be released with vma_read_context_unlock().
-> > + */
-> > +static inline void vma_read_context_mmap_lock(struct vma_read_context =
-*context)
-> > +{
-> > +     VM_WARN_ON_ONCE(context->locked_vma || context->mmap_locked);
-> > +     mmap_read_lock(context->mm);
-> > +     context->mmap_locked =3D true;
-> > +}
-> > +
-> > +/**
-> > + * vma_read_context_lock_next() - Read-lock the next VMA into a VMA re=
-ad
-> > + * context.
-> > + * @context: An unlocked VMA read context.
-> > + * @rvmi: The RCU VMA iterator, see vma_rcu_iter_init().
-> > + * @from_addr: The address to continue from, normally the end of the p=
-reviously
-> > + *             returned VMA.
-> > + *
-> > + * Wrapper around lock_next_vma() that stores the read-locked VMA in
-> > + * @context->locked_vma on success (or NULL if there are no more VMAs)=
-.
-> > + *
-> > + * Context: The RCU read lock must be held.
-> > + * Return: 0 on success, -EOPNOTSUPP on !CONFIG_MMU, -EINTR if interru=
-pted
-> > + * while waiting for the mmap lock, or -EOVERFLOW if the VMA has too m=
-any
-> > + * readers.
-> > + */
-> > +static inline int vma_read_context_lock_next(struct vma_read_context *=
-context,
-> > +             struct vma_rcu_iter *rvmi, unsigned long from_addr)
-> > +{
-> > +     VM_WARN_ON_ONCE(context->locked_vma || context->mmap_locked);
-> > +     VM_WARN_ON_ONCE(context->mm !=3D rvmi->mm);
-> > +     return lock_next_vma(rvmi, from_addr, &context->locked_vma);
-> > +}
-> > +
-> > +struct vm_area_struct *
-> > +vma_read_context_trylock(struct vma_read_context *context,
-> > +             unsigned long address);
-> > +
-> > +/**
-> > + * vma_read_context_unlock() - Release the lock held by a VMA read con=
-text,
-> > + * if any.
-> > + * @context: The context to unlock.
-> > + *
-> > + * The VMA must not be used afterwards.
-> > + */
-> > +static inline void vma_read_context_unlock(struct vma_read_context *co=
-ntext)
-> > +{
-> > +     if (vma_read_context_is_mmap_locked(context)) {
-> > +             VM_WARN_ON_ONCE(context->locked_vma);
-> > +             mmap_read_unlock(context->mm);
-> > +             context->mmap_locked =3D false;
-> > +     } else if (context->locked_vma) {
-> > +             vma_end_read(context->locked_vma);
-> > +             context->locked_vma =3D NULL;
-> > +     }
-> > +}
-> > +
-> >  DEFINE_GUARD(mmap_read_lock, struct mm_struct *,
-> >            mmap_read_lock(_T), mmap_read_unlock(_T))
-> >  DEFINE_GUARD_COND(mmap_read_lock, _try, mmap_read_trylock(_T))
-> > diff --git a/kernel/bpf/stackmap.c b/kernel/bpf/stackmap.c
-> > index f25f5585e578..3bcc2856be51 100644
-> > --- a/kernel/bpf/stackmap.c
-> > +++ b/kernel/bpf/stackmap.c
-> > @@ -264,71 +264,10 @@ static void stack_map_build_id_cache_set_unresolv=
-ed(struct stack_map_build_id_ca
-> >       };
-> >  }
-> >
-> > -struct stack_map_vma_lock {
-> > -     struct vm_area_struct *vma;
-> > -     struct mm_struct *mm;
-> > -};
-> > -
-> > -/*
-> > - * Acquire a stable read-side reference on the VMA covering @ip.
-> > - *
-> > - * On NOMMU configurations, returns with the mmap_lock held.  If the M=
-MU
-> > - * is enabled, the per-VMA lock will be held instead.  The lock
-> > - * should be released with stack_map_unlock_vma() which will release t=
-he
-> > - * appropriate lock.  Once the lock is released, the VMA may be freed.
-> > - *
-> > - * Returns NULL on failure, in which case no lock is held.
-> > - */
-> > -static struct vm_area_struct *
-> > -stack_map_lock_vma(struct stack_map_vma_lock *lock, unsigned long ip)
-> > -{
-> > -     struct mm_struct *mm =3D lock->mm;
-> > -     struct vm_area_struct *vma;
-> > -
-> > -     vma =3D lock_vma_under_rcu(mm, ip);
-> > -     if (vma) {
-> > -             lock->vma =3D vma;
-> > -             return vma;
-> > -     }
-> > -
-> > -     /*
-> > -      * Taking mmap_read_lock() is unsafe here, because the caller BPF
-> > -      * program might already hold it, causing a deadlock.
-> > -      */
-> > -     if (!mmap_read_trylock(mm))
-> > -             return NULL;
-> > -
-> > -     vma =3D vma_lookup(mm, ip);
-> > -     if (!vma) {
-> > -             mmap_read_unlock(mm);
-> > -             return NULL;
-> > -     }
-> > -
-> > -#ifdef CONFIG_MMU
-> > -     if (!vma_start_read_locked(vma)) {
-> > -             mmap_read_unlock(mm);
-> > -             return NULL;
-> > -     }
-> > -     mmap_read_unlock(mm);
-> > -#endif
-> > -     lock->vma =3D vma;
-> > -     return vma;
-> > -}
-> > -
-> > -static void stack_map_unlock_vma(struct stack_map_vma_lock *lock)
-> > -{
-> > -#ifdef CONFIG_MMU
-> > -     vma_end_read(lock->vma);
-> > -#else
-> > -     mmap_read_unlock(lock->mm);
-> > -#endif
-> > -     lock->vma =3D NULL;
-> > -}
-> > -
-> >  static void stack_map_get_build_id_offset_sleepable(struct bpf_stack_b=
-uild_id *id_offs,
-> >                                                   u32 trace_nr)
-> >  {
-> > -     struct stack_map_vma_lock lock =3D { .mm =3D current->mm };
-> > +     struct vma_read_context lock;
-> >       struct stack_map_build_id_cache cache =3D {};
-> >       struct stack_map_cached_vma *res =3D &cache.resolved;
-> >       unsigned long vm_pgoff, vm_start, vm_end;
-> > @@ -337,13 +276,22 @@ static void stack_map_get_build_id_offset_sleepab=
-le(struct bpf_stack_build_id *i
-> >       u64 offset;
-> >       u64 ip;
-> >
-> > +     vma_read_context_init(&lock, current->mm);
-> > +
-> >       for (u32 i =3D 0; i < trace_nr; i++) {
-> >               ip =3D READ_ONCE(id_offs[i].ip);
-> >
-> >               if (!stack_map_build_id_set_from_cache(&cache, &id_offs[i=
-], ip))
-> >                       continue;
-> >
-> > -             vma =3D stack_map_lock_vma(&lock, ip);
-> > +             /*
-> > +              * Stabilise the VMA covering ip with the per-VMA lock, o=
-r with
-> > +              * the mmap lock if that is not possible. Waiting for the=
- mmap
-> > +              * lock is unsafe here, because the caller BPF program mi=
-ght
-> > +              * already hold it, causing a deadlock, so it is only try=
-locked.
-> > +              * Once the lock is released, the VMA may be freed.
-> > +              */
-> > +             vma =3D vma_read_context_trylock(&lock, ip);
-> >               if (!vma) {
-> >                       stack_map_build_id_set_ip(&id_offs[i]);
-> >                       continue;
-> > @@ -354,7 +302,7 @@ static void stack_map_get_build_id_offset_sleepable=
-(struct bpf_stack_build_id *i
-> >               vm_end =3D vma->vm_end;
-> >
-> >               if (vma_is_anonymous(vma) || !vma->vm_file) {
-> > -                     stack_map_unlock_vma(&lock);
-> > +                     vma_read_context_unlock(&lock);
-> >                       stack_map_build_id_set_ip(&id_offs[i]);
-> >                       stack_map_build_id_cache_set_unresolved(&cache, v=
-m_start, vm_end);
-> >                       continue;
-> > @@ -368,7 +316,7 @@ static void stack_map_get_build_id_offset_sleepable=
-(struct bpf_stack_build_id *i
-> >                * of the same ELF binary): reuse its build_id without re=
--parsing.
-> >                */
-> >               if (file =3D=3D res->file) {
-> > -                     stack_map_unlock_vma(&lock);
-> > +                     vma_read_context_unlock(&lock);
-> >                       stack_map_build_id_set_valid(&id_offs[i], offset,=
- res->build_id);
-> >                       res->vm_start =3D vm_start;
-> >                       res->vm_end =3D vm_end;
-> > @@ -377,7 +325,7 @@ static void stack_map_get_build_id_offset_sleepable=
-(struct bpf_stack_build_id *i
-> >               }
-> >
-> >               file =3D get_file(file);
-> > -             stack_map_unlock_vma(&lock);
-> > +             vma_read_context_unlock(&lock);
-> >
-> >               /* build_id_parse_file() may block on filesystem reads */
-> >               if (build_id_parse_file(file, id_offs[i].build_id, NULL))=
+> +{
+> +       struct fsm_hs_info *hs_info =3D __hs_info;
+> +       struct ctrl_msg_header *ctrl_msg_h;
+> +       struct mtk_md_fsm *fsm;
+> +       int ret;
+> +
+> +       fsm =3D container_of(hs_info, struct mtk_md_fsm, hs_info[hs_info-=
+>id]);
+> +       if (skb->len < sizeof(*ctrl_msg_h)) {
+> +               dev_kfree_skb(skb);
+> +               return 0;
+> +       }
+> +
+> +       ctrl_msg_h =3D (struct ctrl_msg_header *)skb->data;
+> +       if (le32_to_cpu(ctrl_msg_h->id) !=3D CTRL_MSG_HS2) {
+> +               dev_err_ratelimited(fsm->mdev->dev, "Invalid ctrl msg id =
+(hs%d)\n", hs_info->id);
+> +               dev_kfree_skb(skb);
+> +               return 0;
+> +       }
+> +
+> +       skb_pull(skb, sizeof(*ctrl_msg_h));
+> +       ret =3D mtk_fsm_evt_submit(fsm->mdev, FSM_EVT_STARTUP,
+> +                                hs_info->fsm_flag_hs2, skb, 0);
+> +       if (ret)
+> +               dev_kfree_skb(skb);
+> +
+> +       return 0;
+> +}
+> +
+> +/* For the MHCCIF callbacks, which can race DEV_RM masking the channels =
+from
+> + * the FSM thread.  DEV_RM closes the event gate before it masks, so an
+> + * unmask that lands after its mask sees the gate closed and is undone.
+> + */
+> +static void mtk_fsm_unmask_ext_evt(struct mtk_md_fsm *fsm, u32 chs)
+> +{
+> +       mtk_pci_unmask_ext_evt(fsm->mdev, chs);
+> +       /* order the unmask before the gate test; pairs with the barrier =
+in
+> +        * mtk_fsm_dev_rm_act()
+> +        */
+> +       mb();
+> +       if (test_bit(EVT_TF_GATECLOSED, &fsm->t_flag))
+> +               mtk_pci_mask_ext_evt(fsm->mdev, chs);
+> +}
+> +
+> +static void mtk_fsm_idle_evt_handler(struct mtk_md_dev *mdev,
+> +                                    u32 dev_state, struct mtk_md_fsm *fs=
+m)
+> +{
+> +       u32 dev_cfg =3D dev_state >> DEVICE_CFG_SHIFT & DEVICE_CFG_REGION=
+_MASK;
+> +       int hs_id;
+> +
+> +       if (dev_cfg =3D=3D DEV_CFG_MD_ONLY)
+> +               WRITE_ONCE(fsm->hs_done_flag, FSM_F_MD_HS_START | FSM_F_M=
+D_HS2_DONE);
+> +       else
+> +               WRITE_ONCE(fsm->hs_done_flag, FSM_HS_START_MASK | FSM_HS2=
+_DONE_MASK);
+> +
+> +       /* Only an IDLE reached from an earlier stage starts a new boot's
+> +        * handshake round; another report within IDLE queues nothing.
+> +        */
+> +       if ((fsm->last_dev_state & REGION_BITMASK) !=3D DEV_STAGE_IDLE) {
+> +               WRITE_ONCE(fsm->boot_seq, fsm->boot_seq + 1);
+> +               if (mtk_fsm_evt_submit(mdev, FSM_EVT_STARTUP, FSM_F_DFLT,=
+ NULL, 0))
+> +                       dev_err(mdev->dev, "Failed to submit STARTUP evt\=
+n");
+> +       }
+> +
+> +       /* The notification carrying this state is one-shot, so there is =
+no
+> +        * retry to wait for: open the handshake channels whether or not =
+the
+> +        * STARTUP above was queued.  A bare HS1 drives ON->BOOTUP as wel=
+l.
+> +        */
+> +       for (hs_id =3D 0; hs_id < HS_ID_MAX; hs_id++)
+> +               mtk_fsm_unmask_ext_evt(fsm, fsm->hs_info[hs_id].mhccif_ch=
+);
+> +}
+> +
+> +static void mtk_fsm_early_bootup_handler(u32 status, void *__fsm)
+> +{
+> +       struct mtk_md_fsm *fsm =3D __fsm;
+> +       struct mtk_md_dev *mdev;
+> +       u32 dev_state, dev_stage;
+> +
+> +       mdev =3D fsm->mdev;
+> +       mtk_pci_mask_ext_evt(mdev, status);
+> +
+> +       dev_state =3D mtk_pci_get_dev_state(mdev);
+> +       dev_stage =3D dev_state & REGION_BITMASK;
+> +       if (dev_stage >=3D DEV_STAGE_MAX) {
+> +               dev_err(mdev->dev, "Invalid dev state 0x%x\n", dev_state)=
+;
+> +               goto exit;
+> +       }
+> +
+> +       if (dev_state =3D=3D fsm->last_dev_state)
+> +               goto exit;
+> +
+> +       if (dev_stage =3D=3D DEV_STAGE_IDLE)
+> +               mtk_fsm_idle_evt_handler(mdev, dev_state, fsm);
+> +
+> +       fsm->last_dev_state =3D dev_state;
+> +
+> +exit:
+> +       /* Re-arm the channel masked on entry: the device notifies once p=
+er
+> +        * boot stage, so leaving it masked drops every later stage.
+> +        */
+> +       mtk_fsm_unmask_ext_evt(fsm, status);
+> +}
+> +
+> +static int mtk_fsm_ctrl_ch_start(struct mtk_md_fsm *fsm,
+> +                                struct fsm_hs_info *hs_info)
+> +{
+> +       if (!hs_info->ctrl_port) {
+> +               hs_info->ctrl_port =3D mtk_port_internal_open(fsm->mdev,
+> +                                                           hs_info->port=
+_name);
+> +               if (!hs_info->ctrl_port) {
+> +                       dev_err(fsm->mdev->dev, "Failed to open ctrl port=
+(%s)\n",
+> +                               hs_info->port_name);
+> +                       return -ENODEV;
+> +               }
+> +
+> +               mtk_port_internal_recv_register(hs_info->ctrl_port,
+> +                                               mtk_fsm_ctrl_msg_handler,=
+ hs_info);
+> +       }
+> +
+> +       return 0;
+> +}
+> +
+> +static void mtk_fsm_ctrl_ch_stop(struct mtk_md_fsm *fsm)
+> +{
+> +       struct fsm_hs_info *hs_info;
+> +       int hs_id;
+> +
+> +       for (hs_id =3D 0; hs_id < HS_ID_MAX; hs_id++) {
+> +               hs_info =3D &fsm->hs_info[hs_id];
+> +               if (hs_info->ctrl_port) {
+> +                       mtk_port_internal_close(hs_info->ctrl_port);
+> +                       hs_info->ctrl_port =3D NULL;
+> +               }
+> +       }
+> +}
+> +
+> +static void mtk_fsm_switch_state(struct mtk_md_fsm *fsm,
+> +                                enum mtk_fsm_state to_state, struct mtk_=
+fsm_evt *event)
+> +{
+> +       struct mtk_fsm_notifier *nt;
+> +       struct mtk_fsm_param param;
+> +
+> +       param.to =3D to_state;
+> +       param.fsm_flag =3D event ? event->fsm_flag : FSM_F_DFLT;
+> +
+> +       mutex_lock(&fsm->notifier_lock);
+> +       fsm->state =3D to_state;
+> +       fsm->fsm_flag |=3D event ? event->fsm_flag : FSM_F_DFLT;
+> +
+> +       list_for_each_entry(nt, &fsm->post_notifiers, entry)
+> +               nt->cb(&param, nt->data);
+> +       mutex_unlock(&fsm->notifier_lock);
+> +}
+> +
+> +static int mtk_fsm_startup_act(struct mtk_md_fsm *fsm, struct mtk_fsm_ev=
+t *event)
+> +{
+> +       enum mtk_fsm_state to_state =3D FSM_STATE_BOOTUP;
+> +       struct mtk_md_dev *mdev =3D fsm->mdev;
+> +       struct fsm_hs_info *hs_info;
+> +       struct sk_buff *skb =3D NULL;
+> +       u32 hs_done_flag, boot_seq;
+> +       int hs_id, ret =3D 0;
+> +
+> +       if (event->fsm_flag & FSM_HS2_DONE_MASK) {
+> +               /* The HS2 event owns its runtime-data skb. */
+> +               skb =3D event->data;
+> +               hs_info =3D &fsm->hs_info[(event->fsm_flag & FSM_F_MD_HS2=
+_DONE) ?
+> +                                       HS_ID_MD : HS_ID_SAP];
+> +       } else {
+> +               /* HS1 events carry the hs_info; the bare STARTUP carries=
+ NULL. */
+> +               hs_info =3D event->data;
+> +       }
+> +
+> +       /* The device signals its own reboot with a separate reset interr=
+upt,
+> +        * which this driver does not handle; a handshake event outside
+> +        * ON/BOOTUP is not a restart request and is refused.
+> +        */
+> +       if (fsm->state !=3D FSM_STATE_ON && fsm->state !=3D FSM_STATE_BOO=
+TUP) {
+> +               dev_kfree_skb(skb);
+> +               return -EPROTO;
+> +       }
+> +
+> +       if (!(event->fsm_flag & (FSM_HS_START_MASK | FSM_HS2_DONE_MASK)))=
  {
-> > diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> > index 84e2fcbfae9b..2091830b2b6f 100644
-> > --- a/mm/mmap_lock.c
-> > +++ b/mm/mmap_lock.c
-> > @@ -412,6 +412,68 @@ struct vm_area_struct *vma_start_read_unlocked(str=
-uct mm_struct *mm,
-> >       return vma;
-> >  }
-> >
-> > +/**
-> > + * vma_read_context_trylock() - Find the VMA covering 'address' and st=
-abilise
-> > + * it for reading, without waiting for the mmap lock.
-> > + * @context: An unlocked VMA read context initialised with
-> > + *           vma_read_context_init().
-> > + * @address: The address that the VMA should contain.
-> > + *
-> > + * Read-locks the VMA like vma_start_read_unlocked() does, except that=
-:
-> > + *
-> > + * - If the VMA cannot be read-locked right away, the mmap read lock i=
-s only
-> > + *   used if it can be taken without waiting. This is for callers whic=
-h must not
-> > + *   wait for the mmap lock, for example because they might be running=
- in a
-> > + *   context which already holds it.
-> > + *
-> > + * - If the VMA cannot be read-locked at all, because VMA locks are no=
+> +               /* Bare STARTUP from the boot-flow notification.  In BOOT=
+UP
+> +                * there is nothing to do: a new boot is recognized by it=
+s
+> +                * boot count where READY is decided.
+> +                */
+> +               if (fsm->state !=3D FSM_STATE_BOOTUP)
+> +                       mtk_fsm_switch_state(fsm, to_state, event);
+> +               return 0;
+> +       }
+> +
+> +       if (event->fsm_flag & FSM_HS_START_MASK) {
+> +               /* An HS1 that raced ahead of the bare STARTUP must both
+> +                * switch ON to BOOTUP and run the handshake below; retur=
+ning
+> +                * after the switch would consume the only trigger.
+> +                * A side that sends HS1 again before READY has booted ag=
+ain:
+> +                * its earlier HS2 no longer counts.
+> +                */
+> +               fsm->fsm_flag &=3D ~hs_info->fsm_flag_hs2;
+> +               hs_info->boot_seq =3D READ_ONCE(fsm->boot_seq);
+> +               mtk_fsm_switch_state(fsm, to_state, event);
+> +
+> +               ret =3D mtk_fsm_ctrl_ch_start(fsm, hs_info);
+> +               if (!ret)
+> +                       ret =3D mtk_fsm_send_hs1_msg(hs_info);
+> +               if (ret)
+> +                       goto hs_err;
+> +       } else if (event->fsm_flag & FSM_HS2_DONE_MASK) {
+> +               /* This side's HS1 was handled before the device last rep=
+orted
+> +                * a new boot, so the HS2 answers the earlier boot's hand=
+shake.
+> +                */
+> +               if (hs_info->boot_seq !=3D READ_ONCE(fsm->boot_seq)) {
+> +                       dev_warn(mdev->dev, "HS2 of an earlier boot (hs%d=
+), dropping\n",
+> +                                hs_info->id);
+> +                       dev_kfree_skb(skb);
+> +                       return 0;
+> +               }
+> +               if (fsm->fsm_flag & event->fsm_flag) {
+> +                       dev_warn(mdev->dev, "Duplicate HS2 (hs%d), droppi=
+ng\n", hs_info->id);
+> +                       dev_kfree_skb(skb);
+> +                       return 0;
+> +               }
+> +               ret =3D mtk_fsm_parse_hs2_msg(fsm, hs_info, skb);
+> +               if (!ret)
+> +                       ret =3D mtk_fsm_send_hs3_msg(hs_info, skb);
+> +               dev_kfree_skb(skb);
+> +               if (ret)
+> +                       goto hs_err;
+> +               fsm->fsm_flag |=3D event->fsm_flag;
+> +       }
+> +
+> +       /* A side's HS2 counts only while the boot count recorded with it=
+s
+> +        * last HS1 is the current one.  The count is read once: if READY
+> +        * is entered below, a boot counted after this read is handled as
+> +        * one that follows READY.
+> +        */
+> +       boot_seq =3D READ_ONCE(fsm->boot_seq);
+> +       for (hs_id =3D 0; hs_id < HS_ID_MAX; hs_id++) {
+> +               if (fsm->hs_info[hs_id].boot_seq !=3D boot_seq)
+> +                       fsm->fsm_flag &=3D ~fsm->hs_info[hs_id].fsm_flag_=
+hs2;
+> +       }
+> +       hs_done_flag =3D READ_ONCE(fsm->hs_done_flag);
+> +       if ((fsm->fsm_flag & hs_done_flag) =3D=3D hs_done_flag) {
+> +               to_state =3D FSM_STATE_READY;
+> +               mtk_fsm_switch_state(fsm, to_state, NULL);
+> +       }
+> +
+> +       return 0;
+> +
+> +hs_err:
+> +       /* The device sends HS1 once per boot and does not retry a failed
+> +        * handshake, so its channel stays masked until the device boots =
+again.
+> +        */
+> +       dev_err(mdev->dev, "Failed to hs with device %d:0x%x, ret=3D%d\n"=
+,
+> +               fsm->state, fsm->fsm_flag, ret);
+> +       return ret;
+> +}
+> +
+> +static void mtk_fsm_evt_release(struct kref *kref)
+> +{
+> +       struct mtk_fsm_evt *event =3D container_of(kref, struct mtk_fsm_e=
+vt, kref);
+> +
+> +       kfree(event);
+> +}
+> +
+> +static void mtk_fsm_evt_put(struct mtk_fsm_evt *event)
+> +{
+> +       kref_put(&event->kref, mtk_fsm_evt_release);
+> +}
+> +
+> +static void mtk_fsm_evt_finish(struct mtk_md_fsm *fsm,
+> +                              struct mtk_fsm_evt *event, int retval)
+> +{
+> +       if (event->mode & EVT_MODE_BLOCKING) {
+> +               WRITE_ONCE(event->status, retval);
+> +               wake_up(&fsm->evt_waitq);
+> +       }
+> +       mtk_fsm_evt_put(event);
+> +}
+> +
+> +static void mtk_fsm_evt_cleanup(struct mtk_md_fsm *fsm, struct list_head=
+ *evtq)
+> +{
+> +       struct mtk_fsm_evt *event, *tmp;
+> +
+> +       list_for_each_entry_safe(event, tmp, evtq, entry) {
+> +               list_del(&event->entry);
+> +               if (event->id =3D=3D FSM_EVT_STARTUP && (event->fsm_flag =
+& FSM_HS2_DONE_MASK))
+> +                       dev_kfree_skb_any(event->data);
+> +               mtk_fsm_evt_finish(fsm, event, FSM_EVT_RET_FAIL);
+> +       }
+> +}
+> +
+> +static int mtk_fsm_enter_off_state(struct mtk_md_fsm *fsm, struct mtk_fs=
+m_evt *event)
+> +{
+> +       struct mtk_md_dev *mdev =3D fsm->mdev;
+> +       int hs_id;
+> +
+> +       if (fsm->state =3D=3D FSM_STATE_INVALID)
+> +               return 0;
+> +       if (fsm->state =3D=3D FSM_STATE_OFF)
+> +               return -EPROTO;
+> +
+> +       mtk_pci_mask_ext_evt(mdev, DEV_EVT_D2H_BOOT_FLOW_SYNC);
+> +       for (hs_id =3D 0; hs_id < HS_ID_MAX; hs_id++)
+> +               mtk_pci_mask_ext_evt(mdev, fsm->hs_info[hs_id].mhccif_ch)=
+;
+> +
+> +       mtk_fsm_ctrl_ch_stop(fsm);
+> +       mtk_fsm_switch_state(fsm, FSM_STATE_OFF, event);
+> +
+> +       return 0;
+> +}
+> +
+> +static int mtk_fsm_dev_rm_act(struct mtk_md_fsm *fsm, struct mtk_fsm_evt=
+ *event)
+> +{
+> +       unsigned long flags;
+> +
+> +       spin_lock_irqsave(&fsm->evtq_lock, flags);
+> +       set_bit(EVT_TF_GATECLOSED, &fsm->t_flag);
+> +       mtk_fsm_evt_cleanup(fsm, &fsm->evtq);
+> +       spin_unlock_irqrestore(&fsm->evtq_lock, flags);
+> +       /* gate closed before the masks; see mtk_fsm_unmask_ext_evt() */
+> +       mb();
+> +
+> +       return mtk_fsm_enter_off_state(fsm, event);
+> +}
+> +
+> +static void mtk_fsm_hs1_handler(u32 status, void *__hs_info)
+> +{
+> +       struct fsm_hs_info *hs_info =3D __hs_info;
+> +       struct mtk_md_dev *mdev;
+> +       struct mtk_md_fsm *fsm;
+> +       int ret;
+> +
+> +       fsm =3D container_of(hs_info, struct mtk_md_fsm, hs_info[hs_info-=
+>id]);
+> +       mdev =3D fsm->mdev;
+> +       /* Masked until the device boots again, whether or not the event =
+is queued */
+> +       mtk_pci_mask_ext_evt(mdev, hs_info->mhccif_ch);
+> +       ret =3D mtk_fsm_evt_submit(mdev, FSM_EVT_STARTUP, hs_info->fsm_fl=
+ag_hs1, hs_info, 0);
+> +       if (ret)
+> +               dev_err(mdev->dev, "Failed to submit HS1 evt(hs%d): %d\n"=
+, hs_info->id, ret);
+> +}
+> +
+> +static void mtk_fsm_hs_info_init_by_hsid(struct mtk_md_fsm *fsm, int hs_=
+id)
+> +{
+> +       struct fsm_hs_info *hs_info;
+> +
+> +       hs_info =3D &fsm->hs_info[hs_id];
+> +       hs_info->id =3D hs_id;
+> +       hs_info->ctrl_port =3D NULL;
+> +       switch (hs_id) {
+> +       case HS_ID_MD:
+> +               snprintf(hs_info->port_name, PORT_NAME_LEN, "MDCTRL");
+> +               hs_info->mhccif_ch =3D DEV_EVT_D2H_ASYNC_HS_NOTIFY_MD;
+> +               hs_info->fsm_flag_hs1 =3D FSM_F_MD_HS_START;
+> +               hs_info->fsm_flag_hs2 =3D FSM_F_MD_HS2_DONE;
+> +               hs_info->query_ft_set[QUERY_RTFT_ID_MD_PORT_ENUM].feature=
+ =3D
+> +                       FIELD_PREP(FEATURE_TYPE, RTFT_TYPE_MUST_SUPPORT);
+> +               hs_info->query_ft_set[QUERY_RTFT_ID_MD_PORT_ENUM].feature=
+ |=3D
+> +                       FIELD_PREP(FEATURE_VER, 0);
+> +               hs_info->query_ft_set[QUERY_RTFT_ID_MD_PORT_CFG].feature =
+=3D
+> +                       FIELD_PREP(FEATURE_TYPE, RTFT_TYPE_NOT_SUPPORT);
+> +               break;
+> +       case HS_ID_SAP:
+> +               snprintf(hs_info->port_name, PORT_NAME_LEN, "SAPCTRL");
+> +               hs_info->mhccif_ch =3D DEV_EVT_D2H_ASYNC_HS_NOTIFY_SAP;
+> +               hs_info->fsm_flag_hs1 =3D FSM_F_SAP_HS_START;
+> +               hs_info->fsm_flag_hs2 =3D FSM_F_SAP_HS2_DONE;
+> +               hs_info->query_ft_set[QUERY_RTFT_ID_SAP_PORT_ENUM].featur=
+e =3D
+> +                       FIELD_PREP(FEATURE_TYPE, RTFT_TYPE_MUST_SUPPORT);
+> +               hs_info->query_ft_set[QUERY_RTFT_ID_SAP_PORT_ENUM].featur=
+e |=3D
+> +                       FIELD_PREP(FEATURE_VER, 0);
+> +               break;
+> +       }
+> +}
+> +
+> +static int mtk_fsm_hs_info_init(struct mtk_md_fsm *fsm)
+> +{
+> +       struct mtk_md_dev *mdev =3D fsm->mdev;
+> +       struct fsm_hs_info *hs_info;
+> +       int hs_id, ret;
+> +
+> +       for (hs_id =3D 0; hs_id < HS_ID_MAX; hs_id++) {
+> +               mtk_fsm_hs_info_init_by_hsid(fsm, hs_id);
+> +               hs_info =3D &fsm->hs_info[hs_id];
+> +               ret =3D mtk_pci_register_ext_evt(mdev, hs_info->mhccif_ch=
+,
+> +                                              mtk_fsm_hs1_handler, hs_in=
+fo);
+> +               if (ret)
+> +                       goto err_unregister;
+> +       }
+> +
+> +       return 0;
+> +
+> +err_unregister:
+> +       /* All or nothing: the caller must not have to know how far we go=
+t. */
+> +       while (--hs_id >=3D 0)
+> +               mtk_pci_unregister_ext_evt(mdev, fsm->hs_info[hs_id].mhcc=
+if_ch);
+> +
+> +       return ret;
+> +}
+> +
+> +static void mtk_fsm_hs_info_exit(struct mtk_md_fsm *fsm)
+> +{
+> +       struct mtk_md_dev *mdev =3D fsm->mdev;
+> +       struct fsm_hs_info *hs_info;
+> +       int hs_id;
+> +
+> +       for (hs_id =3D 0; hs_id < HS_ID_MAX; hs_id++) {
+> +               hs_info =3D &fsm->hs_info[hs_id];
+> +               mtk_pci_unregister_ext_evt(mdev, hs_info->mhccif_ch);
+> +       }
+> +}
+> +
+> +static int mtk_fsm_dev_add_act(struct mtk_md_fsm *fsm, struct mtk_fsm_ev=
+t *event)
+> +{
+> +       if (fsm->state !=3D FSM_STATE_INVALID)
+> +               return -EPROTO;
+> +
+> +       mtk_fsm_switch_state(fsm, FSM_STATE_ON, event);
+> +       mtk_pci_unmask_ext_evt(fsm->mdev, DEV_EVT_D2H_BOOT_FLOW_SYNC);
+> +
+> +       return 0;
+> +}
+> +
+> +static int (*evts_act_tbl[FSM_EVT_MAX])(struct mtk_md_fsm *__fsm, struct=
+ mtk_fsm_evt *event) =3D {
+> +       [FSM_EVT_STARTUP] =3D mtk_fsm_startup_act,
+> +       [FSM_EVT_DEV_RM] =3D mtk_fsm_dev_rm_act,
+> +       [FSM_EVT_DEV_ADD] =3D mtk_fsm_dev_add_act,
+> +};
+> +
+> +static void mtk_fsm_notifier_cleanup(struct mtk_md_dev *mdev, struct lis=
+t_head *ntq)
+> +{
+> +       struct mtk_fsm_notifier *nt, *tmp;
+> +
+> +       list_for_each_entry_safe(nt, tmp, ntq, entry) {
+> +               list_del(&nt->entry);
+> +               dev_warn(mdev->dev, "Having to free notifier(%d) by FSM!\=
+n", nt->id);
+> +               kfree(nt);
+> +       }
+> +}
+> +
+> +/* Callbacks run on the FSM thread with notifier_lock held: they must no=
 t
-> > + *   available (!CONFIG_MMU) or because it has too many readers, the m=
-map read
-> > + *   lock is left held instead to keep the VMA stable.
-> > + *
-> > + * Return: The VMA spanning @address, to be released with
-> > + * vma_read_context_unlock(), or NULL if there is none or it could not=
- be
-> > + * locked, in which case no lock is held.
-> > + */
-> > +struct vm_area_struct *
-> > +vma_read_context_trylock(struct vma_read_context *context,
-> > +             unsigned long address)
-> > +{
-> > +     struct mm_struct *mm =3D context->mm;
-> > +     struct vm_area_struct *vma;
-> > +
-> > +     VM_WARN_ON_ONCE(context->locked_vma || context->mmap_locked);
-> > +
-> > +     /* Fast path: the VMA read lock, without touching the mmap lock. =
-*/
-> > +     vma =3D lock_vma_under_rcu(mm, address);
-> > +     if (vma) {
-> > +             context->locked_vma =3D vma;
-> > +             return vma;
-> > +     }
-> > +
-> > +     if (!mmap_read_trylock(mm))
-> > +             return NULL;
-> > +
-> > +     vma =3D vma_lookup(mm, address);
-> > +     if (!vma) {
-> > +             mmap_read_unlock(mm);
-> > +             return NULL;
-> > +     }
-> > +
-> > +     /*
-> > +      * Trade the mmap lock for the VMA read lock if we can. This cann=
-ot be
-> > +      * done without VMA locks or if the VMA has too many readers, in =
-which
-> > +      * case the mmap lock is what keeps the VMA stable for the caller=
+> + * register or unregister a notifier, or submit a blocking event.
+> + */
+> +int mtk_fsm_notifier_register(struct mtk_md_dev *mdev, enum mtk_user_id =
+id,
+> +                             void (*cb)(struct mtk_fsm_param *, void *da=
+ta),
+> +                             void *data)
+> +{
+> +       struct mtk_md_fsm *fsm =3D mdev->fsm;
+> +       struct mtk_fsm_notifier *notifier;
+> +
+> +       if (!fsm)
+> +               return -EINVAL;
+> +
+> +       if (id >=3D MTK_USER_MAX || !cb)
+> +               return -EINVAL;
+> +
+> +       notifier =3D kzalloc_obj(*notifier);
+> +       if (!notifier)
+> +               return -ENOMEM;
+> +
+> +       INIT_LIST_HEAD(&notifier->entry);
+> +       notifier->id =3D id;
+> +       notifier->cb =3D cb;
+> +       notifier->data =3D data;
+> +
+> +       mutex_lock(&fsm->notifier_lock);
+> +       list_add_tail(&notifier->entry, &fsm->post_notifiers);
+> +       mutex_unlock(&fsm->notifier_lock);
+> +
+> +       return 0;
+> +}
+> +
+> +int mtk_fsm_notifier_unregister(struct mtk_md_dev *mdev, enum mtk_user_i=
+d id)
+> +{
+> +       struct mtk_md_fsm *fsm =3D mdev->fsm;
+> +       struct mtk_fsm_notifier *nt, *tmp;
+> +
+> +       if (!fsm)
+> +               return -EINVAL;
+> +
+> +       mutex_lock(&fsm->notifier_lock);
+> +       list_for_each_entry_safe(nt, tmp, &fsm->post_notifiers, entry) {
+> +               if (nt->id =3D=3D id) {
+> +                       list_del(&nt->entry);
+> +                       kfree(nt);
+> +                       break;
+> +               }
+> +       }
+> +       mutex_unlock(&fsm->notifier_lock);
+> +       return 0;
+> +}
+> +
+> +int mtk_fsm_evt_submit(struct mtk_md_dev *mdev,
+> +                      enum mtk_fsm_evt_id id, enum mtk_fsm_flag flag,
+> +                      void *data, unsigned char mode)
+> +{
+> +       struct mtk_md_fsm *fsm =3D mdev->fsm;
+> +       struct mtk_fsm_evt *event;
+> +       unsigned long flags;
+> +       int ret =3D 0;
+> +
+> +       if (!fsm || id >=3D FSM_EVT_MAX) {
+> +               dev_err(mdev->dev, "Invalid param!\n");
+> +               return -EINVAL;
+> +       }
+> +
+> +       if (test_bit(EVT_TF_GATECLOSED, &fsm->t_flag)) {
+> +               dev_err_ratelimited(mdev->dev, "Failed to submit evt, fsm=
+ has been removed!\n");
+> +               return -ENODEV;
+> +       }
+> +
+> +       event =3D kzalloc_obj(*event);
+> +       if (!event)
+> +               return -ENOMEM;
+> +
+> +       kref_init(&event->kref);
+> +       event->id =3D id;
+> +       event->fsm_flag =3D flag;
+> +       event->status =3D FSM_EVT_RET_ONGOING;
+> +       event->data =3D data;
+> +       event->mode =3D mode;
+> +
+> +       spin_lock_irqsave(&fsm->evtq_lock, flags);
+> +       if (test_bit(EVT_TF_GATECLOSED, &fsm->t_flag)) {
+> +               spin_unlock_irqrestore(&fsm->evtq_lock, flags);
+> +               mtk_fsm_evt_put(event);
+> +               dev_err_ratelimited(mdev->dev, "Failed to add event, fsm =
+dev has been removed!\n");
+> +               return -ENODEV;
+> +       }
+> +
+> +       kref_get(&event->kref);
+> +       if (mode & EVT_MODE_TOHEAD)
+> +               list_add(&event->entry, &fsm->evtq);
+> +       else
+> +               list_add_tail(&event->entry, &fsm->evtq);
+> +       if (fsm->fsm_handler)
+> +               wake_up_process(fsm->fsm_handler);
+> +       spin_unlock_irqrestore(&fsm->evtq_lock, flags);
+> +
+> +       if (mode & EVT_MODE_BLOCKING) {
+> +               ret =3D wait_event_timeout(fsm->evt_waitq,
+> +                                        (READ_ONCE(event->status) !=3D 0=
+), BLOCKING_EVT_TIMEOUT);
+> +               if (READ_ONCE(event->status) =3D=3D FSM_EVT_RET_DONE) {
+> +                       ret =3D 0;
+> +               } else if (!ret) {
+> +                       dev_err(mdev->dev, "Handling fsm blocking event t=
+imeout!\n");
+> +                       ret =3D -ETIMEDOUT;
+> +               } else {
+> +                       ret =3D -EIO;
+> +               }
+> +       }
+> +       mtk_fsm_evt_put(event);
+> +
+> +       return ret;
+> +}
+> +
+> +/* A thread with its own list rather than an ordered workqueue: DEV_RM i=
+s
+> + * queued at the head and discards the events behind it.
+> + */
+> +static int mtk_fsm_evt_handler(void *__fsm)
+> +{
+> +       struct mtk_md_fsm *fsm =3D __fsm;
+> +       struct mtk_fsm_evt *event;
+> +       unsigned long flags;
+> +       int ret;
+> +
+> +wake_up:
+> +       set_current_state(TASK_INTERRUPTIBLE);
+> +       while (!kthread_should_stop() && !list_empty(&fsm->evtq)) {
+> +               set_current_state(TASK_RUNNING);
+> +               spin_lock_irqsave(&fsm->evtq_lock, flags);
+> +               event =3D list_first_entry(&fsm->evtq, struct mtk_fsm_evt=
+, entry);
+> +               list_del(&event->entry);
+> +               spin_unlock_irqrestore(&fsm->evtq_lock, flags);
+> +
+> +               if (event->id < FSM_EVT_MAX) {
+> +                       ret =3D evts_act_tbl[event->id](fsm, event);
+> +                       if (ret) {
+> +                               dev_err((fsm->mdev)->dev,
+> +                                       "Failed to handle evt, fsm state =
+=3D %d, ret =3D %d\n",
+> +                                       fsm->state, ret);
+> +                               mtk_fsm_evt_finish(fsm, event, FSM_EVT_RE=
+T_FAIL);
+> +                       } else {
+> +                               mtk_fsm_evt_finish(fsm, event, FSM_EVT_RE=
+T_DONE);
+> +                       }
+> +               } else {
+> +                       mtk_fsm_evt_finish(fsm, event, FSM_EVT_RET_DONE);
+> +               }
+> +       }
+> +
+> +       if (kthread_should_stop()) {
+> +               set_current_state(TASK_RUNNING);
+> +               return 0;
+> +       }
+> +
+> +       schedule();
+> +       goto wake_up;
+> +}
+> +
+> +int mtk_fsm_init(struct mtk_md_dev *mdev)
+> +{
+> +       struct mtk_md_fsm *fsm;
+> +       int ret;
+> +
+> +       fsm =3D devm_kzalloc_obj(mdev->dev, *fsm);
+> +       if (!fsm)
+> +               return -ENOMEM;
+> +
+> +       fsm->fsm_handler =3D kthread_create(mtk_fsm_evt_handler, fsm, "fs=
+m_evt_thread%u_%s",
+> +                                         mdev->hw_ver, dev_name(mdev->de=
+v));
+> +       if (IS_ERR(fsm->fsm_handler))
+> +               return PTR_ERR(fsm->fsm_handler);
+> +
+> +       /* Keep our own reference so that kthread_stop() in the teardown
+> +        * paths stays safe even if the thread has already exited (e.g.
+> +        * it was killed by an oops in a listener it called): without it
+> +        * the task_struct may be freed and kthread_stop() would hit a
+> +        * use-after-free through its internal get_task_struct().
+> +        */
+> +       get_task_struct(fsm->fsm_handler);
+> +
+> +       fsm->mdev =3D mdev;
+> +       fsm->state =3D FSM_STATE_INVALID;
+> +       fsm->fsm_flag =3D FSM_F_DFLT;
+> +
+> +       INIT_LIST_HEAD(&fsm->evtq);
+> +       spin_lock_init(&fsm->evtq_lock);
+> +       init_waitqueue_head(&fsm->evt_waitq);
+> +
+> +       INIT_LIST_HEAD(&fsm->post_notifiers);
+> +       mutex_init(&fsm->notifier_lock);
+> +
+> +       ret =3D mtk_pci_register_ext_evt(mdev, DEV_EVT_D2H_BOOT_FLOW_SYNC=
+,
+> +                                      mtk_fsm_early_bootup_handler, fsm)=
+;
+> +       if (ret)
+> +               goto err_stop_thread;
+> +
+> +       ret =3D mtk_fsm_hs_info_init(fsm);
+> +       if (ret)
+> +               goto err_unregister_evt;
+> +
+> +       mdev->fsm =3D fsm;
+> +       return 0;
+> +
+> +err_unregister_evt:
+> +       mtk_pci_unregister_ext_evt(mdev, DEV_EVT_D2H_BOOT_FLOW_SYNC);
+> +err_stop_thread:
+> +       /* mdev->fsm is never published on failure, so mtk_fsm_exit() can=
+not
+> +        * stop the kthread for us; it must be stopped here.
+> +        */
+> +       kthread_stop(fsm->fsm_handler);
+> +       put_task_struct(fsm->fsm_handler);
+> +       return ret;
+> +}
+> +
+> +/* Close the event gate and join the handler thread, then release the
+> + * control ports while the port table they reference is still alive.
+> + * Called from the removal path before the transport plane is dismantled=
+;
+> + * every step is idempotent, so mtk_fsm_exit() may repeat them safely.
+> + */
+> +int mtk_fsm_stop(struct mtk_md_dev *mdev)
+> +{
+> +       struct mtk_md_fsm *fsm =3D mdev->fsm;
+> +       struct task_struct *handler;
+> +       unsigned long flags;
+> +
+> +       if (!fsm)
+> +               return -EINVAL;
+> +
+> +       spin_lock_irqsave(&fsm->evtq_lock, flags);
+> +       set_bit(EVT_TF_GATECLOSED, &fsm->t_flag);
+> +       handler =3D fsm->fsm_handler;
+> +       fsm->fsm_handler =3D NULL;
+> +       spin_unlock_irqrestore(&fsm->evtq_lock, flags);
+> +
+> +       if (handler) {
+> +               kthread_stop(handler);
+> +               put_task_struct(handler);
+> +       }
+> +
+> +       spin_lock_irqsave(&fsm->evtq_lock, flags);
+> +       mtk_fsm_evt_cleanup(fsm, &fsm->evtq);
+> +       spin_unlock_irqrestore(&fsm->evtq_lock, flags);
+> +
+> +       mtk_fsm_ctrl_ch_stop(fsm);
+> +
+> +       return 0;
+> +}
+> +
+> +int mtk_fsm_exit(struct mtk_md_dev *mdev)
+> +{
+> +       struct mtk_md_fsm *fsm =3D mdev->fsm;
+> +
+> +       if (!fsm)
+> +               return -EINVAL;
+> +
+> +       /* also releases the control ports when DEV_RM never ran */
+> +       mtk_fsm_stop(mdev);
+> +
+> +       mutex_lock(&fsm->notifier_lock);
+> +       mtk_fsm_notifier_cleanup(mdev, &fsm->post_notifiers);
+> +       mutex_unlock(&fsm->notifier_lock);
+> +
+> +       mtk_pci_unregister_ext_evt(mdev, DEV_EVT_D2H_BOOT_FLOW_SYNC);
+> +       mtk_fsm_hs_info_exit(fsm);
+> +       mdev->fsm =3D NULL;
+> +
+> +       return 0;
+> +}
+> diff --git a/drivers/net/wwan/t9xx/mtk_fsm.h b/drivers/net/wwan/t9xx/mtk_=
+fsm.h
+> new file mode 100644
+> index 000000000000..f0000435e620
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/mtk_fsm.h
+> @@ -0,0 +1,136 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only
+> + *
+> + * Copyright (c) 2022, MediaTek Inc.
+> + */
+> +
+> +#ifndef __MTK_FSM_H__
+> +#define __MTK_FSM_H__
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/kref.h>
+> +#include <linux/mutex.h>
+> +#include <linux/spinlock_types.h>
+> +#include <linux/wait.h>
+> +
+> +#include "mtk_dev.h"
+> +
+> +#define FEATURE_CNT            (64)
+> +#define FEATURE_QUERY_PATTERN  (0x49434343)
+> +
+> +#define FEATURE_TYPE           GENMASK(3, 0)
+> +#define FEATURE_VER            GENMASK(7, 4)
+> +
+> +#define FEATURE_VER_0          FIELD_PREP(FEATURE_VER, 0)
+> +
+> +#define EVT_MODE_BLOCKING      (0x01)
+> +#define EVT_MODE_TOHEAD                (0x02)
+> +
+> +#define FSM_EVT_RET_FAIL       (-1)
+> +#define FSM_EVT_RET_ONGOING    (0)
+> +#define FSM_EVT_RET_DONE       (1)
+> +
+> +enum mtk_fsm_flag {
+> +       FSM_F_DFLT =3D 0,
+> +       FSM_F_SAP_HS_START      =3D BIT(0),
+> +       FSM_F_SAP_HS2_DONE      =3D BIT(1),
+> +       FSM_F_MD_HS_START       =3D BIT(2),
+> +       FSM_F_MD_HS2_DONE       =3D BIT(3),
+> +};
+> +
+> +enum mtk_fsm_state {
+> +       FSM_STATE_INVALID =3D 0,
+> +       FSM_STATE_OFF,
+> +       FSM_STATE_ON,
+> +       FSM_STATE_BOOTUP,
+> +       FSM_STATE_READY,
+> +};
+> +
+> +enum mtk_fsm_evt_id {
+> +       FSM_EVT_STARTUP =3D 0,
+> +       FSM_EVT_DEV_RM,
+> +       FSM_EVT_DEV_ADD,
+> +       FSM_EVT_MAX
+> +};
+> +
+> +struct mtk_fsm_param {
+> +       enum mtk_fsm_state to;
+> +       enum mtk_fsm_flag fsm_flag;
+> +};
+> +
+> +#define PORT_NAME_LEN 20
+> +
+> +enum handshake_info_id {
+> +       HS_ID_MD =3D 0,
+> +       HS_ID_SAP,
+> +       HS_ID_MAX
+> +};
+> +
+> +struct mtk_port;
+> +
+> +struct runtime_feature_info {
+> +       u8 feature;
+> +};
+> +
+> +struct fsm_hs_info {
+> +       unsigned char id;
+> +       struct mtk_port *ctrl_port;
+> +       char port_name[PORT_NAME_LEN];
+> +       unsigned int mhccif_ch;
+> +       unsigned int fsm_flag_hs1;
+> +       unsigned int fsm_flag_hs2;
+> +       /* fsm->boot_seq when this side's HS1 was handled */
+> +       u32 boot_seq;
+> +       /* the feature that the device should support */
+> +       struct runtime_feature_info query_ft_set[FEATURE_CNT];
+> +};
+> +
+> +struct mtk_md_fsm {
+> +       struct mtk_md_dev *mdev;
+> +       struct task_struct *fsm_handler;
+> +       struct fsm_hs_info hs_info[HS_ID_MAX];
+> +       unsigned int hs_done_flag;
+> +       unsigned long t_flag;
+> +       u32 last_dev_state;
+> +       /* counts the boots that reached IDLE; written by the MHCCIF call=
+back */
+> +       u32 boot_seq;
+> +       enum mtk_fsm_state state;
+> +       unsigned int fsm_flag;
+> +       struct list_head evtq;
+> +       /* protect evtq */
+> +       spinlock_t evtq_lock;
+> +       /* waitq for fsm blocking submit */
+> +       wait_queue_head_t evt_waitq;
+> +       struct list_head post_notifiers;
+> +       /* protects post_notifiers */
+> +       struct mutex notifier_lock;
+> +};
+> +
+> +struct mtk_fsm_evt {
+> +       struct list_head entry;
+> +       struct kref kref;
+> +       enum mtk_fsm_evt_id id;
+> +       unsigned int fsm_flag;
+> +       int status;
+> +       unsigned char mode;
+> +       void *data;
+> +};
+> +
+> +struct mtk_fsm_notifier {
+> +       struct list_head entry;
+> +       enum mtk_user_id id;
+> +       void (*cb)(struct mtk_fsm_param *param, void *data);
+> +       void *data;
+> +};
+> +
+> +int mtk_fsm_init(struct mtk_md_dev *mdev);
+> +int mtk_fsm_exit(struct mtk_md_dev *mdev);
+> +int mtk_fsm_stop(struct mtk_md_dev *mdev);
+> +int mtk_fsm_notifier_register(struct mtk_md_dev *mdev, enum mtk_user_id =
+id,
+> +                             void (*cb)(struct mtk_fsm_param *, void *da=
+ta),
+> +                             void *data);
+> +int mtk_fsm_notifier_unregister(struct mtk_md_dev *mdev, enum mtk_user_i=
+d id);
+> +int mtk_fsm_evt_submit(struct mtk_md_dev *mdev,
+> +                      enum mtk_fsm_evt_id id, enum mtk_fsm_flag flag,
+> +                      void *data, unsigned char mode);
+> +
+> +#endif /* __MTK_FSM_H__ */
+> diff --git a/drivers/net/wwan/t9xx/mtk_port.c b/drivers/net/wwan/t9xx/mtk=
+_port.c
+> index 14898f5ce016..005ecd0b6076 100644
+> --- a/drivers/net/wwan/t9xx/mtk_port.c
+> +++ b/drivers/net/wwan/t9xx/mtk_port.c
+> @@ -183,7 +183,7 @@ static int mtk_port_tbl_create(struct mtk_port_mngr *=
+port_mngr, const struct mtk
+>         return 0;
+>  }
+>
+> -static void mtk_port_tbl_destroy(struct mtk_port_mngr *port_mngr)
+> +static void mtk_port_disable(struct mtk_port_mngr *port_mngr)
+>  {
+>         struct mtk_port *port;
+>         unsigned long index;
+> @@ -193,7 +193,18 @@ static void mtk_port_tbl_destroy(struct mtk_port_mng=
+r *port_mngr)
+>         do {
+>                 xa_for_each(&port_mngr->port_tbl[tbl_type], index, port)
+>                         mtk_port_get_ops(port->info.type)->disable(port);
+> +       } while (++tbl_type < PORT_TBL_MAX);
+> +}
+> +
+> +static void mtk_port_tbl_destroy(struct mtk_port_mngr *port_mngr)
+> +{
+> +       struct mtk_port *port;
+> +       unsigned long index;
+> +       int tbl_type;
+>
+> +       mtk_port_disable(port_mngr);
+> +       tbl_type =3D PORT_TBL_SAP;
+> +       do {
+>                 xa_for_each(&port_mngr->port_tbl[tbl_type], index, port)
+>                         mtk_port_free(port_mngr, port);
+>         } while (++tbl_type < PORT_TBL_MAX);
+> @@ -559,6 +570,51 @@ int mtk_port_ch_disable(struct mtk_port *port)
+>         return ret;
+>  }
+>
+> +void mtk_port_mngr_fsm_state_handler(struct mtk_fsm_param *fsm_param, vo=
+id *arg)
+> +{
+> +       struct mtk_port_mngr *port_mngr;
+> +
+> +       if (!fsm_param || !arg)
+> +               return;
+> +
+> +       port_mngr =3D arg;
+> +
+> +       switch (fsm_param->to) {
+> +       case FSM_STATE_OFF:
+> +               mtk_port_disable(port_mngr);
+> +               break;
+> +       default:
+> +               break;
+> +       }
+> +}
+> +
+> +void mtk_port_mngr_fsm_state_handler_late(struct mtk_fsm_param *fsm_para=
+m, void *arg)
+> +{
+> +       struct mtk_port_mngr *port_mngr;
+> +       struct mtk_port *port;
+> +
+> +       if (!fsm_param || !arg)
+> +               return;
+> +
+> +       port_mngr =3D arg;
+> +
+> +       switch (fsm_param->to) {
+> +       case FSM_STATE_BOOTUP:
+> +               if (fsm_param->fsm_flag & FSM_F_MD_HS_START) {
+> +                       port =3D mtk_port_search_by_id(port_mngr, CCCI_CO=
+NTROL_RX);
+> +                       if (port)
+> +                               mtk_port_get_ops(port->info.type)->enable=
+(port);
+> +               } else if (fsm_param->fsm_flag & FSM_F_SAP_HS_START) {
+> +                       port =3D mtk_port_search_by_id(port_mngr, CCCI_SA=
+P_CONTROL_RX);
+> +                       if (port)
+> +                               mtk_port_get_ops(port->info.type)->enable=
+(port);
+> +               }
+> +               break;
+> +       default:
+> +               break;
+> +       }
+> +}
+> +
+>  int mtk_port_mngr_init(struct mtk_ctrl_blk *ctrl_blk, const struct mtk_p=
+ort_cfg *port_cfg,
+>                        int port_cnt)
+>  {
+> diff --git a/drivers/net/wwan/t9xx/mtk_port.h b/drivers/net/wwan/t9xx/mtk=
+_port.h
+> index f8742adb8a01..2613a3e34d7c 100644
+> --- a/drivers/net/wwan/t9xx/mtk_port.h
+> +++ b/drivers/net/wwan/t9xx/mtk_port.h
+> @@ -114,6 +114,8 @@ int mtk_port_send_data(struct mtk_port *port, struct =
+sk_buff *skb,
+>  int mtk_port_status_update(struct mtk_md_dev *mdev, void *data, u32 data=
+_len);
+>  int mtk_port_ch_enable(struct mtk_port *port);
+>  int mtk_port_ch_disable(struct mtk_port *port);
+> +void mtk_port_mngr_fsm_state_handler(struct mtk_fsm_param *fsm_param, vo=
+id *arg);
+> +void mtk_port_mngr_fsm_state_handler_late(struct mtk_fsm_param *fsm_para=
+m, void *arg);
+>  int mtk_port_mngr_init(struct mtk_ctrl_blk *ctrl_blk, const struct mtk_p=
+ort_cfg *port_cfg,
+>                        int port_cnt);
+>  void mtk_port_mngr_exit(struct mtk_ctrl_blk *ctrl_blk);
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9=
+xx/pcie/mtk_cldma.c
+> index 9843c9776a0e..8e6e9d22d642 100644
+> --- a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
+> @@ -21,15 +21,178 @@
+>  #include "mtk_cldma_drv.h"
+>  #include "../mtk_dev.h"
+>
+> +#define DMA_POOL_NAME_LEN      (64)
+>  #define WAIT_HWO_ROUND         (10)
+>  #define WAIT_HWO_TIME          (5)
+>  #define NO_BUDGET              (0)
+>
+> +static void mtk_cldma_err_work(struct work_struct *work);
+> +
+> +static void mtk_cldma_isr(int irq_id, void *param)
+> +{
+> +       struct cldma_drv_info *drv_info =3D param;
+> +       u32 tx_err, rx_err;
+> +       struct mtk_md_dev *mdev;
+> +       u32 tx_done, rx_done;
+> +       u32 tx_sta, rx_sta;
+> +       struct txq *txq;
+> +       struct rxq *rxq;
+> +       int i;
+> +
+> +       mdev =3D drv_info->mdev;
+> +       /* Clear level 1 before reading level 2: an event raised after th=
+e
+> +        * clear latches level 1 again and fires on the unmask below.
+> +        */
+> +       mtk_pci_clear_irq(mdev, drv_info->pci_ext_irq_id);
+> +       mtk_cldma_get_intr_status(drv_info, &tx_sta, &rx_sta);
+> +       tx_done =3D (tx_sta >> QUEUE_XFER_DONE) & 0xFF;
+> +       rx_done =3D (rx_sta >> QUEUE_XFER_DONE) & 0xFF;
+> +       tx_err =3D (tx_sta >> QUEUE_ERROR) & 0xFF;
+> +       rx_err =3D (rx_sta >> QUEUE_ERROR) & 0xFF;
+> +
+> +       if (tx_err || rx_err) {
+> +               dev_err_ratelimited(mdev->dev, "CLDMA%d queue error: TX 0=
+x%x RX 0x%x\n",
+> +                                   drv_info->hif_id, tx_err, rx_err);
+> +               /* Left masked by mtk_cldma_get_intr_status() until err_w=
+ork
+> +                * has handled the queue: a queue still in error would ra=
+ise
+> +                * it again as soon as it is unmasked.
+> +                */
+> +               for (i =3D 0; i < HW_QUE_NUM; i++) {
+> +                       if (tx_err & BIT(i))
+> +                               mtk_cldma_clr_intr_status(drv_info, DIR_T=
+X,
+> +                                                         i, QUEUE_ERROR)=
+;
+> +                       if (rx_err & BIT(i))
+> +                               mtk_cldma_clr_intr_status(drv_info, DIR_R=
+X,
+> +                                                         i, QUEUE_ERROR)=
+;
+> +               }
+> +               atomic_or(tx_err, &drv_info->tx_err_qs);
+> +               atomic_or(rx_err, &drv_info->rx_err_qs);
+> +               queue_work(drv_info->wq, &drv_info->err_work);
+> +       }
+> +
+> +       if (tx_done) {
+> +               for (i =3D 0; i < HW_QUE_NUM; i++) {
+> +                       /* pairs with smp_store_release() in txq_alloc */
+> +                       txq =3D smp_load_acquire(&drv_info->txq[i]);
+> +                       if (!(tx_done & BIT(i)) || !txq)
+> +                               continue;
+> +                       queue_work(drv_info->wq, &txq->tx_done_work);
+> +               }
+> +       }
+> +       if (rx_done) {
+> +               for (i =3D 0; i < HW_QUE_NUM; i++) {
+> +                       /* pairs with smp_store_release() in rxq_alloc */
+> +                       rxq =3D smp_load_acquire(&drv_info->rxq[i]);
+> +                       if (!(rx_done & BIT(i)) || !rxq)
+> +                               continue;
+> +                       queue_work(drv_info->wq, &rxq->rx_done_work);
+> +               }
+> +       }
+> +
+> +       mtk_pci_unmask_irq(mdev, drv_info->pci_ext_irq_id);
+> +}
+> +
+>  static const int mtk_cldma_hw_id_tbl[NR_CLDMA] =3D {
+>         [CLDMA0] =3D CLDMA0_HW_ID,
+>         [CLDMA1] =3D CLDMA1_HW_ID,
+>  };
+>
+> +static int mtk_cldma_dev_init(struct cldma_dev *cd, int hif_id)
+> +{
+> +       char gpd_pool_name[DMA_POOL_NAME_LEN];
+> +       struct cldma_drv_info *drv_info;
+> +       const struct cldma_hw_regs *hw_regs;
+> +       struct mtk_md_dev *mdev;
+> +       unsigned int flag;
+> +       int hw_id, ret;
+> +
+> +       if (!cd || hif_id >=3D NR_CLDMA)
+> +               return -EINVAL;
+> +
+> +       if (cd->cldma_drv_info[hif_id])
+> +               return 0;
+> +
+> +       hw_id =3D mtk_cldma_hw_id_tbl[hif_id];
+> +       mdev =3D cd->trans->mdev;
+> +       drv_info =3D kzalloc_obj(*drv_info);
+> +       if (!drv_info)
+> +               return -ENOMEM;
+> +
+> +       drv_info->cd =3D cd;
+> +       drv_info->mdev =3D mdev;
+> +       drv_info->hif_id =3D hif_id;
+> +       drv_info->hw_id =3D hw_id;
+> +       drv_info->hw_regs =3D &mtk_cldma_regs_m9xx;
+> +
+> +       hw_regs =3D drv_info->hw_regs;
+> +       snprintf(gpd_pool_name, DMA_POOL_NAME_LEN, "cldma%d_gpd_pool_%s",
+> +                hw_id, dev_name(mdev->dev));
+> +       drv_info->gpd_dma_pool =3D dma_pool_create(gpd_pool_name, mdev->d=
+ev,
+> +                                                sizeof(union gpd), 16, 0=
+);
+> +       if (!drv_info->gpd_dma_pool) {
+> +               dev_err(mdev->dev, "Failed to alloc gpd dma pool for cldm=
+a%d\n", hw_id);
+> +               ret =3D -ENOMEM;
+> +               goto err_free_drv_info;
+> +       }
+> +
+> +       switch (hif_id) {
+> +       case CLDMA0:
+> +               drv_info->pci_ext_irq_id =3D mtk_pci_get_irq_id(mdev, MTK=
+_IRQ_SRC_CLDMA0);
+> +               drv_info->base_addr =3D hw_regs->cldma0_base_addr;
+> +               break;
+> +       case CLDMA1:
+> +               drv_info->pci_ext_irq_id =3D mtk_pci_get_irq_id(mdev, MTK=
+_IRQ_SRC_CLDMA1);
+> +               drv_info->base_addr =3D hw_regs->cldma1_base_addr;
+> +               break;
+> +       default:
+> +               ret =3D -EINVAL;
+> +               goto err_destroy_gpd_pool;
+> +       }
+> +
+> +       flag =3D WQ_UNBOUND | WQ_MEM_RECLAIM | WQ_HIGHPRI;
+> +       drv_info->wq =3D alloc_workqueue("cldma%d_workq_%s", flag, 0, hw_=
+id,
+> +                                      dev_name(mdev->dev));
+> +       if (!drv_info->wq) {
+> +               dev_err(mdev->dev, "Failed to alloc work queue for cldma%=
+d\n", hw_id);
+> +               ret =3D -ENOMEM;
+> +               goto err_destroy_gpd_pool;
+> +       }
+> +
+> +       INIT_WORK(&drv_info->err_work, mtk_cldma_err_work);
+> +       mutex_init(&drv_info->rearm_lock);
+> +       atomic_set(&drv_info->tx_err_qs, 0);
+> +       atomic_set(&drv_info->rx_err_qs, 0);
+> +
+> +       mtk_cldma_drv_init(drv_info);
+> +
+> +       /* mask/clear PCI CLDMA L1 interrupt */
+> +       mtk_pci_mask_irq(mdev, drv_info->pci_ext_irq_id);
+> +       mtk_pci_clear_irq(mdev, drv_info->pci_ext_irq_id);
+> +
+> +       /* register CLDMA interrupt handler */
+> +       ret =3D mtk_pci_register_irq(mdev, drv_info->pci_ext_irq_id, mtk_=
+cldma_isr, drv_info);
+> +       if (ret)
+> +               goto err_destroy_wq;
+> +
+> +       /* unmask PCI CLDMA L1 interrupt */
+> +       mtk_pci_unmask_irq(mdev, drv_info->pci_ext_irq_id);
+> +
+> +       /* Publish only once drv_info is fully built; pairs with the acqu=
+ire
+> +        * loads in the transfer paths below.
+> +        */
+> +       smp_store_release(&cd->cldma_drv_info[hif_id], drv_info);
+> +       return 0;
+> +
+> +err_destroy_wq:
+> +       destroy_workqueue(drv_info->wq);
+> +err_destroy_gpd_pool:
+> +       dma_pool_destroy(drv_info->gpd_dma_pool);
+> +err_free_drv_info:
+> +       kfree(drv_info);
+> +
+> +       return ret;
+> +}
+> +
+>  static void mtk_cldma_tx_done_work(struct work_struct *work)
+>  {
+>         struct txq *txq =3D container_of(work, struct txq, tx_done_work);
+> @@ -49,6 +212,10 @@ static void mtk_cldma_tx_done_work(struct work_struct=
+ *work)
+>         txqno =3D txq->txqno;
+>         mdev =3D drv_info->mdev;
+>         trans =3D drv_info->cd->trans;
+> +       /* One load for the whole walk: the slot is written only by servi=
+ce
+> +        * init and teardown, and teardown cannot run while this worker d=
+oes.
+> +        */
+> +       srv =3D trans->trb_srv[0];
+>
+>  again:
+>         for (i =3D 0; i < txq->nr_gpds; i++) {
+> @@ -86,10 +253,9 @@ static void mtk_cldma_tx_done_work(struct work_struct=
+ *work)
+>                 trb->status =3D 0;
+>                 trb->trb_complete(skb);
+>
+> -               /* The service may already have been torn down; completin=
+g the
+> -                * TRB is still correct, there is just nobody left to wak=
+e.
+> +               /* The service may never have been started; completing th=
+e TRB
+> +                * is still correct, there is just nobody left to wake.
+>                  */
+> -               srv =3D trans->trb_srv[0];
+>                 if (was_starved && srv)
+>                         wake_up(&srv->trb_waitq);
+>         }
+> @@ -204,21 +370,40 @@ static bool mtk_cldma_rx_check_again(struct rxq *rx=
+q)
+>         return true;
+>  }
+>
+> -/* Point the device at the GPD it should fill next and start the queue.
+> - * free_idx is owned by mtk_cldma_rx_done_work(), so this may only run
+> - * from that worker, at a point where every consumed GPD is re-armed.
+> - * Returns false, starting nothing, if that GPD completed after the work=
+er
+> - * last looked: a START on it would park the engine there.
+> +/* May only run from mtk_cldma_rx_done_work(), which owns free_idx and i=
+s the
+> + * only context allowed to program an RX queue.  A work item never runs
+> + * concurrently with itself, so keeping the stop here too - rather than =
+in
+> + * whoever asked for the restart - serialises it without a lock.
+> + * Returns false, starting nothing, if the GPD at free_idx completed aft=
+er
+> + * the worker last looked: a START on it would park the engine there.
+>   */
+>  static bool mtk_cldma_rxq_restart(struct cldma_drv_info *drv_info, struc=
+t rxq *rxq)
+>  {
+>         struct rx_req *req =3D rxq->req_pool + rxq->free_idx;
+> +       int ret;
+> +
+> +       ret =3D mtk_cldma_stop_queue(drv_info, DIR_RX, rxq->rxqno);
+> +       if (ret) {
+> +               /* The engine may still be walking the ring, so it gets n=
+o new
+> +                * start address, and this does not unmask QUEUE_ERROR fo=
+r a
+> +                * queue that may still be in error.  stop_failed keeps t=
+he
+> +                * worker from resuming it.  Closing the channel resets t=
+he
+> +                * instance if the queue still does not stop.
+> +                */
+> +               dev_err(drv_info->mdev->dev,
+> +                       "RX queue %u stop failed (%d), not restarting it\=
+n",
+> +                       rxq->rxqno, ret);
+> +               rxq->stop_failed =3D true;
+> +               return true;
+> +       }
+>
+>         if (!(req->gpd->rx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO))
+>                 return false;
+>
+>         mtk_cldma_setup_start_addr(drv_info, DIR_RX, rxq->rxqno, req->gpd=
+_dma_addr);
+>         mtk_cldma_start_queue(drv_info, DIR_RX, rxq->rxqno);
+> +       /* the ISR left it masked if an error is what asked for the resta=
+rt */
+> +       mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_ERROR);
+>         return true;
+>  }
+>
+> @@ -306,7 +491,7 @@ static void mtk_cldma_rx_done_work(struct work_struct=
+ *work)
+>          * Only the resume below is skipped in that case.
+>          */
+>         mutex_lock(&drv_info->rearm_lock);
+> -       if (!rxq->need_exit) {
+> +       if (!rxq->need_exit && !rxq->stop_failed) {
+>                 if (atomic_xchg(&rxq->need_restart, 0)) {
+>                         if (!mtk_cldma_rxq_restart(drv_info, rxq)) {
+>                                 atomic_set(&rxq->need_restart, 1);
+> @@ -333,7 +518,7 @@ static void mtk_cldma_rx_done_work(struct work_struct=
+ *work)
+>          * not wait, such as a DMA mapping one.
+>          */
+>         usleep_range(1000, 2000);
+> -       if (!READ_ONCE(rxq->need_exit))
+> +       if (!READ_ONCE(rxq->need_exit) && !READ_ONCE(drv_info->quiesced))
+>                 queue_work(drv_info->wq, &rxq->rx_done_work);
+>  out:
+>         mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_XFER_DO=
+NE);
+> @@ -360,6 +545,7 @@ static struct txq *mtk_cldma_txq_alloc(struct cldma_d=
+rv_info *drv_info, struct q
+>         txq->nr_gpds =3D txq->que->tx_nr_gpds;
+>         txq->req_budget =3D txq->que->tx_nr_gpds;
+>         spin_lock_init(&txq->ring_lock);
+> +       txq->is_stopping =3D false;
+>
+>         txq->req_pool =3D kzalloc_objs(*txq->req_pool, txq->nr_gpds);
+>         if (!txq->req_pool)
+> @@ -388,10 +574,20 @@ static struct txq *mtk_cldma_txq_alloc(struct cldma=
+_drv_info *drv_info, struct q
+>                 dev_warn(mdev->dev, "Failed to stop TX queue %u before al=
+loc\n", txq->txqno);
+>                 goto err_free_req;
+>         }
+> +       /* A masked source still latches its status: clear what is left f=
+or
+> +        * this queue number before its sources are unmasked below.
+> +        */
+> +       mtk_cldma_clr_intr_status(drv_info, DIR_TX, txq->txqno,
+> +                                 QUEUE_XFER_DONE);
+> +       if (mtk_cldma_check_intr_status(drv_info, DIR_TX, txq->txqno,
+> +                                       QUEUE_ERROR))
+> +               mtk_cldma_clr_intr_status(drv_info, DIR_TX, txq->txqno,
+> +                                         QUEUE_ERROR);
+>         /* Publish the queue before unmasking its interrupts: an interrup=
+t
+>          * that fires in between must find a valid txq, or the sources it
+>          * masks are never unmasked again.  Not before the stop: the erro=
+r
+>          * path above frees the queue, so it must never have been visible=
 .
-> > +      */
-> > +     if (vma_start_read_locked(vma)) {
-> > +             mmap_read_unlock(mm);
-> > +             context->locked_vma =3D vma;
-> > +     } else {
-> > +             context->mmap_locked =3D true;
-> > +     }
-> > +
+> +        * The release pairs with the acquire load in the ISR.
+>          */
+>         smp_store_release(&drv_info->txq[txq->txqno], txq);
+>         txq->tx_started =3D false;
+> @@ -449,10 +645,13 @@ static void mtk_cldma_rearm_queues(struct cldma_drv=
+_info *drv_info)
+>         struct rxq *rxq;
+>         int i;
 >
-> This is so close to what vma_start_read_unlocked() does that it'd be nice=
- to
-> avoid the duplication.
+> -       /* The caller holds rearm_lock from the reset to the end of the r=
+e-arm:
+> -        * no queue is kicked or resumed while the instance has no addres=
+ses.
+> +       /* The caller holds rearm_lock across the whole re-arm, so the qu=
+iesce
+> +        * either drains what this queued or makes it return here: no wor=
+k is
+> +        * queued after a quiesce.
+>          */
+>         lockdep_assert_held(&drv_info->rearm_lock);
+> +       if (drv_info->quiesced)
+> +               return;
 >
-> Unfortunately here you really need to know whether or not you are _relyin=
-g_ on
-> the mmap lock for stabilisation to cover the rare case of reference count
-> overflow.
+>         mtk_cldma_drv_init(drv_info);
 >
-> Since you already accept mmap read lock contention as a reason to fail, I=
- think
-> that's a sensible thing to do.
+> @@ -461,20 +660,28 @@ static void mtk_cldma_rearm_queues(struct cldma_drv=
+_info *drv_info)
+>                 if (txq) {
+>                         spin_lock(&txq->ring_lock);
+>                         req =3D txq->req_pool + mtk_cldma_tx_start_idx(tx=
+q);
+> -                       mtk_cldma_setup_start_addr(drv_info, DIR_TX, i,
+> -                                                  req->gpd_dma_addr);
+> -                       if (READ_ONCE(txq->tx_started)) {
+> -                               /* An XFER_DONE may have been lost in the=
+ reset;
+> -                                * without this free_idx never advances.
+> +                       if (txq->is_stopping) {
+> +                               /* Its stop failed: it gets no start addr=
+ess
+> +                                * and is not started; its requests are k=
+ept.
+>                                  */
+> -                               queue_work(drv_info->wq, &txq->tx_done_wo=
+rk);
+> -                               /* nothing left to send: start_xfer() STA=
+RTs */
+> -                               if (!(req->gpd->tx_gpd.gpd_flags & CLDMA_=
+GPD_FLAG_HWO))
+> -                                       WRITE_ONCE(txq->tx_started, false=
+);
+> +                       } else {
+> +                               mtk_cldma_setup_start_addr(drv_info, DIR_=
+TX, i,
+> +                                                          req->gpd_dma_a=
+ddr);
+> +                               if (READ_ONCE(txq->tx_started)) {
+> +                                       /* An XFER_DONE may have been los=
+t in the
+> +                                        * reset; without this free_idx n=
+ever
+> +                                        * advances.
+> +                                        */
+> +                                       queue_work(drv_info->wq, &txq->tx=
+_done_work);
+> +                                       /* nothing left to send: start_xf=
+er() STARTs */
+> +                                       if (!(req->gpd->tx_gpd.gpd_flags =
+&
+> +                                             CLDMA_GPD_FLAG_HWO))
+> +                                               WRITE_ONCE(txq->tx_starte=
+d, false);
+> +                               }
+>                         }
+>                         mtk_cldma_unmask_intr(drv_info, DIR_TX, i, QUEUE_=
+ERROR);
+>                         mtk_cldma_unmask_intr(drv_info, DIR_TX, i, QUEUE_=
+XFER_DONE);
+> -                       if (READ_ONCE(txq->tx_started))
+> +                       if (READ_ONCE(txq->tx_started) && !txq->is_stoppi=
+ng)
+>                                 mtk_cldma_start_queue(drv_info, DIR_TX, i=
+);
+>                         spin_unlock(&txq->ring_lock);
+>                 }
+> @@ -505,8 +712,8 @@ static void mtk_cldma_txq_free(struct cldma_drv_info =
+*drv_info, u32 txqno)
+>         mdev =3D drv_info->mdev;
 >
-> Then this simplifies to 'vma_start_read_unlocked() but with a try lock' :=
+>         txq =3D drv_info->txq[txqno];
+> -       /* Unpublish before teardown. No release is needed, there is no
+> -        * prior store to expose.
+> +       /* Unpublish before teardown; pairs with the acquire loads of thi=
+s
+> +        * slot. No release is needed, there is no prior store to expose.
+>          */
+>         WRITE_ONCE(drv_info->txq[txqno], NULL);
+>         /* stop HW tx transaction; -ENODEV means the link is dead, so the
+> @@ -528,12 +735,32 @@ static void mtk_cldma_txq_free(struct cldma_drv_inf=
+o *drv_info, u32 txqno)
+>         }
+>         txq->tx_started =3D false;
+>
+> +       /* Mask before waiting on anything: a QUEUE_ERROR latched after t=
+he
+> +        * flushes below would outlive this queue and be acted on for the
+> +        * next occupant of the same queue number.
+> +        */
+> +       mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
+> +       mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_ERROR);
+>         irq_id =3D mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_id);
+>         synchronize_irq(irq_id);
+> -       /* flush on-going work */
+> +       /* flush on-going work, err_work first: it may have loaded this t=
+xq
+> +        * before it was unpublished above and still be stopping and
+> +        * flushing it.
+> +        */
+> +       flush_work(&drv_info->err_work);
+>         flush_work(&txq->tx_done_work);
+> +       /* workers retired by the flushes unmask XFER_DONE on their way o=
+ut,
+> +        * and err_work re-arms QUEUE_ERROR for a queue it handled
+> +        */
+>         mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
+>         mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_ERROR);
+> +       /* Drop an error latched before that mask, and the err_work it
+> +        * queued: the slot is unpublished, so either could only act on t=
+he
+> +        * next occupant of this number.
+> +        */
+> +       synchronize_irq(irq_id);
+> +       atomic_andnot(BIT(txqno), &drv_info->tx_err_qs);
+> +       flush_work(&drv_info->err_work);
+>
+>         if (ret =3D=3D -ETIMEDOUT) {
+>                 /* Still a live DMA target: leak the ring rather than han=
+d it
+> @@ -541,6 +768,7 @@ static void mtk_cldma_txq_free(struct cldma_drv_info =
+*drv_info, u32 txqno)
+>                  */
+>                 dev_err(mdev->dev, "TX queue %u cannot be stopped, leakin=
+g its ring\n",
+>                         txqno);
+> +               drv_info->ring_leaked =3D true;
+>                 return;
+>         }
+>
+> @@ -611,6 +839,7 @@ static struct rxq *mtk_cldma_rxq_alloc(struct cldma_d=
+rv_info *drv_info, struct q
+>         rxq->arg =3D trb->priv;
+>         rxq->rx_done =3D trb_open_priv->rx_done;
+>         rxq->need_exit =3D false;
+> +       rxq->stop_failed =3D false;
+>         atomic_set(&rxq->need_restart, 0);
+>
+>         rxq->req_pool =3D kzalloc_objs(*rxq->req_pool, rxq->nr_gpds);
+> @@ -653,7 +882,16 @@ static struct rxq *mtk_cldma_rxq_alloc(struct cldma_=
+drv_info *drv_info, struct q
+>                 dev_warn(mdev->dev, "Failed to stop RX queue %u before al=
+loc\n", rxq->rxqno);
+>                 goto err_free_req;
+>         }
+> -       /* Publish before unmasking, as for txq above. */
+> +       /* As for txq above, and before the start: status raised after it
+> +        * belongs to this queue.
+> +        */
+> +       mtk_cldma_clr_intr_status(drv_info, DIR_RX, rxq->rxqno,
+> +                                 QUEUE_XFER_DONE);
+> +       if (mtk_cldma_check_intr_status(drv_info, DIR_RX, rxq->rxqno,
+> +                                       QUEUE_ERROR))
+> +               mtk_cldma_clr_intr_status(drv_info, DIR_RX, rxq->rxqno,
+> +                                         QUEUE_ERROR);
+> +       /* Pairs with the acquire load in the ISR, as for txq above. */
+>         smp_store_release(&drv_info->rxq[rxq->rxqno], rxq);
+>         mtk_cldma_setup_start_addr(drv_info, DIR_RX,
+>                                    rxq->rxqno, rxq->req_pool[0].gpd_dma_a=
+ddr);
+> @@ -688,8 +926,8 @@ static void mtk_cldma_rxq_free(struct cldma_drv_info =
+*drv_info, u32 rxqno)
+>         mdev =3D drv_info->mdev;
+>
+>         rxq =3D drv_info->rxq[rxqno];
+> -       /* Unpublish before teardown. No release is needed, there is no
+> -        * prior store to expose.
+> +       /* Unpublish before teardown; pairs with the acquire loads of thi=
+s
+> +        * slot. No release is needed, there is no prior store to expose.
+>          */
+>         WRITE_ONCE(drv_info->rxq[rxqno], NULL);
+>
+> @@ -717,17 +955,25 @@ static void mtk_cldma_rxq_free(struct cldma_drv_inf=
+o *drv_info, u32 rxqno)
+>                 mutex_unlock(&drv_info->rearm_lock);
+>         }
+>
+> +       /* Mask before waiting on anything: a QUEUE_ERROR latched after t=
+he
+> +        * flushes below would outlive this queue and restart the next
+> +        * occupant of the same queue number.
+> +        */
+> +       mtk_cldma_mask_intr(drv_info, DIR_RX, rxqno, QUEUE_XFER_DONE);
+> +       mtk_cldma_mask_intr(drv_info, DIR_RX, rxqno, QUEUE_ERROR);
+>         irq_id =3D mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_id);
+>         synchronize_irq(irq_id);
+> +       /* flush on-going work, err_work first: it ends by queueing
+> +        * rx_done_work, so flushing the per-queue worker first would lea=
+ve
+> +        * it free to queue it again afterwards.
+> +        */
+> +       flush_work(&drv_info->err_work);
+>         /* not flush_work(): the worker re-queues itself on a refill fail=
+ure */
+>         cancel_work_sync(&rxq->rx_done_work);
+>         /* a cancelled pass would have cleared it on its way out */
+>         mtk_cldma_clear_ip_busy(drv_info);
+> -       /* only now: a worker retired by the cancel unmasks XFER_DONE on =
+its
+> -        * way out
+> -        */
+> +       /* a worker retired by the cancel unmasks XFER_DONE on its way ou=
+t */
+>         mtk_cldma_mask_intr(drv_info, DIR_RX, rxqno, QUEUE_XFER_DONE);
+> -       mtk_cldma_mask_intr(drv_info, DIR_RX, rxqno, QUEUE_ERROR);
+>
+>         if (ret =3D=3D -ETIMEDOUT) {
+>                 /* Still a live DMA target: leak the ring rather than han=
+d it
+> @@ -735,6 +981,7 @@ static void mtk_cldma_rxq_free(struct cldma_drv_info =
+*drv_info, u32 rxqno)
+>                  */
+>                 dev_err(mdev->dev, "RX queue %u cannot be stopped, leakin=
+g its ring\n",
+>                         rxqno);
+> +               drv_info->ring_leaked =3D true;
+>                 return;
+>         }
+>
+> @@ -785,6 +1032,106 @@ static int mtk_cldma_hw_recovery(struct cldma_drv_=
+info *drv_info, u32 qno)
+>         return 0;
+>  }
+>
+> +/* Silence the IP's interrupt output as well as the vector: a handler al=
+ready
+> + * past the mask unmasks it again on its way out.  Repeated calls are no=
+-ops,
+> + * so the teardown path can run it again without unregistering twice.
+> + */
+> +static void mtk_cldma_drv_quiesce(struct cldma_drv_info *drv_info)
+> +{
+> +       struct mtk_md_dev *mdev =3D drv_info->mdev;
+> +
+> +       mutex_lock(&drv_info->rearm_lock);
+> +       if (drv_info->quiesced) {
+> +               mutex_unlock(&drv_info->rearm_lock);
+> +               return;
+> +       }
+> +       /* also read by the RX worker: no refill retry outlives the drain=
+ */
+> +       WRITE_ONCE(drv_info->quiesced, true);
+> +       mutex_unlock(&drv_info->rearm_lock);
+> +
+> +       mtk_pci_write32(mdev, drv_info->base_addr + drv_info->hw_regs->re=
+g_cldma_int_mask,
+> +                       CLDMA_INT_MASK_ALL);
+> +       mtk_pci_mask_irq(mdev, drv_info->pci_ext_irq_id);
+> +       synchronize_irq(mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_i=
+d));
+> +       mtk_pci_unregister_irq(mdev, drv_info->pci_ext_irq_id);
+> +       /* not flush: err_work queues rx_done_work */
+> +       drain_workqueue(drv_info->wq);
+> +}
+> +
+> +/* Must be called before freeing state the workers dereference: joining =
+the
+> + * service kthreads leaves the interrupt and the workqueue running.
+> + */
+> +void mtk_cldma_quiesce(struct mtk_ctrl_trans *trans)
+> +{
+> +       struct cldma_drv_info *drv_info;
+> +       struct cldma_dev *cd =3D trans->dev;
+> +       int i;
+> +
+> +       if (!cd)
+> +               return;
+> +
+> +       for (i =3D 0; i < NR_CLDMA; i++) {
+> +               drv_info =3D READ_ONCE(cd->cldma_drv_info[i]);
+> +               if (drv_info)
+> +                       mtk_cldma_drv_quiesce(drv_info);
+> +       }
+> +}
+> +
+> +static int mtk_cldma_dev_exit(struct cldma_dev *cd, int hif_id)
+> +{
+> +       struct cldma_drv_info *drv_info;
+> +       struct mtk_md_dev *mdev;
+> +       int i;
+> +
+> +       if (!cd || hif_id >=3D NR_CLDMA)
+> +               return -EINVAL;
+> +
+> +       if (!cd->cldma_drv_info[hif_id])
+> +               return 0;
+> +
+> +       /* free cldma descriptor */
+> +       drv_info =3D cd->cldma_drv_info[hif_id];
+> +       mdev =3D cd->trans->mdev;
+> +
+> +       /* Unpublish before teardown; pairs with the acquire loads of thi=
+s
+> +        * slot. No release is needed, there is no prior store to expose.
+> +        */
+> +       WRITE_ONCE(cd->cldma_drv_info[hif_id], NULL);
+> +
+> +       mtk_cldma_drv_quiesce(drv_info);
+> +       for (i =3D 0; i < HW_QUE_NUM; i++) {
+> +               if (drv_info->txq[i])
+> +                       mtk_cldma_txq_free(drv_info, drv_info->txq[i]->tx=
+qno);
+> +               if (drv_info->rxq[i])
+> +                       mtk_cldma_rxq_free(drv_info, drv_info->rxq[i]->rx=
+qno);
+> +       }
+> +
+> +       flush_workqueue(drv_info->wq);
+> +       destroy_workqueue(drv_info->wq);
+> +
+> +       /* Best-effort: reset the IP so it drops its queue state before t=
+he
+> +        * descriptor memory goes away.  Not guaranteed to stop the engin=
+e,
+> +        * hence ring_leaked.
+> +        */
+> +       mtk_cldma_drv_reset(drv_info);
+> +       /* A handler retired by the quiesce may have unmasked the vector =
+on
+> +        * its way out, and nothing handles it any more: leave it masked.
+> +        */
+> +       mtk_pci_mask_irq(mdev, drv_info->pci_ext_irq_id);
+> +
+> +       if (drv_info->ring_leaked)
+> +               dev_err(mdev->dev, "CLDMA%d rings leaked\n", drv_info->hw=
+_id);
+> +       /* The leaked rings keep the pool busy: it keeps its pages and on=
+ly its
+> +        * bookkeeping is freed.  Not destroying it would leak the same p=
+ages
+> +        * and the pool.
+> +        */
+> +       dma_pool_destroy(drv_info->gpd_dma_pool);
+> +
+> +       kfree(drv_info);
+> +
+> +       return 0;
+> +}
+> +
+>  static int mtk_cldma_start_xfer(struct cldma_drv_info *drv_info, u32 qno=
 )
+>  {
+>         struct txq *txq;
+> @@ -797,6 +1144,11 @@ static int mtk_cldma_start_xfer(struct cldma_drv_in=
+fo *drv_info, u32 qno)
+>          * address check and the kick
+>          */
+>         mutex_lock(&drv_info->rearm_lock);
+> +       if (unlikely(txq->is_stopping)) {
+> +               ret =3D -EPIPE;
+> +               goto out;
+> +       }
+> +
+>         val =3D mtk_cldma_get_tx_start_addr(drv_info, qno);
+>         if (unlikely(val =3D=3D U64_MAX)) {
+>                 ret =3D -EIO;
+> @@ -844,11 +1196,22 @@ int mtk_cldma_init(struct mtk_ctrl_trans *trans)
 >
-> And also you can just eliminate the mmap_locked stuff altogether, since y=
-ou're
-> _never_ holding the mmap lock. And that should be performant also right?
+>  void mtk_cldma_exit(struct mtk_ctrl_trans *trans)
+>  {
+> -       if (!trans->dev)
+> +       struct cldma_dev *cd =3D trans->dev;
+> +       int i;
+> +
+> +       if (!cd)
+>                 return;
 >
-> So you could abstract vma_start_read_unlocked() like:
+> -       kfree(trans->dev);
+> +       /* Clear up front so any later submit bails out instead of walkin=
+g
+> +        * freed queues.  Callers hold trans->submit_lock, except the ini=
+t
+> +        * unwind, where trans->available is still false.
+> +        */
+>         trans->dev =3D NULL;
+> +
+> +       for (i =3D 0; i < NR_CLDMA; i++)
+> +               mtk_cldma_dev_exit(cd, i);
+> +
+> +       kfree(cd);
+>  }
 >
-> static struct vm_area_struct *__vma_start_read_unlocked(struct mm_struct =
-*mm,
->                 unsigned long address, bool try_lock)
-> {
->         struct vm_area_struct *vma;
+>  static int mtk_cldma_open(struct cldma_dev *cd, struct sk_buff *skb)
+> @@ -867,7 +1230,8 @@ static int mtk_cldma_open(struct cldma_dev *cd, stru=
+ct sk_buff *skb)
+>                 trb->trb_complete(skb);
+>                 return -EINVAL;
+>         }
+> -       drv_info =3D cd->cldma_drv_info[que->hif_id];
+> +       /* pairs with smp_store_release() in mtk_cldma_dev_init */
+> +       drv_info =3D smp_load_acquire(&cd->cldma_drv_info[que->hif_id]);
+>         if (!drv_info) {
+>                 ret =3D -EIO;
+>                 goto out;
+> @@ -928,6 +1292,11 @@ static void mtk_cldma_txq_flush(struct cldma_drv_in=
+fo *drv_info,
+>         struct trb *trb;
+>         int i, status;
 >
->         /* Fast path: return stable VMA covering 'address': */
->         vma =3D lock_vma_under_rcu(mm, address);
->         if (vma)
->                 return vma;
+> +       /* One load for the whole walk: the slot is written only by servi=
+ce
+> +        * init and teardown, and teardown cannot run while this flush do=
+es.
+> +        */
+> +       srv =3D trans->trb_srv[0];
+> +
+>         for (i =3D 0; i < txq->nr_gpds; i++) {
+>                 spin_lock(&txq->ring_lock);
 >
->         /* Slow path: preclude VMA writers by temporarily getting mmap re=
-ad lock. */
->         if (try_lock && !mmap_read_trylock(mm))
->                 return NULL;
->         else if (!try_lock)
->                 mmap_read_lock(mm);
+> @@ -957,15 +1326,100 @@ static void mtk_cldma_txq_flush(struct cldma_drv_=
+info *drv_info,
+>                 trb->status =3D status;
+>                 trb->trb_complete(skb);
 >
->         vma =3D vma_lookup(mm, address);
->         if (vma && !vma_start_read_locked(vma))
->                 vma =3D NULL;
->         /* No longer needed. */
->         mmap_read_unlock(mm);
->         return vma;
-> }
+> -               /* The service may already have been torn down; completin=
+g the
+> -                * TRB is still correct, there is just nobody left to wak=
+e.
+> +               /* The service may never have been started; completing th=
+e TRB
+> +                * is still correct, there is just nobody left to wake.
+>                  */
+> -               srv =3D trans->trb_srv[0];
+>                 if (was_starved && srv)
+>                         wake_up(&srv->trb_waitq);
+>         }
+>  }
 >
-> struct vm_area_struct *vma_start_read_unlocked(struct mm_struct *mm,
->                 unsigned long address)
-> {
->         return __vma_start_read_unlocked(mm, address, /*try_lock=3D*/fals=
-e);
-> }
+> +static void mtk_cldma_err_tx_one(struct cldma_drv_info *drv_info, u32 qn=
+o)
+> +{
+> +       struct txq *txq;
+> +       int ret;
+> +
+> +       /* pairs with smp_store_release() in txq_alloc */
+> +       txq =3D smp_load_acquire(&drv_info->txq[qno]);
+> +       if (!txq)
+> +               return;
+> +
+> +       /* is_stopping keeps submit_tx from publishing into the ring betw=
+een
+> +        * the stop and the flush.  rearm_lock: not while start_xfer is
+> +        * between its check and the kick, and held to the end so that tw=
+o
+> +        * stops of this queue run one after the other and the flag is le=
+ft
+> +        * as the later one found the queue.
+> +        */
+> +       mutex_lock(&drv_info->rearm_lock);
+> +       spin_lock(&txq->ring_lock);
+> +       txq->is_stopping =3D true;
+> +       spin_unlock(&txq->ring_lock);
+> +
+> +       ret =3D mtk_cldma_stop_queue(drv_info, DIR_TX, qno);
+> +       /* -ENODEV: the link is dead, nothing is walking the ring */
+> +       if (ret && ret !=3D -ENODEV) {
+> +               /* the device may still be walking the ring: unmapping it=
+s
+> +                * buffers here would leave it reading unmapped memory.
+> +                * is_stopping stays set so nothing submits to it again;
+> +                * QUEUE_ERROR stays masked until an instance re-arm.
+> +                */
+> +               dev_err(drv_info->mdev->dev,
+> +                       "TX queue %u stop failed (%d), keeping its reques=
+ts\n",
+> +                       qno, ret);
+> +               mutex_unlock(&drv_info->rearm_lock);
+> +               return;
+> +       }
+> +
+> +       spin_lock(&txq->ring_lock);
+> +       WRITE_ONCE(txq->tx_started, false);
+> +       spin_unlock(&txq->ring_lock);
+> +       mtk_cldma_txq_flush(drv_info, txq, -EPIPE);
+> +
+> +       spin_lock(&txq->ring_lock);
+> +       txq->is_stopping =3D false;
+> +       spin_unlock(&txq->ring_lock);
+> +       mutex_unlock(&drv_info->rearm_lock);
+> +       /* handled: re-arm what the ISR left masked */
+> +       mtk_cldma_unmask_intr(drv_info, DIR_TX, qno, QUEUE_ERROR);
+> +}
+> +
+> +/* Handed to the worker because it owns free_idx and is the only context
+> + * allowed to program an RX queue; a stopped queue raises no further
+> + * interrupt, so nothing else would re-arm it.
+> + */
+> +static void mtk_cldma_err_rx_one(struct cldma_drv_info *drv_info, u32 qn=
+o)
+> +{
+> +       struct rxq *rxq;
+> +
+> +       /* pairs with smp_store_release() in rxq_alloc */
+> +       rxq =3D smp_load_acquire(&drv_info->rxq[qno]);
+> +       if (!rxq)
+> +               return;
+> +
+> +       atomic_set(&rxq->need_restart, 1);
+> +       queue_work(drv_info->wq, &rxq->rx_done_work);
+> +}
+> +
+> +/* The latched bits are consumed up front, so an early exit on one direc=
+tion
+> + * must not swallow the other's error.
+> + */
+> +static void mtk_cldma_err_work(struct work_struct *work)
+> +{
+> +       struct cldma_drv_info *drv_info =3D container_of(work, struct cld=
+ma_drv_info, err_work);
+> +       u32 tx_err, rx_err;
+> +       int i;
+> +
+> +       tx_err =3D atomic_xchg(&drv_info->tx_err_qs, 0);
+> +       rx_err =3D atomic_xchg(&drv_info->rx_err_qs, 0);
+> +
+> +       for (i =3D 0; i < HW_QUE_NUM; i++) {
+> +               if (tx_err & BIT(i))
+> +                       mtk_cldma_err_tx_one(drv_info, i);
+> +               if (rx_err & BIT(i))
+> +                       mtk_cldma_err_rx_one(drv_info, i);
+> +       }
+> +}
+> +
+>  static int mtk_cldma_tx(struct cldma_dev *cd, struct sk_buff *skb)
+>  {
+>         struct trb *trb =3D (struct trb *)skb->cb;
+> @@ -973,12 +1427,13 @@ static int mtk_cldma_tx(struct cldma_dev *cd, stru=
+ct sk_buff *skb)
+>         struct mtk_md_dev *mdev;
+>         struct queue_info *que;
+>         struct txq *txq;
+> -       int ret, err;
+> +       int ret;
 >
-> struct vm_area_struct *
-> vma_read_context_trylock(struct vma_read_context *context,
->                 unsigned long address)
-> {
->         struct mm_struct *mm =3D context->mm;
->         struct vm_area_struct *vma;
+>         que =3D xa_load(&cd->trans->queue_tbl, trb->channel_id & QUEUE_CH=
+L_MASK);
+>         if (unlikely(!que))
+>                 return -EPIPE;
+> -       drv_info =3D cd->cldma_drv_info[que->hif_id];
+> +       /* pairs with smp_store_release() in mtk_cldma_dev_init */
+> +       drv_info =3D smp_load_acquire(&cd->cldma_drv_info[que->hif_id]);
+>         if (unlikely(!drv_info))
+>                 return -EPIPE;
+>         txq =3D drv_info->txq[que->txqno];
+> @@ -988,26 +1443,18 @@ static int mtk_cldma_tx(struct cldma_dev *cd, stru=
+ct sk_buff *skb)
+>         mdev =3D drv_info->mdev;
 >
->         VM_WARN_ON_ONCE(context->locked_vma);
+>         ret =3D mtk_cldma_start_xfer(drv_info, que->txqno);
+> +       /* An earlier stop of this queue failed and nothing was kicked: i=
+ts
+> +        * requests are kept, and this path does not retry the stop.
+> +        */
+> +       if (unlikely(ret =3D=3D -EPIPE))
+> +               return ret;
+> +
+>         if (unlikely(ret)) {
+>                 dev_err_ratelimited(mdev->dev, "Failed to trigger cldma t=
+x\n");
+>                 /* A failed start does not mean the engine is idle - reco=
+very
+> -                * may already have issued UL_START - and the flush below
+> -                * unmaps the buffers. If the queue cannot be stopped, le=
+ak the
+> -                * requests rather than unmap memory the device still own=
+s.
+> +                * may already have issued UL_START: handle it as a queue=
+ error.
+>                  */
+> -               err =3D mtk_cldma_stop_queue(drv_info, DIR_TX, que->txqno=
+);
+> -               /* -ENODEV: the link is dead, nothing is walking the ring=
+ */
+> -               if (err && err !=3D -ENODEV) {
+> -                       dev_err(mdev->dev,
+> -                               "TX queue %u stop failed, keeping its req=
+uests\n",
+> -                               que->txqno);
+> -                       return ret;
+> -               }
+> -
+> -               spin_lock(&txq->ring_lock);
+> -               WRITE_ONCE(txq->tx_started, false);
+> -               spin_unlock(&txq->ring_lock);
+> -               mtk_cldma_txq_flush(drv_info, txq, ret);
+> +               mtk_cldma_err_tx_one(drv_info, que->txqno);
+>         }
 >
->         vma =3D __vma_start_read_unlocked(mm, address, /*try_lock=3D*/tru=
-e);
->         context->locked_vma =3D vma;
->         return vma;
-> }
-
-I like it! Thanks for the suggestion. Will include in the next rev.
-
+>         return ret;
+> @@ -1025,7 +1472,8 @@ static int mtk_cldma_close(struct cldma_dev *cd, st=
+ruct sk_buff *skb)
+>                 trb->trb_complete(skb);
+>                 return -EPIPE;
+>         }
+> -       drv_info =3D cd->cldma_drv_info[que->hif_id];
+> +       /* pairs with smp_store_release() in mtk_cldma_dev_init */
+> +       drv_info =3D smp_load_acquire(&cd->cldma_drv_info[que->hif_id]);
+>         if (unlikely(!drv_info)) {
+>                 trb->status =3D -EPIPE;
+>                 trb->trb_complete(skb);
+> @@ -1086,7 +1534,8 @@ int mtk_cldma_submit_tx(void *dev, struct sk_buff *=
+skb)
+>         que =3D xa_load(&cd->trans->queue_tbl, trb->channel_id & QUEUE_CH=
+L_MASK);
+>         if (unlikely(!que))
+>                 return -EINVAL;
+> -       drv_info =3D cd->cldma_drv_info[que->hif_id];
+> +       /* pairs with smp_store_release() in mtk_cldma_dev_init */
+> +       drv_info =3D smp_load_acquire(&cd->cldma_drv_info[que->hif_id]);
+>         if (unlikely(!drv_info))
+>                 return -EINVAL;
 >
+> @@ -1096,6 +1545,14 @@ int mtk_cldma_submit_tx(void *dev, struct sk_buff =
+*skb)
 >
-> > +     return vma;
-> > +}
-> > +
-> >  static int lock_next_vma_under_mmap_lock(struct mm_struct *mm,
-> >                                        struct vma_iterator *vmi,
-> >                                        unsigned long from_addr,
-> > --
-> > 2.98.0.rc1.278.g4ba0cf19fe-goog
-> >
+>         spin_lock(&txq->ring_lock);
+>
+> +       /* Publishing another HWO descriptor into a ring the device may s=
+till
+> +        * be walking is exactly what the stop is trying to prevent.
+> +        */
+> +       if (unlikely(txq->is_stopping)) {
+> +               spin_unlock(&txq->ring_lock);
+> +               return -EPIPE;
+> +       }
+> +
+>         if (!txq->req_budget) {
+>                 spin_unlock(&txq->ring_lock);
+>                 return -EAGAIN;
+> @@ -1136,7 +1593,8 @@ int mtk_cldma_get_tx_budget(void *dev, enum mtk_hif=
+_id hif_id, u32 qno)
+>         if (unlikely(hif_id >=3D NR_CLDMA || qno >=3D HW_QUE_NUM || !cd))
+>                 return -EINVAL;
+>
+> -       drv_info =3D cd->cldma_drv_info[hif_id];
+> +       /* pairs with smp_store_release() in mtk_cldma_dev_init */
+> +       drv_info =3D smp_load_acquire(&cd->cldma_drv_info[hif_id]);
+>         if (!drv_info)
+>                 return -EINVAL;
+>         txq =3D drv_info->txq[qno];
+> @@ -1173,6 +1631,30 @@ int mtk_cldma_trb_process(void *dev, struct sk_buf=
+f *skb)
+>         return trb_act_tbl[trb->cmd](cd, skb);
+>  }
+>
+> +void mtk_cldma_fsm_state_listener(struct mtk_fsm_param *param, struct mt=
+k_ctrl_trans *trans)
+> +{
+> +       struct cldma_dev *cd =3D trans->dev;
+> +       enum mtk_hif_id hif_id;
+> +       int ret;
+> +
+> +       switch (param->to) {
+> +       case FSM_STATE_BOOTUP:
+> +               if (param->fsm_flag & FSM_F_SAP_HS_START)
+> +                       hif_id =3D CLDMA0;
+> +               else if (param->fsm_flag & FSM_F_MD_HS_START)
+> +                       hif_id =3D CLDMA1;
+> +               else
+> +                       break;
+> +
+> +               ret =3D mtk_cldma_dev_init(cd, hif_id);
+> +               if (ret)
+> +                       dev_err(trans->mdev->dev, "Failed to init CLDMA%d=
+: %d\n", hif_id, ret);
+> +               break;
+> +       default:
+> +               break;
+> +       }
+> +}
+> +
+>  int mtk_cldma_check_ch_cfg(void *dev, struct queue_info *que)
+>  {
+>         struct cldma_drv_info *drv_info;
+> @@ -1182,7 +1664,8 @@ int mtk_cldma_check_ch_cfg(void *dev, struct queue_=
+info *que)
+>         struct rxq *rxq;
+>
+>         mdev =3D cd->trans->mdev;
+> -       drv_info =3D cd->cldma_drv_info[que->hif_id];
+> +       /* pairs with smp_store_release() in mtk_cldma_dev_init */
+> +       drv_info =3D smp_load_acquire(&cd->cldma_drv_info[que->hif_id]);
+>
+>         if (!drv_info) {
+>                 dev_err(mdev->dev, "CLDMA%d has not been initialized\n",
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.h b/drivers/net/wwan/t9=
+xx/pcie/mtk_cldma.h
+> index 9dbf7acf9c90..af677ed32021 100644
+> --- a/drivers/net/wwan/t9xx/pcie/mtk_cldma.h
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.h
+> @@ -13,6 +13,8 @@
+>  #include "../mtk_ctrl_plane.h"
+>  #include "mtk_trans_ctrl.h"
+>
+> +struct mtk_fsm_param;
+> +
+>  #define TXQ(N)                                 (N)
+>  #define RXQ(N)                                 (N)
+>
+> @@ -68,6 +70,10 @@ struct rxq {
+>         int (*rx_done)(struct sk_buff *skb, void *priv);
+>         /* set under rearm_lock; read without it only by the retry path *=
+/
+>         bool need_exit;
+> +       /* set under rearm_lock when a stop of this queue failed; the que=
+ue
+> +        * is then neither restarted nor resumed
+> +        */
+> +       bool stop_failed;
+>         /* set when the queue must be programmed and started again after =
+an IP
+>          * reset; consumed by mtk_cldma_rx_done_work(), the owner of free=
+_idx
+>          */
+> @@ -99,6 +105,13 @@ struct txq {
+>         u32 wr_idx;
+>         u32 free_idx;
+>         bool tx_started;
+> +       /* Set while a queue error is being handled (stop, then flush), a=
+nd
+> +        * left set if that stop failed: the device may still be walking =
+the
+> +        * ring, so new requests are refused with -EPIPE and the ones alr=
+eady
+> +        * queued are kept.  Once the queue is published it is written un=
+der
+> +        * rearm_lock and ring_lock, and read under either.
+> +        */
+> +       bool is_stopping;
+>  };
+>
+>  struct cldma_dev {
+> @@ -107,10 +120,12 @@ struct cldma_dev {
+>  };
+>
+>  int mtk_cldma_init(struct mtk_ctrl_trans *trans);
+> +void mtk_cldma_quiesce(struct mtk_ctrl_trans *trans);
+>  void mtk_cldma_exit(struct mtk_ctrl_trans *trans);
+>  int mtk_cldma_submit_tx(void *dev, struct sk_buff *skb);
+>  int mtk_cldma_get_tx_budget(void *dev, enum mtk_hif_id hif_id, u32 qno);
+>  int mtk_cldma_trb_process(void *dev, struct sk_buff *skb);
+> +void mtk_cldma_fsm_state_listener(struct mtk_fsm_param *param, struct mt=
+k_ctrl_trans *trans);
+>  int mtk_cldma_check_ch_cfg(void *dev, struct queue_info *que);
+>
+>  #endif
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h b/drivers/net/wwa=
+n/t9xx/pcie/mtk_cldma_drv.h
+> index f7b5018d3a73..cb1c8b5b791b 100644
+> --- a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h
+> @@ -10,6 +10,7 @@
+>
+>  #define ALLQ                   (0xFF)
+>  #define LINK_ERROR_VAL         (0xFFFFFFFF)
+> +#define CLDMA_INT_MASK_ALL     (0xFFFFFFFF)
+>  #define CLDMA0_HW_ID           (0)
+>  #define CLDMA1_HW_ID           (1)
+>
+> @@ -78,8 +79,17 @@ struct cldma_drv_info {
+>         struct dma_pool *gpd_dma_pool;
+>         struct workqueue_struct *wq;
+>         const struct cldma_hw_regs *hw_regs;
+> +       struct work_struct err_work;
+> +       atomic_t tx_err_qs;
+> +       atomic_t rx_err_qs;
+> +       /* a ring could not be stopped and was leaked on free */
+> +       bool ring_leaked;
+> +       /* the quiesce of this instance has started: nothing may queue it=
+s
+> +        * work any more, and a repeated quiesce returns early
+> +        */
+> +       bool quiesced;
+>         /* serialises the instance reset and re-arm against queue kicks a=
+nd
+> -        * RX resume/restart: no queue is kicked while it has no address
+> +        * RX resume/restart, and re-arming against setting quiesced
+>          */
+>         struct mutex rearm_lock;
+>  };
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci.c b/drivers/net/wwan/t9xx=
+/pcie/mtk_pci.c
+> index 105f947cf88b..1346c14b6a36 100644
+> --- a/drivers/net/wwan/t9xx/pcie/mtk_pci.c
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
+> @@ -16,6 +16,7 @@
+>  #include <linux/pci.h>
+>
+>  #include "../mtk_dev.h"
+> +#include "../mtk_fsm.h"
+>  #include "mtk_trans_ctrl.h"
+>  #include "mtk_pci.h"
+>  #include "mtk_pci_reg.h"
+> @@ -870,18 +871,41 @@ static int mtk_pci_dev_init(struct mtk_md_dev *mdev=
+)
+>  {
+>         int ret;
+>
+> -       ret =3D mtk_trans_ctrl_init(mdev);
+> +       ret =3D mtk_fsm_init(mdev);
+>         if (ret) {
+> -               dev_err(mdev->dev, "Failed to initialize control plane: %=
+d\n", ret);
+> +               dev_err(mdev->dev, "Failed to initialize FSM: %d\n", ret)=
+;
+>                 return ret;
+>         }
+>
+> +       ret =3D mtk_trans_ctrl_init(mdev);
+> +       if (ret)
+> +               goto free_fsm;
+> +
+>         return 0;
+> +free_fsm:
+> +       mtk_fsm_exit(mdev);
+> +       return ret;
+>  }
+>
+>  static void mtk_pci_dev_exit(struct mtk_md_dev *mdev)
+>  {
+> +       int ret;
+> +
+> +       ret =3D mtk_fsm_evt_submit(mdev, FSM_EVT_DEV_RM, 0, NULL,
+> +                                EVT_MODE_BLOCKING | EVT_MODE_TOHEAD);
+> +       if (ret < 0)
+> +               dev_err(mdev->dev, "FSM DEV_RM failed: %d, forcing cleanu=
+p\n", ret);
+> +       /* Close the event gate and stop the FSM thread before the transp=
+ort
+> +        * plane it drives is torn down.
+> +        */
+> +       mtk_fsm_stop(mdev);
+>         mtk_trans_ctrl_exit(mdev);
+> +       mtk_fsm_exit(mdev);
+> +}
+> +
+> +static int mtk_pci_dev_start(struct mtk_md_dev *mdev)
+> +{
+> +       return mtk_fsm_evt_submit(mdev, FSM_EVT_DEV_ADD, 0, NULL, 0);
+>  }
+>
+>  static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_i=
+d *id)
+> @@ -959,8 +983,16 @@ static int mtk_pci_probe(struct pci_dev *pdev, const=
+ struct pci_device_id *id)
+>         pci_set_master(pdev);
+>         mtk_pci_unmask_irq(mdev, priv->mhccif_irq_id);
+>
+> +       ret =3D mtk_pci_dev_start(mdev);
+> +       if (ret) {
+> +               dev_err(mdev->dev, "Failed to start dev.\n");
+> +               goto clear_master;
+> +       }
+> +
+>         return 0;
+>
+> +clear_master:
+> +       pci_clear_master(pdev);
+>  dev_exit:
+>         mtk_pci_dev_exit(mdev);
+>  free_irq:
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c b/drivers/net/ww=
+an/t9xx/pcie/mtk_trans_ctrl.c
+> index b5cfb3038248..a24814403e35 100644
+> --- a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
+> @@ -475,19 +475,27 @@ int mtk_pcie_hif_exit(struct mtk_md_dev *mdev)
+>
+>         trans =3D ctrl_blk->ctrl_hw_priv;
+>
+> +       /* Hold submit_lock across the whole teardown: late submitters ei=
+ther
+> +        * see available and finish before the teardown starts, or block =
+here
+> +        * and then bail out on !available. Also makes this exit idempote=
+nt,
+> +        * so both the FSM listener and device removal may call it.
+> +        */
+>         mutex_lock(&trans->submit_lock);
+> +       if (!trans->available) {
+> +               mutex_unlock(&trans->submit_lock);
+> +               return 0;
+> +       }
+>         trans->available =3D false;
+> -       mutex_unlock(&trans->submit_lock);
+> -
+> +       /* The CLDMA interrupt and its workers read trans->trb_srv[] too,=
+ so
+> +        * joining the service threads below does not cover them.
+> +        */
+> +       mtk_cldma_quiesce(trans);
+>         /* Join the service threads before freeing what they dereference:=
+ they
+>          * read trans->dev without a lock, so clearing it cannot stop a
+>          * consumer that has already loaded the pointer.
+>          */
+>         mtk_ctrl_trb_srv_exit(trans);
+>         mtk_cldma_exit(trans);
+> -
+> -       /* Late submitters may still hold the lock and walk the tree. */
+> -       mutex_lock(&trans->submit_lock);
+>         mtk_ctrl_remove_queue_tbl(trans);
+>         mutex_unlock(&trans->submit_lock);
+>
+> @@ -563,6 +571,15 @@ int mtk_pcie_hif_submit_skb(struct mtk_md_dev *mdev,=
+ struct sk_buff *skb, bool f
+>         return ret;
+>  }
+>
+> +void mtk_pcie_hif_fsm_indication(struct mtk_md_dev *mdev, struct mtk_fsm=
+_param *param)
+> +{
+> +       struct mtk_ctrl_blk *ctrl_blk =3D mdev->ctrl_blk;
+> +       struct mtk_ctrl_trans *trans;
+> +
+> +       trans =3D ctrl_blk->ctrl_hw_priv;
+> +       mtk_cldma_fsm_state_listener(param, trans);
+> +}
+> +
+>  int mtk_pcie_hif_cmd_func(struct mtk_md_dev *mdev, int cmd, void *data)
+>  {
+>         struct mtk_ctrl_blk *ctrl_blk =3D mdev->ctrl_blk;
+> @@ -624,6 +641,13 @@ int mtk_trans_ctrl_init(struct mtk_md_dev *mdev)
+>
+>  int mtk_trans_ctrl_exit(struct mtk_md_dev *mdev)
+>  {
+> +       /* FSM_STATE_OFF normally tears the HIF down. If that never ran, =
+the
+> +        * trb kthreads and the CLDMA irq callback would outlive the devm
+> +        * allocations they point at, so do it here. mtk_pcie_hif_exit() =
+is
+> +        * idempotent under trans->submit_lock, so calling it again is sa=
+fe.
+> +        */
+> +       mtk_pcie_hif_exit(mdev);
+> +
+>         mtk_ctrl_exit(mdev);
+>
+>         return 0;
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h b/drivers/net/ww=
+an/t9xx/pcie/mtk_trans_ctrl.h
+> index a0b8b1a68c5f..0a9f251144d0 100644
+> --- a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
+> @@ -75,9 +75,12 @@ struct trb_srv {
+>         struct task_struct *trb_thread;
+>  };
+>
+> +struct mtk_fsm_param;
+> +
+>  int mtk_pcie_hif_init(struct mtk_md_dev *mdev);
+>  int mtk_pcie_hif_exit(struct mtk_md_dev *mdev);
+>  int mtk_pcie_hif_submit_skb(struct mtk_md_dev *mdev, struct sk_buff *skb=
+, bool force_send);
+> +void mtk_pcie_hif_fsm_indication(struct mtk_md_dev *mdev, struct mtk_fsm=
+_param *param);
+>  int mtk_pcie_hif_cmd_func(struct mtk_md_dev *mdev, int cmd, void *data);
+>  int mtk_trans_ctrl_init(struct mtk_md_dev *mdev);
+>  int mtk_trans_ctrl_exit(struct mtk_md_dev *mdev);
 >
 > --
-> Cheers, Lorenzo
+> 2.34.1
+>
+>
