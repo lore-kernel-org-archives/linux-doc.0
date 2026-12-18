@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575163;
-	b=b+5Aul+CBJR7wyYskjCRSN51xHswO97cEFBTobpWquNteVxl35ES4crAcvlXW12kzxeF
-	 fyP8TC9XUEdo/FGlAGz+Rlsff5n3Q0kVRIG39/S00OK98+xpmjI+vhMOqVrSolYiZLqT6
-	 NgbdqPMNUzr+UK2dYdDpeZJj+4XVFAMMFnBpeDWeKzcFQtlFcEe0NiAdGV1NZqk37BIda
-	 x86bbuexbHuYi5FBPML6vTUvZ4ZNKVa8eejQ01VrZe4cdmVFH2XIs7KpBjor7pDN6bzZp
-	 zeWBkhEthFneB7/z4AfGYgvCAlInu+LCML0ZnIcHm+b1u9vvOPhDbwfXzoqpZ3NwJzA==
+	t=1797575420;
+	b=3UTTp8G3Wg4YVY9Z+IaBn0DrSDO1Hsho2qzWLpoZa/4iiMGVjo8lcauDknvLUv7T/DW2
+	 KnKnU9dQNNDvRdIu8sPbcn7ZwNTqMtRM+AB5/lbO1EU62djJazrJ2fJYT0ofHYpjjEwoH
+	 cbchy27rz8KXjzoBcIS25tz4IPG1xCgqYHhJlFp8dFFtRjBu3IHr2Iru/avpTk6la+KXe
+	 BhUcYIY+yMYCoWLwa5GT1vP0gP/sDefQ6ql7+V8N1w/4JJifjKfGvKgy9Hb7+7/RJM9H3
+	 w3zZs9UadHFLBwVkEUH79EmeP6pPW6ZrNgaI1GIyQr61GPRCbizG6Jp5gO+tFou34PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575163;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1K4Xpoy7QDJNVPPFXvisFzOmLqKrrMjfbWkeJAjVDM4=;
-	b=IjdYiC14LjhFvhSU5+iMVufF3Aoh9WPTjVYKnGR+BPKTKF/jCGVN4lNxhSlhfjH4iIXz
-	 iWugVGXkgT623GcM8pFXqNzwFCm5p3xHnPj2poPWIBeAXOC2/wofpEAymtWbePUu34fpd
-	 OFjKg0nHAqdAzfguRgeMbs0HnGl/ZyJVruyB2sv0NE4CIHHxAszNpMwCEZQb+b4EPeEPt
-	 3QGuSIqcxkpBR+RnNG+B1nW7KDddUDBnGCqdUAcx0u2+8Gu5/cRX6dpPHkX+P5S14zdPv
-	 7KRor0DFt4zQhzkc8+Vw0WQOkQXpXgjbQugTOx4K4bw+5EfXud+vRLdx3jpOzlElYtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575420;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=SLukJOyG6aQ7rrDIr/0h8P9koLhbJQmLRdFLSGkF5BY=;
+	b=RvwYwhheagawgJ0CPv51Z199ykfoPDYr/mDCd4X9d8ZcLB26ez5XIi7jYYeSccGV4Q4j
+	 vCEfPquwgdHwU/OaXqXgEoElH5u2niLVFsf1ggYrveYKbrVSuKUoOEs5jChirq2tK127Z
+	 veCGo4EnwjYdLXP9D0WUrgpZ+dSIpdoQjypdyCKj0nMmYidGIMItMkIRXIbNkWewCtFkV
+	 jG28NUwaizwOw/n5gJYyMPi4uwoVpRISFHqe/cqmQlaDtru2VVtbHkdymNlhZY2tfroX5
+	 ikuxtLF5LjmSHa6X4F1mIJuMtEsBG8HNqnIqlRlRicWp+bwWqIZxBnHiKIkTTyv/eQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgFaZMAG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=1wt.eu;
+	spf=pass smtp.mailfrom=1wt.eu;
+	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=H51vYXF9;
+	arc=none smtp.remote-ip=51.159.59.229
+Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17376606A32E;
-	Fri, 18 Dec 2026 06:26:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4A7606A31D;
+	Fri, 18 Dec 2026 06:30:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4A7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgFaZMAG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 527AB1F000D9;
-	Fri, 18 Dec 2026 06:26:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797575162;
-	bh=1K4Xpoy7QDJNVPPFXvisFzOmLqKrrMjfbWkeJAjVDM4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IgFaZMAGHSsRnTBetHVREmUszDKuum2TQYBzrZGkth5B+wRXq0p24la35hexiM99j
-	 1Tl4cNpaLu/MUFvNgU7N0h+8nUOefoZ3zCK9tCAENNayqQDAYphYHbISr12xlwLeW7
-	 Bii0fHXpjdFFMStBvoZBkB3Q6qv64NVY0IVYmvdWdRRwhs4ZpyVjjs61J8Da4Bk8fB
-	 w7xQaVTiax+Sw6ZW8SYy/aFFGay7Yw3F98wA0IwDPnCiv6+vnsNLW2B+MuxOzhhdzN
-	 j8TcZc2e8+seQb/tLk2BnWqMj5nPPinyX2i784FJn6jnDhEirpngjop0+HJoPoJoqo
-	 iHxD+65LhOqNA==
-Date: Fri, 18 Dec 2026 07:25:58 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Debjit Ghosh <dghosh@juniper.net>
-Cc: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
-	Charles Hsu <ythsu0511@gmail.com>, linux-hwmon@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-doc@vger.kernel.org, 
-	devicetree@vger.kernel.org, Debjit Ghosh <debjit.ghosh@hpe.com>
-Subject: Re: [PATCH v3 1/2] dt-bindings: hwmon: pmbus: Add mps,mpq8645p
- compatible
-Message-ID: <20261218-amusing-umber-civet-f32f8c@quoll>
-References: <20261213201746.4057929-1-dghosh@juniper.net>
- <20261213201746.4057929-2-dghosh@juniper.net>
+	dkim=pass (1024-bit key, unprotected) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=H51vYXF9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
+	t=1797575416; bh=SLukJOyG6aQ7rrDIr/0h8P9koLhbJQmLRdFLSGkF5BY=;
+	h=From:Message-ID:From;
+	b=H51vYXF9dsFHoxxzD7+e1xoC+AGohgFsmr+5o1K2lgXR8f50GqBZzDVxisCALis7A
+	 rAyFkNp69KnBvuWt9cRFCS4I2zY8pZeE1JPRf4Ju6ZGHl8ZtJVY8rJGLMvyI6o0HeI
+	 Jzk0CxdU+Y78yWpyfOPpcEeKU+aJsuLqvU6/yVh0=
+Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
+	by mta1.formilux.org (Postfix) with ESMTP id 8F6ACC06A7;
+	Fri, 18 Dec 2026 07:30:16 +0100 (CET)
+Date: Fri, 18 Dec 2026 07:30:16 +0100
+From: Willy Tarreau <w@1wt.eu>
+To: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: Kees Cook <kees@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Security Officers <security@kernel.org>, workflows@vger.kernel.org,
+        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-hardening@vger.kernel.org
+Subject: Re: [PATCH] docs: security-bugs: ask for a fix up front for AI-found
+ bugs
+Message-ID: <ayTS-NyB55ZbrMld@1wt.eu>
+References: <20261217050604.i.756-kees@kernel.org>
+ <5d73642da7663c7c91c99cab84b6e2876126b10a.camel@HansenPartnership.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -61,20 +67,40 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213201746.4057929-2-dghosh@juniper.net>
+In-Reply-To: <5d73642da7663c7c91c99cab84b6e2876126b10a.camel@HansenPartnership.com>
 
-On Sun, Dec 13, 2026 at 12:17:45PM -0800, Debjit Ghosh wrote:
-> From: Debjit Ghosh <debjit.ghosh@hpe.com>
+On Thu, Dec 17, 2026 at 08:12:40AM -0500, James Bottomley wrote:
+> On Wed, 2026-12-16 at 21:06 -0800, Kees Cook wrote:
+> > The paragraph on AI-found bugs, which is the first thing an AI
+> > reporter reads, says to treat the bug as public but doesn't ask for a
+> > fix. That only comes much later, under "Propose a Fix", which also
+> > reads as optional ("if a fix is proposed"), while coding-
+> > assistants.rst says that writing the fix is not optional.
 > 
-> The MPS MPQ8645P is a PMBus compatible synchronous buck converter and
-> uses the same mps,vout-fb-divider-ratio-permille property (with
-> contraints maximum 1023, default 706) as used for mps,mpq8785, so add
-> mps,mpq8645p compatible to the existing schema.
+> The changes as far as they go look good.  However this bit also looks
+> like it needs changing
+> 
+> > If you are unsure whether an issue qualifies, err on the side of
+> > reporting privately: the security team would rather triage a
+> > borderline report than miss a real vulnerability.  Reporting ordinary
+> > bugs to the security list, however, does not make them move faster
+> > and consumes triage capacity that other reports need.
+> 
+> I'd suggest it be updated to
+> 
+> If you did not use AI to find the issue and are unsure whether it
+> qualifies, err on the side of reporting privately.  The security team
+> would rather triage a borderline report than miss a real vulnerability.
+> Reporting ordinary or AI discovered bugs to the security list however
+> ....
 
-I do not see how this explains Conor's question.
+Good catch James, that could indeed be one source of possible
+contradiction. I had tested the doc rules through 3 different LLMs with
+dummy reports to verify they would understand the expected instructions
+but this one could definitely be one which could fail in other situations
+and trigger extra private reports for no reason.
 
-Best regards,
-Krzysztof
-
+thanks,
+Willy
