@@ -1,72 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617685;
-	b=OLFJjDCQs7cmUqjeINEDYMO6Te2BMbWEzxME41HIGsjUM4tdma2DnqXirscCvDmaelKC
-	 2ZI+cr4AStfR4gDO6UZ7vEGOP9BRfEn9vZRogwQMAxJUG2sRtjmwbteJN2o3+8AoddX7o
-	 4cnM7eiczL4l2+HaH35UW2eE2vZJjMrZU52dKIeWZ4LeAbfunfwi7norGn2wq0l5rNweQ
-	 8OJDhak9WMxfyoyEh/DAESl6U+F8QvJAz+zfEqlqlY8Vi2CdHFFqddqbw6Lex2E34iucu
-	 kIQ96NK8kF+akJMzNRUcSXDHZPVMIftC88opBcEGA3vIbrzmgbv5FKszVhXw6RVncMA==
+	t=1797618154;
+	b=uetFcsRAFFzdFDjtkyvSFmhScujNtYEyHOr+iFsIPKR7FlHEl4mJjdDnzkAHxLtyjsny
+	 Hn3irT3u6W2T3WoSk25NUNhYUZ3yq/mBZeZsL30a/qzQLSuqDobwl0AJ7d019lvpH1oHI
+	 0MSX0/MBgLdBMZm1NdULxHpIVQPcDO6Zjxm1itPZ5QXyRdPS9r6QP63n+RiD+0yxUPt+I
+	 92s/lvQebfhHGRZuypBZMKXwQLy4ki4HxLi8J2c9ruecjiZ2c2acjUh6tnXWeAyE039HG
+	 R2TPmvgMkX8bTKHJE9neWL6oxoPJEbOqcWDKiz7TaG905Bb1o5TzUotRs+RR4qY39YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617685;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XFHFj5w7gtO7WyaDKRrM3DC/zBRmLpos8y3OUEAtDt4=;
-	b=dybfzo84D+L/Ku5bc0FasWcgDLRuRoiJcsuXzlWM3ouJE2xw9diaHdw/5shZ2T6gY9z2
-	 M5kYE3LRHnNigCqb1jWwgGivmRsWq5PNrU0xoqXKNQJdNBHkvjSf6Zva1LxUDwYJT8Mo5
-	 PHbqr+Qdw6LXO42brku4rNBP3UVZajDV8Or/r7mr696o5OIO2lB5KKwJkdl2FVo9z45Q4
-	 QJ20wyA1K9LIwJUHGvpohB4lUwiTCYmZQKt7+RJpHIETXRirbKMnTM7deidzgNJzbjvGo
-	 EtyyoUr+TOi13Wm+qm0esoQchY6ZLEaM8EuTFlt1gb5jsCoeKBTlytKVH9kQhnNZR7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618154;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=m5D4EZz2fAg5zrjKQ/p8lXuyTddMcJgashmjNhS1VZk=;
+	b=gZ3058yrRacdrTx5kM31eMmtFjl1fCqMNmL3AMVDTuHqlINYX7QL0rtzlMFdIZrVSvGL
+	 8Ypg6H0G9fYpf5G5d89KTAkSXejacHw+FWzrlT0JbNxgQOSDLy+a6FKtY55akY7m3LjUZ
+	 daTwRApMF3nLqXjyP8MtUuj1tQU+SPzUK/r4UeH8FHtbsH0OfjJRcN9WnsZgpA/j4DHeY
+	 8v4BsXK/dF5FoA6KDc2lvgpFxUB8qT33z1ytqWO5LQY6CZfxbCIs+ZwtnomeUyuQLWWcG
+	 hLkDo2WbhIe50p+15G1UjkSjYqma3sO2uuTq7V06KiHeeuno+Hx18seMsjZdnvjoeAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIJOWnxP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N19Pk9am;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741AC606A32F;
-	Fri, 18 Dec 2026 18:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF770606A32D;
+	Fri, 18 Dec 2026 18:22:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIJOWnxP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956AA1F000D9;
-	Fri, 18 Dec 2026 18:14:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N19Pk9am
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166631F000DB;
+	Fri, 18 Dec 2026 18:22:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617685;
-	bh=XFHFj5w7gtO7WyaDKRrM3DC/zBRmLpos8y3OUEAtDt4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=cIJOWnxPGQEYNbLGUtygpXBuLvN1mHX3HtXL35zQn0Ra35WtILs1TEWNh1Oc8rNcV
-	 sHloQf7UcVRMDpd16bH1jCaEl26by4UQaCFvsBR5FqAdnuXA3fMtC4CTYpyMuokf4d
-	 3VQgMfViC5VPE1OrzA1VaNL0g5FqIY5aLGYC/CBj3LhW4r1g/29p6OPE8t4sys8D20
-	 UoPwnSgx/3CoGTU1T0MsD6fOXiv1L3WXr5+5UD/B60gRv2bfdfj1a91awSda9rFV5s
-	 BHDJfXyFn5E0kKhuXkgDdT1pk65P39fBU/YNvAZIRjaC/XaqNQu2Foq+QwaA3sNQbA
-	 U9C34r8cx5UTg==
-Date: Fri, 18 Dec 2026 18:14:33 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>, George Mois
- <george.mois@analog.com>, linux-iio@vger.kernel.org, linux@analog.com,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <20261218181433.2bfbbe6f@jic23-hlaptop>
-In-Reply-To: <20261216145551.c850f5dea4cb83e6@analog.com>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
-	<20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
-	<20261214183126.d5b222dc3a747a44@analog.com>
-	<rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
-	<20261215113012.50ff92155b256a65@analog.com>
-	<20261216004707.59454aeb@jic23-hlaptop>
-	<kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
-	<j2bo5hshije7vm3pom5xnipo3u2u63cswfqk3mqs4dhjdiboxm@jx42aya3puir>
-	<20261216134814.48df5f564e1c8178@analog.com>
-	<xp4oxvrr4cqw3oclphzvjlhnttk6nrrehx6wbylxkenoxr6mkv@fl4fnsk2hggs>
-	<20261216145551.c850f5dea4cb83e6@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797618154;
+	bh=m5D4EZz2fAg5zrjKQ/p8lXuyTddMcJgashmjNhS1VZk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=N19Pk9amuCFb9C8do/6ZuTQ1BkCpuEzwTt93kL1WKVM1CEaNkmxSGCfwg4mb2pJNe
+	 jVbG1c83vNvEO5zjnrFfySUDPpD+pi72+kbktC8lnhCHDPAiSA8T9DxSqpkwKLhPbJ
+	 /Mb9KLG1x0GRZuk8dly2GsYwNliCGt1WQnMGYfQeeZovPDy1HG2GdaaFg3Pq7lUfen
+	 Z7ab0/coVEImBKYO5QgqdBRKK9gF/hril506oeFn/8IDjGnaigJCtTqwmVHt3lAFOR
+	 Tn3n5b3D8xhZG8lR7nsD4ftEedKMuZQ6fzo0YxrtTO5bIk3FjYPi0pocyxEDwDbodp
+	 CSQgr44+HMG9A==
+Subject: Re: [PATCH net-next v10 1/4] net: dql: add completion coalescing for
+ software interfaces
+From: netdev-bot+sashiko@kernel.org
+To: simon.schippers@tu-dortmund.de
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+ wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+ david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
+ mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
+ kernel-team@cloudflare.com
+Date: Fri, 18 Dec 2026 18:22:32 +0000
+Message-ID: <179761815264.3147.4673715442335717704@kernel.org>
+In-Reply-To: <20261214164113.34508-2-simon.schippers@tu-dortmund.de>
+References: <20261214164113.34508-2-simon.schippers@tu-dortmund.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -76,237 +71,188 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, 16 Dec 2026 14:55:51 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> On Wed, 16 Dec 2026 14:11:05 +0000, Rodrigo Alencar wrote:
-> > On 16/12/26 13:48, Nuno S=C3=A1 wrote: =20
-> > > On Wed, 16 Dec 2026 12:59:12 +0000, Rodrigo Alencar wrote: =20
-> > > > On 16/12/26 09:51, Rodrigo Alencar wrote: =20
-> > > > > On 16/12/26 00:47, Jonathan Cameron wrote: =20
-> > > > > >  =20
-> > > > > > > > > > +static const struct iio_chan_spec_ext_info admv1355_lo=
-_iq_ext_info[] =3D {
-> > > > > > > > > > +	{
-> > > > > > > > > > +		.name =3D "calibphase",   =20
-> > > > > > > > >=20
-> > > > > > > > > We already have calibbias and caliboffset so maybe this c=
-an be supported
-> > > > > > > > > though the "usual" mechanics? I can see Jonathan wanting =
-at least a
-> > > > > > > > > second user of it though...   =20
-> > > > > > > >
-> > > > > > > > admv1013 also has a calibphase attr, but in a differential =
-channel.
-> > > > > > > > Then, maybe I could have it documented under:
-> > > > > > > >
-> > > > > > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency   =20
-> > > > > > >=20
-> > > > > > > Also meant that maybe it's time to move it to a normal channe=
-l attr
-> > > > > > > mask. Up to Jonathan though. =20
-> > > > > >=20
-> > > > > > This one is 'natural' enough that I think that is a good idea.
-> > > > > > However I think we just ran out of space.
-> > > > > > So we'd need to add a new set of info_mask_* and the available
-> > > > > > counter parts.
-> > > > > >=20
-> > > > > > I don't have a particularly clean solution for that.
-> > > > > >=20
-> > > > > > Can either go u64 for each of them and have to bounce
-> > > > > > them through bitmap_from_u64() to use the iterators or
-> > > > > > add more unsigned longs.  I guess the first 32 lasted us
-> > > > > > quite a while so another 32 bits should take us through
-> > > > > > a few years.  After that we'll have to just add additional
-> > > > > > elements and have some.  So my preference is use u64 and
-> > > > > > have slightly more complex core code and set with BIT_ULL()
-> > > > > > for the upper bits.
-> > > > > >=20
-> > > > > > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
-> > > > > > no impact on 64 bit systems.
-> > > > > >=20
-> > > > > > Whilst I have been assuming we'd need to do that sooner or later
-> > > > > > it feels a bit mean to make it Rodrigo's problem. =20
-> > > > >=20
-> > > > > I would not bother. However, read_raw() and write_raw() callbacks=
- use:
-> > > > >=20
-> > > > > 	long mask
-> > > > >=20
-> > > > > as parameter. That would be a massive refactoring, unless new cal=
-lbacks
-> > > > > are introduced and the old ones deprecated. Maybe that would requ=
-ire a
-> > > > > separate patch series. And I suppose it would need to be done car=
-efully,
-> > > > > for instance, instead of using val and val2, I would have an "uni=
-on iio_val"
-> > > > > to cover multiple formats in a single type, rather than having th=
-is integer
-> > > > > breakdown.
-> > > > >=20
-> > > > > With all the above, that might be too much for now. =20
-> > > >
-> > > > You can ignore my overthinking. =20
-> > >=20
-> > > Which led to my own overthinking in the previous reply :). long info =
-is
-> > > not really an issue =20
-> >
-> > That=E2=80=99s true; I led you into an error, just as I myself was led =
-into error
-> > by the parameter name. =20
->=20
-> Yeah, I know :)
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Maybe given it lead you both astray and I wince everytime I see that in a d=
-river
-it is time to rename it to element or something like that?  We can do it for
-the callback definitions with a comment to explain to anyone confused that =
-it
-was named mask previously then start by having new drivers use the new name.
-Doing that would be less painful than flipping to an enum (we can wait for =
-c23
-to become standard in kernel to do that as it brings enum x : long)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] net: dql: __dql_completed_batched() hold path bounces
+  stall_thrs cacheline
+- [Low] net: dql: __dql_completed_batched() last_reap store races with
+  sysfs
 
-It's in there with all the things called masks that are really bitmaps as
-they aren't being used to mask anything.
-Naming is hard, but sometimes I made some really silly decisions!
+--
 
+> diff --git a/lib/dynamic_queue_limits.c b/lib/dynamic_queue_limits.c
+> --- a/lib/dynamic_queue_limits.c
+> +++ b/lib/dynamic_queue_limits.c
+> @@ -187,6 +188,110 @@ void dql_completed(struct dql *dql, unsigned int count)
+>  }
+>  EXPORT_SYMBOL(dql_completed);
+>  
+> +/* local_clock() is in ns.  Shifting by 10 (dividing by 1024) instead of
+> + * dividing by NSEC_PER_USEC (1000) is close enough for a coalescing window and
+> + * avoids a division, at the cost of a window ~2.4% longer than configured.
+> + */
+> +#define DQL_COAL_NS_TO_USECS_SHIFT	10
+> +
+> +/* Slow path of dql_completed_batched(), for a batch of @pending objects that
+> + * crossed a step of limit/16 to limit/8 objects or holds more than ->limit
+> + * objects
+> + */
+> +bool __dql_completed_batched(struct dql *dql, unsigned int pending)
+> +{
+> +	unsigned int usecs = READ_ONCE(dql->coal_usecs);
+> +	unsigned long now_j, last_reap;
+> +	unsigned short stall_thrs;
+> +	unsigned int now, shift;
+> +
+> +	if (!usecs)
+> +		goto flush;
+> +
+> +	/* Always flush more than ->limit, as the queue may be stopped */
+> +	now = local_clock() >> DQL_COAL_NS_TO_USECS_SHIFT;
+> +	if (now - dql->coal_last_flush < usecs && pending <= dql->limit)
+> +		goto hold;
+> +
+> +	dql->coal_last_flush = now;
+> +flush:
+> +	dql->coal_pending = 0;
+> +
+> +	/* dql_completed() reads ->num_queued, which is not reached through the
+> +	 * completed objects. Pairs with the write barrier with which the
+> +	 * producer publishes an object after dql_queued().
+> +	 */
+> +	smp_rmb();
+> +	dql_completed(dql, pending);
+> +
+> +	/* Check the window once per step of limit/16 to limit/8 objects,
+> +	 * which is often enough relative to the limit. Without a window the
+> +	 * step is 1, so that every object is flushed. With stall detection it
+> +	 * is 1 as well, so that every object takes this slow path and keeps
+> +	 * ->last_reap current. Each then reads the clock, so stall detection
+> +	 * makes completions slower. Setting stall_thrs, or coal_usecs to 0,
+> +	 * in sysfs also sets the shift to 0.
+> +	 */
+> +	if (!usecs || READ_ONCE(dql->stall_thrs))
+> +		shift = 0;
+> +	else
+> +		shift = fls(dql->limit >> 4);
+> +
+> +	/* An unchanged shift needs no store, and only storing a non-zero one
+> +	 * can undo a reset from sysfs.
+> +	 */
+> +	if (shift == READ_ONCE(dql->coal_step_shift))
+> +		return true;
+> +	WRITE_ONCE(dql->coal_step_shift, shift);
+> +	if (!shift)
+> +		return true;
+> +
+> +	/* sysfs may have changed a setting and reset the shift since the
+> +	 * settings were read, so read them again. Pairs with the smp_mb() in
+> +	 * the sysfs setters: either their reset comes after the store above,
+> +	 * or the new setting is seen here.
+> +	 */
+> +	smp_mb();
+> +	if (!READ_ONCE(dql->coal_usecs) || READ_ONCE(dql->stall_thrs))
+> +		WRITE_ONCE(dql->coal_step_shift, 0);
+> +
+> +	return true;
+> +
+> +hold:
+> +	/* With stall detection, which sets the shift to 0, keep last_reap
+> +	 * current for dql_check_stall(), once per jiffy. After a gap that
+> +	 * counts as a stall, flush instead so that it is detected. Without
+> +	 * stall detection, leave last_reap to bql_set_stall_thrs(), which
+> +	 * sets it when it enables stall detection.
+> +	 */
+> +	if (!READ_ONCE(dql->coal_step_shift)) {
+> +		now_j = jiffies;
+> +		stall_thrs = READ_ONCE(dql->last_reap) != now_j ?
+> +			     READ_ONCE(dql->stall_thrs) : 0;
+> +		if (unlikely(stall_thrs)) {
+> +			/* Read last_reap again after stall_thrs. Pairs with the
+> +			 * smp_wmb() in bql_set_stall_thrs().
+> +			 */
+> +			smp_rmb();
+> +			last_reap = READ_ONCE(dql->last_reap);
+> +			if (time_after_eq(now_j, last_reap + stall_thrs)) {
+> +				dql->coal_last_flush = now;
+> +				goto flush;
+> +			}
+> +			/* Enabling stall detection after jiffies was read
+> +			 * sets a later last_reap
+> +			 */
+> +			if (time_after(now_j, last_reap))
+> +				dql->last_reap = now_j;
+> +		}
+> +	}
+> +
+> +	dql->coal_pending = pending;
+> +
+> +	return false;
+> +}
+> +EXPORT_SYMBOL(__dql_completed_batched);
+> +
+>  void dql_reset(struct dql *dql)
+>  {
+>  	/* Reset all dynamic values */
 
->=20
-> > =20
-> > >  =20
-> > > >
-> > > > I could not help but give it a thought. I suppose that the followin=
-g scales
-> > > > better:
-> > > >
-> > > > /*
-> > > >  * struct that covers both standard and extended attrs
-> > > >  * (we dont need read/write func pointers for each attr)
-> > > >  */
-> > > > struct iio_chan_attr_info {
-> > > > 	const char *name; // NULL for standard IIO_CHAN_INFO_* attr, not N=
-ULL for ext_info=20
-> > > > 	unsigned int id; // IIO_CHAN_INFO_* could go beyond 64, or ext_inf=
-o private value =20
-> > >=20
-> > > If I'm not missing nothing the above could be a bit tricky. We would
-> > > need to make sure ext_info private value to not clash with typical IN=
-FO
-> > > stuff. Or do you mean having combined_attr_info making the distinctio=
-n?
-> > > If so, not sure it's much better than the dedicated callbacks for
-> > > ext_info attrs. =20
-> >
-> > In fact, 'name' would indicate if it is an extend attr or not.
-> > That might not look nice indeed.
-> > =20
-> > > > 	unsigned int format; // write format, e.g. IIO_VAL_INT, IIO_VAL_IN=
-T_PLUS_MICRO, IIO_VAL_DECIMAL64_PICO, ...
-> > > > 	enum iio_shared_by shared;
-> > > > 	enum iio_available_type; // IIO_AVAIL_* (include IIO_AVAIL_NONE =
-=3D 0 to skip available attr)
-> > > > };
-> > > >
-> > > > struct iio_chan_spec {
-> > > > 	/* ... */
-> > > > 	union {
-> > > > 	        const struct iio_chan_attr_info *attr_info; // new pointer=
-    =20
-> > > > 	        const struct iio_chan_spec_ext_info *ext_info;
-> > > > 	}
-> > > > 	/* ... */
-> > > > 	unsigned int combined_attr_info:1; // choose between attr_info or =
-ext_info
-> > > > };
-> > > >
-> > > > union iio_val {
-> > > > 	s64 integer64;
-> > > > 	s64 decimal64;
-> > > > 	struct {
-> > > > 		s32 integer;
-> > > > 		s32 fract;
-> > > > 	};
-> > > > 	struct {
-> > > > 		s32 numerator;
-> > > > 		s32 denominator;
-> > > > 	} fractional;
-> > > > 	struct {
-> > > > 		s32 numerator;
-> > > > 		s32 exponent;
-> > > > 	} fractional_log2;
-> > > > 	char character;
-> > > > }; =20
-> > >=20
-> > > I do like the above union. But this is kind of a big refactor that is
-> > > not strictly needed for having >=3D 32 masks so not sure if it should
-> > > depend on it. =20
-> >
-> > You're right, I only went into it because I told myself new read/write
-> > callbacks were needed. =3D( =20
->=20
-> FWIW I'm not that convinced on the struct iio_chan_attr_info stuff but the
-> above representation of an iio val seems interesting to me. Naturally
-> that sill means a conversion of the existing callbacks which can
-> definitely be done progressively. But it does require someone with the
-> will (and time) to do it :)
+[Severity: Low]
+The store to dql->last_reap here is a plain unlocked write, while
+bql_set_stall_thrs() writes the same field from sysfs without any
+lock. The reads above use READ_ONCE(), so should this be WRITE_ONCE()
+too? KCSAN will report it otherwise.
 
-The problem wouldn't be doing it (llm and a few dolars) but the review
-that there wasn't something subtle going on + the folk who would moan
-at conferences for the pain it is causing them for backports!
+There is also a check-then-write window between the second
+READ_ONCE(dql->last_reap) and this store. Suppose stall_thrs is already
+set, and this CPU reads now_j = T0 and is delayed before the store.
+Meanwhile sysfs clears stall_thrs and sets it again at T1 > T0, so
+bql_set_stall_thrs() writes last_reap = T1. This store then moves it
+back to T0. With stale bits left in dql->history, the next
+dql_check_stall() can then count a spurious stall in stall_cnt and
+stall_max.
 
-+ the pain it would cause those with out of tree drivers.
+This needs root, or the owning userns, toggling stall_thrs inside that
+window, and dql_check_stall() already has a similar plain store on the
+flush path, so it is minor. But the commit message says held-back
+completions only move last_reap forward, which this does not quite
+guarantee. Is that acceptable, or should this path and the setter be
+ordered against each other?
 
-So I think we should perhaps go there, but not necessarily now.
-+ separate from today's problem!
+[Severity: Medium]
+When coal_usecs is set and stall_thrs is 0, does this hold path really
+stay off the enqueue cache line as the commit message says?
 
-Jonathan
+With stall detection off, nothing updates dql->last_reap: this branch
+only writes it when stall_thrs is non-zero, and dql_check_stall()
+returns early on !stall_thrs. So once a jiffy has passed,
+READ_ONCE(dql->last_reap) != now_j is always true and every held-back
+completion goes on to READ_ONCE(dql->stall_thrs), which sits in the
+first cache line next to num_queued and is dirtied by dql_queued() on
+the producer CPU.
 
+The branch is taken whenever coal_step_shift is 0. Besides stall
+detection, that is also the case whenever dql->limit < 16, since
+fls(dql->limit >> 4) is then 0. It also happens for up to one window
+after coal_usecs is enabled or stall_thrs is cleared, before the next
+flush recomputes the shift. For veth, which charges one unit per
+packet, a limit below 16 is common at low to moderate rates. In that
+case every completion takes the slow path and bounces that line between
+the producer and consumer CPUs.
 
+Nothing breaks, but it works against the cache line split this patch
+argues for. Would it make sense to keep the stall detection state in
+the completion cache line, or otherwise tell a zero shift caused by
+stall_thrs apart from one caused by a small limit? Then the hold path
+would not have to look at stall_thrs in the common case.
 
->=20
-> - Nuno S=C3=A1
->=20
-> >
-> > That makes Jonathan's proposal the easiest option forward to support =20
-> > >=3D 32 masks. =20
-> > =20
-> > > - Nuno S=C3=A1
-> > >  =20
-> > > >
-> > > > struct iio_info {
-> > > > 	/* ... */
-> > > > 	int (*read_chan_attr)(struct iio_dev *indio_dev,
-> > > > 			      struct iio_chan_spec const *chan,
-> > > > 			      struct iio_chan_attr_info const *info,
-> > > > 			      union iio_val *val);
-> > > >         int (*read_chan_attr_avail)(struct iio_dev *indio_dev,
-> > > > 				    struct iio_chan_spec const *chan,
-> > > > 				    struct iio_chan_attr_info const *info,
-> > > > 				    const union iio_val **vals,
-> > > > 				    size_t *length);
-> > > > 	int (*write_chan_attr)(struct iio_dev *indio_dev,
-> > > > 			       struct iio_chan_spec const *chan,
-> > > > 			       struct iio_chan_attr_info const *info,
-> > > > 			       union iio_val const *val);
-> > > > 	/* ... */
-> > > > };
-> > > >
-> > > > There are trade-offs involved, but all of that should cover every a=
-ttribute
-> > > > we may have at the moment, plus, it works as an extension without d=
-river
-> > > > refactoring. =20
-> >
-> > --=20
-> > Kind regards,
-> >
-> > Rodrigo Alencar =20
->=20
-
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214164113.34508-1-simon.schippers%40tu-dortmund.de
