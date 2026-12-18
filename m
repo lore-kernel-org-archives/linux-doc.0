@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618804;
-	b=kr6l4Fi4WjVGp/1k1rk/YM7Nd5RLqqsHidrH2sOjjJNyK+Hcxs/Tdd1xfbcyq3ewbA7P
-	 Z/SdZZ39gp4W9EMhMnCLeJHOqL8cm8EnFKL7pru5VIi7bTJJehNkv7st/Vvx3v2i8I/DC
-	 3MUBlU1V1oHdm/isOyTKw00CzPf83QOiNdfdklFuy/wtOzBUATKatcJzBBCp23ZrpeXve
-	 at/sbiHPfMQjDiSh38g5taGMpH/yF3vARSviJUQWDbjtbDbI5cv2FxBghpCvEBBlVMgpu
-	 pmr2PCWJXqe6OahrsIYUsFBCblgl4hQKv69+Ndh6QElIAASx9Im99iiqdTvtDwXrryA==
+	t=1797619364;
+	b=PaAH3qqJ9BS94QXTbz1RlCS62KLlbFB2qy+lKEL2/j63ILMs1oHmeX9RgVVlubz7Q5EI
+	 ETdAibM53kOioJ/OLE3MUneHMoUeDgezREUp7oIZjyr8J1xeLdTpLzUzWEydCflScf93m
+	 xsR19xCauXg3VfRWyhQF9VYdeKRRTfOhgtV9pSUL6zeXJpLMrSEfoOTDLEAkKDT8F08pJ
+	 Hs8fVKdU5xdrGjF2CfLZ5ps0MnRO8kNjw8wVJT8y56/BPDLYXjegXHAI7rpS9/3pj4RJt
+	 +llgYOY644zmTCm6mpamOniTc6ORP4XabT9UHxIaXZ/hf3H3UjfrfXdT5NZCMCEJjwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618804;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=RC88bIHxqFulsQVIK7S87aMNn7O0Iu5tPLu8zhz5CWg=;
-	b=0hhEIa1K29KjyEicHW0aWXsCAC9XgAXLWV9jT/r7D5Ny1Zv4oxVfQrNXxXWmuQyCRCAQ
-	 xsTLybN7XKhkxbnvkkFkJDBt8Vvj+7CB9u+nxcVdfnC5hm0IA5hkCch+JSyu/HGdQJwYs
-	 2nCkZGHellLdl6ela4tlRljNS/DbzNlDWN7gESUzOrjZWCZ2jzl1UrI5nvntXudTa9p5L
-	 coDV3bHia1H3TzCX3jLpa6Aby/2paIdPradQTnT/+XxVHvrVw/kKS/Jx0xo9mEIIT2gOB
-	 BaD+HtMaUSAfxYrMJKRO9cCYoeKHn4a//nA4G/83TD6RWR9WGmbeh7iBild7j6oL5Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619364;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=LG++z+KlCnrG1Pb3F4VSaRmU8j9uSKVLAlcAelSPEN0=;
+	b=oQyRG4tdjGaySpo1uvHDP5nlPNlfG/Q4LPz6ff1puqDwU/w6FT875jOg3DZ3HUZAWo9G
+	 Xg6nNxpPZYzKi4goWKJrkLvCgVImhcQwUQpPaA+T6ZKYMSqmGDz3KY+HPOpbLzAdiv6Xq
+	 4ygBVYuUl+pw5x5c1tKqs2Vk0l9Ifb5/4qmwZSyzItXcmkxisYc3PJQ7MMVriekEa95g8
+	 XEVxJoqEUGRB1tl8cVhjzVGfTDCu9J7t4vb8F/CeRK4W3VbqtlpyyRSOPcrqjayoboF1D
+	 qAa3SOkV/o/Cb3q/xgWFaSNrKywfZ6om2aq0Pof6cqZ7v0p8Wgpyh0D+vey6eJ19Tlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="ZYQYu6/B";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b="dki/cVFc";
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C998D606A339;
-	Fri, 18 Dec 2026 18:33:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C998D606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3378606A32D
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 18:42:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3378606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZYQYu6/B
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6EED44E41A28;
-	Fri, 18 Dec 2026 18:33:22 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 37F7B6044E;
-	Fri, 18 Dec 2026 18:33:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C7F3F103C1A89;
-	Fri, 18 Dec 2026 19:33:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797618800; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=RC88bIHxqFulsQVIK7S87aMNn7O0Iu5tPLu8zhz5CWg=;
-	b=ZYQYu6/BpSEMf6vaJNonv/YlJLi88Vq3aYU4pb3gFWCRgEViPYBQGvyInZ2LCHfoZxKF/e
-	4/mZ0XllUd2o1bckRE5Qaij6ZY5XtXN8cXC0JIzgLW98MRpAvWy4RQZE8J6r3kdLpi4S2v
-	7fanS94Zi+geL2Gp+dnGlqbTNYIbS8R88vADRGT6KsDfKUYCeovoREByg1u7Rx7zgvDBh7
-	dxuXjsAvs1x8JqGXxRUFBnThld2taoL3voR+I2YOnVqAPBuLTIhBXzSkPGVDB2233tMain
-	0uwlX77pOrHMTkNqxw+gkLlr327KwiOvaV2n+2me1BxRM9Y6FANZyO5wptj0Eg==
-From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:31 +0100
-Subject: [PATCH v8 42/42] drm/vkms: Add ConfigFS interface for connector
- parent and port_id
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=dki/cVFc
+DKIM2-Signature:  i=1; m=1; t=1797619361;
+ mf=PFdfQXJtaW5AZ214LmRlPg==;
+ rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:rDqIevpl72Zi93tTDZaXTp7elmVg
+   BboEBhN93Y19yIyRi73l6Yl3iv9X7U95FqzU3/RMAmkFo7GuBKHL5/bPzZSi1z6Uhag/tKn1cNR
+   xEz8ui1pBChiPMtuEjBOaTO/pi4RHFjHQhoJusizGuLn71+uth0pD3PQfYayqHOZFxksJmB2Uk6
+   RHBg0PcZFdZCwJ9lTJJ1dZ/rG+7kU7Wd6Lafu7qplvyoQnE8ejzs/7ISxaqCqf6U3o2fGgAZ2aQ
+   rbpNWQy8vz5EgbpeBa4u23H4Efsr4omaiYlbiNK+wDG/7v/6BAuqMRE5yXjVfWlSfqPvDihEX7v
+   j1SZa5Ev65OlXw==;
+Message-Instance:  m=1;
+ h=sha256:
+   yUFRSWVR5Xy7risvtwaVHU4VxpLAbTtveC0zHuTgL1U=:
+   vpHoiXG31UkCo6el2XqxRxd1O+JZlq7xhiBUQ0Ou5MA=,
+  sha512:
+   lSGqniSVVVukTt8LWU53MHe7oEQJV5hWDj4wIHXnkfGdSqLnJCkTZEsO+6zLmcg/x81D7Dh2HltEX1oOPhTvRg==:
+   KRzN2zCOWawM/t0HZlrxiyIicG8OJCS4ao4sSa8Fq5vhPtZzsvRJcFkGyFLAuOHBN8f6i4op80McRfK9F3fb/g==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1797619346; x=1798224146; i=w_armin@gmx.de;
+	bh=LG++z+KlCnrG1Pb3F4VSaRmU8j9uSKVLAlcAelSPEN0=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=dki/cVFcLV6OCD/BYUvX2VNDPilFTE3RAoFmCdoTFyUiMGH71gyeHHa+HJG3apla
+	 2Orep1sEOAFMKiDpNFI7zpVS7UDm9fDtl2SEC05usBKSandQ6lm6op9yIJv/jop1t
+	 8vnwfQptNTJ/WBnzA2HbeQAHD3vDx/ryWIKXkxJBKHKpxQ0NZVHxifhHajz3qt55E
+	 OFNYOUpYV4qtjKblHbF2tdkqlNGqfoTtf1nyTdCMAYMzqpWuPc5/FKpvFMn4uRGhQ
+	 mE4n0sh0M1VElQHZRuvXrxGSsX5HgPTRRxDAIjbrVyan3cBCXra8aN+dxR6HuY9HJ
+	 b6EVcPE4fpkIa+ettg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MQMyf-1y0GWZ0PKL-00WSsC; Fri, 18
+ Dec 2026 19:42:26 +0100
+Message-ID: <56d83a37-bf1e-477d-a8a4-f88d517a6314@gmx.de>
+Date: Fri, 18 Dec 2026 19:42:19 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -64,369 +81,286 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-42-009c1c59b71a@bootlin.com>
-References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
-In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
-To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, jose.exposito89@gmail.com, 
- Jonathan Corbet <corbet@lwn.net>, Oarora Etimis <oaroraetimis@gmail.com>, 
- Harry Wentland <harry.wentland@amd.com>, 
- Lucas De Marchi <demarchi@kernel.org>, 
- =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, 
- Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <nick.desaulniers+lkml@gmail.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
-Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com, 
- victoria@system76.com, thomas.petazzoni@bootlin.com, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, markyacoub@google.com, 
- Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12871;
- i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=QTdRYJoCUhklSKmUjbSkctvIrRoJR8pYG1oub84aTt8=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs7U+5ytYCQtZggd2ujRZRa0TJd9pTAs0+Ir
- EH1N3rns1WJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7OxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOLsXhAAv0cHntPzgGA6E/gqHDe+rFYTnBp9uq+
- ztj0HbpkcvpycKsQ6/3uOiew1x+taQNMHr87wKoRBFRkaY1oQ9gzDWnWjgmWf2bGTj8n7vqKAoh
- 5MJYWk3niHsUilFRmxvdqasJ3M3y1rPJFLaeud1uFalqychPk3Z7mvE7rRLltAA30N4toDzxcn+
- pPS7tcyN7tJH74OxaUe7xO/eGxCu7X1IG+LfZ3cg9EquOmGhIbBJu7J1OHR5tdTwHtaqWUmjjrz
- G9wBiGep32L2wGcJ2A0egJmBjmH2r1wUedFLG1eE/5J4FhCjgA4D4v0T5tSJYbiPXb30JYnlsff
- NmyhkLsmIdgExkCrr1IOIRGHzlGTSU8TAVKs4gaY1vGLzLAXTZ1NFX2sQnRM4QF+PUeWqJidUxY
- SC1JQQKwhuMWYO8eGrhRKnWDqSzS0I+59EC/2d3Z4iIocNIRExd2DWmHg7cxOUSEzkDH2gS3E/6
- bDU2MADOXxtxeqS0XXkSexZSqGKBiRo/j7QwQ/PfipqdXNELRjpeaEFtdlBsuJ2fANbauGOKy3n
- j/UTC9QYy8MqmcgG6npG6C0yBJyKikDI5brDiNUE76CqSb+pBzQJYSGycAOPSUfZ1mFnxH4xn0g
- HM28EB20DDOKRCRn9fgKCLkIUd7RczMM2JgMShCG+fy7rfdQgqok=
-X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
- fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 9/9] platform: dell: laptop: Don't load if SMBIOS
+ replies are too short
+To: Brian Mak <bmak@nvidia.com>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>
+Cc: Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ David Cemin <dcemin@nvidia.com>, Lucas De Marchi <ldemarchi@nvidia.com>,
+ Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
+ Matthew Garrett <mjg59@srcf.ucam.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
+ Prasanth Ksr <prasanth.ksr@dell.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261207221954.74225-1-bmak@nvidia.com>
+ <20261207221954.74225-10-bmak@nvidia.com>
+ <20261214215326.kz7bfj6fkrwmigrx@pali>
+ <bf54a232-4704-4a5c-990a-03891d9466d5@nvidia.com>
+ <20261216130458.apugwgjzekzsgehi@pali>
+ <b8b79e8f-81cf-4a54-99b9-ccbe37f52876@gmx.de>
+ <77097694-6701-4dfd-bb2f-185e99b353a8@nvidia.com>
+Content-Language: en-US
+From: Armin Wolf <W_Armin@gmx.de>
+In-Reply-To: <77097694-6701-4dfd-bb2f-185e99b353a8@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:VwpXXN0wfq6LDmOAEa5dlUGIZmdSDGulu6rvcmJDG25g0aWto52
+ n9nC2zVgypYh7TFvGyOtduIwpNTeoXJIdxvRpYly2kDICPZCtKib+QpKgcNmxxQslJlWEHt
+ hy7j8LUFYkB6qNck4oJHzEBLByBc7m0SQaxLdzV2ZPj22+tnwv+ySEMwcxLyvc0X5slATf5
+ Cb2g7S8BIH6MBKHEfG3Qg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:WJgU3vY6Bm0=;sTUb9MtBQDg2gGvyrux2ywuPUn1
+ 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
+ 10Yb/5
 
-Add the parent and port_id configuration for a connector.
+Am 18.12.26 um 01:10 schrieb Brian Mak:
 
-- port_id can contain any u8 value
-- parent can contain at most one symlink to an other connector.
+> On 12/17/26 13:51, Armin Wolf wrote:
+>> Am 16.12.26 um 14:04 schrieb Pali Roh=C3=A1r:
+>>> On Tuesday 15 December 2026 01:02:06 Brian Mak wrote:
+>>>> On 12/14/26 13:53, Pali Roh=C3=A1r wrote:
+>>>>> On Monday 07 December 2026 14:19:49 Brian Mak wrote:
+>>>>>> Since commit 6f918e3d95c9 ("platform/x86: dell-smbios-wmi: Use new
+>>>>>> buffer-based WMI API"), the WMI core rejects SMBIOS call replies th=
+at
+>>>>>> are shorter than the request buffer, and the call fails with -ENODA=
+TA.
+>>>>>> On the Dell XPS 16 Creator Edition, the firmware returns short
+>>>>>> buffers,
+>>>>>> so every SMBIOS call fails.
+>>>>>>
+>>>>>> dell-laptop still registers the mute and mic-mute LEDs and the batt=
+ery
+>>>>>> charge control attributes, because they only depend on their tokens
+>>>>>> being present in the DMI table. Every access to them then fails.
+>>>>>>
+>>>>>> Before registering anything, send the keyboard backlight informatio=
+n
+>>>>>> request that kbd_init() already sends, and refuse to load if it fai=
+ls
+>>>>>> with -ENODATA. Skip this on machines with quirks, as SMBIOS calls a=
+re
+>>>>>> presumed to be working on those machines.
+>>>>>>
+>>>>>> Signed-off-by: Brian Mak <bmak@nvidia.com>
+>>>>>> ---
+>>>>>>  =C2=A0=C2=A0 drivers/platform/dell/dell-laptop.c | 18 ++++++++++++=
+++++++
+>>>>>>  =C2=A0=C2=A0 1 file changed, 18 insertions(+)
+>>>>>>
+>>>>>> diff --git a/drivers/platform/dell/dell-laptop.c b/drivers/
+>>>>>> platform/dell/dell-laptop.c
+>>>>>> index 514449fa6e05..e1089284c2a5 100644
+>>>>>> --- a/drivers/platform/dell/dell-laptop.c
+>>>>>> +++ b/drivers/platform/dell/dell-laptop.c
+>>>>>> @@ -2480,6 +2480,24 @@ static int __init dell_init(void)
+>>>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* find if this machine suppo=
+rt other functions */
+>>>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 dmi_check_system(dell_quirks)=
+;
+>>>>>> +=C2=A0=C2=A0=C2=A0 /* Send a dummy kbd LED info request to make su=
+re SMBIOS calls
+>>>>>> work. On some
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0 * ARM64 platforms, this may fail, leading=
+ to broken devices
+>>>>>> being
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0 * registered. If it fails with -ENODATA, =
+SMBIOS calls are not
+>>>>>> working, as
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0 * the return buffer has failed validation=
+.
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0 *
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0 * If the machine has quirks set, we don't=
+ need to send the
+>>>>>> request, as the
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0 * device is presumably known to have SMBI=
+OS calls working.
+>>>>>> This is also to
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0 * protect against running the dummy SMBIO=
+S call on machines
+>>>>>> that have the
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0 * kbd_led_not_present quirk set.
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0 */
+>>>>>> +=C2=A0=C2=A0=C2=A0 if (!quirks) {
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 dell_fill_request(&buff=
+er, 0, 0, 0, 0);
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D dell_send_reque=
+st(&buffer,
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 CLASS_KBD_BACKLIGHT, SELE=
+CT_KBD_BACKLIGHT);
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (ret =3D=3D -ENODATA=
+)
+>>>>>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+ return -ENODEV;
+>>>>>> +=C2=A0=C2=A0=C2=A0 }
+>>>>>> +
+>>>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D platform_driver_regis=
+ter(&platform_driver);
+>>>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (ret)
+>>>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 goto =
+fail_platform_driver;
+>>>>>> --=20
+>>>>>> 2.53.0
+>>>>>>
+>>>>> IMHO, this does not look correct. If the CLASS_KBD_BACKLIGHT does no=
+t
+>>>>> work then only the kbd_led interface should be skipped, not the whol=
+e
+>>>>> platform driver.
+>>>> The assumption here is that if the FW gives back a shorter reply than
+>>>> the request size for this SMBIOS call, then all SMBIOS calls will be
+>>>> broken. -ENODATA is only given when the FW gives back a shorter reply
+>>>> than the request size for this call, not necessarily when the kbd led
+>>>> interface is not supported.
+>>>>
+>>>> Did you have a different way in mind to check for broken SMBIOS calls=
+?
+>>>>
+>>>> Thanks,
+>>>> Brian
+>>> I see what you mean. The point here is that this platform driver is no=
+t
+>>> strictly bound to the SMBIOS but provides also features which use
+>>> different APIs like PS/2. So it is quite misleading if the kbd led API
+>>> test is used for checking if the whole platform driver should be
+>>> registered or not. Right now I do not have an idea, will try to think
+>>> about it a bit more...
+>>>
+>>> If somebody else has some idea here, please let us know.
+>>>
+>> Maybe we could use the dell_quirks mechanism to abort probing if a give=
+n
+>> model is known to be generally broken.
+>>
+>> We can then remove the associated quirk entries once Dell as fixed thei=
+r
+>> ACPI implementation _or_ when we finally find out what kind of interfac=
+e
+>> Dell uses on those devices to issue SMBIOS calls.
+>>
+>> Thanks,
+>> Armin Wolf
+> If I understand this correctly, you're asking to go back to the way it
+> was in v1/v2? Would you suggest an -ENODEV return or a different error
+> like suggested for dell-pc?
 
-Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+Yes i think -ENODEV would be suitable in this case, as we want to explicit=
+ly
+signal that a given device is not supported.
 
-Fixes: bc4d0b3bfa75d35d1588cce1378e32ed416a0211 ("drm/vkms: Introduce configfs for dynamic connector creation")
----
- Documentation/ABI/testing/configfs-vkms |  28 ++++++++
- Documentation/gpu/vkms.rst              |  20 ++++--
- drivers/gpu/drm/vkms/vkms_config.h      |   8 +--
- drivers/gpu/drm/vkms/vkms_configfs.c    | 121 ++++++++++++++++++++++++++++++++
- 4 files changed, 168 insertions(+), 9 deletions(-)
+Thanks,
+Armin Wolf
 
-diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/testing/configfs-vkms
-index eb0f7369186c..3593760b0dfe 100644
---- a/Documentation/ABI/testing/configfs-vkms
-+++ b/Documentation/ABI/testing/configfs-vkms
-@@ -107,6 +107,15 @@ Description:
- 	the device is disabled, the value is only stored and takes
- 	effect when the device is enabled.
- 
-+What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/port_id
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	Port number of the connector, used together with parent to
-+	build the MST PATH property. Value is a decimal number
-+	between 0 and 255. Writing fails with -EBUSY if the device
-+	is enabled and the connector is enabled.
-+
- What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/possible_encoders
- Date:		Nov 2025
- Contact:	dri-devel@lists.freedesktop.org
-@@ -117,6 +126,25 @@ Description:
- 	connector attaches it immediately, and linking into a
- 	static connector fails with -EBUSY.
- 
-+What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/parent
-+Date:		Nov 2025
-+Contact:	dri-devel@lists.freedesktop.org
-+Description:
-+	This group contains a symbolic link to the parent
-+	connector, to emulate a DP MST topology. The target must
-+	be a connector of the same VKMS device. Creating the link
-+	fails with -EMLINK if the connector already has a parent,
-+	and with -EBUSY if the device is enabled and the connector
-+	is enabled. Removing the link detaches the parent. A
-+	connector with a parent exposes a PATH property of the
-+	form "mst:<root connector DRM ID>-<port_id>...", listing
-+	the port IDs along the path from the first connector below
-+	the root down to this one (up to 16 levels of nesting).
-+	Creating a link that forms a parent cycle (A becoming the
-+	parent of B while B is already the parent of A) is accepted,
-+	but such a cycle is rejected when the device is enabled,
-+	during configuration validation (-EINVAL).
-+
- What:		/sys/kernel/config/vkms/<device>/crtcs
- Date:		Nov 2025
- Contact:	dri-devel@lists.freedesktop.org
-diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
-index 31569421d8f5..381aa9d81644 100644
---- a/Documentation/gpu/vkms.rst
-+++ b/Documentation/gpu/vkms.rst
-@@ -137,21 +137,26 @@ Last but not least, create one or more connectors::
- 
-   sudo mkdir /config/vkms/my-vkms/connectors/connector0
- 
--Connectors have 7 configurable attribute:
-+Connectors have 8 configurable attributes, plus the "parent" and
-+"possible_encoders" symlink groups:
- 
- - status: Connection status: 1 connected, 2 disconnected, 3 unknown (same values
-   as those exposed by the "status" property of a connector)
- - type: Type of connector. Same values as exposed by the "type" field in drm_connector.
--- supported_colorspaces: Supported colorspaces values for HDMI, DP and eDP connectors.
--  If supported_colorspaces is not 0, the HDR_OUTPUT_METADATA will also be created.
--  Value is a bitfield, 0x1 = NO_DATA, 0x2 = SMPTE_170M_YCC... see enum drm_colorspace
--  for full list.
-+- supported_colorspaces: Read-only bitmask of the supported colorspaces, derived from
-+  the connector type: the full HDMI range for HDMI-A/HDMI-B connectors, the full DP
-+  range for DisplayPort/eDP connectors, 0 otherwise. Value is a bitfield,
-+  0x1 = NO_DATA, 0x2 = SMPTE_170M_YCC... see enum drm_colorspace for full list.
- - edid_enabled: Enable or not EDID for this connector. Some connectors may not have an
-   EDID but just a list of modes, this attribute allows to disable EDID property.
- - edid: Content of the EDID. Ignored if edid_enabled is not set
- - dynamic: Set to 1 while configuring the device to create a dynamic connector. A dynamic
-   connector can be used to emulate DP MST connectors.
- - enabled: For dynamic connector, set it to 1 to create the connector, 0 to remove it.
-+- port_id: Port number of the connector (0-255), used together with parent to build
-+  the MST PATH property.
-+
-+The HDR_OUTPUT_METADATA property is always created for every connector.
- 
- To finish the configuration, link the different pipeline items::
- 
-@@ -159,6 +164,11 @@ To finish the configuration, link the different pipeline items::
-   sudo ln -s /config/vkms/my-vkms/crtcs/crtc0 /config/vkms/my-vkms/encoders/encoder0/possible_crtcs
-   sudo ln -s /config/vkms/my-vkms/encoders/encoder0 /config/vkms/my-vkms/connectors/connector0/possible_encoders
- 
-+To emulate DP MST, link a connector to a parent connector (the parent/child
-+relationship is exposed through the PATH property)::
-+
-+  sudo ln -s /config/vkms/my-vkms/connectors/connector0 /config/vkms/my-vkms/connectors/connector1/parent/connector0
-+
- Since at least one primary plane is required, make sure to set the right type::
- 
-   echo "1" | sudo tee /config/vkms/my-vkms/planes/plane0/type
-diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
-index ab8887b9b4b8..480e571e5526 100644
---- a/drivers/gpu/drm/vkms/vkms_config.h
-+++ b/drivers/gpu/drm/vkms/vkms_config.h
-@@ -449,6 +449,10 @@ static inline void vkms_config_edid_put(struct vkms_config_edid *edid)
- 	if (edid)
- 		kref_put(&edid->refcount, vkms_config_edid_release);
- }
-+
-+int vkms_config_connector_set_edid(struct vkms_config_connector *connector_cfg,
-+				   const u8 *edid, unsigned int len);
-+
- /**
-  * vkms_config_connector_attach_parent - Attach a connector to a parent connector
-  * @connector_cfg: Connector to attach
-@@ -536,10 +540,6 @@ vkms_config_connector_set_port_id(struct vkms_config_connector *connector_cfg,
- }
- 
- 
--int vkms_config_connector_set_edid(struct vkms_config_connector *connector_cfg,
--				   const u8 *edid, unsigned int len);
--
--
- /**
-  * vkms_config_get_device_name() - Return the name of the device
-  * @config: Configuration to get the device name from
-diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
-index 363dc662e07e..a89da9e0e443 100644
---- a/drivers/gpu/drm/vkms/vkms_configfs.c
-+++ b/drivers/gpu/drm/vkms/vkms_configfs.c
-@@ -108,12 +108,14 @@ struct vkms_configfs_encoder {
-  * Initialized when a new directory is created under "/config/vkms/connectors"
-  * @possible_encoders_group: Default subgroup of @group at
-  * "connector/possible_encoders"
-+ * @parent_group: Default subgroup of @group at "connector/parent"
-  * @dev: The vkms_configfs_device this connector belongs to
-  * @config: Configuration of the VKMS connector
-  */
- struct vkms_configfs_connector {
- 	struct config_group group;
- 	struct config_group possible_encoders_group;
-+	struct config_group parent_group;
- 	struct vkms_configfs_device *dev;
- 	struct vkms_config_connector *config;
- };
-@@ -151,6 +153,10 @@ struct vkms_configfs_connector {
- 	container_of(to_config_group((item)), struct vkms_configfs_connector, \
- 		     possible_encoders_group)
- 
-+#define connector_parent_item_to_vkms_configfs_connector(item) \
-+	container_of(to_config_group((item)), struct vkms_configfs_connector, \
-+		     parent_group)
-+
- static ssize_t crtc_writeback_show(struct config_item *item, char *page)
- {
- 	struct vkms_configfs_crtc *crtc;
-@@ -1446,6 +1452,42 @@ static ssize_t connector_dynamic_store(struct config_item *item,
- 	return count;
- }
- 
-+static ssize_t connector_port_id_show(struct config_item *item, char *page)
-+{
-+	struct vkms_configfs_connector *connector;
-+	u8 port_id;
-+
-+	connector = connector_item_to_vkms_configfs_connector(item);
-+
-+	scoped_guard(mutex, &connector->dev->config->lock)
-+		port_id = vkms_config_connector_get_port_id(connector->config);
-+
-+	return sprintf(page, "%u\n", port_id);
-+}
-+
-+static ssize_t connector_port_id_store(struct config_item *item,
-+				       const char *page, size_t count)
-+{
-+	struct vkms_configfs_connector *connector;
-+	u8 port_id;
-+	int ret;
-+
-+	connector = connector_item_to_vkms_configfs_connector(item);
-+
-+	ret = kstrtou8(page, 10, &port_id);
-+	if (ret)
-+		return ret;
-+
-+	scoped_guard(mutex, &connector->dev->config->lock) {
-+		if (connector->dev->enabled && connector_is_enabled(connector->config))
-+			return -EBUSY;
-+
-+		vkms_config_connector_set_port_id(connector->config, port_id);
-+	}
-+
-+	return count;
-+}
-+
- CONFIGFS_ATTR(connector_, status);
- CONFIGFS_ATTR(connector_, type);
- CONFIGFS_ATTR_RO(connector_, supported_colorspaces);
-@@ -1453,6 +1495,7 @@ CONFIGFS_ATTR(connector_, edid_enabled);
- CONFIGFS_ATTR(connector_, edid);
- CONFIGFS_ATTR(connector_, dynamic);
- CONFIGFS_ATTR(connector_, enabled);
-+CONFIGFS_ATTR(connector_, port_id);
- 
- static struct configfs_attribute *connector_item_attrs[] = {
- 	&connector_attr_status,
-@@ -1462,6 +1505,7 @@ static struct configfs_attribute *connector_item_attrs[] = {
- 	&connector_attr_edid,
- 	&connector_attr_dynamic,
- 	&connector_attr_enabled,
-+	&connector_attr_port_id,
- 	NULL,
- };
- 
-@@ -1644,6 +1688,79 @@ static const struct config_item_type connector_possible_encoders_group_type = {
- 	.ct_owner	= THIS_MODULE,
- };
- 
-+static int connector_parent_connector_allow_link(struct config_item *src,
-+						 struct config_item *target)
-+{
-+	struct vkms_configfs_connector *connector;
-+	struct vkms_config_connector *connector_cfg;
-+	struct vkms_configfs_connector *parent;
-+	struct vkms_config_connector *parent_cfg;
-+
-+	if (target->ci_type != &connector_item_type)
-+		return -EINVAL;
-+
-+	connector = connector_parent_item_to_vkms_configfs_connector(src);
-+	connector_cfg = connector->config;
-+	parent = connector_item_to_vkms_configfs_connector(target);
-+	parent_cfg = parent->config;
-+
-+	if (connector->dev != parent->dev)
-+		return -EINVAL;
-+
-+	scoped_guard(mutex, &connector->dev->config->dev_lock) {
-+		scoped_guard(mutex, &connector->dev->config->lock) {
-+			if (vkms_config_connector_get_parent(connector_cfg))
-+				return -EMLINK;
-+
-+			if (connector->dev->enabled && connector_is_enabled(connector_cfg))
-+				return -EBUSY;
-+
-+			/*
-+			 * Reject self-links and parent chains that would form a
-+			 * loop: vkms_connector_build_path_property() walks the
-+			 * parent chain and would spin forever on a cycle.
-+			 */
-+			if (vkms_config_connector_parent_cycle(connector_cfg, parent_cfg))
-+				return -EINVAL;
-+
-+			vkms_config_connector_attach_parent(connector_cfg,
-+							    parent_cfg);
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static void connector_parent_connector_drop_link(struct config_item *src,
-+						 struct config_item *target)
-+{
-+	struct vkms_configfs_connector *connector;
-+	struct vkms_config_connector *connector_cfg;
-+
-+	connector = connector_parent_item_to_vkms_configfs_connector(src);
-+	connector_cfg = connector->config;
-+
-+	/*
-+	 * Hold dev_lock (lock order: dev_lock -> lock) so the detach cannot
-+	 * interleave with connector_enabled_store()'s validate-under-lock ->
-+	 * hot-add-outside-lock window, during which the parent chain is
-+	 * walked without config->lock.
-+	 */
-+	scoped_guard(mutex, &connector->dev->config->dev_lock)
-+		scoped_guard(mutex, &connector->dev->config->lock)
-+			vkms_config_connector_attach_parent(connector_cfg, NULL);
-+}
-+
-+static struct configfs_item_operations connector_parent_item_operations = {
-+	.allow_link	= connector_parent_connector_allow_link,
-+	.drop_link	= connector_parent_connector_drop_link,
-+};
-+
-+static const struct config_item_type connector_parent_group_type = {
-+	.ct_item_ops	= &connector_parent_item_operations,
-+	.ct_owner	= THIS_MODULE,
-+};
-+
- static struct config_group *make_connector_group(struct config_group *group,
- 						 const char *name)
- {
-@@ -1676,6 +1793,10 @@ static struct config_group *make_connector_group(struct config_group *group,
- 		config_group_init_type_name(&connector->possible_encoders_group,
- 					    "possible_encoders",
- 					    &connector_possible_encoders_group_type);
-+		config_group_init_type_name(&connector->parent_group,
-+					    "parent",
-+					    &connector_parent_group_type);
-+		configfs_add_default_group(&connector->parent_group, &connector->group);
- 		configfs_add_default_group(&connector->possible_encoders_group,
- 					   &connector->group);
- 	}
-
--- 
-2.56.0
-
+> Pali, since you had originally requested to do away with the blacklist,
+> is this good with you?
+>
+> Thanks,
+> Brian
