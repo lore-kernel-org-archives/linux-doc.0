@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618572;
-	b=42kasO2cCjjwh09ghlBG5a9Pfy3uMie5/xU1t3RVHSjPByJmy66+vgFLrbIkpSTfx8y+
-	 eqvIGp7Fz02atWKqR1BqO4QnfE6gZFvODobhIt1UJDKWLlZuPm45U0TbJEGwXSVG/hFTB
-	 R8G4EOJEHELfYe5RslWE+se/YI0sR93FJwTVSZ4u+B//JFv03iktvOSibO7reF/HD4/OT
-	 9+2vezKun2uZGzJDa1O3fBg7t1kIJTkv5TTcXyr8YrtjVnXUjZTdoZgaIG0zNR/qj2mKs
-	 sLsugxhFkmgiSRbQbaRY3SzP5SeiSZq8DrkbRCdhdhD2i6OhvTDHzah8FRCQFTqeVOg==
+	t=1797618582;
+	b=Cn+y9RS0EUScql2J8LpXxcWu00Ok1iBz2i8Ao5QE2wbMQRYsh8kUTQVOeWQV0tOTCseW
+	 r/NJCPc1n2Yz9Muwm5KXSEviXeDDSl2hH1O2FiQcUvojbwomsGPSRkuXzciqZ7EccRT3G
+	 /KOfo0PBLdkd1bAgZegIjaAry7XPCn60h0a3IjrGLmEwlKdV6koDmHe1s6YPcQ+YjDstB
+	 goI8Vd5sucOPtCN13bnEcrKU3Yd1Q5BrDr12pPqLivRs+kZxOiQMKm+KFRmO2NS656jte
+	 BYtzIVctR298Q5ZZOgHuOaD9JNMVWx6+oYECK1ISOv+9PHpFl802M2BU6Fj/iZPzUfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618582;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=S0F01oKQlokKIS/TDepIlDEvNv6YynhZXJ/ynQCSvIA=;
-	b=rMKWjOAeG62XGyrJyl9sPMEkXoDO587OLnXWX67XaHP3IYn9yNjxF6NBe2Wq+PqR4f+m
-	 w+CADcjJIS+N8JcqMAo7tuGu8UoRs3EtQ7ctUmrxFZuomGQY4w9lNf7NaXPPLi7SXBrXI
-	 5MsmeIrcZEgcaIDNxtLbr6fBKDS/JEbQNxkcC9W0jwfFsZC0JfyS+G5o+NR27OkIKZ20b
-	 4Isv+De/JG6o7uk/8BbBeyLC5wPPjJShKezue321RyEKIDcZss4/LuvN0/x9UuaFjskxp
-	 UUz/6K0xB5JeDZ+etNhEldsgjtPtzpGIfldDpFhyyW+ZemiZALuP+fDqEVZULF5Zu2Q==
+	bh=dRhXxxdJADV5F3ldwlDbVdIhGeBllfJJOjxTAFOTlY8=;
+	b=xSW4BJKHpwID0/agPmGZUfq9TLFfAvh9r2xvCRTqyleX4jlCmyyW72g2Nfq2lRlkvTN4
+	 0+cWugLTRdg8Gbol8tB5D8rPomlXqtls6ZDd9YUm37uPnO25qDVFii7/XZ1kk8lv6OasR
+	 Ch6QMZB91O019y67BbAHnpbNNGVQmee6ivOc6s5J5UQsRKXsv05c1Dyv05VitD+MjPSKm
+	 TXxhTujrfxNzMpcIgor1Hxn8EWjsg0JvOc93V7SMRniktu4UtOVb5V9hZUxXV3sdmXdet
+	 DHG3X0HDjOmdXkNOJRMTcAD2wrklxpc6GGYZWRA49GOAWUvbGwNAwrppx2peuHX2QqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nCmWHfp6;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nI7PFH6W;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68749606A337
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 18:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68749606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F553606A331;
+	Fri, 18 Dec 2026 18:29:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F553606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nCmWHfp6
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nI7PFH6W
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 1ADD81A1B38;
-	Fri, 18 Dec 2026 18:29:31 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 01D611A1B38;
+	Fri, 18 Dec 2026 18:29:41 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E0EB76044E;
-	Fri, 18 Dec 2026 18:29:30 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 45581103C1945;
-	Fri, 18 Dec 2026 19:29:19 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C1D016044E;
+	Fri, 18 Dec 2026 18:29:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 325B1103C1ACF;
+	Fri, 18 Dec 2026 19:29:29 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797618564; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797618574; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=S0F01oKQlokKIS/TDepIlDEvNv6YynhZXJ/ynQCSvIA=;
-	b=nCmWHfp65InBpTgSPX3uzgjyelZG49pj7HCNORVDvnV+Fe2DELlfrOH81yMeo+xgaK7yr3
-	w8Pg6FLdWpJOZU7OucVVAU7RqAb1t4pS4OwfCNgTrLzBPgoCV8OvLc1sjo0bT8TjCkHzqU
-	mwEg75tyt3xNofdxvXeELnqIuJHxciNvYhzLMirV3m7aUazwAyk/ozupZfvinCjz+gG9H6
-	89x+0wHLuH+fdzRe44F40w7lvkpQSdFnglAhU9oe6hhRRYlgIOrLX9Le5a6Ds/zYTcsE6K
-	3CxA1LuSP3QrkJ7clgQSDjV9PNSz7WlZhbgPFGMJyPuYoIg4K9dgHWbzds/Jyw==
+	bh=dRhXxxdJADV5F3ldwlDbVdIhGeBllfJJOjxTAFOTlY8=;
+	b=nI7PFH6WVaWgB+mASCFFZdOA6wusi+ViGrcR8o7LJPU3sI+6fuSJtSQedjVeCNr1EXCz/Y
+	yQ5zLLq0/txoWUjXNLglekPpW5XuvE6g3bri6/g+S4nr0anGXy0KR783nYHpr5MxizcdTj
+	Umc+GzzLmRpzBMMmuoqRZuiyq7fuD3zZiVyktCqL/rBPh63Y/bJus+KSNLTN8eVfH8gvud
+	c85V/ZQ5s41BE3UAXYUqch1I9JgXZJcdKdwGY5yBGllLoaC1oXXJn9ehcxBdNaqYCHfeJ8
+	uFPiTvXMiSja5yvA9MCHKuYo4WnMdJEYkZnzF60XAQv+OIGpaHmplH23TzzkdQ==
 From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:27:58 +0100
-Subject: [PATCH v8 09/42] drm/atomic-state-helper: Properly load default
- value for rotation
+Date: Fri, 18 Dec 2026 19:27:59 +0100
+Subject: [PATCH v8 10/42] list: Pass const pointer to list_count_node
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -65,8 +64,8 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-vkms-all-config-v8-9-009c1c59b71a@bootlin.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-vkms-all-config-v8-10-009c1c59b71a@bootlin.com>
 References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
 To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
@@ -92,64 +91,45 @@ Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
  linux-doc@vger.kernel.org, markyacoub@google.com, 
  Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1609;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=736;
  i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=PWcsvgfY7blF51X066Foj9Iqw6OImhREfC9UTC//yrg=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs2JnY/lAnfbjbC9M61X1d9IxrN/T2OGs04M
- iHTFwxlxICJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOKVMQ//aDST5yNSR3HMR62MZD+2JN2UPuLkSSI
- nXRHP9G6Fp4TaIJqTo+U5Xf1vh1+V+P6wcoDcNx8z+5R5gFvQNdLuGsU/SAwV16mNGQ6mCnrRjc
- u0PqGEj3c9w7/zi+v036epj7AdCFpm3yIrXnTMJoQRb4UQGgApAC3GPqWbe1KT72IXZwJc4anBW
- A+mpljsFjasB+QUysYJL0gs4BRgxmlubrxuVYvMPh4QQAmNGg6BZOq2D5Kq/8KPivdnsKkbBmhx
- qgQId32fCPaUewUl6EL6HiQuKqaqYP5mEvvtOF0sH9sO3FpGVdXICq0sPJ7oeiYC9bxWB1gdwY0
- PC/nu/mtBDMok1dmu90HFFkc0Xm7WYre/9kSlmitZZK9fyOW/t/BlMinHsvzn3xzTRFkburUsOn
- Sclnd3cUU3ZNdgThE7AJlkMmDdJmAUCglytY9OJZBpXeneBbYwLE1aXobu4xdqFsa0mI1mExSJE
- lzCpEXBMvBVhzqLGFputUAPBybqrWEi/sCyVX4roK6gFz9CXbum6pPOmX8E9ATzTkHRJ5DdrdRc
- M5vdBMR4G8D9OWbvaIqt7HgXTu4bGPnwaTSfYJ2JSjkfIT/WyHXADtF/+G385YkC2N0qh2rirpl
- eALCkTQPBY1gLq23RgBztBFFhy0nAqZFgNEe/lvZnad7vqOACCYI=
+ bh=p0X5HOV0pVegTPSMZ87ck1Idzxjpxrc8Mt5hz6dAJK4=;
+ b=kA0DAAgBIK0uxlsQLOIByyZiAGslezah7ZhcReTm0E2ieDyfz6x8+IE0rQgU2c4oBJEa3SuMk
+ 4kCTwQAAQgAORYhBE+PuD++eDwxDFBZBCCtLsZbECziBQJrJXs2GxSAAAAAAAQADm1hbnUyLDIu
+ NSsxLjEyLDIsMgAKCRAgrS7GWxAs4v3wEADJih+i79O4cQ4c4SZFyFTnalFihpixgTMU4v7u/zI
+ KSENqKG23oLE8Hi9U+mcYmRRJfToJLAfLExRcuYDO38R2q+jdf+jky+J6d4RF6l/KbXv42anqAC
+ y04D5OX15FaRyqu6l8QjZmMu2xBf94DGKQlBYSy61uk74eIMKlpGSCbGkiIaGm0B8T+m5pRrwRg
+ qkMOxeivGut2jzLNaBgsFsZ9jCCorWLaaCklypXDr3igCpvL1r+50A7FN9TD6sZ5JVfP8jqMpp2
+ EQbN8+o6rUHRsYer6fPzCNgbih7RIYhM5jSp5rC9AvpLUWnl8eJbOvommF14jslkWVsLQONl2lh
+ nXwyzOoG9N/SbM/2tS9U/ocUjFr/5g+O+hbljNTKWm9AszN1e7/rkzblDgZnixlqxfzs2cnBQG9
+ qUJWIRErwcbQUya5Rihg5Jk4eTLi3Ojc9ItafhJ09bZDZOqTAOFVNg6aLRSaFQwZrw7xUBDn6iS
+ JEeJb6H+LXje9qm83ei2YrtcyrZrJNo+dZ7Zc1r9vpvIYlH5NXJ9LcGTbFAn410944Hxboaj2UF
+ GH5tL+7xiHkYzKv+ASmqjzE+US27n2wFGAsVJxcqnpUQJRHL4gRYrcNjhXoyLKoLNpdo4jFvEZf
+ doy+9ZCA2kYGoRuJCkoo+pkTTBxKKaXJvb8o0l/l6nA==
 X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
  fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
 X-Last-TLS-Session-Version: TLSv1.3
 
-Currently, the default rotation is always DRM_MODE_ROTATE_0 for all planes.
-Some planes may have a rotation property, and the property may specify a
-different default value and supported values.
+There is no need for a non-const pointer in this function.
 
-This is not an issue for "fixed" configurations, but with the introduction
-of VKMS configuration, some plane may only support 90° and 180°
-rotations, so the reset state of the plane was wrong (forced to 0°).
-
-Fixes: ab2dd990f4ab ("drm: Add __drm_atomic_helper_crtc_state_reset() & co.")
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
 Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
 ---
- drivers/gpu/drm/drm_atomic_state_helper.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ include/linux/list.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/drm_atomic_state_helper.c b/drivers/gpu/drm/drm_atomic_state_helper.c
-index 267f44330629..13e848abb33c 100644
---- a/drivers/gpu/drm/drm_atomic_state_helper.c
-+++ b/drivers/gpu/drm/drm_atomic_state_helper.c
-@@ -32,6 +32,7 @@
- #include <drm/drm_crtc.h>
- #include <drm/drm_device.h>
- #include <drm/drm_framebuffer.h>
-+#include <drm/drm_mode_object.h>
- #include <drm/drm_plane.h>
- #include <drm/drm_print.h>
- #include <drm/drm_vblank.h>
-@@ -231,6 +232,11 @@ void __drm_atomic_helper_plane_state_init(struct drm_plane_state *plane_state,
- 
- 	plane_state->plane = plane;
- 	plane_state->rotation = DRM_MODE_ROTATE_0;
-+	if (plane->rotation_property &&
-+	    !drm_object_property_get_default_value(&plane->base,
-+						   plane->rotation_property,
-+						   &val))
-+		plane_state->rotation = val;
- 
- 	plane_state->alpha = DRM_BLEND_ALPHA_OPAQUE;
- 
+diff --git a/include/linux/list.h b/include/linux/list.h
+index e3753695e76c..8448d34b6242 100644
+--- a/include/linux/list.h
++++ b/include/linux/list.h
+@@ -805,7 +805,7 @@ static inline void list_splice_tail_init(struct list_head *list,
+  * list_count_nodes - count nodes in the list
+  * @head:	the head for your list.
+  */
+-static inline size_t list_count_nodes(struct list_head *head)
++static inline size_t list_count_nodes(const struct list_head *head)
+ {
+ 	struct list_head *pos;
+ 	size_t count = 0;
 
 -- 
 2.56.0
