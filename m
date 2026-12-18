@@ -1,142 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.37.160.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604114;
-	b=RmPsXx2PAsFfzG4GpwDbNhCEzJu82Pgh8E0DrtCZNMTTyvqdahMTx0uCY0jbaFtKqwDG
-	 BhoaHMgWAVATvyzpq+c4xHq9NYCZPFKcVo5RdhDf8JEL+/D4cN8OLKwwfzwfgr7M4giZ2
-	 qdH+2GbEgkl6OFJxrNqiKRQpQa84cMtrmWt/bOLBVAt0RCmFC26jHPQOKMOmDQfDI+15z
-	 9inF9Hhl0x2FbNgZi44xj7wWsGnvtl08SdqPi/TR4abpTh7IKeDd/pi47WNxyVzDMJinE
-	 6n6y85ENBPplhPegsE4j6SI0lSViRVXlBlp6SLZAo5IoTLkx0OgQ3dNThWwx0irGAjQ==
+	t=1797604462;
+	b=CdTW8d/ExSO+9NzUxcaO6Uf2GJAWvAnL1OPp5gyI5cNwgeJzV76sqRC/gB/jKUV5AndY
+	 HlKXBwU8hZhkmDxTN05ADi9j9Ervtk64a8m0XH03w0jj3i/6hUNS24pC+L4gpCKEPxZvO
+	 f8PjegpMvnOwV7gRFM8tJAzXxRmDdh7RNHYS2Dg1HAe2F/xom/NQknAQX906HlLXHVVKY
+	 y9W3tWuNnP1r1wLUaWb2aRvn0T34TxlgL1kZfJlgyX3LDBBj8zRgY0GtSck0R+XD6gbL4
+	 PIoijBOLlLmnt3XdkYd0bOnF2q4cx7mWbXsbbJ8+Qc3Z+cBwTwMZFOwttPTTET9cTog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604114;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2/Uvo052Ghm9aSbGHv71ODS4h97BdWd2sbt3AMJagH0=;
-	b=R8w/d1w8+V2yyuEo6Vp7NhqzZx0WccuiXhSgGlEHulceMI0vqwVjay2ARX7/LapPbQvQ
-	 JY2itteD6xhWMW+y2cvo0oGv/1WN004LLSkwxc74LC8zDjkHk37K7hmhcEvLevuzPXa1v
-	 aRf6XOQ8UgX9LmmSSwWDWeyU2LRHh8dhEQROxJn7wYaEizflMX33E3x/3K74L83a35Ydr
-	 wUv8lGQNGBbYfwunqqNvHE04B28fHhnkYy/dODGG/xBcao+9Oj8spmdGnZ8J5hjQOX1lm
-	 tRGUeGPQNDPTJCaWaBJlk4DL4d94tnFnVUaXkWi2kxHX3Qck6A5Ak9nvHkwEv/5Y9DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604462;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:Message-ID:References:To:
+	 In-Reply-To:From:Subject:Cc:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Sender;
+	bh=YQzBDmV2D06GYRSQY63OdUHS6D1TirEJJumD7dBax7k=;
+	b=2kO+HxMLudDMysmu0NJTH3aWUQMyVxlg4PDMSN1jMS3BP8kUWUQoS6dpKxOJNJYt+y+E
+	 qClJogW3fVIF0LIzGKXRYbkJ6lOKm5nWzrZsiPDzsHX1CRlqHRR288K/SLV4kxJfiRF85
+	 J1zfxnDRLTkl9u4lV+Dv0B7+acsuzldHpUtgWbCcNvRbO/Lt35VsEzYYEUS76XUhBFx9Y
+	 bjoNUqoPnnnKj6LhvVKadDpXs1yjpmj50mWvG1EtQCmymHbeh+R2kAcCJCPxsuZtMcwMH
+	 fkch/egIJiW/nafQNUakqL9yePUVQJwnwFgtQGLx+o7jIBc9ZyXTYst+kvamFGXZ0GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jr9UXHTU;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="J1G91H5/";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=codethink.co.uk;
+	spf=pass smtp.mailfrom=codethink.co.uk;
+	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b="k/aOirkF";
+	arc=none smtp.remote-ip=46.37.160.117
+Received: from imap6.mcr3.codethink.co.uk (imap6.mcr3.codethink.co.uk [46.37.160.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A3A606A32D
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 14:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A3A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ACB9606A32D;
+	Fri, 18 Dec 2026 14:34:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ACB9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codethink.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codethink.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jr9UXHTU;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=J1G91H5/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797604113;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2/Uvo052Ghm9aSbGHv71ODS4h97BdWd2sbt3AMJagH0=;
-	b=Jr9UXHTUTWoK9qc0xK3KwKKAas1EaNGtjVELIDYIzXe5XkMcCjcWyUFiM7cfBb1tm/L1Ff
-	Bh5Fr7zcGpnv9RS8dT9Zogmf8kyDagfvOGlCKHME2nrXHFJVNCxfoBO9Xd/MnZXsxXYQuV
-	JUn+NMiLXNLzZ8ECmtuH0eqPjF93xkU=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-383-MzZDcCGPPkmm0lVdfWD4dw-1; Fri, 18 Dec 2026 14:28:31 +0000
-X-MC-Unique: MzZDcCGPPkmm0lVdfWD4dw-1
-X-Mimecast-MFC-AGG-ID: MzZDcCGPPkmm0lVdfWD4dw_1797604111
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bd82aa052aso18278245e9.3
-        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 06:28:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797604110; x=1798208910; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2/Uvo052Ghm9aSbGHv71ODS4h97BdWd2sbt3AMJagH0=;
-        b=J1G91H5/xn5US6V4FUwjx9Ad0FO+UHixWJ+a5sF/rYRsohc5NCQhgDZu4VoI7DYgGe
-         kGpXr1IP5fVt9p9fF5S/GZKbeT6n6eZ0nxxnkUJtXu7n3KshbB3sWE4DIaDocaz2hjeL
-         u0ztlo4fkBluaC2/iutJVLd44+Dkl35HQq/oJR5U0a2JwCpCYWYPIcRUdliFBWHgCCtR
-         nb4kqLsUUeQSEhKY2T7Yr3IBAO5YzI1Z7rLlPxmQc6RU9Iwa7jw7mbN+A8WeCYBKkXti
-         Px4Zaajj4DJdn+vqe72ikJu4ciE1udPxvTY1NKa12uYkTSLXp0iY3JkWINHJ9F9Js5IM
-         gZjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604110; x=1798208910;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2/Uvo052Ghm9aSbGHv71ODS4h97BdWd2sbt3AMJagH0=;
-        b=t56RM0E1kP72s3xBMLBU1ZLCsW7HGwtKED8HJyq/Oo2Htbo7TYxh6d5va13VrersIN
-         uonZOVi7w5iwxd0ihl8a75ZkLQ/xF34xtREJMjbKYxQghedIHa+qs+9KJtd1biADggpP
-         /ysre/kKXkA6QSLcCiaQosNP6epDkr9qnZXh7CubpVpRQzKoHXcNAI1yWzMbZRiZjj62
-         yC4t/KM7W+pUfVHPeCNeSauBYJxUXifpwSDMUZTPlXVBijxS9D2XEnsFAK2i+o/3ufdM
-         WZ3UKxjzuso0w7R6bYEHjtgUi78XaHmNMhmfIEj4BF2vDJPOPQIxiiFioxEVzKiLJG7g
-         YRpA==
-X-Forwarded-Encrypted: i=1; AL+hErFyPEGWFXvbUw48M15T9mR+QHon+W1mpGbfpDt1AYfRyN6bx3fjhMCBNkGpQNvhoZLIktocBgHEAZM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJrT0vcJE5oFww27CQxBv7VG9LxTDx7WIfsktEME5a9rPP4REC
-	CN53zpHJBLUuLiGM7t2uPBDYUBK9IcErmw+kJXZn4U2EGcuF+pU4PgufUly78kgXHbutfA7EAMb
-	sUe0xACrtAygfdFXQqCMilDlMJl2cVQIo3TdIwjggc3PTZEE3XdtxuBvcI/ZfEg==
-X-Gm-Gg: AZFdTZfsx0oBypul59QWYhoIoFIedidZ8cu41urnsl3PhVTfoMKRrx3Kn/75oFEBfkG
-	OWPm6TETRpZC4mk4XUKSCt/Nru8b7IjwPw56aF97eHMY2IkCNJdeSf8VNv9GHdz26FVXZq46UTU
-	aJ+69Ng89yYQgy3KC7CuElVXnoXfbtTeAenfO9YdqdxkStZQd1RxP16OLecNdcE5KergtCOo8Nr
-	eJD/fPHsgZH4iVFk19r/wZiyAOQriDEQIAsqc+/J3Ybf1kKwRJPEnVjTlVwtmA7Js/NJBft0mkV
-	FEyf+FlurYmyXoeONrGz69wZYkq8+b1Mfx0eTU6P39/birQc/0dw5YJz2gR0FK4ooytdQy54KQE
-	/VOeJKN+JXyM+WYpwBYkcFtLGkY1uNKagqEyfHh3/FNKA+R2AOV/JJ09P5g2m2lbyAVTp3gly+1
-	8Cz0RNG1g6it+2QQ==
-X-Received: by 2002:a05:600c:37c9:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bd9e0de91bmr83616135e9.28.1797604110527;
-        Fri, 18 Dec 2026 06:28:30 -0800 (PST)
-X-Received: by 2002:a05:600c:37c9:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bd9e0de91bmr83615355e9.28.1797604109893;
-        Fri, 18 Dec 2026 06:28:29 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm19249253f8f.43.2026.12.18.06.28.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:28:28 -0800 (PST)
-Date: Fri, 18 Dec 2026 15:28:26 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Matteo Martelli <matteo.martelli@codethink.co.uk>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v8 1/6] sched: Mark RT_GROUP_SCHED broken
-Message-ID: <ayVDCmjSHEyViP3M@jlelli-thinkpadt14gen4.remote.csb>
-References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
- <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de>
- <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
- <bca333612357088af0bbb46c53cbd9af@codethink.co.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=k/aOirkF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=codethink.co.uk; s=imap6-20260915; h=Sender:Content-Transfer-Encoding:
+	MIME-Version:Cc:Subject:From:In-Reply-To:To:References:Message-ID:Date:
+	Reply-To; bh=YQzBDmV2D06GYRSQY63OdUHS6D1TirEJJumD7dBax7k=; b=k/aOirkFJ6bC0OSe
+	4vSaXAFbpHhb2ppGxayaPcFs38+lJZX3X9n3X2/0bwp0YGOycNSFt+oHtNcUFKFse7ordGlql5/9t
+	tjx8u30UzeaSzIZIsYV0yQQh+1qmEAKo0rAyKLcw8w7lkGCYaKWqTAF3o3144h8LIuHzLSik5VWwr
+	mmsC++Rdy1jxfapYWE63Ah9FRVl/oOBx9J87Z8R/Yj9OAXk7cJ2RcCp/5pHCu0MJHuPE7gf/361cd
+	HJOd/fHXrgWfSwZPq+zjA0Rl7XiLpsjO8zy0DH0HMcAOvMqnzQvX0ZTe3bjFtk8VfGsgop9glrFKK
+	CKGnnCJNdP4SLoDOtw==;
+Received: from host-82-48-39-119.retail.telecomitalia.it ([82.48.39.119] helo=localhost)
+	by imap6.mcr3.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
+	id 1xeZ2G-009p6O-TM; Fri, 18 Dec 2026 14:34:16 +0000
+Date: Fri, 18 Dec 2026 15:34:16 +0100
+Message-ID: <93046c4b26c6e344a244d90477b3a330@codethink.co.uk>
+References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de> <20261218-sched_dl-v8-4-f0eef46f2941@linutronix.de>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, rcu@vger.kernel.org, linux-doc@vger.kernel.org
+In-Reply-To: <20261218-sched_dl-v8-4-f0eef46f2941@linutronix.de>
+From: Matteo Martelli <matteo.martelli@codethink.co.uk>
+Subject: Re: [PATCH v8 4/6] Documentation/sched: Update SCHED_DL admission control
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, luca abeni <luca.abeni@santannapisa.it>, Yuri Andriaccio <yurand2000@gmail.com>, Yuri Andriaccio <yuri.andriaccio@santannapisa.it>, "Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal =?iso-8859-1?q?Koutn=FD?= <mkoutny@suse.com>, Qais Yousef <qyousef@layalina.io>, John Ogness <john.ogness@linutronix.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -146,59 +62,57 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <bca333612357088af0bbb46c53cbd9af@codethink.co.uk>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+Sender: matteo.martelli@codethink.co.uk
 
-On 18/12/26 15:20, Matteo Martelli wrote:
+
+On Fri, 18 Dec 2026 11:13:29 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
+> SCHED_DL uses the sysctl sched_rt_{period|runtime}_us to configure its
+> admission control. It is used to verify that it does not allocate more
+> time globally to SCHED_DL tasks than it can theoretically handle.
 > 
-> On Fri, 18 Dec 2026 13:34:45 +0100, Juri Lelli <juri.lelli@redhat.com> wrote:
-> > Hello,
-> > 
-> > On 18/12/26 11:13, Sebastian Andrzej Siewior wrote:
-> > 
-> > ...
-> > 
-> > >  The default values for sched_rt_period_us (1000000 or 1s) and
-> > > -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
-> > > +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
-> > >  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
-> > >  real-time tasks will not lock up the machine but leave a little time to recover
-> > >  it.  By setting runtime to -1 you'd get the old behaviour back.
-> > 
-> > Read on its own, this now says SCHED_OTHER gets nothing and nothing
-> > protects it from run-away RT tasks, which isn't the case. The fair
-> > server is set up per-rq whatever RT_GROUP_SCHED is, so fair tasks still
-> > get their 5% (50ms/1s by default) also with RT_GROUP_SCHED enabled, in
-> > root and child groups alike. So I believe I agree with Matteo's v7
-> > comment. can't we say something like the following?
-> > 
-> >   The default values for sched_rt_period_us (1000000 or 1s) and
-> >   sched_rt_runtime_us (1000000 or 1s) don't throttle RT tasks at the
-> >   group level. Starvation of SCHED_OTHER tasks is prevented by the fair
-> >   server, which reserves 5% of each CPU for them by default, see
-> >   Documentation/scheduler/sched-deadline.rst.
+> This sysctl used to control RT throttling. With the introduction of the
+> DL server this knob controls RT throttling within a RT-cgroup if
+> CONFIG_RT_GROUP_SCHED is enabled. In this case the knob is also stuck
+> and can not be changed. So it can not be used for SCHED_DL control at
+> all. Unless to disable it by writing -1.
 > 
-> +1 on this. It would also make sense with the rest of the sentence: "These
-> defaults were chosen so that a run-away real-time tasks will not lock up the
-> machine but leave a little time to recover it."
+> Update the documented "Default behavior".
 > 
-> Otherwise that should probably be removed.
-
-I'd remove it. It explained the old 950000 default; now the time to
-recover comes from the fair server, not from these defaults.
-
-> While at it, it might be better to clarify this too:
-> "By setting runtime to -1 you'd get the old behaviour back."
+> Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+> ---
+>  Documentation/scheduler/sched-deadline.rst | 15 +++++++++------
+>  1 file changed, 9 insertions(+), 6 deletions(-)
 > 
-> It's not very clear what's the "old" behaviour at this point, maybe it'd just be
-> better to say that -1 disables the throttling behaviour? If that's the case.
+> diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/scheduler/sched-deadline.rst
+> index 68de838db6a7f..4d72a58f1d16b 100644
+> --- a/Documentation/scheduler/sched-deadline.rst
+> +++ b/Documentation/scheduler/sched-deadline.rst
+> @@ -629,13 +629,16 @@ Task interface
+>  Default behavior
+>  ----------------
+>  
+> - The default value for SCHED_DEADLINE bandwidth is to have rt_runtime equal to
+> - 950000. With rt_period equal to 1000000, by default, it means that -deadline
+> - tasks can use at most 95%, multiplied by the number of CPUs that compose the
+> + The default value for SCHED_DEADLINE bandwidth is to have dl_runtime_us equal to
+> + 1000000. With dl_period_us equal to 1000000, by default, it means that -deadline
+> + tasks can use at most 100%, multiplied by the number of CPUs that compose the
+>   root_domain, for each root_domain.
+> - This means that non -deadline tasks will receive at least 5% of the CPU time,
+> - and that -deadline tasks will receive their runtime with a guaranteed
+> - worst-case delay respect to the "deadline" parameter. If "deadline" = "period"
+> + This means that non -deadline tasks would never run (0% CPU time reservation) if
+> + the whole CPU bandwidth is taken by -deadline tasks. However, note that fair
+> + servers are enabled by default and they reserve 5% of the CPU time for
+> + fair-class tasks (see :ref:`fair_server_settings`).
+> + -deadline tasks will receive their runtime with a guaranteed worst-case
+> + delay respect to the "deadline" parameter.  If "deadline" = "period"
+>   and the cpuset mechanism is used to implement partitioned scheduling (see
+>   :ref:`tasks_cpu_affinity`),
+>   then this simple setting of the bandwidth management is able to
 
-It is, plus SCHED_DEADLINE admission control, which shares the knob.
-Something like:
+Thanks for applying my suggestion.
 
-  Setting sched_rt_runtime_us to -1 disables RT group throttling and
-  SCHED_DEADLINE admission control. The fair server is not affected.
-
-Thanks,
-Juri
+Reviewed-by: Matteo Martelli <matteo.martelli@codethink.co.uk>
