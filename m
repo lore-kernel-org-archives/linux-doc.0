@@ -1,76 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797566538;
-	b=A5n8bt71GmtcmpS/VP1DIkLZrUcTHuELMsvlxQ9Dl3lQz/CoMRkLOuy446KXn9X2Ehgm
-	 r4SWW7lFtyG5inaZx+8+2BrzGQayIcL8XnKLFCXlyuxP3a1QdMi4A9Un1o8dw/LhcKIn8
-	 8fpQO1hYiAJIJdufNSJ2iNgI9HoemZEBUb6blktzrUpfDLRcf8oeCH64JRFFJQGO+bbK0
-	 5E9oHqyRzarufW0WmPBN3egVRT75eREQs+akwpgMESdMIKP2HeF4IZyXjJvH5RC0YGdtV
-	 /TcRdSippXkKJC7wI4dd1Kquo4YHF7pVEt7lOCgnMjubvf7+qdZBJclGHHeXlBrkxrA==
+	t=1797566741;
+	b=bQSN3tYxmbXqL98Vc64TMrNSO+oNLx/KwxtIP2chnOYOSDYiaFXmv6IA/w8FBkFOPqTB
+	 F4QItvRGmbio9x1yGayRaBtZbCOYxnDFgeQCqMPAr4z/YInKERJQQSgf3U93yePGJ6cS7
+	 v9OFNgX4gy9T+lEKAcBZjDiiz4xJRHz6Y2V8AM+0CxNy+DPTzT9s4X0g732UbxkfRKZw+
+	 Ay1Lt2tDleNygEkDN6VSQQ04WSypVf/2nrPLmbISPsk+R1yIfEAiRDyuwBtE4NdfDGORA
+	 vlqnA+obg58OtRTQgTZMsO/tj/V2bclkwcAsTfp63vfbtNFamLAscZMu6lZYkaEvKLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797566538;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gU5PLwY8oh6oICc5Oje6GfiH+B+yu8b4mQm0yqew7TM=;
-	b=5sLjeXkaXJMGH18GHcXMWA2Mksy1YED4ap1Gz1dvA/Hhe2Pa36jq1IFdq4yHmsGnlJpp
-	 jsO5EMB0BnAhhVKH3PxGrMpFF0NUISKQt7ot45ugeRAi+3uB2541eoeDue2GYVaxlqdqj
-	 z3qKf1YUc9n69M1JTNTFg07xynS936O3ZFdzl8JIUFQVsd4YTVceYfpxPqycnPeijR8Um
-	 q0zQChO0nBb/QgixGLPIO+R6BIYLzTmq2xZPXzOIX84nmvpftgz1FBUWPimzQPyMo5gmD
-	 xbEyzSFQ2qkNGmDMUvxN2jfoqhrb44he/b18QdJS70Vo9kfDC948GC07BK63I6zRU9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797566741;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N7cuR910ybtadeZb6AsUp1bzFWbbWjUSHnAX1NkAOrA=;
+	b=u7g9RJ47CA8DNMe3oIF4ZugHjDt2ehOrQW8kKtiKkud7lZHMNbZYonQeWHWfP3J9TEwk
+	 ocZmukBj1+qpXSs9suSnpv9S7UeFZAvKtVyIbCC9MYalz0LNj3YYvyTRMqs0O3vPRW2D3
+	 NzsgNNf+xoLCAEC0TCottk3dIF5CeauFo5nGnnoZ3LC5sbeHaG7zdnc7n/V6mzTqCQSV4
+	 yBis1h94mMZEUzvDOFZdrjEQjYxMXrZHH61ULcpBIM2rTXp2Atjjn6GtVstlPZwa1aBXj
+	 xCGRgjJG/APZnTifVgxkr9fKxkyEar8rlWl6VX4b6/sjb3O1/5FbatCMiHPzTtgxBYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M/nuvl51";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5+e33Y4;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 15107606A31D;
-	Fri, 18 Dec 2026 04:02:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F277606A337
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 04:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F277606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/nuvl51
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 11D711F000D9;
-	Fri, 18 Dec 2026 04:02:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797566537;
-	bh=gU5PLwY8oh6oICc5Oje6GfiH+B+yu8b4mQm0yqew7TM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M/nuvl51Li0+yZ6J4Svg/cubEu7xBEkpI3M+nECWvOKlmZ6zXI0P4dsZJrfpk/v8u
-	 BalT0BOiwaPcoy5zoSMIgjMIBXyWc1ttn3x+TOvp9/TEvvlZ88rfB0jAeUHC53B4kH
-	 LKNP21Z0Uid+O65ZOlrZI7YFs2C6VLVf8RNw5iya5x1nZ+B9i6ctHXnJ1q134vEgeB
-	 +XE2cFkb4Q68nC/IKr5yJ+wbFYRlDGYo1btFIPCGR14nxwKJvGAqCuUI3nmn8NjjXI
-	 1SObzyaMejT3mlcC35Q04PlCADha7ePJT8HC76O8rPSFL6E/Ygg1AolWuwA1gzGAij
-	 Oh7ayoE5Xbvsg==
-Date: Fri, 18 Dec 2026 06:02:13 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5+e33Y4
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so690346a91.0
+        for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 20:05:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797566741; x=1798171541; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N7cuR910ybtadeZb6AsUp1bzFWbbWjUSHnAX1NkAOrA=;
+        b=i5+e33Y4XQ+NevLaXLjLvqVJWmYKrdgyDAQfpB7xkkFHQ7CaTTqmBgbgrHY9zM0oij
+         oAbe2G36MztR8sJnRVLQuZ703DdICnMihAbMVD9YxrANNv+fuvuxrtZ7pt0nZxjnF6A/
+         YUb5tWFL8iKUZfBr83XBSBgu1QUulRLCMXmJX8snio0+uaDF4zvd6EzTQLeFJJUw2L7w
+         qmod0v5/mUgRiu1hU4ftYeHFekeon7MGaOcL8HElGKo4H1g6bCVh4ZK3Yd2o3d1z8w1Q
+         N3jisHFeV5Cj/H/MDgNKzWXFDrQ5Nl2JqXXsm9Ba4ZZYfL+1od7BxFbd9gF5PpW0q8P6
+         51Eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797566741; x=1798171541;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N7cuR910ybtadeZb6AsUp1bzFWbbWjUSHnAX1NkAOrA=;
+        b=FWPks0w33sehFG7PzuguFmYPZ1grdwdN+BQu/1syMYwaN3p48ON3AxU9aieCpltbXg
+         Jj6/FTwbAQO5mOQvlnnNBsVFTzcXCGrlCl2GXuT4EUGZpSvcyVfEYm9OYU/wc+6DvpYW
+         pO7x6m8v1VwQSpfr5XXfavjaZZox7sMcsmqaNbUBFTIAwNmu38bixomTryX964k/RbHR
+         YCYCJ6FAwe58zAa/FVzvzQzubF6yinXsD7gkk1+w8SY0S6Kny8KB7acU3dXTOavfVvVV
+         h6tKRb05xtZAx6SPqajJF/f8hfJQ36xuENNrZnrgKx4bOJ8L7/zBW0zqlmQqC3M+pcGW
+         k8LA==
+X-Forwarded-Encrypted: i=1; AL+hErG1DeSBxjmMIm4qSVMfvJyslwe2oYZOLZ8jrpEW/sN0JFLB/TIakX4M0sm8PKwtljUEEVUUqhTAAtg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7bMZv741rJ0nJ8LLkwKvp5PfHiTjczMOpfJiY6k9nEOP9jb6M
+	o4yTyd+L4tB4/z4OSOEPaD1RliEw/h2YqUbhZZlfv6EgkfDbJkn//zSh
+X-Gm-Gg: AZFdTZdUij8rdJZHCSE7u0UDeLTcNp/bYeLE/N3D6UP+2k3FDSbVjpOSsKx8PbyadsH
+	cJPSf5NPDxKKv0mskrixRFye4pZF6byLoOxRCVZzC8F1kEAL+T6XT9uAlZu32JQh6lG9yH9ZDDs
+	bTxs9mvoQykaLHKuuZKfrR+fn2x8lqjQpEvExpkGivI2DVfhckCwJxhwztdh34+4VqEzNIfYzLw
+	ldeF4jPJc8ZulFz0vlxW1cxWnf/BFQ1b0WFBS3oOPyL+f4C1vw+vSgV7sx0h1uMfknKGUdiyntV
+	0OQj2GpLtywKrEe3AXzfLh23sQTO3eBzGrqbItRVZs+HPvTzP8AUnfAU65FUb4YByzLUtoC+HL1
+	jAPs6eDBBWnwpxCteZ4+ZfgDxU7v/xM6QzG97OBF/Ny4fowTP9FE2M0tB5vxEu+zjVEztkofR59
+	SRvQHz9qcBF5r5tGX1VF1mEf8afzAnzhxyzIZT7nkkB3TxowdXcMV+vVhynjN2zlHHYtvDixsGs
+	+4ZeQWBrc6XuyuLhnIVcTx59K45M7obohoPm6hoSIk1BcinQbQPHSVUyAdY8/fLxKhINynGMBv+
+	7eiFfmDEcsMZb3UWbXbdg48QpqwIWhuai9eUhxq4wHAnRKY2Fi1XgGuuuWhrRLjTNYmfk8xpM0U
+	74PzsuBumsLUQZCuaijLCWvCxpwAE8vhD/SIdsi1uTHpP+9AYhFCkTsSMZzBrR4RuVIJ+ga4FeV
+	kXLSgKbnPzht7H+0Wf
+X-Received: by 2002:a17:90b:270d:b0:3b9:4877:abda with SMTP id 98e67ed59e1d1-3b96f59cde0mr3103173a91.5.1797566740545;
+        Thu, 17 Dec 2026 20:05:40 -0800 (PST)
+Received: from suryxks ([60.243.5.195])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm9790685b3a.22.2026.12.17.20.05.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 20:05:40 -0800 (PST)
+From: Surya K S <suryasuresh9876543@gmail.com>
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: Surya K S <suryasuresh9876543@gmail.com>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Alexander Potapenko <glider@google.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <aySwRbKPyFq-i5fp@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <aySFAiD6byH5-1Zs@kernel.org>
- <aySkmM5yK6Jt0HHs@kernel.org>
+	Randy Dunlap <rdunlap@infradead.org>,
+	kasan-dev@googlegroups.com,
+	workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH] docs: kcov: fix typo in kcov.rst
+Date: Fri, 18 Dec 2026 09:34:04 +0530
+Message-ID: <20261218040430.20125-1-suryasuresh9876543@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -80,61 +103,28 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aySkmM5yK6Jt0HHs@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 05:12:28AM +0200, Jarkko Sakkinen wrote:
-> On Fri, Dec 18, 2026 at 02:57:38AM +0200, Jarkko Sakkinen wrote:
-> > On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
-> > > ...
-> > 
-> > Mind the few minor Sashiko issues, I think this is the first version I
-> > can fully stand behind.
-> > 
-> > And it also pushes forward lockdown-hibernate progress.
-> 
-> Sashiko issues were easy to sort out.
-> 
-> I also s/tpm2_sessions_init/tpm2_integrity_init/ as after these changes
-> that fits taxonomically better.
-> 
-> Finally, to help with QA of features like this I brought back a feature
-> to tpm2sh that I removed year ago because the core tpm2-protocol crate
-> was too immature then.
-> 
-> Taking the benefit of tpm2-protocols complex zerocopy pointer types for
-> the on-wire data, the upcoming tpm2sh version can:
-> 
-> 	tpm2sh serve --vtpm <path to persistent storage>
-> 
-> I also made the interface compatible with QEMU's wirings used normally
-> for swtpm. This can be equally used as TPM emulator in kernel testing.
-> 
-> As of now, I would recommend swtpm tho because this is still a new and
-> immature feature.  Not yet available but ought to be soon...
+Fix typo where remote coverage is misspelled as remove coverage
 
-Making a release:
+Signed-off-by: Surya K S <suryasuresh9876543@gmail.com>
+---
+ Documentation/dev-tools/kcov.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-	commit f6cc56a64b0dc5e936cf95550a9112aa3a3cf245 (HEAD -> main, tag: 1.5.2)
-	Author: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-	Date:   Fri Dec 18 05:57:02 2026 +0200
+diff --git a/Documentation/dev-tools/kcov.rst b/Documentation/dev-tools/kcov.rst
+index 1a739290c..58ff228bf 100644
+--- a/Documentation/dev-tools/kcov.rst
++++ b/Documentation/dev-tools/kcov.rst
+@@ -9,7 +9,7 @@ thus KCOV can capture precise coverage of a single system call.
+ Note that KCOV does not aim to collect as much coverage as possible. It aims
+ to collect more or less stable coverage that is a function of syscall inputs.
+ To achieve this goal, it does not collect coverage in soft/hard interrupts
+-(unless remove coverage collection is enabled, see below) and from some
++(unless remote coverage collection is enabled, see below) and from some
+ inherently non-deterministic parts of the kernel (e.g. scheduler, locking).
+ 
+ Besides collecting code coverage, KCOV can also collect comparison operands.
+-- 
+2.53.0
 
-	    Bump the version to 1.5.2
-	    
-	    Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-
-	commit df6f7238f24ab2ee9a8f04c09ff4f9196c00f3c1 (origin/main, origin/HEAD)
-	Author: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-	Date:   Fri Dec 18 05:54:28 2026 +0200
-
-	    tpm2sh: Serve a persistent TPM emulator to QEMU on Linux
-	    
-	    The in-process emulator loses its hierarchy keys at exit and has no
-	    external transport. Add a QEMU control socket and command channel for
-	    one guest. Require an explicit --vtpm directory, lock it before binding
-	    and atomically persist hierarchy keys and persistent objects there.
-	    
-	    Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-
-Br, Jarkko
