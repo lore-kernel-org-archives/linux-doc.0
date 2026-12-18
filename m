@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615437;
-	b=wgUH3WmndYsVMeAHJ5hhk9p/Guxd1u9LxxbYHiFz4+mGT1yER+7kZ0yBfRZlSm9RajQz
-	 67VzfThjhfgcRdABokL3Vb0P8XKiqlg3XjWSCloCWjoMgQYBNA0313t5/SXZS9ZWyI63d
-	 R21kkGyvrnobA3ksM+svEC4ekcjIYGuYgREEVmEeQfldUOQGGbYXWwb2Vb4oXKndoIVHO
-	 uPskFGVR1bPZWA3hVgj/KozkYmsty1bgBydH6hAtl+xYkFsFeuD5/pYRz4TobJOrzEHmG
-	 XN74SXO4owwRqFUOKHeW4V684TGCnt3H7KZ4a1Sqtwts9IInLvQjyHxnQyAqZvSlZZQ==
+	t=1797615815;
+	b=VnwJn6fx5rTa8uLrO0HK3kwNTadyOmtQVYIzi8Y5rHsoTraTLDlaFIV8NAwqY5D/5r/F
+	 TIcLt5KdS0n3AZejWXap3A3MIb0L+CZBsH9YZDN2AOvwCGgbr0SceLcfmHJy0TVoEoQBh
+	 H4IIkFYt9fENxa5+U6tbMVYGHAMhiak67HpGVYCubWuBjEdfDuuogwih+0olCZ+93LpoK
+	 ZpFi0rN4Au4QcrCFlRo4nkGTnPXQhsIo2K0ZY9+FM/heiDYhUzHNgUpTi19yAhC9JqjOf
+	 lC4RmGVFkEPhXErsKI5VBfxAh288eKjrEdkYgk/1KuTTZ2SwUL7OHPnmHlhTygHCGiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615437;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
-	b=CbeBN89BeB3iMeihjmu3ItXVqWAT/Rqxd7RYxwWfRQ+aJBEa8aizzd4SEvWqlXHVCbsc
-	 exjJfAhjhZx9CzV8SGlheWXYXksmkG684xt84UT7V5w/uZQZIC1cexrHwrD65OQz3j5g6
-	 k+x+FcTmsyFoqsGQxL2hUEXIPxg0CW/69gOSajhboK4uBY7NYnfo8r3dXcktDxnKEz1Od
-	 d1K8mpxcLbFdDZkmqxkWhvuByePfwxDrU3eWRW0eQ6KcIsO4ZpKsc54VT9XZEk7481kMh
-	 vGWS5dVVAdngO3s1TsX0l6r/kRq0DDYh5/wHYqivkHVWTIbQiA1B8kvtEHPoSuFQtSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615815;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=59nGjqMYCX7EQCUF/Fh/sLOuKhhRS1lzDIcEYmj74Vs=;
+	b=lpB+t7G0KYSeOsOSJPQY6Spta0LxKy6BtApr93hwS/GbHpWcmhL1wAe6wpNniBVv5LnO
+	 N3gNOfMA387cbl5Vobxu2L1KMoCgZ2vAJGg9PmMwwv+cACo1wsXhtfqTMxOtcuxlzuZUF
+	 eIROsUIfeShy85HrmjRDHlkWY8MlcXyUDDLGj3fYMiZjIDvClATCpKBrqL2Zk8MpABu2g
+	 wM/w5rGF1EdH/QJuMN5c3j6Zq/olmvvD0O50154PfOsM2oRR1xkRBMvrmR4vDztstEhuS
+	 gleuPvVZQDHS9OdD3KZpoOyvql2RJKgdgvFaHbLXiSwtnsztZvviTpTfLgo2GaU2KrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dkJz5Zmj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IKQqdKgW;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMuXY0dZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EF0606A32D;
-	Fri, 18 Dec 2026 17:37:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2EF0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BBB606A32D;
+	Fri, 18 Dec 2026 17:43:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dkJz5Zmj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IKQqdKgW
-Date: Fri, 18 Dec 2026 18:37:12 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797615434;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
-	b=dkJz5Zmj3FR2iyYdTp2KeMCsthFC4yPzMeXprjzoutEyEDFREKR6Riz7l7lblytPke1quO
-	Wul6EMYQhgg+3tA/aFMRm9SgFCn9XHj4NtxhczzluavOheQotu+X3uWo3iz13KjBPmcZA8
-	QO86AMNABN4/+aiOvMHoKVCxsVEJtU2zkL3BsbZ0RCp2gSNsDIsB8DS8E06yo2wj+RxUPc
-	U/ZJ5lUV9V272vf8I5OEQ+64Stbt4vkju84/dB7sAxFJ0HbvlX69RgZ5YhuHJrbDozduIQ
-	XZzFQJH55/lVeU023RJejZBIgHS44TUaN32+KjT6+1eCHkz0g07n8dwMns7TcQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797615434;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
-	b=IKQqdKgWF2HZogA4SocyL7cOK4Tt6sKUELS7GZqDup2BTvVj2yz5iWIaVo+iks9EzQT6K9
-	CR5xDJs1WNA4DRBw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Cc: Joel Fernandes <jfern@kernel.org>, rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 0/6] rcutorture: Rewrite RCU priority-boost test
- around a CPU-hungry reader
-Message-ID: <20261218173712.AF4UEOSI@linutronix.de>
-References: <20261121153552.68941-1-jfern@kernel.org>
- <20261218084437.ij0WQwgA@linutronix.de>
- <0d267010-4824-4a98-8e45-4c77d7a215c7@paulmck-laptop>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMuXY0dZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2DA1F000D9;
+	Fri, 18 Dec 2026 17:43:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797615815;
+	bh=59nGjqMYCX7EQCUF/Fh/sLOuKhhRS1lzDIcEYmj74Vs=;
+	h=Date:From:To:Cc:Subject;
+	b=DMuXY0dZF5KNXxyoPiywKjB7BdsGaCgMd5k+CUeGpPDzxjXY2nyFzw7Q+ZpQDZmBB
+	 i/ef6CucBZdVXmpr/ol3/JZVL3vShXPM4TjkbwOwLGBbGSXYsnPD9njaAnv9VyKG3c
+	 rC2b/N3r1KA/Y+xPwimP7VyRVdrM3D4j0N6AreBmeclA1M02DQidnVOM3PrWI1IRxd
+	 Wcmw7VlPW/TJpTa3vAThOLHH8tF6rRnPliHUKUccgcAxgMfMFKdJogsUDCCA5/VVFx
+	 hnHEM+WN3H4WlPS8LB7SogVzlts9auiEvN+b+ES8MqhgFR2b93nVLeE4OLc4btGS44
+	 N5iIKYgWaAAsg==
+Date: Fri, 18 Dec 2026 09:43:35 -0800
+From: Kees Cook <kees@kernel.org>
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, Will Deacon <will@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org
+Subject: [PATCH] seccomp: Document that the filters run again after a tracer
+Message-ID: <20261217103053.2607438-1-kees@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,17 +59,48 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <0d267010-4824-4a98-8e45-4c77d7a215c7@paulmck-laptop>
 
-On 2026-12-18 09:24:55 [-0800], Paul E. McKenney wrote:
-> It is part of Joel's recent RCU pull request to Linus, so it should show
-> up during the upcoming merge window.
+The documentation says that the seccomp check isn't run again after
+a tracer is notified, and that ptracers can use this to escape from a
+sandbox. That was true until v4.8. Since commit ce6526e8afa4b ("seccomp:
+recheck the syscall after RET_TRACE"), the filters run again, on the
+system call that the tracer leaves.
 
-Great. I was waiting for an "applied" email but in that case everything
-works out.
+Describe that, and what remains of the warning: if the filters return
+SECCOMP_RET_TRACE again, the system call is allowed, so a process that
+can trace another one can let such calls through.
 
-> 							Thanx, Paul
+Written with an LLM's help.
 
-Sebastian
+Fixes: ce6526e8afa4b ("seccomp: recheck the syscall after RET_TRACE")
+Signed-off-by: Kees Cook <kees@kernel.org>
+---
+ Documentation/userspace-api/seccomp_filter.rst | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/userspace-api/seccomp_filter.rst b/Documentation/userspace-api/seccomp_filter.rst
+index 0a00336d773af..89b419531580e 100644
+--- a/Documentation/userspace-api/seccomp_filter.rst
++++ b/Documentation/userspace-api/seccomp_filter.rst
+@@ -146,10 +146,13 @@ In precedence order, they are:
+ 	appear to return the value that the tracer puts in the return value
+ 	register.
+ 
+-	The seccomp check will not be run again after the tracer is
+-	notified.  (This means that seccomp-based sandboxes MUST NOT
+-	allow use of ptrace, even of other sandboxed processes, without
+-	extreme care; ptracers can use this mechanism to escape.)
++	Unless the tracer skips the system call, the filters are run again
++	after the tracer is notified, on the system call as the tracer left
++	it.  Their result is acted on as usual, except that
++	``SECCOMP_RET_TRACE`` then allows the system call, without notifying
++	the tracer again.  (This means that seccomp-based sandboxes that
++	allow use of ptrace, even if only of other sandboxed processes,
++	should not rely on ``SECCOMP_RET_TRACE`` to block a system call.)
+ 
+ ``SECCOMP_RET_LOG``:
+ 	Results in the system call being executed after it is logged. This
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
