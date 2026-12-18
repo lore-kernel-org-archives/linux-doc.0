@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598015;
-	b=aMG3bft8SYIr8CSDsz++Ey60apYHe3MWqlXKseI0re/bW1mX6Bn+guQnWtRUxIicCr8S
-	 NIe/SxYWO2x3aiJLPGsfj3LhKJW/ZDtKVmdJEH7NKUVHw9te3yD5EJTnTHKcV/KblVZ2U
-	 0QHmj1q83S0hApfQdaExnejM9Cc0x2cf+5rIivO7gT6787yuCYcvss5FN+d49N3r4Upd6
-	 lQ0WobFnhnMFppMLrZmLdhLbhuMK4FNUe9My4xnX3ooTtkpSm32Z2tWavJDOkkli9tS8L
-	 nRBFhCO7xMrgnCTtDr6Rpb4rwAfJTTuJzMe1oEee/yXGV6Yh9OOvPZnotqD129wg+tQ==
+	t=1797598018;
+	b=zPJz0YLL0x5o4ZQmZ7+oIoTBDyAaTKbTRO9Vp84EKj47wRTQ78G82K+4QvgsmD7GbNqo
+	 AN0/6/VIIgN2N0TjOO8YNx1wBZWQ367/o+7R8PGlB4B8QW2DXwncdGa4i5gE9lcUzt/Ur
+	 O6gbWuEe8vuuYBhR5vAu3kLbrahtqxhbR6+XsnxIfOrA0GDxT2f1sp5UHDiPk5geJ5//A
+	 zXittMO7vheGrs7dQX2C24VyNF+cdd35LTbbxtgkLstjwpFZHxXYOTBDxc+XvxqXRqxnJ
+	 veTUFms6p9i3IoGRDvIZTpd/Wj4zsJSpn/DvqMlYpWm9zhHQTLTnizu52uirtSeaiVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598018;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=o0ssNkfr84WBm0wfhxTsqCEix2ssJf1ORCZ/v89fIN0=;
-	b=Yg7FvHvVqfN73hHdqdYuJ86Bsy8nPcRYs3ANh42otg1EgVBBot73CXhtYbcshi77ilrr
-	 7Hl0IxgTZ6t5TbSF3BMtyAwac6XiIYKjJ7N92Pazoo49Og+UcshSE71BoOkAZ+WqULBlr
-	 ZHYjaA4LbTjH0i+njIprz0OzcDk709YDFGHZC0fmEUSl/k1nR1aWkFbtzdQlLaxXYva2h
-	 A/Ob8V62k63uCmsHbyx50oVk6XI6qjlkBWvF5R2BWPzX1ZaagkJjARkVgizFka9vE0fTh
-	 2srGFdlupVmIqtd50J8uNf2gA7p5z9yP6ohov+dsHcAhKbMaFhv6OpjcmBOICZKq2rg==
+	bh=FIWLnE/PB50lrrNkTHPz7VqRKUxMIIZiLU0fzJlUs00=;
+	b=WZtq4AjYlbjjjtpPgpeSqBJ5CHHv7wkEKEqy8U/WHKhx4/cImW2DzCD7xZI1Q8PRXT2s
+	 YLuFdo6F4zj05uaVkbJ30l2hPVuB1sAr9aghO8pbi3mwZoxf66Z8p7tg9Yn5nsQ4+jDFU
+	 mOHMe3OnFxAafh+gcB20y8LOUD/MqpoAjiIOT75wotqywBGKHd8Fqc9Z4bEd8QZVLgtse
+	 kENh0JJ4rPQmTBbYa2XxQj6mJ8EA4ZFyL7vonQkuGCIlHFnNcYBc8N/sbaPoylTypIJrF
+	 XsUQ2WeKwajiZ6W8xA6XodEiHrI4abABkxtzMGTWvZUDjwP+GoxYvy6chI4SCmXfLzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTXPGId2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+roLr6+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FBC606A693;
-	Fri, 18 Dec 2026 12:46:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E29E0606A69A;
+	Fri, 18 Dec 2026 12:46:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTXPGId2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B1AB1F000DB;
-	Fri, 18 Dec 2026 12:46:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+roLr6+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFAD11F000DA;
+	Fri, 18 Dec 2026 12:46:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598015;
-	bh=o0ssNkfr84WBm0wfhxTsqCEix2ssJf1ORCZ/v89fIN0=;
+	s=k20260515; t=1797598017;
+	bh=FIWLnE/PB50lrrNkTHPz7VqRKUxMIIZiLU0fzJlUs00=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CTXPGId2VMTNLezgLqnY+qZN4/jHwcqW9PwJ7FTsIjy4SNeQTuIssFzv3Yzh9jAH+
-	 Zy9PjexTtxZZaKDb0n9K+Ysfkk/SHeDcqrSb8RZLLAXZ11v1wuPZ29ABHvW29Wn7cJ
-	 3yPPHf4pCbK6LarshbYgcg/ZNBFVgbYIVZfRcD1fQ/tTONgp21OG7TeD9QkuAgz9NG
-	 3e7zCBhOiuTn9VDuSaHINhYPUwnOySaKKCpF8j6jSOGt/pZBn44O9OZVTg6JMxjO0g
-	 oi53Z5+BnVanO9367bv6cKj2mae3etJ6E56ESW7BJEdyk0kcouOKlXGdzf9xM1V0BV
-	 LAPdCfjseLpfQ==
+	b=T+roLr6+Fl0FkvtZCE/FtLyIFK5FLQ0V6MjVaTFepzns2+xRsn6TAYnQ0GFPkLrGT
+	 rScIZFYezWkVh5Jjt/hakAAWDEqevEgXMtBTM5Q0thUua7Sw4GJlvpr9X/aSIu0rsO
+	 JdRdnB3DAQw0D6cxAZhIwtxSSPbIehu3IFWinMEyU9omvtoAF9rA4LQKU5hOI8ntZn
+	 tuebufYZOqZSFeTzbiZVBis4E7aLr8V882lpsUpJOHnE+lMFgDH1IC/PXo9hXv+DrV
+	 4IKJaq3+8y74JRCNQUPCfEp9lkpHR4YuFQcoOHiQD8+ZHOaVVmQMZzcauIj0ArP1AS
+	 wZt/Z5TfwEdXw==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Fri, 18 Dec 2026 07:46:26 -0500
-Subject: [PATCH v3 17/26] NFS: give a held delegation back when REMOVE or
- RENAME gets NFS4ERR_DELAY
+Date: Fri, 18 Dec 2026 07:46:28 -0500
+Subject: [PATCH v3 19/26] NFS: discard the data of a file that rename()
+ replaces
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nfs-write-congestion-v3-17-1da701b0b38a@kernel.org>
+Message-Id: <20261218-nfs-write-congestion-v3-19-1da701b0b38a@kernel.org>
 References: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
 In-Reply-To: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
 To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
@@ -67,79 +67,152 @@ Cc: Tim Menninger <tmenninger@everpuredata.com>,
  Sagi Grimberg <sagi@grimberg.me>, Jeff Layton <jlayton@kernel.org>, 
  linux-nfs@vger.kernel.org, linux-doc@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2402; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=erPcLV0vVCizGhi54HI/t6zZlf9kIgkZ25NKh96YFYg=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSsn8pOZzsZKI4OVa9IKXr4Lu8A808mFmndU8
- /NFHoNih4qJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrJwAKCRAADmhBGVaC
- FevREACRCik52OvRCNKPkT1Cp8Pq345w4jDzZ86BcrVszLKYv2LO03UbXyOj/DkJnoDyimWmVhr
- Z/po4wNpF4Q+IC85Zhb10TYJial3JiDvJahMZs+z4oWV8FTIE3L74aNLbXRpM6TlHOockmV1g02
- tev1uCQCi6N+IJHobQKuYpnyofU0n1gi7OW0kwQkCDHsLBcxL4aFw4M2UR251TsSrv6VOD72JXw
- 4b4TOf/0Kl8bSMm5NYOqTeaYKsuVreeHvEoXpCrqtJBCBjHE6TcldTRm1WjJIZFiUwYIddYUiLu
- 0MSXU7BK8TozwNjB0oY7Pjnwlx6s+6WOwyKRfVh3y6T4o2NWDZ/sAdI0wDv5bHau8ITulLYOHTy
- s93juQY8SLZQp4Ea77juYVXOPpUUStn0n6/mIlC0wj8QZ7nZbXuHWTuPeBwLR3HD5PQpx0HK/5N
- lD2AwUEEC9E9cMPa0LLcTu4m0mIUhwk3Ey+c4FXAOwm6WPcV/4RKaSrhZHAwOUNyccj9L1Mk01G
- oo2qiq8UOQEX5XNnUO9Cg9uAirG7Ppj/+cHKc6zb88b0814WPYSGXoDj32yiT17gevG0x8LfUfE
- yqv60ai4taJKqglePMOF3BTLaDBKh5ITs6OdRGNsvsnQ624GcUtowjYuV6nktP/biR3Ni+1TVfH
- /Kj7xQtJ1EzPDLg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5166; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=kFmlvE0QkU3qC2BiZGWNURfhOHs9IqjANEpEXcKLIjI=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJSsoV7xHTCGZwxGamXax9LQ8YCINga27IZWey
+ DFnpFu5BCOJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUrKAAKCRAADmhBGVaC
+ Fds9EACu3xGoGhVfBLzoJCYexsF7dgfLjrIxr/UQPOQI21f/oflTkIWfTsCTPMy2a1aSF+jSxoR
+ clqLuB5H9MGculBP+W/g/kwNELpU7dFjb+Vf65AqdunSvH4kAmrNRCTA0ku4/a8cdyUEJ+n5nvb
+ kM9Ha0VUft1BJaS5gkEnCjRcIOrlpTmFl0NTfXkcc0Udi2AmxXvXRmUnsD8zeCgCnRNs/+66cHA
+ uxvmBQrWto/UFNT0RbwzgAZ29Z0h7+CUNgR1YYQvOgh0mmyWBArVqNylRpJwww39K0uqJ0/HHlj
+ GMcWjZ+TIySDYNDROMGC/HEi+1xC0JqWj+y1QQkUBLCqUl3PV+3POX7EimixmyJc/RPHOGctoRI
+ 8rzoUCSLLtny0LNbHWeG2UNNTh3GJetbBwwETZ+fJhOLdkEQlElV6iDVAZkUy8fl6sT0hPgRBl9
+ 9KIcrvPpDdew4MwxkqtA4QwxlthRJQGsZkA92fYvKROrlbzwN5yDJ8bX4ZwDMFn6lJvsDIJ2OpS
+ SC3eLf+Q1nF3DV1hO5HXRvD9I/Wz03oVRRJNQG4K3mrxVueaaJLJ941tsVeccxW1+YPOdmypxbj
+ 1+zcYv5Nvl2wPlRZqqnwlNK3i0nA3sgg3F9aXzuPidXm1PMECmFIuRp7TcG4MEZEMMmW24uMZC3
+ du/J6rBSdC8FrFA==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-knfsd hasn't recalled a delegation from the client whose own operation
-conflicts with it since v5.8, but older servers, and maybe others, do.
-Such a server answers a REMOVE, or a RENAME over the file, with
-NFS4ERR_DELAY until the delegation comes back. If the client holds that
-delegation over the operation, with nfs4_inode_hold_delegation(), the
-retries never succeed.
+rename() over an existing file has the same problem as unlink(): if the
+target's WRITE or COMMIT requests are still queued or in flight after
+the last close(), their open contexts hold references to the target's
+dentry, and nfs_rename() silly-renames the target before the RENAME.
 
-So when a REMOVE or RENAME gets NFS4ERR_DELAY, end any hold on the
-delegation of the file being removed with
-nfs4_inode_return_held_delegation(), without discarding the cached
-writes, before retrying. That hands the return to the state manager and
-doesn't wait, so the RENAME's completion, which runs in rpc callback
-context, can call it too. When the operation completes, the caller's
-nfs4_inode_return_held_delegation() finds the hold already over and
-does nothing.
+Handle it the same way. If the target is busy only because of open
+contexts that no file holds, and the RENAME drops the target's last
+link, hold the target's write delegation over the RENAME instead of
+silly-renaming the target. Once the RENAME is done, end the hold, and
+discard the target's cached writes if the RENAME succeeded. If the
+delegation can't be held, the target is silly-renamed as before.
 
-If no hold is in place, this does nothing.
+The comments on the helpers now cover RENAME as well.
 
-Reviewed-by: Tim Menninger <tmenninger@everpuredata.com>
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- fs/nfs/nfs4proc.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ fs/nfs/dir.c | 47 ++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 32 insertions(+), 15 deletions(-)
 
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index ffd9cc370844..ae63b47a88c2 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -4986,6 +4986,12 @@ static int nfs4_proc_remove(struct inode *dir, struct dentry *dentry)
- 	do {
- 		err = _nfs4_proc_remove(dir, &dentry->d_name, NF4REG);
- 		trace_nfs4_remove(dir, &dentry->d_name, err);
-+		/*
-+		 * The server may be waiting for a delegation that the caller
-+		 * holds over this REMOVE: give it back, and don't discard.
-+		 */
-+		if (err == -NFS4ERR_DELAY && inode)
-+			nfs4_inode_return_held_delegation(inode, false);
- 		err = nfs4_handle_exception(NFS_SERVER(dir), err,
- 				&exception);
- 	} while (exception.retry);
-@@ -5097,6 +5103,14 @@ static int nfs4_proc_rename_done(struct rpc_task *task, struct inode *old_dir,
+diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
+index 51845b058082..b4e3661b9081 100644
+--- a/fs/nfs/dir.c
++++ b/fs/nfs/dir.c
+@@ -2586,15 +2586,15 @@ static int nfs_safe_remove(struct dentry *dentry)
+  * close() under a write delegation may return before writeback is done, so
+  * after the last close() the file's WRITE and COMMIT requests may still be
+  * queued or in flight. Each request pins an open context, which holds a
+- * reference to the dentry, so the dentry looks busy to unlink(), which would
+- * then silly-rename it.
++ * reference to the dentry, so the dentry looks busy to unlink() and rename(),
++ * which would then silly-rename it.
+  *
+  * If removing this name drops the file's last link and no file is open on
+  * it, nothing can read that data again, so it can be discarded instead, as
+  * a local filesystem does. A write delegation makes the cached i_nlink
+  * reliable, since another client can't add or remove a link without
+- * recalling it, and the caller keeps the delegation until the REMOVE is done
+- * (see nfs_hold_for_discard()).
++ * recalling it, and the caller keeps the delegation until the REMOVE or
++ * RENAME is done (see nfs_hold_for_discard()).
+  *
+  * Return: true if every reference to @dentry beyond @base comes from an open
+  * context that no file holds. A reference from anyone else, such as an open()
+@@ -2636,10 +2636,10 @@ static bool nfs_can_discard_unlinked(struct dentry *dentry, unsigned int base)
  
- 	if (!nfs4_sequence_done(task, &res->seq_res))
- 		return 0;
-+	/*
-+	 * The server may be waiting for a delegation on the target that the
-+	 * caller holds over this RENAME: give it back, and don't discard.
-+	 */
-+	if (task->tk_status == -NFS4ERR_DELAY &&
-+	    d_really_is_positive(data->new_dentry))
-+		nfs4_inode_return_held_delegation(d_inode(data->new_dentry),
-+						  false);
- 	if (nfs4_async_handle_error(task, res->server, NULL, &data->timeout) == -EAGAIN)
- 		return 0;
+ /*
+  * Hold the write delegation of a file that nfs_can_discard_unlinked()
+- * approved until its REMOVE is done. Returning it first would let
++ * approved until its REMOVE or RENAME is done. Returning it first would let
+  * another client link the file before the last name goes, and the file
+  * would live on without the discarded data. Holding it also keeps the
+- * REMOVE from returning it with a flush.
++ * REMOVE or RENAME from returning it with a flush.
+  *
+  * Return false if the delegation can't be held, and the caller must
+  * silly-rename instead.
+@@ -2878,7 +2878,10 @@ int nfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	unsigned long new_gencount = 0;
+ 	struct dentry *dentry = NULL;
+ 	struct rpc_task *task;
++	struct inode *held_inode = NULL;
+ 	bool must_unblock = false;
++	bool discard = false;
++	bool busy;
+ 	int error = -EBUSY;
  
+ 	if (flags)
+@@ -2907,10 +2910,26 @@ int nfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 			goto out;
+ 
+ 		spin_lock(&new_dentry->d_lock);
+-		if (d_count(new_dentry) > 2) {
+-			int err;
+-
++		busy = d_count(new_dentry) > 2;
++		if (busy)
++			discard = nfs_can_discard_unlinked(new_dentry, 2);
++		if (!busy || discard) {
++			block_revalidate(new_dentry);
++			spin_unlock(&new_dentry->d_lock);
++			if (discard && !nfs_hold_for_discard(new_inode)) {
++				unblock_revalidate(new_dentry);
++				discard = false;
++			} else {
++				must_unblock = true;
++				new_gencount = NFS_I(new_inode)->attr_gencount;
++				held_inode = discard ? new_inode : NULL;
++			}
++		} else {
+ 			spin_unlock(&new_dentry->d_lock);
++		}
++
++		if (busy && !discard) {
++			int err;
+ 
+ 			/* copy the target dentry's name */
+ 			dentry = d_alloc(new_dentry->d_parent,
+@@ -2925,13 +2944,7 @@ int nfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 
+ 			new_dentry = dentry;
+ 			new_inode = NULL;
+-		} else {
+-			block_revalidate(new_dentry);
+-			must_unblock = true;
+-			new_gencount = NFS_I(new_inode)->attr_gencount;
+-			spin_unlock(&new_dentry->d_lock);
+ 		}
+-
+ 	}
+ 
+ 	if (S_ISREG(old_inode->i_mode) &&
+@@ -2942,6 +2955,8 @@ int nfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	if (IS_ERR(task)) {
+ 		if (must_unblock)
+ 			unblock_revalidate(new_dentry);
++		if (held_inode)
++			nfs_return_held(held_inode, false);
+ 		error = PTR_ERR(task);
+ 		goto out;
+ 	}
+@@ -2954,6 +2969,8 @@ int nfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	} else
+ 		error = task->tk_status;
+ 	rpc_put_task(task);
++	if (held_inode)
++		nfs_return_held(held_inode, error == 0);
+ 	/* Ensure the inode attributes are revalidated */
+ 	if (error == 0) {
+ 		spin_lock(&old_inode->i_lock);
 
 -- 
 2.56.1
