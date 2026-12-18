@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797617471;
-	b=gtme34zP1uHEwziasuTZkZc77zFEqo5Tb75Lzs6pjeiYrR68cIqTk2Oc9FijEkcd70qa
-	 F4OhjmtAv90wyH6MABQMmW65LR6XRJbzZNpKWNDJgebx2nieg++1Oe2siyzhAs0ih48Yr
-	 mKYZyleVHSrU2BRJ3wizwvMeemiP+6bHWXzj4aXnpriLhpwXtfOpQCtAInQ6YjoUFr/f1
-	 jK5YuVMj7GAkwJmr1mIqG6Y9iI0NjBJ6U2nlr9RmftaM5sdZ5moWlOlrEjKX2dgVyvmyU
-	 DC8wYud/gkzu4Za1b8q8TqMxzkB/NOS+7/uU678tsFRStXO7/8VtunXrTjccVGvAxrg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617471;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-	b=1S0LXKAsctUxxMWPspKdnofH2tG2NXiLAicnrQl6tVmEA8MoP5WkUwuNr+n+2EbKhBZU
-	 /AlJuTp0bbq2ML57piB+FCBnXSzTuXmgcCc+Rrrwph2q8acBjH4zNSKU4kVFmYYMpTcr8
-	 8cGeUCckwB4loO7I778NGoL4oPrPhXyznf4fMCNyO2MieIyzWyvNYIZPTyKgIyW/k91QH
-	 l2WvA624dNEXIBGMfmSz31VsMOsw4RquWGLahASqb7P32LyIT7Xf3LolaMFzR14LKa2Vx
-	 v6u4R0j+9KrBL2T/7bpc5pePofEXdgLW+JwoTWRjAF5/gO1d6YWsKDKFxsW1+GNGNGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=a54mOCL4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797617606;
+	b=TNNsPW2iqLGJCaKMX4PY3K4REP1yAhHJ8FTdPyruPSd8Jy7a6ZTDV/p56laWEnRQvzPO
+	 yncRakc8dYFhEE5/VkXrF9CJgptv0nPmbJy3XFul0FUTzl8kN9kdW2MPLrcCAqwfIx8qm
+	 UrfiQ7qQX+re5VMYGL+pJ7UFO/0KH1ThBMrkYrE5V4vEQyGU1A8Vj604oZfW6K6JNX8uk
+	 EqHsY80jQaNfpIlrSyWz2KTBfXr+x3usRKoNUwkk9Z4jHoIvqXvQM0QUEiil8C8ewa/E/
+	 xXMA6mghZ9OARibqsrjebcGsKrEyAAbvjYz/CskUgTEEbc5prYGqkDipwLsB9cOQkyA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617606;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:X-Change-ID:
+	 Content-Transfer-Encoding;
+	bh=hgFfNSEvJzO8LnL4guAxyPwj/OCSsaxy35Usv00P9hI=;
+	b=xtANwxTrPpDThQqqwG3NEsPtBI+hADpeh+VvSKG4+PX6GJekqP+FEGLlm6CtF2LXDmtS
+	 Umk+v2nSlcrElcmdiBaiDI4S/th1ta2ZhsXCXoDxW/1VIGfOX4nOlBiIrGps9WaoSbbhs
+	 GB2FIdymv2NRu+5S0tRyzhct/KnTVoEzJhu/VYr6ABnEk2dAr+QYTc44FOhWL7wXLdQPQ
+	 5NTKsUvIyZcRJMnj8t4LX8rAvVG3YLlbcsmfwCP7lCLfyhyYM2fy0VDLP2KaFjZHSKhUc
+	 S2BxcBmfWEQAh/ckJBMVbT/Os1V8Nl/Ns7vcOTKg3zXDY4tf5L0W7wYtB9x0T48kh3w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SOETvXMU;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=x2ymXTzv;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1554606A333
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 18:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1554606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98999606A32D;
+	Fri, 18 Dec 2026 18:13:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98999606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=a54mOCL4
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3959a7dd4so1291990e87.2
-        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 10:11:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797617464; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IwwFCJ/RWyPpMNGksBHvaN2pdW+H0Un5vSeblEcmB1RY33lpzmVicjGFe2y/Hnko6p
-         LREuE9yyA8p6D0H9OCzfn5Oh7yclYJqhWYZ7gankU3PMhDMjeq3twLCcMxFa5+EG0Kqr
-         XZCelwqQe0dVdIUAPmV6O9tqzA/JIS0gMpW3dBC4leDG68lgw8cneTInbNdJEqoSluYv
-         mx0YfsQIX8SVvVpNqmrlynkGNjWM6NlFsolS/6Ryb/EV/aZh6CcLlR2HnkxUF2+oTyOr
-         Ezz/KmzBiTd/sR579Aj2AKYqvx82ZmMA86LUxRthieChB7UCFh/9DapWSpzfNXiZQeB7
-         Sovw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-        fh=4ELqDKhFRP4ooAfiPZAxjPp18zMMR2YTyF/s9s8ZICM=;
-        b=CBBfylwUd1zGN4ahrjuOsbS3phTeCh9Y50/S63feVAU7z1pfVXa6T+XUkAyuDSukiV
-         c278eKff+LbJwXK0smo4Mannq9pQ0Rt0C3heqAdXYmOylLSRqLzXqLOKrdkD61PGj2c6
-         pGpUMCHPmzOYbWhJ9rc09Ul3wOTNwVCYolFuAVQ6+JQkLhBX6hTqCxi/7jqzNw7ikZuA
-         rxts2/cgBNQxqIWNLqwQ6Z0sRivwQEXcLtqL2aVugdABoc+o+0ql+1j/21ejHjMYzqwa
-         Lh3O4RoPbthXqRdCnsJwjlgYmIisS3ecviiTOvM4cKIbmCneSPQoeVKZE5P2UzJ5/IHQ
-         YtWg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797617464; x=1798222264; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-        b=a54mOCL40CMb7juMpuxsH0jbf+p7rnuE0D/bqJIfo/WfCHmAoH9SHyqopPaTtJVfrJ
-         /MoVS+R25O4ZKX0tRF01Q84Xd5Lr486mQB260MOjsybZ/k2SBAyAc2DoOzyFxLSaVdTw
-         QWYFpSMF/K9tAJOIp+GvYoI5P2TZmmrqAmRsCnUPyg7BGwFyVQOH3+tjMBvNoeed0eg8
-         +kyj1vrt7wZuaPw6yRTH6kR9lM9C+j+Jqdk9Hsdpactloi8ZxtNRsLUl4QphgoSUzgJK
-         BmYXnRT+LxYPuXr2/WmI+ShYvlXqjaqoOmdOgJIlg3Rug8QoVe3vDucyNaOZves5R2oB
-         UnNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617464; x=1798222264;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-        b=HLlfKBHU2djnPoSOEX53vkQ7eNvCQ6MdJozFE0UHLuAEN2nYxjrMsyPO8JLuFln+Lv
-         jx3ghuCKNFxSmq2DDjYzjGQKYN+qumGS0mIS80q7teFYYTK1Ydod3RgA4cniezegcPM9
-         AEQ1XpqRAVCoEsrgVUHPgS4TZzi9+8LPBB2FPRGLJY71i9UCrsRocOSzoOtjqszx/DUL
-         3VB6bcoCdxdsbRTUUSMwZaQU/YCL1TNGCTZ29vUFvPME3KwLxFXfozUikxqecq+Ku+A3
-         +4hh96AMhEqzhjI2C5KcW/ylZRsYHY5Wn+MM+xYK0wvt9Y6fesEN67jX+mx8yeWM2o4N
-         Esag==
-X-Forwarded-Encrypted: i=1; AL+hErEkvggVJJ+/dzs8bnCk+FbYmpIvihnh0EUBX8GvPRB5i96kQp94s2SAIhSE9EBMJqabcJ5LA6uqhwA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWGyqBxhHwams5hM6GjlOFVOzqT9oxfqiIIGewQFJ0F+eLm/4p
-	WSNtOXxGVRhMrr6y5XVQ5yPgWiwj68u9FoaprZnyP1PU3+o8UlDkgt2tFI4DWHCllj9kzBFDaIt
-	X0PAeVdzbmh/hae6N5pJ0UWAJOaxLJzeHOVMa+aCU
-X-Gm-Gg: AZFdTZd/HAy4QKXRnKLRmG34jFcP1pjLqVbSaHlFEm5D+XNzWCkyJW2Kn+O2M9VcsSY
-	/ZCEfSsSL6rcp1gmbK2+CI9RSpZxC8p07e4kh37JrddvF2Ff7M9o49hX/brzjla50b69oXU94Ib
-	wKJFqSOY0szr/DG+xHdqkLPLbdXz85w13GuIGQSjbemvFoOseIoGmLLVJ0L/QkWYMXCxqCQb4WB
-	IzzAztwpm73rQK859TFlfzA2jF4TTGzzmqvE6PlqipQL6HW8rPzdEilZaqi7x8wAWQidDnXhcfM
-	nxJ2VQExh3iPTnoXEZo08BizlbRpi8v/HFE7xsd0e2JvKMK3mfzCWHTSbf0wSZqvRyatMxcc3R2
-	cg8ij7RK/RpNmGpHgEFspaam+Hk95KJZgtl/LQaPJGc8rpw/pvR2kBSYS
-X-Received: by 2002:a05:6512:65dc:20b0:5c3:b41c:dbdc with SMTP id
- 2adb3069b0e04-5c55aef5cd6mr1405640e87.17.1797617463787; Fri, 18 Dec 2026
- 10:11:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SOETvXMU;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=x2ymXTzv
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797617602;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=hgFfNSEvJzO8LnL4guAxyPwj/OCSsaxy35Usv00P9hI=;
+	b=SOETvXMUWHtHw8RhBtmdZ8AJPnAM2YwTM/2asI0dSR9gS+HA4fD3vWKkGzgVN0Y021LLd/
+	bDc1K/nZL1+Oari42bJPmr8fL60eD6mEIY3Ll+NAU+c6Wx6G8cReMWlbp25aBUXW7ec39z
+	qXt+bumqelADLwqaAmR+efkT/gWDVI1Zz3ZIdPjkr79DSN4YfWGdxQioLj7B0C8mv+9XN0
+	lC0UcRPrZzylOA9oIJTOBL5Rh6FFWcuevd+ZuCelMNCjw7qydRoIp9r+CjelDUtKWvoDzH
+	OoLD2Xmkekc3fnFiKNQi+AwxZhiHEelu/XPI7rEm8xemB+CClCHpKQ95/5V/3Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797617602;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=hgFfNSEvJzO8LnL4guAxyPwj/OCSsaxy35Usv00P9hI=;
+	b=x2ymXTzvkwXx9n0FUu7bI1JBQ4FGmjINVvq9XSGYLAfXnq0XeGzIKpftYMAFFIPlz/H+Hz
+	fg8y2E4dvpbMioDw==
+To: linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Matteo Martelli <matteo.martelli@codethink.co.uk>
+Subject: [PATCH v9 0/6] sched: RT throttling cleanup and a bit of documentation
+Date: Fri, 18 Dec 2026 19:13:11 +0100
+Message-ID: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,114 +105,176 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
-In-Reply-To: <1797613639.94342a57146408d7@kernel.org>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Fri, 18 Dec 2026 10:10:51 -0800
-X-Gm-Features: Aa3M54phYbgC_XV8kvwHnpgMdhO1iN39LHQ1Wjmxa7nRzzptm7g2pBqcb4QKuaE
-Message-ID: <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Kees Cook <kees@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261110-sched_dl-a9727787112f
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 9:26=E2=80=AFAM Kees Cook <kees@kernel.org> wrote:
->
-> On Fri, Dec 18, 2026 at 08:16:21AM -0800, Andy Lutomirski wrote:
-> > It's useful because people want to run entire host systems with nnp
-> > set but still run non-nnp containers on them.  That needs an escape
-> > hatch.
->
-> I'd really like to do this without an escape hatch. What I like most
-> about NNP is that it's easy to reason about for mere mortals: once it's
-> set, neither the task nor anything it ever starts can gain privileges by
-> exec. Nobody has to know about user namespaces or LSMs to understand
-> that. It's also what we've documented since v3.5 ("cannot be unset"), and
-> others build on it. systemd.exec(5) calls it "the simplest and most
-> effective way to ensure that a process and its children can never elevate
-> privileges again". With CLONE_CLEAR_NNP, all of that gets an "unless",
-> and I really don't like it.
->
+People used to disable the RT throttling mechanism by writing -1 to
+/proc/sys/kernel/sched_rt_runtime_us. Since v6.12 they can still do this
+but they don't disable RT throttling anymore. Instead this throttling
+mechanism has been taken over by the fair_server which can be configured
+via debugfs.
+This is not really documented but a hint appeared a few cycles later in
+Documentation/scheduler/sched-rt-group.rst. This can be found once you
+know what you are looking for because this document describes the RT
+group scheduling (CONFIG_RT_GROUP_SCHED). The fair_server is used even
+without it.
+The then there is global DL resource control which also shares this
+file proc file (which is stuck if CONFIG_RT_GROUP_SCHED is enabled).
 
-I do have mixed feelings about it.  OTOH, loosening the rule a bit
-might help with adoption, which is a good thing.
+This little series:
+- Marks CONFIG_RT_GROUP_SCHED as broken because I was not allowed to
+  remove it.
 
-> So CLONE_CLEAR_NNP isn't even enough here. Docker and Kubernetes don't
-> use user namespaces unless they're asked to, and "docker exec" would need
-> a way to clear NNP in setns(), too.
+- I tried to correct/ update documentation while at it. I added the -doc
+  folks on Cc so they are aware. I can drop them in the next posting, I
+  expect that this gets routed via the sched/-tip.
 
-True.
+- The DL admission knobs stay where they are for now and so do the fair
+  server knobs. With the upcoming HCBS there might a different
+  requirement to configure things so it is seems better not to make any
+  final decisions just now.
 
-But giving Docker and Kubernetes an escape hatch where the whole host
-*except the container manager* has NNP set seems even worse than my
-patches...
+v8=E2=80=A6v9: https://patch.msgid.link/20261218-sched_dl-v8-0-f0eef46f2941=
+@linutronix.de
+  - Parts of document still refered to sysfs instead of procfs.
+  - In sched-rt-group.rst, the default behaviour has been reworded and
+    the reference to fair_server in debugfs has been dropped.
+  - sched-deadline.rst got some minor wording updates. It no longer
+    mentions that "running RT task from a dead-line server" is the
+    fair-server. It mentions that the fair_server reservation is charged
+    against the global bandwidth pool.
 
-Would it really kill Docker and Kubernetes to get with the program and
-start using userns?  Could we find a different solution?
+v7=E2=80=A6v8: https://patch.msgid.link/20261214-sched_dl-v7-0-7f8335bb9521=
+@linutronix.de
+  - Docs slightly updated as suggested by Juri and Matteo.
+  - The interfaces changes have been dropped. PeterZ fears that with the
+    HCBS changes we might need different knobs so it makes no sense to
+    finalise the current ones now. So everything sysfs related has been
+    dropped.
 
->
-> What's left is rootless containers, since the user's session has NNP. But
-> setuid programs only matter there if more than one UID is mapped, and
-> newuidmap can't do that with NNP, because it gains its own privileges by
-> exec. So the session has to ask a service for the UIDs anyway, such as
-> systemd-nsresourced,
+v6=E2=80=A6v7: https://patch.msgid.link/20261211-sched_dl-v6-0-0ccc98cd8c98=
+@linutronix.de
+  - #2 admission control
+    - sashiko keeps complaining about the skipped the RT check for the
+      sysfs interface and the rollback. I don't like it either. It was
+      meant to separate them (GROUP_RT and DL) but we decided to keep
+      the compatibility between those two. Now I redit the part and
+      GROUP_RT check is also performed from sysfs.
+      sched_rt_global_validate() has been changed to validate passed
+      arguments instead of global.
+    - The value 0 was not possible for runtime, now it is.
+  - Docs slightly updated as suggested by Juri.
 
-True.
+v5=E2=80=A6v6: https://patch.msgid.link/20261209-sched_dl-v5-0-2a3fa8558f35=
+@linutronix.de
+  - #2 admission control
+   - The sysfs parameters (period+runtime) are saved as int instead u64.
+     This simplifies much. Including unlocked reads and so on.
+   - sched_dl_try_boundary() uses a pointer as parameter so it can be
+     distiguished between an paramter which is updated and omitted.
+   - sysfs init is skipped for !CONFIG_SYSFS. Sashiko complains that the
+     kobj are allocated on per-CPU and added to rq and not allocated
+     at runtime and miss a release callback. Given that the rq is never
+     released I don't see why the kobj should be allocated at runtime.
+     The kobj adds 64bytes per-runqueue. If we don't want to increase
+     size of runqueue, I could make a separate structure but I don't
+     think that this changes much. Also I don't think that it makes
+     sense to relase it during CPU shutdown.
+   - Sashiko complains that the sysfs interface does not verify RT_GROUP
+     budget (which is marked broken). Do want that? It also complains
+     about the rollback in the RT_GROUP case which I am not to worried
+     about because we want to remove it=E2=80=A6
+   - The proc parsing is using a temp struct ctl_table to make everyone
+     happy again.
+  - Fair server sysfs
+   - Sashiko complains about 64bit variables (runtime+period) read
+     lockless which can be updated at the same time. I see this less of
+     a problem because those values are written to sysfs only and the
+     user issued the update. So it is not an unexpected update leading
+     to this. If this is considered imporant, I could add a seqcount to
+     cover this on 32bit.
+  - The docs were updated a bit.
 
-> and a service can start the container, too. In the
-> test, a small socket-activated one did that: it takes the UID from
-> SO_PEERCRED, creates the user namespace, and starts the container in it.
+v4=E2=80=A6v5: https://patch.msgid.link/20261123-sched_dl-v4-0-d523e4d960d3=
+@linutronix.de
+  - Rewrite the warning in case the old proc interface is still used
+  - The proc and sysfs values are now the same.
+  - The section numbers have been removed and the reference to those
+    numbers has been replaced with reference macros.
+  - Add Documentation/ABI/testing/sysfs-kernel-sched for newly added
+    sysfs files.
+  - Rebased on top of tip/sched/core
 
-But that requires a sort of outrageous refactoring of the whole
-architecture.  I think it's entirely reasonable for a container
-manager to delegate the uid mapping to a service.  I think it's not
-especially reasonable to delegate the actual creation of the container
-to a service.
+v3=E2=80=A6v4: https://patch.msgid.link/20261113-sched_dl-v3-0-a76ffa1cdeee=
+@linutronix.de
+  - Drop the cpu_active() verification for DL admission control updates.
+    Mathieu is working on getting it to work so I preserve it and don't
+    touch it.
 
-I wonder if there's a middle ground.  Some ideas:
+  - Drop the RCU-torture changes. Joel is reworking it so it no longer
+    needs to disable the RT-throttling (or the fair_server now).
 
-1. Have nnp-light, which is like nnp except with an escape hatch like
-in my patches.  (And maybe this doesn't even need LSM hooks.)
+  - The proc/ sysctl knobs are not removed. Update to the sysctl
+    interface are mirror to the sysfs admission control but not the
+    other way around. An update to the sysctl interface without
+    CONFIG_RT_GROUP_SCHED enabled will print a warning.
+    LTP was complaining about the removal. On the other hand it was just
+    complaining that writting -2 to runtime resulted in EBADF instead
+    EINVAL. So=E2=80=A6
 
-2. Add CAP_CLEAR_NNP_USERNS or something like that, and require that
-anyone who wants this feature propagate it to their process that
-starts the container.  I don't really like this.
+v2=E2=80=A6v3: https://patch.msgid.link/20261110-sched_dl-v2-0-cc9399f7aeb1=
+@linutronix.de
+  - Corrected in wording sched-rt-group.rst (Pointed out by Randy)
+  - RCU-torture now disables the fair_server from its boost-thread. The
+    code expects the CPU to be active which is after the CPU-hotplug
+    notifier is run. An alternative would be to not start the
+    fair_server (in the RCU-torture built-in case).
+  - sched_dl_try_boundary() has now a private mutex to perform the
+    update. sashiko complains that the values are read outside of
+    sched_domains_mutex and written back while it is held, making it
+    possible to write stale period/ runtime values back.
+  - proper u64 casting for NSEC_PER_USEC multiplication.
+  - sysfs_dl_runtime is not static and accessed in
+    dl_bandwidth_enabled(). This was missed earlier.
+    The remaining sysctl_sched_rt_{runtime|period} are now also hidden
+    behind CONFIG_RT_GROUP_SCHED.
 
-3. Have an actual nice daemon-based escape hatch.  I'm not quite sure
-how to structure it, but I can imagine a daemon (with nnp clear)
-issuing a token that can be redeemed within the same userns to,
-depending on token type, either clear nnp or to create a userns with
-nnp cleared.
+v1=E2=80=A6v2: https://lore.kernel.org/all/20261105164724.yxONBd03@linutron=
+ix.de/
+  - Tejun and PeterZ asked for marking CONFIG_RT_GROUP_SCHED broken
+    first.
+  - Everything after patch #1 that got queued up.
 
-But I'm still not convinced that my patch, with the smack issue fixed,
-is actually a problem.
+RFC=E2=80=A6v1: https://lore.kernel.org/all/20261023161348.t3lpPLQZ@linutro=
+nix.de/
+  - Try to remove RT-GROUP-sched after figuring out that it is useless.
 
->
-> If it turns out that we must have the flag, then Smack is
-> still missing.  It also refuses to change labels on exec with NNP
-> (smack_bprm_creds_for_exec()), but only AppArmor and SELinux have the new
-> hook. With your patches, a task labeled "Sandbox" that runs a program
-> with SMACK64EXEC "Service" gets -EPERM with NNP, but runs as "Service"
-> after CLONE_CLEAR_NNP.
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-Indeed, good catch.
+---
+Sebastian Andrzej Siewior (6):
+      sched: Mark RT_GROUP_SCHED broken
+      sched: Issue a warning for sysctl sched_rt_runtime_us on !RT_GROUP_SC=
+HED
+      Documentation/sched: Drop the section enumeration in sched-deadline
+      Documentation/sched: Add fairserver to sched-deadline
+      Documentation/sched: Update SCHED_DL admission control
+      Documentation/sched: Replace wrong reference to CPU affinity
+
+ Documentation/scheduler/sched-deadline.rst | 201 +++++++++++++++++--------=
+----
+ Documentation/scheduler/sched-rt-group.rst |  20 +--
+ init/Kconfig                               |   2 +-
+ kernel/sched/features.h                    |   2 +
+ kernel/sched/rt.c                          |  22 ++--
+ kernel/sched/sched.h                       |  19 +--
+ 6 files changed, 155 insertions(+), 111 deletions(-)
+---
+base-commit: 225ee624ae3a8f070d51f99429a895faa3de765c
+change-id: 20261110-sched_dl-a9727787112f
+
+Best regards,
+--=20=20
+Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
