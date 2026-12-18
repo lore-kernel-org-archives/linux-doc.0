@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797556108;
-	b=h1q2HUOigvCwW3X56JknKqR06H85KPK7a9SZUoFzKGJAVn9AZtpBXMtFFMBXIcmk5+pj
-	 hnlBFojKLHRyK8ygxPGHNXl9xSmU7VyiAOT8GK6DJrXQFXTMcRkNMHtWJnU+WZEIISr85
-	 xUX7eOBsbyXJ2gu1IcahEmK0alYWdIrwUrY3YUZTOxDNrlws66INJUqPH50p6OddPhLpm
-	 u3eI9HrZIIeEx3rwcFsvI4nzG0LMqZ6LOoRw9iX0qoO6rU3ZoyHv75sTPVZXyZR3PUb8C
-	 jlN0PydNoP4WyytWfKzNXZ2KNtY7iSLwWf4UGYhOHiVlgrsn66VO15DJfcpJHjfG9YQ==
+	t=1797556109;
+	b=WRgtvaQn8E92wljE7cXad/SpGbp0tdjAuuo/FwEPnjXdysV3i2AMw8gmAuKP1ziAShzR
+	 0Hn8q/FjXu6rMIHWEwMzR97DxB8BI3W35cGQWECJgWchJidNeY7BXYWo2Mu1I50sh5Mai
+	 mwzzavxXcTZKRz7Q+USJGMClFZ6uNiwnAPA9lnYOMrKwhnIM4V2CZEKaGQjIHQsdrFfGL
+	 tEiP9fkUlKmQxXN/LUX0cgbd8i567EnN+JDuLq8X7/SDpJmbaVa4xru6PjoPxGRCbzvjT
+	 G3wz/k4yrNs3AFl1uRZmi9kzy6Z8OP6p/HHEnWXN460IdUl/jEiYtMg2tHpskQV+WcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797556108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797556109;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4yzbyEhfxnQ5b8vVWhQPBi+e4a4eM5gh8yjppYLMQXQ=;
-	b=b+UYT3CdF+nz0yz/Qo0TiGhkYVHcV71RVZD+BrwN1oJ+Xq9DpN7aNgkW3+xiO98PTPUj
-	 L1t4EECvc8273W2am/0T1Wxh+Bt62ccCX66yu/1Rvq8rZTZ8oCDzdmFkqE+Pq58jkGRiA
-	 RDLRUHyIuX+yk9CUiXmVdzg+JWrjpTSgnjLK/dIdsDC1w93xrfxqbnLFwgQkxLB4eQpRh
-	 NndGYdLVref/bx9ERMLtbDPWu8fGG9IVpIA50ZDaVH3XV8YbDAgK/vvQEzbVMIO4ofJl1
-	 x1VHI93MJxqp92lWHu3Y7YtoKTrPHAspXyxkoi278miR87PD+nSOPtArFtCzoAYPbuw==
+	bh=wRMYv25wQfoLkd1WO1DvtnRGtLVF4RGrWpHYn8E4bxA=;
+	b=w2RR2kAPVF/67aLNroy5WucDWRwsVXA/WIfCLKHfB8Mjyz95m1g8Ta6FnaNHc76eyPHh
+	 9tvp9TSrW0diVFoZaUcRMz8NibIwptiSN4n208IdgBogUHB7zXZwoGRhPldSd7MwHj6nA
+	 VYdudg6mZ2Qmu8h9mUlxcOHyFdUb5MC11AnIEOMCfQuFTvdk7/nS+VLfCAKMhuKd6bVkk
+	 Ly2itkZ35r4iGSEdDrbJzkSaYBJXr1teEsmUWriVeb5rGidW45fmw39duo94sOI8juq29
+	 KUUzMWkZuuMfF+j1nzn7vDDXOfbQ7XHoIqBbaUimXRvrY9mOGY6Wn38Zbrqe07kPsew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=nebula-matrix.com;
 	spf=pass smtp.mailfrom=nebula-matrix.com;
-	arc=none smtp.remote-ip=115.124.28.1
-Received: from out28-1.mail.aliyun.com (out28-1.mail.aliyun.com [115.124.28.1])
+	arc=none smtp.remote-ip=115.124.28.51
+Received: from out28-51.mail.aliyun.com (out28-51.mail.aliyun.com [115.124.28.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE07606A33A;
-	Fri, 18 Dec 2026 01:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DE07606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00AC606A682;
+	Fri, 18 Dec 2026 01:08:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F00AC606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nebula-matrix.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebula-matrix.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06712908|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0103653-0.000141011-0.989494;FP=17534670849723423002|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=illusion.wang@nebula-matrix.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kQaVbHu_1797556102;
-Received: from localhost.localdomain(mailfrom:illusion.wang@nebula-matrix.com fp:SMTPD_---.kQaVbHu_1797556102 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06712908|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.0628202-0.00136269-0.935817;FP=15443930888353236370|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=illusion.wang@nebula-matrix.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kQaVbKP_1797556104;
+Received: from localhost.localdomain(mailfrom:illusion.wang@nebula-matrix.com fp:SMTPD_---.kQaVbKP_1797556104 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 09:08:23 +0800
+          Fri, 18 Dec 2026 09:08:25 +0800
 From: "illusion.wang" <illusion.wang@nebula-matrix.com>
 To: dimon.zhao@nebula-matrix.com,
 	illusion.wang@nebula-matrix.com,
@@ -53,9 +53,9 @@ Cc: andrew+netdev@lunn.ch,
 	skhan@linuxfoundation.org,
 	hkallweit1@gmail.com,
 	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v36 net-next 4/8] net/nebula-matrix: add chip-wide hardware init/deinit implementation
-Date: Fri, 18 Dec 2026 09:07:59 +0800
-Message-ID: <20261218010807.4605-5-illusion.wang@nebula-matrix.com>
+Subject: [PATCH v36 net-next 6/8] net/nebula-matrix: dispatch: add mailbox RPCs for msix map, mailbox irq and vsi/eth id
+Date: Fri, 18 Dec 2026 09:08:01 +0800
+Message-ID: <20261218010807.4605-7-illusion.wang@nebula-matrix.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218010807.4605-1-illusion.wang@nebula-matrix.com>
 References: <20261218010807.4605-1-illusion.wang@nebula-matrix.com>
@@ -68,1339 +68,732 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: illusion wang <illusion.wang@nebula-matrix.com>
 
-Add the Leonis chip-wide init_module() and deinit_module() hooks in the
-hw and resource layers.  The resource layer gates both on has_ctrl, so
-they only run on the control PF.
+Add request and response handlers for five dispatch operations:
+cfg_msix_map, destroy_msix_map, set_mailbox_irq, get_vsi_id and
+get_eth_id.  Each op is resolved by capability level: a function with
+has_ctrl calls the resource op locally, a function with has_net forwards
+it to the management PF over the channel, and a function with neither
+leaves the op pointer NULL, so the caller must not invoke it.  The
+channel framework itself - send_msg, the ACK plumbing and handler
+registration - is already in place from the channel layer patch; this one
+adds the five message handlers on top of it.
 
-init_module() programs the chip-wide datapath registers, none of which
-firmware sets up on the driver's behalf:
+A request builds the payload, sends it synchronously and checks the ACK
+length before parsing; a short ACK returns -EBADMSG.  A responder rejects
+VFs and out-of-range source PF ids with -EPERM, checks the payload length
+before parsing, and forwards the resource layer's errno verbatim so the
+requester can tell a protocol error from a failed operation.  If the
+resource op is not installed the responder answers -EOPNOTSUPP.  A peer
+PF is treated as trusted: hardware and firmware forbid PF passthrough to
+guests, so every peer runs this host driver, and the resource layer
+bounds the requested vector counts by the global pool.
 
-  - DPED: VLAN/DSCP offsets and the SCTP L4 checksum enable.
-  - UPED: V4/V6 TCP L3-length edit profiles.
-  - SHAPING: per-port CIR/PIR from the firmware-reported speed (the DVN
-    dport entry carries PIR at the full rate and CIR at half rate), a
-    bucket depth derived from the rate, PSHA enable for the ports
-    present, and a clear of the PF-indexed shaping_net table.
-  - DSCH: host QID max (0x7ff) and the host/ECPU quanta.
-  - USTORE: minimum packet length 42 and the per-port drop threshold,
-    scaled by the PF count, plus a clear of the port drop/truncate
-    counters by reading them back.
-  - DSTORE: clear the per-port drop enable, program the XON/XOFF
-    flow-control thresholds (a larger pair at 100G), and enable the
-    discard backpressure threshold.
-  - DVN: ECPU queue count, descriptor-write merge timeout, descriptor
-    request count (by speed), and the relaxed-ordering bits.
-  - UVN: ECPU queue count, descriptor read-wait/write-timeout, the error
-    mask, and the relaxed-ordering bits.  The relaxed-ordering bits in
-    both DVN and UVN are derived from the PCIe DEVCTL state through
-    pcie_relaxed_ordering_enabled().
-  - UQM: clear the drop counters and force que_type to backpressure.
-  - PADPT: the host flow-control credits.
+The cfg_msix_map, destroy_msix_map and set_mailbox_irq requests carry a
+caller precondition: clear the mailbox IRQ_RDY flag and use the polling
+send path, because the responder changes mailbox MSI-X routing and an
+interrupt-driven ACK wakeup cannot be relied on while routing is in
+flux.  The precondition is documented on struct nbl_dispatch_ops, which
+is what callers program against, not only next to the static helpers.
 
-This also adds a firmware ABI dependency: nbl_hw_get_quirks() reads a
-quirk word at mailbox offset NBL_LEONIS_QUIRKS_OFFSET (0x140).  The word
-is a bitmap of NBL_QUIRK_* bits, ~0U is the documented "no active
-quirks" sentinel, and BIT(1) selects the UVN prefetch mode (sel=0, use
-the configured descriptor count) instead of the internal calculation.
-The register survives a kexec without FLR, so a leftover word cannot be
-told apart from a real bitmap; the driver trusts only
-NBL_QUIRK_KNOWN_MASK and reports the rest once, so a stray bit cannot
-silently flip the UVN prefetch mode.
+No serialization is added here.  The resource layer serializes
+concurrent callers itself through intr_mgt->lock, and the dispatch layer
+has no mutable state of its own to protect; the read-only
+get_vsi_id/get_eth_id paths only touch static init metadata.
 
-deinit_module() clears the driver_status bit, flushes writes and sleeps
-2-3 ms to give the asynchronous firmware cleanup pass time to run.  It
-deliberately reverts none of the above: that pass covers per-PF state
-only (qinfo registers and mailbox routing), so the chip-wide datapath
-registers stay programmed until chip reset or until a later
-init_module() overwrites them, even if the control PF is later bound to
-another driver.  The hardware exposes no cleanup-complete status bit, so
-the sleep is best-effort and cannot prove the pass has finished.
+This is also the first path that lets a sibling PF tear its MSI-X map
+down on the control PF at runtime.  That teardown runs while the control
+PF is still bus master, which is why the interrupt layer keeps each
+coherent map table for the function's lifetime and releases it only in
+nbl_intr_mgt_stop(), instead of relying on the per-destroy quiesce
+window.
 
-A stale driver_status bit (kexec, or an unload that never reached
-deinit_module()) is cleared in nbl_hw_init_leonis(), before this probe
-programs any per-PF state.  The 1 -> 0 transition makes firmware
-reclaim the mailbox QINFO routing and qinfo registers, so clearing it
-from init_module() instead - after nbl_dev_setup_chan_qinfo() has
-programmed them - would leave the inter-PF mailbox dead and make sibling
-probes time out.
-
-Two properties of that handshake:
-
-  - NBL_DRIVER_STATUS_REG is shared with firmware.  Bit 16 is the only
-    bit the driver owns, and the register has no documented W1S/W1C
-    form, so changing bit 16 has to be a read-modify-write.  reg_lock
-    makes the read-modify-write atomic against other CPU writers but
-    cannot serialise against firmware, so a firmware update to a
-    different bit landing between the read and the write would be
-    written back stale.  All three callers (the probe-time stale clear,
-    init_module() and deinit_module()) could in principle hit that; no
-    such firmware update is known to race them, but that is an
-    observation about this hardware revision, not a guarantee.
-
-  - The wait is an empirical bound, not a documented firmware latency.
-    The hardware exposes no cleanup-complete status, so the pass cannot
-    be awaited directly.  Its only observable effect is on the QINFO
-    entries, which the previous instance may have left programmed (they
-    survive kexec without FLR) and which the pass clears; a probe that
-    finds them already clear has nothing to wait for, but that does not
-    prove the pass has finished.  A pass that outlives this window - an
-    ECPU still busy right after kexec, say - can therefore still race a
-    later probe and reclaim routing that probe has already programmed.
-    That case is detected rather than prevented: the read-back
-    verification in nbl_dev_setup_chan_qinfo(), added later in the
-    series, fails the probe instead of leaving a dead mailbox behind.
-    What protects the per-PF state on teardown is the ordering around
-    the clear, which comes from the device link between the sibling PFs
-    and the control PF.
-
-Neither hook is dereferenced at this commit: nbl_chip.c adds the
-chip-layer wrappers that call them, but nothing calls those wrappers
-yet.  The callers arrive later in the series - dispatch
-init_module()/deinit_module(), and
-nbl_dev_setup_ctrl_dev()/nbl_dev_remove_ctrl_dev() - so the hooks are
-dead code here by construction rather than by a NULL check.
+The five responders are registered with the channel layer and owned by
+it: they live in the channel's handler xarray and are freed with it, so
+nbl_disp_remove() has nothing to undo.  Nothing can enter them in this
+patch because no mailbox queue is running yet.  Once a queue is brought
+up, the invariant they rely on is that it must be torn down before
+nbl_res_remove_leonis() runs, so no responder can outlive the resource
+layer it forwards into.
 
 Signed-off-by: illusion wang <illusion.wang@nebula-matrix.com>
 ---
- .../net/ethernet/nebula-matrix/nbl/Makefile   |   1 +
- .../nebula-matrix/nbl/nbl_hw/nbl_chip.c       |  27 +
- .../nebula-matrix/nbl/nbl_hw/nbl_chip.h       |  12 +
- .../nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c  | 801 ++++++++++++++++++
- .../nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.h  | 242 ++++++
- .../nbl_hw_leonis/nbl_resource_leonis.h       |   1 +
- .../nbl/nbl_include/nbl_def_hw.h              |   3 +
- .../nbl/nbl_include/nbl_include.h             |  23 +
- 8 files changed, 1110 insertions(+)
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_chip.c
- create mode 100644 drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_chip.h
+ .../nebula-matrix/nbl/nbl_core/nbl_dispatch.c | 485 ++++++++++++++++++
+ .../nbl/nbl_include/nbl_def_channel.h         |  40 ++
+ .../nbl/nbl_include/nbl_def_dispatch.h        |  49 +-
+ 3 files changed, 570 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/nebula-matrix/nbl/Makefile b/drivers/net/ethernet/nebula-matrix/nbl/Makefile
-index 5aec8e44f..be314b909 100644
---- a/drivers/net/ethernet/nebula-matrix/nbl/Makefile
-+++ b/drivers/net/ethernet/nebula-matrix/nbl/Makefile
-@@ -9,4 +9,5 @@ nbl-objs +=	nbl_common/nbl_common.o \
- 		nbl_hw/nbl_hw_leonis/nbl_resource_leonis.o \
- 		nbl_hw/nbl_resource.o \
- 		nbl_hw/nbl_interrupt.o \
-+		nbl_hw/nbl_chip.o \
- 		nbl_main.o
-diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_chip.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_chip.c
-new file mode 100644
-index 000000000..46b552e2d
---- /dev/null
-+++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_chip.c
-@@ -0,0 +1,27 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2026 Nebula Matrix Limited.
-+ */
-+#include <linux/device.h>
-+#include "nbl_chip.h"
+diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dispatch.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dispatch.c
+index bb51b33d6..410f24927 100644
+--- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dispatch.c
++++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dispatch.c
+@@ -6,6 +6,159 @@
+ #include <linux/pci.h>
+ #include "nbl_dispatch.h"
+ #include "../nbl_hw/nbl_chip.h"
++#include "../nbl_hw/nbl_interrupt.h"
 +
-+void nbl_res_chip_deinit_module(struct nbl_resource_mgt *res_mgt)
++static int nbl_disp_chan_get_vsi_id_req(struct nbl_dispatch_mgt *disp_mgt,
++					u16 type, u16 *vsi_id)
 +{
-+	struct nbl_common_info *common = res_mgt->common;
++	struct nbl_common_info *common = disp_mgt->common;
++	struct nbl_chan_param_get_vsi_id result = { 0 };
++	struct nbl_chan_param_get_vsi_id param = { 0 };
++	struct nbl_chan_send_info chan_send = {0};
++	int ret;
 +
-+	if (!common->has_ctrl)
-+		return;
-+	nbl_hw_deinit_module(res_mgt->hw_mgt);
++	param.type = cpu_to_le16(type);
++
++	nbl_chan_fill_send_info(&chan_send, common->mgt_pf,
++				NBL_CHAN_MSG_GET_VSI_ID,
++				&param, sizeof(param), &result,
++				sizeof(result), 1);
++	ret = nbl_chan_send_msg(disp_mgt->chan_mgt, &chan_send);
++	if (ret)
++		return ret;
++	if (chan_send.ack_len != sizeof(result)) {
++		dev_err(disp_mgt->common->dev,
++			"get_vsi_id: short ACK, ack_len=%u expected %zu\n",
++			chan_send.ack_len, sizeof(result));
++		return -EBADMSG;
++	}
++	*vsi_id = le16_to_cpu(result.vsi_id);
++	return 0;
 +}
 +
-+int nbl_res_chip_init_module(struct nbl_resource_mgt *res_mgt)
++static void nbl_disp_chan_get_vsi_id_resp(void *priv, u16 src_id, u16 msg_id,
++					  void *data, u32 data_len)
 +{
-+	struct nbl_common_info *common = res_mgt->common;
-+	u8 eth_speed, eth_num;
++	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
++	struct device *dev = disp_mgt->common->dev;
++	struct nbl_chan_param_get_vsi_id result = { 0 };
++	struct nbl_chan_param_get_vsi_id param = { 0 };
++	struct nbl_chan_ack_info chan_ack;
++	int err = 0;
++	u16 vsi_id = 0;
++	u32 rel_pf_id;
++	int ret;
 +
-+	if (!common->has_ctrl)
-+		return -EINVAL;
-+	eth_speed = res_mgt->resource_info->board_info.eth_speed;
-+	eth_num = res_mgt->resource_info->board_info.eth_num;
-+	return nbl_hw_init_module(res_mgt->hw_mgt, eth_speed, eth_num);
++	ret = nbl_common_func_id_to_rel_pf_id(disp_mgt->common, src_id,
++					      &rel_pf_id);
++	if (ret) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (rel_pf_id >= disp_mgt->common->max_pf) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (data_len < sizeof(param)) {
++		err = -EBADMSG;
++		goto ack_out;
++	}
++	memcpy(&param, data, sizeof(param));
++
++	ret = nbl_res_func_id_to_vsi_id(disp_mgt->res_mgt, src_id,
++					le16_to_cpu(param.type), &vsi_id);
++	/* Forward the resource errno verbatim to the requester */
++	if (ret)
++		err = ret;
++
++	result.vsi_id = cpu_to_le16(vsi_id);
++ack_out:
++	nbl_chan_fill_ack_info(&chan_ack, src_id,
++			       NBL_CHAN_MSG_GET_VSI_ID, msg_id, err,
++			       &result, sizeof(result));
++	ret = nbl_chan_send_ack(disp_mgt->chan_mgt, &chan_ack);
++	if (ret)
++		dev_err(dev,
++			"channel send ack failed with ret: %d, msg_type: %d\n",
++			ret, NBL_CHAN_MSG_GET_VSI_ID);
 +}
-diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_chip.h b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_chip.h
-new file mode 100644
-index 000000000..d14093ba9
---- /dev/null
-+++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_chip.h
-@@ -0,0 +1,12 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (c) 2026 Nebula Matrix Limited.
-+ */
 +
-+#ifndef _NBL_CHIP_H_
-+#define _NBL_CHIP_H_
++static int nbl_disp_chan_get_eth_id_req(struct nbl_dispatch_mgt *disp_mgt,
++					u16 vsi_id, u8 *eth_num, u8 *eth_id,
++					u8 *logic_eth_id)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++	struct nbl_chan_param_get_eth_id result = { 0 };
++	struct nbl_chan_param_get_eth_id param = { 0 };
++	struct nbl_chan_send_info chan_send = {0};
++	int ret;
 +
-+#include "nbl_resource.h"
-+int nbl_res_chip_init_module(struct nbl_resource_mgt *res_mgt);
-+void nbl_res_chip_deinit_module(struct nbl_resource_mgt *res_mgt);
-+#endif
-diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
-index cddb06492..1505fac63 100644
---- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
-+++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
-@@ -12,6 +12,34 @@
- #include "nbl_hw_leonis.h"
- #include "../../nbl_include/nbl_def_hw.h"
++	param.vsi_id = cpu_to_le16(vsi_id);
++
++	nbl_chan_fill_send_info(&chan_send, common->mgt_pf,
++				NBL_CHAN_MSG_GET_ETH_ID,
++				&param, sizeof(param), &result,
++				sizeof(result), 1);
++	ret = nbl_chan_send_msg(disp_mgt->chan_mgt, &chan_send);
++	if (ret)
++		return ret;
++	if (chan_send.ack_len != sizeof(result)) {
++		dev_err(disp_mgt->common->dev,
++			"get_eth_id: short ACK, ack_len=%u expected %zu\n",
++			chan_send.ack_len, sizeof(result));
++		return -EBADMSG;
++	}
++	*eth_num = result.eth_num;
++	*eth_id = result.eth_id;
++	*logic_eth_id = result.logic_eth_id;
++
++	return 0;
++}
++
++static void nbl_disp_chan_get_eth_id_resp(void *priv, u16 src_id, u16 msg_id,
++					  void *data, u32 data_len)
++{
++	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
++	struct nbl_chan_param_get_eth_id result = { 0 };
++	struct nbl_chan_param_get_eth_id param = { 0 };
++	struct device *dev = disp_mgt->common->dev;
++	struct nbl_chan_ack_info chan_ack;
++	int err = 0;
++	u32 rel_pf_id;
++	int ret;
++
++	ret = nbl_common_func_id_to_rel_pf_id(disp_mgt->common, src_id,
++					      &rel_pf_id);
++	if (ret) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (rel_pf_id >= disp_mgt->common->max_pf) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (data_len < sizeof(param)) {
++		err = -EBADMSG;
++		goto ack_out;
++	}
++	memcpy(&param, data, sizeof(param));
++
++	ret = nbl_res_get_eth_id(disp_mgt->res_mgt, src_id,
++				 le16_to_cpu(param.vsi_id), &result.eth_num,
++				 &result.eth_id, &result.logic_eth_id);
++	/* Forward the resource errno verbatim to the requester */
++	if (ret)
++		err = ret;
++ack_out:
++	nbl_chan_fill_ack_info(&chan_ack, src_id,
++			       NBL_CHAN_MSG_GET_ETH_ID, msg_id, err,
++			       &result, sizeof(result));
++	ret = nbl_chan_send_ack(disp_mgt->chan_mgt, &chan_ack);
++	if (ret)
++		dev_err(dev,
++			"channel send ack failed with ret: %d, msg_type: %d\n",
++			ret, NBL_CHAN_MSG_GET_ETH_ID);
++}
  
-+/*
-+ * Firmware cleanup after driver_status=false is asynchronous and the
-+ * current hardware revision exposes no cleanup-complete status bit, so
-+ * this delay is best-effort only: it gives the firmware pass time to
-+ * settle before the caller returns, but cannot prove that it has.
-+ * Bounding the wait keeps a later probe from re-programming the per-PF
-+ * registers that pass reclaims (mailbox QINFO routing, qinfo registers)
-+ * while firmware is realistically still wiping them.  The chip-wide
-+ * datapath registers init_module() writes are not part of that pass and
-+ * stay programmed until chip reset.  The hard teardown ordering comes
-+ * from the device-link relationship between the sibling PFs and the
-+ * control PF.
-+ *
-+ * These bounds are empirical, not derived from a documented firmware
-+ * latency, and the hardware exposes no cleanup-complete bit, so the pass
-+ * cannot be awaited directly.  Its only observable effect is on the two
-+ * register sets named above: a kexec or a forced unload leaves them
-+ * programmed, the pass clears them, and a probe that finds them already
-+ * clear has nothing to wait for - which still does not prove that the
-+ * pass has finished.  A pass that outlives this window - an ECPU still
-+ * busy right after kexec, say - can therefore still race a later probe
-+ * and reclaim routing that probe has already programmed.  That case is
-+ * detected rather than prevented: nbl_dev_setup_chan_qinfo() reads the
-+ * QINFO entries back and fails the probe if they did not stick.
-+ */
-+#define NBL_FW_CLEANUP_SYNC_MIN_US	2000
-+#define NBL_FW_CLEANUP_SYNC_MAX_US	3000
-+
- static void nbl_hw_read_mbx_regs(struct nbl_hw_mgt *hw_mgt, u64 reg, u32 *data,
- 				 u32 len)
+ static void nbl_disp_deinit_module(struct nbl_dispatch_mgt *disp_mgt)
  {
-@@ -155,6 +183,770 @@ static void nbl_hw_get_fw_eth_map(struct nbl_hw_mgt *hw_mgt, u32 *eth_map)
- 	*eth_map = FIELD_GET(NBL_FW_BOARD_DW6_ETH_BITMAP_MASK, data);
+@@ -17,6 +170,319 @@ static int nbl_disp_init_module(struct nbl_dispatch_mgt *disp_mgt)
+ 	return nbl_res_chip_init_module(disp_mgt->res_mgt);
  }
  
-+static u32 nbl_hw_get_quirks(struct nbl_hw_mgt *hw_mgt)
++static int nbl_disp_cfg_msix_map(struct nbl_dispatch_mgt *disp_mgt,
++				 u16 num_net_msix, u16 num_others_msix,
++				 bool net_msix_mask_en)
 +{
-+	u32 quirks = 0;
++	struct nbl_common_info *common = disp_mgt->common;
 +
 +	/*
-+	 * Read the firmware quirk bitmap from the mailbox.  The word is its
-+	 * own capability advertisement: this ABI is required, so every
-+	 * supported firmware populates it, ~0U is the documented "no active
-+	 * quirks" sentinel, and there is no version field to gate the read
-+	 * on.  There is consequently no "firmware predating the quirk"
-+	 * fallback to describe.
-+	 *
-+	 * The register survives a kexec without FLR, so a word left behind
-+	 * by an older firmware cannot be told apart from a real bitmap by
-+	 * the word alone.  That is what the known-bit whitelist is for:
-+	 * anything outside NBL_QUIRK_KNOWN_MASK is reported and masked off,
-+	 * so a stray bit cannot silently select a non-default UVN prefetch
-+	 * mode.
-+	 *
-+	 * A word that firmware never populated reads as 0, which is
-+	 * equivalent to ~0U here: no bit is set, so the caller keeps its
-+	 * default.  That holds on a cold boot; after a kexec the register
-+	 * still holds the previous value, so the zero case is an extra
-+	 * safety net rather than the reason a stale word is harmless.  The
-+	 * mailbox read cannot fail - the register lies inside the
-+	 * NBL_BAR2_MAX_LEN (0x300) window nbl_hw_init_leonis() enforces
-+	 * before setting mailbox_bar_size - so the zero initialiser is
-+	 * defensive only.
++	 * No core-layer lock is taken here: the resource layer serializes
++	 * concurrent callers itself (intr_mgt->lock), and the dispatch
++	 * layer has no mutable state of its own for this op to protect.
 +	 */
-+	nbl_hw_read_mbx_regs(hw_mgt, NBL_LEONIS_QUIRKS_OFFSET, &quirks,
-+			     sizeof(u32));
-+
-+	if (quirks == ~0u || quirks == 0)
-+		return 0;
-+
-+	if (quirks & ~NBL_QUIRK_KNOWN_MASK) {
-+		dev_warn_once(hw_mgt->common->dev,
-+			      "unknown quirk bits 0x%08x, ignoring\n",
-+			      (u32)(quirks & ~NBL_QUIRK_KNOWN_MASK));
-+		quirks &= NBL_QUIRK_KNOWN_MASK;
-+	}
-+
-+	if (quirks)
-+		dev_info(hw_mgt->common->dev, "firmware quirks 0x%08x\n",
-+			 quirks);
-+
-+	return quirks;
-+}
-+
-+static void nbl_configure_dped_checksum(struct nbl_hw_mgt *hw_mgt)
-+{
-+	u32 data = 0;
-+
-+	/* DPED dped_l4_ck_cmd_40 for sctp */
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_rd_regs(hw_mgt, NBL_DPED_L4_CK_CMD_40_ADDR, &data, sizeof(data));
-+	data |= FIELD_PREP(NBL_DPED_L4_CK_CMD_40_EN_MASK, 1);
-+	nbl_hw_wr_regs(hw_mgt, NBL_DPED_L4_CK_CMD_40_ADDR, &data, sizeof(data));
-+	spin_unlock(&hw_mgt->reg_lock);
-+}
-+
-+static void nbl_dped_init(struct nbl_hw_mgt *hw_mgt)
-+{
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_wr32(hw_mgt, NBL_DPED_VLAN_OFFSET, 0xC);
-+	nbl_hw_wr32(hw_mgt, NBL_DPED_DSCP_OFFSET_0, 0x8);
-+	nbl_hw_wr32(hw_mgt, NBL_DPED_DSCP_OFFSET_1, 0x4);
-+	spin_unlock(&hw_mgt->reg_lock);
-+	/* dped checksum offload */
-+	nbl_configure_dped_checksum(hw_mgt);
-+}
-+
-+static void nbl_uped_init(struct nbl_hw_mgt *hw_mgt)
-+{
-+	u32 hw_edit = 0;
-+
-+	/* V4 TCP: l3_len = 0 */
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_rd_regs(hw_mgt, NBL_UPED_HW_EDT_PROF_TABLE(NBL_UPED_V4_TCP_IDX),
-+		       &hw_edit, sizeof(hw_edit));
-+	hw_edit &= ~NBL_PED_HW_EDIT_PROFILE_L3_LEN_MASK;
-+	nbl_hw_wr_regs(hw_mgt, NBL_UPED_HW_EDT_PROF_TABLE(NBL_UPED_V4_TCP_IDX),
-+		       &hw_edit, sizeof(hw_edit));
-+
-+	/* V6 TCP: l3_len = 1 */
-+	nbl_hw_rd_regs(hw_mgt, NBL_UPED_HW_EDT_PROF_TABLE(NBL_UPED_V6_TCP_IDX),
-+		       &hw_edit, sizeof(hw_edit));
-+	hw_edit = (hw_edit & ~NBL_PED_HW_EDIT_PROFILE_L3_LEN_MASK) |
-+		  FIELD_PREP(NBL_PED_HW_EDIT_PROFILE_L3_LEN_MASK, 1);
-+	nbl_hw_wr_regs(hw_mgt, NBL_UPED_HW_EDT_PROF_TABLE(NBL_UPED_V6_TCP_IDX),
-+		       &hw_edit, sizeof(hw_edit));
-+	spin_unlock(&hw_mgt->reg_lock);
-+}
-+
-+static int nbl_shaping_eth_init(struct nbl_hw_mgt *hw_mgt, u8 eth_id, u8 speed)
-+{
-+	struct nbl_shaping_dvn_dport_u dvn_dport = { 0 };
-+	struct nbl_shaping_dport_u dport = { 0 };
-+	u32 rate, half_rate;
-+	u32 depth;
-+	u64 low_val, high_val;
-+
-+	switch (speed) {
-+	case NBL_FW_PORT_SPEED_100G:
-+		rate = 100000;
-+		break;
-+	case NBL_FW_PORT_SPEED_50G:
-+		rate = 50000;
-+		break;
-+	case NBL_FW_PORT_SPEED_25G:
-+		rate = 25000;
-+		break;
-+	case NBL_FW_PORT_SPEED_10G:
-+		rate = 10000;
-+		break;
-+	default:
-+		dev_err(hw_mgt->common->dev,
-+			"Unsupported port speed %u for eth%u\n", speed, eth_id);
-+		return -EINVAL;
-+	}
-+
-+	half_rate = rate / 2;
-+	depth = max_t(u32, rate * 2, NBL_LR_LEONIS_NET_BUCKET_DEPTH);
-+
-+	/* 1. clear valid first
-+	 * dport and dvn_dport are zero-initialised above, so VALID=0 already
-+	 */
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_wr_regs(hw_mgt, NBL_SHAPING_DPORT_REG(eth_id), dport.data,
-+		       sizeof(dport));
-+	nbl_hw_wr_regs(hw_mgt, NBL_SHAPING_DVN_DPORT_REG(eth_id),
-+		       dvn_dport.data, sizeof(dvn_dport));
-+
-+	/* 2. write config words (valid=0, safe) */
-+	low_val = FIELD_PREP(NBL_DPORT_CIR_MASK, rate) |
-+		  FIELD_PREP(NBL_DPORT_PIR_MASK, rate) |
-+		  FIELD_PREP(NBL_DPORT_DEPTH_MASK, depth) |
-+		  FIELD_PREP(NBL_DPORT_CBS_MASK_LOW, depth & 0x3F);
-+	high_val = FIELD_PREP(NBL_DPORT_CBS_MASK_HIGH, depth >> 6) |
-+		   FIELD_PREP(NBL_DPORT_PBS_MASK, depth);
-+	/* Fixed split, independent of host endian */
-+	dport.data[0] = lower_32_bits(low_val);
-+	dport.data[1] = upper_32_bits(low_val);
-+	dport.data[2] = lower_32_bits(high_val);
-+	dport.data[3] = upper_32_bits(high_val);
-+
-+	low_val = FIELD_PREP(NBL_DPORT_CIR_MASK, half_rate) |
-+		  FIELD_PREP(NBL_DPORT_PIR_MASK, rate) |
-+		  FIELD_PREP(NBL_DPORT_DEPTH_MASK, depth) |
-+		  FIELD_PREP(NBL_DPORT_CBS_MASK_LOW, depth & 0x3F);
-+	high_val = FIELD_PREP(NBL_DPORT_CBS_MASK_HIGH, depth >> 6) |
-+		   FIELD_PREP(NBL_DPORT_PBS_MASK, depth);
-+	dvn_dport.data[0] = lower_32_bits(low_val);
-+	dvn_dport.data[1] = upper_32_bits(low_val);
-+	dvn_dport.data[2] = lower_32_bits(high_val);
-+	dvn_dport.data[3] = upper_32_bits(high_val);
-+
-+	nbl_hw_wr_regs(hw_mgt, NBL_SHAPING_DPORT_REG(eth_id), dport.data,
-+		       sizeof(dport));
-+	nbl_hw_wr_regs(hw_mgt, NBL_SHAPING_DVN_DPORT_REG(eth_id),
-+		       dvn_dport.data, sizeof(dvn_dport));
-+
-+	/* 3. commit: set valid last */
-+	low_val = FIELD_PREP(NBL_DPORT_VALID_MASK, 1);
-+	dport.data[0] |= lower_32_bits(low_val);
-+
-+	low_val = FIELD_PREP(NBL_DPORT_VALID_MASK, 1);
-+	dvn_dport.data[0] |= lower_32_bits(low_val);
-+
-+	nbl_hw_wr_regs(hw_mgt, NBL_SHAPING_DPORT_REG(eth_id), dport.data,
-+		       sizeof(dport));
-+	nbl_hw_wr_regs(hw_mgt, NBL_SHAPING_DVN_DPORT_REG(eth_id),
-+		       dvn_dport.data, sizeof(dvn_dport));
-+	spin_unlock(&hw_mgt->reg_lock);
-+	return 0;
-+}
-+
-+static int nbl_shaping_init(struct nbl_hw_mgt *hw_mgt, u8 speed)
-+{
-+	struct nbl_shaping_net_u net_shaping = { 0 };
-+	u32 eth_bitmap = 0;
-+	u32 reg_val;
-+	int ret;
-+	int i;
-+
-+	nbl_hw_get_fw_eth_map(hw_mgt, &eth_bitmap);
-+	for (i = 0; i < NBL_MAX_ETHERNET; i++) {
-+		if (!(eth_bitmap & BIT(i)))
-+			continue;
-+		ret = nbl_shaping_eth_init(hw_mgt, i, speed);
-+		if (ret)
-+			return ret;
-+	}
-+	/*
-+	 * Read-modify-write as one critical section: reg_lock is dropped
-+	 * between the two _lock() helpers, which would let another writer
-+	 * of this register land in the middle of the update.  Nothing
-+	 * else touches NBL_DSCH_PSHA_EN_ADDR today, but the RMW has to be
-+	 * atomic for that to stay true.
-+	 */
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_rd_regs(hw_mgt, NBL_DSCH_PSHA_EN_ADDR, &reg_val,
-+		       sizeof(reg_val));
-+	reg_val &= ~NBL_DSCH_PSHA_EN_MASK;
-+	reg_val |= FIELD_PREP(NBL_DSCH_PSHA_EN_MASK,
-+			      eth_bitmap & GENMASK(3, 0));
-+	nbl_hw_wr_regs(hw_mgt, NBL_DSCH_PSHA_EN_ADDR, &reg_val,
-+		       sizeof(reg_val));
-+	spin_unlock(&hw_mgt->reg_lock);
-+
-+	for (i = 0; i < NBL_MAX_PF; i++) {
-+		nbl_hw_wr_regs_lock(hw_mgt, NBL_SHAPING_NET_REG(i),
-+				    net_shaping.data,
-+				    sizeof(net_shaping));
-+	}
-+	nbl_hw_flush_writes(hw_mgt);
-+	return 0;
-+}
-+
-+static void nbl_dsch_qid_max_init(struct nbl_hw_mgt *hw_mgt)
-+{
-+	u32 quanta = 0;
-+	u32 qid_max = 0;
-+
-+	quanta = FIELD_PREP(NBL_DSCH_VN_QUANTA_H_QUA_MASK, NBL_HOST_QUANTA) |
-+		 FIELD_PREP(NBL_DSCH_VN_QUANTA_E_QUA_MASK, NBL_ECPU_QUANTA);
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_wr_regs(hw_mgt, NBL_DSCH_VN_QUANTA_ADDR, &quanta,
-+		       sizeof(quanta));
-+	nbl_hw_rd_regs(hw_mgt, NBL_DSCH_HOST_QID_MAX, &qid_max,
-+		       sizeof(qid_max));
-+	qid_max &= ~NBL_DSCH_HOST_QID_MAX_MASK;
-+	qid_max |= FIELD_PREP(NBL_DSCH_HOST_QID_MAX_MASK, NBL_MAX_QUEUE_ID);
-+	nbl_hw_wr_regs(hw_mgt, NBL_DSCH_HOST_QID_MAX, &qid_max,
-+		       sizeof(qid_max));
-+	spin_unlock(&hw_mgt->reg_lock);
-+}
-+
-+static int nbl_ustore_init(struct nbl_hw_mgt *hw_mgt, u8 eth_num)
-+{
-+	u32 eth_bitmap = 0;
-+	u32 drop_th = 0;
-+	u32 pkt_len = 0;
-+	u32 reg_val = 0;
-+	int i;
-+
-+	/* Read current packet length config
-+	 *(to preserve other fields while updating 'min')
-+	 */
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_rd_regs(hw_mgt, NBL_USTORE_PKT_LEN_ADDR, &pkt_len,
-+		       sizeof(pkt_len));
-+	/* min arp packet length 42 (14 + 28) */
-+	pkt_len &= ~NBL_USTORE_PKT_LEN_MIN_MASK;
-+	pkt_len |= FIELD_PREP(NBL_USTORE_PKT_LEN_MIN_MASK, 42);
-+	nbl_hw_wr_regs(hw_mgt, NBL_USTORE_PKT_LEN_ADDR, &pkt_len,
-+		       sizeof(pkt_len));
-+
-+	drop_th |= FIELD_PREP(NBL_USTORE_PORT_DROP_TH_EN_MASK, 1);
-+	if (eth_num == 1)
-+		drop_th |= FIELD_PREP(NBL_USTORE_PORT_DROP_TH_DISC_TH_MASK,
-+				      NBL_USTORE_SINGLE_ETH_DROP_TH);
-+	else if (eth_num == 2)
-+		drop_th |= FIELD_PREP(NBL_USTORE_PORT_DROP_TH_DISC_TH_MASK,
-+				      NBL_USTORE_DUAL_ETH_DROP_TH);
-+	else
-+		drop_th |= FIELD_PREP(NBL_USTORE_PORT_DROP_TH_DISC_TH_MASK,
-+				      NBL_USTORE_QUAD_ETH_DROP_TH);
-+	nbl_hw_get_fw_eth_map(hw_mgt, &eth_bitmap);
-+	for (i = 0; i < NBL_MAX_ETHERNET; i++) {
-+		if (!(eth_bitmap & BIT(i)))
-+			continue;
-+		nbl_hw_rd_regs(hw_mgt, NBL_USTORE_PORT_DROP_TH_REG_ARR(i),
-+			       &reg_val, sizeof(reg_val));
-+		reg_val &= ~(NBL_USTORE_PORT_DROP_TH_EN_MASK |
-+			    NBL_USTORE_PORT_DROP_TH_DISC_TH_MASK);
-+		reg_val |= drop_th;
-+		nbl_hw_wr_regs(hw_mgt, NBL_USTORE_PORT_DROP_TH_REG_ARR(i),
-+			       &reg_val, sizeof(reg_val));
-+	}
-+
-+	/* Clear port drop/truncate counters by reading them
-+	 * (hardware has read-to-clear behavior for these registers)
-+	 */
-+	for (i = 0; i < NBL_MAX_ETHERNET; i++) {
-+		if (!(eth_bitmap & BIT(i)))
-+			continue;
-+		nbl_hw_rd32(hw_mgt, NBL_USTORE_BUF_PORT_DROP_PKT(i));
-+		nbl_hw_rd32(hw_mgt, NBL_USTORE_BUF_PORT_TRUN_PKT(i));
-+	}
-+	spin_unlock(&hw_mgt->reg_lock);
-+	return 0;
-+}
-+
-+static void nbl_dstore_init(struct nbl_hw_mgt *hw_mgt, u8 speed)
-+{
-+	u32 eth_bitmap = 0;
-+	u32 drop_th = 0;
-+	u32 fc_th = 0;
-+	u32 bp_th = 0;
-+	int i;
-+
-+	for (i = 0; i < NBL_DSTORE_PORT_DROP_TH_DEPTH; i++) {
-+		spin_lock(&hw_mgt->reg_lock);
-+		nbl_hw_rd_regs(hw_mgt, NBL_DSTORE_PORT_DROP_TH_REG(i), &drop_th,
-+			       sizeof(drop_th));
-+		drop_th &= ~NBL_DSTORE_PORT_DROP_EN_MASK;
-+		nbl_hw_wr_regs(hw_mgt, NBL_DSTORE_PORT_DROP_TH_REG(i), &drop_th,
-+			       sizeof(drop_th));
-+		spin_unlock(&hw_mgt->reg_lock);
-+	}
-+
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_rd_regs(hw_mgt, NBL_DSTORE_DISC_BP_TH, &bp_th, sizeof(bp_th));
-+	bp_th |= FIELD_PREP(NBL_DSTORE_DISC_BP_TH_EN_MASK, 1);
-+	nbl_hw_wr_regs(hw_mgt, NBL_DSTORE_DISC_BP_TH, &bp_th, sizeof(bp_th));
-+	spin_unlock(&hw_mgt->reg_lock);
-+
-+	nbl_hw_get_fw_eth_map(hw_mgt, &eth_bitmap);
-+	for (i = 0; i < NBL_MAX_ETHERNET; i++) {
-+		if (!(eth_bitmap & BIT(i)))
-+			continue;
-+		spin_lock(&hw_mgt->reg_lock);
-+		nbl_hw_rd_regs(hw_mgt, NBL_DSTORE_D_DPORT_FC_TH_REG(i), &fc_th,
-+			       sizeof(fc_th));
-+		fc_th &= ~(NBL_DSTORE_D_DPORT_FC_XOFF_TH_MASK |
-+			   NBL_DSTORE_D_DPORT_FC_XON_TH_MASK);
-+		if (speed == NBL_FW_PORT_SPEED_100G) {
-+			fc_th |=
-+				FIELD_PREP(NBL_DSTORE_D_DPORT_FC_XOFF_TH_MASK,
-+					   NBL_DSTORE_DROP_XOFF_TH_100G) |
-+				FIELD_PREP(NBL_DSTORE_D_DPORT_FC_XON_TH_MASK,
-+					   NBL_DSTORE_DROP_XON_TH_100G);
-+		} else {
-+			fc_th |=
-+				FIELD_PREP(NBL_DSTORE_D_DPORT_FC_XOFF_TH_MASK,
-+					   NBL_DSTORE_DROP_XOFF_TH) |
-+				FIELD_PREP(NBL_DSTORE_D_DPORT_FC_XON_TH_MASK,
-+					   NBL_DSTORE_DROP_XON_TH);
-+		}
-+
-+		fc_th |= FIELD_PREP(NBL_DSTORE_D_DPORT_FC_FC_EN_MASK, 1);
-+		nbl_hw_wr_regs(hw_mgt, NBL_DSTORE_D_DPORT_FC_TH_REG(i), &fc_th,
-+			       sizeof(fc_th));
-+		spin_unlock(&hw_mgt->reg_lock);
-+	}
-+}
-+
-+static void nbl_dvn_descreq_num_cfg(struct nbl_hw_mgt *hw_mgt, u8 descreq_num)
-+{
-+	u8 split_ring_num = (descreq_num >> 3) & 0x1;
-+	u8 ring_num = descreq_num & 0x7;
-+	u32 num_cfg;
-+	u32 reg_val;
-+
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_rd_regs(hw_mgt, NBL_DVN_DESCREQ_NUM_CFG, &reg_val,
-+		       sizeof(reg_val));
-+
-+	num_cfg = FIELD_PREP(NBL_DVN_DESCREQ_NUM_CFG_AVRING_DESREQ_NUM_CFG_MASK,
-+			     split_ring_num) |
-+		  FIELD_PREP(NBL_DVN_DESCREQ_NUM_CFG_PACKED_L1_NUM_MASK,
-+			     ring_num);
-+	reg_val &= ~(NBL_DVN_DESCREQ_NUM_CFG_AVRING_DESREQ_NUM_CFG_MASK |
-+		NBL_DVN_DESCREQ_NUM_CFG_PACKED_L1_NUM_MASK);
-+	reg_val |= num_cfg;
-+	nbl_hw_wr_regs(hw_mgt, NBL_DVN_DESCREQ_NUM_CFG, &reg_val,
-+		       sizeof(reg_val));
-+	spin_unlock(&hw_mgt->reg_lock);
++	return nbl_res_intr_cfg_msix_map(disp_mgt->res_mgt, common->mgt_pf,
++					 num_net_msix, num_others_msix,
++					 net_msix_mask_en);
 +}
 +
 +/*
-+ * Relaxed ordering policy, shared by nbl_dvn_init() and nbl_uvn_init().
-+ *
-+ * NBL_DVN_DIF_REQ_RD_RO_FLAG and NBL_UVN_DIF_REQ_RO_FLAG are chip-wide DP
-+ * registers, but the bits in them only allow the RO attribute on the DMA
-+ * the block issues on behalf of a queue.  Which function a given request
-+ * belongs to is known to the datapath, not to these registers, so the
-+ * per-requester DEVCTL En RO bit is still applied on top of them - PCIe
-+ * requires it, a Function must not set the RO attribute while its own
-+ * En RO bit is clear.  A sibling PF that has RO disabled in its DEVCTL
-+ * therefore keeps getting non-RO requests even though these bits are set
-+ * chip-wide.
-+ *
-+ * That is also why the value is sampled from the control PF: it is the
-+ * only function this probe can be sure about, and siblings only bind
-+ * after func 0 has finished init_module().
-+ *
-+ * The bits are written once, here.  A later DEVCTL change on any function
-+ * - setpci, a guest taking the PF over through vfio-pci, an erratum
-+ * workaround - is not picked up; the hardware gate above is what keeps
-+ * such a change correct, not a re-read.
++ * Precondition: caller must disable mailbox IRQ_RDY and switch send_msg
++ * to the polling path before issuing this RPC. The responder rewrites
++ * the requester's mailbox MSI-X routing during the resource op, so the
++ * ACK cannot rely on interrupt wakeup while routing is in flux.
 + */
-+static void nbl_dvn_init(struct nbl_hw_mgt *hw_mgt, u8 speed)
++static int
++nbl_disp_chan_cfg_msix_map_req(struct nbl_dispatch_mgt *disp_mgt,
++			       u16 num_net_msix, u16 num_others_msix,
++			       bool net_msix_mask_en)
 +{
-+	u32 timeout = 0;
-+	u32 ro_flag = 0;
-+
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_wr32(hw_mgt, NBL_DVN_ECPU_QUEUE_NUM, 0);
-+	spin_unlock(&hw_mgt->reg_lock);
-+
-+	timeout = FIELD_PREP(NBL_DVN_DESC_WR_MERGE_TIMEOUT_CFG_CYCLE_MASK,
-+			     DEFAULT_DVN_DESC_WR_MERGE_TIMEOUT_MAX);
-+	nbl_hw_wr_regs_lock(hw_mgt, NBL_DVN_DESC_WR_MERGE_TIMEOUT, &timeout,
-+			    sizeof(timeout));
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_rd_regs(hw_mgt, NBL_DVN_DIF_REQ_RD_RO_FLAG, &ro_flag,
-+		       sizeof(ro_flag));
-+	if (pcie_relaxed_ordering_enabled(hw_mgt->common->pdev)) {
-+		ro_flag |=
-+			FIELD_PREP(NBL_DVN_DIF_REQ_RD_RO_FLAG_DESC_RO_EN_MASK,
-+				   1) |
-+			FIELD_PREP(NBL_DVN_DIF_REQ_RD_RO_FLAG_DATA_RO_EN_MASK,
-+				   1) |
-+			FIELD_PREP(NBL_DVN_DIF_REQ_RD_RO_FLAG_AVRING_RO_EN_MASK,
-+				   1);
-+	} else {
-+		ro_flag &=
-+			~(FIELD_PREP(NBL_DVN_DIF_REQ_RD_RO_FLAG_DESC_RO_EN_MASK,
-+				     1) |
-+			FIELD_PREP(NBL_DVN_DIF_REQ_RD_RO_FLAG_DATA_RO_EN_MASK,
-+				   1) |
-+			FIELD_PREP(NBL_DVN_DIF_REQ_RD_RO_FLAG_AVRING_RO_EN_MASK,
-+				   1));
-+	}
-+	nbl_hw_wr_regs(hw_mgt, NBL_DVN_DIF_REQ_RD_RO_FLAG, &ro_flag,
-+		       sizeof(ro_flag));
-+	spin_unlock(&hw_mgt->reg_lock);
-+	if (speed == NBL_FW_PORT_SPEED_100G)
-+		nbl_dvn_descreq_num_cfg(hw_mgt,
-+					DEFAULT_DVN_100G_DESCREQ_NUMCFG);
-+	else
-+		nbl_dvn_descreq_num_cfg(hw_mgt, DEFAULT_DVN_DESCREQ_NUMCFG);
-+}
-+
-+static void nbl_uvn_init(struct nbl_hw_mgt *hw_mgt)
-+{
-+	u16 wr_timeout = NBL_UVN_DESC_WR_TIMEOUT_VAL;
-+	u32 timeout = NBL_UVN_DESC_RD_WAIT_TICKS;
-+	u32 prefetch_init = 0;
-+	bool ro_enabled;
-+	u32 flag = 0;
-+	u32 mask = 0;
-+	u32 quirks;
-+	u32 reg_val;
-+
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_wr32(hw_mgt, NBL_UVN_ECPU_QUEUE_NUM, 0);
-+	nbl_hw_wr32(hw_mgt, NBL_UVN_DESC_RD_WAIT, timeout);
-+	nbl_hw_rd_regs(hw_mgt, NBL_UVN_DESC_WR_TIMEOUT,
-+		       &reg_val, sizeof(reg_val));
-+	reg_val &= ~NBL_UVN_DESC_WR_TIMEOUT_NUM_MASK;
-+	reg_val |= FIELD_PREP(NBL_UVN_DESC_WR_TIMEOUT_NUM_MASK, wr_timeout);
-+	nbl_hw_wr_regs(hw_mgt, NBL_UVN_DESC_WR_TIMEOUT, &reg_val,
-+		       sizeof(reg_val));
-+	/* See the relaxed ordering policy above nbl_dvn_init() */
-+	ro_enabled = pcie_relaxed_ordering_enabled(hw_mgt->common->pdev);
-+
-+	nbl_hw_rd_regs(hw_mgt, NBL_UVN_DIF_REQ_RO_FLAG, &flag, sizeof(flag));
-+	if (ro_enabled) {
-+		flag |= FIELD_PREP(NBL_UVN_DIF_REQ_RO_FLAG_AVAIL_RD_MASK, 1) |
-+		FIELD_PREP(NBL_UVN_DIF_REQ_RO_FLAG_DESC_RD_MASK, 1) |
-+		FIELD_PREP(NBL_UVN_DIF_REQ_RO_FLAG_PKT_WR_MASK, 1);
-+		flag &= ~FIELD_PREP(NBL_UVN_DIF_REQ_RO_FLAG_DESC_WR_MASK, 1);
-+	} else {
-+		flag &= ~(FIELD_PREP(NBL_UVN_DIF_REQ_RO_FLAG_AVAIL_RD_MASK, 1) |
-+			  FIELD_PREP(NBL_UVN_DIF_REQ_RO_FLAG_DESC_RD_MASK, 1) |
-+			  FIELD_PREP(NBL_UVN_DIF_REQ_RO_FLAG_PKT_WR_MASK, 1) |
-+			  FIELD_PREP(NBL_UVN_DIF_REQ_RO_FLAG_DESC_WR_MASK, 1));
-+	}
-+	nbl_hw_wr_regs(hw_mgt, NBL_UVN_DIF_REQ_RO_FLAG, &flag, sizeof(flag));
-+
-+	nbl_hw_rd_regs(hw_mgt, NBL_UVN_QUEUE_ERR_MASK, &mask, sizeof(mask));
-+	mask |= FIELD_PREP(NBL_UVN_QUEUE_ERR_MASK_DIF_ERR_MASK, 1);
-+
-+	nbl_hw_wr_regs(hw_mgt, NBL_UVN_QUEUE_ERR_MASK, &mask, sizeof(mask));
-+
-+	spin_unlock(&hw_mgt->reg_lock);
-+	quirks = nbl_hw_get_quirks(hw_mgt);
-+	/*
-+	 * sel=0: use configured num; sel=1: use internal calc (max 32)
-+	 * Default is sel=1, unless NBL_QUIRK_UVN_PREFETCH_ALIGN is set,
-+	 * in which case override to sel=0.
-+	 */
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_rd_regs(hw_mgt, NBL_UVN_DESC_PREFETCH_INIT, &reg_val,
-+		       sizeof(reg_val));
-+	prefetch_init =
-+		FIELD_PREP(NBL_UVN_DESC_PREFETCH_INIT_NUM_MASK,
-+			   NBL_UVN_DESC_PREFETCH_NUM) |
-+		FIELD_PREP(NBL_UVN_DESC_PREFETCH_INIT_SEL_MASK,
-+			   (quirks & NBL_QUIRK_UVN_PREFETCH_ALIGN) ? 0 : 1);
-+	reg_val &= ~(NBL_UVN_DESC_PREFETCH_INIT_NUM_MASK |
-+		NBL_UVN_DESC_PREFETCH_INIT_SEL_MASK);
-+	reg_val |= prefetch_init;
-+	nbl_hw_wr_regs(hw_mgt, NBL_UVN_DESC_PREFETCH_INIT, &reg_val,
-+		       sizeof(reg_val));
-+	spin_unlock(&hw_mgt->reg_lock);
-+}
-+
-+static void nbl_uqm_init(struct nbl_hw_mgt *hw_mgt)
-+{
-+	u32 que_type = 0;
-+	u32 cnt = 0;
-+	int i;
-+
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_wr_regs(hw_mgt, NBL_UQM_FWD_DROP_CNT, &cnt, sizeof(cnt));
-+
-+	nbl_hw_wr_regs(hw_mgt, NBL_UQM_DROP_PKT_CNT, &cnt, sizeof(cnt));
-+	nbl_hw_wr_regs(hw_mgt, NBL_UQM_DROP_PKT_SLICE_CNT, &cnt, sizeof(cnt));
-+	nbl_hw_wr_regs(hw_mgt, NBL_UQM_DROP_PKT_LEN_ADD_CNT, &cnt, sizeof(cnt));
-+	nbl_hw_wr_regs(hw_mgt, NBL_UQM_DROP_HEAD_PNTR_ADD_CNT, &cnt,
-+		       sizeof(cnt));
-+	nbl_hw_wr_regs(hw_mgt, NBL_UQM_DROP_WEIGHT_ADD_CNT, &cnt, sizeof(cnt));
-+
-+	for (i = 0; i < NBL_UQM_PORT_DROP_DEPTH; i++) {
-+		nbl_hw_wr_regs(hw_mgt,
-+			       NBL_UQM_PORT_DROP_PKT_CNT + (sizeof(cnt) * i),
-+			       &cnt, sizeof(cnt));
-+		nbl_hw_wr_regs(hw_mgt,
-+			       NBL_UQM_PORT_DROP_PKT_SLICE_CNT +
-+				       (sizeof(cnt) * i),
-+			       &cnt, sizeof(cnt));
-+		nbl_hw_wr_regs(hw_mgt,
-+			       NBL_UQM_PORT_DROP_PKT_LEN_ADD_CNT +
-+				       (sizeof(cnt) * i),
-+			       &cnt, sizeof(cnt));
-+		nbl_hw_wr_regs(hw_mgt,
-+			       NBL_UQM_PORT_DROP_HEAD_PNTR_ADD_CNT +
-+				       (sizeof(cnt) * i),
-+			       &cnt, sizeof(cnt));
-+		nbl_hw_wr_regs(hw_mgt,
-+			       NBL_UQM_PORT_DROP_WEIGHT_ADD_CNT +
-+				       (sizeof(cnt) * i),
-+			       &cnt, sizeof(cnt));
-+	}
-+
-+	for (i = 0; i < NBL_UQM_DPORT_DROP_DEPTH; i++)
-+		nbl_hw_wr_regs(hw_mgt,
-+			       NBL_UQM_DPORT_DROP_CNT + (sizeof(cnt) * i), &cnt,
-+			       sizeof(cnt));
-+	/* bit0: 0=bp mode, 1=drop mode, resv bit1-31 */
-+	nbl_hw_wr_regs(hw_mgt, NBL_UQM_QUE_TYPE, &que_type, sizeof(que_type));
-+	spin_unlock(&hw_mgt->reg_lock);
-+}
-+
-+static int nbl_dp_init(struct nbl_hw_mgt *hw_mgt, u8 speed, u8 eth_num)
-+{
++	struct nbl_common_info *common = disp_mgt->common;
++	struct nbl_chan_param_cfg_msix_map param = { 0 };
++	struct nbl_chan_send_info chan_send = {0};
 +	int ret;
 +
-+	nbl_dped_init(hw_mgt);
-+	nbl_uped_init(hw_mgt);
-+	ret = nbl_shaping_init(hw_mgt, speed);
++	param.num_net_msix = cpu_to_le16(num_net_msix);
++	param.num_others_msix = cpu_to_le16(num_others_msix);
++	param.msix_mask_en = cpu_to_le16(!!net_msix_mask_en);
++
++	nbl_chan_fill_send_info(&chan_send, common->mgt_pf,
++				NBL_CHAN_MSG_CONFIGURE_MSIX_MAP,
++				&param, sizeof(param),
++				NULL, 0, 1);
++	ret = nbl_chan_send_msg(disp_mgt->chan_mgt, &chan_send);
 +	if (ret)
 +		return ret;
-+	nbl_dsch_qid_max_init(hw_mgt);
-+	ret = nbl_ustore_init(hw_mgt, eth_num);
-+	if (ret)
-+		return ret;
-+	nbl_dstore_init(hw_mgt, speed);
-+	nbl_dvn_init(hw_mgt, speed);
-+	nbl_uvn_init(hw_mgt);
-+	nbl_uqm_init(hw_mgt);
 +	return 0;
 +}
 +
-+static void nbl_host_padpt_init(struct nbl_hw_mgt *hw_mgt)
++static void nbl_disp_chan_cfg_msix_map_resp(void *priv, u16 src_id, u16 msg_id,
++					    void *data, u32 data_len)
 +{
-+	/* padpt flow  control register */
-+	spin_lock(&hw_mgt->reg_lock);
-+	nbl_hw_wr32(hw_mgt, NBL_HOST_PADPT_HOST_CFG_FC_CPLH_UP,
-+		    NBL_HOST_PADPT_CFG_FC_CPLH_UP_VAL);
-+	nbl_hw_wr32(hw_mgt, NBL_HOST_PADPT_HOST_CFG_FC_PD_DN,
-+		    NBL_HOST_PADPT_CFG_FC_PD_DN_VAL);
-+	nbl_hw_wr32(hw_mgt, NBL_HOST_PADPT_HOST_CFG_FC_PH_DN,
-+		    NBL_HOST_PADPT_CFG_FC_PH_DN_VAL);
-+	nbl_hw_wr32(hw_mgt, NBL_HOST_PADPT_HOST_CFG_FC_NPH_DN,
-+		    NBL_HOST_PADPT_CFG_FC_NPH_DN_VAL);
-+	spin_unlock(&hw_mgt->reg_lock);
-+}
-+
-+static void nbl_intf_init(struct nbl_hw_mgt *hw_mgt)
-+{
-+	nbl_host_padpt_init(hw_mgt);
-+}
-+
-+/*
-+ * Read-modify-write under reg_lock: NBL_DRIVER_STATUS_BIT is the only
-+ * bit the driver owns, and the RMW writes back every other bit exactly
-+ * as it read it, so firmware state in those bits survives.
-+ *
-+ * That only holds against concurrent CPU writers.  reg_lock cannot
-+ * serialise against firmware, and the register has no documented
-+ * W1S/W1C form that would let the driver flip bit 16 without the
-+ * read-modify-write; see NBL_DRIVER_STATUS_REG.
-+ */
-+static void nbl_hw_set_driver_status(struct nbl_hw_mgt *hw_mgt, bool active)
-+{
-+	u32 status;
-+
-+	spin_lock(&hw_mgt->reg_lock);
-+	status = nbl_hw_rd32(hw_mgt, NBL_DRIVER_STATUS_REG);
-+
-+	status &= ~BIT(NBL_DRIVER_STATUS_BIT);
-+	status |= FIELD_PREP(BIT(NBL_DRIVER_STATUS_BIT), active);
-+
-+	nbl_hw_wr32(hw_mgt, NBL_DRIVER_STATUS_REG, status);
-+	spin_unlock(&hw_mgt->reg_lock);
-+}
-+
-+/*
-+ * Setting driver status to false notifies firmware to clean up per-PF
-+ * hardware state such as qinfo registers.
-+ *
-+ * Note: firmware does NOT automatically revert chip-wide registers
-+ * configured in this init flow. Those chip-wide settings remain valid
-+ * until chip reset or explicitly overwritten by driver.
-+ *
-+ * This deinit_module only clears driver active status and flush writes.
-+ * It does NOT reset or restore chip-wide datapath registers.
-+ *
-+ * Firmware cleanup is asynchronous with no completion status register.
-+ * The flush only guarantees the status write reached the device; the
-+ * bounded delay after it (NBL_FW_CLEANUP_SYNC_MIN_US) is best-effort and
-+ * does not guarantee that the firmware pass has finished.  The ordering
-+ * this relies on is the device-link one: the siblings are consumers of
-+ * the control PF, so they are unbound first, and that link is created
-+ * with DL_FLAG_AUTOPROBE_CONSUMER.  AUTOPROBE only re-probes consumers,
-+ * never the control PF itself, so a later init_module() needs an admin
-+ * (or a driver rebind) to bind this PF again, and only then does the
-+ * core re-probe the siblings.  Both steps are far slower than the
-+ * firmware pass, but there is no hard firmware handshake.
-+ *
-+ * Caller must ensure no new DMA is initiated after this point.
-+ * The mailbox channel is stopped by nbl_chan_teardown_queue()
-+ * before this function is called, so no in-flight mailbox DMA
-+ * remains.
-+ */
-+void nbl_hw_deinit_module(struct nbl_hw_mgt *hw_mgt)
-+{
-+	nbl_hw_set_driver_status(hw_mgt, false);
-+	/* ensure driver_status reaches the chip */
-+	nbl_hw_flush_writes(hw_mgt);
-+	/*
-+	 * Give the asynchronous firmware cleanup pass time to settle
-+	 * before returning; best-effort, see NBL_FW_CLEANUP_SYNC_MIN_US.
-+	 */
-+	usleep_range(NBL_FW_CLEANUP_SYNC_MIN_US, NBL_FW_CLEANUP_SYNC_MAX_US);
-+}
-+
-+static bool nbl_hw_eth_speed_valid(u8 speed)
-+{
-+	switch (speed) {
-+	case NBL_FW_PORT_SPEED_10G:
-+	case NBL_FW_PORT_SPEED_25G:
-+	case NBL_FW_PORT_SPEED_50G:
-+	case NBL_FW_PORT_SPEED_100G:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static bool nbl_hw_eth_num_valid(u8 eth_num)
-+{
-+	return eth_num == 1 || eth_num == 2 || eth_num == 4;
-+}
-+
-+/*
-+ * Clear a stale driver_status active bit before this probe programs any
-+ * per-PF state.
-+ *
-+ * A previous kernel instance can leave the bit set (kexec, or an unload
-+ * that never reached deinit_module()) and firmware then never ran the
-+ * per-PF cleanup it drives off the 1 -> 0 transition.  That cleanup
-+ * reclaims the mailbox QINFO routing and the qinfo registers, which is
-+ * exactly what nbl_dev_setup_chan_qinfo() and nbl_chan_setup_queue()
-+ * write later in this probe.
-+ *
-+ * So the ordering this has to guarantee is: clear the bit before any of
-+ * that per-PF state is programmed, and before the mailbox queue is live
-+ * so the cleanup cannot reclaim routing under an in-flight transfer.
-+ * Clearing it later - once nbl_dev_init() has programmed the routing and
-+ * enabled the queue - wipes those registers and leaves the inter-PF
-+ * mailbox dead, so sibling PFs' RPCs time out in nbl_dev_start() and
-+ * their probes fail.  That is why init_module() must not do it.
-+ *
-+ * Only the control PF owns this chip-wide handshake.  The bounded wait
-+ * after the clear is best-effort, see NBL_FW_CLEANUP_SYNC_MIN_US.
-+ */
-+static void nbl_hw_clear_stale_status(struct nbl_hw_mgt *hw_mgt)
-+{
-+	u32 status;
-+
-+	if (!hw_mgt->common->has_ctrl)
-+		return;
-+
-+	/*
-+	 * Unlocked read: this runs only from the serialized control-PF probe,
-+	 * and the driver is the only writer of NBL_DRIVER_STATUS_BIT.  A stale
-+	 * sample at worst causes one redundant clear plus sleep; the
-+	 * authoritative update happens under reg_lock in
-+	 * nbl_hw_set_driver_status().
-+	 *
-+	 * A clear bit takes the early return instead of another sleep: it
-+	 * means there is no cleanup pass of ours to wait for, either because
-+	 * firmware is idle or because the previous unbind's deinit_module()
-+	 * started the pass and already waited it out after the transition,
-+	 * before this PF could be probed again.  Nothing here can poll for
-+	 * the end of the pass, so the unbind path is where the wait lives.
-+	 */
-+	status = nbl_hw_rd32(hw_mgt, NBL_DRIVER_STATUS_REG);
-+	if (!(status & BIT(NBL_DRIVER_STATUS_BIT)))
-+		return;
-+
-+	dev_warn(hw_mgt->common->dev,
-+		 "driver_status already set, stale cleanup forced\n");
-+	nbl_hw_set_driver_status(hw_mgt, false);
-+	nbl_hw_flush_writes(hw_mgt);
-+	usleep_range(NBL_FW_CLEANUP_SYNC_MIN_US, NBL_FW_CLEANUP_SYNC_MAX_US);
-+}
-+
-+/*
-+ * Firmware brings the chip up at power-up, but the chip-wide datapath
-+ * registers this programs (SHAPING, DSCH, USTORE/DSTORE, DVN/UVN, UQM,
-+ * PADPT) are not part of that: the driver owns them from here until chip
-+ * reset, and firmware does not revert them when driver_status goes low -
-+ * see nbl_hw_deinit_module().
-+ *
-+ * The driver_status handshake is entered from a known state: a stale
-+ * active bit is cleared earlier, in nbl_hw_init_leonis(), before this
-+ * probe programs any per-PF state.  It must not be cleared here, because
-+ * the mailbox QINFO routing and the mailbox queue registers are already
-+ * programmed by then and the cleanup the 1 -> 0 transition starts would
-+ * reclaim them; see nbl_hw_clear_stale_status().
-+ */
-+int nbl_hw_init_module(struct nbl_hw_mgt *hw_mgt, u8 eth_speed,
-+		       u8 eth_num)
-+{
++	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
++	struct device *dev = disp_mgt->common->dev;
++	struct nbl_chan_param_cfg_msix_map param = { 0 };
++	struct nbl_chan_ack_info chan_ack;
++	int err = 0;
++	u32 rel_pf_id;
 +	int ret;
 +
-+	if (!nbl_hw_eth_speed_valid(eth_speed)) {
-+		dev_err(hw_mgt->common->dev, "Invalid eth_speed %u\n",
-+			eth_speed);
-+		return -EINVAL;
++	ret = nbl_common_func_id_to_rel_pf_id(disp_mgt->common, src_id,
++					      &rel_pf_id);
++	if (ret) {
++		err = -EPERM;
++		goto ack_out;
 +	}
-+	if (!nbl_hw_eth_num_valid(eth_num)) {
-+		dev_err(hw_mgt->common->dev, "Invalid eth_num %u\n", eth_num);
-+		return -EINVAL;
++	if (rel_pf_id >= disp_mgt->common->max_pf) {
++		err = -EPERM;
++		goto ack_out;
 +	}
++	if (data_len < sizeof(param)) {
++		err = -EBADMSG;
++		goto ack_out;
++	}
++	memcpy(&param, data, sizeof(param));
 +
-+	ret = nbl_dp_init(hw_mgt, eth_speed, eth_num);
++	/*
++	 * The vector counts come from the peer PF.  A peer is
++	 * trusted: hardware and firmware forbid PF passthrough to
++	 * guests (see nbl_get_func_param()), so every peer runs this
++	 * same host driver, and the resource layer bounds each count
++	 * and their sum by the per-function map table size.
++	 *
++	 * No per-function quota is enforced: the mailbox is an
++	 * internal interface between instances of this same driver,
++	 * not a boundary against untrusted code.  The only outcome of
++	 * an oversized request within those bounds is -EAGAIN for the
++	 * functions that configure afterwards; it cannot corrupt
++	 * state.  The request's slow path (an allocation plus a
++	 * quiesce wait under intr_mgt->lock) is bounded per request
++	 * and sits inside the same trust boundary.
++	 */
++	ret = nbl_res_intr_cfg_msix_map(disp_mgt->res_mgt, src_id,
++					le16_to_cpu(param.num_net_msix),
++					le16_to_cpu(param.num_others_msix),
++					!!le16_to_cpu(param.msix_mask_en));
++	/* Forward the resource errno verbatim to the requester */
++	if (ret)
++		err = ret;
++ack_out:
++	nbl_chan_fill_ack_info(&chan_ack, src_id,
++			       NBL_CHAN_MSG_CONFIGURE_MSIX_MAP, msg_id,
++			       err, NULL, 0);
++	ret = nbl_chan_send_ack(disp_mgt->chan_mgt, &chan_ack);
++	if (ret)
++		dev_err(dev,
++			"channel send ack failed with ret: %d, msg_type: %d\n",
++			ret, NBL_CHAN_MSG_CONFIGURE_MSIX_MAP);
++}
++
++/*
++ * Precondition: caller must disable mailbox IRQ_RDY and switch send_msg
++ * to the polling path before issuing this RPC. The responder retargets
++ * the requester's mailbox MSI-X routing during the resource op, so the
++ * ACK cannot rely on interrupt wakeup while routing is in flux.
++ */
++static int nbl_disp_chan_destroy_msix_map_req(struct nbl_dispatch_mgt *disp_mgt)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++	struct nbl_chan_send_info chan_send = {0};
++	int ret;
++
++	nbl_chan_fill_send_info(&chan_send, common->mgt_pf,
++				NBL_CHAN_MSG_DESTROY_MSIX_MAP,
++				NULL, 0, NULL, 0, 1);
++	ret = nbl_chan_send_msg(disp_mgt->chan_mgt, &chan_send);
 +	if (ret)
 +		return ret;
-+	nbl_intf_init(hw_mgt);
-+	nbl_hw_set_driver_status(hw_mgt, true);
-+	/* ensure registers written */
-+	nbl_hw_flush_writes(hw_mgt);
-+
 +	return 0;
 +}
 +
- /*
-  * nbl_hw_set_mailbox_irq - read-modify-write NBL_MAILBOX_QINFO_MAP_REG_ARR
-  *
-@@ -671,6 +1463,15 @@ int nbl_hw_init_leonis(struct nbl_adapter *adapter)
- 	hw_mgt->mailbox_bar_size = bar_len;
- 	spin_lock_init(&hw_mgt->reg_lock);
- 
-+	/*
-+	 * Clear a stale driver_status now, while this is the only register
-+	 * access this probe has done: the firmware cleanup the 1 -> 0
-+	 * transition starts reclaims the mailbox QINFO routing and qinfo
-+	 * registers that nbl_dev_init() programs later, so it must not be
-+	 * deferred to init_module(); see nbl_hw_clear_stale_status().
-+	 */
-+	nbl_hw_clear_stale_status(hw_mgt);
++static void nbl_disp_chan_destroy_msix_map_resp(void *priv, u16 src_id,
++						u16 msg_id, void *data,
++						u32 data_len)
++{
++	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
++	struct device *dev = disp_mgt->common->dev;
++	struct nbl_chan_ack_info chan_ack;
++	int err = 0;
++	u32 rel_pf_id;
++	int ret;
 +
- 	adapter->intf.hw_mgt = hw_mgt;
- 	adapter->core.hw_mgt = hw_mgt;
- 
-diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.h b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.h
-index 543623b5a..62dd474b7 100644
---- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.h
-+++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.h
-@@ -11,12 +11,45 @@
- #include "../../nbl_include/nbl_include.h"
- #include "../nbl_hw_reg.h"
- 
++	ret = nbl_common_func_id_to_rel_pf_id(disp_mgt->common, src_id,
++					      &rel_pf_id);
++	if (ret) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (rel_pf_id >= disp_mgt->common->max_pf) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	ret = nbl_res_intr_destroy_msix_map(disp_mgt->res_mgt, src_id);
++	/* Forward the resource errno verbatim to the requester */
++	if (ret)
++		err = ret;
++ack_out:
++	nbl_chan_fill_ack_info(&chan_ack, src_id,
++			       NBL_CHAN_MSG_DESTROY_MSIX_MAP, msg_id,
++			       err, NULL, 0);
++	ret = nbl_chan_send_ack(disp_mgt->chan_mgt, &chan_ack);
++	if (ret)
++		dev_err(dev,
++			"channel send ack failed with ret: %d, msg_type: %d\n",
++			ret, NBL_CHAN_MSG_DESTROY_MSIX_MAP);
++}
++
 +/*
-+ * Chip-wide driver-present handshake with firmware.
-+ *
-+ * NBL_DRIVER_STATUS_BIT is the only bit the driver owns: setting it tells
-+ * firmware that a driver is bound, and the 1 -> 0 transition starts the
-+ * firmware pass that reclaims per-PF state (mailbox QINFO routing, qinfo
-+ * registers).  Every other bit of this register belongs to firmware and
-+ * the driver must leave it as it read it.
-+ *
-+ * Because the register is shared, bit 16 can only be changed with a
-+ * read-modify-write: it has no documented W1S/W1C semantics that would
-+ * let the driver set or clear that one bit atomically.  reg_lock makes
-+ * the read-modify-write atomic with respect to other CPU writers, but it
-+ * cannot serialise against firmware, so a firmware update to another bit
-+ * landing between the read and the write would be written back stale.
-+ * No such firmware update is known to race the three driver callers
-+ * (the probe-time clear, init_module() and deinit_module()), but that is
-+ * an observation about this hardware revision, not a guarantee the
-+ * driver can enforce.
++ * Precondition: caller must disable mailbox IRQ_RDY and switch send_msg
++ * to the polling path before issuing this RPC. The responder rewrites
++ * the requester's own mailbox MSI-X routing (MSIX_IDX / MSIX_IDX_VALID)
++ * before the ACK is sent, so the ACK cannot rely on interrupt wakeup
++ * while routing is in flux.
 + */
-+#define NBL_DRIVER_STATUS_REG			0x1300444
-+#define NBL_DRIVER_STATUS_BIT			16
++static int nbl_disp_chan_set_mailbox_irq_req(struct nbl_dispatch_mgt *disp_mgt,
++					     u16 vector_id, bool en_msix)
++{
++	struct nbl_chan_param_set_mailbox_irq param = { 0 };
++	struct nbl_common_info *common = disp_mgt->common;
++	struct nbl_chan_send_info chan_send = {0};
++	int ret;
 +
- /*  ----------  REG BASE ADDR  ----------  */
- /* Interface modules base addr */
- #define NBL_INTF_HOST_PCOMPLETER_BASE		0x00f08000
- #define NBL_INTF_HOST_PADPT_BASE		0x00f4c000
- #define NBL_INTF_HOST_MAILBOX_BASE		0x00fb0000
- #define NBL_INTF_HOST_PCIE_BASE			0X01504000
-+/* DP modules base addr */
-+#define NBL_DP_USTORE_BASE			0x00104000
-+#define NBL_DP_UQM_BASE				0x00114000
-+#define NBL_DP_UPED_BASE			0x0015c000
-+#define NBL_DP_UVN_BASE				0x00244000
-+#define NBL_DP_DSCH_BASE			0x00404000
-+#define NBL_DP_SHAPING_BASE			0x00504000
-+#define NBL_DP_DVN_BASE				0x00514000
-+#define NBL_DP_DSTORE_BASE			0x00704000
-+#define NBL_DP_DPED_BASE			0x0075c000
- /*  --------  MAILBOX BAR2 -----  */
- #define NBL_MAILBOX_NOTIFY_ADDR			0x00000000
- #define NBL_MAILBOX_QINFO_CFG_RX_TABLE_ADDR	0x10
-@@ -56,6 +89,17 @@ struct nbl_mailbox_qinfo_cfg_table {
- #define NBL_PCIE_BUS_MASK	GENMASK(12, 5)
++	param.vector_id = cpu_to_le16(vector_id);
++	param.en_msix = !!en_msix;
++
++	nbl_chan_fill_send_info(&chan_send, common->mgt_pf,
++				NBL_CHAN_MSG_MAILBOX_SET_IRQ,
++				&param, sizeof(param), NULL, 0, 1);
++	ret = nbl_chan_send_msg(disp_mgt->chan_mgt, &chan_send);
++	if (ret)
++		return ret;
++	return 0;
++}
++
++static void nbl_disp_chan_set_mailbox_irq_resp(void *priv, u16 src_id,
++					       u16 msg_id, void *data,
++					       u32 data_len)
++{
++	struct nbl_dispatch_mgt *disp_mgt = (struct nbl_dispatch_mgt *)priv;
++	struct nbl_chan_param_set_mailbox_irq param = { 0 };
++	struct device *dev = disp_mgt->common->dev;
++	struct nbl_chan_ack_info chan_ack;
++	int err = 0;
++	u16 vector_id;
++	u32 rel_pf_id;
++	bool en_msix;
++	int ret;
++
++	ret = nbl_common_func_id_to_rel_pf_id(disp_mgt->common, src_id,
++					      &rel_pf_id);
++	if (ret) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (rel_pf_id >= disp_mgt->common->max_pf) {
++		err = -EPERM;
++		goto ack_out;
++	}
++	if (data_len < sizeof(param)) {
++		err = -EBADMSG;
++		goto ack_out;
++	}
++	memcpy(&param, data, sizeof(param));
++	vector_id = le16_to_cpu(param.vector_id);
++	en_msix = !!param.en_msix;
++
++	ret = nbl_res_intr_set_mailbox_irq(disp_mgt->res_mgt, src_id, vector_id,
++					   en_msix);
++	/* Forward the resource errno verbatim to the requester */
++	if (ret)
++		err = ret;
++
++ack_out:
++	nbl_chan_fill_ack_info(&chan_ack, src_id,
++			       NBL_CHAN_MSG_MAILBOX_SET_IRQ, msg_id,
++			       err, NULL, 0);
++	ret = nbl_chan_send_ack(disp_mgt->chan_mgt, &chan_ack);
++	if (ret)
++		dev_err(dev,
++			"channel send ack failed with ret: %d, msg_type: %d\n",
++			ret, NBL_CHAN_MSG_MAILBOX_SET_IRQ);
++}
++
++static int nbl_disp_destroy_msix_map(struct nbl_dispatch_mgt *disp_mgt)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++
++	return nbl_res_intr_destroy_msix_map(disp_mgt->res_mgt, common->mgt_pf);
++}
++
++static int nbl_disp_set_mailbox_irq(struct nbl_dispatch_mgt *disp_mgt,
++				    u16 vector_id, bool en_msix)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++
++	return nbl_res_intr_set_mailbox_irq(disp_mgt->res_mgt, common->mgt_pf,
++					    vector_id, en_msix);
++}
++
++static int nbl_disp_get_vsi_id(struct nbl_dispatch_mgt *disp_mgt, u16 type,
++			       u16 *vsi_id)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++
++	return nbl_res_func_id_to_vsi_id(disp_mgt->res_mgt, common->mgt_pf,
++					 type, vsi_id);
++}
++
++static int nbl_disp_get_eth_id(struct nbl_dispatch_mgt *disp_mgt, u16 vsi_id,
++			       u8 *eth_num, u8 *eth_id, u8 *logic_eth_id)
++{
++	struct nbl_common_info *common = disp_mgt->common;
++
++	return nbl_res_get_eth_id(disp_mgt->res_mgt, common->mgt_pf, vsi_id,
++				  eth_num, eth_id, logic_eth_id);
++}
++
++static int nbl_disp_setup_msg(struct nbl_dispatch_mgt *disp_mgt)
++{
++	struct nbl_channel_mgt *p = disp_mgt->chan_mgt;
++	int ret = 0;
++	int _ret;
++
++	_ret = nbl_chan_register_msg(p, NBL_CHAN_MSG_CONFIGURE_MSIX_MAP,
++				     nbl_disp_chan_cfg_msix_map_resp,
++				     disp_mgt);
++	if (_ret < 0 && !ret)
++		ret = _ret;
++
++	_ret = nbl_chan_register_msg(p, NBL_CHAN_MSG_DESTROY_MSIX_MAP,
++				     nbl_disp_chan_destroy_msix_map_resp,
++				     disp_mgt);
++	if (_ret < 0 && !ret)
++		ret = _ret;
++
++	_ret = nbl_chan_register_msg(p, NBL_CHAN_MSG_MAILBOX_SET_IRQ,
++				     nbl_disp_chan_set_mailbox_irq_resp,
++				     disp_mgt);
++	if (_ret < 0 && !ret)
++		ret = _ret;
++
++	_ret = nbl_chan_register_msg(p, NBL_CHAN_MSG_GET_VSI_ID,
++				     nbl_disp_chan_get_vsi_id_resp,
++				     disp_mgt);
++	if (_ret < 0 && !ret)
++		ret = _ret;
++
++	_ret = nbl_chan_register_msg(p, NBL_CHAN_MSG_GET_ETH_ID,
++				     nbl_disp_chan_get_eth_id_resp,
++				     disp_mgt);
++	if (_ret < 0 && !ret)
++		ret = _ret;
++
++	return ret;
++}
++
+ static void nbl_disp_set_ctrl_bit(struct nbl_dispatch_mgt *disp_mgt, u32 lvl)
+ {
+ 	set_bit(lvl, disp_mgt->ctrl_lvl);
+@@ -26,9 +492,22 @@ static void nbl_disp_refresh_ctrl_ops(struct nbl_dispatch_mgt *disp_mgt)
+ {
+ 	struct nbl_dispatch_ops *disp_ops = disp_mgt->disp_ops_tbl->ops;
  
- /*  --------  HOST_PADPT  --------  */
-+#define NBL_HOST_PADPT_HOST_CFG_FC_PD_DN (NBL_INTF_HOST_PADPT_BASE + 0x00000160)
-+#define NBL_HOST_PADPT_HOST_CFG_FC_PH_DN (NBL_INTF_HOST_PADPT_BASE + 0x00000164)
-+#define NBL_HOST_PADPT_HOST_CFG_FC_NPH_DN \
-+	(NBL_INTF_HOST_PADPT_BASE + 0x0000016C)
-+#define NBL_HOST_PADPT_HOST_CFG_FC_CPLH_UP \
-+	(NBL_INTF_HOST_PADPT_BASE + 0x00000170)
-+
-+#define NBL_HOST_PADPT_CFG_FC_CPLH_UP_VAL      0x10400
-+#define NBL_HOST_PADPT_CFG_FC_PD_DN_VAL        0x10080
-+#define NBL_HOST_PADPT_CFG_FC_PH_DN_VAL        0x10010
-+#define NBL_HOST_PADPT_CFG_FC_NPH_DN_VAL       0x10010
- /* host_padpt host_msix_info */
- #define NBL_PADPT_HOST_MSIX_INFO_REG_ARR(vector_id) \
- 	(NBL_INTF_HOST_PADPT_BASE + 0x00010000 +    \
-@@ -98,6 +142,203 @@ struct nbl_function_msix_map {
- 	u32 data[NBL_FUNC_MSIX_MAP_DWLEN];
- };
++	memset(disp_ops, 0, sizeof(*disp_ops));
+ 	if (test_bit(NBL_DISP_CTRL_LVL_MGT, disp_mgt->ctrl_lvl)) {
+ 		disp_ops->init_module = nbl_disp_init_module;
+ 		disp_ops->deinit_module = nbl_disp_deinit_module;
++		disp_ops->cfg_msix_map = nbl_disp_cfg_msix_map;
++		disp_ops->destroy_msix_map = nbl_disp_destroy_msix_map;
++		disp_ops->set_mailbox_irq = nbl_disp_set_mailbox_irq;
++		disp_ops->get_vsi_id = nbl_disp_get_vsi_id;
++		disp_ops->get_eth_id = nbl_disp_get_eth_id;
++	} else if (test_bit(NBL_DISP_CTRL_LVL_NET, disp_mgt->ctrl_lvl)) {
++		disp_ops->cfg_msix_map =
++			nbl_disp_chan_cfg_msix_map_req;
++		disp_ops->destroy_msix_map = nbl_disp_chan_destroy_msix_map_req;
++		disp_ops->set_mailbox_irq = nbl_disp_chan_set_mailbox_irq_req;
++		disp_ops->get_vsi_id = nbl_disp_chan_get_vsi_id_req;
++		disp_ops->get_eth_id = nbl_disp_chan_get_eth_id_req;
+ 	}
+ }
  
-+/*  ----------  DPED  ----------  */
-+#define NBL_DPED_VLAN_OFFSET		(NBL_DP_DPED_BASE + 0x000003F4)
-+#define NBL_DPED_DSCP_OFFSET_0		(NBL_DP_DPED_BASE + 0x000003F8)
-+#define NBL_DPED_DSCP_OFFSET_1		(NBL_DP_DPED_BASE + 0x000003FC)
-+/* DPED hw_edt_prof/ UPED hw_edt_prof */
-+
-+#define NBL_DPED_L4_CK_CMD_40_ADDR	(NBL_DP_DPED_BASE + 0x00000338)
-+
-+#define NBL_DPED_L4_CK_CMD_40_EN_MASK		BIT(31)
-+
-+/*  ----------  UPED  ----------  */
-+/* UPED uped_hw_edt_prof */
-+#define NBL_UPED_HW_EDT_PROF_TABLE(i) \
-+	(NBL_DP_UPED_BASE + 0x00001000 + (i) * sizeof(u32))
-+#define NBL_UPED_V4_TCP_IDX		5
-+#define NBL_UPED_V6_TCP_IDX		6
-+#define NBL_PED_HW_EDIT_PROFILE_L3_LEN_MASK GENMASK(3, 2)
-+
-+/*  ----------  DSCH  ----------  */
-+#define NBL_DSCH_PSHA_EN_MASK  GENMASK(3, 0)
-+/* DSCH dsch maxqid */
-+#define NBL_DSCH_HOST_QID_MAX (NBL_DP_DSCH_BASE + 0x00000118)
-+#define NBL_DSCH_HOST_QID_MAX_MASK GENMASK(10, 0)
-+#define NBL_DSCH_VN_QUANTA_ADDR (NBL_DP_DSCH_BASE + 0x00000134)
-+
-+#define NBL_MAX_QUEUE_ID	0x7ff
-+#define NBL_HOST_QUANTA		0x8000
-+#define NBL_ECPU_QUANTA		0x1000
-+
-+#define NBL_DSCH_VN_QUANTA_H_QUA_MASK GENMASK(15, 0)
-+#define NBL_DSCH_VN_QUANTA_E_QUA_MASK GENMASK(31, 16)
-+
-+/*  ----------  DVN  ----------  */
-+/* DVN dvn_queue_table */
-+#define NBL_DVN_ECPU_QUEUE_NUM			(NBL_DP_DVN_BASE + 0x0000041C)
-+#define NBL_DVN_DESCREQ_NUM_CFG			(NBL_DP_DVN_BASE + 0x00000430)
-+#define NBL_DVN_DESC_WR_MERGE_TIMEOUT		(NBL_DP_DVN_BASE + 0x00000480)
-+#define NBL_DVN_DIF_REQ_RD_RO_FLAG		(NBL_DP_DVN_BASE + 0x0000045C)
-+
-+#define DEFAULT_DVN_DESCREQ_NUMCFG		0x03
-+#define DEFAULT_DVN_100G_DESCREQ_NUMCFG		0x07
-+
-+#define DEFAULT_DVN_DESC_WR_MERGE_TIMEOUT_MAX	0x3FF
-+
-+/* spilit ring descreq_num 0:8,1:16 */
-+#define NBL_DVN_DESCREQ_NUM_CFG_AVRING_DESREQ_NUM_CFG_MASK BIT(0)
-+/* packet ring descreq_num
-+ * 0:8,1:12,2:16;3:20,4:24,5:26;6:32,7:32
-+ */
-+#define NBL_DVN_DESCREQ_NUM_CFG_PACKED_L1_NUM_MASK GENMASK(6, 4)
-+
-+#define NBL_DVN_DESC_WR_MERGE_TIMEOUT_CFG_CYCLE_MASK GENMASK(9, 0)
-+
-+#define NBL_DVN_DIF_REQ_RD_RO_FLAG_DESC_RO_EN_MASK BIT(0)
-+#define NBL_DVN_DIF_REQ_RD_RO_FLAG_DATA_RO_EN_MASK BIT(1)
-+#define NBL_DVN_DIF_REQ_RD_RO_FLAG_AVRING_RO_EN_MASK BIT(2)
-+
-+/*  ----------  UVN  ----------  */
-+/* UVN uvn_queue_table */
-+
-+#define NBL_UVN_DESC_RD_WAIT			(NBL_DP_UVN_BASE + 0x0000020C)
-+#define NBL_UVN_QUEUE_ERR_MASK			(NBL_DP_UVN_BASE + 0x00000224)
-+#define NBL_UVN_ECPU_QUEUE_NUM			(NBL_DP_UVN_BASE + 0x0000023C)
-+#define NBL_UVN_DESC_WR_TIMEOUT			(NBL_DP_UVN_BASE + 0x00000214)
-+#define NBL_UVN_DIF_REQ_RO_FLAG			(NBL_DP_UVN_BASE + 0x00000250)
-+#define NBL_UVN_DESC_PREFETCH_INIT		(NBL_DP_UVN_BASE + 0x00000204)
-+#define NBL_UVN_DESC_PREFETCH_NUM		4
-+
-+#define NBL_UVN_DIF_REQ_RO_FLAG_AVAIL_RD_MASK BIT(0)
-+#define NBL_UVN_DIF_REQ_RO_FLAG_DESC_RD_MASK BIT(1)
-+#define NBL_UVN_DIF_REQ_RO_FLAG_PKT_WR_MASK BIT(2)
-+#define NBL_UVN_DIF_REQ_RO_FLAG_DESC_WR_MASK BIT(3)
-+
-+#define NBL_UVN_DESC_WR_TIMEOUT_NUM_MASK GENMASK(14, 0)
-+
-+#define NBL_UVN_QUEUE_ERR_MASK_DIF_ERR_MASK BIT(5)
-+
-+#define NBL_UVN_DESC_PREFETCH_INIT_NUM_MASK GENMASK(7, 0)
-+#define NBL_UVN_DESC_PREFETCH_INIT_SEL_MASK BIT(16)
-+
-+#define NBL_UVN_DESC_WR_TIMEOUT_VAL 0x12c
-+/* 200us = 200000ns / 1.67ns per tick = 119760 ticks */
-+#define NBL_UVN_DESC_RD_WAIT_TICKS 119760
-+
-+/*  --------  USTORE  --------  */
-+#define NBL_USTORE_PKT_LEN_ADDR (NBL_DP_USTORE_BASE + 0x00000108)
-+#define NBL_USTORE_PORT_DROP_TH_REG_ARR(port_id) \
-+	(NBL_DP_USTORE_BASE + 0x00000150 + (port_id) * sizeof(u32))
-+#define NBL_USTORE_BUF_PORT_DROP_PKT(eth_id) \
-+	(NBL_DP_USTORE_BASE + 0x00002500 + (eth_id) * sizeof(u32))
-+#define NBL_USTORE_BUF_PORT_TRUN_PKT(eth_id) \
-+	(NBL_DP_USTORE_BASE + 0x00002540 + (eth_id) * sizeof(u32))
-+
-+#define NBL_USTORE_SINGLE_ETH_DROP_TH		0xC80
-+#define NBL_USTORE_DUAL_ETH_DROP_TH		0x640
-+#define NBL_USTORE_QUAD_ETH_DROP_TH		0x320
-+
-+/* USTORE pkt_len */
-+#define NBL_USTORE_PKT_LEN_MIN_MASK GENMASK(6, 0)
-+
-+/* USTORE port_drop_th */
-+#define NBL_USTORE_PORT_DROP_TH_DISC_TH_MASK GENMASK(11, 0)
-+#define NBL_USTORE_PORT_DROP_TH_EN_MASK BIT(31)
-+
-+/* UQM*/
-+#define NBL_UQM_QUE_TYPE			(NBL_DP_UQM_BASE + 0x0000013c)
-+#define NBL_UQM_DROP_PKT_CNT			(NBL_DP_UQM_BASE + 0x000009C0)
-+#define NBL_UQM_DROP_PKT_SLICE_CNT		(NBL_DP_UQM_BASE + 0x000009C4)
-+#define NBL_UQM_DROP_PKT_LEN_ADD_CNT		(NBL_DP_UQM_BASE + 0x000009C8)
-+#define NBL_UQM_DROP_HEAD_PNTR_ADD_CNT		(NBL_DP_UQM_BASE + 0x000009CC)
-+#define NBL_UQM_DROP_WEIGHT_ADD_CNT		(NBL_DP_UQM_BASE + 0x000009D0)
-+#define NBL_UQM_PORT_DROP_PKT_CNT		(NBL_DP_UQM_BASE + 0x000009D4)
-+#define NBL_UQM_PORT_DROP_PKT_SLICE_CNT		(NBL_DP_UQM_BASE + 0x000009F4)
-+#define NBL_UQM_PORT_DROP_PKT_LEN_ADD_CNT	(NBL_DP_UQM_BASE + 0x00000A14)
-+#define NBL_UQM_PORT_DROP_HEAD_PNTR_ADD_CNT	(NBL_DP_UQM_BASE + 0x00000A34)
-+#define NBL_UQM_PORT_DROP_WEIGHT_ADD_CNT	(NBL_DP_UQM_BASE + 0x00000A54)
-+#define NBL_UQM_FWD_DROP_CNT			(NBL_DP_UQM_BASE + 0x00000A80)
-+#define NBL_UQM_DPORT_DROP_CNT			(NBL_DP_UQM_BASE + 0x00000B74)
-+
-+#define NBL_UQM_PORT_DROP_DEPTH			6
-+#define NBL_UQM_DPORT_DROP_DEPTH		16
-+
-+/*  ---------  SHAPING  ---------  */
-+
-+/* Shaping rate unit: 1 = 1 Mbit/s.
-+ * e.g. 100000 = 100 Gbit/s, 25000 = 25 Gbit/s.
-+ */
-+#define NBL_LR_LEONIS_NET_BUCKET_DEPTH		9600
-+#define NBL_SHAPING_DPORT_ADDR (NBL_DP_SHAPING_BASE + 0x700)
-+#define NBL_SHAPING_DPORT_DWLEN 4
-+#define NBL_SHAPING_DPORT_REG(r) \
-+	(NBL_SHAPING_DPORT_ADDR + (NBL_SHAPING_DPORT_DWLEN * 4) * (r))
-+#define NBL_SHAPING_DVN_DPORT_ADDR (NBL_DP_SHAPING_BASE + 0x750)
-+#define NBL_SHAPING_DVN_DPORT_DWLEN 4
-+#define NBL_SHAPING_DVN_DPORT_REG(r) \
-+	(NBL_SHAPING_DVN_DPORT_ADDR + (NBL_SHAPING_DVN_DPORT_DWLEN * 4) * (r))
-+#define NBL_DSCH_PSHA_EN_ADDR (NBL_DP_DSCH_BASE + 0x00000314)
-+#define NBL_SHAPING_NET_ADDR (NBL_DP_SHAPING_BASE + 0x1800)
-+#define NBL_SHAPING_NET_DWLEN 4
-+#define NBL_SHAPING_NET_REG(r) \
-+	(NBL_SHAPING_NET_ADDR + (NBL_SHAPING_NET_DWLEN * 4) * (r))
-+
-+#define NBL_DPORT_VALID_MASK		GENMASK_ULL(0, 0)
-+#define NBL_DPORT_DEPTH_MASK		GENMASK_ULL(19, 1)
-+#define NBL_DPORT_CIR_MASK		GENMASK_ULL(38, 20)
-+#define NBL_DPORT_PIR_MASK		GENMASK_ULL(57, 39)
-+#define NBL_DPORT_CBS_MASK_LOW		GENMASK_ULL(63, 58)
-+#define NBL_DPORT_CBS_MASK_HIGH		GENMASK_ULL(14, 0)
-+#define NBL_DPORT_PBS_MASK		GENMASK_ULL(35, 15)
-+
-+/* SHAPING shaping_net */
-+struct nbl_shaping_net_u {
-+	u32 data[NBL_SHAPING_NET_DWLEN];
-+};
-+
-+struct nbl_shaping_dport_u {
-+	u32 data[NBL_SHAPING_DPORT_DWLEN];
-+};
-+
-+struct nbl_shaping_dvn_dport_u {
-+	u32 data[NBL_SHAPING_DVN_DPORT_DWLEN];
-+};
-+
-+/*  --------  DSTORE  --------  */
-+#define NBL_DSTORE_D_DPORT_FC_TH_ADDR  (NBL_DP_DSTORE_BASE + 0x00000600)
-+#define NBL_DSTORE_D_DPORT_FC_TH_DEPTH 5
-+#define NBL_DSTORE_D_DPORT_FC_TH_WIDTH 32
-+#define NBL_DSTORE_D_DPORT_FC_TH_DWLEN 1
-+
-+#define NBL_DSTORE_D_DPORT_FC_XOFF_TH_MASK GENMASK(10, 0)
-+#define NBL_DSTORE_D_DPORT_FC_XON_TH_MASK GENMASK(26, 16)
-+#define NBL_DSTORE_D_DPORT_FC_FC_EN_MASK BIT(31)
-+
-+#define NBL_DSTORE_D_DPORT_FC_TH_REG(r)  \
-+	(NBL_DSTORE_D_DPORT_FC_TH_ADDR + \
-+	 (NBL_DSTORE_D_DPORT_FC_TH_DWLEN * 4) * (r))
-+#define NBL_DSTORE_PORT_DROP_TH_ADDR (NBL_DP_DSTORE_BASE + 0x00000150)
-+#define NBL_DSTORE_PORT_DROP_TH_DEPTH 6
-+#define NBL_DSTORE_PORT_DROP_TH_WIDTH 32
-+#define NBL_DSTORE_PORT_DROP_TH_DWLEN 1
-+
-+#define NBL_DSTORE_PORT_DROP_EN_MASK BIT(31)
-+
-+#define NBL_DSTORE_DROP_XOFF_TH			0xC8
-+#define NBL_DSTORE_DROP_XON_TH			0x64
-+
-+#define NBL_DSTORE_DROP_XOFF_TH_100G		0x1F4
-+#define NBL_DSTORE_DROP_XON_TH_100G		0x12C
-+
-+#define NBL_DSTORE_DISC_BP_TH (NBL_DP_DSTORE_BASE + 0x00000630)
-+
-+#define NBL_DSTORE_DISC_BP_TH_EN_MASK BIT(31)
-+
-+#define NBL_DSTORE_PORT_DROP_TH_REG(r)  \
-+	(NBL_DSTORE_PORT_DROP_TH_ADDR + \
-+	 (NBL_DSTORE_PORT_DROP_TH_DWLEN * 4) * (r))
-+
- #define NBL_FW_BOARD_CONFIG			0x200
- #define NBL_FW_BOARD_DW3_OFFSET			(NBL_FW_BOARD_CONFIG + 12)
- #define NBL_FW_BOARD_DW6_OFFSET			(NBL_FW_BOARD_CONFIG + 24)
-@@ -126,5 +367,6 @@ struct nbl_board_words {
- void nbl_hw_read_board_words(struct nbl_hw_mgt *hw_mgt,
- 			     struct nbl_board_words *words);
+@@ -92,9 +571,15 @@ int nbl_disp_init(struct nbl_adapter *adapter)
+ 	adapter->core.disp_mgt = disp_mgt;
+ 	adapter->intf.dispatch_ops_tbl = disp_ops_tbl;
  
-+#define NBL_LEONIS_QUIRKS_OFFSET	0x00000140
- #define NBL_BAR2_MAX_LEN		0x300
- #endif
-diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.h b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.h
-index 6eb4dc9e6..f1cb0f232 100644
---- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.h
-+++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.h
-@@ -8,4 +8,5 @@
++	ret = nbl_disp_setup_msg(disp_mgt);
++	if (ret)
++		return ret;
++
+ 	if (common->has_ctrl)
+ 		nbl_disp_set_ctrl_bit(disp_mgt, NBL_DISP_CTRL_LVL_MGT);
  
- #include "../nbl_resource.h"
- #include "../nbl_interrupt.h"
-+#include "../nbl_chip.h"
- #endif
-diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_hw.h b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_hw.h
-index fd8f77dd1..6f8dc37f4 100644
---- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_hw.h
-+++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_hw.h
-@@ -11,6 +11,9 @@
- struct nbl_hw_mgt;
++	if (common->has_net)
++		nbl_disp_set_ctrl_bit(disp_mgt, NBL_DISP_CTRL_LVL_NET);
+ 	nbl_disp_refresh_ctrl_ops(disp_mgt);
+ 	return 0;
+ }
+diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_channel.h b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_channel.h
+index 062cc3d56..2ec189889 100644
+--- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_channel.h
++++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_channel.h
+@@ -7,6 +7,7 @@
+ #define _NBL_DEF_CHANNEL_H_
+ 
+ #include <linux/types.h>
++#include <linux/build_bug.h>
+ 
+ struct nbl_channel_mgt;
  struct nbl_adapter;
- 
-+int nbl_hw_init_module(struct nbl_hw_mgt *hw_mgt, u8 eth_speed, u8 eth_num);
-+void nbl_hw_deinit_module(struct nbl_hw_mgt *hw_mgt);
-+
- void nbl_hw_cfg_msix_map(struct nbl_hw_mgt *hw_mgt, u16 func_id, bool valid,
- 			 dma_addr_t dma_addr, u8 bus, u8 devid, u8 function);
- void nbl_hw_cfg_msix_info(struct nbl_hw_mgt *hw_mgt, u16 func_id, bool valid,
-diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_include.h b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_include.h
-index 59e44feab..25b837427 100644
---- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_include.h
-+++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_include.h
-@@ -29,4 +29,27 @@ struct nbl_init_param {
- 	struct nbl_func_caps caps;
+@@ -30,6 +31,11 @@ typedef void (*nbl_chan_resp)(void *, u16, u16, void *, u32);
+  */
+ enum nbl_chan_msg_type {
+ 	NBL_CHAN_MSG_ACK = 0,
++	NBL_CHAN_MSG_CONFIGURE_MSIX_MAP = 17,
++	NBL_CHAN_MSG_DESTROY_MSIX_MAP = 18,
++	NBL_CHAN_MSG_MAILBOX_SET_IRQ = 19,
++	NBL_CHAN_MSG_GET_VSI_ID = 21,
++	NBL_CHAN_MSG_GET_ETH_ID = 67,
+ 	/* mailbox msg end */
+ 	NBL_CHAN_MSG_MAILBOX_MAX,
+ };
+@@ -39,6 +45,32 @@ enum nbl_chan_state {
+ 	NBL_CHAN_STATE_NBITS
  };
  
-+/*
-+ * Firmware ABI defines port speed enum fixed, value 0 represents 10G, cannot
-+ * reassign 0 to INVALID for compatibility
-+ */
-+enum nbl_fw_port_speed {
-+	NBL_FW_PORT_SPEED_10G,
-+	NBL_FW_PORT_SPEED_25G,
-+	NBL_FW_PORT_SPEED_50G,
-+	NBL_FW_PORT_SPEED_100G,
++struct nbl_chan_param_cfg_msix_map {
++	__le16 num_net_msix;
++	__le16 num_others_msix;
++	__le16 msix_mask_en;
++	__le16 rsvd;
 +};
 +
-+/*
-+ * Firmware quirk word @ NBL_LEONIS_QUIRKS_OFFSET (0x140)
-+ * Sentinel value: ~0U (0xFFFFFFFF) = firmware reports no active quirks.
-+ * A word of 0 carries the same meaning as the sentinel.  A populated word
-+ * is a bitmap of the bits below; bits outside NBL_QUIRK_KNOWN_MASK are
-+ * ignored by the driver.
-+ * BIT(1): NBL_QUIRK_UVN_PREFETCH_ALIGN – control UVN descriptor prefetch
-+ * selection
-+ */
-+#define NBL_QUIRK_UVN_PREFETCH_ALIGN	BIT(1)
-+#define NBL_QUIRK_KNOWN_MASK		NBL_QUIRK_UVN_PREFETCH_ALIGN
++struct nbl_chan_param_set_mailbox_irq {
++	__le16 vector_id;
++	u8 en_msix;
++	u8 rsvd;
++};
 +
- #endif
++struct nbl_chan_param_get_vsi_id {
++	__le16 vsi_id;
++	__le16 type;
++};
++
++struct nbl_chan_param_get_eth_id {
++	__le16 vsi_id;
++	u8 eth_num;
++	u8 eth_id;
++	u8 logic_eth_id;
++	u8 rsvd[3];
++};
++
+ struct nbl_board_port_info {
+ 	u8 eth_num;
+ 	u8 eth_speed;
+@@ -46,6 +78,14 @@ struct nbl_board_port_info {
+ 	u8 rsv[5];
+ };
+ 
++static_assert(sizeof(struct nbl_chan_param_cfg_msix_map) == 8,
++	      "nbl_chan_param_cfg_msix_map size must be 8 bytes");
++static_assert(sizeof(struct nbl_chan_param_set_mailbox_irq) == 4,
++	      "nbl_chan_param_set_mailbox_irq size must be 4 bytes");
++static_assert(sizeof(struct nbl_chan_param_get_vsi_id) == 4,
++	      "nbl_chan_param_get_vsi_id size must be 4 bytes");
++static_assert(sizeof(struct nbl_chan_param_get_eth_id) == 8,
++	      "nbl_chan_param_get_eth_id size must be 8 bytes");
+ static_assert(sizeof(struct nbl_board_port_info) == 8,
+ 	      "nbl_board_port_info size must be 8 bytes");
+ 
+diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_dispatch.h b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_dispatch.h
+index d24b8a1a8..aa02d51e4 100644
+--- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_dispatch.h
++++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_include/nbl_def_dispatch.h
+@@ -12,6 +12,7 @@ struct nbl_dispatch_mgt;
+ struct nbl_adapter;
+ enum {
+ 	NBL_DISP_CTRL_LVL_MGT,
++	NBL_DISP_CTRL_LVL_NET,
+ 	NBL_DISP_CTRL_LVL_MAX,
+ };
+ 
+@@ -31,16 +32,56 @@ enum {
+  *               mailbox DMA before calling it.
+  *               Returns void.  Control-PF exclusive, same NULL rule as
+  *               @init_module.
++ * @cfg_msix_map: configure function msix mapping table.  Whether the call
++ *               runs locally on the control PF or as an RPC to it, the
++ *               caller must have cleared NBL_CHAN_IRQ_RDY and switched the
++ *               channel to its polling send path first: the operation
++ *               rewrites this function's mailbox MSI-X routing and leaves
++ *               it disarmed, so nothing it waits for can depend on that
++ *               interrupt.  set_mailbox_irq() re-arms the routing
++ *               afterwards.
++ * @destroy_msix_map: tear down msix mapping resource.  Same caller
++ *               precondition as @cfg_msix_map.
++ * @set_mailbox_irq: bind mailbox interrupt to specified msix vector.
++ *               Same caller precondition as @cfg_msix_map.
++ * @get_vsi_id: resolve VSI ID by type
++ * @get_eth_id: resolve eth port info from VSI ID
+  *
+  * These callbacks are not dispatch-layer setup/teardown: the dispatch
+- * structures are devm-allocated in nbl_disp_init(), and nbl_disp_remove()
+- * only documents why no explicit teardown is needed. They forward
+- * chip/firmware control down to the layers below instead: a control-PF
+- * function calls the resource helpers directly.
++ * structures are devm-allocated in nbl_disp_init(), so nbl_disp_remove()
++ * has nothing to undo. The five responders registered by
++ * nbl_disp_setup_msg() live in the channel layer's handler xarray and go
++ * away with it, so they need no explicit unregistration either. Nothing
++ * can enter them until a mailbox queue is running, and what keeps them
++ * from being entered while the resource layer goes away is the queue
++ * teardown, not the xarray: that teardown has already drained the worker
++ * responders run in by the time nbl_res_remove_leonis() runs, while the
++ * handler nodes themselves are freed later, by nbl_chan_remove_common().
++ * They forward chip/firmware control down to the layers below instead: a
++ * control-PF function calls the resource helpers directly, a non-control
++ * function sends a mailbox request over the channel layer.
++ *
++ * Warning: init_module/deinit_module are control-PF exclusive. The five
++ * resource operations (cfg_msix_map, destroy_msix_map, set_mailbox_irq,
++ * get_vsi_id, get_eth_id) are PF-only and resolve to either a local
++ * resource call (control PF) or a mailbox RPC (non-control PF with
++ * has_net). A function with neither has_ctrl nor has_net leaves these
++ * pointers NULL; callers must not invoke them on such functions. VFs are
++ * rejected by the responders with -EPERM.
+  */
+ struct nbl_dispatch_ops {
+ 	int (*init_module)(struct nbl_dispatch_mgt *disp_mgt);
+ 	void (*deinit_module)(struct nbl_dispatch_mgt *disp_mgt);
++	int (*cfg_msix_map)(struct nbl_dispatch_mgt *disp_mgt,
++			    u16 num_net_msix, u16 num_others_msix,
++			    bool net_msix_mask_en);
++	int (*destroy_msix_map)(struct nbl_dispatch_mgt *disp_mgt);
++	int (*set_mailbox_irq)(struct nbl_dispatch_mgt *disp_mgt,
++			       u16 vector_id, bool en_msix);
++	int (*get_vsi_id)(struct nbl_dispatch_mgt *disp_mgt, u16 type,
++			  u16 *vsi_id);
++	int (*get_eth_id)(struct nbl_dispatch_mgt *disp_mgt, u16 vsi_id,
++			  u8 *eth_num, u8 *eth_id, u8 *logic_eth_id);
+ };
+ 
+ struct nbl_dispatch_ops_tbl {
 -- 
 2.51.0.windows.1
 
