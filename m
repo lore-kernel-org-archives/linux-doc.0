@@ -1,65 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.240
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578174;
-	b=2dAHnl0/Xa4uV138nZrn8Cqpb40wBIF8bRX7UyaPhUenG7vY5TpgOsKPLUfQKnBlPLzg
-	 9W3bLQESQmesqViXm4QHbURytHVmF+U9QJXG33pkG0huiFALgVgLLUgOOaMzs3X5HwOSn
-	 +0UEBxdlJ/lbQiVra+kO9VhRZj0IKcbrl6HaBC/0Y1H+6lJ/8ofOpw66sLjIQwM3jL1Hl
-	 sY/FxexqUc87YoGU8M36R3q1xICuz5dg1RSYdnbKp4NpXcBY/ZBZRs/R1LbBhfLFnBn+1
-	 c+Yd8rsS4rippp07USiYyjue0stggmzZ+bSlhCjHmGBjQa18ViKk1/8wpSQ23GesRBQ==
+	t=1797578948;
+	b=AA2WivL5K3FWURL/08of5z6B0pFbqYf4Qc8jKUrcmcfdS/1NLqB9Aee1ScL7/l6z0+Z2
+	 1g2DXxEaihOCc/7Bz1jFDvYts5V9L7AMvD5IfbfUARy7o8rizIy5PAF1qiLrJJK8zH1wN
+	 F/ardOTFO6LfM8ElGyyAXSwcqcatTBAAms13J3/q2O35GCGTIwH4/zuL7uktKoKXaJP94
+	 FmZ/2uyZfUae/x+bfa+Jxp/aVqXSmMkL6eMvs+6nl8YtYUbkq6OYLKF7l1l1i771CzTIj
+	 Uy8K1tDVXoJHNazSROdY8gKFITVLY5h9ryqGJuiUAcr5fOomHXPqn/O76m43/gd2nmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578174;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
-	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
-	 In-Reply-To:X-QQ-mid;
-	bh=0pjsfBj7PEqvrIL5Ce+zJjXI18+M7YUqVClm9z/2EpY=;
-	b=DJJ03WOXlxKSfHxQblJOQZQdmajK4oJ15XfcsaphD4LLkkF67wHErs6Q3m5xFEbUmvDb
-	 1R2wrEt9QnEYfE5CUsR7vCkKW3QSUw2M0czTaWKHjmGD1OtylXlAKyTnhP+GkFRlglH8Z
-	 NfCJ125SM8FiaydYlQ4D1Z/m/flju1K4G7NfkZRkqPtw8A03V011yMxG6/RWwU6oJOnB2
-	 yo1F0QkajVt2Jv5ZDlu0NcTOfgFEareGjH9t9wYPOnKwu8vB9Qvlhk9W5LI1eHtbCmrFU
-	 gmJpzHCq0kxWdFR9r3KBaNxZFmXbgLD5/0XgVvWRIeOEYbVas2c2hcta4fY8Z72uxAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578948;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=XHnGd2/bADi7aLQmgztFlJBjlQV4RVgVaGUguWJZW+8=;
+	b=kq6X+fwr8GrbuYr7VqBoV5l/UYJWKzdALhLwiNzw2KsCsYFMfjNui5azfv5qjMvrOAsy
+	 n0+vtxMExh3x+oCpcAkf6HKWNUQVUacV3AvN94brouElOjReBUucTjPLNkJ5DXipEHzmB
+	 qAtlER54v4Sj+X9kbnbExl8lFkPfDDbqMiSg1x8qODpV4wrfHXjtU+Vx3KzwVvO9QR7kB
+	 qpx761dEHa1nB0gr3uMK5NhPyY+67Dd39pl54i6pqE1ntLqWybDdKHcU4qoq0ytDMik45
+	 1drbzOBJu7GrtzPJxUmPP4+hrtjiZPwi9VRvfNYSw0crn7PNEgIYT+RseIHcaVCoCfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="GDaJbEh/";
-	arc=none smtp.remote-ip=203.205.221.240
-Received: from out203-205-221-240.mail.qq.com (out203-205-221-240.mail.qq.com [203.205.221.240])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jaNWdg5Z;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CE4606A32D;
-	Fri, 18 Dec 2026 07:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CE4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5627606A693
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 07:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5627606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GDaJbEh/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797578163; bh=0pjsfBj7PEqvrIL5Ce+zJjXI18+M7YUqVClm9z/2EpY=;
-	h=From:To:Cc:Subject:Date:References:In-Reply-To;
-	b=GDaJbEh/J2yV3xsgLSj/xc71syUCDKUZ9D8huyRazNUOQXqFp+gTTZFSuF1t7eyNI
-	 9nKJj1OezkRg98ARRjbzAbXso+nhLqVd+q0rxZqEhP8Y/U8oEOC5wHqK/uzwJNlw83
-	 fvvZ+TI+7ju+qJ9kZHxIqD+5eAadpOn5aj3RmhbM=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-QQ-XMAILINFO: N8i9SvusUD3baNTIQBk1K4dZ3j+wH8SOSMNhH0GTtqCvrry3T5gOm6KAq6FPBF
-	 tsYsGqz1HDGD2T9af3CAeVrAruASdNYMsxf8+7kgYLAFqfCvQyTeU7/BzToZ0Ojq56MFmIzuSWgVj
-	 AmfqRbq3Bpg5VZyf+JhJJXTvqsOb+Cen5ahUY2ja1B0A8nsZu2/JJyNAnUbv7aF6rUpwBzXjLRAEl
-	 KXBZ6J/Sefp6IUQcmK3TK/nWDyP70jk3rbQ6zmSXBcEOWuXN8triMH7e9IY5bi7KQtIjbiDVXw/v8
-	 OzM1rZwdboAjfjr8doklq38bzJp6NoGNE1RB0HNY4w99E3UzJeU02o0inlW6B2KK2IsDlpkpJc+l5
-	 rhlQ1CjHVKuN0Z9TByiBeUe76TrLKKVyBu6IYYqhzVniklcKBqx/Wn1mFlP5IrhTDZN0EXsA0TEw+
-	 m6GFeJY1I6nkoWJpGHVPkj4C2Km7xEVn682lyHdXN134YJNuTw8MD1BHEC3e1X5PXo9j4InTCtNrL
-	 shzeDronYRaEDwr9eQzAsgKEPZmEWRJlMyJ0MyFDvawRGG/shJNgRbScmvhJVbpGivnClc/5zRk11
-	 nGDQm7ILiWGVS1DImmKWdc60+y1F2HFpZznvurQTKkvaIxS9xcnds8/CCAPO3qSw6yoIeWr6i7wiJ
-	 PP1SB+XGTp5nCAWchvea5HWMU67KAnrOgi/0gPAmhwljo4ITWJTjwS+gOdpMPdTVnED+HkvDgW8EA
-	 5D2B1th8iMNi+L3NblSe6JH6uKK3LjcpcyjcRIppK/3VoRtaM6CTsT3cPT3esM5gayzR6KxjngC//
-	 uNwqzPLO86v44DNL4PvP9zZZLxlwLZ1pnyC4YCwaot4x1fmvi9VBafW8atab+3Cd0WbmsQgFWdNE7
-	 pB0PJoHy/jJFE5XtIvW9aybPVdzTxOpXdAjtqCFnK37cFOJPklhezeWHF6fseE4It8Y1auWvutitK
-	 5Ku8+UglamvgMlE+aV6eHryFik3aryfHwRAnsnYZCXlKZkirRIRwHAiw5wPZRjrdlfGS5RM7fWk/+
-	 fpiKLTDDDxxBGaqPudigE+5BWirvZszwaG229M9NZhA/kWnY=
-From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
-To: "=?utf-8?B?bmV0ZGV2LWJvdCtzYXNoaWtv?=" <netdev-bot+sashiko@kernel.org>
-Cc: "=?utf-8?B?bWts?=" <mkl@pengutronix.de>, "=?utf-8?B?a2VybmVs?=" <kernel@pengutronix.de>, "=?utf-8?B?bWFpbGhvbA==?=" <mailhol@kernel.org>, "=?utf-8?B?aGVpa28=?=" <heiko@sntech.de>, "=?utf-8?B?c29ja2V0Y2Fu?=" <socketcan@hartkopp.net>, "=?utf-8?B?ZGF2ZW0=?=" <davem@davemloft.net>, "=?utf-8?B?ZWR1bWF6ZXQ=?=" <edumazet@kernel.org>, "=?utf-8?B?a3ViYQ==?=" <kuba@kernel.org>, "=?utf-8?B?cGFiZW5p?=" <pabeni@redhat.com>, "=?utf-8?B?aG9ybXM=?=" <horms@kernel.org>, "=?utf-8?B?Y29yYmV0?=" <corbet@lwn.net>, "=?utf-8?B?c2toYW4=?=" <skhan@linuxfoundation.org>, "=?utf-8?B?cmR1bmxhcA==?=" <rdunlap@infradead.org>, "=?utf-8?B?d2c=?=" <wg@grandegger.com>, "=?utf-8?B?bGludXgtY2Fu?=" <linux-can@vger.kernel.org>, "=?utf-8?B?bGludXgtYXJtLWtlcm5lbA==?=" <linux-arm-kernel@lists.infradead.org>, 
-	"=?utf-8?B?bGludXgtcm9ja2NoaXA=?=" <linux-rockchip@lists.infradead.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?bGludXgtZG9j?=" <linux-doc@vger.kernel.org>
-Subject: Re: [PATCH RESEND net v10 10/10] can: rockchip_canfd: serialize timecounter timestamp conversion
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jaNWdg5Z
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb8c46e240so1232817a12.1
+        for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 23:29:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797578947; x=1798183747; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XHnGd2/bADi7aLQmgztFlJBjlQV4RVgVaGUguWJZW+8=;
+        b=jaNWdg5ZRQkejcdBxJdxYOiO8whi2fkYEjvvyjX3jR5y5LjR2oatsGhG0KIy0F53wK
+         SAiI6jOEq+PhklSvMY1iNaL/qwVTl0Ipk7j3AUgw5S7HKcT0MT15W3VWl3Rrp9+8N4gS
+         bUBsi43NE6Au7MiAeZX9Yz5wiPHhTNzJx8EtLU10EhMTK1f5cDjFlocXD9qwcjUJLvs2
+         5lcxrYfMA+6mmFDuvd1SHTVrUaE4/SLSfEAX8TXmPTLAjGxqBB5z45TfymkwWT1v3j4Y
+         5TgxDL6a4lftB5hmd7JQZqh6Ntd88xI9diuxrYIhZOnswnrG1gQazZmMqMQM3Sz5VgRV
+         CloQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797578947; x=1798183747;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XHnGd2/bADi7aLQmgztFlJBjlQV4RVgVaGUguWJZW+8=;
+        b=ihSbWe+g3DkUEHvP3VFUzVVWMQGuHP2Dgs0dmY/QCUmyGBA7bf1lusKh/q0St5HFdn
+         8K2j2i7DtVbdjH/Q48P69H9GqV531I6aMY2UcSZc7CbqcViNUSSjSkcF3SEuwY+5x7kR
+         IBEnzkEUaEHnF/EMxz/EdB1b8YpuMUT+dH6lHiPXO1pWck0hENx1JXrek3Csf07dUpSF
+         j4WXrBBkH0df32JLugMMwuUyxox4b00zrtlBJB/Xj+BMMf9gF5J7Z97ZyjYi1KtgDeND
+         bAMu8PVrK0raXcWAxPs2dt/n4e34+uftprTEK/3oyM1+ID02EmSVaU1eQ2IZ5hS2Vyks
+         TIQA==
+X-Forwarded-Encrypted: i=1; AL+hErENiuqYmuqGVYt22KALoFjF/fusT7fQr0RjNV1KN4ekMEEK1PXims3TauYhzTEHZd+EbY7s5CDJ1qo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdKoQjuepxFKpLrOGmsX/ATwTOz4SQNqydMFfPzlYLgBuGhBoG
+	O4z+2k4j50Jm0WKhv7mwj6QeOOZqtzFVcXEz+k1rkwez3mBRBV819m1KA+POPjZzcg5n/oae+Gz
+	QlMpVxIKFbpOeFoeKpTYjBg==
+X-Received: from pfbgq2.prod.google.com ([2002:a05:6a00:3bc2:b0:8b6:944b:1ec8])
+ (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:c4ce:b0:8f2:2b71:6da2 with SMTP id d2e1a72fcca58-8f22b719054mr952066b3a.10.1797578947117;
+ Thu, 17 Dec 2026 23:29:07 -0800 (PST)
+Date: Fri, 18 Dec 2026 07:28:33 +0000
+In-Reply-To: <20261218072840.122022-1-cchihchien@google.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,40 +79,322 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Fri, 18 Dec 2026 15:16:01 +0800
-X-Priority: 3
-Message-ID: <tencent_CF51DCAFAB698EE65F662E4164842C801505@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-References: <20261216-rockchip-canfd-restart-close-v10-10-5343c16241a2@qq.com>
-	<179753141375.3144.9802801215053634027@kernel.org>
-In-Reply-To: <179753141375.3144.9802801215053634027@kernel.org>
-X-QQ-mid: xmsezb41-0t1797578161tu722z9m6
+References: <20261218072840.122022-1-cchihchien@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218072840.122022-7-cchihchien@google.com>
+Subject: [PATCH 6/9] PCI: Enable 10-Bit Tag support for PCIe Endpoints
+From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
+	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
+	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
+	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
+	"Chih-Chien(CC) Chien" <cchihchien@google.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-SGksCgo+IFtTZXZlcml0eTogTWVkaXVtXQo+IERvZXMgdGFraW5nIHByaXYtPnRpbWVzdGFt
-cF9sb2NrIGhlcmUgYWRkIGF2b2lkYWJsZSBwZXItZnJhbWUgb3ZlcmhlYWQKPiBvbiB0aGUg
-aGFyZGlycSBob3QgcGF0aD8KClRoZSBzcGlubG9jayBhZGRzIHNvbWUgb3ZlcmhlYWQgcGVy
-IGZyYW1lLiBJdCBmaXhlcyB0aGUgcmFjZSBieQpwcm90ZWN0aW5nIHRpbWVjb3VudGVyX2N5
-YzJ0aW1lKCkgd2l0aCB0aGUgc2FtZSBsb2NrIHRoYXQgMDkvMTAKdXNlcyBmb3IgdGltZWNv
-dW50ZXJfcmVhZCgpIGFuZCB0aW1lY291bnRlcl9pbml0KCkuIEkgc2VlIGEgc2VxbG9jawph
-cyBhIHBvc3NpYmxlIG9wdGltaXphdGlvbi4KCj4gQ29udmVydGluZyB0aW1lc3RhbXBfbG9j
-ayB0byBhIHNlcWxvY2tfdCB3aXRoIGEgbG9ja2xlc3MKPiByZWFkX3NlcWJlZ2luKCkvcmVh
-ZF9zZXFyZXRyeSgpIGxvb3AgaW4gcmtjYW5mZF9za2Jfc2V0X3RpbWVzdGFtcCgpCj4gd291
-bGQgcHJvdmlkZSB0aGUgc2FtZSB0ZWFyLWZyZWUgc25hcHNob3Qgd2l0aG91dCBwZXItZnJh
-bWUgYXRvbWljCj4gd3JpdGVzLCBjYWNoZWxpbmUgYm91bmNpbmcsIG9yIHR4X2xvY2sgbmVz
-dGluZy4KCkkgdGVzdGVkIGJvdGggaW1wbGVtZW50YXRpb25zIG9uIGFuIFJLMzU4OCBydW5u
-aW5nIGEgbm9uLVJUIGtlcm5lbCwKd2l0aCB0d28gQ0FOIGNvbnRyb2xsZXJzIGV4Y2hhbmdp
-bmcgQ2xhc3NpY2FsIENBTiBmcmFtZXMgYXQgMSBNYml0L3MKYW5kIGFib3V0IDkwJSBidXMg
-bG9hZC4gQSBzZXFsb2NrIHJlZHVjZWQgdGhlIG1lZGlhbiB0aW1lc3RhbXAKY29udmVyc2lv
-biB0aW1lIGZyb20gNDguNiBucyB0byA0Mi43IG5zIGZvciBib3RoIFJYIGFuZCBUWC4gQWNy
-b3NzCnNpeCBwYWlyZWQgcnVucywgSSBzYXcgbm8gY29uc2lzdGVudCBpbXByb3ZlbWVudCBp
-biBJUlEgaGFuZGxpbmcKdGltZSwgVFggbG9jayBob2xkIHRpbWUgb3IgdXNlci12aXNpYmxl
-IFRYIGxhdGVuY3kuCgpTd2l0Y2hpbmcgdG8gYSBzZXFsb2NrIHdvdWxkIGFsc28gcmVxdWly
-ZSBjaGFuZ2VzIHRvIGJvdGggd3JpdGVycy4KR2l2ZW4gdGhlIHNtYWxsIGdhaW4gYW5kIHRo
-ZSB3aWRlciBzY29wZSBvZiB0aGUgY2hhbmdlLCBJIGRvbid0CnBsYW4gdG8gc3dpdGNoIHRv
-IGEgc2VxbG9jayBpbiB0aGlzIHNlcmllcy4KCkJlc3QgcmVnYXJkcywKQ3VuaGFvIEx1Cg==
+Add kernel-managed PCIe 10-Bit Tag configuration for PCIe Endpoints via
+the "pci=pcie_tag_bits=N" boot parameter (8 or 10; default 8 without
+override):
+
+- Without "pci=pcie_tag_bits=", the kernel leaves firmware 10-Bit Tag
+  settings untouched while continuing to enable 8-bit Extended Tags where
+  supported. Leaving 10-Bit Tags opt-in by default avoids exposing
+  firmware or hardware compatibility issues on existing platforms.
+- With "pci=pcie_tag_bits=10", enable 10-Bit Tag Requester on capable
+  Endpoints below a 10-Bit Tag Completer Root Port.
+- With "pci=pcie_tag_bits=8", clear 10-Bit Tag Requester Enable on all
+  non-VF PCIe devices so peer-to-peer DMA can operate with 8-bit Tags.
+  Below host bridges quirked as no_ext_tags, clear both 10-Bit and
+  Extended Tag enables.
+- Rename pci_configure_extended_tags() to pci_configure_tags(), add
+  pcie_req_tag_cap() and pcie_req_tag_enable(), re-read hardware state
+  via pcie_read_req_tag_bits() after writing to refresh the cached tag
+  width, and log one uniform "%d-bit tags" line per >5-bit-capable device
+  (including VFs).
+
+Based-on-patch-by: Dongdong Liu <liudongdong3@huawei.com>
+Based-on: https://lore.kernel.org/linux-pci/20211030135348.61364-8-liudongdong3@huawei.com/
+Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
+---
+ .../admin-guide/kernel-parameters.txt         |   9 ++
+ drivers/pci/pci.c                             |  14 ++
+ drivers/pci/pci.h                             |  10 +-
+ drivers/pci/probe.c                           | 133 +++++++++++++-----
+ drivers/pci/quirks.c                          |   2 +-
+ 5 files changed, 133 insertions(+), 35 deletions(-)
+
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index f7e116703ffc..7b8b01510ef5 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -5183,6 +5183,15 @@ Kernel parameters
+ 				any pair of devices, possibly at the cost of
+ 				reduced performance.  This also guarantees
+ 				that hot-added devices will work.
++		pcie_tag_bits=N	Tag size the kernel sets on PCIe
++				Requesters (8 or 10; default 8).  Explicitly
++				setting 8 clears 10-Bit Tag Requester Enable
++				on all devices, so peer-to-peer DMA works
++				between any pair of devices.  10 sets it on
++				Endpoints that support it, below a Root Port
++				that supports 10-Bit Tag Completer.  Without
++				this option, the kernel does not enable 10-Bit
++				Tags and leaves firmware settings as they are.
+ 		cbiosize=nn[KMG]	The fixed amount of bus space which is
+ 				reserved for the CardBus bridge's IO window.
+ 				The default value is 256 bytes.
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 14bd26a2827a..b70b90f75ef8 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -124,6 +124,9 @@ unsigned long pci_hotplug_bus_size = DEFAULT_HOTPLUG_BUS_SIZE;
+ /* PCIe MPS/MRRS strategy; can be overridden by kernel command-line param */
+ enum pcie_bus_config_types pcie_bus_config = PCIE_BUS_DEFAULT;
+ 
++int pcie_tag_bits = 8;
++bool pcie_tag_bits_override;
++
+ /*
+  * The default CLS is used if arch didn't set CLS explicitly and not
+  * all pci devices agree on the same value.  Arch can override either
+@@ -6990,6 +6993,17 @@ static int __init pci_setup(char *str)
+ 				disable_acs_redir_param = str + 18;
+ 			} else if (!strncmp(str, "config_acs=", 11)) {
+ 				config_acs_param = str + 11;
++			} else if (!strncmp(str, "pcie_tag_bits=", 14)) {
++				int bits;
++
++				if (!kstrtoint(str + 14, 0, &bits) &&
++				    (bits == 8 || bits == 10)) {
++					pcie_tag_bits = bits;
++					pcie_tag_bits_override = true;
++				} else {
++					pr_err("PCI: Unsupported pcie_tag_bits value `%s'\n",
++					       str + 14);
++				}
+ 			} else {
+ 				pr_err("PCI: Unknown option `%s'\n", str);
+ 			}
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 5e31549577bf..a4221f0981e0 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -271,6 +271,14 @@ struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
+ struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
+ 						   u16 cap);
+ 
++/*
++ * Tag size for PCIe Requesters from "pci=pcie_tag_bits=": 8 or 10.
++ * Defaults to 8; when pcie_tag_bits_override is false, the kernel leaves
++ * 10-Bit Tag Requester Enable as platform firmware set it.
++ */
++extern int pcie_tag_bits;
++extern bool pcie_tag_bits_override;
++
+ #define PCI_PM_D2_DELAY         200	/* usec; see PCIe r4.0, sec 5.9.1 */
+ #define PCI_PM_D3HOT_WAIT       10	/* msec */
+ #define PCI_PM_D3COLD_WAIT      100	/* msec */
+@@ -537,7 +545,7 @@ int pci_do_resource_release_and_resize(struct pci_dev *dev, int resno, int size,
+ unsigned int pci_rescan_bus_bridge_resize(struct pci_dev *bridge);
+ int __must_check pci_reassign_resource(struct pci_dev *dev, int i, resource_size_t add_size, resource_size_t align);
+ 
+-int pci_configure_extended_tags(struct pci_dev *dev, void *ign);
++int pci_configure_tags(struct pci_dev *dev, void *ign);
+ int pcie_cmpl_tag_cap(struct pci_dev *dev);
+ int pcie_req_tag_enabled(struct pci_dev *dev);
+ bool pci_bus_read_dev_vendor_id(struct pci_bus *bus, int devfn, u32 *pl,
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 4b09de442289..251cef1bf74a 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -2464,63 +2464,131 @@ int pcie_req_tag_enabled(struct pci_dev *dev)
+ 	return bits ? bits : 5;
+ }
+ 
+-static void pci_cache_tag_bits(struct pci_dev *dev)
++static int pcie_req_tag_cap(struct pci_dev *dev)
+ {
++	if (dev->is_virtfn) {
++		dev = pci_physfn(dev);
++#ifdef CONFIG_PCI_IOV
++		if (dev->is_physfn &&
++		    (dev->sriov->cap & PCI_SRIOV_CAP_VF_10BIT_TAG_REQ))
++			return 10;
++#endif
++	} else if (dev->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_REQ) {
++		return 10;
++	}
++
++	if (dev->devcap & PCI_EXP_DEVCAP_EXT_TAG)
++		return 8;
++
++	return 5;
++}
++
++static int pcie_req_tag_enable(struct pci_dev *dev, int bits)
++{
++	if (!pci_is_pcie(dev) || dev->is_virtfn)
++		return -EINVAL;
++
++	if (bits > pcie_req_tag_cap(dev))
++		return -EINVAL;
++
++	switch (bits) {
++	case 5:
++		if (dev->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_REQ)
++			pcie_capability_clear_word(dev, PCI_EXP_DEVCTL2,
++						   PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN);
++		pcie_capability_clear_word(dev, PCI_EXP_DEVCTL,
++					   PCI_EXP_DEVCTL_EXT_TAG);
++		return 0;
++	case 8:
++		if (dev->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_REQ)
++			pcie_capability_clear_word(dev, PCI_EXP_DEVCTL2,
++						   PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN);
++		pcie_capability_set_word(dev, PCI_EXP_DEVCTL,
++					 PCI_EXP_DEVCTL_EXT_TAG);
++		return 0;
++	case 10:
++		pcie_capability_set_word(dev, PCI_EXP_DEVCTL,
++					 PCI_EXP_DEVCTL_EXT_TAG);
++		pcie_capability_set_word(dev, PCI_EXP_DEVCTL2,
++					 PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN);
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++int pci_configure_tags(struct pci_dev *dev, void *ign)
++{
++	struct pci_host_bridge *host;
+ 	struct pci_dev *pf = pci_physfn(dev);
+-	int req;
++	struct pci_dev *rp;
++	int cur, bits;
+ 
+ 	if (!pci_is_pcie(pf)) {
+ 		WRITE_ONCE(dev->cmpl_tag_bits, 8);
+ 		WRITE_ONCE(dev->req_tag_bits, 5);
+-		return;
++		return 0;
+ 	}
+ 
+ 	WRITE_ONCE(dev->cmpl_tag_bits,
+ 		   (pf->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_COMP) ? 10 : 8);
+-	req = pcie_read_req_tag_bits(dev);
+-	WRITE_ONCE(dev->req_tag_bits, req > 0 ? req : -EIO);
+-}
+-
+-int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
+-{
+-	struct pci_host_bridge *host;
+-	u16 ctl;
+-	int ret;
+ 
+-	/* PCI_EXP_DEVCTL_EXT_TAG is RsvdP in VFs */
+-	if (!pci_is_pcie(dev) || dev->is_virtfn)
++	if (pcie_req_tag_cap(dev) <= 5) {
++		WRITE_ONCE(dev->req_tag_bits, 5);
+ 		return 0;
++	}
+ 
+-	if (!(dev->devcap & PCI_EXP_DEVCAP_EXT_TAG))
++	cur = pcie_read_req_tag_bits(dev);
++	if (cur < 0) {
++		WRITE_ONCE(dev->req_tag_bits, -EIO);
+ 		return 0;
++	}
++	WRITE_ONCE(dev->req_tag_bits, cur);
+ 
+-	ret = pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &ctl);
+-	if (ret)
++	/*
++	 * VF Requester tag usage is completely determined by the PF:
++	 *   PF DevCtl Extended Tag Enable applies to all VFs
++	 *   PF SR-IOV Ctl VF 10-Bit Tag Requester Enable applies to all VFs
++	 */
++	if (dev->is_virtfn) {
++		pci_info(dev, "%d-bit tags\n", cur);
+ 		return 0;
++	}
+ 
+ 	host = pci_find_host_bridge(dev->bus);
+ 	if (!host)
+ 		return 0;
+ 
+-	/*
+-	 * If some device in the hierarchy doesn't handle Extended Tags
+-	 * correctly, make sure they're disabled.
+-	 */
+ 	if (host->no_ext_tags) {
+-		if (ctl & PCI_EXP_DEVCTL_EXT_TAG) {
+-			pci_info(dev, "disabling Extended Tags\n");
+-			pcie_capability_clear_word(dev, PCI_EXP_DEVCTL,
+-						   PCI_EXP_DEVCTL_EXT_TAG);
++		bits = 5;
++	} else if (pcie_tag_bits_override && pcie_tag_bits == 8) {
++		bits = 8;
++	} else {
++		/*
++		 * PCIe r7.0, sec 2.2.6.2 says Receivers/Completers must
++		 * handle 8-bit Tag values correctly regardless of their
++		 * Extended Tag Field Enable bit (sec 7.5.3.4), so it is
++		 * safe to enable 8-bit Tags.  Preserve firmware 10-bit
++		 * settings unless overridden.
++		 */
++		bits = max(cur, 8);
++		if (pcie_tag_bits == 10 &&
++		    pci_pcie_type(dev) == PCI_EXP_TYPE_ENDPOINT &&
++		    pcie_req_tag_cap(dev) >= 10) {
++			rp = pcie_find_root_port(dev);
++			if (rp && pcie_cmpl_tag_cap(rp) >= 10)
++				bits = 10;
+ 		}
+-		pci_cache_tag_bits(dev);
+-		return 0;
+ 	}
+ 
+-	if (!(ctl & PCI_EXP_DEVCTL_EXT_TAG)) {
+-		pci_info(dev, "enabling Extended Tags\n");
+-		pcie_capability_set_word(dev, PCI_EXP_DEVCTL,
+-					 PCI_EXP_DEVCTL_EXT_TAG);
++	if (bits != cur) {
++		pcie_req_tag_enable(dev, bits);
++		bits = pcie_read_req_tag_bits(dev);
++		WRITE_ONCE(dev->req_tag_bits, bits > 0 ? bits : -EIO);
+ 	}
++	if (bits > 0)
++		pci_info(dev, "%d-bit tags\n", bits);
++
+ 	return 0;
+ }
+ 
+@@ -2658,8 +2726,7 @@ static void pci_configure_device(struct pci_dev *dev)
+ {
+ 	pci_configure_mps(dev);
+ 	pci_configure_mrrs(dev);
+-	pci_configure_extended_tags(dev, NULL);
+-	pci_cache_tag_bits(dev);
++	pci_configure_tags(dev, NULL);
+ 	pci_configure_relaxed_ordering(dev);
+ 	pci_configure_ltr(dev);
+ 	pci_configure_aspm_l1ss(dev);
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 71e4215c8345..b0f4698fe162 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -5836,7 +5836,7 @@ static void quirk_no_ext_tags(struct pci_dev *pdev)
+ 	bridge->no_ext_tags = 1;
+ 	pci_info(pdev, "disabling Extended Tags (this device can't handle them)\n");
+ 
+-	pci_walk_bus(bridge->bus, pci_configure_extended_tags, NULL);
++	pci_walk_bus(bridge->bus, pci_configure_tags, NULL);
+ }
+ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_3WARE, 0x1004, quirk_no_ext_tags);
+ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_3WARE, 0x1005, quirk_no_ext_tags);
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
 
