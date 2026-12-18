@@ -1,125 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595277;
-	b=vmolnklgyPGQCV92KHqV+Iwh2vXA89Pc6PtJJ0k7f037njDRlLKzB4MctBzkYpJT8k3b
-	 OzZlNwVxlxUTrUO8Uh0Et93PPlrs+g3Lwo9Fp9X3mzZE+2PvGsyIfifcVkAdZVK0TXy7z
-	 8DiDc2WW8m+euxU576Ev0KhshvSK1rHm5rq7XD+8/GwM9W+i+L8Zyl0yBwDSDcqbGr1xV
-	 LjdE6MOEgUWRws+V9+Oj1Ol0RO6zk3CYu6tk4N+2jXkDRbl4orPaAz+Dl8NF2Yn326syI
-	 uANFYcS4ST3vx3FXWToyvvmxHsy7NRxOUvmq9Z2aXvyyq92RrH8k7FWUFqgD+VA2toA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595277;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797595788;
+	b=OrYPsgZvl/b5VxUz4MO6KDYuJCNY7QyH6rw8JbaGwMzzgGl9nX65nImVOGQJ89aownWi
+	 Q5QD6bz0uSjRxv1sr7wRJYLLRjalC1A1V0EjOb/0RF2yOfjGt2viR71tfIWn9mJQoX1jH
+	 WaUni0DDvS5GszzUaYyQB9BF8yHz2RRm+fIRcfycvBuoays1nGXTAZSJDqf+tpfMYUK5j
+	 mb4rlWliKTSjG16wOv/FSK/UCkW5raFcd55MiVAcfGWkWXbXXuu0gtzrVcSUQGQBR3bJa
+	 zhJ3WyAAIU1xDPr7OC/ElKCA0TpdwQXrKJ+hYqBPbZsD6rchQ8/oY4YF2pIIevbqcUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595788;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pVqS5lS0RoTOTBL4CoDpn/qs9ZBbwa0oy02KVDKJZu4=;
-	b=xjqd/tMnNOb9v3B6KhzM745VdHvzoNr4EeKBrRaMayf45lzrFoa9siJmH7GfXrxnxd4J
-	 btPUIy7xEre3mGGU4ZSB53JUcXx8bN7yujpJu57kAS7FYy64I8doi/8iLt6O/c9Z7vBoS
-	 PKgsA6rDpj1vva04TacbokE9NNB8PAMlKi1vBIxGVhKgCjKLlZug79PSV7SdaHkqAOgQk
-	 IN9fPokZoUsFzQ05CtyQcSQUfKpTg2A8J3/axQ+YvZ1g8JKlndjb2UmOwbSWMXgAsqgVo
-	 2j4sbSwQ196yKFhS9ZXW7Az0njm08hmAa2Yl+DRsNp89tlr400r5ayNAJjKceEpFz1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=armoriq.io;
-	spf=pass smtp.mailfrom=armoriq.io;
-	dkim=pass header.d=armoriq-io.20260707.gappssmtp.com header.i=@armoriq-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ppd8Aeb1;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
+	b=YY8tAfj6UZn2p8H7Gfde5gsD/5G5WfRtXQEn1uOICaP5JiuYRaEFEEP2YdmVnOYqwW6G
+	 dVviDVZrmtyJ3rrqr5UqyyhN6pNNGxkjVhQEsgnYaueN8S57V/ZAgdYWWYymCJEX3DUBR
+	 qpiYnbmlqlNUjWTXcFmggXV/I3CY9ZHczzeksigQatcFBgTu1T4cFfG03raalGpywYfFq
+	 +bsAeNtR9jA9Foxd6DMjTeCwfxmiW1N5QaUcd/iF9tyzkFqy9VGFwtQZxWrlnwuRS8VuZ
+	 +8etFF69irU8awypgXMDfKPRzezb5MDMWFohSUQu+0LmTX6fyimKJMFp4ZhavTN77fA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QrAP16T8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.47
+Received: from mail-ua1-f47.google.com (mail-ua1-f47.google.com [209.85.222.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D854606A32F
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 12:01:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D854606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=armoriq.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=armoriq.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40C3606A32D
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 12:09:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D40C3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=armoriq-io.20260707.gappssmtp.com header.i=@armoriq-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ppd8Aeb1
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1618841c88.1
-        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 04:01:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QrAP16T8
+Received: by mail-ua1-f47.google.com with SMTP id a1e0cc1a2514c-99e1408dc59so736973241.0
+        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 04:09:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797595787; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DSWzyn/a0srahkD8KMZAc5LsK8dZ7bRg7RW0lBNavxs8Q8YmcvSesVZAo+/CreA0aU
+         QceZWsIHgq7E9cJ/tNXGcLBtBU/WwFSbYfss4x13nUtC8FioNu+520IrsJDBOwqWoXjx
+         AVRb/1X+eMeVHt0Fy8wxO866dpqbwdSgJ6Ew2RS/jA5UlSC4IRIitJTnsVd2Jo2OjIy8
+         7kjgl49QtKl6C+lC3R6C9NA5fYBYHANFqV9cEAtA/AqPGJMg0OGY/2zHWDOPoNVSdBf+
+         EcoFYp1gtL8LBCKKEP1blW9WJiUtQuauGe8e+adYInl16Sfayasvnw1rINN92zkRQXEX
+         RuGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
+        fh=xdb9zu6KOw0Q73Z7jhmdJtrMemgEkxc0lTwlhuTJgQg=;
+        b=ZXXkNY180zLy7fNidPVlePX8eWUMZcmIltz4Y4ESJwEbNgh6Fto3ogG1QU/V3YIMgL
+         /egxHBdNKGW0xv/UdYH20hzSgCpcxuCACzT41qhvr/fpy12N5TR2vZf8emhJZzl4bgWA
+         a2U9fbzvbQYA8U3fHZo4S0vBs+6D08MAh4I7wOi7pip7dqP1mLcE8UUa9WUhyvwLxYtw
+         6ggBsU9eaTX3dVAanJ4QGM6PQvvPXEPaYM2OBM42GvUwMOeY/13U9zt05Keal9Q3DRLy
+         ZrcxNfk6wqPBQynQ2VUD2jNqKElszRGg3CAZ8MjnX+XZ0id5xFnTCp//if857RC/g1GE
+         q6Ig==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=armoriq-io.20260707.gappssmtp.com; s=20260707; t=1797595276; x=1798200076; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pVqS5lS0RoTOTBL4CoDpn/qs9ZBbwa0oy02KVDKJZu4=;
-        b=ppd8Aeb1PBwQrqSLqm1f8bPlft3bQqutUH5zusJOSDMgjxPl8/YAOzg4J6Ob2Ci0+i
-         ueWFON3VMAqrjxyHvS1SHOKJygXVLiYpucPTtAuA2SyEAym2uBgirU4KvlTdCmtXsw9i
-         uvqmT3keOLkk1BeY+CbmpxckwUmI9mFxiW3NhMkuE4mborK+pPhQc36SLayOzQ6MmidX
-         VPtgNHqOMOlgv3xgIkUkJsIJuhVv9nGZnCUX+AnENvawQgP4tL7Ym78QS7d1xe2lqsWj
-         HK+NsFlEjND4YJQYSx4AyHkA7uZH9+yEzXzrhcuRXQtmOuaRjbQ8YMdDQK57xziUtLn1
-         QdBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797595276; x=1798200076;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=gmail.com; s=20260707; t=1797595787; x=1798200587; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pVqS5lS0RoTOTBL4CoDpn/qs9ZBbwa0oy02KVDKJZu4=;
-        b=uLJvWd6lasH7Ah7zsep9+64ZadpZJ86dY7muqAr8FvEdOI0XLuFLiKgjmSJtujOpeS
-         U9PWSu+I+KeNrgxnGTSabgjzWXqoOBE+51162lWdWN5wihEtz/0yVILUwD6LgKnYPrnm
-         wYnpNJxHd7Kpmu/K9P3Ldna3JMkoYP6hSNQG8fgmIlYhP2kP4S5+C8Pd46vPDrUkJWBW
-         phnRgfrN6GHKzyuJ7bxBY4wa7JWzKYvhrOux8QwY6oKfuPOdcmfoaVWzCzl9DI4duiZY
-         Qltve9+KPpDVqzlsiIjAOT/o3kFWR/8Kx1pS1uehUiNdFw03BPzYcZlXidJ3j7Ik3Rg+
-         6PKA==
-X-Forwarded-Encrypted: i=1; AL+hErGwDOEDh2/A6OUxOTZvuuUpNVoidVhwzNgSCmMuAaZaNQXjp0cWuWWOkLNVbiGFCsg7mM0FBh8b8I8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdDXSq+M2GDwrCJJ+m7CtwISVeFcaGYUQRdkuVHQhU61ob60+E
-	Rvdyr3t6DUa2PB+il7T4uapbnVC2Xfaw8XHbmbr7bX91UCp4zr1DBuEAfPALKn/3H9ls
-X-Gm-Gg: AZFdTZfR+IMhyL7Qi3b6SWNwBS/zAUcvcO5VaY6Olx5ZR9Fn3YvGYolh5ba/3wfHBWt
-	27c7WSQx+ZS3luxxznj5WDPjHtfNX+J54tPHYQyZed7eRt1KtU/jD50vTGhtSbklBp2gaMBvfok
-	aqu2QvCCSjtkc781jP5zlPav1W1wy7UlH795xcqxxwoPaUXCMTckQ6fjbMBJeKllGT33gEXQ5aV
-	DjNN9HcuHfS6rkRD2y0UJe6eyIRxPuoyooZgZha3s9jXU/4llXuwvl4tdpJvmDqxdE9A/0c3f3y
-	AvPB+1raB/uK7Bd4NykNOKnucVavCwBvNIWmLMPPPWuaHo5BrHzmMzYUmpbJNEhjvYvXiaZbZpK
-	KJlChbTRsOyt46//Sp+Hof74iTOKam28FcXF+aRtCuMYw5AHVfvckyDMtPY6HW6TkJO29Tejdip
-	aj1YPLVBO4Op1g3LlREXZB/fVgB9/YxnYnANiWVegTNDfhrMYwcE/iUbk4iXqeSX8p+h1sxQwXX
-	ddWQHs77i+ukksq62yl552WLZUVQUddr9R2/vJink9HB9Euy9Ybz11Ream11l5d8x4/Tzno9WeU
-	WqTbNOkAZewxxKwqrjSgo0Eq1u4TQKWLO5ZfpnRkhcPgpq3cHCHQiuJaHJhS6PhLpGFhTlJVhqB
-	mK9hSqlvKm3tz6ppQnSRmDh13O3LCIRiU6MR+KcB2EBqp6yC3TAMSc1ocJ7d84uze3GjrEkkRLZ
-	9P+1Er4OLFfdGS4DTDmpTPXTUHTlHd0wRxDWVvvSVaTTcr+1vg54eB+QsAMQiVKKZp/SaXaCzzm
-	h6xGg==
-X-Received: by 2002:a05:693c:2d8f:b0:386:3e56:d039 with SMTP id 5a478bee46e88-38a725a1433mr6997306eec.9.1797595276177;
-        Fri, 18 Dec 2026 04:01:16 -0800 (PST)
-Received: from localhost.localdomain ([2409:40f4:404a:aad2:c1ea:adf2:e4c7:32ea])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm26496707eec.2.2026.12.18.04.01.04
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 04:01:15 -0800 (PST)
-From: "HARIHARA SUDHAN. R" <harisudhan@armoriq.io>
-To: bpf@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org
-Cc: "HARIHARA SUDHAN. R" <harisudhan@armoriq.io>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Ben Segall <bsegall@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	James Morris <jmorris@namei.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Kees Cook <kees@kernel.org>,
-	Ketan Bhardwaj <ketan@armoriq.io>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Vlastimil Babka <vbabka@kernel.org>
-Subject: [RFC PATCH v5 6/6] MAINTAINERS: add an entry for the Kernel Assurance Plane
-Date: Fri, 18 Dec 2026 17:29:47 +0530
-Message-ID: <20261218115947.11385-7-harisudhan@armoriq.io>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218115947.11385-1-harisudhan@armoriq.io>
-References: <20261218115947.11385-1-harisudhan@armoriq.io>
+        bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
+        b=QrAP16T8E1gohzfuZI2u570CK59FyTqbQdHpgyF4HO5LteSmtuM3MkiGXBcj5Nyemx
+         UaQ/YUsJ8i3XWDDVFK+4Ri3afdXF/TX6ZmcUveobylcZz87AAMIK5th6ScwYkORZ+XKf
+         Cd77FeHZPIzXo0HaIhP8A/0Klk1X9ouOhSiN17JjRslVPggXNyIKFfXme4/lHXpZSo4H
+         3Sb/Gywi+BOd9bFaqvX8Je7b5vUz6lgvDn/QxLlLxS5b7FzOqC2hQhLejZQIevEobQA+
+         DdbBNRQmBavw44bWtAVzXHPdu1v1o10lL9m6pdIIAAZHNpIduEcqqy8M7rkwYutz/lyf
+         8Dfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797595787; x=1798200587;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TRg0P0VIKkU16q73snmO6CIdLhG2sbE21+hTA5NfIjc=;
+        b=r1A0O2w8hzTTwkLW16tjWsmpu4xQlIpJXiyja2ep/Id0pX/YXPVMTTiu+CukBYOfmy
+         lIRdlEpPb9ABjTy9z3ACzhgJMQs12+zzljfzpxVe2PJVIigWnanVPPROivOgNHhkKbCS
+         cZG6ww5qyv7Q8HdbZTlUZFclu+G/nsH7TD8Ka1xNZ4rpOt232ALgA6s6m1WyBrhr0tW1
+         I/irIwtIfWssGNV0M+ydELxmgszPuootxmkpZKr+ry+lNiKjxbr4to74dNjYZars0t/g
+         nRCJJiqS3wj9TYnf+moqprPEw2a4aIU1rKsCgBCUE7AOX9R4RG8IVhAcH/RO7BgUPnZ4
+         LfAg==
+X-Forwarded-Encrypted: i=1; AL+hErHNllqieK4LxgYNTKLg9whd4nulMdRpXLK9hdML1d8DbVR77yLai8ZLF6jbnjRnR3O01T9ebyIRpoM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3eoTIRM6NiFatDBhTNzUDvU6RZ0uS2Dith94Y2S5qhTxhBst5
+	FmDewJG9XJCf5QZRiGY4zxGfpYiYbLxum174aAo0EBofNI9IoCVI0IodAd2FiQJ5X30uj8vI1wQ
+	KazidE3sLWYVW+SaTGGBkDR3rdU4jE/kbGFsxF47QCg==
+X-Gm-Gg: AZFdTZen8etCwN09u1vMKC00zaaPwtGBmzbd2HEViT9QDAoHtqw2VSvIABq67BJbVeD
+	RGQyobmdnnarGG7nZRcOjQc+BV1xnUBW9rn62/6cGDlq0pEP+S3RTBozhmBCpEcY3YFDpVdj3Mq
+	hWPHjV7uc+qIswQl9M5KNyUGBJCzXVQBalkZGPq6CFfeOYEQTK9uKN2XoiyIFsPvXL6YXME0iTo
+	o1ztxOfmpAPi2JCjgDEzPwIvkOKaLjJ8Txuf8zHPo1zRfPtgPhRnu5daIL1Vh1MCivlC1KJ77Ec
+	G5jHW8N0kowcW96a3XGdzPy2nOV2VSzhcaPQ1XLCd0GulUsmdJYjgesnHCjCmAFDh0HG1EzsfwJ
+	IvrsJ8F+HYj+/sDhby+eRy93lP7qYfr4KOXM4RmhLV1qtT+K0gQtskMoXLx9E8HAAN5um6XRGN3
+	uzW5YJPcMo7U84sDDYTI6oGrgF+nvKNzZrtf8o
+X-Received: by 2002:a05:6102:5813:b0:7cc:1b19:9258 with SMTP id
+ ada2fe7eead31-7dd7ce520e0mr729477137.3.1797595786579; Fri, 18 Dec 2026
+ 04:09:46 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -129,39 +102,75 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Daniel <florindanielflorin2020@gmail.com>
+Date: Fri, 18 Dec 2026 14:09:35 +0200
+X-Gm-Features: Aa3M54rB9-aQxHDPEZL7bMdJLOx7VW5KCRdst1x3omEmnBj5aSFt_e0_h8YGJWc
+Message-ID: <CAO=70tRTYb+MT-0Z_67isNB_pcH4kxuFTanaytiAKO=mnej9Zg@mail.gmail.com>
+Subject: [PATCH] docs: proc: Explain how overcommit_kbytes affects CommitLimit
+To: "corbet@lwn.net" <corbet@lwn.net>
+Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add the KAP maintainers and the files they look after.
+The /proc/meminfo guide gives administrators only the ratio formula
+for CommitLimit. Setting vm.overcommit_kbytes clears vm.overcommit_ratio,
+so that formula yields just the size of swap.
 
-Assisted-by: Claude
-Co-developed-by: Ketan Bhardwaj <ketan@armoriq.io>
-Signed-off-by: Ketan Bhardwaj <ketan@armoriq.io>
-Signed-off-by: HARIHARA SUDHAN. R <harisudhan@armoriq.io>
+Document how vm_commit_limit() adds the fixed allowance to total swap
+and compare both settings on the same system.
+
+I reviewed this change. I found the issue, drafted the
+patch and commit message, and checked the example.
+Fixes: 49f0ce5f9232 ("mm: add overcommit_kbytes sysctl variable")
 ---
- MAINTAINERS | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+The arithmetic was checked against mm/util.c and fs/proc/meminfo.c
+for 4, 16 and 64 KiB pages. No documentation build, runtime test or
+checkpatch.pl run was performed.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f53047aa8..0946d151e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14118,6 +14118,16 @@ W:	https://linuxtv.org
- T:	git git://linuxtv.org/media.git
- F:	drivers/media/radio/radio-keene*
- 
-+KERNEL ASSURANCE PLANE (KAP)
-+M:	Ketan Bhardwaj <ketan@armoriq.io>
-+M:	HARIHARA SUDHAN. R <harisudhan@armoriq.io>
-+L:	linux-security-module@vger.kernel.org
-+S:	Supported
-+F:	Documentation/ABI/testing/securityfs-kap
-+F:	Documentation/security/kap.rst
-+F:	include/linux/kap.h
-+F:	security/kap/
+ Documentation/filesystems/proc.rst | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+--- a/Documentation/filesystems/proc.rst
++++ b/Documentation/filesystems/proc.rst
+@@ -1219,23 +1219,27 @@ WritebackTmp
+               Always zero. Previously memory used by FUSE for temporary
+               writeback buffers.
+ CommitLimit
+-              Based on the overcommit ratio ('vm.overcommit_ratio'),
+-              this is the total amount of  memory currently available to
+-              be allocated on the system. This limit is only adhered to
+-              if strict overcommit accounting is enabled (mode 2 in
+-              'vm.overcommit_memory').
++              The system-wide limit on committed address space. The kernel
++              enforces this limit only in strict overcommit mode
++              (``vm.overcommit_memory`` set to 2).
+
+-              The CommitLimit is calculated with the following formula::
++              When ``vm.overcommit_kbytes`` is zero, the kernel uses
++              ``vm.overcommit_ratio`` to calculate the limit in pages::
+
+                 CommitLimit = ([total RAM pages] - [total huge TLB pages]) *
+                                overcommit_ratio / 100 + [total swap pages]
+
+-              For example, on a system with 1G of physical RAM and 7G
+-              of swap with a `vm.overcommit_ratio` of 30 it would
+-              yield a CommitLimit of 7.3G.
++              A nonzero ``vm.overcommit_kbytes`` replaces the percentage of
++              RAM with a fixed amount in KiB. The kernel rounds this amount
++              down to whole pages before adding the total swap space.
 +
- KERNEL AUTOMOUNTER
- M:	Ian Kent <raven@themaw.net>
- L:	autofs@vger.kernel.org
--- 
-2.43.0
++              For example, take a system with 8 GiB of RAM (including 2 GiB
++              allocated to HugeTLB) and 1 GiB of swap. With
++              ``vm.overcommit_ratio`` set to 50, the limit is 4 GiB.
++              Setting ``vm.overcommit_kbytes`` to 2097152 (2 GiB) changes
++              the limit to 3 GiB.
 
+-              For more details, see the memory overcommit documentation
+-              in mm/overcommit-accounting.
++              See Documentation/mm/overcommit-accounting.rst.
+ Committed_AS
+               The amount of memory presently allocated on the system.
+               The committed memory is a sum of all of the memory which
+
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
