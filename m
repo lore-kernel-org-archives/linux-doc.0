@@ -1,105 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588825;
-	b=piZICk8bM2J06k5OsEuZPjda/k6hALNTlTsFcFqeWeqZlgjbgf74XkxybDKk6GmMtIcG
-	 kBJ+Ets9ZnzeSpdSa2RgtGZbthiDrNvbsPbckeqVy28+s7LGSUutO7EF8jzFQ30NU9gpO
-	 zi6Dqpm28/qPk8yN0NHDsiwcWg4Gmp2p0xrfg1qJ1hjxNb947mZ1H48EjrlqzmLTwamhV
-	 kY0307xntxqc0npUk3qIfDVnXuBsMgFtTgUQOrXYreCKKWdtgrF36cBzbTAPClBscO6kO
-	 WlyvBGmDBZLenftq4UHNuwXI5Z8M+lp1Koq+S8GGIsMmGOm53yPQDCmDEBLDIlWFh0A==
+	t=1797588901;
+	b=wHjbGRbMo6GolfHUPe3sS1QlLiri044S7cVKOziok/xZ9R4IMRiHQV+guxzzOC1exMbq
+	 W0wPLEM/9DZ6/3bA1qSRO/yyu2iVtJnZm1i0O+hld+8z8l9Sn1j5yduagSxU/sIjB9CE6
+	 M/1ssGtNJ9z+4W51PwjAbBUgie9wR24N4rxpq3KJwcb4jH729GIDgZJVZ+007iNc0Oepb
+	 W681jeyVv4v3sRzokzax0MDqJVp2H/jsKuEyjJcC7DnmS3QGYHoDWHVMY+nYolLydbxXD
+	 Z7p9yweEJvGvcc+ysE2kliss++AK2P9E1E9LTwgzDvqWnfxWBPxkzaqFZiJdkq78peQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588825;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2ggZxYhka6f4aH8h66f38bRJ6exwTYKDyQbjKaRVNI0=;
-	b=SWRnq5icD7uuQShUR9RqFbCwSGVJZarENcR2dpYo3F0VN5wdbw4nVQFdXc7e7NRyDnFh
-	 8s8xku+vXvzcvOd2HPpRAo1unm9VWH6dsuNpGGhDt/P2hfx3U23vVPMF+IApYYNfUZX9z
-	 IPx9C/E53jwwkp946gPpBAa9Vmh5tpbNQe596mRtzuIRrV24jKWXicOxoGr/KTyk9UohV
-	 qJpFZYQrb+3xlzpymVatc+D8doYtinpgfIaYmeHzn/6fIW3004dpn9nRwVzzpVj4woRGe
-	 qzjgKyw1C7YqX6PwTFhQ4CxZB5MsdD0++xgcplaN6FY8IGlN+NFeikbnXkKAaHLCYtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588901;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=VnGMWLS56UyVv4i5v8Trl3Oj8uga5fK6jN4j4EM9S6s=;
+	b=0zPM8G3/KatnFjC9YHpM4z4kyoBfsABe68mI8q6ca0+29e42v73xva+ko8vnaYciCSzy
+	 ggdQ7kl7yui+lXHojqMpoVwD0kP5VNNlzYbPeMB62XTu/GBWp3wy3oUngHD59/g+qOWUZ
+	 MlXTHZ//qC92T5BjJNaKaTGlajjlh7iGN2wqYJGfIdnbQtwM+PoHR/+K2Olx6FZVg/vks
+	 K/nk+SEAKdjcAbBJOD4O/OKfuDrBAMWLDM53Ho3vFMCUOyCIAs8wHiHYoEnv4aBWszQte
+	 J8ewqHjPGH/sdfgaVwtxog/nGbXWD/4/EQrlZtye6SLzsSIysM1Xf/VfCRoihB4DVRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UcCg2FTB;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5phrLa73;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m771z/Tc";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5076606A6A5;
-	Fri, 18 Dec 2026 10:13:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5076606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 136C2606A32D;
+	Fri, 18 Dec 2026 10:15:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UcCg2FTB;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5phrLa73
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797588823;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2ggZxYhka6f4aH8h66f38bRJ6exwTYKDyQbjKaRVNI0=;
-	b=UcCg2FTBaAhR9PToUGsQ9+jK/9xc94OZZtuypBnKCL3S2ons/nMhWvCXt6gv0IJ0FPQs2/
-	A3JWxKp8nmFQfirvl7Cv+gCCvtSuqKR7HHCGwVS3PWJrR9ooalAL9EFj4EhvgmbnB7SpNd
-	GFFIqCuqkdE/PIDsvL6/v+VnSK0ZSQw925TlD/7Wi+jwylFbAzgNQNRlGKJSjmLAnFfUza
-	16ctQImLKNLKCwCdQXe5ss32pT8vWTg/C/p+BWiMuI2rKi4gdtf26E9WYZlHJJRGRZ6ql5
-	1fr+Y+xTrlS/tk0lWmXKMo1L1s0Tz7qH9J3Y4JfAu3Fv8y9LccOC83D/5wTmew==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797588823;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2ggZxYhka6f4aH8h66f38bRJ6exwTYKDyQbjKaRVNI0=;
-	b=5phrLa73LAFWZWCMTmRMVWaTrasQ4yo8ePlQvwU3qwSlNnTf/JmHbWU514BbSIHikWJvvI
-	vXyxHf7oXXgMSCBA==
-To: linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>,
-	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: [PATCH v8 5/6] Documentation/sched: Add fairserver to sched-deadline
-Date: Fri, 18 Dec 2026 11:13:30 +0100
-Message-ID: <20261218-sched_dl-v8-5-f0eef46f2941@linutronix.de>
-In-Reply-To: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
-References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m771z/Tc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C47B1F000D9;
+	Fri, 18 Dec 2026 10:14:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797588900;
+	bh=VnGMWLS56UyVv4i5v8Trl3Oj8uga5fK6jN4j4EM9S6s=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=m771z/Tc1ZHguCHwXCpkw4BiSbTZkQIvDWgK09lQku9JFYcfwJ+rO6IkREIMh7Hct
+	 wNnBtttIFqAfDSn+o18Rflb3BwY3dhbybiEShnB8aWfkes8UbD08skE4LW6N50tbQp
+	 p4cx5ENoiMoi40pVcmsI7jx31x3XZs3IbeuUVmiqNOHdwyzQu9qU98XMyEbAU6Ujz3
+	 C8UahMHbFfqm/6BwFqf6Bi8WGwks8g7QoAtzC1qMtEOcFto8En5vAfR1bEw3xQcGZG
+	 L3l6FrKOA+SFqNbGX+TNy203xmUoLe+nWAa/IIjwM9zn7TgbkCX+T+kYWGbqHYRdQo
+	 CDhz2y1dPsaMg==
+From: Christian Brauner <brauner@kernel.org>
+To: Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Samuel Wu <wusamuel@google.com>
+Cc: kernel-team@android.com, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org
+In-Reply-To: <20261211013215.2443888-10-wusamuel@google.com>
+References: <20261211013215.2443888-10-wusamuel@google.com>
+Subject: Re: [PATCH v5 0/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME and
+ KALLSYMS_QUERY_BY_ADDR ioctls
+Message-Id: <20261218-imstande-beiwohnen-entnimmt-732463346627@brauner>
+Date: Fri, 18 Dec 2026 11:14:52 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -110,104 +77,58 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-61706
 
-The fair_server ensures the fair-class gets CPU run-time and throttles
-even the rt-class if needed. Add this bit of wisdom and the recently
-added sysfs knobs for configutiation.
+On Thu, 10 Dec 2026 17:32:12 -0800, Samuel Wu wrote:
+> /proc/kallsyms is the primary interface for userspace to query the kernel
+> symbol table. However, resolving even a handful of symbols or addresses
+> requires reading and parsing the entire text file, which is often several
+> megabytes and takes thousands of read() syscalls.
+> 
+> This series (rebased onto vfs-7.5.procfs) adds two ioctl() commands to
+> /proc/kallsyms:
+> 1. KALLSYMS_QUERY_BY_NAME: Finds a symbol by name, or by prefix with the
+>    KALLSYMS_QUERY_NAME_PREFIX flag. The default is to search vmlinux
+>    followed by modules, but userspace can specify a specific section with
+>    the optional query_module. Each call returns one match along with the
+>    match position, such that subsequent ioctl() calls can continue with a
+>    (position + 1) call.
+> 2. KALLSYMS_QUERY_BY_ADDR: Finds the symbol that covers query_addr. A
+>    caller that needs an exact match can compare input, query_addr, with
+>    the output, sym_addr.
+> 
+> [...]
 
-This patch was created with LLM assistance. Juri Lelli and Matteo
-Martelli extended parts of the document.
+Applied to the vfs-7.5.procfs branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.procfs branch should appear in linux-next soon.
 
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
----
- Documentation/scheduler/sched-deadline.rst | 45 ++++++++++++++++++++++++++=
-+++-
- 1 file changed, 44 insertions(+), 1 deletion(-)
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/sch=
-eduler/sched-deadline.rst
-index 4d72a58f1d16b..9ee844d370089 100644
---- a/Documentation/scheduler/sched-deadline.rst
-+++ b/Documentation/scheduler/sched-deadline.rst
-@@ -559,7 +559,9 @@ Bandwidth management
-  level.
-=20
-  A main difference between deadline bandwidth management and RT-throttling
-- is that -deadline tasks have bandwidth on their own (while -rt ones don't=
-!),
-+ is that -deadline tasks have bandwidth on their own (while -rt tasks don'=
-t:
-+ they are throttled by RT group scheduling, if enabled, or by the fair ser=
-ver,
-+ see below),
-  and thus we don't need a higher level throttling mechanism to enforce the
-  desired bandwidth. In other words, this means that interface parameters a=
-re
-  only used at admission control time (i.e., when the user calls
-@@ -591,6 +593,38 @@ System wide settings
-  be thus free of oversubscribing the system up to any arbitrary level.
-  This is done by writing -1 in /proc/sys/kernel/sched_rt_runtime_us.
-=20
-+.. _fair_server_settings:
-+
-+Fair server settings
-+--------------------
-+
-+ The fair server ensures that fair-class tasks (SCHED_OTHER) are not starv=
-ed
-+ and can be scheduled even when tasks in the RT scheduling class
-+ (SCHED_FIFO and SCHED_RR) are consuming all CPU time. It replaces the
-+ legacy RT throttling mechanism, which was configured through the procfs
-+ interface.
-+
-+ The fair server executes fair-class tasks through a deadline-scheduling
-+ server with a runtime budget. It guarantees that the configured runtime
-+ is provided within the interval defined by period.
-+
-+ Both values are specified in nanoseconds and can be configured on a
-+ per-CPU basis through /sys/kernel/debug/sched/fair_server/cpuX/. Setting
-+ runtime to 0 disables the fair server on the corresponding CPU.
-+
-+ By default, the runtime is 50 ms and the period is 1000 ms. This reserves
-+ 5% of a CPU's time for fair-class tasks when they are runnable. Real-time
-+ tasks can use up to the remaining 95%. The reserved runtime is shared by
-+ fair-class tasks on that CPU; it is not a 50 ms guarantee for each
-+ individual task.
-+
-+ The fair server runs in deferred mode: time that fair-class tasks get on =
-their
-+ own (and idle time) is counted against its runtime, and the server only r=
-uns
-+ when fair-class tasks have been starved long enough that the remaining ru=
-ntime
-+ barely fits before the end of the period. Until then, and whenever no
-+ fair-class task is runnable, real-time tasks run unthrottled; they can us=
-e the
-+ whole CPU if nothing else needs it.
-+
- Task interface
- --------------
-=20
-@@ -648,6 +682,15 @@ Default behavior
-  Finally, notice that in order not to jeopardize the admission control a
-  -deadline task cannot fork.
-=20
-+ In addition to SCHED_DEADLINE tasks, the system can run real-time tasks u=
-sing
-+ SCHED_FIFO or SCHED_RR, and normal tasks using SCHED_OTHER. SCHED_DEADLINE
-+ tasks have higher scheduling priority than real-time tasks, SCHED_FIFO and
-+ SCHED_RR tasks are scheduled according to their priorities, and SCHED_OTH=
-ER
-+ tasks have the lowest priority.
-+
-+ The fair server helps ensure that SCHED_OTHER tasks receive CPU time when
-+ real-time tasks are runnable. It enforces a per-CPU runtime for fair-class
-+ tasks and throttles real-time tasks when necessary.
-=20
- Behavior of sched_yield()
- -------------------------
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
---=20
-2.55.0
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.procfs
+
+[1/8] Documentation: ioctl-number: Add PROCFS_IOCTL_MAGIC range 0x10-0x11
+      https://git.kernel.org/vfs/vfs/c/de999f04c527
+[2/8] module: Add module_kallsyms_query_name()
+      https://git.kernel.org/vfs/vfs/c/3ed2ff2f526f
+[3/8] bpf: Add bpf_kallsyms_query_name()
+      https://git.kernel.org/vfs/vfs/c/be3b1d4466a6
+[4/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms
+      https://git.kernel.org/vfs/vfs/c/0b2ba454ba35
+[5/8] kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms
+      https://git.kernel.org/vfs/vfs/c/39cfbe8428b6
+[6/8] docs/procfs: Document KALLSYMS_QUERY_* ioctls on /proc/kallsyms
+      https://git.kernel.org/vfs/vfs/c/0bcfc8c90387
+[7/8] tools: Copy KALLSYMS_QUERY_* definitions to linux/fs.h
+      https://git.kernel.org/vfs/vfs/c/3c543b996c1b
+[8/8] selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
+      https://git.kernel.org/vfs/vfs/c/0c6702d397e8
 
