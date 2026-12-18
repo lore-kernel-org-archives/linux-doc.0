@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589026;
-	b=Yj0JGdJdNbSf/iOV6DjNflV9E1BJd5ty3E1HCl6OciF1G7qZQh63Sgnyl60Cd28UMkWe
-	 nvemA2iJQHdZSC8mHjUv2kignn4Shb9GCm820Lgu+P9583zJ7SH5QfRKPo0GRtGORIENx
-	 xf74GaniCfOAWnR9AOEXMk1HCMNSvGfqwih7wcZhNmvkkvyytZZUm/5T41uGae8/Ji1Jl
-	 XRKh8nKwm9Vfq6srBcCEfkTvuczJ+9xiFiDWS8Nv7DQZQS9xXF5sQkvvCSfScMYtnxMlE
-	 vpAeMyibW1I1w+xdlVsHzStgxvK4lxxiXdBS0mv6R5ONjxvdaxUTj3OxC9LUlGMNHxw==
+	t=1797589341;
+	b=UwTaI0sCgAMS7U9tD92qkb4cQuYXIPuXZQk4dkNzcvNVOySN8ZT4u5tTdjmg/6kuH7O3
+	 GLBletluqWbz0uYLX6WvEBBI39AulBXeQRAd/nGKtm1LytuQLfKREQG1A4kBl9okbOnP1
+	 EUYYTXMCxdIAY998oOKw6Or9NTiDOrSo2IyEgOVxgvuERcoTghH3X+hiurXCcQNln7XoH
+	 Ugawu9qfi5OMll1PLCQu9y4wfg/FHsHzSeflX6ugz6ULVADvAynk8MOBOMSL9ilJmmkMq
+	 3HyXamEQA6BgxXEpH+zwYpPDX9qlQ3yihjm264UsSDW4Hc2ePizlGpe30HHT73ZS5fw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589341;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SWiNfZPE3XL9iqsSc6ZGEuB1QLLFxYP7TrHF+EDSZfA=;
-	b=P1Mq7BBWv41lWHTKr7CwZnzvV0DlbEPa67oKtNCfPYqO2+yHLXDAtva57J0cCE4S7l3/
-	 ujYW1OcUs7cwUuVt5zv4uFMqIQEVV1wzYlW//yxpube8qRkBspMyjWxmwN8Z8S/P3pcNs
-	 IggHXEMLmL/FVwFxOgJeGwAzQ0IkbCHhldyDuDEN6DjPn/fqp/8HS2HTMsm8ouDMNhYFS
-	 hgvt9R8qdhCI1nMNtmQ6lSqxY7QidX4sBV5bjWQE1K/0ScW0pWfsqXfjgBtDg+DzN0z+O
-	 LghrE4hqdFf1RVaJHNaPrOh2hJ2Okz9Oepb8R6DziZWdEGaLq6hNH+9b9CvyCyZlgAA==
+	bh=uK4tsHO16Gpb387jysbxafOVwzCSeY8PlHhhoXiXi44=;
+	b=CZFmTRwAb88GBPw4aqvsEPsWpY1nArcz3YWa1ARBAHURXPhI+fWEltQGjxn5xBp/WV5/
+	 qn2xlOdOFiLy9UBd2nxo+DO6uFGt1/wxenPOknerH0jNWl4STRfQl0RnmJszzQViwKlVH
+	 cwI2L/5OtUTg3qdfOsDQqFakHaXoFUiGw5gWp6ixKYtpbiQUNuNqI+fL1cfcTpcodbg56
+	 rLgfD0pnLiVnuDrVdNca0mjLK5l3/UQghmWoJ4nZhoZwKL/F3/8vk57lvo9rWvQtDBjGe
+	 K7E96PPygA0+6BWF4bTbseRKj/qT6EAulm05x55E/Wh1HRHfG1oJP2JYBNweISheuGQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3sDo1XA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1zUPjc7;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF04A606A32F;
-	Fri, 18 Dec 2026 10:17:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5ACD606A33E;
+	Fri, 18 Dec 2026 10:22:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3sDo1XA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1zUPjc7
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797589026;
-	b=cnkck5b5L2aPPLRqC+S9547THAim0bj1YS6CuZKw1zy6H0z+gXSL1ci70qDHSYikhkcP
-	 teEo5BV+I3rDziIpjM9pL3/Vwmka8kyA66Gooaju0z79IeVMevUg+j5wTUR+Xh5rXbqQU
-	 8CVR7TvxKyYqSxgKVfc3q+Lc7RxavhNWfnSywFZteMJ1zky16Fp/g49Fx7IVVhnkVWTMG
-	 qEcX+JpcqnGxA53vu0MmSvvB7H5eqZS6+/RgH+RSOdiS9c70eLXjECTSHkHwULqMHUhxo
-	 NCYF9EOn18MF+oRF1NQUNem5x4v7RN3DpMvM0eRoH+DkqmDmtTzgrpkPIpusQ9vbvgw==
+	t=1797589341;
+	b=260j7Lt2Fa537lItdymT95cEq56+c5lcR8CpADXMsZsCMgxZDnyQ+EfSspdbBaSnV+oi
+	 cJDaqnRhCWRmkxGiv1GSejUUcmwsAlld3xlZutnSbTCVxosvsiqIOEeq+TuJBZmbN1+c+
+	 wxE0Xrzqdv82FpyYQhQC0Fucz5xLFb7OQ7e3PoCn11oQtBH9UzRJFb1cjE7oPLAzDbnB1
+	 enm8p2PRQII3PZLnDirrkyrifrD6BrO89DAIWQUUgII/ICMs13F2JldOqKhe1Ko9nnuMv
+	 7A9lsl7wmP+EHu8VSjI9ie/BcY2TQ89ccOzajA+sTCYlBykD3077/cwOiQMkqqpfl5w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797589026;
+	c=relaxed/relaxed; t=1797589341;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SWiNfZPE3XL9iqsSc6ZGEuB1QLLFxYP7TrHF+EDSZfA=;
-	b=EIsGXvqTQMwRACvCexWJYC0/JNwHE7phKo8KDShrhR+bwKYqnw6sM4C5AI8Chnh5bKGs
-	 OOhbmVLsYYr9utO+Y6epqRK7XzIDslhu1cjXNxLnxoaOM2vOBVWFwzkK6TvmvJJQFi5C7
-	 Zh0KWKYKCzlPbzbOEuPKjt4wSUpovwXJExghzet9Oxk5Dt7um7KcJ7T7NR9tjsW2ra0KR
-	 GS7f3WxLpem5DxS8nh/QLOCkgyrymD6oIWtPXCHhuu5fQ76Rdlpcp4QXnWwYKJqtEYLB9
-	 QaxMSKw0mCjmeJOTu83l6b4UOmOKxsr0dTEXv7Sz9Cq1bFZEJgtyYQrSAfgdgw5wgHA==
+	bh=uK4tsHO16Gpb387jysbxafOVwzCSeY8PlHhhoXiXi44=;
+	b=IrIn+WLl/eyHc4FSdc+zENptoeayruHPdkI+eAlXTLLaqYpwdLXZYBOU9I2z9HxlpGYz
+	 ll3gN4PAYSXHKbg7ZMXiosmlKlvAEusOHYYQkFw+WmLvyLRkj80u1ikBjIaFkhZnfurvr
+	 BoSUaFhXpoY73i3DFPSjVHZMhVr/CASJVD0aF8Qb1lnXCXqnMaRaaOCMa3zgIMojeP53c
+	 aR0iOb7W9K9EzNodNXQqFt4EWIjy/sy9hdFKHAkcTdtfgm6Nuj0jpkuKoP183OhtbZlOi
+	 9xzqiZ4eVN7wL7tq6vtJJhgFlk3WD/TEBkrMORPdRAlUTvEMPE9SUFCnnKM6EjhzOKA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CF4D51F000DC;
-	Fri, 18 Dec 2026 10:17:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 94C871F000DC;
+	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589026;
-	bh=SWiNfZPE3XL9iqsSc6ZGEuB1QLLFxYP7TrHF+EDSZfA=;
+	s=k20260515; t=1797589341;
+	bh=uK4tsHO16Gpb387jysbxafOVwzCSeY8PlHhhoXiXi44=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Y3sDo1XAMuYvYE9Rw2569QSwDJ7QDuFD5OOx3MhSYMu00e8vYsltpqMl6lIJKhaJQ
-	 YbA/F0HVTkVnqi/B34Y6WTC66+VmMRg+Te+DFZNGAXwLL4P7RdUoSzFHviSfmv4Eql
-	 o2NXkfPwbUe0bHSGG7n+QMraGUFSnLitPEORXNNpiMNZLSSTGJmprBEq9kYJ+PmKBW
-	 GkGDrmLt86oXwrwkBRcByxK2eHz7UL6YKX09XcUliMhmFnKkM6HeRbTNVX2Hs63XLh
-	 zVLF+6+ZTfSrwwkhDpiXYm+XvM2Ea66UAq4q4K7lifP9ppkTZMJjKyqYvx6bsbGxgP
-	 lRMseBkBkKzGQ==
+	b=d1zUPjc7Y7ZhIhBGyYcx0KedCcmu4mb2XY06BKQKGXGanSMcaEoNxX5UGV4p4SvUr
+	 bC9c8YZpwAGTX3iSdFbPTCRJREAhzMRhPH2Yu5wb4RJfPSmnIpnMKR9HU4eJOD4HsH
+	 Jg8CXqG80ZTfZ67SM0p019zlaxQ+TCW4mQairtz7muQmV10JwYBPP8ux9nNKkbfrfL
+	 epNSefrE77CiYdtAJvvvB2WYXCFet8AU6h5Ga2vBB1DFH3G1AJ4qIQZELMI+7cV2Uh
+	 KlUhRlzrCvzE1Q0s3QyuuM/I9iUhFMrBmddWVhE1vtSGpk0lGhFScdBXFMFkfc2iPh
+	 bIS8BR5G8oJYA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 58A3355210;
-	Fri, 18 Dec 2026 10:17:05 +0000 (UTC)
-From: Alexandru Marc Serdeliuc via B4 Relay <devnull+serdeliuk.yahoo.com@kernel.org>
-Date: Fri, 18 Dec 2026 11:18:09 +0100
-Subject: [PATCH 1/2] platform: Move platform_profile out of drivers/acpi
+	by lkml.kernel.org (Postfix) with ESMTP id 2468D5523E;
+	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
+From: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 11:22:05 +0100
+Subject: [PATCH v3 3/3] hwmon: Add Maxim MAX17135 temperature sensor driver
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,148 +83,297 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-platform-profile-generic-v1-1-5740bee32e4c@yahoo.com>
-References: <20261218-platform-profile-generic-v1-0-5740bee32e4c@yahoo.com>
-In-Reply-To: <20261218-platform-profile-generic-v1-0-5740bee32e4c@yahoo.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Len Brown <lenb@kernel.org>, Armin Wolf <W_Armin@gmx.de>, 
- Mario Limonciello <superm1@kernel.org>, Janne Grunau <j@jannau.net>, 
- linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589088; l=4732;
- i=serdeliuk@yahoo.com; s=20240326; h=from:subject:message-id;
- bh=fdHsxSrLysgohf6STFQC3sFRjlo6MVz6klNjqhtI0fI=;
- b=axp8CdYnzYRb5N3bktafjJg9Vuy82mWLncWxi4qhJ4DnGZURZnjWKOJKXnQhpD1MAiWNuYxRb
- kw16V9AZ7MiBW/vOL/r+U4jj29vMXaXXE79xu/nYcq2y6TLkWJx8zCo
-X-Developer-Key: i=serdeliuk@yahoo.com; a=ed25519;
- pk=aWyveUE11qfDOOlRIFayXukrNn39BvZ9k9uq94dAsgY=
-X-Endpoint-Received: by B4 Relay for serdeliuk@yahoo.com/20240326 with
- auth_id=147
-X-Original-From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
-Reply-To: serdeliuk@yahoo.com
+Message-Id: <20261218-max17135-v3-3-812e15abee9d@gmail.com>
+References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+In-Reply-To: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+To: Michiel van Beers <michielvanbeers@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589338; l=8025;
+ i=michielvanbeers@gmail.com; s=20261107; h=from:subject:message-id;
+ bh=bXMqOgkezsh/MBjhBq/gH42OHPul3N6LOehEHsefAIc=;
+ b=uaUl44L6ODoUtym8lqsgLJDHmoJIpiBdNbpfkehZpSzf6gfLsKoQQegct2ZdZ/0lylAW4ys2K
+ P4+Za4XjAMxAK1srUccZxcuhx8o8aR7RpNYgjs6PimRiJjwtx3q9P5w
+X-Developer-Key: i=michielvanbeers@gmail.com; a=ed25519;
+ pk=C+lOje7u3+2x3o2NLMXrwz2veP2++eXfIi9MtYsUo4k=
+X-Endpoint-Received: by B4 Relay for michielvanbeers@gmail.com/20261107
+ with auth_id=1444
+X-Original-From: Michiel van Beers <michielvanbeers@gmail.com>
+Reply-To: michielvanbeers@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+From: Michiel van Beers <michielvanbeers@gmail.com>
 
-platform_profile is used by laptop drivers on every architecture, and
-apart from the legacy /sys/firmware/acpi/platform_profile file it does
-not use ACPI. Laptops that boot with a devicetree, like the Snapdragon
-based ones, cannot use it while it lives in drivers/acpi.
+The MAX17135 E-paper display PMIC has a temperature sensor that measures
+the die and an external diode. Add a driver for it. The driver binds to
+the auxiliary device that the regulator driver creates.
 
-Move it to drivers/platform/, next to the platform drivers that use it,
-under the new symbol PLATFORM_PROFILE. ACPI_PLATFORM_PROFILE stays and
-selects it, so the drivers that select ACPI_PLATFORM_PROFILE need no
-change. PLATFORM_PROFILE still depends on ACPI, the next patch removes
-that. The file stays with the ACPI maintainers.
+Reading the external channel fails with -ENODATA while the chip reports
+the diode as open or shorted.
 
-drivers/platform/ links after drivers/cpufreq/, and amd-pstate registers
-a profile from a device_initcall when built in. Register the class from
-a subsys_initcall, so it is there before any user. acpi_init() is a
-subsys_initcall too and links first, so acpi_kobj is still set up in
-time.
-
-Signed-off-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+Acked-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
 ---
- MAINTAINERS                                   | 2 ++
- drivers/acpi/Kconfig                          | 2 ++
- drivers/acpi/Makefile                         | 1 -
- drivers/platform/Kconfig                      | 4 ++++
- drivers/platform/Makefile                     | 1 +
- drivers/{acpi => platform}/platform_profile.c | 2 +-
- 6 files changed, 10 insertions(+), 2 deletions(-)
+ Documentation/hwmon/index.rst    |   1 +
+ Documentation/hwmon/max17135.rst |  37 +++++++++++
+ MAINTAINERS                      |   2 +
+ drivers/hwmon/Kconfig            |  11 ++++
+ drivers/hwmon/Makefile           |   1 +
+ drivers/hwmon/max17135-hwmon.c   | 135 +++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 187 insertions(+)
 
+diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+index 199ca79621e9..a4207f737197 100644
+--- a/Documentation/hwmon/index.rst
++++ b/Documentation/hwmon/index.rst
+@@ -164,6 +164,7 @@ Hardware Monitoring Kernel Drivers
+    max1619
+    max16601
+    max1668
++   max17135
+    max17616
+    max197
+    max20730
+diff --git a/Documentation/hwmon/max17135.rst b/Documentation/hwmon/max17135.rst
+new file mode 100644
+index 000000000000..dad24d6f677e
+--- /dev/null
++++ b/Documentation/hwmon/max17135.rst
+@@ -0,0 +1,37 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++
++Kernel driver max17135-hwmon
++============================
++
++Supported chips:
++
++  * Maxim MAX17135
++
++    Prefix: 'max17135'
++
++    Datasheet:
++
++	https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
++
++Author: Michiel van Beers <michielvanbeers@gmail.com>
++
++Description
++-----------
++
++The MAX17135 is a power management IC for E-paper displays. This driver
++supports its temperature sensor, which measures the temperature of the die and
++of an external diode.
++
++Both channels have a resolution of 0.5 degrees Celsius. The chip converts once
++per second by default.
++
++Sysfs entries
++-------------
++
++=============== ==============================================================
++temp1_input     Die temperature
++temp2_input     Temperature of the external diode. Reading it fails with
++                ENODATA while temp2_fault is set.
++temp2_fault     1 if the external diode is open or shorted, for example
++                because the board has none
++=============== ==============================================================
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 38fdab4554c68108289c910b8ba1d336a1d8237a..84f9a49c74b6ee39f300444ace580b77b5779515 100644
+index 6b2af23ec2bf..6bc6d22339f8 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -291,11 +291,13 @@ F:	arch/x86/pci/acpi.c
- F:	drivers/acpi/
- F:	drivers/pci/*/*acpi*
- F:	drivers/pci/*acpi*
-+F:	drivers/platform/platform_profile.c
- F:	drivers/pnp/pnpacpi/
- F:	include/acpi/
- F:	include/linux/acpi.h
- F:	include/linux/fwnode.h
- F:	include/linux/fw_table.h
-+F:	include/linux/platform_profile.h
- F:	lib/fw_table.c
- F:	rust/kernel/acpi.rs
- F:	tools/power/acpi/
-diff --git a/drivers/acpi/Kconfig b/drivers/acpi/Kconfig
-index fa3eb52b22cd84045ceb1e305d99b7e600d2ab2e..8423165b9cca1969c4765111c4576f8e0bc7e006 100644
---- a/drivers/acpi/Kconfig
-+++ b/drivers/acpi/Kconfig
-@@ -351,8 +351,10 @@ config ACPI_THERMAL
- 	  To compile this driver as a module, choose M here:
- 	  the module will be called thermal.
+@@ -16496,6 +16496,8 @@ M:	Michiel van Beers <michielvanbeers@gmail.com>
+ L:	linux-kernel@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
++F:	Documentation/hwmon/max17135.rst
++F:	drivers/hwmon/max17135-hwmon.c
+ F:	drivers/regulator/max17135.c
+ F:	include/linux/regulator/max17135.h
  
-+# The platform_profile drivers select this, it pulls in the generic code
- config ACPI_PLATFORM_PROFILE
- 	tristate
-+	select PLATFORM_PROFILE
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 247507a4ddde..2f6d5d9517ef 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -1311,6 +1311,17 @@ config SENSORS_MAX1668
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called max1668.
  
- config ACPI_CUSTOM_DSDT_FILE
- 	string "Custom DSDT Table file to include"
-diff --git a/drivers/acpi/Makefile b/drivers/acpi/Makefile
-index 91584a3c1e0169483b24e8b3682cdb6fb6e791b5..4cf9500830b2f162f7f073a6a34e5d4ff55c6fc5 100644
---- a/drivers/acpi/Makefile
-+++ b/drivers/acpi/Makefile
-@@ -91,7 +91,6 @@ obj-$(CONFIG_ACPI_PROCESSOR)	+= processor.o
- obj-$(CONFIG_ACPI)		+= container.o
- obj-$(CONFIG_ACPI_THERMAL_LIB)	+= thermal_lib.o
- obj-$(CONFIG_ACPI_THERMAL)	+= thermal.o
--obj-$(CONFIG_ACPI_PLATFORM_PROFILE) 	+= platform_profile.o
- obj-$(CONFIG_ACPI_NFIT)		+= nfit/
- obj-$(CONFIG_ACPI_NHLT)		+= nhlt.o
- obj-$(CONFIG_ACPI_NUMA)		+= numa/
-diff --git a/drivers/platform/Kconfig b/drivers/platform/Kconfig
-index 312788f249c950c1284b1d6beb3f1ac7a4c4bd54..b3c2ee948d24eec633a5847fdab9dab3bc0b6811 100644
---- a/drivers/platform/Kconfig
-+++ b/drivers/platform/Kconfig
-@@ -1,4 +1,8 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+config PLATFORM_PROFILE
-+	tristate
-+	depends on ACPI
++config SENSORS_MAX17135
++	tristate "Maxim MAX17135 temperature sensor"
++	depends on REGULATOR_MAX17135
++	help
++	  If you say yes here you get support for the temperature sensor
++	  of the Maxim MAX17135 E-paper display PMIC: the die temperature
++	  and an external diode.
 +
- source "drivers/platform/mips/Kconfig"
- 
- source "drivers/platform/loongarch/Kconfig"
-diff --git a/drivers/platform/Makefile b/drivers/platform/Makefile
-index fa322e7f8716561493aefcdbc344c9ab4a949e22..9327217400b74a7c3be334b4e637e878a427e8f3 100644
---- a/drivers/platform/Makefile
-+++ b/drivers/platform/Makefile
-@@ -3,6 +3,7 @@
- # Makefile for linux/drivers/platform
- #
- 
-+obj-$(CONFIG_PLATFORM_PROFILE)	+= platform_profile.o
- obj-$(CONFIG_X86)		+= x86/
- obj-$(CONFIG_LOONGARCH)		+= loongarch/
- obj-$(CONFIG_MELLANOX_PLATFORM)	+= mellanox/
-diff --git a/drivers/acpi/platform_profile.c b/drivers/platform/platform_profile.c
-similarity index 99%
-rename from drivers/acpi/platform_profile.c
-rename to drivers/platform/platform_profile.c
-index b4c91d57f3d486508010293779c06ff6f153c0e7..5212a5dea1433f629c73618c046f3d99cdb59a90 100644
---- a/drivers/acpi/platform_profile.c
-+++ b/drivers/platform/platform_profile.c
-@@ -725,7 +725,7 @@ static void __exit platform_profile_exit(void)
- 	sysfs_remove_group(acpi_kobj, &platform_profile_group);
- 	class_unregister(&platform_profile_class);
- }
--module_init(platform_profile_init);
-+subsys_initcall(platform_profile_init);
- module_exit(platform_profile_exit);
- 
- MODULE_AUTHOR("Mark Pearson <markpearson@lenovo.com>");
++	  This driver can also be built as a module. If so, the module
++	  will be called max17135-hwmon.
++
+ config SENSORS_MAX197
+ 	tristate "Maxim MAX197 and compatibles"
+ 	help
+diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
+index d4c345ed7261..a96bdb037592 100644
+--- a/drivers/hwmon/Makefile
++++ b/drivers/hwmon/Makefile
+@@ -162,6 +162,7 @@ obj-$(CONFIG_SENSORS_MAX127)	+= max127.o
+ obj-$(CONFIG_SENSORS_MAX16065)	+= max16065.o
+ obj-$(CONFIG_SENSORS_MAX1619)	+= max1619.o
+ obj-$(CONFIG_SENSORS_MAX1668)	+= max1668.o
++obj-$(CONFIG_SENSORS_MAX17135)	+= max17135-hwmon.o
+ obj-$(CONFIG_SENSORS_MAX197)	+= max197.o
+ obj-$(CONFIG_SENSORS_MAX31722)	+= max31722.o
+ obj-$(CONFIG_SENSORS_MAX31730)	+= max31730.o
+diff --git a/drivers/hwmon/max17135-hwmon.c b/drivers/hwmon/max17135-hwmon.c
+new file mode 100644
+index 000000000000..c49f98e8c8e3
+--- /dev/null
++++ b/drivers/hwmon/max17135-hwmon.c
+@@ -0,0 +1,135 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Temperature sensor of the Maxim MAX17135 E-paper display PMIC
++ *
++ * Copyright (C) 2026 Michiel van Beers
++ */
++
++#include <linux/auxiliary_bus.h>
++#include <linux/bits.h>
++#include <linux/device.h>
++#include <linux/device/devres.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/hwmon.h>
++#include <linux/module.h>
++#include <linux/regmap.h>
++#include <linux/regulator/max17135.h>
++#include <linux/types.h>
++
++#define MAX17135_REG_STATUS	0x05
++#define MAX17135_STATUS_OPEN	BIT(1)
++#define MAX17135_STATUS_SHORT	BIT(2)
++
++struct max17135_hwmon {
++	struct device *chip;
++	struct regmap *regmap;
++};
++
++static int max17135_hwmon_diode_fault(struct max17135_hwmon *hwmon, long *val)
++{
++	unsigned int status;
++	int ret;
++
++	ret = regmap_read(hwmon->regmap, MAX17135_REG_STATUS, &status);
++	if (ret)
++		return ret;
++
++	*val = !!(status & (MAX17135_STATUS_OPEN | MAX17135_STATUS_SHORT));
++
++	return 0;
++}
++
++static int max17135_hwmon_read_input(struct max17135_hwmon *hwmon, int channel,
++				     long *val)
++{
++	long fault;
++	int ret;
++
++	if (channel == 0)
++		return max17135_read_temp(hwmon->chip, MAX17135_TEMP_INTERNAL,
++					  val);
++
++	/* Without a working diode the register holds a dummy value. */
++	ret = max17135_hwmon_diode_fault(hwmon, &fault);
++	if (ret)
++		return ret;
++	if (fault)
++		return -ENODATA;
++
++	return max17135_read_temp(hwmon->chip, MAX17135_TEMP_EXTERNAL, val);
++}
++
++static int max17135_hwmon_read(struct device *dev,
++			       enum hwmon_sensor_types type, u32 attr,
++			       int channel, long *val)
++{
++	struct max17135_hwmon *hwmon = dev_get_drvdata(dev);
++
++	switch (attr) {
++	case hwmon_temp_input:
++		return max17135_hwmon_read_input(hwmon, channel, val);
++	case hwmon_temp_fault:
++		return max17135_hwmon_diode_fault(hwmon, val);
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static const struct hwmon_channel_info * const max17135_hwmon_info[] = {
++	HWMON_CHANNEL_INFO(temp,
++			   HWMON_T_INPUT,
++			   HWMON_T_INPUT | HWMON_T_FAULT),
++	NULL
++};
++
++static const struct hwmon_ops max17135_hwmon_ops = {
++	.visible = 0444,
++	.read = max17135_hwmon_read,
++};
++
++static const struct hwmon_chip_info max17135_hwmon_chip_info = {
++	.ops = &max17135_hwmon_ops,
++	.info = max17135_hwmon_info,
++};
++
++static int max17135_hwmon_probe(struct auxiliary_device *adev,
++				const struct auxiliary_device_id *id)
++{
++	struct device *dev = &adev->dev;
++	struct max17135_hwmon *hwmon;
++	struct device *hwmon_dev;
++
++	hwmon = devm_kzalloc_obj(dev, *hwmon);
++	if (!hwmon)
++		return -ENOMEM;
++
++	hwmon->chip = dev->parent;
++	hwmon->regmap = dev_get_regmap(dev->parent, NULL);
++	if (!hwmon->regmap)
++		return -ENODEV;
++
++	hwmon_dev = devm_hwmon_device_register_with_info(dev, "max17135",
++							 hwmon,
++							 &max17135_hwmon_chip_info,
++							 NULL);
++
++	return PTR_ERR_OR_ZERO(hwmon_dev);
++}
++
++static const struct auxiliary_device_id max17135_hwmon_ids[] = {
++	{ .name = "max17135.hwmon" },
++	{ }
++};
++MODULE_DEVICE_TABLE(auxiliary, max17135_hwmon_ids);
++
++static struct auxiliary_driver max17135_hwmon_driver = {
++	.probe = max17135_hwmon_probe,
++	.id_table = max17135_hwmon_ids,
++};
++module_auxiliary_driver(max17135_hwmon_driver);
++
++MODULE_AUTHOR("Michiel van Beers <michielvanbeers@gmail.com>");
++MODULE_DESCRIPTION("Maxim MAX17135 temperature sensor driver");
++MODULE_IMPORT_NS("MAX17135");
++MODULE_LICENSE("GPL");
 
 -- 
-2.51.0
+2.43.0
 
 
