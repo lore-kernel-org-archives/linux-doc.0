@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584348;
-	b=RIVpF18wAjsQzjuL/7nEyv662wl2+QXTP86aAxALCIjAfAGNdJnhkw1KVZjB0qoiA+xu
-	 h46VtAQELJA0oB++edSeUMG5/lB+/6djYrYqO1csDzkW3mthIyYiflirBY8t5yCq2zID2
-	 FQkd6kyBvPSi5Sez8mLYosGtCGhRuB131+A4+E1K3sldWcHXOfOsMS7jDcMH8LMPBwuDH
-	 AHU7y3skd0F9UTed6s/TuTNXbj+EjV03HtUIJ4ztoNVFZPzFgrugh/VvKs0UHWEdGGT4F
-	 x4KGoADm1Ch02GkZjI3Qx1sL546LLq9iH7c+RVh3/8tnl99MrxvZC36/FOfRC4J7i2Q==
+	t=1797584350;
+	b=lQMiMWleGsQC8Pj72IJnciLT6zhyNSC2kl2UEr4QdrGZWJ2VqXEsr7XxBczz+efee9kU
+	 CPL50Z9JEK+7nkBdd1ZXfvtiYqczonwGn0FdNRMyAaQo2zGLHEdCHAmPtxnGoHEG45aqj
+	 s4ILtf99wmcKd6y9EgbsSRp6+HeICVdBFTFw9gKLYmhnjIES/bvadDd8g0Lx+rck/Hdq8
+	 sJCSUaiZiVGujeEekbR6CIqxU21cBqkwe7yNczT6QkVGbprdjEGosffpSxrFaTLLm7Aep
+	 AaMij071Suq5/C28/q8EeoVpSs1FzvcdccQWyscbwOH3iKh6lMjDbbhz5GLAY67sdDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584350;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Rl8LdqRVHC0cayW5h6UqgK8f6EzhGCwhfPmLIgv6XKs=;
-	b=xw0q8dwtL+/C6uaeCAkAXy9FSi5n2XxPBBqoWALxv8grz7iTwf7rgtOwUqK9loLrpgdT
-	 OjteaK7pFMOlbLEEgTwUaAz/5S2MFxph3Vi1+5zwWM9j32vEGQ0DKyQwted3qMCXyv9un
-	 xmfMGfDo/RVyujIcJD1xLTt8oH43nMoP0HroUMo1OB3eko22GauT2n4Bny0LlQQWJOPri
-	 hE+cxGu2kwYBIXrxb/L8qqEKIrJrqVt90LmLZrItDi98B11tudc4gHXl0S/GJOdCglBFs
-	 AtzFBxi+0musGZ6QoM7mdi8lWhc2/RipVL2DeBXlZPwFXfBrVHSx4nySp1jWdZGUEgw==
+	bh=0t69cEgG1VWnmI/EmYqFtx6jEFad1M+whl8mVoqdAx0=;
+	b=UGqITZoOOv4KyVFGsyUUjaItaW4l6zittGqolEbZV26mu7eIOMGkIozNb/ND88QGPBdQ
+	 lfyy/qEcROIB6RXpIHK7m8DF1LIpocFJ30vrhEjSJfdj6U8/YkqUUy4Zjkoyqd1jVsGWq
+	 du86Mv/kj7C3+toUVfzUGRHCfGJ1ISE2pe0Z5feC4xtvnuTIwrRElqKfGtUXdVTS2y9BC
+	 dzLAXRn8qdjCjeB/Tb0xaqvWEeh8Uu9/b6AmtUlMW8iACwFO54Cie59C326p3eNbF9x8j
+	 7n1R3E5RFiXRV78eZjJ7arplmVrJ4XI7tdvRUZZmxizqYmfDSH0/6Vzd8tiC8fnPApA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UtI9beH0;
-	arc=none smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=NN+VFrIl;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7126D606A338
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 08:59:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7126D606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67557606A683
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 08:59:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67557606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UtI9beH0
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b008db1662so4326421fa.1
-        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 00:59:08 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=NN+VFrIl
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b008db1662so4326751fa.1
+        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 00:59:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797584347; x=1798189147; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1797584349; x=1798189149; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Rl8LdqRVHC0cayW5h6UqgK8f6EzhGCwhfPmLIgv6XKs=;
-        b=UtI9beH0KeBPajiMEI5ruEnNREwUrqU2rhASfmdIXG0v1tiwKXpseoozJ4R3va0y5I
-         QTyujfrpj6CrQt7pV8VPBpfmp4eyRhwJShRCxG/3GvyU9sghqsROy0/IXvZalYggfKLA
-         HaTEAn3iMsXC5O6bUa30ZG2tYxVE9JVjS/ZyE=
+        bh=0t69cEgG1VWnmI/EmYqFtx6jEFad1M+whl8mVoqdAx0=;
+        b=NN+VFrIlc6if5B2Uysob47OWyso96i1FiNHbtIIUthaAHON1deNNDPwfnnLVkmpbKB
+         Yxf1lTrZ/MGgF35JHRcsE9xCx9NOIRSpZk9FmY5u21+jg8oI97bj788denF9jiNqoOnQ
+         h1Z/rED/NfnDK/N5pPv07XEZtonWdoTPrOUUw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584347; x=1798189147;
+        d=1e100.net; s=20260707; t=1797584349; x=1798189149;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Rl8LdqRVHC0cayW5h6UqgK8f6EzhGCwhfPmLIgv6XKs=;
-        b=Cgjqqphp9UQ4d2z8hBdklfBNynVYs5ZtcXhfoEHkvw0vj7wQ6dp7vqD8CWxmuQMdx7
-         XsjyY9YzQws+ysOVZaz8oonSyDO9tw8QtN9X9kMwvfnyZDj1bi82pSfyuU8z7Xkj36bh
-         9m38/GarFMrP5U1nlHeuOsIFYINFJdU3UYf36oSSwVS3pKZAof2Uo3WmlnLF6rLWb761
-         29cl/i/w2TykjwAvcKkZRvGI03UxQBi4q1kMC8Yl5/8PYLEvJRVafW53iLZImSWasRq+
-         APSbyYnzWp6npjTvrsliTP74ss+j9kULfGWoPsBPOEhSX4y4vcPVpGkbrRZiRKb+B5nX
-         GgAA==
-X-Forwarded-Encrypted: i=1; AL+hErGc2SBRxCvFANRPGrDfmDOpmJ9sJVHMAP8IMpN6oCaNEuOzWel//nsuoax46yy01Fs0JoxKF8Qx6Qk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHW3pueGxk3CFPUKcfbIl45tEjLzdLWreNWkTcBY2CmGerGQsMk
-	icoVHZOg/7QLWvEp1OgshXztrDak5qN1+3qdn8PADR3bMTzpmROXDQENsWnUgHmlxg==
-X-Gm-Gg: AZFdTZfy7vtaJApQ5/b733uE6i2MW23iZXipFFWrcDpskIOH/BjhrRz8cRY6yYyS0ue
-	8F01bxNlmF9cBUWGlc01kqlQZ1Z7WsqO+qb1sux6A44bKBBh2oztRWqH1XVoHYnNIY8hqFsfHTN
-	6fbLAZ/alPf9GRwyuKJ5fSdiTodCKTLzYIHXIb18yPm0ilNxDY7fYJ6V2aRgNyUO5VifpFXWikQ
-	yD4cb0eFDaFmDHaeRf7eHxl80dt1eAl+mMRBQ250rlCIXwP7+GvB2jjQmLxy8QMTtPydzqnPGvH
-	j1t6iNeZbmj5kOmSs3o4tgTg36suMSBrsUBpjGbAcCEWBDPOsKfRGiDPveONNB/n36Tw6wGGwWi
-	MZ3SRKzFtZ3NOscaeacazkm2YKGaS9VtFxbfFy+hOG9sIc1e1ZEGkMZAlcE4wNHkIrGe/1Tl/Ng
-	8CPXT95rXvfzIvKkM+0kq29O5lWs+GtrVb7IxFhUmdMo1Hp+I8TWvuDw7Ipo36XzsIcoVv+1Tq+
-	MvPPxERjGpauLS4z1xfQDsd7AVs3V7PX0GbNosLpzGGAF+4/zXlbdlaIWlIW50qXsCXGnXiQlW8
-	CNA5IhSbqSHnCPuNEob2jSSR/DHyKQrwR4jYrSqiz9p0ntJ6akN/nBE0XKhyjsgc9NitnZEW62v
-	FqBKDR+58idy2GybThozzgYVJbKzp/JvMd/7CFZ0OtasuHE9u9+eR
-X-Received: by 2002:a05:651c:b21:b0:3ad:fd26:fd2a with SMTP id 38308e7fff4ca-3bb02caf203mr13087181fa.7.1797584346747;
-        Fri, 18 Dec 2026 00:59:06 -0800 (PST)
+        bh=0t69cEgG1VWnmI/EmYqFtx6jEFad1M+whl8mVoqdAx0=;
+        b=wnanYIKusl8vy4iREGDHwHtqyGttu00N7Suxfx07IZvpJNCT91gfgTDRp2BCgcsAhv
+         MsaUKBKhBb2VAndpsi6QaTBKlyn4iSzRch+BSOrmI+Q4rXPyNotuOVl0hCun8T8lbNwB
+         8StGFFabpvPXk4KJjv0b8b+IOkHXUtbsdnRu5ok2Rxdl+ecdW6is2MpvcKz7i+gIwQWV
+         NrwsGsnkG1mmDiuJQEN9p8Y4cAeKe5lzTSrQ4q1Z+gXcEEw9w3Clca9bNDSZyTVWWLHE
+         B//mab1ceOhAQayo2VmQqzm1FyXitBa2iSnPkWDqmMkFwG2OdQdaVDHbOzfdo/Nr3HDC
+         ifOA==
+X-Forwarded-Encrypted: i=1; AL+hErHo/wZCgJrMFPQYe6JehtoAek70vFuKei+jq3Th6wznWcJn7CWYJbjDKf7NEC/tdxIMxY+jQMacok0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXp7yXJ67ttuh4vPIUwfl2DhgQo3Vck3rKl4E91DnAFp9iskOJ
+	1ghQ2tdwaPD3rRlyWXdkfFwxDz1mDLcCXIn9qRq1wkgVl3QtMCAWAqQY0rM75uPTYA==
+X-Gm-Gg: AZFdTZfHeauULckGJafj5US2LkfRJNOjTtsM0PObGLfKVAu2qPMcJCE5QxCq0OUpWyl
+	c51SLMxnmYrD9fuGW0m23MkagyPSu2FK8zP2VcE7jzyKDcYiTAWzV1wtSsb1TePUnu6axt4DXIu
+	K3gHzwGt2WUPpDwvzbPJnnCRaezQ+B5LwWS0taKfNweDrtoy56WWyE1tTeIOm/qjcVPmWyYphD/
+	D5bunqcW2eDJxRw4A6GVhBUmLUxwLU4METrkifK4JLacpCwoFCQszK2d4B2AukfdYvLmPPCM5YT
+	qHpoD2PM4p/1B1tlMxo1xMM+RhV49lJoNkAsTTirXRr4esov9jB9473nbtg92DjyPyRqqEmJdbg
+	B2HY9Vplj1HaST172yERmEm58Uv3hDdluP7SurlYKqnf5ccofny2IbhgcAaLb7XL8ZZ/yiFn+He
+	EphQDoRYUd9874CNSaD9Bg86WY4us0Z0Vq80/TzoqQvrcP9wjhhwlalFXcawR2DEbdWTv5r9LxF
+	BU9GQb50M/RP+aZKYTYzxDcOnuyGhP16qAlyG3UcV1yhWscCrWC49C0cBj8NAm1/jQdNwmhFwya
+	5QDQACMm2Pj216Uzb88/YI1IbFhGZqp0FkRRyDfjj6OrxA6tYozzf6dvEOiBOy9mtedfaEXS2oJ
+	SVfnRwqERQNCevs3Wqja5NHa8Tyk4xjw=
+X-Received: by 2002:a05:651c:a105:10b0:3b0:240e:b6f8 with SMTP id 38308e7fff4ca-3bb04239057mr8398101fa.25.1797584348619;
+        Fri, 18 Dec 2026 00:59:08 -0800 (PST)
 Received: from ribalda.c.googlers.com (214.118.88.34.bc.googleusercontent.com. [34.88.118.214])
         by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9def7e34csm18725641fa.33.2026.12.18.00.59.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:59:06 -0800 (PST)
+        Fri, 18 Dec 2026 00:59:08 -0800 (PST)
 From: Ricardo Ribalda <ribalda@chromium.org>
-Date: Fri, 18 Dec 2026 08:59:04 +0000
-Subject: [PATCH v2 1/2] usb: common: move of_usb_get_phy_mode() into
- usb-common
+Date: Fri, 18 Dec 2026 08:59:05 +0000
+Subject: [PATCH v2 2/2] usb: common: move remaining OF helpers from
+ common.c into of.c
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,7 +92,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-usb-common-v2-1-d8265afd3cfc@chromium.org>
+Message-Id: <20261218-usb-common-v2-2-d8265afd3cfc@chromium.org>
 References: <20261218-usb-common-v2-0-d8265afd3cfc@chromium.org>
 In-Reply-To: <20261218-usb-common-v2-0-d8265afd3cfc@chromium.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -103,110 +103,428 @@ Cc: linux-usb@vger.kernel.org, Hidenori Kobayashi <hidenorik@chromium.org>,
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Currently drivers/usb/phy/of.c is built into the kernel image when
-CONFIG_USB_SUPPORT and CONFIG_OF are enabled. Since CONFIG_USB_SUPPORT
-defaults to y whenever HAS_IOMEM is enabled, drivers/usb/phy/of.c is
-built in unconditionally by default on every DT-enabled kernel, even
-when the USB stack is disabled or built as modules.
+Now that drivers/usb/common/of.c is built conditionally as part of
+usb-common via usb-common-$(CONFIG_OF), move the remaining CONFIG_OF
+helpers to that file.
 
-Move the file to drivers/usb/common/of.c and build it as part of the
-CONFIG_USB_COMMON tristate, like the other of_usb_*() helpers. Fold
-of_usb_get_phy_mode() into the main CONFIG_OF guard in
-include/linux/usb/of.h alongside the other usb-common OF helpers, and
-drop the now-obsolete obj-$(CONFIG_OF) += usb/ entry from
-drivers/Makefile that commit 3d6159640da9 ("usb: Make sure usb/phy/of
-gets built-in") added specifically for drivers/usb/phy/of.c.
+This keeps all helpers dependent on OF in a single file and removes
+unneeded #ifdefs.
 
-Every caller of of_usb_get_phy_mode() already selects CONFIG_USB_COMMON
-or depends on USB or USB_GADGET (which select it).
+Add a matching kernel-doc directive for drivers/usb/common/of.c in
+Documentation/driver-api/usb/usb.rst so the moved helpers remain in the
+generated USB API documentation.
+
+Narrow of.c's SPDX identifier from GPL-2.0+ to GPL-2.0 to match the
+GPL-2.0-only code moved from common.c.
 
 Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 ---
- drivers/Makefile                 |  1 -
- drivers/usb/common/Makefile      |  1 +
- drivers/usb/{phy => common}/of.c |  0
- drivers/usb/phy/Makefile         |  1 -
- include/linux/usb/of.h           | 15 +++++----------
- 5 files changed, 6 insertions(+), 12 deletions(-)
+ Documentation/driver-api/usb/usb.rst |   5 +-
+ drivers/usb/common/common.c          | 160 +----------------------------------
+ drivers/usb/common/common.h          |   4 +
+ drivers/usb/common/of.c              | 155 ++++++++++++++++++++++++++++++++-
+ 4 files changed, 165 insertions(+), 159 deletions(-)
 
-diff --git a/drivers/Makefile b/drivers/Makefile
-index 0841ea851847..129f7eb8bbc0 100644
---- a/drivers/Makefile
-+++ b/drivers/Makefile
-@@ -108,7 +108,6 @@ obj-$(CONFIG_USB)		+= usb/
- obj-$(CONFIG_USB_SUPPORT)	+= usb/
- obj-$(CONFIG_PCI)		+= usb/
- obj-$(CONFIG_USB_GADGET)	+= usb/
--obj-$(CONFIG_OF)		+= usb/
- obj-$(CONFIG_SERIO)		+= input/serio/
- obj-$(CONFIG_GAMEPORT)		+= input/gameport/
- obj-$(CONFIG_INPUT)		+= input/
-diff --git a/drivers/usb/common/Makefile b/drivers/usb/common/Makefile
-index 8ac4d21ef5c8..99f2c6932ac7 100644
---- a/drivers/usb/common/Makefile
-+++ b/drivers/usb/common/Makefile
-@@ -5,6 +5,7 @@
+diff --git a/Documentation/driver-api/usb/usb.rst b/Documentation/driver-api/usb/usb.rst
+index 7f2f41e80c1c..7329110a95a2 100644
+--- a/Documentation/driver-api/usb/usb.rst
++++ b/Documentation/driver-api/usb/usb.rst
+@@ -115,11 +115,14 @@ USB, and in APIs including this host side API, gadget APIs, usb character
+ devices and debugfs interfaces. That file is itself included by
+ ``include/linux/usb/ch9.h``, which also contains declarations of a few
+ utility routines for manipulating these data types; the implementations
+-are in ``drivers/usb/common/common.c``.
++are in ``drivers/usb/common/common.c`` and ``drivers/usb/common/of.c``.
  
- obj-$(CONFIG_USB_COMMON)	  += usb-common.o
- usb-common-y			  += common.o
-+usb-common-$(CONFIG_OF)		  += of.o
- usb-common-$(CONFIG_TRACING)	  += debug.o
- usb-common-$(CONFIG_USB_LED_TRIG) += led.o
+ .. kernel-doc:: drivers/usb/common/common.c
+    :export:
  
-diff --git a/drivers/usb/phy/of.c b/drivers/usb/common/of.c
-similarity index 100%
-rename from drivers/usb/phy/of.c
-rename to drivers/usb/common/of.c
-diff --git a/drivers/usb/phy/Makefile b/drivers/usb/phy/Makefile
-index ceae46c5341d..b6fe807970a7 100644
---- a/drivers/usb/phy/Makefile
-+++ b/drivers/usb/phy/Makefile
-@@ -3,7 +3,6 @@
- # Makefile for physical layer USB drivers
- #
- obj-$(CONFIG_USB_PHY)			+= phy.o
--obj-$(CONFIG_OF)			+= of.o
++.. kernel-doc:: drivers/usb/common/of.c
++   :export:
++
+ In addition, some functions useful for creating debugging output are
+ defined in ``drivers/usb/common/debug.c``.
  
- # transceiver drivers, keep the list sorted
+diff --git a/drivers/usb/common/common.c b/drivers/usb/common/common.c
+index fc0845f681be..466f03f02490 100644
+--- a/drivers/usb/common/common.c
++++ b/drivers/usb/common/common.c
+@@ -8,15 +8,12 @@
+  * compiled as module, this file is compiled as module as well.
+  */
  
-diff --git a/include/linux/usb/of.h b/include/linux/usb/of.h
-index de42f14bd280..510aeb96db06 100644
---- a/include/linux/usb/of.h
-+++ b/include/linux/usb/of.h
-@@ -15,6 +15,7 @@ struct usb_device;
++#include <linux/debugfs.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+-#include <linux/of.h>
+-#include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/usb/ch9.h>
+-#include <linux/usb/of.h>
+ #include <linux/usb/otg.h>
+-#include <linux/of_platform.h>
+-#include <linux/debugfs.h>
+ #include "common.h"
  
- #if IS_ENABLED(CONFIG_OF)
- enum usb_dr_mode of_usb_get_dr_mode_by_phy(struct device_node *np, int arg0);
-+enum usb_phy_interface of_usb_get_phy_mode(struct device_node *np);
- bool of_usb_host_tpl_support(struct device_node *np);
- int of_usb_update_otg_caps(struct device_node *np,
- 			struct usb_otg_caps *otg_caps);
-@@ -30,6 +31,10 @@ of_usb_get_dr_mode_by_phy(struct device_node *np, int arg0)
+ static const char *const ep_type_names[] = {
+@@ -193,7 +190,7 @@ static const char *const usb_dr_modes[] = {
+  * corresponding enum usb_dr_mode. If no match for the string could be found,
+  * 'USB_DR_MODE_UNKNOWN' is returned.
+  */
+-static enum usb_dr_mode usb_get_dr_mode_from_string(const char *str)
++enum usb_dr_mode usb_get_dr_mode_from_string(const char *str)
  {
- 	return USB_DR_MODE_UNKNOWN;
- }
-+static inline enum usb_phy_interface of_usb_get_phy_mode(struct device_node *np)
-+{
-+	return USBPHY_INTERFACE_MODE_UNKNOWN;
-+}
- static inline bool of_usb_host_tpl_support(struct device_node *np)
- {
- 	return false;
-@@ -64,14 +69,4 @@ static inline struct device *usb_of_get_companion_dev(struct device *dev)
- }
- #endif
+ 	int ret;
  
--#if IS_ENABLED(CONFIG_OF) && IS_ENABLED(CONFIG_USB_SUPPORT)
--enum usb_phy_interface of_usb_get_phy_mode(struct device_node *np);
--#else
--static inline enum usb_phy_interface of_usb_get_phy_mode(struct device_node *np)
+@@ -275,157 +272,6 @@ unsigned int usb_decode_interval(const struct usb_endpoint_descriptor *epd,
+ }
+ EXPORT_SYMBOL_GPL(usb_decode_interval);
+ 
+-#ifdef CONFIG_OF
+-/**
+- * of_usb_get_dr_mode_by_phy - Get dual role mode for the controller device
+- * which is associated with the given phy device_node
+- * @np:	Pointer to the given phy device_node
+- * @arg0: phandle args[0] for phy's with #phy-cells >= 1, or -1 for
+- *        phys which do not have phy-cells
+- *
+- * In dts a usb controller associates with phy devices.  The function gets
+- * the string from property 'dr_mode' of the controller associated with the
+- * given phy device node, and returns the correspondig enum usb_dr_mode.
+- */
+-enum usb_dr_mode of_usb_get_dr_mode_by_phy(struct device_node *np, int arg0)
 -{
--	return USBPHY_INTERFACE_MODE_UNKNOWN;
--}
+-	struct device_node *controller;
+-	struct of_phandle_args args;
+-	const char *dr_mode;
+-	int index;
+-	int err;
 -
+-	for_each_node_with_property(controller, "phys") {
+-		if (!of_device_is_available(controller))
+-			continue;
+-		index = 0;
+-		do {
+-			if (arg0 == -1) {
+-				args.np = of_parse_phandle(controller, "phys",
+-							index);
+-				args.args_count = 0;
+-			} else {
+-				err = of_parse_phandle_with_args(controller,
+-							"phys", "#phy-cells",
+-							index, &args);
+-				if (err)
+-					break;
+-			}
+-
+-			of_node_put(args.np);
+-			if (args.np == np && (args.args_count == 0 ||
+-					      args.args[0] == arg0))
+-				goto finish;
+-			index++;
+-		} while (args.np);
+-	}
+-
+-finish:
+-	err = of_property_read_string(controller, "dr_mode", &dr_mode);
+-	of_node_put(controller);
+-
+-	if (err < 0)
+-		return USB_DR_MODE_UNKNOWN;
+-
+-	return usb_get_dr_mode_from_string(dr_mode);
+-}
+-EXPORT_SYMBOL_GPL(of_usb_get_dr_mode_by_phy);
+-
+-/**
+- * of_usb_host_tpl_support - to get if Targeted Peripheral List is supported
+- * for given targeted hosts (non-PC hosts)
+- * @np: Pointer to the given device_node
+- *
+- * The function gets if the targeted hosts support TPL or not
+- */
+-bool of_usb_host_tpl_support(struct device_node *np)
+-{
+-	return of_property_read_bool(np, "tpl-support");
+-}
+-EXPORT_SYMBOL_GPL(of_usb_host_tpl_support);
+-
+-/**
+- * of_usb_update_otg_caps - to update usb otg capabilities according to
+- * the passed properties in DT.
+- * @np: Pointer to the given device_node
+- * @otg_caps: Pointer to the target usb_otg_caps to be set
+- *
+- * The function updates the otg capabilities
+- */
+-int of_usb_update_otg_caps(struct device_node *np,
+-			struct usb_otg_caps *otg_caps)
+-{
+-	u32 otg_rev;
+-
+-	if (!otg_caps)
+-		return -EINVAL;
+-
+-	if (!of_property_read_u32(np, "otg-rev", &otg_rev)) {
+-		switch (otg_rev) {
+-		case 0x0100:
+-		case 0x0120:
+-		case 0x0130:
+-		case 0x0200:
+-			/* Choose the lesser one if it's already been set */
+-			if (otg_caps->otg_rev)
+-				otg_caps->otg_rev = min_t(u16, otg_rev,
+-							otg_caps->otg_rev);
+-			else
+-				otg_caps->otg_rev = otg_rev;
+-			break;
+-		default:
+-			pr_err("%pOF: unsupported otg-rev: 0x%x\n",
+-						np, otg_rev);
+-			return -EINVAL;
+-		}
+-	} else {
+-		/*
+-		 * otg-rev is mandatory for otg properties, if not passed
+-		 * we set it to be 0 and assume it's a legacy otg device.
+-		 * Non-dt platform can set it afterwards.
+-		 */
+-		otg_caps->otg_rev = 0;
+-	}
+-
+-	if (of_property_read_bool(np, "hnp-disable"))
+-		otg_caps->hnp_support = false;
+-	if (of_property_read_bool(np, "srp-disable"))
+-		otg_caps->srp_support = false;
+-	if (of_property_read_bool(np, "adp-disable") ||
+-				(otg_caps->otg_rev < 0x0200))
+-		otg_caps->adp_support = false;
+-
+-	return 0;
+-}
+-EXPORT_SYMBOL_GPL(of_usb_update_otg_caps);
+-
+-/**
+- * usb_of_get_companion_dev - Find the companion device
+- * @dev: the device pointer to find a companion
+- *
+- * Find the companion device from platform bus.
+- *
+- * Takes a reference to the returned struct device which needs to be dropped
+- * after use.
+- *
+- * Return: On success, a pointer to the companion device, %NULL on failure.
+- */
+-struct device *usb_of_get_companion_dev(struct device *dev)
+-{
+-	struct device_node *node;
+-	struct platform_device *pdev = NULL;
+-
+-	node = of_parse_phandle(dev->of_node, "companion", 0);
+-	if (node)
+-		pdev = of_find_device_by_node(node);
+-
+-	of_node_put(node);
+-
+-	return pdev ? &pdev->dev : NULL;
+-}
+-EXPORT_SYMBOL_GPL(usb_of_get_companion_dev);
 -#endif
 -
- #endif /* __LINUX_USB_OF_H */
+ struct dentry *usb_debug_root;
+ EXPORT_SYMBOL_GPL(usb_debug_root);
+ 
+diff --git a/drivers/usb/common/common.h b/drivers/usb/common/common.h
+index 424a91316a4b..008b781855e3 100644
+--- a/drivers/usb/common/common.h
++++ b/drivers/usb/common/common.h
+@@ -3,6 +3,10 @@
+ #ifndef __LINUX_USB_COMMON_H
+ #define __LINUX_USB_COMMON_H
+ 
++#include <linux/usb/otg.h>
++
++enum usb_dr_mode usb_get_dr_mode_from_string(const char *str);
++
+ #if defined(CONFIG_USB_LED_TRIG)
+ void ledtrig_usb_init(void);
+ void ledtrig_usb_exit(void);
+diff --git a/drivers/usb/common/of.c b/drivers/usb/common/of.c
+index 1ab134f45d67..73f4ec5c09ce 100644
+--- a/drivers/usb/common/of.c
++++ b/drivers/usb/common/of.c
+@@ -1,4 +1,4 @@
+-// SPDX-License-Identifier: GPL-2.0+
++// SPDX-License-Identifier: GPL-2.0
+ /*
+  * USB of helper code
+  */
+@@ -6,8 +6,11 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
++#include <linux/of_platform.h>
++#include <linux/platform_device.h>
+ #include <linux/usb/of.h>
+ #include <linux/usb/otg.h>
++#include "common.h"
+ 
+ static const char *const usbphy_modes[] = {
+ 	[USBPHY_INTERFACE_MODE_UNKNOWN]	= "",
+@@ -41,3 +44,153 @@ enum usb_phy_interface of_usb_get_phy_mode(struct device_node *np)
+ 	return USBPHY_INTERFACE_MODE_UNKNOWN;
+ }
+ EXPORT_SYMBOL_GPL(of_usb_get_phy_mode);
++
++/**
++ * of_usb_get_dr_mode_by_phy - Get dual role mode for the controller device
++ * which is associated with the given phy device_node
++ * @np:	Pointer to the given phy device_node
++ * @arg0: phandle args[0] for phy's with #phy-cells >= 1, or -1 for
++ *        phys which do not have phy-cells
++ *
++ * In dts a usb controller associates with phy devices.  The function gets
++ * the string from property 'dr_mode' of the controller associated with the
++ * given phy device node, and returns the corresponding enum usb_dr_mode.
++ */
++enum usb_dr_mode of_usb_get_dr_mode_by_phy(struct device_node *np, int arg0)
++{
++	struct device_node *controller;
++	struct of_phandle_args args;
++	const char *dr_mode;
++	int index;
++	int err;
++
++	for_each_node_with_property(controller, "phys") {
++		if (!of_device_is_available(controller))
++			continue;
++		index = 0;
++		do {
++			if (arg0 == -1) {
++				args.np = of_parse_phandle(controller, "phys",
++							   index);
++				args.args_count = 0;
++			} else {
++				err = of_parse_phandle_with_args(controller,
++								 "phys",
++								 "#phy-cells",
++								 index, &args);
++				if (err)
++					break;
++			}
++
++			of_node_put(args.np);
++			if (args.np == np && (args.args_count == 0 ||
++					      args.args[0] == arg0))
++				goto finish;
++			index++;
++		} while (args.np);
++	}
++
++finish:
++	err = of_property_read_string(controller, "dr_mode", &dr_mode);
++	of_node_put(controller);
++
++	if (err < 0)
++		return USB_DR_MODE_UNKNOWN;
++
++	return usb_get_dr_mode_from_string(dr_mode);
++}
++EXPORT_SYMBOL_GPL(of_usb_get_dr_mode_by_phy);
++
++/**
++ * of_usb_host_tpl_support - to get if Targeted Peripheral List is supported
++ * for given targeted hosts (non-PC hosts)
++ * @np: Pointer to the given device_node
++ *
++ * The function gets if the targeted hosts support TPL or not
++ */
++bool of_usb_host_tpl_support(struct device_node *np)
++{
++	return of_property_read_bool(np, "tpl-support");
++}
++EXPORT_SYMBOL_GPL(of_usb_host_tpl_support);
++
++/**
++ * of_usb_update_otg_caps - to update usb otg capabilities according to
++ * the passed properties in DT.
++ * @np: Pointer to the given device_node
++ * @otg_caps: Pointer to the target usb_otg_caps to be set
++ *
++ * The function updates the otg capabilities
++ */
++int of_usb_update_otg_caps(struct device_node *np,
++			   struct usb_otg_caps *otg_caps)
++{
++	u32 otg_rev;
++
++	if (!otg_caps)
++		return -EINVAL;
++
++	if (!of_property_read_u32(np, "otg-rev", &otg_rev)) {
++		switch (otg_rev) {
++		case 0x0100:
++		case 0x0120:
++		case 0x0130:
++		case 0x0200:
++			/* Choose the lesser one if it's already been set */
++			if (otg_caps->otg_rev)
++				otg_caps->otg_rev = min_t(u16, otg_rev,
++							  otg_caps->otg_rev);
++			else
++				otg_caps->otg_rev = otg_rev;
++			break;
++		default:
++			pr_err("%pOF: unsupported otg-rev: 0x%x\n",
++			       np, otg_rev);
++			return -EINVAL;
++		}
++	} else {
++		/*
++		 * otg-rev is mandatory for otg properties, if not passed
++		 * we set it to be 0 and assume it's a legacy otg device.
++		 * Non-dt platform can set it afterwards.
++		 */
++		otg_caps->otg_rev = 0;
++	}
++
++	if (of_property_read_bool(np, "hnp-disable"))
++		otg_caps->hnp_support = false;
++	if (of_property_read_bool(np, "srp-disable"))
++		otg_caps->srp_support = false;
++	if (of_property_read_bool(np, "adp-disable") ||
++	    (otg_caps->otg_rev < 0x0200))
++		otg_caps->adp_support = false;
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(of_usb_update_otg_caps);
++
++/**
++ * usb_of_get_companion_dev - Find the companion device
++ * @dev: the device pointer to find a companion
++ *
++ * Find the companion device from platform bus.
++ *
++ * Takes a reference to the returned struct device which needs to be dropped
++ * after use.
++ *
++ * Return: On success, a pointer to the companion device, %NULL on failure.
++ */
++struct device *usb_of_get_companion_dev(struct device *dev)
++{
++	struct device_node *node;
++	struct platform_device *pdev = NULL;
++
++	node = of_parse_phandle(dev->of_node, "companion", 0);
++	if (node)
++		pdev = of_find_device_by_node(node);
++
++	of_node_put(node);
++
++	return pdev ? &pdev->dev : NULL;
++}
++EXPORT_SYMBOL_GPL(usb_of_get_companion_dev);
 
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
