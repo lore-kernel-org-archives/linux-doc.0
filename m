@@ -1,97 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.37.160.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603642;
-	b=yA6oI2w98topAR1lJ8h89teHQxM/4cF38GpVUlOhiSKtinlnNqmmov8Vob93HVJKJzvH
-	 zk/SlfYxcSW+K27Rt8Twj+jOD07WTpt7PcG+S5ou/tlVkicq/pCJyEbdVHMrRFCkY0QzX
-	 QaiPtgHlDWaOaYvT6Zk//SoUs0ZytiFdAiWmSw5YdzByz1iUWmQ8CuOHmfDD6WIoeh+wp
-	 3clQFFubOQx08PemUkFQAkBDmEUkymfCfjMRb4VhclW7wvoaLp59uGWTXxx6RtJQ6mhDr
-	 HYegiJzGX7GkjQt+pcnXZKagUhsA4DcgsugZCSWozGwzerrDDSYrS/VAETQZnv8306Q==
+	t=1797603670;
+	b=m5SxwYjoxPtHHKSBOY9kSD7RMHonf2oXw8ykJrsghXFve4iBjOKbaZFzcBm+GVurTQML
+	 rafHKuw6FYkIUbPVVF9A7yoGjkER5NYSVVPUpFbFeMehQUzPF6PuqD/kdGDL+zS+lapot
+	 Mvel/uB6Y6ILvHvUW/qGuNO4bRqwoWeSyCJPgdiXGlxWCfOALmHI9xZG5BFykVi8kmgeE
+	 z1vn1P2zFG15k7/66SdMj/j22K6PrVTJUUuACJGhTRz0ZRLPkM9R9/C002JceLWU0CaoE
+	 n5OlWCj1CMJnuNVcLssSQ70gC6zcKJK9foYWEQTRo0CMfMoxHwVrtF01rZODo4Rpp5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603642;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=/taDzTg1byPTJzDq/8if+TzHLgBRuPnV3GytO7hQeyY=;
-	b=nz/WhvDEflUVJgEmnrgF7EeeNEFhmWCovBwEzMsWMJK1OwO/Z2P5J3GydwI4aLRbc5Qr
-	 Up5tD9WWSFuWOid84GBeVpQdLlrg0FKmOYnuylUQ28gfcC3s3HPXFA8R4ki2s2dzEW93J
-	 asXCcnaWbWH/BNSHDjSpUizzR0uA+gp5HBJqOT7XSPuKcw19zV3PsyoDhOj7rmLT+98os
-	 BtStVR9fi48Y8NAxwubKB4ysp8fe7+aiAqxI2akXMhOrxo/paXeHH/Ouh2U1gRnJim4SI
-	 7KUrzWY3437bRa5T48PCEt8/m+5/Mc4gbhHtlVoF6lXdhjXVpshl5+E02s0MDo6YSEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603670;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:Message-ID:From:To:
+	 References:Cc:Subject:In-Reply-To:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Sender;
+	bh=HwdJYYKFOx7aQ4rCP4MSZ8mo92pfmBQaeLL5cRDtPIk=;
+	b=sxhOLo1G+04x8wjwugFpWd4oZ//unCJnclWDoubcgf5lUcjSTtms0PiIGajfCQ1UnF3T
+	 CIA+tg1jDEUNCazVl3RC2xROilxIsLTKwpJ37bv4xMcgBXSpCZSv+K/a3pvng4WUfeNrk
+	 jYFa1VLaarfEjjP4cUOyZ1cnTB3WpXHf9h6idFyon2R4VxaMbY2an22TVPB/hq6I6B3yQ
+	 P2wWWfciJWNG4vhS9UzofCmpGReEmMochHdf/Mp4p0yLbB4hAJ42ZjEqUzihQXhDRGw95
+	 K27RNHbbj1RfC03pomlxwxqDObudIjYq339yG+A61WYKbx6Fk+9nYFqG8j2GoU6vFuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=UAzna2KX;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	dmarc=pass header.from=codethink.co.uk;
+	spf=pass smtp.mailfrom=codethink.co.uk;
+	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=LKmI1atM;
+	arc=none smtp.remote-ip=46.37.160.117
+Received: from imap6.mcr3.codethink.co.uk (imap6.mcr3.codethink.co.uk [46.37.160.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D71A606A32D;
-	Fri, 18 Dec 2026 14:20:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D71A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A20C9606A32E;
+	Fri, 18 Dec 2026 14:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A20C9606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codethink.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codethink.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=UAzna2KX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797603640;
-	bh=Zh5coVEeuZ2KGU+R1H4bZOggzxFiFvEladbMqR8MdF8=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=UAzna2KXoju9Ok6hA1sPvE6sTUy6Jfxvr5Pg7iepln5rgcq5m6jBZahn2/1FHtaIa
-	 zRAF1DQrc0Ske9vUQv3+PVxGI6zl/9yyxMTuImV2hxrZN24BofcEmJ454j2ndF2h9x
-	 ctTy1AGWeVJFUVtIc33qgOfIkd2JKpmJXr850RiI=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 904BC1C03B9;
-	Fri, 18 Dec 2026 09:20:40 -0500 (EST)
-Message-ID: <e7a83b4aa7fc5b1e5afd1e843e88a7a89f163836.camel@HansenPartnership.com>
-Subject: Re: [PATCH] docs: security-bugs: ask for a fix up front for
- AI-found bugs
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Willy Tarreau <w@1wt.eu>
-Cc: Kees Cook <kees@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Jonathan Corbet	 <corbet@lwn.net>, Shuah
- Khan <skhan@linuxfoundation.org>, Randy Dunlap	 <rdunlap@infradead.org>,
- Security Officers <security@kernel.org>, 	workflows@vger.kernel.org,
- linux-doc@vger.kernel.org, 	linux-kernel@vger.kernel.org,
- linux-hardening@vger.kernel.org
-Date: Fri, 18 Dec 2026 09:20:40 -0500
-In-Reply-To: <ayTS-NyB55ZbrMld@1wt.eu>
-References: <20261217050604.i.756-kees@kernel.org>
-	 <5d73642da7663c7c91c99cab84b6e2876126b10a.camel@HansenPartnership.com>
-	 <ayTS-NyB55ZbrMld@1wt.eu>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key, unprotected) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=LKmI1atM
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=codethink.co.uk; s=imap6-20260915; h=Sender:Content-Transfer-Encoding:
+	MIME-Version:In-Reply-To:Subject:Cc:References:To:From:Message-ID:Date:
+	Reply-To; bh=HwdJYYKFOx7aQ4rCP4MSZ8mo92pfmBQaeLL5cRDtPIk=; b=LKmI1atMGfdCElwP
+	fw3uzVYQnZDgiURZsCrpwmeLhTZk/c4FIFjjBBaYM+Eu1Hk6eDAn4YoWoyFA60joLXdRZTGelJ5jj
+	Wp5MxyPyGyHQQby4nDGCm+ZfLC1grBsqhnqma5iZ18KbgdXAjXofX2iDjBSntQpr/dJ1vchOL3anX
+	Bs7ll0qTq5WVQRSd3leN+rXqBRnfy9wOxZIkqItFGcb0Mi0jI5gS20U02O+QJAi+MlTkEbt66PFVn
+	nPF7yESuxtdPp5HGufUcrguT3JMAu0gbINvks98bO6o9RY2R2THRRSFPp64nUHSTPBGVXrm2S58J0
+	J+ubdjzd4lqXV3gVFw==;
+Received: from host-82-48-39-119.retail.telecomitalia.it ([82.48.39.119] helo=localhost)
+	by imap6.mcr3.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
+	id 1xeYpL-009mvo-Ai; Fri, 18 Dec 2026 14:20:55 +0000
+Date: Fri, 18 Dec 2026 15:20:54 +0100
+Message-ID: <bca333612357088af0bbb46c53cbd9af@codethink.co.uk>
+From: Matteo Martelli <matteo.martelli@codethink.co.uk>
+To: Juri Lelli <juri.lelli@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de> <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de> <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, rcu@vger.kernel.org, linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, luca abeni <luca.abeni@santannapisa.it>, Yuri Andriaccio <yurand2000@gmail.com>, Yuri Andriaccio <yuri.andriaccio@santannapisa.it>, "Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal =?iso-8859-1?q?Koutn=FD?= <mkoutny@suse.com>, Qais Yousef <qyousef@layalina.io>, John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v8 1/6] sched: Mark RT_GROUP_SCHED broken
+In-Reply-To: <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,38 +62,49 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+Sender: matteo.martelli@codethink.co.uk
 
-On Fri, 2026-12-18 at 07:30 +0100, Willy Tarreau wrote:
-> On Thu, Dec 17, 2026 at 08:12:40AM -0500, James Bottomley wrote:
-[...]
-> > > If you are unsure whether an issue qualifies, err on the side of
-> > > reporting privately: the security team would rather triage a
-> > > borderline report than miss a real vulnerability.=C2=A0 Reporting
-> > > ordinary bugs to the security list, however, does not make them
-> > > move faster and consumes triage capacity that other reports need.
-> >=20
-> > I'd suggest it be updated to
-> >=20
-> > If you did not use AI to find the issue and are unsure whether it
-> > qualifies, err on the side of reporting privately.=C2=A0 The security
-> > team would rather triage a borderline report than miss a real
-> > vulnerability.  Reporting ordinary or AI discovered bugs to the
-> > security list however ....
->=20
-> Good catch James, that could indeed be one source of possible
-> contradiction. I had tested the doc rules through 3 different LLMs
-> with dummy reports to verify they would understand the expected
-> instructions but this one could definitely be one which could fail in
-> other situations and trigger extra private reports for no reason.
 
-Actually, I was more doing it for humans than AI.  When there's
-ambiguity like this, human nature causes us to construe it in a way
-that supports our desired outcome (in this case discovering a bug so
-serious it has to be reported only to a closed list).  So a human
-driving AI discovery could take that paragraph as support for reporting
-to the security list in spite of the updated preceding paragraphs
-because they think the bug is "too important".
+On Fri, 18 Dec 2026 13:34:45 +0100, Juri Lelli <juri.lelli@redhat.com> wrote:
+> Hello,
+> 
+> On 18/12/26 11:13, Sebastian Andrzej Siewior wrote:
+> 
+> ...
+> 
+> >  The default values for sched_rt_period_us (1000000 or 1s) and
+> > -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
+> > +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
+> >  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
+> >  real-time tasks will not lock up the machine but leave a little time to recover
+> >  it.  By setting runtime to -1 you'd get the old behaviour back.
+> 
+> Read on its own, this now says SCHED_OTHER gets nothing and nothing
+> protects it from run-away RT tasks, which isn't the case. The fair
+> server is set up per-rq whatever RT_GROUP_SCHED is, so fair tasks still
+> get their 5% (50ms/1s by default) also with RT_GROUP_SCHED enabled, in
+> root and child groups alike. So I believe I agree with Matteo's v7
+> comment. can't we say something like the following?
+> 
+>   The default values for sched_rt_period_us (1000000 or 1s) and
+>   sched_rt_runtime_us (1000000 or 1s) don't throttle RT tasks at the
+>   group level. Starvation of SCHED_OTHER tasks is prevented by the fair
+>   server, which reserves 5% of each CPU for them by default, see
+>   Documentation/scheduler/sched-deadline.rst.
 
-Regards,
++1 on this. It would also make sense with the rest of the sentence: "These
+defaults were chosen so that a run-away real-time tasks will not lock up the
+machine but leave a little time to recover it."
 
-James
+Otherwise that should probably be removed.
+
+While at it, it might be better to clarify this too:
+"By setting runtime to -1 you'd get the old behaviour back."
+
+It's not very clear what's the "old" behaviour at this point, maybe it'd just be
+better to say that -1 disables the throttling behaviour? If that's the case.
+
+Thanks,
+Matteo Martelli
