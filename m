@@ -1,111 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797633651;
-	b=g69thLS+9h8AiUZdomiEH9Cxs2zOlSskvP5PqLIt6lcFJ4RMHjxunzlnn2VeQQXCuo5m
-	 guWiPH0H57wawktnYMuiIO/BAzfiQE0AIuynNLxCF/aPwkb5I13bYFiPQVKjPEepBe+uT
-	 F/GOsx0mJyNZhxmFjCnLbU/dY9IxD9WA1sNw2FipgjV8Wo4dKtkWUFkJ5Yic6grnaGdKD
-	 C5NhWrNonq3uaDnTx5E9CXObX+3+Nkc/vtPz2jITLJGgjrc0K2MBFhivWE07HHrLoodEV
-	 duKxZ9/hg+3lkTiF89PQpUFw0F7Ea6fDYJ/Lg/DpjYVGqyRf4VUe0azVHcc+Cy9ibaQ==
+	t=1797634074;
+	b=anjWJvC6pKs80wLepIJ7CG/dnFMap4eJvNnjShvKO+wq2+NHSjsQ84YKwFFX8+wYTuK/
+	 Wp7l2mtLZ6B2CBsYA2254cDlqeHtOXb26D/c4MdIQ4JLxA8QkBMv6bFLR4wJbx+Z016Yu
+	 ho9tD8guOC6wAzCEOHrcOyl34z4hP3BIrYcD4DdqqqpYuNuTkFzm+WTwLrs88QyYWlA8n
+	 uutmRaewkyzghan+QtgPkdZ0OjHOrRVQCeBpN8Wcl+5vKlKd38GmIzrh6uVq4wmhQNHyf
+	 I5bRmowZybTWISMr8GmA8Hn8en7qCPXC4YXCeeO1nl/8Js1uDPlqI4hA7dG7wFgGKqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634074;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=JIf2pgSQIyKYeU2D/dJluOIpiSmOqBw9pTbHipfgWdU=;
-	b=Y3r+480w3RSCGNR77ncozpEZ7qMYTcjEHtO5HQZfVK9imi0SkDwsUSKtrXMVEg167uIK
-	 G3WCvUoquRHBVHTkZV6T4/8dSeC294VjQcEbszGehyEGG60Au16R34vm/v+Urqz3431V5
-	 wEL1+FZgfD4pbZb3e0QxlDOayZR0VkiHl9PM22audG1RRaf6DWVdwx5QIaLJxcicQ96dM
-	 nnmuR749Wr2pGiYri2/CNfgZxidYLCgz48ieuRb2rZk/GTb1sEfGziicJfpsF9cm9R7F6
-	 DCNE4kNIXCZdljR2LkS+s8BBCsH8wbz6w+PRaXuiehvWJnKgKxIyStOeXrEpawuCpbQ==
+	 Sender:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=JQ28T1ocg15Vf2OUnbSBNvVCZ39vGAdwg1jPriseJfo=;
+	b=UL4KG1DA8i4VuCC1IytIB3x/9LYjYHZ727fXNcTFKhbN9in+OAgVLdeNkfUOOGDGaL/s
+	 BuGmjKVcOyQDK5EOAlxoYwniam2gznMTxpTZf0HszMInIV+22jPZG9JpGJUYcuYObIIzN
+	 grdSLbft1lFRHEKP8T3tgcqDSjDlegUxcqtbnytJYu+/V5Dpkq/vX+V6vdZWgVqN3sMwR
+	 TsFp3N1hI0cQ9F4ePDop2O2bNDH0ul31fwLK4S0aj45dRKWN+OAWXrb0EZT0dAqO6xoFK
+	 cAOnXA2P0+/xcof8vrkvuKZcDDnqLs7Ozvcd68xvXF8nJQsPl7VR1Ikb8tQVR6d1zfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFq3eou6;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pPTTZRXD;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B55E606A32E
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 22:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B55E606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7747606A32F
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 22:47:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7747606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XFq3eou6
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55eba406428so27478301cf.0
-        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 14:40:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pPTTZRXD
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1462707f8f.1
+        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 14:47:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797633650; x=1798238450; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JIf2pgSQIyKYeU2D/dJluOIpiSmOqBw9pTbHipfgWdU=;
-        b=XFq3eou6BspdBYWtHlcNY3YThB+ZZdWf30KYSd2aS/qck/aV4y3kR/VC16zoFSRXlC
-         ZoiZ73ELGud2gT2z97GmIwnB6CYf/oZ7ieNheVKiajdJrsoQitoDnwKjqBf6sp0m/xt3
-         vrHj+DIpoQskJV4mYZ2pCPn71jsf5Y9tubFuOYKP/N0NqaFN90zYvNbb8+SRhnpP/tuV
-         gXalAdff2UlwU3irDKZo/a8RUpK4jlp16l+5d7ZSmbeOrzHrY3uOIG0NII6OmVYgdcw/
-         ImI+IN7aCaozhsTu2YFEcI3nCV539YjIYAQfVMMwFLmCkwcCLJWvNxEZBrnm6QDj8VG+
-         /KGQ==
+        d=gmail.com; s=20260707; t=1797634072; x=1798238872; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:sender:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JQ28T1ocg15Vf2OUnbSBNvVCZ39vGAdwg1jPriseJfo=;
+        b=pPTTZRXDtWGXq+QJ6jJmmh5N+cgxqICo4vwCJj1JYzQkUwc43g8CrBQEpEvv589l9D
+         7oJKDkEn6wXyUFk3ME/K6b6xc3qWtYrimCCr5PJzZDX+OxvrvnIq7twlBU6pR2svAvAN
+         +eJlKM4N0cOVOg3uJCipVhCX78/rozcctiAZ799tFmI6OnTM3FtiUNkljWz7A/dmnz6r
+         6Y+vJfFCKIjZIBoxXrZYjb9cvscSVdix1m7YgnFpwo5nHUdrvxB3zAha2htM1gFW8rQA
+         ChCXZF36DFq2QQyEBXaiwFTxrjRaq2/b7fUZNik5GjRdg4kUeoWexqsHTS2aeLKvRVLP
+         KpOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797633650; x=1798238450;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JIf2pgSQIyKYeU2D/dJluOIpiSmOqBw9pTbHipfgWdU=;
-        b=LB4EBh4nQiVybXQi6S+2beYKpDbRn4gzzSF8n5213tTPJS1jwOSFabX2tAbYzCPJpp
-         PbxNEp9wze795tFUguyoyoYPZlrOiq+eGBnEFe366K+kqDUAnoCMAFZfc2N6/h7so/iK
-         HNbPfvyQetbmGsf6ufXyvSAu0mPv0TKnNtZGHPwOhAiDybh1sBybxOd0d7njt3QbwPkr
-         5qDSIcwO2f/CEMOeS1GB6M2Fs3O3Nv+vRKEfLx90i1AHS90PGGBEnaelm2ZuwOVq+pIe
-         4ltz8rx+a3Ln4FJdZvpv0Pg+spSSMaEdDauRaUgneGAHuGaU/4Q7BybHOFthNPGwvbcf
-         525w==
-X-Forwarded-Encrypted: i=1; AL+hErF0AiPhaePslHczqL3D+1b/rOUDerAUphXshLCStPofnqvPsUMqp5gkBtn4ezX/rfp0w2RX/aOL/4g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwvq89m3RldczgTiK7tQ/UUTutgMxNK30KBDeN7UXvhb9zla/B
-	esojR70u2//vgvfwlPK3V9H0zs1Q4PV7sPEWvKkEssAINp1t/8pb5bDt
-X-Gm-Gg: AZFdTZeDTQujxhvUYpPNrsdR/IFKjQt9DIAAWkjeeWrwQDZhWm/mCCUF4TJmHwDksd+
-	yPd5ARVcAHoM61ykxB6hRzprcd/XNxnYTjrv/yo2irFDM9Hey+fdxcssSX5P8WYMGfA0iGHH0aR
-	11RndvH4QWOLBJHBF/QPSfs3uwZfZBzPyeY17JxRjuhNB7tQj9pknxQonWeHbDnwSYcNXh+7tyL
-	GyvvxYNReXEiNuU9/M8LeytmJtsQebI1vN/q0C6I2gFkqeYabJQ+d5yQ45CrcSSxT7RmTUfyzfh
-	jLF7Z/aTks1FxhcIakGL5vPXkx/KNQMKnwBuFTECaPb4fTP8KibrCZixagWK/A4J6nEcPVA6reT
-	BopmWU6GIWAmBSijAwOYErJyXVHwn6/8XwmRoouhzYaIQHLYx5xBaUs5E51TiIN7/B+lHYfkwsG
-	5/sbfKSDE/BpXC/JBGsbcevFfArQvYmglL3gkJC/A90RZRXm+H/OUiIOmvL08YWIer6SY3kcvxq
-	H24317Bs+lAOHXuqwVVrLVk7cKKIX1Sz4NRhUcyONXJxj4+37ThmM0wt5MAUbiXv6OOXggo6PtM
-	T0RcwQi5K6HygJG7l4CUwl7YVr9sSddSkvaKUUHLrjw/hA==
-X-Received: by 2002:ac8:5f8d:0:b0:55d:3122:d2d2 with SMTP id d75a77b69052e-560508e93admr122484731cf.2.1797633650436;
-        Fri, 18 Dec 2026 14:40:50 -0800 (PST)
-Received: from localhost ([2a03:2880:ff:4::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0e58c2sm79716401cf.28.2026.12.18.14.40.49
+        d=1e100.net; s=20260707; t=1797634072; x=1798238872;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:sender:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JQ28T1ocg15Vf2OUnbSBNvVCZ39vGAdwg1jPriseJfo=;
+        b=eJ4A9IaRYXh5+FvOnU+w5nLUmRSW/Mur18xg7XeOSURoiujSQzBMDp4Sn0naILIrnr
+         zwOkaxlx7BM9A2u8H/s4ulbMXFLP7iLtVjzqgjerKDLOFcG/AJHLFRGSnpg8ymKGTkgW
+         zGFuxhkevfnhVc24AiGn9mIfKYhLRC2YUuFoR3eejwyks24kk83KJ7DZOI+zk8sgFBn6
+         qTwP4QRjQMKaX0m2Gh2S2QCwCFJ0gVgv8h+wtxCQMfQSYyEdqlSJ98345/79hKepZsTW
+         Ygo1StdpUX3TY3rOJfo/ATXZCuIAHt9O+x/eXMRARuUAOks0EBINeGhIzJjYvMFGm0vZ
+         nr7w==
+X-Forwarded-Encrypted: i=1; AL+hErHtVZJwhPKMfQ4nsb6B20cmNffC416ItSs8zl+PqGipgVlm4dEkDoNocBLiDQ5AKqvciA5tAKhE42k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCPd6aM3V0VSuEv1+AUKk2BySMq50FR1osXMmsw2Vfq+UU3Gpr
+	C+dvMcwvCKSPCgutmOJ3gJ9BY/KNvOBRpGt3/3cP7mdX8cct0zDeV4ri
+X-Gm-Gg: AZFdTZfw+nGFBrDD8PpPT9AgBo6vp5Eti00K5IYresHMTmuDhhcrYMte4wXaModuQvR
+	e3Y3iKgNHFoZ4FPWE0GiS8ijeLipOvYMPYO10YgHYOR3vFYSW0fYIj57iktvWeNxx9Es+ve4cgm
+	eZuyWB+uqPepXtcVb8oFUmQ/VfP69ZJvz95ACmYNv5A8+IeUUqwDIo0F/A5x/WzpTxvD9k0j56H
+	yr9Gh9ucm76DQ9Z82KvJq0KaFRT9a5qolln4yt0mbi3SusoU7RGl70C16K1Wckk2BVKH4b0Byq+
+	DTY0S/SVs9OIhi8KXlHNFs/H9ShKrjYygrx3Ti8yOQculV4/6nvm/cDfPjWVG42Bt7JBWYii8qX
+	z72WwZCy9kEbvqZxgVqmMAHF/t5rkhbds0HsBA01smTkBoDWleeLV49pQFRJH3vFLwg6hVnlsYw
+	n2kxi37oU80j/pCORFkXrkB7POovHrwSn3G7cGK9ffMYSc2jCNFBKBm7WFRGxKHPf9iI0nq9YtM
+	gjB9tJHbagc8YI+Kyjm/fTzdOB1j4z3Aq0rwKgMIDRFH5NcozlLFqtuA1ElQgtNGI8MkHhLWU9P
+	ekDqmZ2iwnLWgh5iGShVZM2CSyuVJo6l4/yiOuFf0N2yBaP/2J2nGu1Mdd+gIoBOoECGd938Poe
+	KOb3CzmtZjgmxDOrRwQUh3ns1/UUhvJTG3ETHjQ==
+X-Received: by 2002:a05:6000:25c3:b0:4a8:2fb7:e610 with SMTP id ffacd0b85a97d-4ec1a8836c8mr11888648f8f.2.1797634071701;
+        Fri, 18 Dec 2026 14:47:51 -0800 (PST)
+Received: from [127.0.0.2] (195-23-151-163.net.novis.pt. [195.23.151.163])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0ebf1df6sm12879158f8f.56.2026.12.18.14.47.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 14:40:50 -0800 (PST)
-Date: Fri, 18 Dec 2026 14:40:44 -0800
-From: Bobby Eshleman <bobbyeshleman@gmail.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	George Zhang <georgezhang@vmware.com>,
-	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	sargun@sargun.me, jlinbox@meta.com, sgarzare@osdev.it
-Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
- <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
+        Fri, 18 Dec 2026 14:47:51 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+From: Julian Braha <julianbraha@gmail.com>
+Date: Fri, 18 Dec 2026 22:46:34 +0000
+Subject: [PATCH] kconfig: allow but ignore dependencies for transitional
+ options
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,72 +94,309 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-transitional_ignore_deps-v1-1-ff0056697757@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMUQqDMBBEryL73VATWtFepRRJdNRtJUo2FkG8e
+ 2P9Gt4w8zYSBIbQI9so4MvCk0+gLxk1g/U9FLeJyeSm0EaXKgbrhWOa2bHm3k8BdYtZlLmjqNC
+ VVX7TlO5zQMfrX/18nSyLe6OJh+9YOCtQLvma4ag+buGxvZ6hPNaoFi/RuhG07z/2cRw8qgAAA
+ A==
+X-Change-ID: 20261218-transitional_ignore_deps-25e69ef89041
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, jani.nikula@intel.com, 
+ kees@kernel.org, vegard.nossum@oracle.com, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10364;
+ i=julianbraha@gmail.com; h=from:subject:message-id;
+ bh=hPFwyFk5s9fXuMmEoQ4BG/J6pYI6DKG8xWZWnY2cJkg=;
+ b=owGbwMvMwCV2ZGrzIdbiQgXG02pJDNmqO0SZHuk0z2/quvBI9eGk29rHPnQrbGAVnPIvf8Kcx
+ dohlcKnOkpZGMS4GGTFFFl+rbJM/f3aQ1ywxtcZZg4rE8gQBi5OAZhI9HaGf5p6744Y/57Zp861
+ a3GX50mHeTvnfu299O7S7OuPbpWcuX+N4a/QSidRR0PBWjPm+5XXjjpzLPgQlMPlf0lC+M9dYd9
+ CHUYA
+X-Developer-Key: i=julianbraha@gmail.com; a=openpgp;
+ fpr=DEF5E89D3A6C6B7C39450AA90664101D2FC252D1
 
-On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
-> On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
-> > vsock network namespaces let a host put each VM in a namespace of its
-> > own. A guest has no equivalent yet. It has a single G2H device that
-> > cannot be assigned to a network namespace.
-> > 
-> > This series lets a guest move that device into a network namespace. A
-> > new generic netlink family, "vsock", supports the command
-> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
-> > by fd or PID, or else to the namespace the request was sent from. The
-> > namespace's existing ns_mode then decides who may use it: a "global"
-> > namespace shares the device with every other global namespace, and a
-> > "local" namespace keeps the host connection to itself. The device starts
-> > out in the initial namespace, so until the command is issued global
-> > namespaces see no change, and local namespaces still cannot use it.
-> > There is no explicit unassign as assigning the device back to the
-> > initial namespace is equivalent.
-> > 
-> > The command requires CAP_NET_ADMIN in the initial user namespace, so
-> > that an unprivileged user namespace cannot claim the device.
-> > 
-> > Connections that can no longer reach the device after a move are reset,
-> > so that a namespace which has lost access cannot keep using a socket it
-> > opened while it still had access. They are reset the same way as when
-> > the device is removed, so to the old namespace a move looks like an
-> > unplug. The assignment holds a reference on the namespace, so deleting
-> > that namespace does not move the device; only another assignment does.
-> > 
-> > Because a move looks like an unplug, swept sockets share two known
-> > issues with unplug and replug: connect() can fail with ECONNRESET and
-> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
-> > still be sent once the device is reachable again. These will be
-> > addressed in a separate series.
-> > 
-> > A socket swept while connect() sleeps hits the same connect() vs reset
-> > race as on unplug, which is fixed separately in net. This series builds
-> > and applies without it:
-> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
-> > 
-> > Transports opt in through a new netns_assign_allow flag. Only
-> > virtio-vsock sets it here, because it is the only guest transport
-> > that I am able to test against.
-> > 
-> > Based off of Stefano's original series:
-> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
-> > 
-> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
-> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> > ---
-> 
-> [...]
-> 
-> @Stefano, @Michal: do you want to give this version a look or do you
-> want me to send out v10 with the Sashiko changes?
-> 
-> The only kernel change in v10 will be the tap device net (pick
-> sock_net() for tx, the device's net for rx).
-> 
-> The rest is other odds and ends in vmtest.sh.
-> 
-> Best,
-> Bobby
+'transitional' options are intended not to be used with other properties,
+but rather to act as simple passthrough options. However, as reported by
+Jani, this has led 'transitional' to be unusable within if..endif block
+dependencies, thus making it entirely unusable in some subsystems, like
+DRM.
 
-CC'ing Stefano's new email.
+Allow 'transitional' options to have dependencies, but ignore them for
+everything other than submenu rendering, ensuring that subsequent options
+with the same dependency continue to render properly.
+
+Warn for 'transitional' options with an explicit 'depends on', as this is
+most likely a mistake on the user's part.
+
+Update tests and docs, accordingly.
+
+Reported-by: Jani Nikula <jani.nikula@intel.com>
+Closes: https://lore.kernel.org/linux-kbuild/782a2b14339bf1c3406375d8750d27af38175f5d@intel.com/
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+---
+Kconfig is complicated, so here's how this works:
+
+To allow transitional options to have dependencies, we remove the existing
+dependency check in transitional_check_sanity(). Then, to ensure they are
+ignored i.e. to prevent recursive dependency false alarms, we clear the
+dependencies in conf_parse(), after submenu rendering used them in
+menu_finalize().
+
+To warn on an explicit 'depends on' used with 'transitional', we move the
+call to transitional_check_sanity() earlier (right before menu_finalize()),
+where dependencies get inherited from elsewhere (like 'menu' and
+'if..endif').
+---
+ Documentation/kbuild/kconfig-language.rst          |  1 +
+ scripts/kconfig/parser.y                           | 32 ++++++++++++++--------
+ scripts/kconfig/tests/auto_submenu/Kconfig         | 12 +++++++-
+ scripts/kconfig/tests/err_transitional/Kconfig     |  2 +-
+ scripts/kconfig/tests/err_transitional/__init__.py |  5 ++--
+ .../kconfig/tests/err_transitional/expected_stderr |  4 +--
+ scripts/kconfig/tests/transitional/Kconfig         | 30 +++++++++++++++++---
+ scripts/kconfig/tests/transitional/__init__.py     |  2 ++
+ scripts/kconfig/tests/transitional/expected_config |  1 +
+ scripts/kconfig/tests/transitional/initial_config  |  1 +
+ 10 files changed, 69 insertions(+), 21 deletions(-)
+
+diff --git a/Documentation/kbuild/kconfig-language.rst b/Documentation/kbuild/kconfig-language.rst
+index 00402d43e0dc..dc84a613c183 100644
+--- a/Documentation/kbuild/kconfig-language.rst
++++ b/Documentation/kbuild/kconfig-language.rst
+@@ -265,6 +265,7 @@ applicable everywhere (see syntax).
+   - Is processed normally during configuration (values are read and used)
+   - Can be referenced in default expressions of other symbols
+   - Is not written to new .config files
++  - Dependencies are possible for submenu rendering, but otherwise ignored
+   - Cannot have any other properties (it is a pass-through option)
+ 
+   Example migration from OLD_NAME to NEW_NAME::
+diff --git a/scripts/kconfig/parser.y b/scripts/kconfig/parser.y
+index ecb18c213d83..074c7656a99d 100644
+--- a/scripts/kconfig/parser.y
++++ b/scripts/kconfig/parser.y
+@@ -504,14 +504,9 @@ static int transitional_check_sanity(const struct menu *menu)
+ 	if (!menu->sym || !(menu->sym->flags & SYMBOL_TRANS))
+ 		return 0;
+ 
+-	/* Check for depends and visible conditions. */
+-	if ((menu->dep && !expr_is_yes(menu->dep)) ||
+-	    (menu->visibility && !expr_is_yes(menu->visibility))) {
+-		fprintf(stderr, "%s:%d: error: %s",
+-			menu->filename, menu->lineno,
+-			"transitional symbols can only have help sections\n");
+-		return -1;
+-	}
++	if (menu->dep)
++		menu_warn(menu, "dependencies will not affect transitional '%s'",
++			  menu->sym->name);
+ 
+ 	/* Check for any property other than "help". */
+ 	for (prop = menu->sym->prop; prop; prop = prop->next) {
+@@ -593,17 +588,32 @@ void conf_parse(const char *name)
+ 		menu_add_prompt(P_MENU, "Main menu", NULL);
+ 	}
+ 
++	menu_for_each_entry(menu) {
++		if (transitional_check_sanity(menu))
++			yynerrs++;
++	}
++
+ 	yynerrs += menu_finalize();
+ 
++	/*
++	 * The dependencies of transitional options have been necessary for
++	 * proper submenu rendering of subsequent entries. Now clear them,
++	 * because dependencies have no effect on transitional options.
++	 */
++	menu_for_each_entry(menu) {
++		if (!menu->sym || !(menu->sym->flags & SYMBOL_TRANS))
++			continue;
++
++		menu->dep = NULL;
++		menu->sym->dir_dep.expr = NULL;
++	}
++
+ 	menu_for_each_entry(menu) {
+ 		struct menu *child;
+ 
+ 		if (menu->sym && sym_check_deps(menu->sym))
+ 			yynerrs++;
+ 
+-		if (transitional_check_sanity(menu))
+-			yynerrs++;
+-
+ 		if (menu->sym && sym_is_choice(menu->sym)) {
+ 			menu_for_each_sub_entry(child, menu)
+ 				if (child->sym && choice_check_sanity(child))
+diff --git a/scripts/kconfig/tests/auto_submenu/Kconfig b/scripts/kconfig/tests/auto_submenu/Kconfig
+index b20761edc2f4..f60af1ae18dd 100644
+--- a/scripts/kconfig/tests/auto_submenu/Kconfig
++++ b/scripts/kconfig/tests/auto_submenu/Kconfig
+@@ -18,9 +18,17 @@ config A0_0
+ 	  Submenus are created recursively.
+ 	  This should be a submenu of A0.
+ 
++if A
++
++config OLD_A
++	bool
++	transitional
++	help
++	  OLD_A should not be rendered in the submenu of A, but later entry A1
++	  should be.
++
+ config A1
+ 	bool "A1"
+-	depends on A
+ 	default y
+ 	help
+ 	  This should line up with A0.
+@@ -39,6 +47,8 @@ config A1_1
+ 
+ endchoice
+ 
++endif # A
++
+ config B
+ 	bool "B"
+ 	help
+diff --git a/scripts/kconfig/tests/err_transitional/Kconfig b/scripts/kconfig/tests/err_transitional/Kconfig
+index a75ed3b2fe5e..682828e37e0e 100644
+--- a/scripts/kconfig/tests/err_transitional/Kconfig
++++ b/scripts/kconfig/tests/err_transitional/Kconfig
+@@ -34,7 +34,7 @@ config BAD_DEPENDS
+ 	transitional
+ 	depends on OTHER_SYMBOL
+ 	help
+-	  This transitional symbol illegally has a depends.
++	  Dependencies do nothing on transitional symbols.
+ 
+ config BAD_RANGE
+ 	int
+diff --git a/scripts/kconfig/tests/err_transitional/__init__.py b/scripts/kconfig/tests/err_transitional/__init__.py
+index 7dffb5b0833f..3d7aae019870 100644
+--- a/scripts/kconfig/tests/err_transitional/__init__.py
++++ b/scripts/kconfig/tests/err_transitional/__init__.py
+@@ -2,8 +2,9 @@
+ """
+ Test that transitional symbols with invalid properties are rejected.
+ 
+-Transitional symbols can only have help sections. Any other properties
+-(default, select, depends, etc.) should cause a parser error.
++Transitional symbols should only have help sections. 'depends on' should
++cause a warning. Any other properties (default, select, etc.) should cause
++a parser error.
+ """
+ 
+ def test(conf):
+diff --git a/scripts/kconfig/tests/err_transitional/expected_stderr b/scripts/kconfig/tests/err_transitional/expected_stderr
+index ba317850c043..dac29a1b3527 100644
+--- a/scripts/kconfig/tests/err_transitional/expected_stderr
++++ b/scripts/kconfig/tests/err_transitional/expected_stderr
+@@ -1,7 +1,7 @@
+-Kconfig:46: warning: config symbol defined without type
+ Kconfig:7: error: transitional symbols can only have help sections
+ Kconfig:14: error: transitional symbols can only have help sections
+ Kconfig:21: error: transitional symbols can only have help sections
+ Kconfig:28: error: transitional symbols can only have help sections
+-Kconfig:32: error: transitional symbols can only have help sections
++Kconfig:32: warning: dependencies will not affect transitional 'BAD_DEPENDS'
+ Kconfig:42: error: transitional symbols can only have help sections
++Kconfig:46: warning: config symbol defined without type
+diff --git a/scripts/kconfig/tests/transitional/Kconfig b/scripts/kconfig/tests/transitional/Kconfig
+index faa4d396f828..ffd00d19bf6c 100644
+--- a/scripts/kconfig/tests/transitional/Kconfig
++++ b/scripts/kconfig/tests/transitional/Kconfig
+@@ -12,10 +12,6 @@ config NEW_BOOL
+ 	bool "New bool option"
+ 	default OLD_BOOL
+ 
+-config OLD_BOOL
+-	bool
+-	transitional
+-
+ config NEW_TRISTATE
+ 	tristate "New tristate option"
+ 	default OLD_TRISTATE
+@@ -130,3 +126,29 @@ config OLD_CONDITIONAL_DEFAULT
+ 
+ config REGULAR_OPTION
+ 	bool "Regular option"
++
++# Test that transitional ignores dependencies
++
++config DISABLED
++	bool
++	default n
++
++if DISABLED
++
++config OLD_BOOL
++	bool
++	transitional
++
++endif
++
++config NEW_NOT_RECURSIVE
++	bool "New option"
++	default OLD_NOT_RECURSIVE
++
++if NEW_NOT_RECURSIVE
++
++config OLD_NOT_RECURSIVE
++	bool
++	transitional
++
++endif
+diff --git a/scripts/kconfig/tests/transitional/__init__.py b/scripts/kconfig/tests/transitional/__init__.py
+index b50ba2397548..26c0ccdb24f3 100644
+--- a/scripts/kconfig/tests/transitional/__init__.py
++++ b/scripts/kconfig/tests/transitional/__init__.py
+@@ -9,11 +9,13 @@ This tests that:
+ - NEW_* options with defaults from transitional symbols are not prompted
+ - All Kconfig types work correctly: bool, tristate, string, hex, int
+ - User-set NEW values take precedence over conflicting OLD transitional values
++- Dependencies are ignored
+ """
+ 
+ def test(conf):
+     # Run olddefconfig to process the migration with the initial config
+     assert conf.olddefconfig(dot_config='initial_config') == 0
++    assert not conf.stderr
+ 
+     # Check that the configuration matches expected output
+     assert conf.config_contains('expected_config')
+diff --git a/scripts/kconfig/tests/transitional/expected_config b/scripts/kconfig/tests/transitional/expected_config
+index e01f5f070a26..a8676fbcb02b 100644
+--- a/scripts/kconfig/tests/transitional/expected_config
++++ b/scripts/kconfig/tests/transitional/expected_config
+@@ -13,3 +13,4 @@ CONFIG_NEW_INT_PRECEDENCE=100
+ # CONFIG_DEPENDENCY_TEST is not set
+ # CONFIG_NEW_CONDITIONAL_DEFAULT is not set
+ # CONFIG_REGULAR_OPTION is not set
++CONFIG_NEW_NOT_RECURSIVE=y
+diff --git a/scripts/kconfig/tests/transitional/initial_config b/scripts/kconfig/tests/transitional/initial_config
+index 68b7da672426..f9ffb6b7d543 100644
+--- a/scripts/kconfig/tests/transitional/initial_config
++++ b/scripts/kconfig/tests/transitional/initial_config
+@@ -18,3 +18,4 @@ CONFIG_OLD_INT_PRECEDENCE=200
+ # CONFIG_OLD_DISABLED_UNSAVED is not set
+ # CONFIG_DEPENDENCY_TEST is not set
+ CONFIG_OLD_CONDITIONAL_DEFAULT=y
++CONFIG_OLD_NOT_RECURSIVE=y
+
+---
+base-commit: fc3c7379797c51771f3a6f02cd4d275ea7c78bfc
+change-id: 20261218-transitional_ignore_deps-25e69ef89041
+
+Best regards,
+--  
+Julian Braha
+
