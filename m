@@ -1,56 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624329;
-	b=qOWQreISDshTqsBmGyFMte6Le9rUYzZrwDXDeqz/9u58G8Ml9De+5qLHhBAJOrideHVR
-	 AC6bSZRk3t+j85G45niL5DxP4S3ZOy1JST2z9Nd61K71IXumNJs0ilmC0sIPWWHawYiy8
-	 ZoN5VdRfoujGsS6I+mvxk/raQSMrm+TdiBGVCiuCGrxS897NXzQ5SM8d3Dtu4GgjdBz29
-	 vaep0nijgRmte6Bn38ItaHsIBJPz5j8WPWCTPkc+mPe3pH+J54225QqJy7sQuW1fXGxCd
-	 PjIF4F9btwSva2b+EY+WwR+XTFXrYOy0t/V+Aed+mNSJvYBamyW1B0k2jQRy8CwpwgQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624329;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=THONqnlXLhLzXne9HvATSZ8ALRlyfPhIPJn5b4MaR0o=;
-	b=wclnyrVqfdvcpOzpB+/1jhBqnsYgjJX8PWo1lYZeZVEDltktQboN7CtmU7Ze44SriCjR
-	 ydF3Y9qgSrrDCGSaIQAYTMgdfJ+0FMTQydRLW/1Bcxh9ZW8oMMMUfJkRPsN6R2rWfA5K3
-	 dVHIYAHsdRf3DrweCho2onLgVMa4P0bCjwN8A2LfplV+84O1LYAReukZ772HruySPumA4
-	 R1OzR7Mn86TOE7YJDmp9HdLv1gD/CK3LASUs0iz/YYqZ2Q+18/0qNya7zxoGMfKLTmFnP
-	 w/rcUT/dgLRgXukNKFkPHpma61zNXxiITCXZQKmhdXgJmDvdEsPnXhTex4IsXYssWdg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QE9NK6at;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797626384;
+	b=fdxUn40ULTeJ5yR9kF+tQidRm9Bcwqq4s5fCMi4+T2C9AlOWRKAzNUGL5SbccV6AhaV1
+	 1HomBTxCIz6/HVDiM1uK8kgajvdgFq5Upcbikr4CBqLSWjDFnFw3XkB1BsfjcThrb65Jm
+	 BGqNNAtgyvvBmtH5zIxRrTHCePL8upbVyL/WLVAJPKJai+S77ZAvWbuWENB8SKju06BbZ
+	 c7LUu4zLdL/Vq5c1Zng9OqnemXBvWfcvyJ0i6GQIhO7VCy5HNpMfO5AHzeAQtH6BnsbMK
+	 6zZrSyfaUmjRGDIjS2yZcVHeft66JHPbUShgZ/BdXcbfyigAL1TmK4y4wPDUfTFqXFw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626384;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5lxx/xAvIBasSUllAgx6Fm4KCklGcUXBzK3Zy97tGLM=;
+	b=ZtT4dx8JmwQw7wpeXCoZXjIcCzEdpCGQ1ErgUXqb0G64bGFRjY7Ymjd91hk1ZrpGcgWw
+	 vaPVgy4EuXH1i6iETptDtWXa4+MGMFxV2eaYzOqNKShLR72k7VRegdTAyBPQ+xwD6nI7A
+	 LwZmoNsKBvzqS8jME55D6pQYeSoMUOcQSTFf11vsPEDzWP6Vn4/lH1066oOXHMZ4Guqhz
+	 0EvxVd3/RpIdNGE/2MRcosBOtpE5D3LId0P9bQpoGl93svTQh1zowbCuDamDNOtw7oxkB
+	 2kBLu8KpFMbiUSLZzQYDZCGs17qW1EL7ok9CGHWum/qyDj2G/T7q+C4Hj+L5txZzwtg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sghtSGh0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.16
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011016.outbound.protection.outlook.com [52.101.57.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EAF606A32D;
-	Fri, 18 Dec 2026 20:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D92606A32D;
+	Fri, 18 Dec 2026 20:39:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6D92606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QE9NK6at
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43ED21F000D9;
-	Fri, 18 Dec 2026 20:05:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624328;
-	bh=THONqnlXLhLzXne9HvATSZ8ALRlyfPhIPJn5b4MaR0o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QE9NK6atM8PHuhj2MFd1V74FnrndVN92iOYPVTLzPHk8lZpt1M7VZ6q3CD66h5kO9
-	 +p+4tpGjatswC62P6u4q9k3THbImwyVw8Edcp/9d5opI3R0Gd/WcNbEpGw03iiISpC
-	 xPoe8TPz4kgitGZIYgLz4jV4aJ2mfd+bZF9BCF0pe656Ygo+hhnTZCj9Ko2/rQ28V8
-	 82vkaAyaHjeCaekAtDyK/MDZnE/jBO0bhmzzXySSaWyFbXIt+CFa4A74hPJXDK41Io
-	 lmOxtB9KfwtjkZH5CSLXapk7BPETOIqkmJ9I0gFW5ujixOOFK8r2bqDESV48d8W35j
-	 JjcI8S/pd4f9g==
-Date: Fri, 18 Dec 2026 21:05:22 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Willy Tarreau <w@1wt.eu>, Security Officers <security@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] docs: security-bugs: ask for a fix up front for
- AI-found bugs
-Message-ID: <ayWQ7XCQel9z5NpH@devuan>
-References: <20261217135322.3660927-1-kees@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sghtSGh0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OatOM4NFHqdZbVYgxvBv0gB0CST7/GT6N32ui1E0OW4G2mh7oPlrb/M91j22CyDEJaWtxhrFxzl6pbqTAd50Sd1z/ldNoDd/uhcAyTxpoNZ4KJ4diIZcx8ap1VXBXmcc8idKwXnruPG/UhBfmyqfd9vhNxJwI7k64TjZ3/cgSVZupn2ZMgeM2XAaymfeTNNRk88xV5KcYaoy5oLnCkn1ERP3VCx0Mj7byx97Nn2jyYb9HbJl0KH35KZbJvmMFSF2X1Vfy9iy5cUxodh5q7SvLQ99ldbpL/mgYS37HDFbZcro2kS1TOOGt8FoQDTWE+WYoeVZh/o750VL2R/I4tZhOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5lxx/xAvIBasSUllAgx6Fm4KCklGcUXBzK3Zy97tGLM=;
+ b=yZ91CkoDlaw+gaX+wAlStvZnxLYAOSnVC8fJ7pHzxAAsPLAKECLtbF8otcrCcHnOxAcfVBjf7gJ6YYGkNYLeT1vI1V+TklFMF1pbTLAmh7ifXV5nYQXQqONIA8zPJ2AGO88RZB1bUEjJNNi5hgeEHVUzbXOJuyQR2pnmgWC49w+N8JA70HZ5KK4vzUCZ3pU6sH4ZrX10JR5BPT0up5mKI/KVNf8tkssCjlEjDDV0FdqoZPFXt3oUEV1AO4M4XGBWZ0XZZ8KERV3XdmrKp64eEHb541BCDj8+u0LqDEtXaKLO9W5Q0G4jJQSLhX1BV8IsGjEdISD4gZZLnSrEFi2fVg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5lxx/xAvIBasSUllAgx6Fm4KCklGcUXBzK3Zy97tGLM=;
+ b=sghtSGh0GeR70vU70wwG2p0OekdIrHg37gTNNLqQw8cmSbFMC9MUzAVdiNdKrtBzwZeM9fGAsHgJ5dT0Vx1mTLNwV8D3YXHEFVwxQwvQ64WorGI2XLpEydbBNYu6cxPUFR19sxs0wAm9e4JEd4azVwPSLUS/w8efJYzpp1kAZ+4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by DS0PR12MB8317.namprd12.prod.outlook.com (2603:10b6:8:f4::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 20:39:38 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 20:39:36 +0000
+Message-ID: <36d70ccd-3470-4882-801c-900ac84aba82@amd.com>
+Date: Fri, 18 Dec 2026 14:39:32 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 15/20] fs/resctrl: Deactivate kernel mode when the
+ backing group is removed
+To: Babu Moger <babu.moger@amd.com>, tony.luck@intel.com,
+ reinette.chatre@intel.com, ben.horgan@arm.com, bp@alien8.de
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ x86@kernel.org, Dave.Martin@arm.com, james.morse@arm.com,
+ fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ kmehltretter@gmail.com, arnd@arndb.de, rppt@kernel.org,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ luiz.capitulino@linux.dev, seanjc@google.com, binbin.wu@linux.intel.com,
+ ewanhai-oc@zhaoxin.com, nikunj@amd.com,
+ ricardo.neri-calderon@linux.intel.com, ashish.kalra@amd.com,
+ peterz@infradead.org, thomas.lendacky@amd.com, superm1@kernel.org,
+ kim.phillips@amd.com, prsampat@amd.com, prathyushi.nangia@amd.com,
+ darwi@linutronix.de, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ eranian@google.com, peternewman@google.com
+References: <cover.1797449633.git.babu.moger@amd.com>
+ <41edbf46ea82ef510420d7e9395fddcb80afe2d3.1797449633.git.babu.moger@amd.com>
+Content-Language: en-US
+From: "Moger, Babu" <bmoger@amd.com>
+In-Reply-To: <41edbf46ea82ef510420d7e9395fddcb80afe2d3.1797449633.git.babu.moger@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: DS7P221CA0037.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:25e::6)
+ To BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -60,249 +110,352 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="tqmjqyktdvgzohr6"
-Content-Disposition: inline
-In-Reply-To: <20261217135322.3660927-1-kees@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|DS0PR12MB8317:EE_
+X-MS-Office365-Filtering-Correlation-Id: 37e11b76-04cb-406b-ca5a-08df5d47078a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|22082099003|18002099003|10067099003|260925021911599003|260925022911599003|260925021311599003|261009223027099003|261102123227099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261028144727099003|261026140227099003|261022075727099003|6133799003|11063799006|4143699003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	UfcfhYdOwqVAPTKTh/FoqJuJ1G+LoO2vIZipybAF5BYpHCTsz9rPr9GZxmyCZThUJVTcP7vPmh13IT07/O9lzZIAvhxCa4bigYyajsvd9YE1foi5SHOEiJaPJZbvOuCRgAFhlZnucGsqozH8gVeNffOWpQisoBQzxrfsLG6M22vahRHfTaGTuahIhHhESPflytxKstuTusyHdfC1DzkjgXotDEGq7dFna9mhqCsgA+9XNYtnUDRd29rEvLculBKjVDgxeORyzfDo+NZ0KCBLLM4gCLepJ6HZax/56WK0hGKUmiZeixPFqRWAxKignch6bJx02Gb8ioXnQMO2vBzXgLdE6luj7cr2RzdQaIcchGNsIsEPqoXr8baycPR+cP5rxMN6vyhu6jFLjOgt1DCKTB/Klqo5vYt9cHEMDaIly2CCw/5NbQeGnf9rE9GNOb9Z6smCsRkA78bWg8HvaE79TONDr4brgNA0YihNEMBaeBQMf+UpJmAFujxE5BziQIgsCirJUr5NPaAOrSLEnh5bIZ+DfRza2fR/OStKFwzGD0BQukcjXawYBnwfrz9nFFJfmZ9DtXTbNRfP23VlYWs+E78WbVD6Vw281aj+/q2OEhk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(22082099003)(18002099003)(10067099003)(260925021911599003)(260925022911599003)(260925021311599003)(261009223027099003)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022075727099003)(6133799003)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?QlFjY0Z1Uy9MMlZQRmV3enBrclA1TkdMd2ZpNU1XZkVhN1RXeXhWYmJ5OGtx?=
+ =?utf-8?B?MnRLWkdMcmxTb1pKdkNvdkFnZkZTQmRybTNrUEswemRGM0N6dEt5ZVUvZVN3?=
+ =?utf-8?B?QzVkSDVaeWVtV2hWT2RqM3N3aGprMHJmUFR1VHUwUUNCK2thbFZPSEk3ZVV6?=
+ =?utf-8?B?aTJ4SGJ4WTE4Z1BSSmpEVThEckZCNDJER3BsR1dzZEMvem91VVlMc2twd0d6?=
+ =?utf-8?B?RkYzMi9VdkdKNDd3Uml3bHEwY1F0aUJSekErazIvdjM4Yll5dXdHS0dqMXBT?=
+ =?utf-8?B?dTJKNE5nZlI5akFZY1NvOTJXSlptTStFVEM1MlBGRU5RQnpBekJCTHgrYlVR?=
+ =?utf-8?B?eHkrWkE3ZDJKT0wxWTJFVmo4aHloRW9lblZwV3JLV0toV0cxOGxuSlJRVFlG?=
+ =?utf-8?B?RElmT3Zad3hLQ1pYZHZOYkVXczh6OUFDYldwdk0rY3NmVld4cmd0aXlRTkhm?=
+ =?utf-8?B?cmNVMjJzb3paZDFsQzFmaG9ySE5Ydnh5MHgzZW5YTUVZRWFlc2pHMk5rbHdq?=
+ =?utf-8?B?ejFQck1vMEtibU9ibldBdXpVSC9nTlNJRXZGNEVNTGlLT09acm1vM091aHNa?=
+ =?utf-8?B?NjVQM1RleGpMT0QwNkl1bWUxWjNvQldHTGpOQUd1MENNamtSVnVZbmlJNUJ2?=
+ =?utf-8?B?ejRGZElYa0hiOFB0T0NVRDR2RFhmWnRvclJHM0lxWlZxZE9WODNNeWNrbXA2?=
+ =?utf-8?B?N1JRV3RCM0VRcWlUa1YveVhDT2RQczJIeUFrVERLTkt2cWdvYUpzWGNmeEpz?=
+ =?utf-8?B?M0V6OXdnMWh4M3FNcVkvV1NDd3VOODZyTDIzYk5wNjBpWDFYZ2hBUUg5Mnkr?=
+ =?utf-8?B?ZjhrMmxwQ21rSkI2K2gxQ09kQWR0aU54U2g5Q1QrQmNZbTFuOHdURlAxcFFO?=
+ =?utf-8?B?bTdoSFFoYjNPelJsbFNTRHhRNlFQWEMzNUViNzg2K3lIMExQTkVyTjdGYXJx?=
+ =?utf-8?B?M25EdXpNYlZGVWpWZU1hUmFteUQzYWR0ZTBGeVBxajFiTjlHREptSFgxNm14?=
+ =?utf-8?B?SDNHNUdvQ0JWbDFMTWhLQkZLa3ZzdjZGbTkyQzRnMW1Kc2pIakwrQms0cFR0?=
+ =?utf-8?B?MGFJdjF6emxxc0pVQmtBa245dVN0bi95MDRUL2VXZ0NuREFzVlVIZ2prRktr?=
+ =?utf-8?B?ZWtMdjVhODZDNitCN2lWdXpBTmVwSTZaczF2RkNObk43QjJPQzdtcmQwVTJX?=
+ =?utf-8?B?T085RFFVbVZ0Q0s5ZVNrdWRYd3ZScDZaZGsweHNQSW90L2hKdUFRTFUrd01n?=
+ =?utf-8?B?VUlGM09QbGJaYnpYNktuN0Y0SGdRL2haa0hZZUNUZ1VhcUJCVmlLREdTQW5W?=
+ =?utf-8?B?WVByWUF0Y0U2eEEwY3FkY251aXRMbTBvYmgxcGtkYjVMbkpTZ1BtVzVCZXVq?=
+ =?utf-8?B?MDdMWkNSZWtWRnltVDIzWnhSUk9MZUJJaWZFL1p6eHpmaUV6S0krVkszY2Uy?=
+ =?utf-8?B?M1lkRXFoZFJUQjZNalIrSTdITUYvSkZyRDBaTVJkV3RJZTBIanNqbytvbzBp?=
+ =?utf-8?B?SFRuOXBGZmd0V0lDTXdXTUdSUDZCVVdDREREVkowZ3RaSjBLRGIyTUZmU1pP?=
+ =?utf-8?B?Rm9XVHlGQmNiSWtkY1V0ZnRMQ3NsOUMwTVBNRk1qMmZKT1RKWmpucktEU2Fh?=
+ =?utf-8?B?Q3dDdElOVGpuSWduODFqNmY1eDFySjFncFdOMUdydXl6U1U2eHl3WGVEd0pl?=
+ =?utf-8?B?UHhlcFRsaDZjWGFkYld4Q1l5eExSbmFta0FuSTRrZTZOaUxWdityMDlBQ2ZH?=
+ =?utf-8?B?TmhOdmx1ZkptbVVMM3pZQ2NMd25YVFdHcHk4Q3lxeXBtT1BIaGFSWUZFSkcv?=
+ =?utf-8?B?YXRvSUJsMlVVS2lSQ2V4ekczdEN5eFQxa21xT2NCd2lpb1l4cy9ZN29iOFUr?=
+ =?utf-8?B?UXcrV3g0V0NTcjEvdWdTb1hRMGUwVzJiclNONWw3UXBQS2dUV1ZSYTdZOWkw?=
+ =?utf-8?B?RUx4TFpWV2dUZnB4bUhMaXVmcWVkamtlOHlIMW5HdjliaWJkTzZzOFlBeHFk?=
+ =?utf-8?B?NEhFaXhVVzYveU5sK3JOaHhDNHRFM3g2Q0d0dS9oYU51ODBxellKU1NKT1pn?=
+ =?utf-8?B?aWRLZ3ZpMmx2SXdsY0gvN3JsajFwc0lCVC91N3Y2dkdZaWUwa3BNdGpIOWNR?=
+ =?utf-8?B?SW5aM3hvdEdFem15OTRTR0pGMWpsdzFoWnQ5MmoyNDJxSFNOeEVzZS9VcjNm?=
+ =?utf-8?B?dnExQjFxYUIzNmttMlRybFFzZVFSREoybHNodzBveHQxMWFZV3NZa3V2K0J5?=
+ =?utf-8?B?cGYzdlRUblhmMW5BOGFCR3k1ZHpWS2lTLzFBU0ZKOURraDM1K0llNTI3aGJw?=
+ =?utf-8?Q?h+chPK2KDAztsfwyKy?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 37e11b76-04cb-406b-ca5a-08df5d47078a
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 20:39:36.3280
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7q3jopP8Gam6H/ao1XZf2uwbd1sb8JCCluntyjKoIMM1wVwU3mfMimC7jVzYR1N2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8317
 
 
---tqmjqyktdvgzohr6
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Willy Tarreau <w@1wt.eu>, Security Officers <security@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] docs: security-bugs: ask for a fix up front for
- AI-found bugs
-Message-ID: <ayWQ7XCQel9z5NpH@devuan>
-References: <20261217135322.3660927-1-kees@kernel.org>
-MIME-Version: 1.0
-In-Reply-To: <20261217135322.3660927-1-kees@kernel.org>
 
-Hi Kees, Jon,
-
-> Date: 2026-12-18 09:33:07-0800
-> From: Kees Cook <kees@kernel.org>
->
-[...]
-> I found the line-wrapping hard to read the diff, so here's a trimmed
-> version of "git diff --word-diff":
-
-You may want to try semantic newlines.  They are great at improving
-diffs in documentation.  Jon, have you ever considered using them?  We
-use them in the man-pages, and they're just great.  It makes the source
-code a bit funny to read at first, but when after some time, it reads
-just fine (IMO).
-
-	$ MANWIDTH=3D64 man man-pages | awk '/Use semantic newlines/,/^$/'
-	   Use semantic newlines
-	     In  the  source  of a manual page, new sentences should be
-	     started on new lines, long sentences should be split  into
-	     lines at clause breaks (commas, semicolons, colons, and so
-	     on),  and  long  clauses  should be split at phrase bound=E2=80=90
-	     aries.  This convention, sometimes known as "semantic new=E2=80=90
-	     lines", makes it easier to  see  the  effect  of  patches,
-	     which  often operate at the level of individual sentences,
-	     clauses, or phrases.
-
-
-Have a lovely night!
-Alex
-
->   If you [-resorted to-]{+used+} AI assistance to identify a bug, you
->   must treat it as public{+, and send a tested fix for it+}. While you
->   may have valid reasons to believe it is not{+ public+}, [...]
->   needless embargo. {+A tool able to find a bug is almost always able
->   to fix it (see "Send a Fix" below), and the fix is posted publicly
->   like any other fix (see "Sending a fix").+} This applies [...]
->=20
->   If you {+did not use AI to find the issue and+} are unsure whether
->   [-an issue-]{+it+} qualifies, err on the side of reporting privately:
->   [...] Reporting ordinary {+or AI-discovered+} bugs to the security
->   list, however, [...]
->=20
->   Responsible use of AI to find {+and fix+} bugs
->=20
->   [-Propose-]{+Send+} a Fix: [...] [-Please ask-]{+Ask+} your tool to
->   [-propose-]{+write+} a fix and test it before reporting the
->   problem{+: a fix is required, as the procedure in
->   Documentation/process/coding-assistants.rst describes+}. [...] the
->   issue is likely not a security bug{+, but still worth fixing+}.
->   [-In any case, if a fix is proposed, it-]{+The fix+} must adhere to
->   [...]
->=20
-> Built with "make SPHINXDIRS=3Dprocess htmldocs" (Sphinx 9.1.0); the
-> changed text adds no warnings.
->=20
-> Reviewed-by: Willy Tarreau <w@1wt.eu>
-> Signed-off-by: Kees Cook <kees@kernel.org>
+On 12/16/2026 1:33 PM, Babu Moger wrote:
+> The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode runs kernel work with the
+> CLOSID and/or RMID of its backing resource group, and can thus only be
+> active while that group exists. The user can remove the backing group, and
+> unmounting resctrl tears down all resource groups. The mode must be
+> deactivated when its backing group is removed, which makes
+> RESCTRL_INHERIT_USER the active kernel mode.
+> 
+> Deactivate the RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode when its backing
+> group is removed or resctrl is unmounted, and restore the defaults of its
+> parameters. Reset the kernel mode on all online CPUs, including those on
+> which the mode was disabled, so that no CPU keeps the CLOSID or RMID of the
+> removed group.
+> 
+> Do not assign the default resource group to the mode instead. A task must
+> belong to a resource group and is thus moved to the default group when its
+> group is removed, but kernel work does not need a resource group:
+> RESCTRL_INHERIT_USER is how kernel work runs without one, and is how the
+> system behaves before any kernel mode is activated. Assigning the default
+> group would make kernel work use allocations and monitoring that the user
+> never selected for it.
+> 
+> Signed-off-by: Babu Moger <babu.moger@amd.com>
 > ---
-> v2:
-> - Only ask those who didn't use AI to report privately when unsure (James
->   Bottomley)
-> v1: https://lore.kernel.org/all/20261217050604.i.756-kees@kernel.org/
->=20
->  Documentation/process/security-bugs.rst | 59 +++++++++++++------------
->  1 file changed, 31 insertions(+), 28 deletions(-)
->=20
-> diff --git a/Documentation/process/security-bugs.rst b/Documentation/proc=
-ess/security-bugs.rst
-> index b37d9ed94f6e7..af1951379b2e5 100644
-> --- a/Documentation/process/security-bugs.rst
-> +++ b/Documentation/process/security-bugs.rst
-> @@ -39,25 +39,27 @@ can be easily exploited, representing an imminent thr=
-eat to many users.  Before
->  reporting, consider whether the issue actually crosses a trust boundary =
-on such
->  a system.
-> =20
-> -**If you resorted to AI assistance to identify a bug, you must treat it =
-as
-> -public**. While you may have valid reasons to believe it is not, the sec=
-urity
-> -team's experience shows that bugs discovered this way systematically sur=
-face
-> -simultaneously across multiple researchers, often on the same day. Other=
-s are
-> -then likely to be already working on exploiting the same bug, so keeping=
- it
-> -private would protect nobody, while handling it publicly lets everyone f=
-ix it
-> -quickly without wasting time in a needless embargo. This applies even wh=
-en the
-> -bug falls within the threat model: only the fix and its description are =
-made
-> -public, and reporters following this procedure will never be blamed for =
-it. In
-> -any case, do not publicly share a reproducer, as this could cause uninte=
-nded
-> -harm; just mention that one is available and maintainers might ask for it
-> -privately if they need it, or better, send it upfront in a separate mess=
-age to
-> -maintainers only.
-> -
-> -If you are unsure whether an issue qualifies, err on the side of reporti=
-ng
-> -privately: the security team would rather triage a borderline report tha=
-n miss
-> -a real vulnerability.  Reporting ordinary bugs to the security list, how=
-ever,
-> -does not make them move faster and consumes triage capacity that other r=
-eports
-> -need.
-> +**If you used AI assistance to identify a bug, you must treat it as publ=
-ic,
-> +and send a tested fix for it**. While you may have valid reasons to beli=
-eve it
-> +is not public, the security team's experience shows that bugs discovered=
- this
-> +way systematically surface simultaneously across multiple researchers, o=
-ften
-> +on the same day. Others are then likely to be already working on exploit=
-ing
-> +the same bug, so keeping it private would protect nobody, while handling=
- it
-> +publicly lets everyone fix it quickly without wasting time in a needless
-> +embargo. A tool able to find a bug is almost always able to fix it (see =
-"Send
-> +a Fix" below), and the fix is posted publicly like any other fix (see "S=
-ending
-> +a fix"). This applies even when the bug falls within the threat model: o=
-nly
-> +the fix and its description are made public, and reporters following this
-> +procedure will never be blamed for it. In any case, do not publicly shar=
-e a
-> +reproducer, as this could cause unintended harm; just mention that one is
-> +available and maintainers might ask for it privately if they need it, or
-> +better, send it upfront in a separate message to maintainers only.
+> v8: Changelog Updated (Reinette).
+>      Deactivate the mode through rdtgroup_backs_kmode_global() and reset
+>      all online CPUs with resctrl_reset_kmode_global(). Clear
+>      resctrl_kmode.cpu_mask and restore the default inherit_user state,
+>      including the default backing group and KMODE_ASSIGN for ctrl and mon.
+>      Document the removal behavior in resctrl.rst.
+> 
+> v7: Removed rdtgroup_kmode_global_detach() and merged everything to
+>      rdtgroup_kmode_global_deactivate().
+>      Removed detach from rdtgroup_rmdir_ctrl().
+>      Updated the changelog and code comments.
+> 
+> v6: Rewrite changelog (not a bugfix).
+>      Shorten the code comments.
+> 
+> v5: Took care of couple of Sashiko comments on previous patch.
+>      https://sashiko.dev/#/patchset/cover.1783461016.git.babu.moger@amd.com?part=10
+>      Re-wrote the changelog.
+>      Renamed rdtgroup_config_kmode_reset() to rdtgroup_kmode_deactivate().
+> 
+> v4: Re-wrote the changelog.
+>      Added the call free_all_child_rdtgrp() and rmdir_all_sub()
+>      Simplified the code comments.
+> 
+> v3: New patch to handle the kernel_mode clean up.
+> ---
+>   Documentation/filesystems/resctrl.rst |  3 +++
+>   fs/resctrl/rdtgroup.c                 | 31 +++++++++++++++++++++++++++
+>   2 files changed, 34 insertions(+)
+> 
+> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
+> index 4f2529e89a01..a3bd42c84111 100644
+> --- a/Documentation/filesystems/resctrl.rst
+> +++ b/Documentation/filesystems/resctrl.rst
+> @@ -592,6 +592,9 @@ The top level of the "info" directory contains the following file(s):
+>   			When "mon=inherit", or monitoring is unsupported, a CTRL_MON group
+>   			is shown as "<CTRL_MON>/".
+>   
+> +			Removing the backing group deactivates the "global_enable_per_cpu"
+> +			kernel mode and restores the active mode to "inherit_user".
 > +
-> +If you did not use AI to find the issue and are unsure whether it qualif=
-ies,
-> +err on the side of reporting privately: the security team would rather t=
-riage a
-> +borderline report than miss a real vulnerability.  Reporting ordinary or
-> +AI-discovered bugs to the security list, however, does not make them move
-> +faster and consumes triage capacity that other reports need.
-> =20
->  Preparing your report
->  ---------------------
-> @@ -122,8 +124,8 @@ In addition, the following information are highly des=
-irable:
->      the issue appear. It is useful to share them, as they can be helpful=
- to
->      keep end users protected during the time it takes them to apply the =
-fix.
-> =20
-> -Responsible use of AI to find bugs
-> -----------------------------------
-> +Responsible use of AI to find and fix bugs
-> +------------------------------------------
-> =20
->  A significant fraction of bug reports submitted to the security team are
->  actually the result of code reviews assisted by AI tools. While this can=
- be an
-> @@ -161,13 +163,14 @@ handle:
->      report will be posted to a public list, the reproducer must only be
->      shared privately with the maintainers.
-> =20
-> -  * **Propose a Fix**: Many AI tools are actually better at writing code=
- than
-> -    evaluating it. Please ask your tool to propose a fix and **test it**=
- before
-> -    reporting the problem. If the fix cannot be tested because it relies=
- on
-> -    rare hardware or almost extinct network protocols, the issue is like=
-ly not
-> -    a security bug. In any case, if a fix is proposed, it must adhere to
-> -    Documentation/process/submitting-patches.rst and include a 'Fixes:' =
-tag
-> -    designating the commit that introduced the bug.
-> +  * **Send a Fix**: Many AI tools are actually better at writing code th=
-an
-> +    evaluating it. Ask your tool to write a fix and **test it** before
-> +    reporting the problem: a fix is required, as the procedure in
-> +    Documentation/process/coding-assistants.rst describes. If the fix ca=
-nnot be
-> +    tested because it relies on rare hardware or almost extinct network
-> +    protocols, the issue is likely not a security bug, but still worth f=
-ixing.
-> +    The fix must adhere to Documentation/process/submitting-patches.rst =
-and
-> +    include a 'Fixes:' tag designating the commit that introduced the bu=
-g.
-> =20
->  Failure to consider these points exposes your report to the risk of being
->  ignored.
->=20
-> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
->=20
+>   		When the mode is not active, the output lists the supported parameters
+>   		and their default values, which are used if the mode is activated
+>   		without new values.
+> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+> index 9f8e6bcbbcd6..c6af9c3c9bc5 100644
+> --- a/fs/resctrl/rdtgroup.c
+> +++ b/fs/resctrl/rdtgroup.c
+> @@ -1208,6 +1208,30 @@ static void resctrl_kmode_global_offline_cpu(unsigned int cpu)
+>   	resctrl_reset_kmode_global(cpumask_of(cpu));
+>   }
+>   
+> +/*
+> + * rdtgroup_kmode_global_deactivate() - Deactivate global kernel mode
+> + * @rdtgrp: Resctrl group backing the active kernel mode.
+> + *
+> + * If @rdtgrp backs the active RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode,
+> + * reset the default configuration on all online CPUs, clear the CPUs on
+> + * which the mode is enabled, and make RESCTRL_INHERIT_USER the active mode
+> + * with the default group as its backing group. Kernel work then uses the
+> + * allocation and monitoring of the user task again.
+> + */
+> +static void rdtgroup_kmode_global_deactivate(struct rdtgroup *rdtgrp)
+> +{
+> +	if (!rdtgroup_backs_kmode_global(rdtgrp))
+> +		return;
+> +
+> +	resctrl_reset_kmode_global(cpu_online_mask);
+> +	cpumask_clear(&resctrl_kmode.cpu_mask);
+> +
+> +	resctrl_kmode.active = RESCTRL_INHERIT_USER;
+> +	resctrl_kmode.rdtgrp = &rdtgroup_default;
+> +	resctrl_kmode.ctrl = KMODE_ASSIGN;
+> +	resctrl_kmode.mon = KMODE_ASSIGN;
+> +}
+> +
+>   void *rdt_kn_parent_priv(struct kernfs_node *kn)
+>   {
+>   	/*
+> @@ -3244,6 +3268,7 @@ static void free_all_child_rdtgrp(struct rdtgroup *rdtgrp)
+>   
+>   	head = &rdtgrp->mon.crdtgrp_list;
+>   	list_for_each_entry_safe(sentry, stmp, head, mon.crdtgrp_list) {
+> +		rdtgroup_kmode_global_deactivate(sentry);
+>   		rdtgroup_unassign_cntrs(sentry);
+>   		free_rmid(sentry->closid, sentry->mon.rmid);
+>   		list_del(&sentry->mon.crdtgrp_list);
+> @@ -3281,6 +3306,7 @@ static void rmdir_all_sub(void)
+>   		cpumask_or(&rdtgroup_default.cpu_mask,
+>   			   &rdtgroup_default.cpu_mask, &rdtgrp->cpu_mask);
+>   
+> +		rdtgroup_kmode_global_deactivate(rdtgrp);
+>   		rdtgroup_unassign_cntrs(rdtgrp);
+>   
+>   		if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP ||
+> @@ -3376,6 +3402,7 @@ static void resctrl_fs_teardown(void)
+>   		return;
+>   
+>   	rmdir_all_sub();
+> +	rdtgroup_kmode_global_deactivate(&rdtgroup_default);
+>   	rdtgroup_unassign_cntrs(&rdtgroup_default);
+>   	mon_put_kn_priv();
+>   	rdt_pseudo_lock_release();
+> @@ -4411,6 +4438,8 @@ static int rdtgroup_rmdir_mon(struct rdtgroup *rdtgrp, cpumask_var_t tmpmask)
+>   	u32 closid, rmid;
+>   	int cpu;
+>   
+> +	rdtgroup_kmode_global_deactivate(rdtgrp);
+> +
+>   	/* Give any tasks back to the parent group */
+>   	rdt_move_group_tasks(rdtgrp, prdtgrp, tmpmask);
+>   
+> @@ -4461,6 +4490,8 @@ static int rdtgroup_rmdir_ctrl(struct rdtgroup *rdtgrp, cpumask_var_t tmpmask)
+>   	u32 closid, rmid;
+>   	int cpu;
+>   
+> +	rdtgroup_kmode_global_deactivate(rdtgrp);
+> +
+>   	/* Give any tasks back to the default group */
+>   	rdt_move_group_tasks(rdtgrp, &rdtgroup_default, tmpmask);
+>   
 
---=20
-<https://www.alejandro-colomar.es>
+Sashiko reported:
+https://sashiko.dev/#/patchset/cover.1797449633.git.babu.moger%40amd.com?part=15
 
---tqmjqyktdvgzohr6
-Content-Type: application/pgp-signature; name="signature.asc"
+commit ff81feffebecc344a742e92ce74554b451c3e5bd
+Author: Babu Moger <babu.moger@amd.com>
 
------BEGIN PGP SIGNATURE-----
+fs/resctrl: Deactivate kernel mode when the backing group is removed
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmslkfwACgkQ64mZXMKQ
-wqms4A/+NHhUVlUEGlgQ6j7j2m6UH1Od8zPbyp2nnnlRaop/LS8MWPRUd9TBLKTR
-S/kbuKMq8KZJH5B2ptV7LK1FDi4ha5zhHeFD9R1WeEllmv/smUEX9rK7yXhBKS8N
-hihnvQoS/uFH2gDN9xj3U5y3vjuNzFJon8lhbSARJIUMGktlpcIuPGdEBLVky8l/
-Mb1hFbEQqHXf1grLQH3MfgMKdBIXlBUZhRvk87iBdZM1SNu9x8+qLIa6uQ7SMSnX
-MiMxkjeq3RilGcb5WimQ+XNkoKrCiLwTWgHMGb1TCPiVepAwr9N1vv9d27/ZDthZ
-ISyxZXuwoYAE+u/xp3tia27nwl6HtkTtRDrFrBZV5ZOTtp/lxb0y+94Ev0GCf8m0
-phs2w057d1fjBh8/yu47vwlQS81KwOodFYg8vodmcaPhHzI7cuk4c3NwhefGr3gT
-6bT9te6PqOCdARgKVbrfp4rFWlJpc/DxE7zcuzQJq6QBiJngnrTucMmW7RVfxHcY
-9W6zrwGWycwup/g3TC8UcqT+lP3ckf3S8SbpK8m173pNNu7JU/vbu9WgU+gPIzfu
-qxDQY23vD2lsEzxi/hAX2SmJf2BjyYsvHXQybmAFVk2larHYtdNwMpCWpmui+WoM
-k4bJIlu1mvSJUClbgmlEtp5XnAbiGTt58TEiyPDrIobOMv87+Rc=
-=4lJH
------END PGP SIGNATURE-----
+This commit adds rdtgroup_kmode_global_deactivate() to deactivate the
+RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode and restore the default
+RESCTRL_INHERIT_USER state when the backing resource group is removed or
+resctrl is unmounted.
 
---tqmjqyktdvgzohr6--
+ > diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+ > index 9f8e6bcbbcd61..c6af9c3c9bc5a 100644
+ > --- a/fs/resctrl/rdtgroup.c
+ > +++ b/fs/resctrl/rdtgroup.c
+ > @@ -1208,6 +1208,30 @@ static void 
+resctrl_kmode_global_offline_cpu(unsigned int cpu)
+ >  	resctrl_reset_kmode_global(cpumask_of(cpu));
+ >  }
+ >
+ > +/*
+ > + * rdtgroup_kmode_global_deactivate() - Deactivate global kernel mode
+ > + * @rdtgrp: Resctrl group backing the active kernel mode.
+ > + *
+ > + * If @rdtgrp backs the active RESCTRL_GLOBAL_ENABLE_PER_CPU kernel 
+mode,
+ > + * reset the default configuration on all online CPUs, clear the CPUs on
+ > + * which the mode is enabled, and make RESCTRL_INHERIT_USER the 
+active mode
+ > + * with the default group as its backing group. Kernel work then 
+uses the
+ > + * allocation and monitoring of the user task again.
+ > + */
+ > +static void rdtgroup_kmode_global_deactivate(struct rdtgroup *rdtgrp)
+ > +{
+ > +	if (!rdtgroup_backs_kmode_global(rdtgrp))
+ > +		return;
+ > +
+ > +	resctrl_reset_kmode_global(cpu_online_mask);
+ > +	cpumask_clear(&resctrl_kmode.cpu_mask);
+
+Should rdtgroup_kmode_global_deactivate() disable the active 
+configuration on resctrl_kmode.cpu_mask before calling 
+resctrl_reset_kmode_global()?
+
+The resctrl_arch_configure_kmode_global() contract in
+include/linux/resctrl.h requires disabling a configuration on every 
+enabled CPU with the same closid, rmid, and assign flags before ending it.
+
+Calling resctrl_reset_kmode_global(cpu_online_mask) directly clears
+MSR_AMD64_PQR_PLZA_ASSOC via IPIs, so CPUs handling the IPI early zero 
+their CLOSID/RMID/assign bits while siblings in the same QoS domain 
+still have plza_en set, breaking the AMD PLZA identical-fields requirement.
+
+Disabling the active configuration on resctrl_kmode.cpu_mask first (when
+non-empty) before calling resctrl_reset_kmode_global(cpu_online_mask) 
+would satisfy the two-step deactivation contract.
+=======================================================================
+
+Yes. It makes sense to disable the kernel mode first and them reset the 
+configureation that way all the CPUs in the same state(except plza_en).
+
+Something like this:
+
+static void rdtgroup_kmode_global_deactivate(struct rdtgroup *rdtgrp)
+{
+	if (!rdtgroup_backs_kmode_global(rdtgrp))
+		return;
+
+	if (!cpumask_empty(&resctrl_kmode.cpu_mask))
+		resctrl_configure_kmode_global(&resctrl_kmode.cpu_mask, rdtgrp, false);
+
+	resctrl_reset_kmode_global(cpu_online_mask);
+	cpumask_clear(&resctrl_kmode.cpu_mask);
+...
+
+}
+
+====================================================================
+
+[ ... ]
+
+ > @@ -4461,6 +4490,8 @@ static int rdtgroup_rmdir_ctrl(struct rdtgroup 
+*rdtgrp, cpumask_var_t tmpmask)
+ >  	u32 closid, rmid;
+ >  	int cpu;
+ >
+ > +	rdtgroup_kmode_global_deactivate(rdtgrp);
+ > +
+ >  	/* Give any tasks back to the default group */
+ >  	rdt_move_group_tasks(rdtgrp, &rdtgroup_default, tmpmask);
+
+As reported by Moger, Babu on v4 [1], can removing a pseudo-lock 
+CTRL_MON group bypass rdtgroup_kmode_global_deactivate() and leave
+resctrl_kmode.rdtgrp dangling?
+
+In rdtgroup_rmdir(), a CTRL_MON group in RDT_MODE_PSEUDO_LOCKSETUP or
+RDT_MODE_PSEUDO_LOCKED goes straight to rdtgroup_ctrl_remove(), skipping
+rdtgroup_rmdir_ctrl().
+
+If a pseudo-lock group is activated as the backing group with ctrl=inherit
+and mon=assign, rmdir frees rdtgrp in rdtgroup_kn_put() while
+resctrl_kmode.rdtgrp still points to it.  A subsequent read of
+info/kernel_mode then hits a use-after-free.
+
+Calling rdtgroup_kmode_global_deactivate(rdtgrp) in rdtgroup_ctrl_remove()
+would match rmdir_all_sub() and avoid the dangling pointer.
+
+[1] https://lore.kernel.org/r/d5b873cc-4313-4d35-912f-dcaa64d5b641@amd.com
+
+===================================================================
+
+My bad, I missed this.
+
+The pseudo-locked group releases CLOSID and RMID and cannot back kernel 
+mode group.
+
+Rejecting the RDT_MODE_PSEUDO_LOCKSETUP and RDT_MODE_PSEUDO_LOCKED group 
+unconditionally (before the ctrl_inherit check), should resolve this issue.
+
+
+Something like this in patch 16:
+
+static int resctrl_kmode_global_validate(struct rdtgroup *rdtgrp,
+					 enum kmode_state *ctrl,
+					 enum kmode_state *mon)
+{
+if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP ||
+     rdtgrp->mode == RDT_MODE_PSEUDO_LOCKED) {
+     rdt_last_cmd_puts("Pseudo-locked group cannot back kernel mode\n");
+		return -EINVAL;
+}
+
+Thanks
+Babu
