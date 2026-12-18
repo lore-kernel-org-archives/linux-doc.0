@@ -1,105 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797556552;
-	b=hiN7kuIBVcgy+JNOBTAIDl5OCB2qsf/cKvfTg/8ELfNhJK0zeC+1ol1/W7uT6dEyvQnS
-	 XboF0F6o0VB+XB0f7glzEik8EnSFMyCsdbGsdCwgMndtbEa3xIMvWIjfHdZs+99M060cV
-	 YmrxaiAsh67DSuplnWowXeRLXc5JRmMdFhT2onIJvMbajpoAKOJk3Jwj8f9KslOot1bdd
-	 F6qiXAniRqd8F8U2DnlNgvvPGJQ8YYEY2bXANWkmwpoBxajjptB8gv6o4QSZZrWRsGWd1
-	 ie5b+Sf+wIGAe27rAbc9ftAkjBhbCUb7fIbrIo6u4heVW/PZyNkah6IDgaHaaVbF/8A==
+	t=1797556952;
+	b=d1D6ig9TfoXMhM9Nj7IasHX0ZUj9AKmRiNr+wJgAQRhQ1JKBt+4nL9jEubJIW2jA+HiM
+	 WTocw7S/cDAHRNuv8yJpPRlpM50jmsmen+h3SHRv/jh7OJi9mVBcXppcxp6I6LFyBe9QC
+	 R+nyTag0tooDjV34igw0mM7ATPih6jPby28XetFZI0bYFajfvk+pmjMj0h3IGr163GZNv
+	 6+V5tVncu4mBYqanuSF1JmcFjWPD52j94o+f4iomS0sCtED5NH2tvIhHxTpmQifROet1j
+	 BFFYxui7lqzPvM3OYktjcz82osdiwxS1yN4Hpu4bbHYM4rGYI5Q+SzrTxb/LDX1Xtfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797556552;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=71eGnCJzi2QGzqYbuwmUrejwsbhBgKjVcEJ4N7xIUDI=;
-	b=nlTdHGrAZywZQ9qZPIX3YThMEWK7xcaKxBvqSLmMKPOAIxVT/2svSQQ+NTMWgV8szSPd
-	 kIX/9f6D+7sUxF0R+6DlnrdwVeDHKzetAkTLw3Yf5pOOooabn8dxPpQqA0vgXH+zncYHZ
-	 AqTSZXLOGN4oCv8BZ7TA+LihAB/S0gVKAT4uUO3j/lNRyvkPI7DZaL1EFuwbMdFVbz9WU
-	 aobau2ZbYPwxa9PPwYBvhCA6nJVwlFTEttQH41VyZLPq/IpuD0t9E5zdtGmTnUALzSRSA
-	 hSaa3vJT2xXYsjjL824O/NxevmBLfpxUiCMB6NYU5RLwQS4XGfUxoIauUX5nQQUoOYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797556952;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=wl4/cVoEwT2j4cDxdrJk18IOuWdhQlyStDjOEtFOE6Y=;
+	b=Nu7IWYkyvv470OX99OQKdyaN+f/wZ3oiwX7ZV69lwcS7MrbCmWVMy7nhw26HJ3Zf30H2
+	 MLakFqPEOujHu54dF0cjuQkTJ2Tb6IiC40iHjbEgztgeMksBVIgcnzhNR1Gy2IX1NCUde
+	 sai7MHP0dX5sTMeC6LjcL2+41zr4cY1DwxyxHUu8onpek+T23Pwo1Ugv3+nj4Oh9WijHt
+	 QJos9SpUXJs28/aQMYtPIe+VqbVS8aSITcJaH2UZO7YuWaJCetJQaMDEeWWkD4ztrEnhv
+	 1ylWwFtxbDs07RbWGJuiibmIlPwyiuPE8I5evLUd3jQhG/j+pHUg7T84FGGrOYXeozA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bpQE+kp7;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="bu/FcUSN";
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C51606A332
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 01:15:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C51606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50521606A31D
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 01:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50521606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bpQE+kp7
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386bd881d39so2782737eec.1
-        for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 17:15:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797556552; x=1798161352; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=71eGnCJzi2QGzqYbuwmUrejwsbhBgKjVcEJ4N7xIUDI=;
-        b=bpQE+kp7IfvHaSzevaRZqDrbzUYbeRQNS34Rg/9krndRYKu4geqkPqrIa44sef62Ig
-         RX7Eu55Vm4DR8VOVZcYCVDTfdZkuAxfLYD3bVArkVtrlDLkfAETZ2gYUMw3iEB03dBS1
-         475VKmbHreljWBDuKbpC+6TUVLXMeFMkQo7RYjPPIiQYqAaiJcALNXyjdNVF1IqxC9g/
-         IBeWx5PqLI7jBbNS/pFR5GLFppVqBA80kb6dA9MZSOtLMX78rr0zsJFvX3DlQiYQdtwV
-         yyhks8Hf9WSKvrg5ENP7QAjolH/6XKcN2v3BZVdHi6/iGmdi1jg8TCUG6NTuOtYI0hS0
-         6/vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797556552; x=1798161352;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=71eGnCJzi2QGzqYbuwmUrejwsbhBgKjVcEJ4N7xIUDI=;
-        b=CLm0My5D7VYTdSxHOYf192NXfrWiflUT2xzn6ZQKg68JAwSDSxoGivrXCVMMkLtwQQ
-         7Wuu7w/wULY7Jdy09ABurR7sEjTfKWDNWziiaQOc+xsZ6GYHOwR9Hm94hT7IC3cEhxX8
-         GPtOZHn31TS2YoiF8h66AELF6JSEqpgBM7yXNMtEnMtKhI4pzmcCvyIyP/jpJxPgH+au
-         0lcUL+nyNjBSlTWfaP/864l1HLvQjGPIMQCWeauNV0OwpSIUh9W2XBOX6BEl8He1XSHr
-         CJ5+Deq1dx79WQ5avrds7/PGHSACItUhWb4ZAFrH2ROsZg3Sj7xbv3A4haon8QqrX5Ga
-         lNKg==
-X-Forwarded-Encrypted: i=1; AL+hErGUqqaQZD/xtlnG2h4y8nDmB/UlBbjk7Qir/Cw47GWQLA6LbTC2eMDdniTIZkMvLFuGpdK1eQq58VI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFzoTaJsafEgbhfpSnwtOv2miY+k2F27bzv3a+/FYPBn5H5QaL
-	FqmLQX1+rmvtQjBYpYpUtH0TzJW4vNCVe/SDYl98oe2iR/5CVRWeNBbW
-X-Gm-Gg: AZFdTZcq4EPhn6G2kXANHwBL80TXrMXhPWVntnzaUwpMYNdwxAwxF+8pSEJlEBGliEH
-	uSwcyu0joQfTSt3+szthRFgmnYNjEvKnTEAUTINLuf4AqBo/GD3tgvTdJ0ToUlqTjnFfVY0PVgf
-	0c2/HQPYGsIKaEcT7nR7+Au/8PPJ4yYNIH0VZU82lLAnKU1jDOIX4JfYTjq849DKZ5URZGhn3rC
-	qAA2NTc9fpCCge5oFZcY2BNwJid4ou5mm4W5mvBmUZ8IF5gZAU5G1KdDrz6Cb+R6wM2yp4SK7tt
-	C4939wSHHket0fXVXoQGU5Fpc4XvYVGsYbe5lVcawH5Sitdmvmx4pnIy7Q3kQ7DIlNLUM/6sXvl
-	0qSO8HcG2VBKwF9H2V/LayiGa4moba2ihEenZ9wOzyFV3eA/TrTxRMXM1994PdtV/34nCycatB1
-	gV+DP7Tj0vlIC/FKSyOj9DmkKlNDTlxNwRIqtG4R0FEIZlR+rV/bsgxtiHDFUmcz2E5gKehqAX2
-	XN4r8X9GEZBXFGlzvYZA2ddPH6RMhDs1YqqCUiNB/WhH/TUkDcXzckYOl4RKMBAhxXVnVLweeKD
-	0IjXjFh376t3MzuGXH9QQNXkb2nhfFiNEt7WUmG+nWm/pzd7AfHsXWW6AMuBYIrdEDWMUgNSK+b
-	4YIsANk9M1zEpDyDbeF/1ID87L+cFwU2lNOWOgpwLVvsXNzynoTByDqaX/qGCozq5Qq1e/AmihX
-	+LssX9UDk=
-X-Received: by 2002:a05:7300:a583:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-38a72635569mr4295229eec.26.1797556551696;
-        Thu, 17 Dec 2026 17:15:51 -0800 (PST)
-Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a60b81sm25979987eec.22.2026.12.17.17.15.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 17:15:51 -0800 (PST)
-From: HyeongJun An <sammiee5311@gmail.com>
-To: tiwai@suse.com
-Cc: ivan.orlov0322@gmail.com,
-	perex@perex.cz,
-	broonie@kernel.org,
-	shuah@kernel.org,
-	corbet@lwn.net,
-	rdunlap@infradead.org,
-	vincent@cloutier.co,
-	linux-sound@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	HyeongJun An <sammiee5311@gmail.com>
-Subject: [PATCH 2/2] selftests: ALSA: pcmtest: Test HW_REFINE on a mapped buffer
-Date: Fri, 18 Dec 2026 10:15:15 +0900
-Message-ID: <20261218011515.3088155-3-sammiee5311@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218011515.3088155-1-sammiee5311@gmail.com>
-References: <20261218011515.3088155-1-sammiee5311@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bu/FcUSN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797556952; x=1829092952;
+  h=date:from:to:cc:subject:message-id;
+  bh=mw3tY1bsRXebYD63xCsr8KHZ16Gsw//QGxAN6V1ukBI=;
+  b=bu/FcUSNC2UFjwGzBhShnnuVFY3OrjPK0VDaIC0g324c4+1E2Y+ZtTXl
+   Or937+tfl7jUonrZLoVXj+eJcBgxqmB2DNiApL9CYQLkIot8w3/7FludH
+   wTZDyZBeP/6P+eY0wAhMVsDQA3Ah36pOLW+Sy2YDZe9rs+1PWR5FTjT+n
+   aq1cJcUk9LbsbMkQQ+iICUQQvFIPhl46Am1R4WXA8slZ1qYTqqvFrgh5r
+   a8Osp5HSYVF9C576K69S8lmET/0AJjVXZb/gOvWi3QNqqRodgbwwpa4FA
+   2GBk27tAxQW1Y5vyMksxlJvAv8JytmWgc68NmJUeThGqBp7u2Uie7qWZ9
+   Q==;
+X-CSE-ConnectionGUID: OeCIcvyVQDqtf2d0lwIL2w==
+X-CSE-MsgGUID: gCKeiB0jTVinHS41+NlCeg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="825620"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="825620"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:22:32 -0800
+X-CSE-ConnectionGUID: 2dRbJwEOQXa6odHPlOnMdw==
+X-CSE-MsgGUID: 892y4m2WRdao90WXPD7+Jg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17945052"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 17 Dec 2026 17:22:29 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeMfz-000000004Nl-0I5u;
+	Fri, 18 Dec 2026 01:22:27 +0000
+Date: Fri, 18 Dec 2026 02:22:22 +0100
+From: kernel test robot <lkp@intel.com>
+To: Mukul Joshi <mukul.joshi@amd.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+ Alex Deucher <alexander.deucher@amd.com>,
+ Kent Russell <kent.russell@amd.com>,
+ Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
+ linux-doc@vger.kernel.org
+Subject: [linux-next:master 21079/22923] htmldocs:
+ Documentation/gpu/amdgpu/module-parameters:7:
+ ./drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:799: WARNING: Block quote ends
+ without a blank line; unexpected unindent. [docutils]
+Message-ID: <20261218021536.WXhsLkuO-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -108,58 +85,34 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Commit ad28d2f607d1 ("ALSA: pcm: Serialize and check HW_REFINE ioctls")
-made HW_REFINE fail with -EBADFD while the buffer is mapped. PulseAudio
-queries the formats after it sets up an mmap stream, so it failed to
-create its sinks and sources. Commit f14f5be3c9e1 ("ALSA: pcm: Allow
-HW_REFINE queries with mapped buffers") fixed it.
+Hi Mukul,
 
-Add a test that sets up a playback stream with mmap access and then
-queries the parameters. Reverting the fix makes it fail with -EBADFD.
-The test skips when the driver doesn't support mmap.
+First bad commit (maybe != root cause):
 
-Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
----
- .../selftests/alsa/test-pcmtest-driver.c      | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+head:   4ec6bc80cce1534fe02ad10f031a47952b7affa7
+commit: 61b43cf7076234a488409506a6e75e7437dedcd1 [21079/22923] drm/amdgpu: make halt_if_hws_hang a bitmask of halt points
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218021536.WXhsLkuO-lkp@intel.com/reproduce)
 
-diff --git a/tools/testing/selftests/alsa/test-pcmtest-driver.c b/tools/testing/selftests/alsa/test-pcmtest-driver.c
-index 3bd6f75ac6f62..fd0a1c3eb3603 100644
---- a/tools/testing/selftests/alsa/test-pcmtest-driver.c
-+++ b/tools/testing/selftests/alsa/test-pcmtest-driver.c
-@@ -501,4 +501,29 @@ TEST_F(pcmtest, trigger_err) {
- 	snd_pcm_close(handle);
- }
- 
-+/*
-+ * Here we query the parameters of a stream whose buffer is mapped, as PulseAudio does after it
-+ * sets up an mmap stream. The query doesn't change the buffer, so it must not fail.
-+ */
-+TEST_F(pcmtest, mmap_hw_refine) {
-+	snd_pcm_t *handle;
-+	char pcm_name[32];
-+
-+	snd_pcm_hw_params_alloca(&self->hwparams);
-+	sprintf(pcm_name, "hw:%d,0,0", self->card);
-+	ASSERT_EQ(snd_pcm_open(&handle, pcm_name, SND_PCM_STREAM_PLAYBACK, 0), 0);
-+	ASSERT_EQ(snd_pcm_hw_params_any(handle, self->hwparams), 0);
-+	if (snd_pcm_hw_params_test_access(handle, self->hwparams,
-+					  SND_PCM_ACCESS_MMAP_INTERLEAVED)) {
-+		snd_pcm_close(handle);
-+		SKIP(return, "The driver doesn't support mmap");
-+	}
-+	ASSERT_EQ(snd_pcm_set_params(handle, self->params.format, SND_PCM_ACCESS_MMAP_INTERLEAVED,
-+				     self->params.channels, self->params.rate, 0, 500000), 0);
-+	ASSERT_EQ(snd_pcm_state(handle), SND_PCM_STATE_PREPARED);
-+
-+	ASSERT_EQ(snd_pcm_hw_params_any(handle, self->hwparams), 0);
-+	snd_pcm_close(handle);
-+}
-+
- TEST_HARNESS_MAIN
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218021536.WXhsLkuO-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   AMD plane color pipeline
+   ------------------------ [docutils]
+   WARNING: ./drivers/gpu/drm/amd/display/dc/dc.h:2259 union member 'bits' not described in 'dc_probe_outstanding_req'
+   WARNING: ./drivers/gpu/drm/amd/display/dc/dc.h:2259 union member 'bits' not described in 'dc_probe_outstanding_req'
+   Documentation/gpu/amdgpu/module-parameters:7: ./drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:797: ERROR: Unexpected indentation. [docutils]
+>> Documentation/gpu/amdgpu/module-parameters:7: ./drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:799: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+   Documentation/gpu/driver-uapi:31: ./include/uapi/drm/xe_drm.h:2554: ERROR: Unexpected section title.
+
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
