@@ -1,78 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589341;
-	b=Hlaxomced7DhHQPjZ1Y7jiCl/xQRpDtQeOC9qdQvagHh+j+lA//7ypbZbY+9lueUNfj7
-	 71uiWnIhgLdXBWz5ldCNpiU9wjzS/mGoaHa7ix0B5Gv2kPgLsLsWOZdiiYzu5rxJzWJ8i
-	 QSHT6dWqTzcycqetTrdwFaf8Jplicqv/A3PJi72G9ruGHTCTFy56/zodiYY8KH4zbdcza
-	 N75oojsD9/PCMDIM46/k4eWBkpNRR9zmFjxVM5j6ovwx7xu2RdAVSohigG4I9CGXwU+/q
-	 80gl2mixDRPCsiBULAITepTymOsuoCbJvbaayqQKDhuI9sfJYEN7qHw939SUiG46rJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589341;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aGJmm2VB7Xtr4pb8ADuhgaFfEtFnEt0uDou770VHtT8=;
-	b=fOGvZD5NF4D13ip/GSL+8W5WX/TUrCRbi32OsDSkU4AcEYCGu9nysW/SB7UaN/3wsEru
-	 h3cE1P0JCYVXv9l4ydpJelPLdTK17HtQVpTefdf0WUC+FTLL2rWU9FbsST3D+aeqN4ulu
-	 UDh8dvoe37Fx8F/nGUuV/Cd4KAKhiISjnHOmdvsgxMPYemSu4VoWd14/COrhn6CGLpbGF
-	 5AgntKUzU6bDmIvS8WA5UoB1jGsChB9PolgRuIu6UAFS/KMuNginFrnw4Bfrk+58qCcCI
-	 nQqgxD/gl4L6PhLHXaql6AcExvRkF+Meegdx7BS1drCKCwVh4oSR/w4sS+eUCboQXSA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iNp/JJXG";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB9A606A334;
-	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNp/JJXG
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797589340;
-	b=ZnO2I1fTe1IBwmea3vObG4NxRof+o9mdFyzOlhbynZwHnzpGVXkxARoIRmrl9RN5Xyb1
-	 CquWodnRD9Vz9OsOR7xOqiLTCVMOnO9TwbCNyjjP4tcxUE5hT15M91cWiHNoaxqZYhmIq
-	 QGpZlgQ9xwAEJobTTI1igbr7r/o+hwHZR3a8JdOhjtGFcrBL/7FCsfAkH9U0ZoBF2jf7I
-	 AzWcW6T9pxNL7SD80ojURdYXCspfQs5gLWRfsyNCGBKiJXWrDcOgDabq2VrhJjcugwNN+
-	 afGzPBdgKemlmW7Ok12jpjsL/gGHr57aK7hCernbVH8fkQIIBY5Ffc35l2DVUz5/OLg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797589340;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aGJmm2VB7Xtr4pb8ADuhgaFfEtFnEt0uDou770VHtT8=;
-	b=GO20b2Mab3rpfOdv1F5pISa+t+vh9sB66HjAY6WDLkkP28Bwr+w4abwTlqsXR/3IWhWl
-	 vClzX1bx5jCUGVK1fDxcD26x8d7NUpLp6rZkNvH1s6Re/IMWvQadJUojlN2ZcK5HNsSjd
-	 QsLYQbV2HESgR0GqntPbnl27VlgJ3MVWTP1IgV4th52RH8jmp7QWOd2Y109JaTv6AlKKW
-	 qs4j6X3HBuGJeGzchybh7p7X++5m9ZxUlDl6SY0K2ckXGSMKqzzULxKRlRHOGewxFWwSi
-	 T4lN1TUNvo4jNfz2SXtYGLTJ/M9zwWAE2o2SbPRBYExXLZNOeyTaXpSN7kLziyN28Iw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797589365;
+	b=JOwiv95lX3QpyNPtmSuRrxPF6E6NiP6f2xoosbV3gXp0KUyEPiBj3GdQ9OStVZgDhy/W
+	 D2X5eFGebVJ40jVKFD7N7z9YDp1oJzBtqx99DyCHjztZbcKda5+dHbwvZuY2uUnS/9a4K
+	 3/hlhOtfyujV/W2zI7SyWSC+/fgk1bxM1BHORkXM05e2UW1iGW5PeVwprIJxQyO6ZLzFZ
+	 sqbQF084qLbcDBzgOw/BgCtPKx1neGP80Co/CoWW4rFK7idgXcGf4he3PxRRv2TMxLcHC
+	 SdWUroczWPtkltk1+UdMAN/S9y1y69zKumdal+j1r0zAvlPrXSE1/dic+DracsZlnyA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=khKdZ0mzUtKxUDtUQ/xwRiuaM1CXE+K9+5RRn4LEoR8=;
+	b=vWfripVUPyp7kth2xRsBEiGZyMYlSF1xx/RuMp34xt8ZtUvnGy3w5qTc40l6VbVQIb0C
+	 gstTNRytQs7wPEr6SMrz3gZ09FKI/IS1wcYmfDQaB6dO9bOErbD+AZiLGpkjLD6Dnpijl
+	 H4tEwk8HZ2Tl5z+g/Y2B9+w/jurRyFiG0WZcAtnNGhqixnIi0lLrkseGU15ZPHUTxsnj1
+	 bdbEDalVek1QCBwWWPwloHzKjGTWx1sLXg/XFkUyjHCaMErhyn+DBvZgfil+p72MjLj7A
+	 3BcIFo3AeNszVmCNbOQXRrkdCKpSUZvgQGNb53Y7HEy2hozMQOrWDe0d4yVlj17ge4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZSj4JKGK;
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 20F631F000DA;
-	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589340;
-	bh=aGJmm2VB7Xtr4pb8ADuhgaFfEtFnEt0uDou770VHtT8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iNp/JJXG8K0dBrlAwTcFNe7wCJrWBh1oYEy4gDgCHST5BwJwfXY+Yo5AryPS7O13m
-	 ASzN7WNi6+/kjsmOoSvR3cchXxJbq7uDCTmkGds7W5SPhke6/64ue8K8H2gq7Q/R7w
-	 clbCX/3b6lc+O63jhwH6WbnflDI039ct4kXXYiEC/NWu05aXgYr1h52TCrawwmbs7k
-	 Ihg400WS7AWRuQ9t+XFMhdFeBGxZkybdpDu5tJpUvAWUVK+Fde6A3tVA0EjK5MSaAq
-	 FkycqyX722MRGV6V9YuUDSM0Nyzb1KOC5kV0NxOaSNys60bbwmssn3Hnb+1b5l1IaC
-	 KejRY13iGI1NA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A5A8855238;
-	Fri, 18 Dec 2026 10:22:19 +0000 (UTC)
-From: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 11:22:03 +0100
-Subject: [PATCH v3 1/3] regulator: dt-bindings: Add Maxim MAX17135
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCAF1606A339
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 10:22:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCAF1606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZSj4JKGK
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c93c3accdaso526857a12.0
+        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 02:22:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797589363; x=1798194163; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=khKdZ0mzUtKxUDtUQ/xwRiuaM1CXE+K9+5RRn4LEoR8=;
+        b=ZSj4JKGKVUneKqwn524l7HqgByovxvT8XukOkhm+ZSatiKOPHEGkAgCCjf8VTzDqZF
+         +YNqypZhxwVRjNG6KMpgBdu6SDGwVvHghaFgm8jpZ8nGYsANjtvitPP/sQWED8TxFHl9
+         MF7XqYc471bu1JpnrTSfFXMnf+6L8mCvaK6qyxnmaJZl7WvR2Du/dX/dsSLklVskuixl
+         Dyuh7f7LI1Vn9yhM5O/VMGXx1ESJqNJtEjUVYND2+GM95FqlHhOMgeLfFEnxRJO3hdWh
+         RpTP/95+IaWgN4UOC82lIMpISzMiGPKZ3Fv3rEVAef7DKBXw/QdPCX9c9xEjoQyrp9mN
+         pJ5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797589363; x=1798194163;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=khKdZ0mzUtKxUDtUQ/xwRiuaM1CXE+K9+5RRn4LEoR8=;
+        b=pSAs4O186xwMlvqPDKdy5iJHwZ8JC4Se1CsR3OG7dCzJYW/BcypAcIxJ2fy7kme2cT
+         s0MpeeavEvJK5qyqYTCGSAbyqpw5qz7E0PtlLJ3A8lPbkqtAAXNsbngZ323iiBpvY/tc
+         VJNyPoWLX1NKp/NxzioGFNuAxPnVHYH+53yJOTi/Xzz9qZt12T9/TFMxx/hrYqrKtIym
+         YdveSWNPTi6NaOTLMaYGmebSta9msrT2WuzWaPQS0y1NUZ28dPZbR9MOxlnWBNAeoggZ
+         K8fV1/rOpC57jDXp3sMFbJPDKJIFVaAfGyPZSgs7n3V9pvgwGHy/gRVlUlluenw24B6t
+         449A==
+X-Forwarded-Encrypted: i=1; AL+hErHguomrzRjX6+pADdGAkdZRRV1l5IO0T7DyDKcSzvI4AIwWZLR/oNDwhqLze1lFXTsOOZ6/GPjPTpU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFz4qTQugukFV5wHezFIl9FhanQkY4CN1Y7zKZWaM33/avr1h70
+	QLp+en6YLNd6+n78tNWW49nPHsnIL1h9usDv106/oQTFQILXgCrc26XFx0rfyLWl5Q==
+X-Gm-Gg: AZFdTZefe5lI6ul35ehVtl4cDs30QRpipdxzYECASvvGerDdDI+b8Ucyf0xdZF5NhAG
+	j1CqbsrhUzJYlrIZyeegxTcOY+/dQTvF50dIRwW1rUrss2HmHRviJLDwd78rQkZKwoOWlusbFbg
+	rSduS+bSvhCs8pjm1BgwU5ef2WSW043pqZgyrZVMApXHgXP9wMSWWdrqoqGtzM7XWaOsgGucd+v
+	X5pMvwkXg9CQvQZMhnyy7wjGJUu807EQuJFMME972JYQdkUDSFZc2Wjy9uin4VfDMOCTyip79ec
+	T3dVhLTw3iQmx3UGByFgPdDN6Q5DSKWOaWP8eS6ApY76A+B+VWcQ/rOhD9UjqTBX61NjHvxVbII
+	8rnSs2lhnVFgswGRpnikAm+blR+7SuiSKVIG+FtTTN4Hpmg49v6Uv3FA33ElWsc61O1acP8AduB
+	Qz0rHks2pO8cPZG1OlDqSicKUjvUq2WxCF24+kCN6Br3kK199Mtm47GuM8m7rscIw5CkBAuaj98
+	M8CqC+5/u2S7pV0FpHjvRc2+8mr1m3DpGnTuChmasBswG+MGSFZDej4oUHSMh7yIFcVXgzDXIjr
+	zDXb2xrnLwbYYRwiyXm59xB7Fy69eUKPYb8ecmVkEoBpL4NL/JcqNQ3L/gPadP5jbW6TUK2Mv/H
+	ZOwKx42F92RupS3ovSOBhhgU7NHzEq2hdWILqFbCHZ00e8hNyCnO1tC9d3OL3iBl/iv54YUxJMg
+	4sstU3JJUgTCS2GRw7qYWhC62sSxIPS0PlPuh6pmFmOuxgX1acPwA7i84vpL0QK+dKGudcSx3hZ
+	YkfcPn2cu+vr7qBuP2oS94YK8z0trSwpru9mVg9CWllGPzXIx17bx7O8BwffKm+D+hWPkQM1xy1
+	jAQGyr0j72K74ClBHHtwxvtZb4D4AvyXAuE=
+X-Received: by 2002:a05:6402:4288:b0:6bd:37e2:d068 with SMTP id 4fb4d7f45d1cf-6cb35293cbcmr2868746a12.8.1797589363010;
+        Fri, 18 Dec 2026 02:22:43 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d8c37sm3810373a12.33.2026.12.18.02.22.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:22:41 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	ecree.xilinx@gmail.com,
+	andy.moreton@amd.com,
+	alex.austin@amd.com,
+	linux-net-drivers@amd.com,
+	saeedm@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	leon@kernel.org,
+	linux-rdma@vger.kernel.org,
+	alexei.starovoitov@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	nhudson@akamai.com,
+	mboone@akamai.com,
+	ameryhung@gmail.com,
+	izaiahsun@gmail.com,
+	zirajs7@gmail.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v8 0/3] net: keep the TCP fixed-ID flags on the header they describe
+Date: Fri, 18 Dec 2026 11:22:38 +0100
+Message-ID: <20261218102241.3268842-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -82,228 +146,170 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-max17135-v3-1-812e15abee9d@gmail.com>
-References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
-In-Reply-To: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
-To: Michiel van Beers <michielvanbeers@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589338; l=6283;
- i=michielvanbeers@gmail.com; s=20261107; h=from:subject:message-id;
- bh=+xBlm3kQB9gOUlT5oBJRBPa/esmeuvXDPU63sQxRy0o=;
- b=vT3pQq4LJhP5G+WWErnv22zNL0I7nqtwWWW5bF3k0fyp9eoYobUNgDOsdArNbnlbd+TNlaJK1
- yudnSNveJKsBdo4WyTn/13PC66nDZeOLe9xMuFlbqORGnAYNvbj3CY5
-X-Developer-Key: i=michielvanbeers@gmail.com; a=ed25519;
- pk=C+lOje7u3+2x3o2NLMXrwz2veP2++eXfIi9MtYsUo4k=
-X-Endpoint-Received: by B4 Relay for michielvanbeers@gmail.com/20261107
- with auth_id=1444
-X-Original-From: Michiel van Beers <michielvanbeers@gmail.com>
-Reply-To: michielvanbeers@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Michiel van Beers <michielvanbeers@gmail.com>
+GRO sets SKB_GSO_TCP_FIXEDID for a TCP packet whose IPv4 IDs do not
+change. Since commit 3271f19bf7b9 ("net: gso: restore ids of outer ip
+headers correctly") the flag describes the outermost header and
+SKB_GSO_TCP_FIXEDID_INNER the inner one, so every path that adds or
+removes a header would have to move the flags. None does, and a TCP
+stream that GRO merged and that crosses a tunnel boundary is segmented
+with the fixed-ID state of the wrong header.
 
-The MAX17135 is a power management IC for E-paper displays. It provides
-the source and gate driver rails, a VCOM amplifier with a non-volatile
-preset and a temperature sensor.
+Patch 2 lets SKB_GSO_TCP_FIXEDID describe the innermost header again and
+replaces the inner flag with SKB_GSO_TCP_FIXEDID_OUTER, as Alexei
+suggested in review of v1. iptunnel_handle_offloads() and the BPF LWT
+encapsulation clear the outer flag when they add a header,
+iptunnel_pull_offloads() and bpf_skb_adjust_room() at the MAC layer when
+they remove one; at the network layer bpf_skb_adjust_room() keeps the
+outer header and hands its flag to SKB_GSO_TCP_FIXEDID once the packet
+is no longer encapsulated. ESP transport mode with crypto offload, which
+keeps the IPv4 header, and BEET mode over IPv4, which keeps its ID, copy
+the inner flag to the outer one. GRO of an IPv6 stream in an IPv4 tunnel
+sets the outer flag as it does for an IPv4 stream, and xfrm_output() no
+longer treats a decapsulated packet as an encapsulated one. Two flags
+cannot describe the middle header of a packet with three IPv4 headers:
+software segmentation uses SKB_GSO_TCP_FIXEDID for it, as it used
+SKB_GSO_TCP_FIXEDID_INNER before, and geneve sets the outer flag for the
+nested header its GRO hint decapsulation leaves outermost in a TCP
+packet, whose ID GRO and segmentation keep fixed. Patch 3 adds a
+selftest.
 
-Describe the whole chip, including the pins and settings that a first
-driver does not use yet.
+Patch 1 makes the xfrm output path expand a header-cloned head before it
+writes to it: the mode and ESP outputs rewrote such a packet under its
+clone, which a packet socket on an xfrm interface then read, and the
+crypto offload path changes gso_type in the shared info, which it
+already did for SKB_GSO_ESP and which patch 2 does for the outer flag as
+well.
 
-Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
----
- .../bindings/regulator/maxim,max17135.yaml         | 173 +++++++++++++++++++++
- 1 file changed, 173 insertions(+)
+A host with GRO on its ingress device that forwards a TCP stream into or
+out of an IPIP, GRE, VXLAN or crypto-offloaded ESP tunnel sends IPv4 IDs
+that repeat across the segments of a tunnel's outer header, or that
+change on a header whose IDs the sender kept fixed.
 
-diff --git a/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml b/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
-new file mode 100644
-index 000000000000..b6f29ea77b01
---- /dev/null
-+++ b/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
-@@ -0,0 +1,173 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/regulator/maxim,max17135.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Maxim MAX17135 Power Management IC for E-Paper Displays
-+
-+maintainers:
-+  - Michiel van Beers <michielvanbeers@gmail.com>
-+
-+description: |
-+  The MAX17135 powers an electrophoretic (E-paper) display. It provides the
-+  source driver rails POS and NEG (+15 V and -15 V), the gate driver rails
-+  GVDD and GVEE, a VCOM amplifier with a non-volatile preset, and a
-+  temperature sensor with an internal and an external diode channel.
-+
-+  POS, NEG, GVDD and GVEE are sequenced together and are described as one
-+  regulator, vposneg. VCOM is a second regulator supplied by the first.
-+
-+  Datasheet:
-+  https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
-+
-+properties:
-+  compatible:
-+    const: maxim,max17135
-+
-+  reg:
-+    maxItems: 1
-+
-+  enable-gpios:
-+    description:
-+      EN pin. Starts the power-up sequence of the display rails. If absent,
-+      the rails are switched through the Enable register and the pin must be
-+      low or unconnected.
-+    maxItems: 1
-+
-+  vcom-ctrl-gpios:
-+    description:
-+      CEN pin. Enables the VCOM output. If absent, VCOM is switched through
-+      the Enable register and the pin must be low or unconnected.
-+    maxItems: 1
-+
-+  pwr-good-gpios:
-+    description:
-+      POK pin. High when all display rails are in regulation.
-+    maxItems: 1
-+
-+  interrupts:
-+    description:
-+      FLT pin. Open drain, low while a fault is latched.
-+    maxItems: 1
-+
-+  vin-supply:
-+    description:
-+      Supply of the IN pin, the power input of the chip (2.7 V to 5.5 V).
-+
-+  vinn-supply:
-+    description:
-+      Supply of the INN pin, the power input of the inverting converter
-+      (2.7 V to 5.5 V).
-+
-+  vdd-supply:
-+    description:
-+      Supply of the VDD pin, the logic and I2C supply (1.6 V to 5.5 V).
-+
-+  maxim,power-up-delays-ms:
-+    description:
-+      Delays of the power-up sequence. Each one runs from the moment the
-+      internal converters have started. If absent, the values preset in the
-+      non-volatile memory are used.
-+    items:
-+      - description: t1, the delay before GVEE starts
-+        maximum: 255
-+      - description: t2, the delay before NEG starts
-+        maximum: 255
-+      - description: t3, the delay before POS starts
-+        maximum: 255
-+      - description: t4, the delay before GVDD starts
-+        maximum: 255
-+
-+  maxim,power-down-delays-ms:
-+    description:
-+      Delays of the power-down sequence. Each one runs from the moment the
-+      rails are switched off. If absent, the values preset in the
-+      non-volatile memory are used.
-+    items:
-+      - description: t5, the delay before GVDD is discharged
-+        maximum: 255
-+      - description: t6, the delay before POS is discharged
-+        maximum: 255
-+      - description: t7, the delay before NEG is discharged
-+        maximum: 255
-+      - description: t8, the delay before GVEE is discharged
-+        maximum: 255
-+
-+  regulators:
-+    type: object
-+    additionalProperties: false
-+
-+    properties:
-+      vposneg:
-+        type: object
-+        $ref: /schemas/regulator/regulator.yaml#
-+        unevaluatedProperties: false
-+        description:
-+          The display rails POS, NEG, GVDD and GVEE.
-+
-+      vcom:
-+        type: object
-+        $ref: /schemas/regulator/regulator.yaml#
-+        unevaluatedProperties: false
-+        description:
-+          The VCOM output. The voltage is negative; it is given as a
-+          positive magnitude from 500000 to 3050000 microvolts. If no
-+          voltage is given, the value preset in the non-volatile memory is
-+          used.
-+
-+        properties:
-+          vposneg-supply:
-+            description:
-+              The vposneg regulator of this chip.
-+
-+        required:
-+          - vposneg-supply
-+
-+required:
-+  - compatible
-+  - reg
-+  - pwr-good-gpios
-+  - vin-supply
-+  - vinn-supply
-+  - vdd-supply
-+  - regulators
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        pmic@48 {
-+            compatible = "maxim,max17135";
-+            reg = <0x48>;
-+            pwr-good-gpios = <&gpio2 7 GPIO_ACTIVE_HIGH>;
-+            enable-gpios = <&gpio2 8 GPIO_ACTIVE_HIGH>;
-+            vcom-ctrl-gpios = <&gpio2 9 GPIO_ACTIVE_HIGH>;
-+            interrupts-extended = <&gpio2 0 IRQ_TYPE_LEVEL_LOW>;
-+            vin-supply = <&reg_epd_3v3>;
-+            vinn-supply = <&reg_epd_3v3>;
-+            vdd-supply = <&reg_1v8>;
-+            maxim,power-up-delays-ms = <30 60 90 120>;
-+            maxim,power-down-delays-ms = <30 60 90 120>;
-+
-+            regulators {
-+                epd_vposneg: vposneg {
-+                    regulator-name = "epd-vposneg";
-+                };
-+
-+                vcom {
-+                    regulator-name = "epd-vcom";
-+                    regulator-min-microvolt = <1250000>;
-+                    regulator-max-microvolt = <1250000>;
-+                    vposneg-supply = <&epd_vposneg>;
-+                };
-+            };
-+        };
-+    };
+The hosted Sashiko AI review of v2 2/3 of my "ipmr: forward GSO multicast
+packets" series reported the issue [1], its reviews of the later
+versions the IPv6, xfrm_output() and selftest points, and the selftest
+in patch 3 reproduces each.
 
+Tested in QEMU (KVM, netdevsim for ESP offload, no hardware), the
+selftest with 29 cases of 400 segments each, on net-next d3b2e59b37b1d:
+- v7, the ESP cases, 1 run: the new BEET mode case after VXLAN
+  decapsulation with fixed inner IDs fails, 389 of 400 inner IDs
+  renumbered; the other ESP cases pass.
+- this series, the whole selftest, 3 runs: every case passes.
+Two harnesses beside the selftest, on v7 and on this series, 1 run
+each:
+- A plain TCP stream with fixed IDs whose room behind the IPv4 header a
+  tc BPF program grows and shrinks again with bpf_skb_adjust_room() at
+  the network layer, the shrink with BPF_F_ADJ_ROOM_DECAP_IPXIP4,
+  forwarded with software segmentation: with v7 the 400 segments carry
+  40 distinct IDs; with this series 1.
+- An IPv6 TCP stream in VXLAN in geneve with GRO hints, merged by GRO
+  and forwarded after the geneve decapsulation with software
+  segmentation: with v7 393 VXLAN packets carry 393 distinct outer IDs;
+  with this series 662 packets carry 103, one per merged packet, as
+  they did on the wire.
+
+Changes in v8:
+- Patch 1: expand the head of the crypto offload GSO packet with
+  xfrm_skb_check_space(), once, instead of uncloning it first (Sashiko).
+- Patch 2: xfrm_output() copies the inner flag to the outer one for
+  BEET mode over IPv4 as well, which gives its new header the ID of the
+  old one; geneve sets the outer flag for the nested header of a
+  TCP packet without looking at SKB_GSO_TCP_FIXEDID, which describes
+  the innermost header; bpf_skb_adjust_room() at the network layer
+  moves the outer flag only for a packet that is still encapsulated
+  (Sashiko).
+- Patch 3: retry poll() on EINTR and fail on other errors; set RESULT
+  before the EXIT trap; add ESP BEET mode cases after VXLAN
+  decapsulation (Sashiko).
+- Rebased onto net-next d3b2e59b37b1d.
+- v7: https://lore.kernel.org/netdev/20261212162501.3576906-1-julius@bairaktaris.de/
+
+Changes in v7:
+- Patch 1: expand a header-cloned head in xfrm_skb_check_space(), before
+  the mode and ESP outputs write to it, and unclone the GSO packet of the
+  crypto offload path after the xfrm_output_gso() return (Sashiko).
+- Patch 2: geneve copies SKB_GSO_TCP_FIXEDID to the outer flag instead of
+  setting it for every TCP GSO packet; bpf_skb_adjust_room() at the
+  network layer moves the outer flag to SKB_GSO_TCP_FIXEDID instead of
+  clearing it; the outer flag copy in xfrm_output() is for transport mode
+  only; the flowtable's tunnel pop is named in the message (Sashiko).
+- Patch 3: build and parse the headers without unaligned accesses; wait
+  for the receiver before writing a timeout message; skip the ESP cases
+  when the netdevsim ports cannot be linked; handle "none" in capture()
+  (Sashiko).
+- Rebased onto net-next 82560a7ce5dd7.
+- v6: https://lore.kernel.org/netdev/20261206165742.2696132-1-julius@bairaktaris.de/
+
+Changes in v6:
+- New patch 1: unclone the header of a GSO packet in the crypto offload
+  path of xfrm_output() before gso_type is changed (Sashiko).
+- Patch 2: its write of the outer flag in that path now comes after the
+  unclone; geneve sets the outer flag for the nested IPv4 header that
+  its GRO hint decapsulation leaves outermost.
+- Patch 3: compare each inner ID with the one the sender wrote for that
+  segment; add ESP cases with fixed IDs in the VXLAN header, which catch
+  a decapsulation that keeps the outer flag; give every skip its reason;
+  open the packet socket without a protocol and bind the receiver only
+  (Sashiko).
+- Rebased onto net-next 76c4fde24582.
+- v5: https://lore.kernel.org/netdev/cover.1796423662.git.julius@bairaktaris.de/
+
+Changes in v5:
+- Patch 1: in xfrm_output(), clear skb->inner_protocol in the crypto
+  offload path for a packet that is not encapsulated, so that the tunnel
+  and transport mode outputs record its inner headers; after fraglist
+  GRO and a decapsulation v4 dropped the ESP packet as SKB_BAD_GSO
+  (Sashiko, Willem).
+- Patch 2: check the 6in4 outer IDs against the values the sender wrote
+  (Sashiko); add ESP cases after VXLAN decapsulation with fraglist GRO
+  and in transport mode.
+- Rebased onto net-next d5cf954cebe4.
+- The flowtable's IPIP and IP6IP6 decapsulation keeps the encapsulation
+  state of the removed header, with and without this series (Sashiko);
+  that is a separate netfilter fix.
+- v4: https://lore.kernel.org/netdev/cover.1795869698.git.julius@bairaktaris.de/
+- v3: https://lore.kernel.org/netdev/cover.1795284858.git.julius@bairaktaris.de/
+- v2: https://lore.kernel.org/netdev/cover.1794139176.git.julius@bairaktaris.de/
+- v1: https://lore.kernel.org/netdev/cover.1792857378.git.julius@bairaktaris.de/
+
+[1] https://lore.kernel.org/netdev/179182559332.434549.18294510093742639467@kernel.org/
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (3):
+  xfrm: make the head private before the output path writes to it
+  net: keep the TCP fixed-ID flags on the header they describe
+  selftests: net: check TCP IP IDs across tunnels after GRO and GSO
+
+ .../networking/segmentation-offloads.rst      |   8 +-
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   |   8 +-
+ drivers/net/ethernet/sfc/ef100_tx.c           |  12 +-
+ drivers/net/geneve.c                          |   9 +
+ include/linux/netdevice.h                     |   2 +-
+ include/linux/skbuff.h                        |  17 +-
+ include/net/ip_tunnels.h                      |   1 +
+ include/uapi/linux/bpf.h                      |  10 +
+ net/core/filter.c                             |  27 +-
+ net/core/lwt_bpf.c                            |   2 +
+ net/ipv4/af_inet.c                            |   9 +-
+ net/ipv4/ip_tunnel_core.c                     |   2 +
+ net/ipv4/tcp_offload.c                        |   7 +-
+ net/ipv6/tcpv6_offload.c                      |   5 +-
+ net/xfrm/xfrm_output.c                        |  40 +-
+ tools/include/uapi/linux/bpf.h                |  10 +
+ tools/testing/selftests/net/.gitignore        |   1 +
+ tools/testing/selftests/net/Makefile          |   2 +
+ tools/testing/selftests/net/tcp_fixedid.c     | 579 ++++++++++++++++++
+ tools/testing/selftests/net/tcp_fixedid.sh    | 536 ++++++++++++++++
+ 20 files changed, 1254 insertions(+), 33 deletions(-)
+ create mode 100644 tools/testing/selftests/net/tcp_fixedid.c
+ create mode 100755 tools/testing/selftests/net/tcp_fixedid.sh
+
+
+base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
 -- 
-2.43.0
-
+2.53.0
 
