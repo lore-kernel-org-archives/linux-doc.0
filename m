@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608846;
-	b=HRqQ2QaqKXf2cTFXe21AhlTpkkSv7UCfgXvhhtDGUqlo9cegGFLCMRm1z0Kea9LH2FJU
-	 AMY0vdYKd8E4o1LnEWJdRzjteZIIW725nWcGcM2G5LYcbuJmsG18sP6uVKJGm/5QHnA5w
-	 q5lkCNsXoqsFJJAYan5vLKuK5xrC5jb08KtuS2BYlIV/zByIKNCYc6bXIPAZoOyBlPbzz
-	 lQfSFaHI/OShuyGtuZhsZQSZxbWMl77W9O4Txexc98uoN5w0NEVqk7egDECVMki0JEZ4R
-	 MfANOBCRckov2wwrLLQLNvNKRcH5OrloBOolxqOC9TnTYdPA+b06u4NVmy1i/CZNcIw==
+	t=1797609124;
+	b=kzjYG5Z7569qZts0C8gyZhaWze+BI39+jczTO165yEaF9PSIw/axIe8aWbbf480s2iHF
+	 q4dpRffy2ZXl4ICdXJL4lFh46j8ec3blfx+939l+ep5lYUxTT3QxUHiaWrIFzqJWFQmUT
+	 8rboNiq7O/vTIKrn/yhqZJWM5InNcj0D2OrEDWUdAbeG4XCq5Inx1Yqtb05YAjLzL42sD
+	 OQrPcU/cyH6GiUNuT13DbzMOiyLg0cLRZ/9eX1GMq5PgHA1su3fwW/LPHrNTUzg0WLz8G
+	 L7uar3k/sney1I8BNs+cuXOHeggjfcpdluDGFz7sKmvyT/vifXI83eJQ2tQllnhdRwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608846;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=lZTfT9sBVEojvLYw8kMQ6KL2X8m/i/S52vjma2Re2JE=;
-	b=LdloaSVhM53q0x/fUr98nLli4uwlWuEt7NRhFzsEE5QfAYqy5RD5kqknTOUqH/5hiTbi
-	 xZlkEn912qABhxwCMJ+YzIfRIXunltF6JvNCdm9jAEBzkth0I3FJ/ST56L6xXI+nC9Ff0
-	 xZz5/YZVEtH8eJQxZX821dCeIIWvAnshSpSBAzca3DJg/omQxrk2LmFSeFtQgUlGP73fZ
-	 fGCdp/9e5rlUG9uITxSzQyekSIHun1iV4Ee7/Qyls47+jV+9+hi/lbpuSx2NxtvEe0nz0
-	 nLEP18SIu6aSrFc1bWstDrDIVs2F+vUtodNruFb2Z3CnG5FvhDrkFksT8LhlNh/3K1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609124;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=0N9DcoHxx4kokssgY9TbbcG1VjSR21jvYUM2ICaYgdo=;
+	b=VoG7iA8IjTqGToCuOSLPqhteI5B+Bn+mFGqylccgrrM5WDp+UP0AC+wq0kFrHNCJSrA2
+	 fEhQLW0k0Uw3+8NiDQhjYRlZkc3xnXsoSIG5rvrfTFywcmnswLlsGSeOfcxi9vg43FCfS
+	 eLYk9rzdbibPxd8GRiboECW1QPwrwr5ihSaJCs/WzRk8ODaeVHoGWQHdcqzpX9Us40wX8
+	 ObONA8NiVugy6S5WeQaWdI4VM0Of7SF8T9LzBSMx/clInor6bEdOXZkP+2E4F6QXs6Yq9
+	 z7utxc0v+PCqH9Z/GR0GwuyAW9BXSiMx+wFohd2NOleIhlDRwPMYEXXQa0GMbZuH3kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1quFIozq;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=a7XFGo3Y;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSXmlw5H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B34606A68E;
-	Fri, 18 Dec 2026 15:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B34606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB17606A32D;
+	Fri, 18 Dec 2026 15:52:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1quFIozq;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=a7XFGo3Y
-Date: Fri, 18 Dec 2026 16:47:19 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797608842;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lZTfT9sBVEojvLYw8kMQ6KL2X8m/i/S52vjma2Re2JE=;
-	b=1quFIozqbUO4oW6HtdUhO9eNykOJv5HFb/IRRkLQQ7j2DBlkns7C0k4ZkEpXXrTlcitJwS
-	8YrjONNuEou2TpcfL8FuFVsv82pGnxIXdjXL35WNMN+cLrBe2WyONdOvhWhh/uqVytOUTN
-	3lbZEzqZjwYzRI9fnaJ6G8+8U315G0FZGi5ekmomT7RvFjTi6Rguanen3qG40HNBDGG9zf
-	NJWoNIdGVlZYbgCN31XiywS8A+6H0UHh9tOq4nywGlFn940wG9PSjtd/ZvcFOWFgZ/qPHP
-	U6JzenHSdV+SzjdX+fgs4iJwPCFDZPziip0JlywmqAxHNKec43DNywAMcpA6hw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797608842;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lZTfT9sBVEojvLYw8kMQ6KL2X8m/i/S52vjma2Re2JE=;
-	b=a7XFGo3YMJOZidPGUnZtrIYdpjjXkAgyjP7Vn2/X9zBFz2RilW3Fmzqa2/tAHyiSOsh4bQ
-	p9J7DUTs82fLOwDw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>,
-	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: Re: [PATCH v8 1/6] sched: Mark RT_GROUP_SCHED broken
-Message-ID: <20261218154719.Xr4xPI1u@linutronix.de>
-References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
- <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de>
- <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSXmlw5H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4121B1F000DB;
+	Fri, 18 Dec 2026 15:51:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797609123;
+	bh=0N9DcoHxx4kokssgY9TbbcG1VjSR21jvYUM2ICaYgdo=;
+	h=From:Subject:Date:To:Cc;
+	b=mSXmlw5HJO5klk7saaLQYw14LcWcWLkqedux9lEWKGs45reCF7Tc+brf6u/GObXvP
+	 4/jbXZJgNnY/iktgHhE1b+0oLAO5rtCeNzENjgx/K6KTP9sKjWPc+Vs8A51h9GZqhg
+	 VpxsOX+CDgCEa+nQBZDV2zI2wPJ1a1NOckr3cmwhqccl6sUnS46pZrcfir5EWZHHa9
+	 t3+qybn8Gnu0DNFnIUyX7ai791pa8JNDoyny5ZVE4zUmoH2IpLdde+Jmc6eRdK2zKf
+	 7ctvkWyleskD20iQAUwR5t6hVsba441ujMB0ijUQANIqHFTY8QkF0KFqk+ZskaA7cw
+	 50LkXAgG6rTag==
+From: Hannes Reinecke <hare@kernel.org>
+Subject: [PATCH v12 00/11] nvme-auth: switch to use the kernel keyring
+Date: Fri, 18 Dec 2026 16:51:52 +0100
+Message-Id: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -103,54 +53,164 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJlWJWsC/4XOTWrDMBAF4KsEresyI2ssKaveo3Shn5EtUpwgF
+ 9MQcvfK2dTFplm+B/PNu4mJS+ZJHA83UXjOUz6PNaB8OYgwuLHnJsdaCAmyQ5TQxKH2l+bE15L
+ HvplVAzaBdwGjCSTq3aVwyt8P9P2j5iFPX+dyffyY1dL+py1gQ8kEHa2VHfPbicvIn6/n0ouFm
+ 2lNtHsEVcIgc/IqgJZqQ3RPiW5ZAUY6ZTWS8xtCr4luj9CVYFatSYkdSb0hzC8hwewRphLaeCI
+ rQUe1JeyKwN0VthJdcsoQAbY6bgiEtbE7A6EiKL1vwYIP1m0RfI5gRVQiCspGbukvcr/ffwBOA
+ axMjQIAAA==
+X-Change-ID: 20261120-dhchap-keyring-v4-09f0bac1d8c5
+To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>, 
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>, 
+ Martin Belanger <martin.belanger@dell.com>, 
+ Ben Boeckel <mathstuf@gmail.com>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797609118; l=5866;
+ i=hare@kernel.org; s=20260619; h=from:subject:message-id;
+ bh=rrPLKkE+GEWoCjpWC2vQpEP0T46v5w0kNTLs9UlDysM=;
+ b=l+nq5Nf0MFmNRh5WbbeG2rRk/BYCw3XOl3N2WoXicMwPC0hRY2cxcqEj80NwMOIYluhq4FLVP
+ 2XEQP3lqM0SCLU10Nf4cuJ62OI+J1OnCH6nf2AArShG7PWgb9V/E3rC
+X-Developer-Key: i=hare@kernel.org; a=ed25519;
+ pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 
-On 2026-12-18 13:34:45 [+0100], Juri Lelli wrote:
-> Hello,
->=20
-> On 18/12/26 11:13, Sebastian Andrzej Siewior wrote:
->=20
-> ...
->=20
-> >  The default values for sched_rt_period_us (1000000 or 1s) and
-> > -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
-> > +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
-> >  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-a=
-way
-> >  real-time tasks will not lock up the machine but leave a little time t=
-o recover
-> >  it.  By setting runtime to -1 you'd get the old behaviour back.
->=20
-> Read on its own, this now says SCHED_OTHER gets nothing and nothing
-> protects it from run-away RT tasks, which isn't the case. The fair
-> server is set up per-rq whatever RT_GROUP_SCHED is, so fair tasks still
-> get their 5% (50ms/1s by default) also with RT_GROUP_SCHED enabled, in
-> root and child groups alike. So I believe I agree with Matteo's v7
+Hey all,
 
-Ehm. So if the fair-server is also throttling RT-Groups-RT-Tasks in
-favour of SCHED_OTHER, why does it have still have still its own
-throttling? My understanding was that it does not=E2=80=A6=20
+the current NVMe authentication code is using a hand-crafted key
+structure; idea was to have the initial implementation with a minimal
+set of dependencies.
+(And me not having a good grasp on how to use the kernel keyring :-)
+That had the drawback that keys always had to be specified on the
+nvme-cli commandline, so the use of pre-populated keys (eg from an
+external key store) is not possible.
 
-> comment. can't we say something like the following?
->=20
->   The default values for sched_rt_period_us (1000000 or 1s) and
->   sched_rt_runtime_us (1000000 or 1s) don't throttle RT tasks at the
->   group level. Starvation of SCHED_OTHER tasks is prevented by the fair
->   server, which reserves 5% of each CPU for them by default, see
->   Documentation/scheduler/sched-deadline.rst.
->=20
-> Changelog typos: "can no be", "distors", "is stuck can only".
+So this patchset switches the authentication code over to use
+'struct key' to hold DH-HMAC-CHAP secrets. User-facing interfaces
+(namely argument to 'nvme connect') remain the same, but the key data
+is converted into keys which are stored as a new key type 'dhchap' with
+a random UUID as description. These 'generated' keys are ephemeral and
+not linked to any keyring to avoid interactions from userspace.
+Pre-populated keys on the host side can be specified by using the new
+settings 'kxchap_host_key' and 'kxchap_ctrl_key', which accepts a key
+serial as argument. The keys have to be reachable from the session
+keyring; other keyrings can be linked into that to make them available
+for authentication. Once pre-populated keys are used the keys themselves
+cannot be exchanged; if a key rotation is requested the keys themselves
+need to be updated via 'keyctl update', and the key serial needs to
+be written into the 'kxchap_host_key' or 'kxchap_ctrl_key' sysfs attribute
+to start re-authentication.
+For the target side the configuration interface stays the same, only the
+'dhchap_key' and 'dhchap_ctrl_key' configfs attributes now accept a
+key serial, too. Once a new key is written into the configfs attribute
+the old key gets invalidated so that any currently running authentication
+is not interrupted.
 
-Let me pull that in
+The entire patchset can be found at
+git://git.kernel.org/pub/scm/linux/kernel/git/hare/nvme.git
+branch dhchap-keyring.v12
 
-> With that:
->=20
-> Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
->=20
-> Thanks,
-> Juri
+As usual, comments and reviews are welcome.
 
-Sebastian
+Signed-off-by: Hannes Reinecke <hare@kernel.org>
+---
+Changes in v12:
+- Added a lock to protect key rotation on the target
+- More Reviewd-by tags
+- More fixes from sashiko
+- Link to v11: https://lore.kernel.org/r/20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org
+
+Changes in v11:
+- Dropped calls to key_invalidate() for generated keys
+- Another round of fixes from sashiko
+- Added Reviewed-by tags
+- Link to v10: https://lore.kernel.org/r/20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org
+
+Changes in v10:
+- Another round of fixes from sashiko
+- Switch to ephemeral keys for generated dhchap keys
+- Link to v9: https://lore.kernel.org/r/20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org
+
+Changes in v9:
+- Rework to drop the key description argument.
+- Use 'lookup_user_key' as suggested by Eric Biggers
+- Use 'struct key' to pass key references
+- Reshuffle patches
+- Link to v8: https://lore.kernel.org/r/20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org
+
+Changes in v8:
+- Included fixes from sashiko
+- Separated out 'psk' and 'dhchap' keytype in separate files
+- Link to v7: https://lore.kernel.org/r/20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org
+
+Changes in v7:
+- Fixup next round of issues from sashiko
+- Modify to use key_serial_t instead of 'struct key' to pass key references
+- Include suggestions from Martin Belanger
+- Link to v6: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v6-0-5082a49715ab@kernel.org
+
+Changes in v6:
+- Fixup next round of issues from sashiko
+- Fixup kbuild robot issues
+- Link to v5: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v5-0-81eefb4c0724@kernel.org
+
+Changes in v5:
+- Fixup issues found by sashiko
+- Link to v4: https://lore.kernel.org/r/20261120-dhchap-keyring-v4-v4-0-5f8c7d9926ee@kernel.org
+
+---
+Hannes Reinecke (11):
+      nvme-auth: modify nvme_auth_transform_key() to return status
+      nvme-keyring: use user_describe()
+      nvme-keyring: drop nvme_tls_psk_revoked()
+      Documentation/security/keys: fixup function name
+      nvme-auth: wait for authentication to finish when changing keys
+      nvme-common: Separate out keytype 'psk'
+      nvme-keyring: add 'dhchap' key type
+      nvme-auth: switch to use 'struct key'
+      nvme: parse dhchap keys during option parsing
+      nvmet-auth: parse dhchap key from configfs attribute
+      nvme-auth: distinguish between generated and pre-provisioned keys
+
+ Documentation/ABI/stable/sysfs-nvme  |  33 +++-
+ Documentation/security/keys/core.rst |   2 +-
+ MAINTAINERS                          |   2 +
+ drivers/nvme/common/Kconfig          |  12 ++
+ drivers/nvme/common/Makefile         |   4 +
+ drivers/nvme/common/auth.c           | 220 +++++++++------------
+ drivers/nvme/common/keyring.c        | 155 ++++-----------
+ drivers/nvme/common/keytype-dhchap.c | 363 +++++++++++++++++++++++++++++++++++
+ drivers/nvme/common/keytype-psk.c    | 126 ++++++++++++
+ drivers/nvme/host/Kconfig            |   1 -
+ drivers/nvme/host/auth.c             | 153 ++++++++++-----
+ drivers/nvme/host/fabrics.c          | 178 ++++++++++++++---
+ drivers/nvme/host/fabrics.h          |  14 +-
+ drivers/nvme/host/nvme.h             |   6 +-
+ drivers/nvme/host/sysfs.c            | 310 ++++++++++++++++++++++++------
+ drivers/nvme/host/tcp.c              |  23 ++-
+ drivers/nvme/target/Kconfig          |   1 -
+ drivers/nvme/target/auth.c           | 196 +++++++++++--------
+ drivers/nvme/target/configfs.c       |  62 ++++--
+ drivers/nvme/target/nvmet.h          |  15 +-
+ drivers/nvme/target/tcp.c            |  13 +-
+ include/linux/nvme-auth.h            |  15 +-
+ include/linux/nvme-keyring.h         |  48 ++++-
+ 23 files changed, 1424 insertions(+), 528 deletions(-)
+---
+base-commit: 68099cf27253a8c89d703a282d3d811446d9453b
+change-id: 20261120-dhchap-keyring-v4-09f0bac1d8c5
+
+Best regards,
+-- 
+Hannes Reinecke <hare@kernel.org>
+
