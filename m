@@ -1,78 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614785;
-	b=BJZ5aB3Oj64o2G6X/DcAWmAP0Nu6xcMOMq6ON6FYoRJM0CtGOnJzL0gJ/xvCwMeGbK/T
-	 1FcaZhEin1wkqFTc6xBibq73sNmSx2isUSRxLg+TwW6wj3nPeForZq4hf8sqidadQSVGe
-	 71NLnOZV03WdvOvWTeGI+WQza6HOqcRS1rrKV47svM2pNCWA4WX4W2r38OsaK54jAtXdX
-	 dYUl3tGEpWaRQbH/I/617NtJFscozMaLdYpX3EBUX8W4co1eFVnH8vKRVV/3y0CrlzAan
-	 OGp0bOlAFIDfE4NyDXhftSksZy66xSSR1PFXVeokYADBjyhvOzq0MGmhTZm/k+BWXZg==
+	t=1797615187;
+	b=wiOYu6Nfkl7WdFCGxSJqEnaBxbD21TtjMkoaKQww8rruF1YvGMV8vVxfCAYgpEvFMCFp
+	 E5MUa3GMwtH6lYBhu7Ain2nWoEP/LtWFNJ0XoxNJL6g8JBgq5LzlELSFUn7Wc2dY+wppp
+	 pIR1iPoU2r0nkn66ecuey28Pr0qtm8tkcm30Y7niZ2vXiJpEVqPRKLoo+OI5hjuX8b0A8
+	 N0Q3GtqjpTxYyiZGxdEC2uRSJ+L0qbyCcsd/GtAoWNwyeysMi1KzCV5fyBfNWpGORExju
+	 1h9kVVRM7acoc9tNcAskLlBVQcSlA7B6i0uhLjHb3et3hKnbbutOXO28vTy0YuOSiag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615187;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hzSbHIIsZHPL2l0CiK6KWzw3MApidS+0dbzJJwFy/CU=;
-	b=Pn8QxTsk78WblmaJ8oeEgNVhp2/wOe5Lm9jRmAzLqRJlfcYQGo65DgMk8EN1pTYsdB3o
-	 +M8mPPZ4h1nm5z1oC3MNPJll0ERJHZr/sliv/7XthsBRFiZm09j5IurLRPYAWrS2fz28y
-	 7yEdHNlZgjuGA3YfPRwC1ImSXV2RBi/HesHFT3DYGYMgIht1ZGmwnVyTSBeCZoDBOaivW
-	 ojWLvSF+NuuLKZp0fQWkU6V4xX6djiYHiJxflCNHbEjU5/Kz9jPZkKjYRcoqjEOr9Hxt0
-	 c+4emPHffF5ghiaaPeTz9TkbUX/vxmBbnkFwkcgfzXI/1T5MJ13nUmt8Sy712DPxbeA==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=cCtQVMD4LJ27R6Xz3QTTOpYhLWx7B+uBzCTaEQwV4Lw=;
+	b=eAEhMl4Rg1HLVu8HszZGCuMsMN4cd0WmbemakIeKnVkE0JY0dQFAKxRBJ0DDk0bHcAbx
+	 7G6tdtX4EFZufO1duRjcY3c3PU/oGjeN87IPFzY601Klw2ZWI24VzGDcNnDpAR9+UU/4r
+	 JdhxCUCv5ujDA/o986Wj9EuPr1aEc8FBSRmzqhWRdm+JrxZ7Y29Apo8/ObD1YFmDmRS6g
+	 C9yWH4ygufyL3N08wu1bLsjWzDPw7cZs0YaSmy2KgFLVXXMYXDJfqhOvc6fwC1XdOVxr+
+	 YaDgANQt99Vo+XVjULNhPl8YBCdUcXGuzhImyXIk3jwBwZIAWL4WG73oL+lo9bG1/UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhWi0YFq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSugPrRT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2398B606A32D;
-	Fri, 18 Dec 2026 17:26:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD4B606A32D;
+	Fri, 18 Dec 2026 17:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhWi0YFq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B61DC1F000D9;
-	Fri, 18 Dec 2026 17:26:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSugPrRT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BB51F000DA;
+	Fri, 18 Dec 2026 17:33:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614784;
-	bh=hzSbHIIsZHPL2l0CiK6KWzw3MApidS+0dbzJJwFy/CU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PhWi0YFqdszg0WX101DUgRAvDVNZKByWS6VICNZ85UBHfFZ0c74TMcRXB/ro6YeFU
-	 zNhd5vJnM15l6R9ubFyWaqTuByovQSp59KkozQFrHYN3uP2bv2ODd1sG4fwubKJGCH
-	 FZs2F6y3GGnjSqM88Z/6wQGpIo/UEUPWBaNbavmyswv33DJWmynpR9Hvk/49JRYec3
-	 ChDFYMZHW8bVo++3j2gcxG6d6E+IjUcFx2JrgHdk0851cuJ8vVabNpYBI8Wc1G7E8n
-	 QkfI3odvuMCpvamg8ZbksPXuO8KiMSuG1eoJthtpanVWWb3DkpVT6snD1YIVjcq0bu
-	 C0Wjzia33B3MA==
-Date: Fri, 18 Dec 2026 09:26:24 -0800
+	s=k20260515; t=1797615187;
+	bh=cCtQVMD4LJ27R6Xz3QTTOpYhLWx7B+uBzCTaEQwV4Lw=;
+	h=Date:From:To:Cc:Subject;
+	b=SSugPrRT1MGZVs7eD43DslCFlC+zazDNhXctXvUFi/HXAVfYUq0Al6NNKarIYMDkY
+	 yoguzT3xkgxF6vsFloqMJQG1StkUhThMcvJ1CM7cnsnAX8QlOrIR5oW3/H5UVM3jol
+	 r6mf8BC3u84lgn1RZxd1jt4l5TP1zrONmL4gFrKurFdX3Y8Tgci4AdOamx26OXbSaZ
+	 BLzdw9RWM2S/mCEDrUG23n8yyPHMBoSyYOPmVQR0gAcb7ZWlQYkDUF/cekEWplnTal
+	 PyoOjCriOtyM4qz7si3yAVWamFhlNEWTyWV0kueGlrp8SULS6hrUv82b4QIogIsRWp
+	 La19Hv1nH1jBw==
+Date: Fri, 18 Dec 2026 09:33:07 -0800
 From: Kees Cook <kees@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	"Hallgrimur H. Gunnarsson" <halg@google.com>,
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
+To: Willy Tarreau <w@1wt.eu>
+Cc: Security Officers <security@kernel.org>,
 	Jonathan Corbet <corbet@lwn.net>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Singh KP <kpsingh@kernel.org>,
-	Casey Schaufler <casey@schaufler-ca.com>,
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
-	LSM List <linux-security-module@vger.kernel.org>,
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
-	keyrings@vger.kernel.org,
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <1797613639.94342a57146408d7@kernel.org>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
- <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
- <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] docs: security-bugs: ask for a fix up front for AI-found
+ bugs
+Message-ID: <20261217135322.3660927-1-kees@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,80 +64,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
 
-On Fri, Dec 18, 2026 at 08:16:21AM -0800, Andy Lutomirski wrote:
-> It's useful because people want to run entire host systems with nnp
-> set but still run non-nnp containers on them.  That needs an escape
-> hatch.
+The paragraph on AI-found bugs, which is the first thing an AI reporter
+reads, says to treat the bug as public but doesn't ask for a fix. That
+only comes much later, under "Propose a Fix", which also reads as
+optional ("if a fix is proposed"), while coding-assistants.rst says that
+writing the fix is not optional.
 
-I'd really like to do this without an escape hatch. What I like most
-about NNP is that it's easy to reason about for mere mortals: once it's
-set, neither the task nor anything it ever starts can gain privileges by
-exec. Nobody has to know about user namespaces or LSMs to understand
-that. It's also what we've documented since v3.5 ("cannot be unset"), and
-others build on it. systemd.exec(5) calls it "the simplest and most
-effective way to ensure that a process and its children can never elevate
-privileges again". With CLONE_CLEAR_NNP, all of that gets an "unless",
-and I really don't like it.
+Ask for a tested fix in that first paragraph, rename the later point to
+"Send a Fix" and say there that a fix is required, and rename its
+section to include "and fix". And "resorted to" is weird; just say
+"used".
 
-I think we can avoid it because NNP doesn't have to be set on the entire
-host. PID 1 and the container manager are root with all capabilities
-anyway, so there's nothing they could gain by exec. It's enough if
-everything else gets it when it's started, which is what CLONE_NNP does:
+The next paragraph still asks everybody who is unsure to report
+privately. Ask that only of those who didn't use AI.
 
-  PID 1                               no NNP, but already privileged
-  |-- sshd, user sessions, services   NNP, for good
-  `-- container manager               no NNP, but already privileged
-      |-- container                   no NNP, setuid works
-      `-- container that wants it     NNP, for good
+I found the line-wrapping hard to read the diff, so here's a trimmed
+version of "git diff --word-diff":
 
-systemd can do that today. The problem is only that NoNewPrivileges= in
-system.conf sets NNP on PID 1 itself, so "Individual units cannot disable
-this option". As a default for all services, it can be turned off for the
-one that needs it:
+  If you [-resorted to-]{+used+} AI assistance to identify a bug, you
+  must treat it as public{+, and send a tested fix for it+}. While you
+  may have valid reasons to believe it is not{+ public+}, [...]
+  needless embargo. {+A tool able to find a bug is almost always able
+  to fix it (see "Send a Fix" below), and the fix is posted publicly
+  like any other fix (see "Sending a fix").+} This applies [...]
 
-  /etc/systemd/system/service.d/10-nnp.conf:
-    [Service]
-    NoNewPrivileges=yes
+  If you {+did not use AI to find the issue and+} are unsure whether
+  [-an issue-]{+it+} qualifies, err on the side of reporting privately:
+  [...] Reporting ordinary {+or AI-discovered+} bugs to the security
+  list, however, [...]
 
-  /etc/systemd/system/containerd.service.d/50-nnp.conf:
-    [Service]
-    NoNewPrivileges=no
+  Responsible use of AI to find {+and fix+} bugs
 
-Here's where a setuid-root "sudo" works with each of the two, tested with
-systemd 262 as PID 1, on v7.3 with your two patches:
+  [-Propose-]{+Send+} a Fix: [...] [-Please ask-]{+Ask+} your tool to
+  [-propose-]{+write+} a fix and test it before reporting the
+  problem{+: a fix is required, as the procedure in
+  Documentation/process/coding-assistants.rst describes+}. [...] the
+  issue is likely not a security bug{+, but still worth fixing+}.
+  [-In any case, if a fix is proposed, it-]{+The fix+} must adhere to
+  [...]
 
-                                NNP on PID 1,      NNP on each service
-                                CLONE_CLEAR_NNP    but the manager
-  user session on the host      no                 no
-  container with a userns       yes                yes
-  container without a userns    no                 yes
-  joining one, by setns()       no                 yes
+Built with "make SPHINXDIRS=process htmldocs" (Sphinx 9.1.0); the
+changed text adds no warnings.
 
-So CLONE_CLEAR_NNP isn't even enough here. Docker and Kubernetes don't
-use user namespaces unless they're asked to, and "docker exec" would need
-a way to clear NNP in setns(), too.
+Reviewed-by: Willy Tarreau <w@1wt.eu>
+Signed-off-by: Kees Cook <kees@kernel.org>
+---
+v2:
+- Only ask those who didn't use AI to report privately when unsure (James
+  Bottomley)
+v1: https://lore.kernel.org/all/20261217050604.i.756-kees@kernel.org/
 
-What's left is rootless containers, since the user's session has NNP. But
-setuid programs only matter there if more than one UID is mapped, and
-newuidmap can't do that with NNP, because it gains its own privileges by
-exec. So the session has to ask a service for the UIDs anyway, such as
-systemd-nsresourced, and a service can start the container, too. In the
-test, a small socket-activated one did that: it takes the UID from
-SO_PEERCRED, creates the user namespace, and starts the container in it.
+ Documentation/process/security-bugs.rst | 59 +++++++++++++------------
+ 1 file changed, 31 insertions(+), 28 deletions(-)
 
-If it turns out that we must have the flag, then Smack is
-still missing.  It also refuses to change labels on exec with NNP
-(smack_bprm_creds_for_exec()), but only AppArmor and SELinux have the new
-hook. With your patches, a task labeled "Sandbox" that runs a program
-with SMACK64EXEC "Service" gets -EPERM with NNP, but runs as "Service"
-after CLONE_CLEAR_NNP.
+diff --git a/Documentation/process/security-bugs.rst b/Documentation/process/security-bugs.rst
+index b37d9ed94f6e7..af1951379b2e5 100644
+--- a/Documentation/process/security-bugs.rst
++++ b/Documentation/process/security-bugs.rst
+@@ -39,25 +39,27 @@ can be easily exploited, representing an imminent threat to many users.  Before
+ reporting, consider whether the issue actually crosses a trust boundary on such
+ a system.
+ 
+-**If you resorted to AI assistance to identify a bug, you must treat it as
+-public**. While you may have valid reasons to believe it is not, the security
+-team's experience shows that bugs discovered this way systematically surface
+-simultaneously across multiple researchers, often on the same day. Others are
+-then likely to be already working on exploiting the same bug, so keeping it
+-private would protect nobody, while handling it publicly lets everyone fix it
+-quickly without wasting time in a needless embargo. This applies even when the
+-bug falls within the threat model: only the fix and its description are made
+-public, and reporters following this procedure will never be blamed for it. In
+-any case, do not publicly share a reproducer, as this could cause unintended
+-harm; just mention that one is available and maintainers might ask for it
+-privately if they need it, or better, send it upfront in a separate message to
+-maintainers only.
+-
+-If you are unsure whether an issue qualifies, err on the side of reporting
+-privately: the security team would rather triage a borderline report than miss
+-a real vulnerability.  Reporting ordinary bugs to the security list, however,
+-does not make them move faster and consumes triage capacity that other reports
+-need.
++**If you used AI assistance to identify a bug, you must treat it as public,
++and send a tested fix for it**. While you may have valid reasons to believe it
++is not public, the security team's experience shows that bugs discovered this
++way systematically surface simultaneously across multiple researchers, often
++on the same day. Others are then likely to be already working on exploiting
++the same bug, so keeping it private would protect nobody, while handling it
++publicly lets everyone fix it quickly without wasting time in a needless
++embargo. A tool able to find a bug is almost always able to fix it (see "Send
++a Fix" below), and the fix is posted publicly like any other fix (see "Sending
++a fix"). This applies even when the bug falls within the threat model: only
++the fix and its description are made public, and reporters following this
++procedure will never be blamed for it. In any case, do not publicly share a
++reproducer, as this could cause unintended harm; just mention that one is
++available and maintainers might ask for it privately if they need it, or
++better, send it upfront in a separate message to maintainers only.
++
++If you did not use AI to find the issue and are unsure whether it qualifies,
++err on the side of reporting privately: the security team would rather triage a
++borderline report than miss a real vulnerability.  Reporting ordinary or
++AI-discovered bugs to the security list, however, does not make them move
++faster and consumes triage capacity that other reports need.
+ 
+ Preparing your report
+ ---------------------
+@@ -122,8 +124,8 @@ In addition, the following information are highly desirable:
+     the issue appear. It is useful to share them, as they can be helpful to
+     keep end users protected during the time it takes them to apply the fix.
+ 
+-Responsible use of AI to find bugs
+-----------------------------------
++Responsible use of AI to find and fix bugs
++------------------------------------------
+ 
+ A significant fraction of bug reports submitted to the security team are
+ actually the result of code reviews assisted by AI tools. While this can be an
+@@ -161,13 +163,14 @@ handle:
+     report will be posted to a public list, the reproducer must only be
+     shared privately with the maintainers.
+ 
+-  * **Propose a Fix**: Many AI tools are actually better at writing code than
+-    evaluating it. Please ask your tool to propose a fix and **test it** before
+-    reporting the problem. If the fix cannot be tested because it relies on
+-    rare hardware or almost extinct network protocols, the issue is likely not
+-    a security bug. In any case, if a fix is proposed, it must adhere to
+-    Documentation/process/submitting-patches.rst and include a 'Fixes:' tag
+-    designating the commit that introduced the bug.
++  * **Send a Fix**: Many AI tools are actually better at writing code than
++    evaluating it. Ask your tool to write a fix and **test it** before
++    reporting the problem: a fix is required, as the procedure in
++    Documentation/process/coding-assistants.rst describes. If the fix cannot be
++    tested because it relies on rare hardware or almost extinct network
++    protocols, the issue is likely not a security bug, but still worth fixing.
++    The fix must adhere to Documentation/process/submitting-patches.rst and
++    include a 'Fixes:' tag designating the commit that introduced the bug.
+ 
+ Failure to consider these points exposes your report to the risk of being
+ ignored.
 
-Is there a case that I've missed, and that only works with the flag? I
-really really do not want to break the "never gets unset" contract.
-
--Kees
-
--- 
-Kees Cook
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
