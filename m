@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588035;
-	b=i4ItX/plZxvuh4SBKA/YkYeNLjSvA2Lg1Fv5xtsQqc6NWBhODrnuDZNuB2/PN3MWKR7C
-	 K4yO6XOOH9xDX8JG4t+pRaQ4Y3fOL/vSZ2x2kp1XeSMb1U9in3toK3HahDLtMAEQw/xQj
-	 08szCV1Q4f3MsNaQZRoLqRTRq74GaAs8XHka4jsrf3Jmwg6h9Fwelrgpmk1WEZmCXyfI2
-	 HeW6IfM4WR9uVnFTpIO+vjHIVK7GbFoXM4SLeYEHGkrZGD7eYPavLrWD2RBrjwkpeQrfX
-	 14fSzKx9B+w2SRTgHzakbagsCksikbeWIESHnx34wsOeEG/lD1cp5snhDmR6cltDrvw==
+	t=1797588822;
+	b=mSURHEO8cqqregt32KzErzoJ2PmF9NbmyKL6lDlNcIncyroriwnYyFLDlKjfdfkBE5qL
+	 yjaARtjzSIKF5nlQOFeOql2H94UcSMO9D3O9pOFN6zrvNK5FV8tauKtrTDarQ8SRcoS8I
+	 mNSQO1jX9huugB9DfKHCS3D5ViVVin/JvQzvqiqoBhntRXc48AVr7gUNenzwfEXU6yA4a
+	 EoewXzMnGnE4dlVbQRszK9Uked6n12jCI5QuIe3EQgFjYZwopRU4DikUhxA9ixitiAaBG
+	 vrGUkIX/O5gcZvn0z1Xr8bKl7kAA3+GyFGzfsNRmTYvIG5KDdSE1kbuSPKl73Z5k+BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588035;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=AvM7ctIvtmdCvPGi3Z8kcNUOR6zCHjeowheR2gNCptE=;
-	b=jazY+7P8jtDH++tFa+HAz7sgPQNYOCg59VOBjUSiUQWfOGTeb1ZwpzIV2VBNxDN4lfs6
-	 z6jJUmIW4Zmp/x9qbFmA8CTig8LkWFn+WBwollyqNbxJLMzNXiIWlO7tVwIQj1Zi5pbg4
-	 0gMxMqvmrgYBCEJe3aX+H1p8Jnb0p4jp6nwgrWiFFlBUyReWogMuY4M/8X/wLFxNCMZ6h
-	 HNX/UNLvoZJhNp3LH9OD1If2eNhWmCFX2Ww4lOo30t7mA9uhfjKGjhLy3zI1hvF858tv9
-	 yIW8NjTT7jTU/LeCKtFRYalcX9qDo8RB6CMs+tpKZM/N2/zU1gqvexSi8lmgXbd1Ijg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588822;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AE5WItFwqR+ijJW4qJdFOte5JI2Ft04waHsRmMbjv48=;
+	b=Wv8OkmbZbXqRGFrcUVpqV67VHF+DFRYy7R23DxFVTb/t+za0Vhl+DuVcJeFwNSU/dRzG
+	 m2hfHL9gKNI6PFWD1dJtZHczGsGS7U+lKM8+eoYQAgCcPwZf9XL4dI8Sj6geK9QdMhyPi
+	 HmPtKkpMKYML32n7gSGFu708p407C9CTok9b72pyHoeZtHytaCufVysV7WX6KJsA8labL
+	 F1hrkoPVpRBHDhk6WRt3zkIu7OPD5Bk28O9MRZulSxBfWmoA55j8EZvDJHmJS27VIiQQe
+	 oilJn0RV3oNWwY1k9rolvDL5qIX/6VDF2JTz7ZO33UplEEgG+dbYsSPvD/GoYx6zTLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B2kWecQO;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66B58606A32E;
-	Fri, 18 Dec 2026 10:00:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B58606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nfKwTwdO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dEa4nIVj;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE42606A32E;
+	Fri, 18 Dec 2026 10:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE42606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B2kWecQO
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DB3CC143D;
-	Fri, 18 Dec 2026 02:00:31 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.81.85])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DF4F43F632;
-	Fri, 18 Dec 2026 02:00:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797588034; bh=HjE/44KH1zbo3TMFNaHY9HEQHCWahl0xA22j5+ckLok=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=B2kWecQObQPEE6UF+bzCT/SC1USpx7rNDUOS5hv+oZ7vEUDBNSCEDiUfeuGdHdOZ0
-	 D+r79lrEcw9rCSCGQSMxgxFesGlNZ8Bvw49lgOjHiMB3xMMl/N6Sl6GLdov8rYACRr
-	 4YtEwPh/lkq1u1B0ZVWSzR3/neRIJ4GYMXOQ96Xc=
-Message-ID: <47f7aa38-b828-4771-8fbd-1d6dc01b7ce9@arm.com>
-Date: Fri, 18 Dec 2026 10:00:30 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nfKwTwdO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dEa4nIVj
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797588820;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AE5WItFwqR+ijJW4qJdFOte5JI2Ft04waHsRmMbjv48=;
+	b=nfKwTwdOyDNafMwM4Ip22Zk4taq59CMUawAe2ViXpmyiUDJEyBFB+3ucrR6QLLxrUyPOYw
+	kBSVXAHVsokG8n17zHOCYvyyj9xP8A87LqSfb35BqkS1oS/Q/w9sqYyY1jQJmXlLXLtSWh
+	s3PoBE1g+TzQozZG3eFwR9tfn6F6S1CaOJrJ6JtoFchSunFsxuxYeub1sWsNsHqliu84dS
+	4JfaossD47NnyXGn6kFFk6eqtz1PP2YWqsWNvHsjovbXO5KBEf2SxJ+3WHsUjKlSXmbjeq
+	xG1xXKJM4PQG/Lui30V77+G6aux+3cC+06ACl/aN/3l5BvJZjrSJ0QodfBy5Zw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797588820;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AE5WItFwqR+ijJW4qJdFOte5JI2Ft04waHsRmMbjv48=;
+	b=dEa4nIVjnSei+yJEa3Ckuw5N2nw2O8Q+9+73L0A/Xv6mpjfEovEneRKnCz1FKXYqJgBMY6
+	SW77AmgBaNtvA9Aw==
+To: linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Matteo Martelli <matteo.martelli@codethink.co.uk>
+Subject: [PATCH v8 1/6] sched: Mark RT_GROUP_SCHED broken
+Date: Fri, 18 Dec 2026 11:13:26 +0100
+Message-ID: <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de>
+In-Reply-To: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,87 +109,191 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH] fs/resctrl: Return unhandled monitor read errors
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
- Tony Luck <tony.luck@intel.com>, Reinette Chatre <reinette.chatre@intel.com>
-Cc: x86@kernel.org, James Morse <james.morse@arm.com>,
- Jonathan Corbet <corbet@lwn.net>, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261218034833.71617-1-jiangtianfeng@linux.alibaba.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261218034833.71617-1-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Jiangian,
+The RT_GROUP_SCHED is broken beyond repair and it is best to not enable
+it during compile. If enabled it is recommended to disable it at boot
+time with the rt_group_sched=3D option.
+With it enabled it is not possible to set the policy of a task to
+SCHED_{FIFO|RR} because its cgroup has no runtime assigned. The runtime
+can not be assigned with cgroup v2. The root group has however all the
+runtime assigned meaning the global sysctl runtime parameter
+(sched_rt_runtime_us) can no be reduced because the new bandwidth will
+be less than what is current available.
+It is possible to schedule SCHED_DEADLINE tasks but the admission
+control is stuck can only be disabled via -1 (same sysctl parameter).
 
-On 18/12/2026 03:48, Jiangtian Feng wrote:
-> rdtgroup_mondata_show() handles EIO, EINVAL and ENOENT with special text,
-> but other negative errors fall through to printing rr.val as a numeric
-> value. For example, MPAM can return -EBUSY when a CSU counter remains
-> NRDY after its final read attempt, which would otherwise look like a
-> successful zero occupancy reading.
+As a result all major distors (Debian, Open Suse, Fedora, Archlinux)
+have it disabled.
 
-Yes, there is some discussion around this in this thread [1].
+There is work on Hierarchical constant bandwidth server (HCBS) which aim
+to group multiple real-time tasks within one deadline configuration.
 
-[1] https://lore.kernel.org/linux-arm-kernel/1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com/
+Mark CONFIG_RT_GROUP_SCHED broken. Move code which is not under
+RT_GROUP_SCHED but only used by it within its IFDEF section. This
+includes also RT_RUNTIME_SHARE.
+Update the documentation, to state that it is not related to real-time
+tasks in general but only to RT-group scheduling. While at it, also
+update the current defaults.
 
-> 
-> Return unhandled negative errors to userspace instead of printing rr.val.
-> The existing special errors and successful zero or nonzero values remain
-> unchanged.
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+---
+ Documentation/scheduler/sched-rt-group.rst |  7 ++++++-
+ init/Kconfig                               |  2 +-
+ kernel/sched/features.h                    |  2 ++
+ kernel/sched/rt.c                          |  6 ------
+ kernel/sched/sched.h                       | 19 +++++++++++--------
+ 5 files changed, 20 insertions(+), 16 deletions(-)
 
-Reporting an unsanitized and unconsidered error code to the user from the architecture code is likely to inadvertently
-expose the internal workings of the architecture code to the user.
+diff --git a/Documentation/scheduler/sched-rt-group.rst b/Documentation/sch=
+eduler/sched-rt-group.rst
+index ab464335d3204..cd69c93baeb6a 100644
+--- a/Documentation/scheduler/sched-rt-group.rst
++++ b/Documentation/scheduler/sched-rt-group.rst
+@@ -18,6 +18,11 @@ Real-Time group scheduling
+ 0. WARNING
+ =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+=20
++ This document applies to RT group scheduling provided by CONFIG_RT_GROUP_=
+SCHED.
++ If you don't use RT-group scheduling, schedule real-time tasks and experi=
+ence
++ throttling issues please look into Documentation/scheduler/sched-deadline=
+.rst
++ for the fair_server.
++
+  Fiddling with these settings can result in an unstable system, the knobs =
+are
+  root only and assumes root knows what he is doing.
+=20
+@@ -111,7 +116,7 @@ lack an EDF scheduler to make non-uniform periods usabl=
+e.
+ ---------------------
+=20
+ The default values for sched_rt_period_us (1000000 or 1s) and
+-sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
++sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
+ SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
+ real-time tasks will not lock up the machine but leave a little time to re=
+cover
+ it.  By setting runtime to -1 you'd get the old behaviour back.
+diff --git a/init/Kconfig b/init/Kconfig
+index c4ef0d354c7d0..a20825e8ef628 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -982,7 +982,7 @@ config CFS_BANDWIDTH
+=20
+ config RT_GROUP_SCHED
+ 	bool "Group scheduling for SCHED_RR/FIFO"
+-	depends on CGROUP_SCHED
++	depends on CGROUP_SCHED && BROKEN
+ 	default n
+ 	help
+ 	  This feature lets you explicitly allocate real CPU bandwidth
+diff --git a/kernel/sched/features.h b/kernel/sched/features.h
+index 8f0dee8fc4755..acc1c3fdfe2a2 100644
+--- a/kernel/sched/features.h
++++ b/kernel/sched/features.h
+@@ -122,7 +122,9 @@ SCHED_FEAT(RT_PUSH_IPI, false)
+ # endif
+ #endif
+=20
++#ifdef CONFIG_RT_GROUP_SCHED
+ SCHED_FEAT(RT_RUNTIME_SHARE, false)
++#endif
+ SCHED_FEAT(LB_MIN, false)
+ SCHED_FEAT(ATTACH_AGE_LOAD, true)
+=20
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+index 81a71aa5f094a..6320d095e0c38 100644
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -950,12 +950,6 @@ static inline const struct cpumask *sched_rt_period_ma=
+sk(void)
+ 	return cpu_online_mask;
+ }
+=20
+-static inline
+-struct rt_rq *sched_rt_period_rt_rq(struct rt_bandwidth *rt_b, int cpu)
+-{
+-	return &cpu_rq(cpu)->rt;
+-}
+-
+ static void __enable_runtime(struct rq *rq) { }
+ static void __disable_runtime(struct rq *rq) { }
+=20
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index c6337416d03d7..8503dcf25cb99 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -313,6 +313,7 @@ struct rt_prio_array {
+ 	struct list_head queue[MAX_RT_PRIO];
+ };
+=20
++#ifdef CONFIG_RT_GROUP_SCHED
+ struct rt_bandwidth {
+ 	/* nests inside the rq lock: */
+ 	raw_spinlock_t		rt_runtime_lock;
+@@ -321,6 +322,7 @@ struct rt_bandwidth {
+ 	struct hrtimer		rt_period_timer;
+ 	unsigned int		rt_period_active;
+ };
++#endif
+=20
+ static inline int dl_bandwidth_enabled(void)
+ {
+@@ -581,6 +583,7 @@ extern void start_cfs_bandwidth(struct cfs_bandwidth *c=
+fs_b);
+ extern void unthrottle_cfs_rq(struct cfs_rq *cfs_rq);
+ extern bool cfs_task_bw_constrained(struct task_struct *p);
+=20
++#ifdef CONFIG_RT_GROUP_SCHED
+ extern void init_tg_rt_entry(struct task_group *tg, struct rt_rq *rt_rq,
+ 		struct sched_rt_entity *rt_se, int cpu,
+ 		struct sched_rt_entity *parent);
+@@ -589,6 +592,14 @@ extern int sched_group_set_rt_period(struct task_group=
+ *tg, u64 rt_period_us);
+ extern long sched_group_rt_runtime(struct task_group *tg);
+ extern long sched_group_rt_period(struct task_group *tg);
+ extern int sched_rt_can_attach(struct task_group *tg, struct task_struct *=
+tsk);
++extern void init_rt_bandwidth(struct rt_bandwidth *rt_b, u64 period, u64 r=
+untime);
++extern bool sched_rt_bandwidth_account(struct rt_rq *rt_rq);
++
++static inline int rt_bandwidth_enabled(void)
++{
++	return sysctl_sched_rt_runtime >=3D 0;
++}
++#endif
+=20
+ extern struct task_group *sched_create_group(struct task_group *parent);
+ extern void sched_online_group(struct task_group *tg,
+@@ -889,11 +900,6 @@ struct scx_rq {
+ };
+ #endif /* CONFIG_SCHED_CLASS_EXT */
+=20
+-static inline int rt_bandwidth_enabled(void)
+-{
+-	return sysctl_sched_rt_runtime >=3D 0;
+-}
+-
+ /* RT IPI pull logic requires IRQ_WORK */
+ #if defined(CONFIG_IRQ_WORK) && defined(CONFIG_SMP)
+ # define HAVE_RT_PUSH_IPI
+@@ -3107,9 +3113,6 @@ extern void resched_curr(struct rq *rq);
+ extern void resched_curr_lazy(struct rq *rq);
+ extern void resched_cpu(int cpu);
+=20
+-extern void init_rt_bandwidth(struct rt_bandwidth *rt_b, u64 period, u64 r=
+untime);
+-extern bool sched_rt_bandwidth_account(struct rt_rq *rt_rq);
+-
+ extern void init_dl_entity(struct sched_dl_entity *dl_se);
+=20
+ extern void init_cfs_throttle_work(struct task_struct *p);
 
-It seems reasonable to me that instead an unknown error code could report "Error" and that -EBUSY, where the monitor
-should just be temporarily unavailable can report "Unavailable". The catch all for "Error" should just be thought of as
-a safety net and if there are other error codes that the architecture reports we should be deliberate in how we handle them.
-
-Thanks,
-
-Ben
-
-> 
-> Qoder, an AI coding assistant, identified the error-propagation gap and
-> helped prepare and validate this fix.
-> 
-> Fixes: 4d044c521a63b2cd394ea6e3547012032145e47e ("x86/resctrl: Abstract __rmid_read()")
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-> ---
->  Documentation/filesystems/resctrl.rst | 6 ++++++
->  fs/resctrl/ctrlmondata.c              | 2 ++
->  2 files changed, 8 insertions(+)
-> 
-> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-> index 2750f2eabf70..b98bbddfe13f 100644
-> --- a/Documentation/filesystems/resctrl.rst
-> +++ b/Documentation/filesystems/resctrl.rst
-> @@ -644,6 +644,12 @@ When monitoring is enabled all MON groups will also contain:
->  	each instance of an L3 cache. Each directory contains files for the enabled
->  	L3 events (e.g. "llc_occupancy", "mbm_total_bytes", and "mbm_local_bytes").
->  
-> +	A read can fail when the underlying counter cannot be read. The existing
-> +	"Error", "Unavailable", and "Unassigned" strings
-> +	retain their special meanings. Other negative errors are returned to the
-> +	caller instead of being formatted as numeric values, so a read failure can
-> +	be distinguished from a valid zero reading.
-> +
->  	If telemetry monitoring is enabled, there will be a "mon_PERF_PKG_YY"
->  	directory for each physical processor package. Each directory contains
->  	files for the enabled telemetry events (e.g. "core_energy". "activity",
-> diff --git a/fs/resctrl/ctrlmondata.c b/fs/resctrl/ctrlmondata.c
-> index cafebdff70dc..80119e8c0cdf 100644
-> --- a/fs/resctrl/ctrlmondata.c
-> +++ b/fs/resctrl/ctrlmondata.c
-> @@ -765,6 +765,8 @@ int rdtgroup_mondata_show(struct seq_file *m, void *arg)
->  		seq_puts(m, "Unavailable\n");
->  	else if (rr.err == -ENOENT)
->  		seq_puts(m, "Unassigned\n");
-> +	else if (rr.err)
-> +		ret = rr.err;
->  	else if (evt->is_floating_point)>  		print_event_value(m, evt->binary_bits, rr.val);
->  	else
+--=20
+2.55.0
 
