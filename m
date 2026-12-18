@@ -1,75 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578954;
-	b=S+j1ZTsbsSkT5byrovJBdbH+yql4z+kjE9Pop1IjNorSmMpYVbwzAdh3nLMqBDIZNhIs
-	 8p3Gt8jzyCt3n0q4rWmRtws9Z9Hq0SPYTfdHeiuGjzectv+M9TiMbzIeiPL3OqycCjmuo
-	 e9+dbIvIhQAHNqTdknTNhQpjCSLFmvIBba+h/owJ4P1IeEXcFkTV0sss1I4VedQubUEYL
-	 ithhms7znnbOSm+qd2U5xWfVfFnKvM3NCn2DVL1SLFKOS72HJglAUZtllMBT5Ew1xhUiz
-	 sxxEcvgCS6HVQsIO8XMU0oI+nYrbpZKNosALwbuZuYJkDYi1XqyJ0qi5iEPtFWpQpeA==
+	t=1797580000;
+	b=za+9YYznIj2dtsLCCKe3olmSDdF3+xPMb7GJ5pWOP2sB5IS7nZequRg5O1Gf+jaLts/A
+	 GPG6nfiitu3wZ/UKoKgDtI+Q08v7BgyEVYyrpBRKa2Z/hCBBvI2xEagYwhrcHz7y+UJNq
+	 GOwvUISs+xatvW1pWKnrXGNj+FfBLoP7Qh58Wdq9jX00b+5607Db41IPkv/rqeNgZMyWS
+	 i7YFtj/1wOwJ/xpCsHni0+KXyFC1Oy3XHwTcntVga0/wWuTA2cfJnLGRvJmwd/YIYf0un
+	 cdRChZKhxssissL+vHkNkvY0zWcU7bMNBgYJuXRjKpV/GjWsjwT8ZIwHeZQTyATCFmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578954;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=fSpdFjc7VvWagL/3i8kelJ7GlamXJ1UkHyzH3TgYzsU=;
-	b=1Z5D+gYh+ie3FJ2Lk/O35qL+js+UbwRllaFQ9AIIK8Qhf/yjTifTwB9uLWeGoGXGMlnA
-	 ROJhyGiEOStcqO6f+g45pyt7g+Fqk9ZTzUHUASX9k0MSXLaW9MvqU9JenFmTT0n6wy7+n
-	 1LAJBzlxjqwBSW2JQdDE0dbSDnoi+I3bfU/MWkmzg3VEbkwcMtgfWqoWepBbfDv4wysy0
-	 KJNn9D5kM+Su+wL920aB8v29U858NnWHb4D2HwOtoNlmW6tZbwA12f2kWSUL+mHudLNZZ
-	 mf6KwqVPBm9Vty9Li6ZihNMkv3cdpzQjVdujvxrerF+qQSH7PT6u+h7AQkXVnu9xY2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580000;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=thYPlGoiEw2mUh2DEEyegBcBpN9dVTd+uCew+9LC9+0=;
+	b=dTpH2Hxg6JVkq/eBeiFUuvT+9VaT5JD1x1lKdasNxSd/4qPrV06VBZ0jZtbHnipm6vCa
+	 z7EJ3R19dCMYrd7N0XBXWn0xT+aWeHjeMVDTa6kd4XxWcoji8FiRpzy79Vn48XfaauoOc
+	 U1cFsRt2/lKiual8GN7+10p+IkAxMEeUCyjFxlp0ZIgpIbVuZEAuG0b3jpA/FSJnEqPnf
+	 NYRPUgjlfrQFnyYOHWRzlwY93TDKLnymVwZIL+flMMxKFobhiHkyxrtL29b76dKm0L2dy
+	 U+3wLuZBWJL3ONddWzGyyu+4mdpL5h7xoFdJKzT4Fh6Vzbw9HCxyjbeB8o3wHtMtQ0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZimJP2+L;
-	arc=none smtp.remote-ip=209.85.210.198
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YF6NRtni;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF10606A680
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 07:29:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF10606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A8A606A689;
+	Fri, 18 Dec 2026 07:46:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZimJP2+L
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e2baaf7599so1961384b3a.2
-        for <linux-doc@vger.kernel.org>; Thu, 17 Dec 2026 23:29:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797578953; x=1798183753; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fSpdFjc7VvWagL/3i8kelJ7GlamXJ1UkHyzH3TgYzsU=;
-        b=ZimJP2+LVAkHPCdrjUJbrd2KHTqX81Bf34/Ws8CzCpmROpT+Tyy6AdevPTKgCwSi90
-         MGprCwXiFM9r43UCuJMieJjwmlfD8Vlf50G3zuFiEXP09/URb0wTemqUsnmvVZjJZY6E
-         /3S2NGYhFC2L8U/YYzoE8OIg6dySOuPdyGzqobFuWZ2lJ+9pRGE5DqazhkjexMhclqvO
-         I05jXWTR8i4psFOVWLCXkjXhNosXpJlpnsAefoRAHRy825l1gw237qNz/cJLGQWVIikM
-         1RXTm9PRwXOtqaikcbHAsJlYKVdTkVO1zsKJtGzUEE0VygIQllzpwC3pWtiCQjj8T0lL
-         vmGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578953; x=1798183753;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fSpdFjc7VvWagL/3i8kelJ7GlamXJ1UkHyzH3TgYzsU=;
-        b=IPdX2AtDNfXlcPqHM3hhFX1J0C+oZ4tzgSqbeKzetwkoCfZ0JsjYUzg1Mck8FgFyDD
-         FBC9zA32Pde/ykIc+U+eSWNPiqQUYZx9pU+baux44L6t5Qibd1f3BzKGdrHuwBGW729e
-         uaDPeaqXJ5HC0YrJC/IxfDd0Pn2BXv60WqmVyqPwqXZnrQ9rS3BiI/JfLnN/4izKUZW1
-         pvjaMTOEUwEoIdwJNUCzRusqZaxbT1CIvp6Jq40jpSmk0Lvhwag44tm7otcumBWEAuy6
-         6JHV65eKm9SiaNnk9YSryktvXc1GoXYlSjzxeBIV+OBc4WPmCInxxei/VFsK7Fn4s2NJ
-         bOmA==
-X-Forwarded-Encrypted: i=1; AL+hErFkoecUxWJA4cmVfdEkbsu3qjS7ZW163wp6Qsyhkv9l2xJ2XtXWmCxHAx3pPAFcDyu/Sh+AyUoOU8o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESFtla1Wsydkk/6Rln2dzWdKotTxqIr3DEnFwxfX4zHPV0BU2R
-	/tzi//OwVJh41ffw9PSvUf1/xktgXqBhRJwgl5yGsAQn/1RXhKrRc+de8qayR3b8KKDNsPPfmd8
-	JmkRMsr7nsPDrs6Po4bpP9g==
-X-Received: from pfbmy26-n2.prod.google.com ([2002:a05:6a00:6d5a:20b0:8e1:650:7daf])
- (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:929e:b0:8ef:2a3a:cfaf with SMTP id d2e1a72fcca58-8f22c5d3bb0mr1060595b3a.44.1797578953152;
- Thu, 17 Dec 2026 23:29:13 -0800 (PST)
-Date: Fri, 18 Dec 2026 07:28:35 +0000
-In-Reply-To: <20261218072840.122022-1-cchihchien@google.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YF6NRtni
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0BF11F000DA;
+	Fri, 18 Dec 2026 07:46:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797580000;
+	bh=thYPlGoiEw2mUh2DEEyegBcBpN9dVTd+uCew+9LC9+0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YF6NRtniQ6xM1M3K/TaHweQ5c0Obv96R377fb8d05r6/L5+lzbaKYnH/UOCin8HIh
+	 XtPGB1VOr1fjvchkedZOa8xx5o8pzwdTJpOg5AVhJlpM6Waess/LNKpmanMwOSE0W9
+	 CP2rIDsjvf6n8qsGB1cuHPs6IcrhQqY8AVRWaqLU=
+Date: Fri, 18 Dec 2026 08:30:44 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Akshay Gupta <Akshay.Gupta@amd.com>
+Cc: linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, arnd@arndb.de,
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	linux@roeck-us.net, naveenkrishna.chatradhi@amd.com,
+	Anand.Umarji@amd.com, Prathima Lk <Prathima.Lk@amd.com>
+Subject: Re: [PATCH v1 2/3] misc: amd-sbi: Add TBAI trace-buffer access over
+ I3C
+Message-ID: <2026121850-handcart-glancing-6120@gregkh>
+References: <20261111054034.2453874-1-Akshay.Gupta@amd.com>
+ <20261111054034.2453874-3-Akshay.Gupta@amd.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,65 +56,31 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261218072840.122022-1-cchihchien@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218072840.122022-9-cchihchien@google.com>
-Subject: [PATCH 8/9] PCI: Protect Device Control 2 Register with RMW locking
-From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
-To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
-Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
-	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
-	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
-	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
-	"Chih-Chien(CC) Chien" <cchihchien@google.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261111054034.2453874-3-Akshay.Gupta@amd.com>
 
-PCI_EXP_DEVCTL2 holds independent controls on a Root Port, including
-PCI_EXP_DEVCTL2_LTR_EN and PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN, that can be
-updated concurrently via read-modify-write accessors.  For example,
-clearing PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN on a Root Port during hot-remove
-below a Switch Downstream Port can race with pci_bridge_reconfigure_ltr()
-setting PCI_EXP_DEVCTL2_LTR_EN on the same Root Port during a sibling
-function reset (which does not hold pci_rescan_remove_lock).
+On Wed, Nov 11, 2026 at 11:10:33AM +0530, Akshay Gupta wrote:
+> +/* TBAI trace-buffer access message. */
+> +struct apml_tbai_msg {
+> +	/*
+> +	 * Output trace-buffer data read back; accessed either as dwords_out
+> +	 * (up to AMD_SBI_MAX_TBAI_DWORDS dwords) or bytes_out
+> +	 * (up to AMD_SBI_MAX_TBAI_BYTES bytes)
+> +	 */
+> +	union {
+> +		__u32 dwords_out[AMD_SBI_MAX_TBAI_DWORDS];
 
-Add PCI_EXP_DEVCTL2 to the locked cases in
-pcie_capability_clear_and_set_word() so RMW updates to Device Control 2
-are serialized under dev->pcie_cap_lock, matching commit 04af8a399fa4
-("PCI: Protect Link Control 2 Register with RMW locking").
+What is the endianness of these values?
 
-Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
----
- Documentation/PCI/pciebus-howto.rst | 1 +
- include/linux/pci.h                 | 1 +
- 2 files changed, 2 insertions(+)
+> +		__u8 bytes_out[AMD_SBI_MAX_TBAI_BYTES];
+> +	} data_out;
+> +	__u32 logging_en;	/* Reserved, must be zero */
+> +	__u32 fw_ret_code;	/* TBT error status */
 
-diff --git a/Documentation/PCI/pciebus-howto.rst b/Documentation/PCI/pciebus-howto.rst
-index 9cc133ccdeec..a25fae05623f 100644
---- a/Documentation/PCI/pciebus-howto.rst
-+++ b/Documentation/PCI/pciebus-howto.rst
-@@ -219,6 +219,7 @@ RMW Capability accessors (pcie_capability_clear_and_set_word(),
- pcie_capability_set_word(), and pcie_capability_clear_word()) protect
- a selected set of PCI Express Capability Registers:
- 
-+* Device Control 2 Register
- * Link Control Register
- * Root Control Register
- * Link Control 2 Register
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 8b0c6d0d7efc..353221062493 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -1413,6 +1413,7 @@ static inline int pcie_capability_clear_and_set_word(struct pci_dev *dev,
- 						     u16 clear, u16 set)
- {
- 	switch (pos) {
-+	case PCI_EXP_DEVCTL2:
- 	case PCI_EXP_LNKCTL:
- 	case PCI_EXP_LNKCTL2:
- 	case PCI_EXP_RTCTL:
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
+Same for these?
 
+thanks,
+
+greg k-h
