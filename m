@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587857;
-	b=SWdKwRVeIBBZAxVYOexn2MCZPua8Vj8HvRLACQo1ImzSKJP3SOcrzUumNGVKjjU4AUuO
-	 NJ1Pu8lQi1tLopM9iq1s+Z8EkJWCkjBfyEYNSo4/H+qdKRQ9Wj49fw+uO9nnzMYbkrE5b
-	 odej6tkdRetwvg+AYU8Kc3IC8X7CjhJUsmPeW5Y0lVqSTHbixzEsynLp38vsACtuVmr8C
-	 pWqzaq18x+toGLRt7uihjur/4RrCGkW/sKa2xmzBQiA1LZTp972JoDQwkTo1+BRiV6U6M
-	 PrQiPjsK0xLARAxHGdwYKx1afBGQhawdKbBZ1vgAeoFPF1OfW1ROyN7zvw/mcTK2eOQ==
+	t=1797588035;
+	b=i4ItX/plZxvuh4SBKA/YkYeNLjSvA2Lg1Fv5xtsQqc6NWBhODrnuDZNuB2/PN3MWKR7C
+	 K4yO6XOOH9xDX8JG4t+pRaQ4Y3fOL/vSZ2x2kp1XeSMb1U9in3toK3HahDLtMAEQw/xQj
+	 08szCV1Q4f3MsNaQZRoLqRTRq74GaAs8XHka4jsrf3Jmwg6h9Fwelrgpmk1WEZmCXyfI2
+	 HeW6IfM4WR9uVnFTpIO+vjHIVK7GbFoXM4SLeYEHGkrZGD7eYPavLrWD2RBrjwkpeQrfX
+	 14fSzKx9B+w2SRTgHzakbagsCksikbeWIESHnx34wsOeEG/lD1cp5snhDmR6cltDrvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587857;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2FTxSGiNuACzQGG85Wt0njM0Ahfvr8YXjYzItKv40RU=;
-	b=O3NKGkKmwZcDmNZP6UVHpQz3DzM7ffXp3VMbUzFjEExrdUVb4NWJG6sVKr+o7vl7cKIl
-	 o09mAOKlm9jQCmwXzY12EsA8idEYWQ9PO6MceLg8rxQSEczDabQkiPVs21XdgD5OVBUF8
-	 QXofyFlUBMkcSxKZjocJlbgI4DukcYF3LM84ahkzJfpV+SX6Kay+65ivJp3CERnERkb39
-	 1nlxn4x3kV810tbuRp+dF+eTcD5/LJwbxs9HbaSQBmZbNcQhdus6j5ZnzlcBM+J2gB8hC
-	 8kd5HZjKosWWp4W6sj6VoEPmev2Vr9tf6XL/g2uvQ/DNKMUh3XHEptlY9nOLunj92Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588035;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=AvM7ctIvtmdCvPGi3Z8kcNUOR6zCHjeowheR2gNCptE=;
+	b=jazY+7P8jtDH++tFa+HAz7sgPQNYOCg59VOBjUSiUQWfOGTeb1ZwpzIV2VBNxDN4lfs6
+	 z6jJUmIW4Zmp/x9qbFmA8CTig8LkWFn+WBwollyqNbxJLMzNXiIWlO7tVwIQj1Zi5pbg4
+	 0gMxMqvmrgYBCEJe3aX+H1p8Jnb0p4jp6nwgrWiFFlBUyReWogMuY4M/8X/wLFxNCMZ6h
+	 HNX/UNLvoZJhNp3LH9OD1If2eNhWmCFX2Ww4lOo30t7mA9uhfjKGjhLy3zI1hvF858tv9
+	 yIW8NjTT7jTU/LeCKtFRYalcX9qDo8RB6CMs+tpKZM/N2/zU1gqvexSi8lmgXbd1Ijg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kecyaKmB;
-	arc=none smtp.remote-ip=91.218.175.132
-Received: from mta0.migadu.com (out-132.mta0.migadu.com [91.218.175.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E772606A682
-	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 09:57:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E772606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B2kWecQO;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66B58606A32E;
+	Fri, 18 Dec 2026 10:00:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B58606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kecyaKmB
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vDOmVFMcoLslSIC3kk8krG0NJqeAygczHZqgbi5nVaI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797587854; v=1; x=1798192654;
- b=kecyaKmByc0DpJkuung4IQF8Ybvy/YPIgXnHJAyKLACwJ+oUOTCi5RPFEsL0IF9i6UVOy/K8
- EYmi5W6XebfeCjA3hv3bzpUGbke0IAfJB+1LC4eNYf8hIv/+acccX5nXyrDH4SlVX0bbzEo/eL2
- R0Eodf8V9lz/Pzuz4BejVaPI=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bcd177cfa433142f;
-	Fri, 18 Dec 2026 09:57:34 +0000
-X-Mizu-Trace-ID: bcd177cfa433142f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <37df1b6d-3c41-4623-8c40-a7ad66ba302f@linux.dev>
-Date: Fri, 18 Dec 2026 17:57:27 +0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B2kWecQO
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DB3CC143D;
+	Fri, 18 Dec 2026 02:00:31 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.81.85])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DF4F43F632;
+	Fri, 18 Dec 2026 02:00:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797588034; bh=HjE/44KH1zbo3TMFNaHY9HEQHCWahl0xA22j5+ckLok=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=B2kWecQObQPEE6UF+bzCT/SC1USpx7rNDUOS5hv+oZ7vEUDBNSCEDiUfeuGdHdOZ0
+	 D+r79lrEcw9rCSCGQSMxgxFesGlNZ8Bvw49lgOjHiMB3xMMl/N6Sl6GLdov8rYACRr
+	 4YtEwPh/lkq1u1B0ZVWSzR3/neRIJ4GYMXOQ96Xc=
+Message-ID: <47f7aa38-b828-4771-8fbd-1d6dc01b7ce9@arm.com>
+Date: Fri, 18 Dec 2026 10:00:30 +0000
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,69 +53,87 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH cgroup/for-7.4-fixes] cgroup/cpuset: Handle the mm of a
- thread group whose leader has exited
-To: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>, Jonathan Corbet <corbet@lwn.net>,
- Waiman Long <longman@redhat.com>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Zefan Li <lizefan@huawei.com>,
- cgroups@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
-References: <20261212130049.185644-1-ridong.chen@linux.dev>
- <560b68c4f0a15a93bbaf7f2db4e91429@kernel.org>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <560b68c4f0a15a93bbaf7f2db4e91429@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH] fs/resctrl: Return unhandled monitor read errors
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
+ Tony Luck <tony.luck@intel.com>, Reinette Chatre <reinette.chatre@intel.com>
+Cc: x86@kernel.org, James Morse <james.morse@arm.com>,
+ Jonathan Corbet <corbet@lwn.net>, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+References: <20261218034833.71617-1-jiangtianfeng@linux.alibaba.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261218034833.71617-1-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+Hi Jiangian,
 
+On 18/12/2026 03:48, Jiangtian Feng wrote:
+> rdtgroup_mondata_show() handles EIO, EINVAL and ENOENT with special text,
+> but other negative errors fall through to printing rr.val as a numeric
+> value. For example, MPAM can return -EBUSY when a CSU counter remains
+> NRDY after its final read attempt, which would otherwise look like a
+> successful zero occupancy reading.
 
-On 12/16/2026 4:55 AM, Tejun Heo wrote:
-> Hello, Ridong.
+Yes, there is some discussion around this in this thread [1].
+
+[1] https://lore.kernel.org/linux-arm-kernel/1e8be796-6648-4e57-aab3-79f8bb680ad3@arm.com/
+
 > 
-> On Sat, Dec 12, 2026 at 09:00:49PM +0800, Ridong Chen wrote:
->> Add task_is_mm_owner() to choose the thread that handles the mm, which
->> is the leader if it is alive, or the first live thread with an mm in the
->> thread group otherwise.
+> Return unhandled negative errors to userspace instead of printing rr.val.
+> The existing special errors and successful zero or nonzero values remain
+> unchanged.
+
+Reporting an unsanitized and unconsidered error code to the user from the architecture code is likely to inadvertently
+expose the internal workings of the architecture code to the user.
+
+It seems reasonable to me that instead an unknown error code could report "Error" and that -EBUSY, where the monitor
+should just be temporarily unavailable can report "Unavailable". The catch all for "Error" should just be thought of as
+a safety net and if there are other error codes that the architecture reports we should be deliberate in how we handle them.
+
+Thanks,
+
+Ben
+
 > 
-> The following patchset makes cgroup track which cgroups a process belongs
-> to on its own, so that a process whose leader has exited is found where
-> its threads are:
+> Qoder, an AI coding assistant, identified the error-propagation gap and
+> helped prepare and validate this fix.
 > 
->    https://lore.kernel.org/r/20261215205342.1042564-1-tj@kernel.org
+> Fixes: 4d044c521a63b2cd394ea6e3547012032145e47e ("x86/resctrl: Abstract __rmid_read()")
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> ---
+>  Documentation/filesystems/resctrl.rst | 6 ++++++
+>  fs/resctrl/ctrlmondata.c              | 2 ++
+>  2 files changed, 8 insertions(+)
 > 
-> It adds css_proc_iter, which walks the processes of a css and visits each
-> once whether its leader is alive or not. Can you take a look and see
-> whether handling the mm through it would work for you?
-> 
-Hi Tejun,
-
-Thanks for the pointer. I looked at whether the mm can be handled
-through css_proc_iter.
-
-For cpuset_update_tasks_nodemask(), it works for the mm part: walk the
-processes, and for each one find a live thread with the mm through
-find_lock_task_mm(), as the memcg OOM scan does in patch 11. The
-leader from signal_get_leader() may have exited with a NULL mm, so the
-iterator alone isn't enough, but with find_lock_task_mm() each process
-is handled once and task_is_mm_owner() isn't needed there. The
-per-task nodemask update still needs the task walk. In a threaded
-subtree, processes belong to the thread root, so the walk finds no
-process in a threaded cgroup below it.
-
-For the attach path, cpuset_attach_task() works on the tasks being
-migrated in the taskset rather than walking the cgroup, so
-css_proc_iter doesn't apply there, and task_is_mm_owner() is still
-needed to pick the thread which handles the mm.
-
-So css_proc_iter can cover the nodemask path, but not the attach path.
-As the fix is meant for stable, would it be fine to keep it as is and
-convert cpuset_update_tasks_nodemask() to css_proc_iter after your
-series lands?
-
--- 
-Best regards
-Ridong
+> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
+> index 2750f2eabf70..b98bbddfe13f 100644
+> --- a/Documentation/filesystems/resctrl.rst
+> +++ b/Documentation/filesystems/resctrl.rst
+> @@ -644,6 +644,12 @@ When monitoring is enabled all MON groups will also contain:
+>  	each instance of an L3 cache. Each directory contains files for the enabled
+>  	L3 events (e.g. "llc_occupancy", "mbm_total_bytes", and "mbm_local_bytes").
+>  
+> +	A read can fail when the underlying counter cannot be read. The existing
+> +	"Error", "Unavailable", and "Unassigned" strings
+> +	retain their special meanings. Other negative errors are returned to the
+> +	caller instead of being formatted as numeric values, so a read failure can
+> +	be distinguished from a valid zero reading.
+> +
+>  	If telemetry monitoring is enabled, there will be a "mon_PERF_PKG_YY"
+>  	directory for each physical processor package. Each directory contains
+>  	files for the enabled telemetry events (e.g. "core_energy". "activity",
+> diff --git a/fs/resctrl/ctrlmondata.c b/fs/resctrl/ctrlmondata.c
+> index cafebdff70dc..80119e8c0cdf 100644
+> --- a/fs/resctrl/ctrlmondata.c
+> +++ b/fs/resctrl/ctrlmondata.c
+> @@ -765,6 +765,8 @@ int rdtgroup_mondata_show(struct seq_file *m, void *arg)
+>  		seq_puts(m, "Unavailable\n");
+>  	else if (rr.err == -ENOENT)
+>  		seq_puts(m, "Unassigned\n");
+> +	else if (rr.err)
+> +		ret = rr.err;
+>  	else if (evt->is_floating_point)>  		print_event_value(m, evt->binary_bits, rr.val);
+>  	else
 
