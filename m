@@ -1,64 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615383;
-	b=xNTWLqFPkA/NJoYyLxMJsLJCgB/pbwW7uuNhYFnbIdijje/eZdNMOnJadw69saywpjER
-	 ze+QI/TWBy4mEdhbjgtXi2qnMyyS0eodTAruyl0AK5HqnR5NnGCdnDpbBxKe2Uic1zyN6
-	 2SIV7lsrmhMuphy/E3qhIpLHhMNPps9TV1XeiLTu1Du8WkN5jo/t4bJpOi42cWMw7ULnh
-	 7/mvcfscH+i+R1iOTUDMKpkHVAyHaiXvSDZ+K854zimQ9+/z2NlqZ6UAh75wXMHfjLFIY
-	 5UyaIgXYt3n9PHI8mian95CC7YLPAq3noG3zdixDxm504Yn/F1MHYbEo8enFUiKgJoA==
+	t=1797615437;
+	b=wgUH3WmndYsVMeAHJ5hhk9p/Guxd1u9LxxbYHiFz4+mGT1yER+7kZ0yBfRZlSm9RajQz
+	 67VzfThjhfgcRdABokL3Vb0P8XKiqlg3XjWSCloCWjoMgQYBNA0313t5/SXZS9ZWyI63d
+	 R21kkGyvrnobA3ksM+svEC4ekcjIYGuYgREEVmEeQfldUOQGGbYXWwb2Vb4oXKndoIVHO
+	 uPskFGVR1bPZWA3hVgj/KozkYmsty1bgBydH6hAtl+xYkFsFeuD5/pYRz4TobJOrzEHmG
+	 XN74SXO4owwRqFUOKHeW4V684TGCnt3H7KZ4a1Sqtwts9IInLvQjyHxnQyAqZvSlZZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615383;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IB7gV1gG5YfkXgwMSgT9tvz6uVjZDaZNCw29XiwvIgY=;
-	b=FhIAOmx8U5hYCCgD+k8hVhv1rBCTWSfHAAZnoAO24HO0+IgF21fnKVXt/7edb6nloomP
-	 iEejXPQl/kFSojKen1ViSOC4cqz38U18PtDj2jiidstJhb4t8FelHEURc0+EXyvdNNEdz
-	 62qL0A/3+B9UMeCIciLhsQsRRJhBNt+LdhzXcbNvmiehvdRgCPXqFVX+HEFAIj46OcgE2
-	 lPYFrGqcxWM58hKDKfbM/Ua29trd3KJbZk4HtUP/twTgwpgxQDZK+gmnf63NzM5ZulZPC
-	 vSg927vfPFDKSXknw9JB2OQlbI2TR5TIBSXE735TjiXRob9fCnArM5xCzgMVXzClz6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615437;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
+	b=CbeBN89BeB3iMeihjmu3ItXVqWAT/Rqxd7RYxwWfRQ+aJBEa8aizzd4SEvWqlXHVCbsc
+	 exjJfAhjhZx9CzV8SGlheWXYXksmkG684xt84UT7V5w/uZQZIC1cexrHwrD65OQz3j5g6
+	 k+x+FcTmsyFoqsGQxL2hUEXIPxg0CW/69gOSajhboK4uBY7NYnfo8r3dXcktDxnKEz1Od
+	 d1K8mpxcLbFdDZkmqxkWhvuByePfwxDrU3eWRW0eQ6KcIsO4ZpKsc54VT9XZEk7481kMh
+	 vGWS5dVVAdngO3s1TsX0l6r/kRq0DDYh5/wHYqivkHVWTIbQiA1B8kvtEHPoSuFQtSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgC4YbXt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dkJz5Zmj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IKQqdKgW;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E931D606A32D;
-	Fri, 18 Dec 2026 17:36:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EF0606A32D;
+	Fri, 18 Dec 2026 17:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2EF0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgC4YbXt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57721F000DA;
-	Fri, 18 Dec 2026 17:36:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615382;
-	bh=IB7gV1gG5YfkXgwMSgT9tvz6uVjZDaZNCw29XiwvIgY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YgC4YbXtUKmfmORiD9X8LMiwQ20nQZ3RvoxVicOsevOiqJYxZwXQ3SflePzhBvKL9
-	 b8bJ53PNnAkhrgVM6OyuLefDVJy+27ifLzNsfojq5cmBjsdr7gYLP46G5H4T5WerxB
-	 Cu9v5ebZ8vvpU1RJSG1HjoK+Lgj5natwBwPGPE8ZMiNFpcBZjyB4X0l07lVnI193BD
-	 bJPGV/kRmNiz/Q+rGfVTOnhiNN6//nd8vI5u41KhP+1+gaUd1q74Gl3rMJy6C5X63a
-	 BpdbL/56UKERQpPwWJM0wCDei+e9T37124tdO9X8YegZdWmxT+JpomCDlrwQ3Ioz2y
-	 +QaaePEPW9Zww==
-Date: Fri, 18 Dec 2026 17:36:09 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
-	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH v2 3/5] mm/vma: handle !CONFIG_MMU consistently in VMA
- locking APIs
-Message-ID: <ayVu9RAJBr1pJBN5@gremlin>
-References: <20261217155756.3506853-1-surenb@google.com>
- <20261217155756.3506853-4-surenb@google.com>
- <ayVHNPdWoUnB2ebI@gremlin>
- <CAJuCfpGdHkiNt3upOcmverxfAx6-W3sjk3NbgqUEjfg1Obw_gg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dkJz5Zmj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IKQqdKgW
+Date: Fri, 18 Dec 2026 18:37:12 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797615434;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
+	b=dkJz5Zmj3FR2iyYdTp2KeMCsthFC4yPzMeXprjzoutEyEDFREKR6Riz7l7lblytPke1quO
+	Wul6EMYQhgg+3tA/aFMRm9SgFCn9XHj4NtxhczzluavOheQotu+X3uWo3iz13KjBPmcZA8
+	QO86AMNABN4/+aiOvMHoKVCxsVEJtU2zkL3BsbZ0RCp2gSNsDIsB8DS8E06yo2wj+RxUPc
+	U/ZJ5lUV9V272vf8I5OEQ+64Stbt4vkju84/dB7sAxFJ0HbvlX69RgZ5YhuHJrbDozduIQ
+	XZzFQJH55/lVeU023RJejZBIgHS44TUaN32+KjT6+1eCHkz0g07n8dwMns7TcQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797615434;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9A3F1x07gaApvEnbWocS+ExnZx4YU7bOCRZQ1iYR5Cc=;
+	b=IKQqdKgWF2HZogA4SocyL7cOK4Tt6sKUELS7GZqDup2BTvVj2yz5iWIaVo+iks9EzQT6K9
+	CR5xDJs1WNA4DRBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: Joel Fernandes <jfern@kernel.org>, rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3 0/6] rcutorture: Rewrite RCU priority-boost test
+ around a CPU-hungry reader
+Message-ID: <20261218173712.AF4UEOSI@linutronix.de>
+References: <20261121153552.68941-1-jfern@kernel.org>
+ <20261218084437.ij0WQwgA@linutronix.de>
+ <0d267010-4824-4a98-8e45-4c77d7a215c7@paulmck-laptop>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,16 +86,17 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAJuCfpGdHkiNt3upOcmverxfAx6-W3sjk3NbgqUEjfg1Obw_gg@mail.gmail.com>
+In-Reply-To: <0d267010-4824-4a98-8e45-4c77d7a215c7@paulmck-laptop>
 
-On Fri, Dec 18, 2026 at 08:34:13AM -0800, Suren Baghdasaryan wrote:
-> If what you mean is eliminatig ERR_PTR return then it's done later in
-> the series for this function.
+On 2026-12-18 09:24:55 [-0800], Paul E. McKenney wrote:
+> It is part of Joel's recent RCU pull request to Linus, so it should show
+> up during the upcoming merge window.
 
-Yeah, that's what I meant, and I saw that obviously only after having said
-this :P Thanks!
+Great. I was waiting for an "applied" email but in that case everything
+works out.
 
---
-Cheers, Lorenzo
+> 							Thanx, Paul
+
+Sebastian
