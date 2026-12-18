@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608187;
-	b=LdTOs9DFt/oVx8QCxB0DczRzquWnL55mwCKdz50XK8rEJ2g92x7v4M+nws/gmitk+6BD
-	 cfrGcHAsEFRBen3iHJ2fJ3inYSAT2aKw7W+Rfm4n1eKJbGInAUASfo6wUys/2W9aqI2yF
-	 HJEQ/ZM9MviOtV3UpPG2WSNuywrLgZrgUggx5WLi6Oz0uhC9nza1s9OAhTiPQyaEnQXxJ
-	 Fqvp9apUnNZ6McsGPyIgL0AtM6Tns5MYa5kNM7N9rMY4KCtWBS9llTMcOFdWv/cAiR6BF
-	 VlQvkvvcOhOjBjcnbl+hvtbhdlbW1gnySpNgZuy39BimMNKWZhzo4o/1mo8uPIkSJew==
+	t=1797608846;
+	b=HRqQ2QaqKXf2cTFXe21AhlTpkkSv7UCfgXvhhtDGUqlo9cegGFLCMRm1z0Kea9LH2FJU
+	 AMY0vdYKd8E4o1LnEWJdRzjteZIIW725nWcGcM2G5LYcbuJmsG18sP6uVKJGm/5QHnA5w
+	 q5lkCNsXoqsFJJAYan5vLKuK5xrC5jb08KtuS2BYlIV/zByIKNCYc6bXIPAZoOyBlPbzz
+	 lQfSFaHI/OShuyGtuZhsZQSZxbWMl77W9O4Txexc98uoN5w0NEVqk7egDECVMki0JEZ4R
+	 MfANOBCRckov2wwrLLQLNvNKRcH5OrloBOolxqOC9TnTYdPA+b06u4NVmy1i/CZNcIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608187;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
-	b=hFIkE6Ye+nm7IpilqOxX+H2mXDrN9Prqntq4N+tGew05bYvkaXyuhHFG4908q7eYhWml
-	 +ZUdr99bRkzjvqJWe2ScDdMbhZJkQWXrtIPjnCmvIfE7wsSPiwYENcfm9Vm6GhCnxCOjM
-	 Dv/dDH5HYm6SWpmvOlVD5UJZIx1am/IvOd2YwGpNTPf+ku88ksrhQCEg3W4ZFpSGrEBta
-	 sZVKTc9w6t+6TwUPzpscJr5Kcv4+p4K7vvnStznMgm6zNkaZZerpoLs2A6js/gVdN+URj
-	 GkQ4Wf0vA6BAjyHx5CJNj9Pprd2tEJGEEGX1OdAyc8NRp8OeVTIdiO4zQ+4LTMOe9EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608846;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=lZTfT9sBVEojvLYw8kMQ6KL2X8m/i/S52vjma2Re2JE=;
+	b=LdloaSVhM53q0x/fUr98nLli4uwlWuEt7NRhFzsEE5QfAYqy5RD5kqknTOUqH/5hiTbi
+	 xZlkEn912qABhxwCMJ+YzIfRIXunltF6JvNCdm9jAEBzkth0I3FJ/ST56L6xXI+nC9Ff0
+	 xZz5/YZVEtH8eJQxZX821dCeIIWvAnshSpSBAzca3DJg/omQxrk2LmFSeFtQgUlGP73fZ
+	 fGCdp/9e5rlUG9uITxSzQyekSIHun1iV4Ee7/Qyls47+jV+9+hi/lbpuSx2NxtvEe0nz0
+	 nLEP18SIu6aSrFc1bWstDrDIVs2F+vUtodNruFb2Z3CnG5FvhDrkFksT8LhlNh/3K1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Mwa/P90n";
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1quFIozq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=a7XFGo3Y;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52381606A337;
-	Fri, 18 Dec 2026 15:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52381606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B34606A68E;
+	Fri, 18 Dec 2026 15:47:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B34606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mwa/P90n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797608186; x=1829144186;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
-  b=Mwa/P90nMuNjB2ME/m74J/fs/YAQeEDAJ56Mz/IUDLDoweF1ETJj1vp7
-   B2LN2pSBaHd2dY1fvNahJFy0iQPYp+j5EZ3RIXLb2EXYJNPw6+mny9jIN
-   E/KOKFBNUt33boJ9JutSK670ooBKJmKmauwoksgyJN9W5r6umteCzhhNp
-   S/HEu9v0ELuBxnKBUOL+KJKFNJubNyDoGtza7GokdMHZEsRxqY5KSoN83
-   fcfb0kMvttfdA1dTfDc/8dYfpsiK0n9SGBsVxfBsbsWc7+I+KGw+88JFk
-   34u81IHX/OvDXbOIX2gFcQmJJRXozFqcaOrJltVGipCneROTQQgRYL6RK
-   w==;
-X-CSE-ConnectionGUID: zwQlfICjTKuhEQj2r5+qCA==
-X-CSE-MsgGUID: 6m0N0PdyR7WxgITKD24yaA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6654807"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6654807"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 07:36:08 -0800
-X-CSE-ConnectionGUID: DF6tt19fSwKgMT41v22b1w==
-X-CSE-MsgGUID: c5DVpK+LQQ6KadPJZjOAfQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="20002046"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 07:36:03 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xea00-000000004dt-1QHO;
-	Fri, 18 Dec 2026 15:36:00 +0000
-Date: Fri, 18 Dec 2026 16:35:27 +0100
-From: kernel test robot <lkp@intel.com>
-To: David Matlack <dmatlack@google.com>, amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev
-Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	David Matlack <dmatlack@google.com>,
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Kenneth Feng <kenneth.feng@amd.com>, Lukas Wunner <lukas@wunner.de>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1quFIozq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=a7XFGo3Y
+Date: Fri, 18 Dec 2026 16:47:19 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797608842;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lZTfT9sBVEojvLYw8kMQ6KL2X8m/i/S52vjma2Re2JE=;
+	b=1quFIozqbUO4oW6HtdUhO9eNykOJv5HFb/IRRkLQQ7j2DBlkns7C0k4ZkEpXXrTlcitJwS
+	8YrjONNuEou2TpcfL8FuFVsv82pGnxIXdjXL35WNMN+cLrBe2WyONdOvhWhh/uqVytOUTN
+	3lbZEzqZjwYzRI9fnaJ6G8+8U315G0FZGi5ekmomT7RvFjTi6Rguanen3qG40HNBDGG9zf
+	NJWoNIdGVlZYbgCN31XiywS8A+6H0UHh9tOq4nywGlFn940wG9PSjtd/ZvcFOWFgZ/qPHP
+	U6JzenHSdV+SzjdX+fgs4iJwPCFDZPziip0JlywmqAxHNKec43DNywAMcpA6hw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797608842;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lZTfT9sBVEojvLYw8kMQ6KL2X8m/i/S52vjma2Re2JE=;
+	b=a7XFGo3YMJOZidPGUnZtrIYdpjjXkAgyjP7Vn2/X9zBFz2RilW3Fmzqa2/tAHyiSOsh4bQ
+	p9J7DUTs82fLOwDw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct
- pci_saved_state
-Message-ID: <20261218163314.WGNCRBMm-lkp@intel.com>
-References: <20261215215406.985352-21-dmatlack@google.com>
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Matteo Martelli <matteo.martelli@codethink.co.uk>
+Subject: Re: [PATCH v8 1/6] sched: Mark RT_GROUP_SCHED broken
+Message-ID: <20261218154719.Xr4xPI1u@linutronix.de>
+References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+ <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de>
+ <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,44 +103,54 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-21-dmatlack@google.com>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
 
-Hi David,
+On 2026-12-18 13:34:45 [+0100], Juri Lelli wrote:
+> Hello,
+>=20
+> On 18/12/26 11:13, Sebastian Andrzej Siewior wrote:
+>=20
+> ...
+>=20
+> >  The default values for sched_rt_period_us (1000000 or 1s) and
+> > -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
+> > +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
+> >  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-a=
+way
+> >  real-time tasks will not lock up the machine but leave a little time t=
+o recover
+> >  it.  By setting runtime to -1 you'd get the old behaviour back.
+>=20
+> Read on its own, this now says SCHED_OTHER gets nothing and nothing
+> protects it from run-away RT tasks, which isn't the case. The fair
+> server is set up per-rq whatever RT_GROUP_SCHED is, so fair tasks still
+> get their 5% (50ms/1s by default) also with RT_GROUP_SCHED enabled, in
+> root and child groups alike. So I believe I agree with Matteo's v7
 
-kernel test robot noticed the following build warnings:
+Ehm. So if the fair-server is also throttling RT-Groups-RT-Tasks in
+favour of SCHED_OTHER, why does it have still have still its own
+throttling? My understanding was that it does not=E2=80=A6=20
 
-[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
+> comment. can't we say something like the following?
+>=20
+>   The default values for sched_rt_period_us (1000000 or 1s) and
+>   sched_rt_runtime_us (1000000 or 1s) don't throttle RT tasks at the
+>   group level. Starvation of SCHED_OTHER tasks is prevented by the fair
+>   server, which reserves 5% of each CPU for them by default, see
+>   Documentation/scheduler/sched-deadline.rst.
+>=20
+> Changelog typos: "can no be", "distors", "is stuck can only".
 
-url:    https://github.com/intel-lab-lkp/linux/commits/David-Matlack/scsi-stex-Don-t-use-pci_dev-saved_config_space-as-a-scratch-buffer/20261215-215347
-base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-patch link:    https://lore.kernel.org/r/20261215215406.985352-21-dmatlack%40google.com
-patch subject: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct pci_saved_state
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218163314.WGNCRBMm-lkp@intel.com/reproduce)
+Let me pull that in
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218163314.WGNCRBMm-lkp@intel.com/
+> With that:
+>=20
+> Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+>=20
+> Thanks,
+> Juri
 
-All warnings (new ones prefixed by >>):
-
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Using alabaster theme
->> Documentation/PCI/liveupdate:31: ./include/linux/kho/abi/pci.h:118: WARNING: Inline strong start-string without end-string. [docutils]
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sebastian
