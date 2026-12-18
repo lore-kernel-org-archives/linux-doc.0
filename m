@@ -1,45 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.240
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577691;
-	b=WEvpH2gY8jLw7P55UTl0Fxgpw0SiAujUFl3Eu69OI9TwBl4xxaA87JfxInL8o8dBl08P
-	 hmZlgAJjgRuHqIGrBOdvP6CDWGsFeo5UB7xea+TVkZeHHgOBHxkRiOMQwlxRfAxzd7zHW
-	 SLwV0CNt/G9dmmp3Fy+JX1mlHZS4bzp3br2MzUrHRYBWw3kw9z3ZOMXo1qRxZpVIxOcTE
-	 rGAq5UEjpGG8c+M4w1i+8wTlgOdwYgVpfnJAMtfd+BJGZ1njwc044IDodRbPFZBWvLpqh
-	 jJBKpxBs2PT02YcweAVPbBc6QKe9V5gIMv8bSO0Ics0RMSINOvprVMJfg4NUVU5W5/g==
+	t=1797578174;
+	b=2dAHnl0/Xa4uV138nZrn8Cqpb40wBIF8bRX7UyaPhUenG7vY5TpgOsKPLUfQKnBlPLzg
+	 9W3bLQESQmesqViXm4QHbURytHVmF+U9QJXG33pkG0huiFALgVgLLUgOOaMzs3X5HwOSn
+	 +0UEBxdlJ/lbQiVra+kO9VhRZj0IKcbrl6HaBC/0Y1H+6lJ/8ofOpw66sLjIQwM3jL1Hl
+	 sY/FxexqUc87YoGU8M36R3q1xICuz5dg1RSYdnbKp4NpXcBY/ZBZRs/R1LbBhfLFnBn+1
+	 c+Yd8rsS4rippp07USiYyjue0stggmzZ+bSlhCjHmGBjQa18ViKk1/8wpSQ23GesRBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577691;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=I6TKy5OQm5KJX3EV4BLBR6eC7Ocj7exfzmq8Nws1Tp4=;
-	b=cQRGqYWel/oNYr4N4ENLXxLakprEeglMONa4OyhbfoZomYjLKuzhe3muc1O48dkow5xp
-	 dRA0Cn73DaxEExZYnRav+7WIZ0SrNbA35I2hJXG9Jm498MS36rcv+ze5RuvKZB/fqJrqd
-	 bdwjwvYLMngA5AOpOz5lQqxvWeh+Q9uq987Yco3x4ls7gpFm6xeaWxqVKYObxqCOq1QlI
-	 LpWJQiyXSDNBz6BuMYDGYpDO/ePbzzezUk+WnpjwBurDqTzjxlzWCDIJxtAgNsHXSgkwk
-	 HsyYVMJUf8shDmd2UK2QS52jVMy9a+3nE97iSgetuQWSw7dc+TSfzvw/q37Ux2ZZ8eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578174;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
+	 In-Reply-To:X-QQ-mid;
+	bh=0pjsfBj7PEqvrIL5Ce+zJjXI18+M7YUqVClm9z/2EpY=;
+	b=DJJ03WOXlxKSfHxQblJOQZQdmajK4oJ15XfcsaphD4LLkkF67wHErs6Q3m5xFEbUmvDb
+	 1R2wrEt9QnEYfE5CUsR7vCkKW3QSUw2M0czTaWKHjmGD1OtylXlAKyTnhP+GkFRlglH8Z
+	 NfCJ125SM8FiaydYlQ4D1Z/m/flju1K4G7NfkZRkqPtw8A03V011yMxG6/RWwU6oJOnB2
+	 yo1F0QkajVt2Jv5ZDlu0NcTOfgFEareGjH9t9wYPOnKwu8vB9Qvlhk9W5LI1eHtbCmrFU
+	 gmJpzHCq0kxWdFR9r3KBaNxZFmXbgLD5/0XgVvWRIeOEYbVas2c2hcta4fY8Z72uxAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsWNU2d3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="GDaJbEh/";
+	arc=none smtp.remote-ip=203.205.221.240
+Received: from out203-205-221-240.mail.qq.com (out203-205-221-240.mail.qq.com [203.205.221.240])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87C4606A32D;
-	Fri, 18 Dec 2026 07:08:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CE4606A32D;
+	Fri, 18 Dec 2026 07:16:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CE4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsWNU2d3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639151F000D9;
-	Fri, 18 Dec 2026 07:07:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797577691;
-	bh=I6TKy5OQm5KJX3EV4BLBR6eC7Ocj7exfzmq8Nws1Tp4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=UsWNU2d3avG0Y8OG1HepkNAUUXro8It1u//t4xlNIr/5BkDu7F8Og+jnoKQh5NAyx
-	 UIj260rPYnVUtQqcXjgf3+BgLXyO2GiQFf34I8wY6Irw+rNf7MZVjZjxdHbvs2EoTa
-	 0T95F6GC8MjqMGR86CYyYuRSvZtnbrHx2qAHHxjqbjq+DvwNo9c6dnqXDK+OSgYuD8
-	 7HmRPTQE+mYAUCRiLte5junWhvDL75hft9N9xs5zx9/ftLpF8nJR0oNbhEevSGaFTz
-	 tpV3kolHA75XT4TJG99nv1EsAgPDatG4X7orxzKXki4QZ0z9HBx4np4/oM4cC1I+mT
-	 0oVsbbe9HNvyg==
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GDaJbEh/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797578163; bh=0pjsfBj7PEqvrIL5Ce+zJjXI18+M7YUqVClm9z/2EpY=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=GDaJbEh/J2yV3xsgLSj/xc71syUCDKUZ9D8huyRazNUOQXqFp+gTTZFSuF1t7eyNI
+	 9nKJj1OezkRg98ARRjbzAbXso+nhLqVd+q0rxZqEhP8Y/U8oEOC5wHqK/uzwJNlw83
+	 fvvZ+TI+7ju+qJ9kZHxIqD+5eAadpOn5aj3RmhbM=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-XMAILINFO: N8i9SvusUD3baNTIQBk1K4dZ3j+wH8SOSMNhH0GTtqCvrry3T5gOm6KAq6FPBF
+	 tsYsGqz1HDGD2T9af3CAeVrAruASdNYMsxf8+7kgYLAFqfCvQyTeU7/BzToZ0Ojq56MFmIzuSWgVj
+	 AmfqRbq3Bpg5VZyf+JhJJXTvqsOb+Cen5ahUY2ja1B0A8nsZu2/JJyNAnUbv7aF6rUpwBzXjLRAEl
+	 KXBZ6J/Sefp6IUQcmK3TK/nWDyP70jk3rbQ6zmSXBcEOWuXN8triMH7e9IY5bi7KQtIjbiDVXw/v8
+	 OzM1rZwdboAjfjr8doklq38bzJp6NoGNE1RB0HNY4w99E3UzJeU02o0inlW6B2KK2IsDlpkpJc+l5
+	 rhlQ1CjHVKuN0Z9TByiBeUe76TrLKKVyBu6IYYqhzVniklcKBqx/Wn1mFlP5IrhTDZN0EXsA0TEw+
+	 m6GFeJY1I6nkoWJpGHVPkj4C2Km7xEVn682lyHdXN134YJNuTw8MD1BHEC3e1X5PXo9j4InTCtNrL
+	 shzeDronYRaEDwr9eQzAsgKEPZmEWRJlMyJ0MyFDvawRGG/shJNgRbScmvhJVbpGivnClc/5zRk11
+	 nGDQm7ILiWGVS1DImmKWdc60+y1F2HFpZznvurQTKkvaIxS9xcnds8/CCAPO3qSw6yoIeWr6i7wiJ
+	 PP1SB+XGTp5nCAWchvea5HWMU67KAnrOgi/0gPAmhwljo4ITWJTjwS+gOdpMPdTVnED+HkvDgW8EA
+	 5D2B1th8iMNi+L3NblSe6JH6uKK3LjcpcyjcRIppK/3VoRtaM6CTsT3cPT3esM5gayzR6KxjngC//
+	 uNwqzPLO86v44DNL4PvP9zZZLxlwLZ1pnyC4YCwaot4x1fmvi9VBafW8atab+3Cd0WbmsQgFWdNE7
+	 pB0PJoHy/jJFE5XtIvW9aybPVdzTxOpXdAjtqCFnK37cFOJPklhezeWHF6fseE4It8Y1auWvutitK
+	 5Ku8+UglamvgMlE+aV6eHryFik3aryfHwRAnsnYZCXlKZkirRIRwHAiw5wPZRjrdlfGS5RM7fWk/+
+	 fpiKLTDDDxxBGaqPudigE+5BWirvZszwaG229M9NZhA/kWnY=
+From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
+To: "=?utf-8?B?bmV0ZGV2LWJvdCtzYXNoaWtv?=" <netdev-bot+sashiko@kernel.org>
+Cc: "=?utf-8?B?bWts?=" <mkl@pengutronix.de>, "=?utf-8?B?a2VybmVs?=" <kernel@pengutronix.de>, "=?utf-8?B?bWFpbGhvbA==?=" <mailhol@kernel.org>, "=?utf-8?B?aGVpa28=?=" <heiko@sntech.de>, "=?utf-8?B?c29ja2V0Y2Fu?=" <socketcan@hartkopp.net>, "=?utf-8?B?ZGF2ZW0=?=" <davem@davemloft.net>, "=?utf-8?B?ZWR1bWF6ZXQ=?=" <edumazet@kernel.org>, "=?utf-8?B?a3ViYQ==?=" <kuba@kernel.org>, "=?utf-8?B?cGFiZW5p?=" <pabeni@redhat.com>, "=?utf-8?B?aG9ybXM=?=" <horms@kernel.org>, "=?utf-8?B?Y29yYmV0?=" <corbet@lwn.net>, "=?utf-8?B?c2toYW4=?=" <skhan@linuxfoundation.org>, "=?utf-8?B?cmR1bmxhcA==?=" <rdunlap@infradead.org>, "=?utf-8?B?d2c=?=" <wg@grandegger.com>, "=?utf-8?B?bGludXgtY2Fu?=" <linux-can@vger.kernel.org>, "=?utf-8?B?bGludXgtYXJtLWtlcm5lbA==?=" <linux-arm-kernel@lists.infradead.org>, 
+	"=?utf-8?B?bGludXgtcm9ja2NoaXA=?=" <linux-rockchip@lists.infradead.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?bGludXgtZG9j?=" <linux-doc@vger.kernel.org>
+Subject: Re: [PATCH RESEND net v10 10/10] can: rockchip_canfd: serialize timecounter timestamp conversion
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -48,317 +68,41 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 2/7] dma-heap: charge dma-buf memory via explicit
- memcg
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Albert Esteve <aesteve@redhat.com>
-Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Brian Starkey <Brian.Starkey@arm.com>, John Stultz <jstultz@google.com>, 
- "T.J. Mercier" <tjmercier@google.com>, 
- Christian Brauner <brauner@kernel.org>, Paul Moore <paul@paul-moore.com>, 
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
- Stephen Smalley <stephen.smalley.work@gmail.com>, 
- Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
- =?utf-8?q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>, 
- Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
- Philipp Stanner <phasta@kernel.org>, airlied@gmail.com, 
- cgroups@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, 
- linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- op-tee@lists.trustedfirmware.org, echanude@redhat.com, mripard@kernel.org
-In-Reply-To: <20261124-v2_20230123_tjmercier_google_com-v6-2-dce12fa03ad6@redhat.com>
-References: <20261124-v2_20230123_tjmercier_google_com-v6-0-dce12fa03ad6@redhat.com>
- <20261124-v2_20230123_tjmercier_google_com-v6-2-dce12fa03ad6@redhat.com>
-Date: Fri, 18 Dec 2026 12:37:51 +0530
-Message-Id: <179757767120.126338.6845410529077089945.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10307;
- i=sumit.garg@kernel.org; h=from:subject:message-id;
- bh=FVf2oPIMh01hnMstY8raWHzP5LIsGo5o6weYPoSl5LA=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVbp96mDQ1evd0nvj3QVtVOI488mMNTPtx1ufdv3ca2
- 7we39ia01HKwiDGxSArpsiS+vXbtG1C/2pDrU7wwMxhZQIZwsDFKQATMZZlZLjrkn5Fe9ptH65r
- XYc0GK42xrt+i+dyWJS0XG3hyuyaKU2MDA/39TK84vyg4MUWF3/p7TSlInbpDXfYtq35vb7/dKv
- kNWYA
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Fri, 18 Dec 2026 15:16:01 +0800
+X-Priority: 3
+Message-ID: <tencent_CF51DCAFAB698EE65F662E4164842C801505@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261216-rockchip-canfd-restart-close-v10-10-5343c16241a2@qq.com>
+	<179753141375.3144.9802801215053634027@kernel.org>
+In-Reply-To: <179753141375.3144.9802801215053634027@kernel.org>
+X-QQ-mid: xmsezb41-0t1797578161tu722z9m6
 
-> On embedded platforms a central process often allocates dma-buf
-> memory on behalf of client applications. Without a way to
-> attribute the charge to the requesting client's cgroup, the
-> cost lands on the allocator, making per-cgroup memory limits
-> ineffective for the actual consumers.
-> 
-> Add charge_fd to struct dma_heap_allocation_data. When set to
-> a valid pidfd or cgroupfd, DMA_HEAP_IOCTL_ALLOC resolves the target
-> task's or cgroup's memcg and charges the buffer there via
-> obj_cgroup_reserve_dmabuf() inside heap's allocate() callback.
-> In the system heap, the object cgroup is passed through
-> dma_buf_export_info so that dma_buf_export() stores it and updates
-> the MEMCG_DMABUF stat. Without charge_fd, and with the mem_accounting
-> module parameter enabled, the buffer is charged to the allocator's own
-> cgroup. The __GFP_ACCOUNT flag is removed from system heap allocations
-> to avoid double counting. CMA and TEE heaps accept the objcg in the
-> callback but ignore it.
-> 
-> Resolving a charge target outside the caller's own memcg subtree
-> requires CAP_SYS_RESOURCE. Without it, any process could charge the
-> root cgroup to escape its own limits, or push reclaim and OOM onto
-> unrelated cgroups. Charging within the caller's subtree cannot escape
-> limits, since descendant usage counts toward the ancestor, and needs
-> no privilege.
-> 
-> Usage examples:
-> 
->   1. Central allocator charging to a client at allocation time.
->      The allocator knows the client's PID (e.g., from binder's
->      sender_pid) and uses pidfd to attribute the charge:
-> 
->        pid_t client_pid = txn->sender_pid;
->        int pidfd = pidfd_open(client_pid, 0);
-> 
->        struct dma_heap_allocation_data alloc = {
->            .len         = buffer_size,
->            .fd_flags    = O_RDWR | O_CLOEXEC,
->            .charge_fd   = pidfd,
->        };
->        ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &alloc);
->        close(pidfd);
->        /* alloc.fd is now charged to client's cgroup */
-> 
->   2. Default allocation (no pidfd, mem_accounting=1).
->      When charge_fd is not set and the mem_accounting module
->      parameter is enabled, the buffer is charged to the allocator's
->      own cgroup:
-> 
->        struct dma_heap_allocation_data alloc = {
->            .len      = buffer_size,
->            .fd_flags = O_RDWR | O_CLOEXEC,
->        };
->        ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &alloc);
->        /* charged to current process's cgroup */
-> 
-> Current limitations:
-> 
->  - Single-owner model: a dma-buf carries one memcg charge regardless of
->    how many processes share it. Means only the first owner (and exporter)
->    of the shared buffer bears the charge.
->  - Only memcg accounting supported. While this makes sense for system
->    heap buffers, other heaps (e.g., CMA heaps) will require selectively
->    charging also for the dmem controller.
-> 
-> Signed-off-by: Albert Esteve <aesteve@redhat.com>
->
-> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-> index f1f6808c5600..c6bf2e435d74 100644
-> --- a/Documentation/admin-guide/cgroup-v2.rst
-> +++ b/Documentation/admin-guide/cgroup-v2.rst
-> @@ -1667,8 +1667,10 @@ The following nested keys are defined.
->  		structures.
->  
->  	  dmabuf (npn)
-> -		Amount of memory used for exported DMA buffers allocated by the cgroup.
-> -		Stays with the allocating cgroup regardless of how the buffer is shared.
-> +		Amount of memory used for exported DMA buffers allocated by or on
-> +		behalf of the cgroup, this currently includes system heap
-> +		allocations. Stays with the cgroup regardless of how the buffer
-> +		is shared.
->  
->  	  workingset_refault_anon
->  		Number of refaults of previously evicted anonymous pages.
-> diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
-> index 945438b88fab..3184e31d9e4c 100644
-> --- a/drivers/dma-buf/dma-buf.c
-> +++ b/drivers/dma-buf/dma-buf.c
-> @@ -750,6 +750,7 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
->  	dmabuf->size = exp_info->size;
->  	dmabuf->exp_name = exp_info->exp_name;
->  	dmabuf->owner = exp_info->owner;
-> +	dmabuf->objcg = exp_info->objcg;
->  	spin_lock_init(&dmabuf->name_lock);
->  	init_waitqueue_head(&dmabuf->poll);
->  	dmabuf->cb_in.poll = dmabuf->cb_out.poll = &dmabuf->poll;
-> @@ -771,6 +772,8 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
->  
->  	DMA_BUF_TRACE(trace_dma_buf_export, dmabuf);
->  
-> +	mem_cgroup_commit_dmabuf(dmabuf);
-> +
->  	return dmabuf;
->  
->  err_file:
-> diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
-> index 8a6c2b6e0cc6..2f53bc95a45a 100644
-> --- a/drivers/dma-buf/dma-heap.c
-> +++ b/drivers/dma-buf/dma-heap.c
-> @@ -10,6 +10,7 @@
->  #include <linux/device.h>
->  #include <linux/dma-buf.h>
->  #include <linux/dma-heap.h>
-> +#include <linux/memcontrol.h>
->  #include <linux/err.h>
->  #include <linux/export.h>
->  #include <linux/list.h>
-> @@ -78,6 +79,7 @@ static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
->  	struct dma_heap_allocation_data *heap_allocation = data;
->  	struct dma_heap *heap = file->private_data;
->  	struct dma_buf *dmabuf;
-> +	struct obj_cgroup *objcg = NULL;
->  	int fd;
->  	size_t len;
->  
-> @@ -90,15 +92,34 @@ static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
->  	if (heap_allocation->heap_flags & ~DMA_HEAP_VALID_HEAP_FLAGS)
->  		return ERR_PTR(-EINVAL);
->  
-> +	if (heap_allocation->__padding != 0)
-> +		return ERR_PTR(-EINVAL);
-> +
-> +	if (heap_allocation->charge_fd) {
-> +		objcg = get_obj_cgroup_from_fd(heap_allocation->charge_fd);
-> +		if (IS_ERR(objcg))
-> +			return ERR_CAST(objcg);
-> +	}
-> +
-> +	if (!objcg && mem_accounting && !mem_cgroup_disabled())
-> +		objcg = get_obj_cgroup_from_current();
-> +
->  	len = PAGE_ALIGN(heap_allocation->len);
-> -	if (!len)
-> +	if (!len) {
-> +		obj_cgroup_put(objcg);
->  		return ERR_PTR(-EINVAL);
-> +	}
->  
->  	dmabuf = heap->ops->allocate(heap, len, heap_allocation->fd_flags,
-> -				     heap_allocation->heap_flags);
-> +				     heap_allocation->heap_flags, objcg);
->  
-> -	if (IS_ERR(dmabuf))
-> +	if (IS_ERR(dmabuf)) {
-> +		obj_cgroup_put(objcg);
->  		return dmabuf;
-> +	}
-> +
-> +	if (!dmabuf->objcg)
-> +		obj_cgroup_put(objcg);
->  
->  	fd = get_unused_fd_flags(heap_allocation->fd_flags);
->  	if (fd < 0) {
-> diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
-> index 3fb4b946c91a..6c08dc25b177 100644
-> --- a/drivers/dma-buf/heaps/cma_heap.c
-> +++ b/drivers/dma-buf/heaps/cma_heap.c
-> @@ -281,7 +281,8 @@ static const struct dma_buf_ops cma_heap_buf_ops = {
->  static struct dma_buf *cma_heap_allocate(struct dma_heap *heap,
->  					 unsigned long len,
->  					 u32 fd_flags,
-> -					 u64 heap_flags)
-> +					 u64 heap_flags,
-> +					 struct obj_cgroup *objcg)
->  {
->  	struct cma_heap *cma_heap = dma_heap_get_drvdata(heap);
->  	struct cma_heap_buffer *buffer;
-> diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
-> index c8959eadc71d..ad94bb5be736 100644
-> --- a/drivers/dma-buf/heaps/system_heap.c
-> +++ b/drivers/dma-buf/heaps/system_heap.c
-> @@ -17,6 +17,7 @@
->  #include <linux/err.h>
->  #include <linux/highmem.h>
->  #include <linux/mem_encrypt.h>
-> +#include <linux/memcontrol.h>
->  #include <linux/mm.h>
->  #include <linux/set_memory.h>
->  #include <linux/module.h>
-> @@ -388,8 +389,6 @@ static struct page *alloc_largest_available(unsigned long size,
->  		if (max_order < orders[i])
->  			continue;
->  		flags = order_flags[i];
-> -		if (mem_accounting)
-> -			flags |= __GFP_ACCOUNT;
->  		page = alloc_pages(flags, orders[i]);
->  		if (!page)
->  			continue;
-> @@ -401,11 +400,13 @@ static struct page *alloc_largest_available(unsigned long size,
->  static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
->  					    unsigned long len,
->  					    u32 fd_flags,
-> -					    u64 heap_flags)
-> +					    u64 heap_flags,
-> +					    struct obj_cgroup *objcg)
->  {
->  	struct system_heap_buffer *buffer;
->  	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
->  	unsigned long size_remaining = len;
-> +	unsigned long nr_pages = PAGE_ALIGN(len) >> PAGE_SHIFT;
->  	unsigned int max_order = orders[0];
->  	struct system_heap_priv *priv = dma_heap_get_drvdata(heap);
->  	bool cc_shared = priv->cc_shared;
-> @@ -416,10 +417,15 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
->  	struct page *page, *tmp_page;
->  	int i, ret = -ENOMEM;
->  
-> -	buffer = kzalloc_obj(*buffer);
-> -	if (!buffer)
-> +	if (!obj_cgroup_reserve_dmabuf(objcg, GFP_KERNEL, nr_pages))
->  		return ERR_PTR(-ENOMEM);
->  
-> +	buffer = kzalloc_obj(*buffer);
-> +	if (!buffer) {
-> +		ret = -ENOMEM;
-> +		goto cancel_charge;
-> +	}
-> +
->  	INIT_LIST_HEAD(&buffer->attachments);
->  	mutex_init(&buffer->lock);
->  	buffer->heap = heap;
-> @@ -473,6 +479,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
->  	exp_info.size = buffer->len;
->  	exp_info.flags = fd_flags;
->  	exp_info.priv = buffer;
-> +	exp_info.objcg = objcg;
->  	dmabuf = dma_buf_export(&exp_info);
->  	if (IS_ERR(dmabuf)) {
->  		ret = PTR_ERR(dmabuf);
-> @@ -498,6 +505,8 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
->  	list_for_each_entry_safe(page, tmp_page, &pages, lru)
->  		__free_pages(page, compound_order(page));
->  	kfree(buffer);
-> +cancel_charge:
-> +	obj_cgroup_cancel_dmabuf(objcg, nr_pages);
->  
->  	return ERR_PTR(ret);
->  }
-> diff --git a/drivers/tee/tee_heap.c b/drivers/tee/tee_heap.c
-> index 007c00156520..83fd14a0aaec 100644
-> --- a/drivers/tee/tee_heap.c
-> +++ b/drivers/tee/tee_heap.c
-> @@ -167,7 +167,8 @@ static const struct dma_buf_ops tee_heap_buf_ops = {
->  
->  static struct dma_buf *tee_dma_heap_alloc(struct dma_heap *heap,
->  					  unsigned long len, u32 fd_flags,
-> -					  u64 heap_flags)
-> +					  u64 heap_flags,
-> +					  struct obj_cgroup *objcg)
+SGksCgo+IFtTZXZlcml0eTogTWVkaXVtXQo+IERvZXMgdGFraW5nIHByaXYtPnRpbWVzdGFt
+cF9sb2NrIGhlcmUgYWRkIGF2b2lkYWJsZSBwZXItZnJhbWUgb3ZlcmhlYWQKPiBvbiB0aGUg
+aGFyZGlycSBob3QgcGF0aD8KClRoZSBzcGlubG9jayBhZGRzIHNvbWUgb3ZlcmhlYWQgcGVy
+IGZyYW1lLiBJdCBmaXhlcyB0aGUgcmFjZSBieQpwcm90ZWN0aW5nIHRpbWVjb3VudGVyX2N5
+YzJ0aW1lKCkgd2l0aCB0aGUgc2FtZSBsb2NrIHRoYXQgMDkvMTAKdXNlcyBmb3IgdGltZWNv
+dW50ZXJfcmVhZCgpIGFuZCB0aW1lY291bnRlcl9pbml0KCkuIEkgc2VlIGEgc2VxbG9jawph
+cyBhIHBvc3NpYmxlIG9wdGltaXphdGlvbi4KCj4gQ29udmVydGluZyB0aW1lc3RhbXBfbG9j
+ayB0byBhIHNlcWxvY2tfdCB3aXRoIGEgbG9ja2xlc3MKPiByZWFkX3NlcWJlZ2luKCkvcmVh
+ZF9zZXFyZXRyeSgpIGxvb3AgaW4gcmtjYW5mZF9za2Jfc2V0X3RpbWVzdGFtcCgpCj4gd291
+bGQgcHJvdmlkZSB0aGUgc2FtZSB0ZWFyLWZyZWUgc25hcHNob3Qgd2l0aG91dCBwZXItZnJh
+bWUgYXRvbWljCj4gd3JpdGVzLCBjYWNoZWxpbmUgYm91bmNpbmcsIG9yIHR4X2xvY2sgbmVz
+dGluZy4KCkkgdGVzdGVkIGJvdGggaW1wbGVtZW50YXRpb25zIG9uIGFuIFJLMzU4OCBydW5u
+aW5nIGEgbm9uLVJUIGtlcm5lbCwKd2l0aCB0d28gQ0FOIGNvbnRyb2xsZXJzIGV4Y2hhbmdp
+bmcgQ2xhc3NpY2FsIENBTiBmcmFtZXMgYXQgMSBNYml0L3MKYW5kIGFib3V0IDkwJSBidXMg
+bG9hZC4gQSBzZXFsb2NrIHJlZHVjZWQgdGhlIG1lZGlhbiB0aW1lc3RhbXAKY29udmVyc2lv
+biB0aW1lIGZyb20gNDguNiBucyB0byA0Mi43IG5zIGZvciBib3RoIFJYIGFuZCBUWC4gQWNy
+b3NzCnNpeCBwYWlyZWQgcnVucywgSSBzYXcgbm8gY29uc2lzdGVudCBpbXByb3ZlbWVudCBp
+biBJUlEgaGFuZGxpbmcKdGltZSwgVFggbG9jayBob2xkIHRpbWUgb3IgdXNlci12aXNpYmxl
+IFRYIGxhdGVuY3kuCgpTd2l0Y2hpbmcgdG8gYSBzZXFsb2NrIHdvdWxkIGFsc28gcmVxdWly
+ZSBjaGFuZ2VzIHRvIGJvdGggd3JpdGVycy4KR2l2ZW4gdGhlIHNtYWxsIGdhaW4gYW5kIHRo
+ZSB3aWRlciBzY29wZSBvZiB0aGUgY2hhbmdlLCBJIGRvbid0CnBsYW4gdG8gc3dpdGNoIHRv
+IGEgc2VxbG9jayBpbiB0aGlzIHNlcmllcy4KCkJlc3QgcmVnYXJkcywKQ3VuaGFvIEx1Cg==
 
-FWIW, for the TEE heap change:
-
-Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com> # For TEE bits
-
--Sumit
-
--- 
-Sumit Garg <sumit.garg@kernel.org>
