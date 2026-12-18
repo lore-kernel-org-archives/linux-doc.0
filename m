@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593937;
-	b=Qz5a3entnJzGEkB93R1kG9QlxY9U3R05pLHyrsLUQSJh9ymYsnWYAu+j/4FLfCHlKF40
-	 2fQWHxrlrE7pEy4LuzV+GCFZSbRLqIaYDVjHjCsrd8K69tdxVYv4wtxkjzhUgcWuAA8rM
-	 PIhCLjn+u09xYruaI4CeC9MzUhK6+qW+Kzs+yO8rmDWr6Z6RSf39VqARSJfBXzHmiEy5x
-	 3CU6J1rgjNXSjG3mmw/3C1eLwPURGrm5haBsG+GRfbvzYf07XuPnVqQoxUkBL8Cyd3JQC
-	 KeUG6sfYUFmwVN9T+W7sK5qY/vjPhhcYXQaFtCdKJ3H3yy8lzoNaMz1wrmNb2axvMBQ==
+	t=1797593940;
+	b=NUsQrzlNUkPNu9WOzvjU0QGMccNKmVao0N8Q19uhYwoy3BdWGkxhxlriB4rr8pVhmd0c
+	 79aixYZQ7WNDaGA7LQ1ieAqRAtRLWUhfdWVxbqi62DLYt+c1Xdkk93lWOGIuNsYDF7Rkg
+	 emwIcJk4KAu2KttKTrh7+7Uv7AFTf6rti25ZQTy8ZkdOh7zRfdN68NIR765v4S4hSGSIV
+	 ro4asDyNj7IEa7Ocif/ydBLm2mPR8Y3Cul5taON78nYmhZnzDWBk+9X+0rWZqEH4VSfsa
+	 3vImJ1+GkO7pmbw7NQ6MODsNBHFI0S82FSoJrrbwmcUV7XzUjcL+b/5YKedpyxBU73w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593940;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vY1fkd1NBqzHfrpLwgIWRhN2OJIJT8BMxV9ujfwx8c8=;
-	b=BoDfeSx44eAJgSdDSYYF3DD7Rd+w4L0yl1kEHqhUJGsTkSD02NKP2uF1O8qcFiLlL3eV
-	 yrGYWWIfwK3kqo12F+G4e7vqbpHmr4jYL65pH5KZsEbaDuysbX3hli96qm9mXdQ8gBqxs
-	 OC860vNlD/rsS9MLwMl60d8lNC4lHWVkmEqRHqboq8r84fejK5l/QT+LisSyjd8g9cZsl
-	 tdIkR5FOg752x9b7Aq6hCQD3xDwQTNtStjfL/WQjsOZIjGowTscK3DboIg5C7jjnoxhBA
-	 O1UeRZwYU/nhDyp8gCUzlUUokOVK8a4fl5bJwVQZNt7B9nTSKosuA6pq1f59WCXNj3A==
+	bh=qBoHzxdCJ9MdtxjvmD0uUcZCgsaon9kFCStmZ3HpmJ4=;
+	b=q6hXTb8QE80Vkbq3jRTMu/dTEEs6LWiY3BoOBPp1JQtC830xHjnmrsM94XNu9r0OynVI
+	 YyxUbuGPjPDy0JHd6C5leJeNI8L9xpatpU9ZpTNsl2wE675kdTcts4VQh+Dow1YSWLrml
+	 gOMZxFPHqgMWryjwiajqmf9zGyO0a2IswqHHQubwCEc6vUkIFZt2/6avJuiDJ+4+eamRk
+	 KueYX0HOlbHSJB2KOy/YW5msoEDSc8nEIo4G3ZaxqsQYgvRjTyEASGjNTfgN7ETdWQHu8
+	 smFqWY6AYSN0dwMD5oVU2AcAU58LrS23eJoHG0hhaPUcG5lBlfWi4AeRgUG5NYYh8Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTRO32DQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpUTLq7j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF824606A683;
-	Fri, 18 Dec 2026 11:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01E0606A69C;
+	Fri, 18 Dec 2026 11:38:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTRO32DQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B2781F000D9;
-	Fri, 18 Dec 2026 11:38:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpUTLq7j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8381F000DE;
+	Fri, 18 Dec 2026 11:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593937;
-	bh=vY1fkd1NBqzHfrpLwgIWRhN2OJIJT8BMxV9ujfwx8c8=;
+	s=k20260515; t=1797593939;
+	bh=qBoHzxdCJ9MdtxjvmD0uUcZCgsaon9kFCStmZ3HpmJ4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CTRO32DQ+b9fkJ2qt+2DByKIRj5L+kAJ5EosTTU2O6rOTILFzAqJDCujHWQr1cCLi
-	 M7DAnc+1IXPgm3fC2slQmjkF3nlpzZCQ0KuOr61PHVcwlhAM1gM/eeLRiKGSwMUc7J
-	 Du3Mm8xsYHjueNnIYLx+FxFg/lJYHj0P/4whxDq5IbiY3l0VAjk7PlCTc2tPHlH8Jt
-	 0LWXM0mNqbBgPUjgoeX6OI8YOS7kNZFAczaQPbRwvFZdbXkDg34bBPoo8szoh02vKv
-	 Ah6fn38cy7nz3gN4sKOtQHVlf+baJ3HOUGCkv6aMMO2LCXS2Pxa1hvz8zwyHKTQv7x
-	 6rY7b9UjjhvtA==
-Subject: Re: [PATCH net-next v14 09/15] net: ethernet: oa_tc6: Support for
- vendor specific MMS
+	b=TpUTLq7j3vKLF76vbXIRuYMv+Vniou175jX9p6zjg3GdPPFp2NodaUk2Vc4TLWmfv
+	 jj1dgtHEoA8ydO18wrm7/RBYX1/JkhUxj/wm7yl630b6N39O0valXhBLHWWqxbv2mr
+	 oQuCO8l9yPVFek05UOdxMpPeSHjbhHGaW64nrybkqc6K44we5MWLaUp7IibloSOZat
+	 rioYqBwb3WeEZNwxBm+vjPrT6VIWkxS2NqPBcCiwQzX97SYryFvaUj+prHYC6CVEgr
+	 tleyZOCRixepg8zVFZeGWxNcmqTjYwsIYfTFGZD9lfFJAl4gEhzdh+BO5IA22WGlZR
+	 otg0tBrdvLcBQ==
+Subject: Re: [PATCH net-next v14 11/15] net: phy: ncn26000: Enable enhanced
+ noise immunity
 From: netdev-bot+sashiko@kernel.org
 To: Selvamani.Rajagopal@onsemi.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
@@ -53,11 +53,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
  jerry.ray@microchip.com, ciprian.regus@analog.com
-Date: Fri, 18 Dec 2026 11:38:55 +0000
-Message-ID: <179759393594.3147.598818995818681089@kernel.org>
-In-Reply-To: <20261214-s2500-mac-phy-support-v14-9-75475944266b@onsemi.com>
-References: <20261214-s2500-mac-phy-support-v14-9-75475944266b@onsemi.com>
-X-sashiko-severity: Medium
+Date: Fri, 18 Dec 2026 11:38:57 +0000
+Message-ID: <179759393780.3147.12966495940095768973@kernel.org>
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-11-75475944266b@onsemi.com>
+References: <20261214-s2500-mac-phy-support-v14-11-75475944266b@onsemi.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
@@ -70,151 +70,102 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] oa_tc6: unmasked 32-bit vendor MMS read in
-  oa_tc6_mdiobus_read_c45()
-- [Low] This patch adds a public field, `int vend1_mms`, to `struct
-  oa_tc6_quirks` in include/linux/oa_tc6.h.
+- [Low] In drivers/net/phy/ncn26000.c, ncn26000_c45_plca_set_cfg() only
+  updates the vendor ENI bit (MMD31 reg 0x8001, BIT(7)) when…
 
 --
 
-net: ethernet: oa_tc6: Support for vendor specific MMS
+net: phy: ncn26000: Enable enhanced noise immunity
 
-This commit adds a vend1_mms field to struct oa_tc6_quirks. A vendor
-driver can use it to map MDIO_MMD_VEND1 to one of the vendor specific
-MMS values 10 to 15 from table 6 of the OPEN Alliance specification.
-A zero value keeps the current behavior, and any other value outside
-10 to 15 makes oa_tc6_init() fail with -EINVAL.
+This patch wraps genphy_c45_plca_set_cfg() in a new driver callback,
+ncn26000_c45_plca_set_cfg(). When PLCA is enabled or disabled, the
+callback sets or clears the proprietary ENI bit (MMD 31, register 0x8001,
+bit 7).
 
-> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-> index ec9a9bb03c0dc..cbc4fd661113f 100644
-> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-> @@ -32,6 +32,10 @@
->  #define OA_TC6_CTRL_HEADER_LENGTH		GENMASK(7, 1)
->  #define OA_TC6_CTRL_HEADER_PARITY		BIT(0)
->  
-> +/* Vendor-specific MMS range from Table 6 of OA TC6 specification. */
-> +#define OA_TC6_VENDOR_MMS_MIN			10
-> +#define OA_TC6_VENDOR_MMS_MAX			15
-> +
+> diff --git a/drivers/net/phy/ncn26000.c b/drivers/net/phy/ncn26000.c
+> index cabdd83c614f0..888d74b831256 100644
+> --- a/drivers/net/phy/ncn26000.c
+> +++ b/drivers/net/phy/ncn26000.c
 
 [ ... ]
 
-> diff --git a/include/linux/oa_tc6.h b/include/linux/oa_tc6.h
-> index 32c25b5e2aa37..f34ed8218a7c4 100644
-> --- a/include/linux/oa_tc6.h
-> +++ b/include/linux/oa_tc6.h
-> @@ -86,6 +86,7 @@ enum oa_tc6_quirk_flag {
+> @@ -100,6 +103,24 @@ static int ncn26000_read_status(struct phy_device *phydev)
+>  	return 0;
+>  }
 >  
->  struct oa_tc6_quirks {
->  	enum oa_tc6_quirk_flag quirk_flags;
-> +	int vend1_mms;
->  };
+> +/* Intercept PLCA enable/disable request to
+> + * set the proprietary, ENI mode accordingly
+> + */
+> +static int ncn26000_c45_plca_set_cfg(struct phy_device *phydev,
+> +				     const struct phy_plca_cfg *plca_cfg)
+> +{
+> +	int ret = genphy_c45_plca_set_cfg(phydev, plca_cfg);
+> +	u16 eni_cfg = 0;
+> +
+> +	if (ret || plca_cfg->enabled < 0)
+> +		return ret;
 
 [Severity: Low]
-This isn't a bug, but should the valid range for vend1_mms be visible
-in include/linux/oa_tc6.h?
+If genphy_c45_plca_set_cfg() fails partway through, can the ENI bit end
+up out of step with PLCA_EN?
 
-Only vendor drivers set this public field. oa_tc6_init() treats 0 as
-"no mapping", accepts 10..15, and rejects anything else with -EINVAL.
-The check uses OA_TC6_VENDOR_MMS_MIN and OA_TC6_VENDOR_MMS_MAX, which
-are defined only in the framework-private oa_tc6_std_def.h:
+For a disable request, genphy_c45_plca_set_cfg() clears PLCA_EN as its
+first write:
 
-drivers/net/ethernet/oa_tc6/oa_tc6_main.c:oa_tc6_init() {
+drivers/net/phy/phy-c45.c:genphy_c45_plca_set_cfg() {
     ...
-	if (!tc6->quirks.vend1_mms)
-		tc6->quirks.vend1_mms = -EOPNOTSUPP;
-	else if (tc6->quirks.vend1_mms < OA_TC6_VENDOR_MMS_MIN ||
-		 tc6->quirks.vend1_mms > OA_TC6_VENDOR_MMS_MAX)
-		return ERR_PTR(dev_err_probe(&spi->dev, -EINVAL, ...
+	if (plca_cfg->enabled == 0) {
+		ret = phy_clear_bits_mmd(phydev, MDIO_MMD_VEND2,
+					 MDIO_OATC14_PLCA_CTRL0,
+					 MDIO_OATC14_PLCA_EN);
     ...
 }
 
-The public header already has a block for the table 6 values, and it
-stops at MMS 6:
+After that it still accesses PLCA_CTRL1, TOTMR and BURST, and each of
+those accesses can return a negative errno. If one fails, PLCA is
+already off in hardware, but this early return skips clearing ENI. The
+PHY would then run plain CSMA/CD with ENI still set, even though the
+commit message says ENI is meant for PLCA enabled nodes.
 
-include/linux/oa_tc6.h:
-/* Memory map selector (MMS) values as per table 6 in the
- * OPEN Alliance specification.
- */
-#define OA_TC6_MAC_MMS1				1
-...
-#define OA_TC6_PHY_C45_POWER_UNIT_MMS6		6	/* MMD 13 */
+For an enable request, PLCA_EN is the last bit the generic code sets:
 
-The first user in this series, the onsemi S2500 driver, defines its
-own S2500_VS_MMS12 in s2500_hw_def.h with the comment "MMS 10..15 are
-vendor defined", and passes .vend1_mms = S2500_VS_MMS12 in
-s2500_main.c. No later patch in the series moves the range into the
-public header.
+drivers/net/phy/phy-c45.c:genphy_c45_plca_set_cfg() {
+    ...
+	if (plca_cfg->enabled > 0) {
+		ret = phy_set_bits_mmd(phydev, MDIO_MMD_VEND2,
+				       MDIO_OATC14_PLCA_CTRL0,
+				       MDIO_OATC14_PLCA_EN);
+    ...
+}
 
-Would it make sense to move OA_TC6_VENDOR_MMS_MIN/MAX into the MMS
-block in include/linux/oa_tc6.h, and add a short comment on
-vend1_mms that describes the 0 and 10..15 rule?
+If the phy_modify_mmd() of NCN26000_REG_PHYCFG1 below then fails, PLCA
+stays enabled without ENI and userspace gets an error. Nothing rolls
+PLCA_EN back.
+
+Either mismatch stays until a later set_plca_cfg call with enabled set
+explicitly succeeds. Hitting it needs an MDIO error, which can happen,
+for example, on the S2500 MAC-PHY where MDIO goes over SPI through
+oa_tc6. The S2500 entry added later in this series uses the same
+callback. lan86xx_plca_set_cfg() follows a similar pattern.
+
+Would it be worth clearing ENI on the disable path even when
+genphy_c45_plca_set_cfg() returns an error? On the enable path, could
+PLCA_EN be cleared again if the ENI write fails?
+
+> +
+> +	eni_cfg = (plca_cfg->enabled) ? NCN26000_PHYCFG1_ENI : 0;
+> +	return phy_modify_mmd(phydev, MDIO_MMD_VEND2,
+> +			      NCN26000_REG_PHYCFG1,
+> +			      NCN26000_PHYCFG1_ENI, eni_cfg);
+> +}
 
 [ ... ]
-
-> diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-> --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-> +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-> @@ -618,6 +618,8 @@ static int oa_tc6_get_phy_c45_mms(int devnum)
->  		return OA_TC6_PHY_C45_AUTO_NEG_MMS5;
->  	case MDIO_MMD_POWER_UNIT:
->  		return OA_TC6_PHY_C45_POWER_UNIT_MMS6;
-> +	case MDIO_MMD_VEND1:
-> +		return tc6->quirks.vend1_mms;
->  	default:
->  		return -EOPNOTSUPP;
->  	}
-
-[Severity: Medium]
-With MDIO_MMD_VEND1 now mapped to a vendor MMS, C45 reads of that
-MMD go through oa_tc6_mdiobus_read_c45(). That function returns the
-raw 32-bit register value as its int result:
-
-drivers/net/ethernet/oa_tc6/oa_tc6_main.c:oa_tc6_mdiobus_read_c45() {
-    ...
-	ret = oa_tc6_read_register_mms(tc6, mms, regnum, &regval);
-	if (ret)
-		return ret;
-
-	return regval;
-}
-
-phylib expects read_c45 to return either a 16-bit value or a negative
-errno. Registers in the vendor MMS 10..15 space can use all 32 bits,
-so a register with bit 31 set comes back as a negative int. This has
-several effects:
-
-- __mdiobus_c45_read() counts it as a bus error.
-- phy_read_mmd() and phy_modify_mmd() callers see a failure.
-- phy_mii_ioctl() returns the bogus negative value from SIOCGMIIREG
-  to userspace as if it were an errno.
-
-If any of bits 30..16 are set, the result is also outside the
-0..0xffff range that callers assume.
-
-This is reachable within the series. s2500_probe() sets
-.vend1_mms = S2500_VS_MMS12 and uses phy_do_ioctl_running. MMS 12
-holds 32-bit PTP registers such as S2500_REG_VS_PTP_SEC,
-S2500_REG_VS_PTPNSEC, S2500_REG_VS_SETNSEC and S2500_REG_VS_PTP_ADJ,
-and the last two of these use BIT(31).
-
-Should oa_tc6_mdiobus_read_c45() mask the value to 16 bits (for
-example regval & GENMASK(15, 0))? Or is the expectation that only
-16-bit registers in the vendor MMS are ever accessed through the C45
-bus callbacks? If it is the latter, how is that enforced for the
-ioctl path?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-s2500-mac-phy-support-v14-0-75475944266b%40onsemi.com
