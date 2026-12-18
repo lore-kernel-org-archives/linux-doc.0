@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615815;
-	b=VnwJn6fx5rTa8uLrO0HK3kwNTadyOmtQVYIzi8Y5rHsoTraTLDlaFIV8NAwqY5D/5r/F
-	 TIcLt5KdS0n3AZejWXap3A3MIb0L+CZBsH9YZDN2AOvwCGgbr0SceLcfmHJy0TVoEoQBh
-	 H4IIkFYt9fENxa5+U6tbMVYGHAMhiak67HpGVYCubWuBjEdfDuuogwih+0olCZ+93LpoK
-	 ZpFi0rN4Au4QcrCFlRo4nkGTnPXQhsIo2K0ZY9+FM/heiDYhUzHNgUpTi19yAhC9JqjOf
-	 lC4RmGVFkEPhXErsKI5VBfxAh288eKjrEdkYgk/1KuTTZ2SwUL7OHPnmHlhTygHCGiw==
+	t=1797615844;
+	b=FqBnV5XlRFt3Vqx8AipL+7bnucKx/bYcMzAyZX9iH2xP2HZziN7FAdB0d59M0G1n6wND
+	 g5rf/YzUqKsEbjXcZ9vQQMCNAM2rlh4ZO4FmiJVEihyFZHl+7TYgiN3849zcP9ZQc7vgY
+	 u32dMnBA5PUukNL390klyGLq86nK8f26bAZVnaVYUE7yKVSD8kLXZ0E2uHV/yG3fdwa1S
+	 ed/SoKdWicgtxd4Yyh5qnpL9K/v0jG0QM392Fj/wI861LsQcHctdcWN6A9LRhoPCJBzsB
+	 pamJN07zAitXWzw/7XxR90r3qT9JArLi+bXZCk5l4j2kxSO5rTafhXUDretXQn4sqkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615815;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=59nGjqMYCX7EQCUF/Fh/sLOuKhhRS1lzDIcEYmj74Vs=;
-	b=lpB+t7G0KYSeOsOSJPQY6Spta0LxKy6BtApr93hwS/GbHpWcmhL1wAe6wpNniBVv5LnO
-	 N3gNOfMA387cbl5Vobxu2L1KMoCgZ2vAJGg9PmMwwv+cACo1wsXhtfqTMxOtcuxlzuZUF
-	 eIROsUIfeShy85HrmjRDHlkWY8MlcXyUDDLGj3fYMiZjIDvClATCpKBrqL2Zk8MpABu2g
-	 wM/w5rGF1EdH/QJuMN5c3j6Zq/olmvvD0O50154PfOsM2oRR1xkRBMvrmR4vDztstEhuS
-	 gleuPvVZQDHS9OdD3KZpoOyvql2RJKgdgvFaHbLXiSwtnsztZvviTpTfLgo2GaU2KrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615844;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=rRf9tFqrRnYecJGuf9n6eUr9VcjcQIvHq/ELF5zx/ks=;
+	b=b0ph0aOT+YWA2t+6e4N1l3UyqA+wIU2i2I1K1Q1mLiT14oZ/t/tv5o7ceGqAhTPBFVSf
+	 jrwME1VlCPJQ1p05/WeAiGHQIWf2BBjxygLND+x9x5GdmmN3SttiCbz4O7QkXeznR7mmS
+	 ixTrjoPKaT+Auitho56GtRi0CwhTt7NookeH6FhlAkS2auuis1X+hyigXgIBJFfpZmtwJ
+	 0u/bu4tzAWwADm6hzupxhOnrnmqz+45vqPYNGLjAFzgRtsXax6Vqdtx/3S4ca/Duc+Mdy
+	 xTLf74qgDflfkzhL1NdURIQwRaITABcLDZnq/quHYD9U2WgVoHd8Ani+AtxzY2+V3lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMuXY0dZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=everpuredata.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=2Zp7ulv5;
+	arc=none smtp.remote-ip=209.85.217.98
+Received: from mail-vs1-f98.google.com (mail-vs1-f98.google.com [209.85.217.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BBB606A32D;
-	Fri, 18 Dec 2026 17:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA66606A32E
+	for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 17:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA66606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMuXY0dZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2DA1F000D9;
-	Fri, 18 Dec 2026 17:43:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615815;
-	bh=59nGjqMYCX7EQCUF/Fh/sLOuKhhRS1lzDIcEYmj74Vs=;
-	h=Date:From:To:Cc:Subject;
-	b=DMuXY0dZF5KNXxyoPiywKjB7BdsGaCgMd5k+CUeGpPDzxjXY2nyFzw7Q+ZpQDZmBB
-	 i/ef6CucBZdVXmpr/ol3/JZVL3vShXPM4TjkbwOwLGBbGSXYsnPD9njaAnv9VyKG3c
-	 rC2b/N3r1KA/Y+xPwimP7VyRVdrM3D4j0N6AreBmeclA1M02DQidnVOM3PrWI1IRxd
-	 Wcmw7VlPW/TJpTa3vAThOLHH8tF6rRnPliHUKUccgcAxgMfMFKdJogsUDCCA5/VVFx
-	 hnHEM+WN3H4WlPS8LB7SogVzlts9auiEvN+b+ES8MqhgFR2b93nVLeE4OLc4btGS44
-	 N5iIKYgWaAAsg==
-Date: Fri, 18 Dec 2026 09:43:35 -0800
-From: Kees Cook <kees@kernel.org>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: Jonathan Corbet <corbet@lwn.net>, Will Deacon <will@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Will Drewry <wad@chromium.org>, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org
-Subject: [PATCH] seccomp: Document that the filters run again after a tracer
-Message-ID: <20261217103053.2607438-1-kees@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=2Zp7ulv5
+Received: by mail-vs1-f98.google.com with SMTP id ada2fe7eead31-77bf892b496so623385137.0
+        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 09:44:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=everpuredata.com; s=google; t=1797615843; x=1798220643; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rRf9tFqrRnYecJGuf9n6eUr9VcjcQIvHq/ELF5zx/ks=;
+        b=2Zp7ulv5PUjMccOabjugSwSFBrPymUduB3vNreLCB8tJuajAsF3AXmIkfXkgDAayex
+         A5M+NR8TOtZVauCJW7NknsS6yTkf0a+/51UlC9yN/N7jkjhQY7GEGU4PTFzVS8+SKqkk
+         J0+p/AskMkpxsgUIn5S5qx1+7XUPZO0c4kFu+PxohQ5vfzmqOoMQOL9yEZRV4gV1KMAb
+         f9FsurlbVMtkrJT0cgA31bTW+iJ9QTwu+27fm65q5b6bbjhU6jAhlhDXVvoq/Dmpjttt
+         DyOoi6mpm+i0KjQrkPh6yiEL1mtUg7sgiP+wxFtjTYOdC5N90ABjmhLEZGwv9I0pBtk8
+         N80g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797615843; x=1798220643;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rRf9tFqrRnYecJGuf9n6eUr9VcjcQIvHq/ELF5zx/ks=;
+        b=aqrKCTDxxOYttkmQ3FxKschtJXTE88ViLhy+D6uJ63UpiNd8YyotI9zkxsFATEJzAG
+         PgiT9VXL5tHtbumn6YirdI6tw8x9GmjN0XqkeaZEiio5yH6jn6HrYE+avVNWYGo59Ugu
+         gz2Xm5PziDSxN20yLdC1kDmYW+cd3ZWl2uYqSkeVI8tcdvFLGF1H2zJbuNG6IATvLybA
+         lOItpmmw7CN17pTfSmfwS+xQdAboD/cZkwhxGJGMgWMMBvaJvTc07PWqVpUc3oqKl5Z8
+         HmLHQsRTDelxkAehVHkJMuSnZPbja6yla2T7LVYHBADQIEBhqFqq800FjBXRCQ6F0dff
+         WxUQ==
+X-Forwarded-Encrypted: i=1; AL+hErG0pRpX88KMJuXskMnQSO6FXclkkn9+c3KZrFyolPF6WUvzm1Zc50YNL/u+2glzUex6WvwGWCzO+6Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGdGkQUmG+cfYb/SLUh09VWmK/UtFwI36borbDlZrbQRvjbvHo
+	6IY2UbQTtJolAHLEAtXUVlUY2ftpmvJDsdn5JIngEm1mEmGKHgxCsjcPpvFbdKWdGDXg2Y/DRpm
+	Vf5OdCdNns8ye15YWpRWLAvI/ZrzwjP9ERvO3
+X-Gm-Gg: AZFdTZc1Mbaj+HpGOTeelj0vd5QtX8+UApg1e27+CcDL0eeX1iV51yYXJkzicPvwvkW
+	91zWLsB+g54dzHsMpiDQzOZPJEWlt5MSe/ix9NqKPtwc/7jFmkFQLjOafPs5f/OKuFeay3erJ3r
+	NCoVlouJaQet0THDuKccGNRzG7w1xhgCTBSTddofYNvCFWgH40UsI75aujyo7Xqmd+TAe7VX9uo
+	k26yyqial5Chfl5D3h9Y5sDy+ZcVklw9elqUHLzSt7j4gX3BUhlThIPFvyE0+sZ7xlyl2p6aDkU
+	KmhJoBCu1HbSQtFGImOzLVA1HtAs38vojnfXq6Go6SKiYlotIFg2CypYZlYdLPRupn71xAIneR0
+	ReJzW6x6uowR/3TNxVWAq33UdQcd/y/GWJCkI2NqMhcLxPxvo5Q==
+X-Received: by 2002:a05:6102:a1cf:20b0:7dd:76d0:3a9b with SMTP id ada2fe7eead31-7dd76d045d4mr1841811137.29.1797615842569;
+        Fri, 18 Dec 2026 09:44:02 -0800 (PST)
+Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.128])
+        by smtp-relay.gmail.com with ESMTPS id ada2fe7eead31-7dbc059f2b3sm270248137.28.2026.12.18.09.44.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 09:44:02 -0800 (PST)
+X-Relaying-Domain: everpuredata.com
+Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 97E143401F2;
+	Fri, 18 Dec 2026 09:44:01 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,48 +91,68 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 02/26] NFS: add tracepoints for write congestion
+From: Tim Menninger <tmenninger@everpuredata.com>
+To: Jeff Layton <jlayton@kernel.org>
+Cc: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
+ Benjamin Coddington <bcodding@hammerspace.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Tim Menninger <tmenninger@everpuredata.com>, 
+ Gary Kim <gakim@janestreet.com>, Jan Kara <jack@suse.cz>, 
+ Sagi Grimberg <sagi@grimberg.me>, linux-nfs@vger.kernel.org, 
+ linux-doc@vger.kernel.org
+In-Reply-To: <20261218-nfs-write-congestion-v3-2-1da701b0b38a@kernel.org>
+References: <20261218-nfs-write-congestion-v3-0-1da701b0b38a@kernel.org>
+ <20261218-nfs-write-congestion-v3-2-1da701b0b38a@kernel.org>
+Date: Fri, 18 Dec 2026 17:43:58 +0000
+Message-Id: <179761583894.1466430.2439804423567039637.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797615841; l=1809;
+ i=tmenninger@everpuredata.com; s=20261125; h=from:subject:message-id;
+ bh=6b83vnqX28orsx4AX2uKVWnixsA+gWzZedCWMhnkb2s=;
+ b=EkUOMf8De3BTkxjDIXND0en8kULKF2zgxjw30HkkjTz115MFMarlp6Jc6P8cr9+yVKb53PnP/
+ BPd59wNHxipCQp4W1GEbK8EN5ymnY+0R7l9edZL7OpOibicxKP2oKgC
+X-Developer-Key: i=tmenninger@everpuredata.com; a=ed25519;
+ pk=nZPlfTnkwWNTqraxDCv+eNh7JBZRFxAoLY1xeLR6zXI=
 
-The documentation says that the seccomp check isn't run again after
-a tracer is notified, and that ptracers can use this to escape from a
-sandbox. That was true until v4.8. Since commit ce6526e8afa4b ("seccomp:
-recheck the syscall after RET_TRACE"), the filters run again, on the
-system call that the tracer leaves.
+> The NFS client throttles buffered writeback once too much data is
+> under writeback to a server, but nothing reports when that happens.
+> That makes it hard to tell whether the throttle is doing anything, or
+> to compare its behaviour across changes.
+> 
+> Add four tracepoints:
+> 
+> - nfs_write_congestion_on: the in-flight count rose above the ON
+>   threshold and the congested flag was set
+> - nfs_write_congestion_off: the count fell below the OFF threshold and
+>   the flag was cleared
+> - nfs_write_congestion_wait: a writer found the server congested and
+>   waits for the flag to clear. If it has cleared in the meantime, the
+>   writer doesn't sleep, so this counts waits started, not sleeps.
+> - nfs_write_congestion_wait_done: the wait has ended. It reports how
+>   long the writer waited, in microseconds, and the error if a fatal
+>   signal ended the wait. With it, a trace shows whether the latency of
+>   write(), close() or fsync() comes from this throttle or from the RPC
+>   queue.
 
-Describe that, and what remains of the warning: if the filters return
-SECCOMP_RET_TRACE again, the system call is allowed, so a process that
-can trace another one can let such calls through.
+I used these to check the eager-write fix in 06/26:
 
-Written with an LLM's help.
+  - on/off pair up (480/480 in a 4 s, 16 x 4 GiB sequential run)
+    and report the DS as the target.
+  - wait/wait_done pair 1:1 (7462/7462), all error=0, and the
+    elapsed time made it easy to see what the throttle costs a
+    writer: p50 ~4 ms, p99 ~14 ms, max ~86 ms.
+  - On a write=eager mount every wait comes from the writer itself
+    with sync_mode=ALL, which is how I confirmed the fix.
+  - skip with reason=INTEGRITY fires for small fsync()ed files whose
+    last WRITE goes to a congested client (617 of them alongside a
+    large eager writer). That's the case that couldn't be seen
+    before.
 
-Fixes: ce6526e8afa4b ("seccomp: recheck the syscall after RET_TRACE")
-Signed-off-by: Kees Cook <kees@kernel.org>
----
- Documentation/userspace-api/seccomp_filter.rst | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Tested-by: Tim Menninger <tmenninger@everpuredata.com>
 
-diff --git a/Documentation/userspace-api/seccomp_filter.rst b/Documentation/userspace-api/seccomp_filter.rst
-index 0a00336d773af..89b419531580e 100644
---- a/Documentation/userspace-api/seccomp_filter.rst
-+++ b/Documentation/userspace-api/seccomp_filter.rst
-@@ -146,10 +146,13 @@ In precedence order, they are:
- 	appear to return the value that the tracer puts in the return value
- 	register.
- 
--	The seccomp check will not be run again after the tracer is
--	notified.  (This means that seccomp-based sandboxes MUST NOT
--	allow use of ptrace, even of other sandboxed processes, without
--	extreme care; ptracers can use this mechanism to escape.)
-+	Unless the tracer skips the system call, the filters are run again
-+	after the tracer is notified, on the system call as the tracer left
-+	it.  Their result is acted on as usual, except that
-+	``SECCOMP_RET_TRACE`` then allows the system call, without notifying
-+	the tracer again.  (This means that seccomp-based sandboxes that
-+	allow use of ptrace, even if only of other sandboxed processes,
-+	should not rely on ``SECCOMP_RET_TRACE`` to block a system call.)
- 
- ``SECCOMP_RET_LOG``:
- 	Results in the system call being executed after it is logged. This
-
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+Tim Menninger <tmenninger@everpuredata.com>
