@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.154.184
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797634774;
-	b=QLSA4Xe8aGFvEYomGVZhUj00aze0hWgfjUboPCfCeO50qiQtvVM4BxDLCBdNqLB69vbg
-	 aYD34xv5+dzGiid9rEbwlcQO/VSqwXSIRiKMeqrt+E2QNl3M0Bfoul0fsIUUuC57NYqQ5
-	 JxFA6Or6HZM1rCPHT7+NahFUBFAv6msSTolJYNC/T3n50pBT0Kuv+aJD3HVoGdzyr9QQZ
-	 aYy7Wcg1UYKnoR1oVn5UyZnD7lpfnajQjBtxL/q+3hnQbO1caHwFZzk0djb7o2FKp6w0k
-	 4kkJC1sDMhWeWg4PNfJeGGeNsWIaoxx34KqzPzh4T7X3IRfM8ljdtBWE2VwzfhuV88A==
+	t=1797634775;
+	b=z2l9fnVfHpYLj8647iTiWjSJ7P77RWkRVsD7+wuoiwAGDe4wvHC3VaS2vGfFHyr90/TA
+	 BZH97FryVWYN6K3IKHGOoF55/KhTmtyu7XVuqnwakJh/SxStrxA4ciRZROjHsqETptjTT
+	 z4SsLAHg1U9YuIQlgPKSVzBjHbvJLG2AdMm8m67sMNHCMh+CZ66EvYPfvupF/oOmeCrbr
+	 K2f2b1nWYUhNTtAQLZMhzhm+XinGBNN6YqPGWUexi7oTlcgBIP1uFYIhUUULekznUXjL1
+	 IAxOaqF8wP7y5VjcDbTJUg4OwET3G3tyIpkYqcvQOuO44XFcq1PKj0VMSIH/5bktUQg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797634774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634775;
 	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:DKIM-Signature:
 	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
 	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
@@ -28,65 +28,65 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MDID:X-PPE-STACK:
 	 X-MDID-O:X-PPE-TRUSTED;
-	bh=DUN0tHp6FPO/aUyLW7sjbQouCkJhvxxcNiz8kXnIE+I=;
-	b=16EYjtvR1EypJf+fqAdavW3wq8cfeXG+k2kStw9VNa6m9+iqE9UYCi/FKuO+5g6PqkW1
-	 FamJ6LuiQVTMa8qi01EwVfDqrjsphkto/CBWKzPNvp9FkwGmHIkg2OX1acW9aT4i49l4o
-	 eEjPc2et0VtZY+fwJ24hP2zXgNOtP0Age4ZzxFAwY+85ohF2kw90YSgH2pCtVfR5U8yWb
-	 85f8oD/1Vt1PpJlervJ+iSxBCaMCyQMoEEKY0ghzNKhTyA/VZXxY4AoN1HGhiAm/t69JS
-	 31ztIzl7K+gyE7xyQkzXIU7Ppkt5JOTOUDNkunz4CGXYV90f/5GafaepI0c3Xm83hBA==
+	bh=h2PW+9MPV/xpx9RWCi+hX2ZfEe2F0JzF1dk7JDZCuPw=;
+	b=sKsrugm2XlsNyzG37WD3+nnxewEb2pbZFUOmb7Zx9XBzNG2Ox+89aCQvzaOvNpzfo7kN
+	 +U1biVswou/78C1rg5algBKWno9ysjcLu0AyJ7nBc5BxJQf2/DwmCX57WB+xZULVRazv6
+	 nqrlNqtWC0B4KrnyPrh63xdBxhs95kCis8k753+CFr9OoOF/gawCM47sTnYlPxvYUNTSN
+	 sbOT7PayPt4gyWcCk9fGNAjouGaoSsqaSunAAd2BjBf46LMCqveKMnWDU4dZYckvA8hZ4
+	 gytv5GHDUpZAyJaQu77Oc9A1JxO8qbeIXWllcU70I+GE1p4Ih004nO/MgXYa5AetIRw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sitime.com;
 	spf=pass smtp.mailfrom=sitime.com;
-	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b="S3vK/85f";
-	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b="D/MCBpfu";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.154.184
-Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [67.231.154.184])
+	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=YB0+kfbS;
+	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=VlYlrMMD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.49
+Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [148.163.129.49])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B354D606A32E;
-	Fri, 18 Dec 2026 22:59:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B354D606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C7F606A681;
+	Fri, 18 Dec 2026 22:59:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48C7F606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sitime.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sitime.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=S3vK/85f;
-	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=D/MCBpfu
+	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=YB0+kfbS;
+	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=VlYlrMMD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sitime.com;
  h=cc:cc:content-transfer-encoding:content-transfer-encoding:content-type:content-type:date:date:from:from:in-reply-to:in-reply-to:message-id:message-id:mime-version:mime-version:references:references:subject:subject:to:to;
- s=mail; bh=DUN0tHp6FPO/aUyLW7sjbQouCkJhvxxcNiz8kXnIE+I=;
- b=S3vK/85flffmCVvYTCE22BCX3PKk7KXPXLFAzEzYVmBAd/wtQEiAq1SXPncGa72Khc0BkyJY/kHOFO/ZyCKjcigvgyij7/SeBmkFwaUE066EtT0BacGqGQFo7ET4zLI10kF+L6CpYYObFNQZ4ulE0/Uamccl5mCO7mWU1qYjgqScDGIvaziyzVNfjBFLQZ7+Ax5WEC5Qo+JJHyh+e+25rqkAZ8xR1oIsERmbds3c9O+nDuWOU2On/PXKwEmBSIGID/rbB0pxVWFrp4tQ0GooLhEKBlOVW/ICdfUUcFDS5AZscM1/mI/V9ec5cT8Nk5Mm8sooWjRxGLm77fLZlYK9eQ==
+ s=mail; bh=h2PW+9MPV/xpx9RWCi+hX2ZfEe2F0JzF1dk7JDZCuPw=;
+ b=YB0+kfbScS7Ec7UMC2FPHurvcjgW6kf2usbHsE0eYvm1PdfGkQCoYjQ92Ma0y6WuSbaoN3OnqD/LONk+NhCwi874jvWDyayRuyBywJxT9BHViajSH6T8ZLKZklxWFT0hzDLNsPI3enauMJkE7q2d1R26Ai0IRfNGu0YKCBROzrg7eXJmVJZnsS+3eeKEZsUh+nfbnBUOwu93SaPX0+R2BWOAQx7Wqjy2MVBbE9AwdJBZzumgC9f9tR7aPNxtWveMOlOZsT1P0gD7y15A+sOjPrh9s5WEcs5VPGDPUbvtEh2AQ7Yx30fHSAsLOZ3Rc+yud9dF2lxvYiHMHCSRcsUUWw==
 X-Virus-Scanned: Proofpoint Essentials engine
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11021113.outbound.protection.outlook.com [40.93.194.113])
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11023137.outbound.protection.outlook.com [40.93.201.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 99F04B0006A;
-	Fri, 18 Dec 2026 22:59:31 +0000 (UTC)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id B4061B00067;
+	Fri, 18 Dec 2026 22:59:33 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SP0tS2ctaGBB/dxvLACwnLNvAT4FZqp2qsLx9KQjZt2jGIjgy+spRVl+qSZlP2VZi3LwiLFkvBCsbthtc9XgfwA9YER+Hj8NbVgII7CVVl+ahmEbAadX35bWdDF7KqzvhE06AOjwFhLJ5/uUHYfLM5Jj3F08CuJv11tuFqvjMhdjEgVHHMZjEJav4srPV3MXhvk3x8+275cJ/QtUZW5rjSU7Jps7ik0tmTSVrkvecsO1QFcLAvnZ8Z6/CL+KuTeF53ikFpTHVgx1d/nRkEJYVm2K7nCdLEclwYaFbFXU4obvjceo5vUmb979R5Qc443xVdbkDdiWIPrHZ8cSIbK2cw==
+ b=IhPAb57qqSKNpM96Sa23KQYNSEcTik+DAfHEJrQhW/CoRaWAHimxbZ868nXmRN83QuRoYtcjwF6nKVzQ89+T/rOJPSFhboHttQeH2UGXqORpeGMuL/MOvOTDJ9RYcS4tb7cSqFmRLcl3TFf563g+ROAoxVGU7QHb/vcToKO4mzXcRo97J39nVkZKrLpFpwgHfQKBu0XqKtW2j0N9w27ZsF/KCAxWVplwWgc2UkWu/T1QKr1x4jov6AdsSE5YjM08/DJALguKNGgt+m/J6/R+ycmUzG8klkqZx0t6M+q3q0RZ6Noct9NsxEQ1n+78KVZTDEGwdmTtCIzUr9oO43jVcA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DUN0tHp6FPO/aUyLW7sjbQouCkJhvxxcNiz8kXnIE+I=;
- b=SO4tnQS0dtMwsapXDfSt2VbnpCC9r/kUOxq+NCdod8NslMd4cgdrlcnwdEb6e+PJHejAhX3lyhUevHIyHmp4xSC6sci41Np8nIVTaSQnzEj7FgjkrU4mUwkyKZjqXkiZH6tmE9B3gK1g/J1/SWCCeuZ8mmFz++l+0YSvgplZwwITUjeLkjPBPT/XCBXTL4XYhubPNgmx8WfJv+Se74zAa5fTdq2dD2AZ4pWJmYxzKUf5K2RXHURqbKVdDWmKSaL8onr+71DA6pQhRP0tZr0y/huZmx+XxNq730qOK9Pp/ojackoaFFgEMJK/u3KcQPf2jOu2e07OrU6z+e2KX1pWjA==
+ bh=h2PW+9MPV/xpx9RWCi+hX2ZfEe2F0JzF1dk7JDZCuPw=;
+ b=Dg0fF71oBQCjjNALAlt94VvGuc4bw4NN/mS3hWzdAMkJA0HoHDIsaLVwgTxAM33X5Y0TlJ13zByonPsDKfSG1hOaz+O3irvhZhWQK87NvDbmsa/ajViSXEdBFUggA4/9nwU38bJ84HaysCwDni++qmUtszh9cWCSY0ySZLH4ou0apGwUVxuJp5VS20wMnT9rZDnD5VlA/8Hswk4hA926M1tLGgliJrO3DJ4RiwY0Mr8iWmI5hvZiiOCCOQTdaMsEBUdtsHxMuB9fXZ0Y28QfhhbPV2VXqL89htv3j63N7Va41r4G7vMA5TSK3CzF+OCGbUfWEoTokQGQKB+8wR7MvA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=sitime.com; dmarc=pass action=none header.from=sitime.com;
  dkim=pass header.d=sitime.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=Sitime.onmicrosoft.com; s=selector1-Sitime-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DUN0tHp6FPO/aUyLW7sjbQouCkJhvxxcNiz8kXnIE+I=;
- b=D/MCBpfu7fxPs3Cce++pBj1j0R0Eu+zXERgKLrkI7hvj/sQlvAtckF5TiiOONNPe4YItTcUvhHg5uyvRLNBtxk6lQ+fCA0Fa9NTEauJubu3i0hjmBqhT5Lk6g95iQCtVvv0fmeA7AD12Gamy2IZkMDrgpHy6gBepi8VzfAPwZ3guhN7hl0JukJKyIhRg9rfE/WfJa0L71E0Y85607gIz/XyNI4E/HABRxG4DMjPilUa4++2ED88dqRfjiQcGRYVnu2DGDBWl3z9Xfkf7ZFmCCMIf+1KJD461UAFJQzih0Q3wvmrDFdZwJE9joLSPCjn4CQtwzBeqhuab03iIhPxxqQ==
+ bh=h2PW+9MPV/xpx9RWCi+hX2ZfEe2F0JzF1dk7JDZCuPw=;
+ b=VlYlrMMDIwU9xsIhjk+PJv2agT0KXoGmHnr+fKTIAO2VdGVPjHtS/gUCx0O/3LkKLDInkQwpyupJBV0NO3G5s6aRoc96nP1QoorNsIu1BDE9ODTm3nTQFQ4oA6BpG35OmouzDWN8uWQr98kDJgMuiqDT5KL9XA1yPIbgb15+SaViO4FiSRDynKg9OcMPAKa9nGx6BNHFDXITXqyHKeklN14uzCeC4eGbA/qNSUu5YQpX0Q7ZrhT1urNdUHQGWRbA0YeFRzki9awYfxQuPxo1CRGlsA0s6rzGllg8TBZFGd/KgW+8hWXyPB2Bl3aA20+oVMhl/dl1Epck103RTD0dMw==
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
- (2603:10b6:408:3bf::16) by PH0PR20MB6205.namprd20.prod.outlook.com
- (2603:10b6:510:295::5) with Microsoft SMTP Server (version=TLS1_2,
+ (2603:10b6:408:3bf::16) by LV3PR20MB6848.namprd20.prod.outlook.com
+ (2603:10b6:408:20d::6) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
- 2026 22:59:28 +0000
+ 2026 22:59:27 +0000
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
  ([fe80::9551:3864:128b:8c01]) by LVWPR20MB994915.namprd20.prod.outlook.com
  ([fe80::9551:3864:128b:8c01%3]) with mapi id 15.21.0709.009; Fri, 18 Dec 2026
- 22:59:28 +0000
+ 22:59:27 +0000
 From: Ali Rouhi <arouhi@sitime.com>
 To: "jiri@resnulli.us" <jiri@resnulli.us>
 CC: "ivecera@redhat.com" <ivecera@redhat.com>, "vadim.fedorenko@linux.dev"
@@ -110,13 +110,13 @@ CC: "ivecera@redhat.com" <ivecera@redhat.com>, "vadim.fedorenko@linux.dev"
 	<devicetree@vger.kernel.org>, "linux-doc@vger.kernel.org"
 	<linux-doc@vger.kernel.org>, "linux-kernel@vger.kernel.org"
 	<linux-kernel@vger.kernel.org>
-Subject: [PATCH net-next v19 03/13] dt-bindings: dpll: add SiTime SiT95316
- clock generator
-Thread-Topic: [PATCH net-next v19 03/13] dt-bindings: dpll: add SiTime
- SiT95316 clock generator
-Thread-Index: AQHdj0NvIVfuwM4kiki1Va/omuoa4g==
-Date: Fri, 18 Dec 2026 22:59:28 +0000
-Message-ID: <20261218225925.63198-4-arouhi@sitime.com>
+Subject: [PATCH net-next v19 01/13] dpll: omit pin phase attributes the driver
+ has no value for
+Thread-Topic: [PATCH net-next v19 01/13] dpll: omit pin phase attributes the
+ driver has no value for
+Thread-Index: AQHdj0Nu7Xc0ESchhUCnTlUQT9crUQ==
+Date: Fri, 18 Dec 2026 22:59:26 +0000
+Message-ID: <20261218225925.63198-2-arouhi@sitime.com>
 References: <20261218225925.63198-1-arouhi@sitime.com>
 In-Reply-To: <20261218225925.63198-1-arouhi@sitime.com>
 Accept-Language: en-US
@@ -126,48 +126,48 @@ X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=sitime.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LVWPR20MB994915:EE_|PH0PR20MB6205:EE_
-x-ms-office365-filtering-correlation-id: 076ba05f-3a2a-4e6e-df7b-08df5d5a9190
+x-ms-traffictypediagnostic: LVWPR20MB994915:EE_|LV3PR20MB6848:EE_
+x-ms-office365-filtering-correlation-id: 0fd99c2f-bbdb-46d4-b00a-08df5d5a90fa
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|23010399003|366016|1800799024|376014|22082099003|38070700021|18002099003|261028144727099003|261026140227099003|10067099003|261021121427099003|261009221227099003|261026121527099003|261022075727099003|261009223327099003|261102123227099003|261022105027099003|261009221727099003|261009223027099003|261009220027099003|6133799003|56012099006|5023799004|3023799007;
+ BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|18002099003|22082099003|38070700021|10067099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003|261026140227099003|261102123227099003|261026121527099003|261009223027099003|6133799003|56012099006;
 x-microsoft-antispam-message-info:
- lMQXmMiCNEnnFQJJKCaoq2/XFBGw21vNWKA2ne02MpOFC7pnrd3sIuIXxqEIh1tSGze7z4mRE5bwiGEYGsulM9QqcjP6g21KLuy2RSzVoQ6T7DuCq8rahQv60wnaxQYyB6HcBopI6ESaKWK4EZEtEQ/Ic8AeU6ajgY8h70n+ALAtFKgCpgGAzN60c3w6lXb82nmYW+MIhT9XOt3XFuk/+9JGexKuKyFWF0jWWBh8vpPpSxmV1+WYlCEWS69usqLb3nBiLmvHCiZoHtqr653Qdm5wb7FyUsw80zwtbznQTxRAIppizSDLv6JFCiLwhS5Vymj+ebsJXVPKESW/l39zvy9eCCAJORfDrMjYHtMfqqveRDj1WuEaTHmT5u/reeTHaAMW93YVAp6timy2lXx/Q4aFr75u5zSSt0Co5rj8PP1a8oiQ/RNAEs3IVQgtbyuAq1rm/E5s4mXxzEXDgVJAFSntidieuOMCqf8TvgulblqlwvN9euuew7JY7arV1IGoqDX/0AM7OWqBnPG9vLHpFUm5biHDgwlIMWipCX5cMIj3f9wSYM076DZlmEJFwyqYD7zvxjRNHiKI8qEMXTp3WqP+/86XdRtXN42qgFEbcrfnDzC/UT2nZb2i4zV2sasHC7a5PDbSb5Uwd70f9N+dPoN6v+aJwI2Df6J6KxfiQ7U=
+ iHRs7ZJyYIZSAAlo6WSLFxIDXvoTKTgnyCdqXpJCQ7Zfypt+lJISLY3+k/NJVvv6HnxT02+z9NsLZM/R6tQehFjaYoLYWrs7pp5tpFcCRpF7IoOS/7m4UIw7e2H/C4L7yDBrL3PlX+P701S4oXR+ht3WHQ8QY5V4gaG9NqIVFr2VYtGjctHM82C0ZEJsMhPRYKdy3IwRpWuumwEuPg8+Kb38DDicqd8g5xYjpsAB3g53CGO7gP6t4e+9fhq3c6XgRxBdc0bgtNyeqHGKz1fC9k7JzlTJ6j7+LhTAnE5Ir2AxZZcb2w8BPhY/CnB2zcEnOz2wbQtbVz4BeTbd5QvrgYXZYix5HobK3dGDYNvO9GYUGhVW1EOoSphSs7nORX2OAi2i44zZG5mV10EBsso13/AHaHQphe3OUeuQ3oB/wN1bAST2HvPZVQaQQILqq/zeS5ymUBF+rbUium7eVJvDQc7n+KwOdv9mOCQuz4NO3jE5aMsDjjOE0niDYHDPBtqrFSbX9vWC4nr3fx8hJed1YkREihmJ/0N7xV/XFMuyAfNTtPu/kzKqez8RfGWq1DQzsmhVDDd78S2dZJHOqmnsdDmk5rOzV5PIqsFjMfaBdlkgP1f/1r9ZllmsMqTncZYfynDbaHmJQ2Dw2lI0ndV/u0gLQMS7RXdCOM/ql4k4DHyHz9Ali2mjtz7TPMepchi8RhF/AEzX7T8XvpzPfQCFNPqjmQrBHg9qmPk4Piu+NpQ=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(1800799024)(376014)(22082099003)(38070700021)(18002099003)(261028144727099003)(261026140227099003)(10067099003)(261021121427099003)(261009221227099003)(261026121527099003)(261022075727099003)(261009223327099003)(261102123227099003)(261022105027099003)(261009221727099003)(261009223027099003)(261009220027099003)(6133799003)(56012099006)(5023799004)(3023799007);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026140227099003)(261102123227099003)(261026121527099003)(261009223027099003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?ZlXr729Rhpn+D073s78W1ud8WZpQxv/DcD9UMLtfq1tnF+zs6Sa+tQ23TK?=
- =?iso-8859-1?Q?NL+R793GUj2J1qEwB+mTaaDV5mRMeNpij3xeuHXfFrVco/HwHPjUPRFCy4?=
- =?iso-8859-1?Q?DtWRumtFGjclJnBdz6aA/MhAhnEEBjOiGqisZ3PhxSsWwZHWte3jvlYxJh?=
- =?iso-8859-1?Q?Mk+xrfjBuR1sayAbeKxsfvIHXeDdX0zF5RguU0RBf+1HeLJqSRsWvgaIAR?=
- =?iso-8859-1?Q?cpJSF6++/OvLLvY6s9HYig658FAE/dOKascXTpiTuHJqaBi5Iqwh4vvyEk?=
- =?iso-8859-1?Q?yXc9Z/Q0HpRixh7blAE6lX3fa1Jrst8mbqbUxVB4l1Ik9m0UA6YjzM8veC?=
- =?iso-8859-1?Q?XJB4zQR1a42+N3VMzWKlNxpTHga1h3b7g7Ha3F1eIlIQdYYttthCM3fbKN?=
- =?iso-8859-1?Q?jf+4ndcD1YUEndvMYbObc50UUbp1AiNFPsOq5dHhpCEJHAcg/kiVWl1DGu?=
- =?iso-8859-1?Q?dtDcuWukGlcwfHEobt/brw4/vg/6QQsG6Ma0EpZBo9ZbLJIPgzKocfVYBn?=
- =?iso-8859-1?Q?R8VTrF3ALvytOh5Uf0udruqeR9nub0sy79AHmgxaIAwYsA144uXKydxoK5?=
- =?iso-8859-1?Q?e6uTNSup+Bd2LvW8mLbcPyO3c7rwkaMU+pfewwDA2DYuKU8HvDQWD4Lh/K?=
- =?iso-8859-1?Q?EhpHYxBVJcIFOM6ap0CzvWLN+vu04ciC07n2746h/aCgYPDirEXjMsmFfD?=
- =?iso-8859-1?Q?TBOGrJ1js+9KfUR89TkkO6+rioiHwSYbF9fzmvS14kbY9wdU4xWTLHc7xR?=
- =?iso-8859-1?Q?i3i3RgvHfXHq824grEOQSYRk4t+aCMFO5M1x9NVae4KFB5kaap/7p5HtE1?=
- =?iso-8859-1?Q?KeQln2B3b8m7dqQJkvNWNQi5f2Qrrx8/jJ15vsKMitMzMx5RWTLmtKYXIK?=
- =?iso-8859-1?Q?IKeaQHwxuKhdPgsORMsVlKr8h2iUqHjvEy/q03HSWJ0F/Vdnnj5QnVZ02x?=
- =?iso-8859-1?Q?1vXMbwPg/sRQ48vW4Zz2tQrR8h7LFEgCmNvNzwEOXNJOOxXcidN7WPy513?=
- =?iso-8859-1?Q?Mcl8tISfWcbrueAbADleyNFggLFv4PoCKhQbd4l437GVX5bxU50Ni/0Jfe?=
- =?iso-8859-1?Q?0znjswKL26Y4uAciJOTAY4Zs5tC0D0BArdvnF8WDlolef9rvd1a4DHs+7O?=
- =?iso-8859-1?Q?lPGvQ8b5yxdGKNTe8uHeVaE1YZV1a2dIqK3uP5Ph1s7uDwEyGfBvSh70p5?=
- =?iso-8859-1?Q?fue6VHXNu7dszxaRzJrIzI+uSKDsP4uI2VzOOVkO0tp6YaVUqOLpUX6Peo?=
- =?iso-8859-1?Q?GIS7unzgaSq+DB8ZfvNf8x15Ok4V24FTH9gNaOknPMM5z5ooXwKzLAaDgm?=
- =?iso-8859-1?Q?wqaq2KEP5QvVWTNhigjbcfbmnvqZPisLTMjR7ofIWQjq/bLmacoJB1DNWt?=
- =?iso-8859-1?Q?Oo+FLMc6GwdGWt7vuWa13xjB6x7S2DghsjXK4a9lhALDLl2Wuq4dTybBxU?=
- =?iso-8859-1?Q?o5JrkSnbS9qRlg/dIscGZA+sjSIH/GADkFHUzneFhqEivbxE18fpf3LVJS?=
- =?iso-8859-1?Q?Ae0Hbh4hlHAY2VwJPaG0NkCA2bAuk+RQsdb/8wnokXqZBPhlIs7meJHZ/W?=
- =?iso-8859-1?Q?y2K7rYeetwsz3kBDUR3QbOogI9ARt+a6PPBrFhVVNWNxkpUn/pM9zXIRoW?=
- =?iso-8859-1?Q?A6P/4kpyRbhpwzNnEl6DFJ2oPzXy+Rk1Fj5nAtqJkMvOuM5l+N0XczGgP3?=
- =?iso-8859-1?Q?WKpZ+1QiMUOt762SJ0uoxveBFC/QetM4QcaZi2rYruVlW0gbX18x4HwYR+?=
- =?iso-8859-1?Q?YwM/gjwXGYH/CQCouPwPZmA1TnCbxN4BeYw/wko2wnsteB?=
+ =?iso-8859-1?Q?pEqyqujBf1GSG/PF+3pmSeAyX2dlaN3JvHL3hNajJuFsoI12IABPr+QfhA?=
+ =?iso-8859-1?Q?gsgnR8EZLEQ3vwaT1AJGuvuTczckpxZxxl3R7DK5dIKKhooyd2ZPIOtprm?=
+ =?iso-8859-1?Q?G+rk/H1zohSo3NarQPfw/GfTlFiuMx32gFZ6IOb9PTG5IY4mG9c7u+7bDZ?=
+ =?iso-8859-1?Q?aI2URySMaZJFwC7FqP3LGgtEFidLcYNwoJgES7DS7diSYeXYPBftRLqKwP?=
+ =?iso-8859-1?Q?YDIBA4ZI2XJMpaJAYpWFhXFqlmy232wXm0kkUW++tdVKx93uwN6kbDSPbo?=
+ =?iso-8859-1?Q?indy+Rc6TsIQOPZ0hFq7wAdrjtmswOQXknugaO9a6wuwsXVSqsyrOI7j/2?=
+ =?iso-8859-1?Q?c5+DwFCBb+Sb35YGl+CV67qoS82ltRNKiUpK1f9dbizPTdzU2yyrvNylD5?=
+ =?iso-8859-1?Q?EKFm9AU5qnTOFMiBvvgUTmBoxp+cnj1yWj2DdOJq+Sitv902/CZYSy00Xy?=
+ =?iso-8859-1?Q?c7tkGnKCasvvNwFiA7mpCPILyxIBMAiSTa61TwVHZai+P2jqeOThOSiN1u?=
+ =?iso-8859-1?Q?tz/NyUVAESoHOLtXRIFzda2L2GxMszo5IirJ8dplUQ9AkisQjiZEgVG5UM?=
+ =?iso-8859-1?Q?ER3cv8uXI0buHAs/AvPmCWJsms8YYUFyv4sh/iV7pDK6fVHfbo6k5BuO4G?=
+ =?iso-8859-1?Q?NW2ZUg8V+Oj1pITAb5vgx7tLSYsSP5bjDaZRiwb2G8Ibzd3PuHbdmp6i5e?=
+ =?iso-8859-1?Q?lxF3endJSPJG+hAewmMT/xiB7EFrSaXW/lB6V2ZNWNt1/X9NxZJDybGPqH?=
+ =?iso-8859-1?Q?luA6QPgUWihbwVojt35OnKb8P4L8goZUKH6aFMmSML0lL5ujSuazFKLlDu?=
+ =?iso-8859-1?Q?F4PrBrcMp/0LEf86VmeLqVCbonhaWGnUtS22UVm1iFP662QdZPdfOBCmdD?=
+ =?iso-8859-1?Q?peMVpHDBIXCqqALlAqO2hdagKMf9mJwsH0rFFljTNI8Gu5qyMreohxjnE3?=
+ =?iso-8859-1?Q?0VSTwDV+TL0JiDGoz9Y3BStOlfDtzWCJI6ogm/Dkhc7vXO9L+vx/aQsJ+F?=
+ =?iso-8859-1?Q?jv6DYHGHbg/HXvxqE77f74yrpwPK9dpa9tONl978ZRibxyxPvWe6GqZLNn?=
+ =?iso-8859-1?Q?/4KVhsd6o2vIldKP5yrtjC/N4oeX86S/jL50B4qHxR8z+LebKzRalwRQje?=
+ =?iso-8859-1?Q?hO5nHpMDjRwl36hxaYNtFkh7RUe0PtPR9C0aRbY4oK7DM4QLAhRhm/fq2K?=
+ =?iso-8859-1?Q?C5aXHbt8dSK25G3rVgNYa0qM7BqdEHid+vPe/8LRJ+U1UhEWI1XasCGpda?=
+ =?iso-8859-1?Q?qm4uEXZLp2H93xjJsLueI3UgfInxuzICgFdu8UhSQfZP+pSX5Zaeg14G/p?=
+ =?iso-8859-1?Q?tXUFDK6z29NrY6lMZI4If1IFOwal50qdNgSVCQ/xxgpXkpY0exEdgPnl00?=
+ =?iso-8859-1?Q?spDzCz0kT4dqllItPDHJMm1u9ZBbWj48Korf1yV7VV6zZQjpnI8bbHZSKx?=
+ =?iso-8859-1?Q?9gEmvHdj/i04jTf9ic502AIME0Bn+Mmhaj7s2YJx7kaL23faV0DjM9Nd8+?=
+ =?iso-8859-1?Q?sISzD5Mr52tvhIh4j4ApZc6MSJQM+PeMouGAnjPESWCJoo1WLlvd+VPMbv?=
+ =?iso-8859-1?Q?T81IQ76P7gKv778pyqDQ9gwcVAKOKMaY7RdJVa4dNsmCxfMGb86pSe/JRO?=
+ =?iso-8859-1?Q?u7bcw9LT9u0JadaFYKEeX0ip7+GOGlHH5f+VVrmC4LtLCM4wgbxmkXuSXk?=
+ =?iso-8859-1?Q?2jXmqF/640BBISWCIUQX38vD6KEj7Xr3gosBTLOFwuhW7f2FuYUyhPF2rd?=
+ =?iso-8859-1?Q?bnzf++ZDMj2SPhtbjCWXAZ+fODUp+L8jkC8lOGiDWcfQsU?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-doc@vger.kernel.org
@@ -180,320 +180,196 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Exchange-RoutingPolicyChecked:
-	LoXIHizA8x+q/QHFLW09y4Lm9b7kh+DzXUNcHbpTlG4Qk7UBdpSHTbECllzWWdaosmwJU1Y3NezRVJWhBfQEvliKBlf1ED3lonpR86e95xr20QbEQSgqVIp06/Wfyl+aWRAupJhdO3MSTh7V4N7QZQUl7RZYbV3Nfajyd73HBW0CFNg4nlDdcbrCv5XGGGvuj4mvA7SOqrlFz4HSmquyPFKUqpHD7JvW2M4dC8zykvCqiOSAO+gNNR9olzzh+U4r0tRzYjSl3ukK9HL7c4+VSlkoiL0lFjJ6lvGI9PvjfiaPWzdyHGfql1CWQt+FSGIt8WtHKcnJ4173o1jmPMV+0A==
+	hKUlJ4VmxE1MfPxtPvnWzrvpYi48SbaZpGFrIlqM0DqjuqPyOrqnJQ9AnVRTtMKyJbW4/W9hbcnRtEmLiHwjCIixR8lRqXPgKcLC2c0XrA3elyVVd0fRjbSmAnANGQgsgMXsg4jXhPKuHVY440zxmIU/0xuSxjq00z2eCTHZ3hRn+zk4VCP76izKOz6ycRCeBLXnrv7g393d3wGYWBCVef7iwwY4dV9pee0SBdnm9D32ENiQCY4DmNHBuC5NWRT493XOJP9uJc8p/3GcKn7BwN9jP7bgK7l7N/uOXNt0bkfkFFXDIgV46w8qDC56Bp1ee0DLWX3Hx5azQMnbzVBwlg==
 X-OriginatorOrg: sitime.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: LVWPR20MB994915.namprd20.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 076ba05f-3a2a-4e6e-df7b-08df5d5a9190
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 22:59:28.0369
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0fd99c2f-bbdb-46d4-b00a-08df5d5a90fa
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 22:59:26.9238
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 8fb55916-cf10-4b0d-96f4-cf3952657263
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: rW4cKpbsvgVKILMQySVj2YVXTuxkYjP/ACUHtUz3LPL2JFxU+kP9SiruHkFR6CE9kJwFjVXOmmhUfGl4p3J2xg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR20MB6205
-X-MDID: 1797634772-ZAi82z9SkksE
+X-MS-Exchange-CrossTenant-userprincipalname: EfhFAl6HvWlqcSw/XaA01ACD2wwaHpA5N3te3wxXlD2SdPxdoJ4dQwDiyGQomY89j1LVQSnilLbGB4QRKo0tWw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR20MB6848
+X-MDID: 1797634774-F0FTCHR_93aJ
 X-PPE-STACK: {"stack":"us1"}
 X-MDID-O:
- us1;at1;1797634772;ZAi82z9SkksE;<arouhi@sitime.com>;d2b7ade458c5b96b5086c61304240c87
+ us1;ut7;1797634774;F0FTCHR_93aJ;<arouhi@sitime.com>;d2b7ade458c5b96b5086c61304240c87
 X-PPE-TRUSTED: V=1;DIR=OUT;
 
-Add a binding for the SiTime SiT9531x family of clock generators: an=0A=
-I2C-controlled device with four independent PLLs, up to eight input=0A=
-clocks and up to twelve outputs, described as a DPLL provider.=0A=
+From: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
 =0A=
-The XO is given either as a clock or, for firmware that describes the=0A=
-oscillator as a property rather than as a clock provider, such as ACPI,=0A=
-as clock-frequency.=0A=
+Let phase_offset_get and phase_adjust_get return -ENODATA for a pin the=0A=
+driver has no value for, and leave DPLL_A_PIN_PHASE_OFFSET and=0A=
+DPLL_A_PIN_PHASE_ADJUST out of the message in that case, as=0A=
+dpll_msg_add_ffo() already does for the fractional frequency offset.=0A=
+Today any error from either callback fails the whole pin dump.=0A=
 =0A=
-The supplies are described by their pin names: the core and input rails,=0A=
-the GPIO rail the SiT95317 has, and one per output-driver pin: VDDO0 to=0A=
-VDDO7 on the SiT95317, VDDO0_1, VDDO2 to VDDO9 and VDDO10_11 on the=0A=
-SiT95316.  No supply is required, as a board whose rails are always on=0A=
-need not describe them; the driver enables the supplies a board=0A=
-describes and waits the start-up time of the datasheet before its first=0A=
-access.=0A=
+A driver that measures the phase offset only on the input its PLL=0A=
+tracks, or whose part holds a delay larger than the s32 the adjust=0A=
+attribute carries, has no value to report for the pin, and a zero=0A=
+cannot be told from a measurement.  A phase adjust request on such a=0A=
+pin is passed to the driver without the comparison against the old=0A=
+value, so the delay can still be set or cleared.=0A=
 =0A=
-The supported-frequencies-hz property takes one 32-bit cell per rate,=0A=
-the type that dtschema gives every -hz property except opp-hz=0A=
-(property-units.yaml) and that dpll-pin.yaml keeps. The zl30731 examples=0A=
-and the zl3073x driver use 64-bit cells; a 64-bit type for the shared=0A=
-property would be a dpll-pin.yaml change that updates its users.=0A=
+Document the -ENODATA return in dpll.rst, at the two callbacks in=0A=
+struct dpll_pin_ops and in the netlink spec as something a driver may=0A=
+do.  zl3073x and ice report 0 for an input they do not measure;=0A=
+converting them would change what they expose, so they are left as they=0A=
+are and the documentation says that some drivers report 0.=0A=
 =0A=
+Signed-off-by: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
 Signed-off-by: Ali Rouhi <arouhi@sitime.com>=0A=
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>=0A=
+Reviewed-by: Ivan Vecera <ivecera@redhat.com>=0A=
 ---=0A=
- .../bindings/dpll/sitime,sit95316.yaml        | 229 ++++++++++++++++++=0A=
- MAINTAINERS                                   |   6 +=0A=
- 2 files changed, 235 insertions(+)=0A=
- create mode 100644 Documentation/devicetree/bindings/dpll/sitime,sit95316.=
-yaml=0A=
+ Documentation/driver-api/dpll.rst     | 12 ++++++++++--=0A=
+ Documentation/netlink/specs/dpll.yaml |  7 +++++++=0A=
+ drivers/dpll/dpll_netlink.c           | 14 ++++++++++----=0A=
+ include/linux/dpll.h                  |  2 ++=0A=
+ 4 files changed, 29 insertions(+), 6 deletions(-)=0A=
 =0A=
-diff --git a/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml b/=
-Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml=0A=
-new file mode 100644=0A=
-index 000000000000..658d7e1b38d5=0A=
---- /dev/null=0A=
-+++ b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml=0A=
-@@ -0,0 +1,229 @@=0A=
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)=0A=
-+%YAML 1.2=0A=
-+---=0A=
-+$id: http://devicetree.org/schemas/dpll/sitime,sit95316.yaml#=0A=
-+$schema: http://devicetree.org/meta-schemas/core.yaml#=0A=
-+=0A=
-+title: SiTime SiT95316/SiT95317 DPLL Clock Generator=0A=
-+=0A=
-+maintainers:=0A=
-+  - Ali Rouhi <arouhi@sitime.com>=0A=
-+=0A=
-+description: |=0A=
-+  SiTime SiT95316 and SiT95317 are I2C-controlled programmable clock=0A=
-+  generators with integrated DPLL for synchronization applications.  Both=
+diff --git a/Documentation/driver-api/dpll.rst b/Documentation/driver-api/d=
+pll.rst=0A=
+index 7c117ae37cc1..cc3af0680f22 100644=0A=
+--- a/Documentation/driver-api/dpll.rst=0A=
++++ b/Documentation/driver-api/dpll.rst=0A=
+@@ -195,7 +195,10 @@ Phase offset measurement and adjustment=0A=
+ Device may provide ability to measure a phase difference between signals=
 =0A=
-+  variants contain four PLLs with automatic/manual reference selection,=0A=
-+  DCO frequency adjustment, and phase offset measurement via an on-chip=0A=
-+  TDC (Time-to-Digital Converter).=0A=
-+=0A=
-+  Both parts have 4 differential input pairs whose lanes can also be=0A=
-+  driven independently as single-ended references, so 8 inputs are=0A=
-+  individually selectable.  SiT95317 drives 8 outputs, SiT95316=0A=
-+  drives 12.=0A=
-+=0A=
-+  Pin numbering.  An input pin's reg is its lane: 2k is INkP and 2k + 1=0A=
-+  is INkN, 0 to 7.  A pair the loaded configuration runs differential is=
+ on a pin and its parent dpll device. If pin-dpll phase offset measurement=
 =0A=
-+  one input, described at 2k.  An output pin's reg is its physical output=
+ is supported, it shall be provided with ``DPLL_A_PIN_PHASE_OFFSET``=0A=
+-attribute for each parent dpll device. The reported phase offset may be=0A=
++attribute for each parent dpll device. A driver that has no measurement=0A=
++for a pin may return ``-ENODATA`` from ``phase_offset_get``, and the=0A=
++attribute is then left out of that parent device nest; some drivers report=
 =0A=
-+  OUTn, 0 to 11; the SiT95317 bonds out the die's outputs 0, 3, 4, 5, 7, 8=
-,=0A=
-+  9 and 11, which its datasheet names OUT0 to OUT7 in that order.=0A=
-+=0A=
-+properties:=0A=
-+  compatible:=0A=
-+    enum:=0A=
-+      - sitime,sit95316=0A=
-+      - sitime,sit95317=0A=
-+=0A=
-+  reg:=0A=
-+    maxItems: 1=0A=
-+=0A=
-+  clocks:=0A=
-+    maxItems: 1=0A=
-+=0A=
-+  clock-names:=0A=
-+    items:=0A=
-+      - const: xtal=0A=
-+=0A=
-+  clock-frequency:=0A=
-+    description:=0A=
-+      XO rate in Hz feeding XIN/XO_CLK, for firmware that describes the=0A=
-+      oscillator as a property rather than as a clock provider, such as=0A=
-+      ACPI.  Use either this or "clocks", not both.=0A=
-+=0A=
-+  reset-gpios:=0A=
-+    maxItems: 1=0A=
-+    description:=0A=
-+      GPIO connected to the chip's active-low reset pin (RESETB).=0A=
-+=0A=
-+  interrupts:=0A=
-+    maxItems: 1=0A=
-+    description:=0A=
-+      Interrupt from the chip's active-low INTRB output.  Asserted when=0A=
-+      the device detects a status change such as lock acquisition or loss.=
++0 for such a pin instead. The reported phase offset may be=0A=
+ computed as the average of prior values and the current measurement, using=
 =0A=
-+=0A=
-+  dpll-types:=0A=
-+    maxItems: 4=0A=
-+=0A=
-+  vdd-supply:=0A=
-+    description: Core supply of the PLLs, 1.8 V (the VDD pins).=0A=
-+=0A=
-+  vddin-supply:=0A=
-+    description:=0A=
-+      Supply of the input receivers and dividers, 3.3 V (VDDIN).=0A=
-+=0A=
-+  vdds-supply:=0A=
-+    description:=0A=
-+      Supply of the two GPIO pins that have their own rail (VDDS).  The=0A=
-+      SiT95316 has no such pin.=0A=
-+=0A=
-+  input-pins:=0A=
-+    type: object=0A=
-+    patternProperties:=0A=
-+      "^pin@[0-9a-f]+$":=0A=
-+        type: object=0A=
-+        properties:=0A=
-+          reg:=0A=
-+            maximum: 7=0A=
-+=0A=
-+          supported-frequencies-hz:=0A=
-+            maxItems: 1=0A=
-+            description:=0A=
-+              The rate wired to the input, in Hz, as a single entry.  An=
-=0A=
-+              input runs at the rate the board feeds it and has no=0A=
-+              frequency to select, so that entry is what the pin reports=
-=0A=
-+              as its frequency.  The rate is one 32-bit cell, as is each=
-=0A=
-+              rate an output pin lists.=0A=
-+=0A=
-+  output-pins:=0A=
-+    type: object=0A=
-+    patternProperties:=0A=
-+      "^pin@[0-9a-f]+$":=0A=
-+        type: object=0A=
-+        properties:=0A=
-+          supported-frequencies-hz:=0A=
-+            items:=0A=
-+              minimum: 1=0A=
-+            description:=0A=
-+              The rates the output may be set to, in Hz, one 32-bit cell=
-=0A=
-+              each.  No rate is 0 Hz, so a list in 64-bit cells, which=0A=
-+              puts a zero cell ahead of each rate, does not validate.=0A=
-+=0A=
-+patternProperties:=0A=
-+  "^vddo([0-9]|0_1|10_11)-supply$":=0A=
-+    description: |=0A=
-+      Supply of an output driver, named after its VDDO pin.  The SiT95317=
-=0A=
-+      has one per output, VDDO0 to VDDO7, numbered as that part's=0A=
-+      datasheet numbers its outputs; in the pin numbering of this binding=
-=0A=
-+      those are outputs 0, 3, 4, 5, 7, 8, 9 and 11, in that order.  The=0A=
-+      SiT95316 has VDDO0_1, VDDO2 to VDDO9 and VDDO10_11, the two shared=
-=0A=
-+      pins each powering the pair of outputs they are named after.=0A=
-+=0A=
-+required:=0A=
-+  - compatible=0A=
-+  - reg=0A=
-+=0A=
-+dependencies:=0A=
-+  clocks: [ clock-names ]=0A=
-+=0A=
-+oneOf:=0A=
-+  - required:=0A=
-+      - clocks=0A=
-+  - required:=0A=
-+      - clock-frequency=0A=
-+=0A=
-+allOf:=0A=
-+  - $ref: /schemas/dpll/dpll-device.yaml#=0A=
-+  - if:=0A=
-+      properties:=0A=
-+        compatible:=0A=
-+          const: sitime,sit95317=0A=
-+    then:=0A=
-+      properties:=0A=
-+        output-pins:=0A=
-+          patternProperties:=0A=
-+            "^pin@[0-9a-f]+$":=0A=
-+              properties:=0A=
-+                reg:=0A=
-+                  enum: [0, 3, 4, 5, 7, 8, 9, 11]=0A=
-+      patternProperties:=0A=
-+        "^vddo(8|9|0_1|10_11)-supply$": false=0A=
-+    else:=0A=
-+      properties:=0A=
-+        vdds-supply: false=0A=
-+        output-pins:=0A=
-+          patternProperties:=0A=
-+            "^pin@[0-9a-f]+$":=0A=
-+              properties:=0A=
-+                reg:=0A=
-+                  maximum: 11=0A=
-+      patternProperties:=0A=
-+        "^vddo[01]-supply$": false=0A=
-+=0A=
-+unevaluatedProperties: false=0A=
-+=0A=
-+examples:=0A=
-+  - |=0A=
-+    #include <dt-bindings/gpio/gpio.h>=0A=
-+    #include <dt-bindings/interrupt-controller/irq.h>=0A=
-+=0A=
-+    i2c {=0A=
-+        #address-cells =3D <1>;=0A=
-+        #size-cells =3D <0>;=0A=
-+=0A=
-+        dpll@68 {=0A=
-+            compatible =3D "sitime,sit95316";=0A=
-+            reg =3D <0x68>;=0A=
-+            clocks =3D <&xo2>;=0A=
-+            clock-names =3D "xtal";=0A=
-+            reset-gpios =3D <&gpio 78 GPIO_ACTIVE_LOW>;=0A=
-+            interrupts =3D <12 IRQ_TYPE_LEVEL_LOW>;=0A=
-+            vdd-supply =3D <&reg_1v8>;=0A=
-+            vddin-supply =3D <&reg_3v3>;=0A=
-+            vddo0_1-supply =3D <&reg_3v3>;=0A=
-+            vddo10_11-supply =3D <&reg_1v8>;=0A=
-+            dpll-types =3D "eec", "eec", "eec", "eec";=0A=
-+=0A=
-+            input-pins {=0A=
-+                #address-cells =3D <1>;=0A=
-+                #size-cells =3D <0>;=0A=
-+=0A=
-+                /* IN0P and IN0N: pair 0 runs single-ended */=0A=
-+                pin@0 {=0A=
-+                    reg =3D <0>;=0A=
-+                    label =3D "clkin0";=0A=
-+                    connection-type =3D "ext";=0A=
-+                    supported-frequencies-hz =3D <10000000>;=0A=
-+                };=0A=
-+=0A=
-+                pin@1 {=0A=
-+                    reg =3D <1>;=0A=
-+                    label =3D "clkin1";=0A=
-+                    connection-type =3D "synce";=0A=
-+                    supported-frequencies-hz =3D <156250000>;=0A=
-+                };=0A=
-+            };=0A=
-+=0A=
-+            output-pins {=0A=
-+                #address-cells =3D <1>;=0A=
-+                #size-cells =3D <0>;=0A=
-+=0A=
-+                pin@0 {=0A=
-+                    reg =3D <0>;=0A=
-+                    label =3D "clkout0";=0A=
-+                    supported-frequencies-hz =3D <156250000>;=0A=
-+                };=0A=
-+=0A=
-+                pin@1 {=0A=
-+                    reg =3D <1>;=0A=
-+                    label =3D "clkout1";=0A=
-+                    supported-frequencies-hz =3D <25000000>;=0A=
-+                };=0A=
-+=0A=
-+                pin@a {=0A=
-+                    reg =3D <10>;=0A=
-+                    label =3D "clkout10";=0A=
-+                    supported-frequencies-hz =3D <10000000>;=0A=
-+                };=0A=
-+            };=0A=
-+        };=0A=
-+    };=0A=
-+...=0A=
-diff --git a/MAINTAINERS b/MAINTAINERS=0A=
-index 3986ebbba863..263ef6198bc1 100644=0A=
---- a/MAINTAINERS=0A=
-+++ b/MAINTAINERS=0A=
-@@ -25959,6 +25959,12 @@ S:	Maintained=0A=
- W:	http://www.winischhofer.at/linuxsisusbvga.shtml=0A=
- F:	drivers/usb/misc/sisusbvga/=0A=
+ the following formula:=0A=
  =0A=
-+SITIME SIT9531X DPLL DRIVER=0A=
-+M:	Ali Rouhi <arouhi@sitime.com>=0A=
-+L:	netdev@vger.kernel.org=0A=
-+S:	Maintained=0A=
-+F:	Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml=0A=
-+=0A=
- SL28 CPLD MFD DRIVER=0A=
- M:	Michael Walle <mwalle@kernel.org>=0A=
- S:	Maintained=0A=
+@@ -221,6 +224,10 @@ granularity that pin handle shall be provided to the u=
+ser on=0A=
+ attributes. Configured phase adjust value is provided with=0A=
+ ``DPLL_A_PIN_PHASE_ADJUST`` attribute of a pin, and value change can be=0A=
+ requested with the same attribute with ``DPLL_CMD_PIN_SET`` command.=0A=
++A driver that has no value for a pin may return ``-ENODATA`` from=0A=
++``phase_adjust_get``; the attribute is then left out, while the minimum,=
+=0A=
++maximum and granularity are still provided, and a requested value is=0A=
++passed to the driver without a comparison against the old one.=0A=
+ =0A=
+   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=0A=
+   ``DPLL_A_PIN_ID``                configured pin id=0A=
+@@ -260,7 +267,8 @@ In such cases, users can also control the feature using=
+ the=0A=
+ ``DPLL_CMD_DEVICE_SET`` command by setting the ``enum dpll_feature_state``=
+=0A=
+ values for the attribute.=0A=
+ Once enabled the phase offset measurements for the input shall be returned=
+=0A=
+-in the ``DPLL_A_PIN_PHASE_OFFSET`` attribute.=0A=
++in the ``DPLL_A_PIN_PHASE_OFFSET`` attribute; for an input the driver has =
+no=0A=
++measurement for, it may be left out (see above).=0A=
+ =0A=
+   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=0A=
+   ``DPLL_A_PHASE_OFFSET_MONITOR`` attr state of a feature=0A=
+diff --git a/Documentation/netlink/specs/dpll.yaml b/Documentation/netlink/=
+specs/dpll.yaml=0A=
+index 8fa789a50273..725340a62193 100644=0A=
+--- a/Documentation/netlink/specs/dpll.yaml=0A=
++++ b/Documentation/netlink/specs/dpll.yaml=0A=
+@@ -456,9 +456,16 @@ attribute-sets:=0A=
+       -=0A=
+         name: phase-adjust=0A=
+         type: s32=0A=
++        doc: |=0A=
++          Configured phase adjustment of the pin, in picoseconds.=0A=
++          May be left out when the driver has no value for the pin.=0A=
+       -=0A=
+         name: phase-offset=0A=
+         type: s64=0A=
++        doc: |=0A=
++          Measured phase difference between the pin and the parent dpll=0A=
++          device. May be left out when the driver has no measurement for t=
+he=0A=
++          pin; some drivers report 0 instead.=0A=
+       -=0A=
+         name: fractional-frequency-offset=0A=
+         type: sint=0A=
+diff --git a/drivers/dpll/dpll_netlink.c b/drivers/dpll/dpll_netlink.c=0A=
+index ae8d6b2262e9..5a937902643f 100644=0A=
+--- a/drivers/dpll/dpll_netlink.c=0A=
++++ b/drivers/dpll/dpll_netlink.c=0A=
+@@ -388,8 +388,11 @@ dpll_msg_add_pin_phase_adjust(struct sk_buff *msg, str=
+uct dpll_pin *pin,=0A=
+ 	ret =3D ops->phase_adjust_get(pin, dpll_pin_on_dpll_priv(dpll, pin),=0A=
+ 				    dpll, dpll_priv(dpll),=0A=
+ 				    &phase_adjust, extack);=0A=
+-	if (ret)=0A=
++	if (ret) {=0A=
++		if (ret =3D=3D -ENODATA)=0A=
++			return 0;=0A=
+ 		return ret;=0A=
++	}=0A=
+ 	if (nla_put_s32(msg, DPLL_A_PIN_PHASE_ADJUST, phase_adjust))=0A=
+ 		return -EMSGSIZE;=0A=
+ =0A=
+@@ -411,8 +414,11 @@ dpll_msg_add_phase_offset(struct sk_buff *msg, struct =
+dpll_pin *pin,=0A=
+ 	ret =3D ops->phase_offset_get(pin, dpll_pin_on_dpll_priv(dpll, pin),=0A=
+ 				    dpll, dpll_priv(dpll), &phase_offset,=0A=
+ 				    extack);=0A=
+-	if (ret)=0A=
++	if (ret) {=0A=
++		if (ret =3D=3D -ENODATA)=0A=
++			return 0;=0A=
+ 		return ret;=0A=
++	}=0A=
+ 	if (nla_put_64bit(msg, DPLL_A_PIN_PHASE_OFFSET, sizeof(phase_offset),=0A=
+ 			  &phase_offset, DPLL_A_PIN_PAD))=0A=
+ 		return -EMSGSIZE;=0A=
+@@ -1455,12 +1461,12 @@ dpll_pin_phase_adj_set(struct dpll_pin *pin, struct=
+ nlattr *phase_adj_attr,=0A=
+ 	ret =3D ops->phase_adjust_get(pin, dpll_pin_on_dpll_priv(dpll, pin),=0A=
+ 				    dpll, dpll_priv(dpll), &old_phase_adj,=0A=
+ 				    extack);=0A=
+-	if (ret) {=0A=
++	if (ret && ret !=3D -ENODATA) {=0A=
+ 		NL_SET_ERR_MSG_WEAK(extack,=0A=
+ 				    "unable to get old phase adjust value");=0A=
+ 		return ret;=0A=
+ 	}=0A=
+-	if (phase_adj =3D=3D old_phase_adj)=0A=
++	if (!ret && phase_adj =3D=3D old_phase_adj)=0A=
+ 		return 0;=0A=
+ =0A=
+ 	ret =3D ops->phase_adjust_set(pin, dpll_pin_on_dpll_priv(dpll, pin),=0A=
+diff --git a/include/linux/dpll.h b/include/linux/dpll.h=0A=
+index 7a6f8796cda2..46980b419e1c 100644=0A=
+--- a/include/linux/dpll.h=0A=
++++ b/include/linux/dpll.h=0A=
+@@ -121,10 +121,12 @@ struct dpll_pin_ops {=0A=
+ 	int (*prio_set)(const struct dpll_pin *pin, void *pin_priv,=0A=
+ 			const struct dpll_device *dpll, void *dpll_priv,=0A=
+ 			const u32 prio, struct netlink_ext_ack *extack);=0A=
++	/* -ENODATA: no value, DPLL_A_PIN_PHASE_OFFSET is left out */=0A=
+ 	int (*phase_offset_get)(const struct dpll_pin *pin, void *pin_priv,=0A=
+ 				const struct dpll_device *dpll, void *dpll_priv,=0A=
+ 				s64 *phase_offset,=0A=
+ 				struct netlink_ext_ack *extack);=0A=
++	/* -ENODATA: no value, DPLL_A_PIN_PHASE_ADJUST is left out */=0A=
+ 	int (*phase_adjust_get)(const struct dpll_pin *pin, void *pin_priv,=0A=
+ 				const struct dpll_device *dpll, void *dpll_priv,=0A=
+ 				s32 *phase_adjust,=0A=
 -- =0A=
 2.39.2 (Apple Git-143)=0A=
 =0A=
