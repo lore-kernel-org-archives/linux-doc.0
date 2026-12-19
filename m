@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797700877;
-	b=WOm5Uieegiho4hT6suh97FyLFxu2sW7rjG9WNkPJkb3QBKRLEOnRAms++JYbI94/umPp
-	 XZSWfdwbGFH7jSmtve+SlIEMs51EkIbsTF2eVqCzR0AjFRXQe5dVqS51JFQTAtXibZhym
-	 wk+TpC8wolOcnljdq5xYBdsnukFCwgw1wk04FWN91yJNMqZVB4+wtOsM4cBGtkK+FFYzh
-	 S28sMx05eEQkU4pal1AXnwt9tRwLFcst3ErHGL8vF6GAMUk/wxUrCRFA3p3bCcY7ieSJW
-	 qGQd/KTJ+mtuaD+y1Yz5x1FB9fQQ3yr91NhQXyE2OG3wWQGFZwXrW6D74phc6ZVABxg==
+	t=1797701047;
+	b=LooSyUvWJSLNx/uixQKqe6RiZ6m1GznhslJtEm7o8PSQQelnDwPnd6clP8AVPJVvDxJU
+	 +P+fDt31efKQaUnJB3hBBJ1x5BXbk7d5+/5hTJALw83f3B5ugyyobH/FH1IZafT4M0iA5
+	 BITZELtHTmMmOmqT+OkYHtDj23DwhBO8rb9FjAPplpP7kkTERsgtV3BhVtZo+vo+Jq2zP
+	 C5RLoe6/Yu0qCzId1KkIyJD8k1e0G5eoGDZ44yT/46RMmLiBC9tHsFPgS/quzJD0VE4qd
+	 RFyCVgHuV6urO/VrWiJ1yZu9v2uvNVrf6Lzhy9i7htZDlVUSYAy1en83ojynjeaumpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797700877;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Eari/qR2xLPFO9jMuWPOKBTkrE3ef0F7RQhphj7aDZ0=;
-	b=L97Ssi1mqNmDw5BghFVSziIW93Zem+AXgk+DEs8gWZ3sIm1ZiEk/okayEUtXHN9RIv1f
-	 oeTIlktZBCL5eBVBvptFrsxRWNfgEM1DbdJ3LYSrWHxllhaONjlAXDuzihE7UdbexT90/
-	 B1KNVf628ArhYoVjJ0JPgzucdHZMOcSqfJ1u23v2B0tKvflhUy3rRYYuLoXyCiAfa6p62
-	 xN05qGS66ua5W1oKyf+YMwojus+FpRJ18s0tfTtrXl6W5xM2QUIv5j6SLVY7N6Knvfu0r
-	 9YiNdt6NjfCQ3o+hz+OkqeLQU96BCbr/dnmrGIk+Kyf3jEZNbuGAZBd1y2HMimMranA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797701047;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nTM6W4C2ts+k15I68gBXgZBHhNPwn9PXO1IKc/0BoEs=;
+	b=UYeqA/5imnaYvyyJ9mio9aX9Es8i+u3gfs99atPay74JcGVWuyM6EXXcdg1YKVRM3haK
+	 OfZbnZsK1cnXiEuP7cvKnPEySyvpy1nqQqDszT4GHE4BH3nnMMjhfR8lojaAqF+WILtj9
+	 8N8JF3lBh/n4uc6sGgmDKsHrd44ICPoYZeaUBMlRhz03dBFhwnKpgbXbxa0X1dF3bU08i
+	 HAhlsQXE7rpujPM8woaTL4FyjK49TdU4nB6pngb3dbrAYFPdeALpqMRmHYTSXAYY+ikjr
+	 4b86v8JCuBkHbJ822lWFy/j1Fc8If7Vfmodf4BRX3I8QAg0ggIkTtekpENRcsPAlWUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ny7650AF;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5EynVd3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD3E606A336;
-	Sat, 19 Dec 2026 17:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DD3E606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E18606A32F;
+	Sat, 19 Dec 2026 17:24:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ny7650AF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:From:To:
-	Content-Type; bh=Eari/qR2xLPFO9jMuWPOKBTkrE3ef0F7RQhphj7aDZ0=;
-	b=ny7650AFTieChUUiMqKdWOizNcN1WlZ6PlfmF4ikgmnWAqhrZ5B5Q3VDAuNKtY
-	D2+Jx13xuJ6Qr8/iNArSVGEf16lP5+juwbGrg5Q5iSxs6dol1lczSoaY9psCQiRV
-	FrMmG9zF+Cc0kxzJsbjkMQveRz64zUUgGCs2+YyX8hqx0=
-Message-ID: <bc9ad44b-d1bb-4665-b3d3-990690c3b726@163.com>
-Date: Sun, 20 Dec 2026 01:19:58 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5EynVd3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0351F000D9;
+	Sat, 19 Dec 2026 17:24:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797701046;
+	bh=nTM6W4C2ts+k15I68gBXgZBHhNPwn9PXO1IKc/0BoEs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=k5EynVd3WKcdcgRt+P2nsdVWf3D+i2h0W89uHI6lWIyexO2HV77mk38s2xhucqqFU
+	 ZLHiSwldaabbcH+Ek90D0WRgd3imH4kBr+0zwM8LiuBxsLp2Edmh07H7DPPg1aOFxb
+	 PMy4bnNiiW0KC+V+RtC+Br36AoQJ97AEuzobuD9eOE43DbtdQaxEdb0iwstouUch0W
+	 /Bi7pHH/vHWsoOHAQKpvEsuKuuDiyDG5zUtDUXuwvYOMA+MyTY3MWTqGiA7DdKA7nJ
+	 vaQehrjBEthoEwCvBM1aWJ37w36A9saSR5DEYqRhirj2ZpiWK3W6A2q8qPkLB0H96q
+	 171RsJFsn53Pw==
+Date: Sat, 19 Dec 2026 09:24:04 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Donald Hunter <donald.hunter@gmail.com>, Magnus
+ Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Jonathan Corbet <corbet@lwn.net>, Saeed
+ Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Tariq
+ Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Alexander Duyck <alexanderduyck@fb.com>, Daniel
+ Borkmann <daniel@iogearbox.net>, Nikolay Aleksandrov <razor@blackwall.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>, Alexei Starovoitov <ast@kernel.org>, John
+ Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
+ <memxor@gmail.com>, netdev@vger.kernel.org, bpf@vger.kernel.org, Stuart
+ Clark <stuclar@meta.com>, Richard Patel <ripatel@wii.dev>, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Mina Almasry
+ <almasrymina@google.com>, Dragos Tatulea <dtatulea@nvidia.com>, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ kernel-team@meta.com, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu
+ <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa
+ <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, "Mike Marciniszyn (Meta)"
+ <mike.marciniszyn@gmail.com>, David Wei <dw@davidwei.uk>, Tao Cui
+ <cuitao@kylinos.cn>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 00/15] xsk: Return UMEM chunks explicitly
+Message-ID: <20261219092404.75a02257@kernel.org>
+In-Reply-To: <20261218133846.1145413-1-bjorn@kernel.org>
+References: <20261218133846.1145413-1-bjorn@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,84 +82,17 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14] exfat: add EXFAT_IOC_COMBINE to append a file's
- clusters to another
-From: Shaopei Zhu <shaopei_1012@163.com>
-To: Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo <sj1557.seo@samsung.com>
-Cc: Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- Matthew Wilcox <willy@infradead.org>, Andy Lutomirski <luto@amacapital.net>,
- David Timber <dxdt@dev.snart.me>
-References: <20261201203802.1008792-1-shaopei_1012@163.com>
-In-Reply-To: <20261201203802.1008792-1-shaopei_1012@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:PSgvCgDnQhq+vCZrQM0dMA--.15103S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KrW8Xw4fZFyUCF4DXryrWFg_yoW5JrWDpF
-	WFgw1rKrykJr17Crn2van7GrWFvrs3Ga43Jrn0q34rZ3WYgr1Iv348Kw4jga9rCw4xZr1j
-	vr4Fqa4UW3sIgFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UY0PhUUUUU=
-X-CM-SenderInfo: pvkd01phlbiiirs6il2tof0z/xtbC6R-CUWsmvL-9qgAA38
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Namjae, David and all,
+On Fri, 18 Dec 2026 14:38:25 +0100 Bj=C3=B6rn T=C3=B6pel wrote:
+> This series adds explicit chunk return. With XDP_UMEM_EXPLICIT_RETURN,
+> the device lays out buffers in the chunks as it does in pages, so a
+> chunk may hold several buffers and a packet may span chunks. A chunk
+> comes back on a descriptor with XDP_RX_CHUNK_RETURNED, or without one
+> once the UMEM stops backing the queue.
 
-Following up on the exfatprogs discussion [1], here's why we have
-two files to begin with and what we save by combining them.
-
-Our mobile app uses timestamps to match gyro and accelerometer samples
-to video frames for stabilization after capture. It also needs exposure
-timing and rolling shutter readout timing. We want users to be able to
-copy just the video and still adjust stabilization and horizon leveling.
-
-Our MP4 muxer writes video independently of the sensor recorder. The
-app expects a trailer after the MP4 boxes. We don't know where that
-trailer starts until the muxer finishes, so we stream the sensor data
-to a temporary file on the same exFAT volume.
-
-   Recording:  video.mp4   [MP4 boxes ...]
-               motion.tmp  [timestamped sensor and exposure data]
-
-   Final:      video.mp4   [MP4 boxes][padding][sensor trailer]
-
-The application handles the format and alignment. Once the destination
-is fully written up to a cluster boundary, EXFAT_IOC_COMBINE transfers
-the source clusters without rewriting the payload. The application
-then unlinks the empty source.
-
-I tested v14 in an arm64 Linux VM with 128 KiB clusters and I/O limits
-of 90 MiB/s read and 30 MiB/s write. For 128 MiB of simulated video and
-a 16 MiB trailer, the medians of three runs were:
-
-                                     copy_file_range    COMBINE
-   Append and cleanup                     553.05 ms    19.25 ms
-   Device writes during that phase          ~16 MiB       2 KiB
-   Extra space before unlink                 16 MiB           0
-   Total stop time including writeback      5.256 s     4.720 s
-
-Most of the stop time went to writeback in both cases. With a smaller
-trailer (about 152 KiB), copying won: 5.05 ms vs 14.27 ms for append
-and cleanup.
-
-A muxer that accepts asynchronous metadata can avoid a merge entirely.
-At 60 fps with delayed sensor batches, median frame submission latency
-was 25.18 ms when waiting for each frame's metadata, 2.63 ms when
-batching it in one file and 2.70 ms with separate files. The ioctl
-helps when the two files already exist on disk.
-
-These tests used synthetic data and real filesystem operations, without
-a physical SD card or production muxer. All 33 runs passed byte-for-byte
-verification after remount.
-
-David, the multipart download case could also fit if the parts meet
-the alignment requirements. I haven't tested that workload.
-
-[1] 
-https://github.com/exfatprogs/exfatprogs/pull/412#issuecomment-7870916582
-[2] Diagram: 
-https://github.com/exfatprogs/exfatprogs/pull/412#issuecomment-7870921673
-
-Thanks,
-Shaopei
-
+It's a bit too close to the 7.5 PR to review and merge this right now.
+Let's revisit for the next release.
+--=20
+pw-bot: defer
