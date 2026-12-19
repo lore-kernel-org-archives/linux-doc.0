@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715649;
-	b=kxKFdV7tqiYdzcogJ/E6LOtlODapOVr3tSM8F3JaH0e0VB7PkHXnwDPLdt8lmgjytb3f
-	 vYLYLNwPp5yV+vlXsURyOQSowF0Zye4sQm4kzEd8C7mMvgClSFYlyVIn75Rnwn8A/HWVM
-	 6S3pQCxTgB2/MHWhhhftXqMIanMr/pX20nCgWy0DvK5mSTzZlCGTOJF8oCdko0NDMrY56
-	 0INNJm6UULQRk0VFN6HHJTwStCtyDkUhHUYaCFn8xliCYsGqnogvqlJ3YWbmeqY7HG040
-	 DbOlAKZ6HJ8m0t7+q/olZWSghZft+yCsqa9/LEgUkAcG2+axqBSUps8dErsC4y+LlDw==
+	t=1797715770;
+	b=D2zgI6B6OA9UZ20H8Qo8kI4lYZ9/HA9pJZ5KF8AKOoUvuMNmvFbMrYxQP08iXuUN1Nj7
+	 PlZGW+HDtX5ZkS1O4iGOj8EK0x8qqdJ3pK/IUVOOjkKQycwAwp2E2DlAnWxHY2OiKD/h3
+	 Diw+KsVGl6txGmoZ3sI9V1xFQ5ff+0KLgTfG6TCnZQ6FAd90G/P/HWmWOPtachKui84qT
+	 DOE4qwPRaX5IVuBEF9cn4fYXwYgLHXkgYyb/sCh5VYp5Z2o2po62bJpQcdkYbGM3bir4f
+	 Iavwc1hpwEvRRkAEBVh1F/2Rm0NLqcJAXo3IR8acdGYPKS/97m0IrX2ObaAPr262OEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715649;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=RzixDBy9SylG5RSU5HZg0TTfOyTdBy2/7oAOBbVYiXE=;
-	b=psZeh5WgwE3pyLVhNfwaCH6bf5Z8on3Mv47iw6I7phtULc61Rs3lSlnCbz7IvbntxFi1
-	 jSy6eLoDVHIjv1eyb3F6JBIXbC0ASWCHsZwTjeSqbcQybUA8tywTGgrgg0binhJHYILaf
-	 0wemTcDASsvl5TCzy/Y0zorocFVxZn377gqqjbtyY022S36RtTt+WZf1LT3InvKnUqe7l
-	 d9Ti9BPInLlFV+WnY12c2iA+9L3z25ZaRuBd5FBvW1e9WA+4RJDD56FROcRGfdMqQPYjF
-	 oybHdwvN9JOh6Cs5rNpIn2DeL3byocc7oCbCyl/lcoBAIIoRHLIXU0arzg26lDcRbFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715770;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=paXXpPQ02m28HbRvS3dkDBCZsIPfIJclAw5+5pgkFHo=;
+	b=fxpewWY7sFI0voDRDm9WMlOphhjbOXhVjeUy1e66J87ciAbC69P5dkykxbm5hLcTFu5l
+	 0Y4FgnhsLSbCj8MDowhgi/sxZCJ9bGCBMI/rws3hnEnIb11I1eIrvWGG6w9r9k/tlvAg4
+	 yxXvXtSU74XTaswtMZrin99iOf79e/yfpmOHaxUMhepN/d7ZDg5TUOdKOzipdOUX68kmX
+	 Cjbnuyt++wXej3R777cNpZUOP/O4qZVwuis09jFrlNvc5LHu6wZgXAX3h4mcn5PjKZvwW
+	 Dh8B+7i7zuLeWpBvau1lS/QcnoIaN5SFYDxS79ShdtkoGmP1zsQUFcg5mxOiSplnATA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schaufler-ca.com;
-	spf=pass smtp.mailfrom=schaufler-ca.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="BdpPb/kJ";
-	arc=none smtp.remote-ip=66.163.184.50
-Received: from sonic317-39.consmr.mail.ne1.yahoo.com (sonic317-39.consmr.mail.ne1.yahoo.com [66.163.184.50])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Fx2saCQI;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEADE606A33A
-	for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 21:27:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEADE606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B9B606A334
+	for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 21:29:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1B9B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=BdpPb/kJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797715647; bh=RzixDBy9SylG5RSU5HZg0TTfOyTdBy2/7oAOBbVYiXE=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=BdpPb/kJioMAxkF++iQiiOR6HBG3smWMOwAmgl24cRSdTgn1pGReqf+D11fnFyq50Z6nx2mHkt5
- +hSwzUtJEwknU4YVDgnW9JXJO2MK1x+NoPeAI8dc4kkl0UG8gp7fS1mrcR6lhrFsMJf3gFWWiCYeP
- WiqcI4lXQedBiFTVdcf1lUh1caDt9OmyezNTZlMrPOVzSyUkR0rpu9sQj8Ku4HssTu1d3IuXsvA7A
- IauGSHXoWLJIdt5QN9k9A22Kx0Do4+ZHQW3hZ5Jl8ple5aM2nbASJswg0oGDnJYWRv+6tIDIR+0b5
- 6RWpt6rnn1TCT/Ijc4V6FcSzggqJeZVAVvAA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797715647; bh=AZsAhaOPg0aoMJ7rzU7rVVjgLxRGv3n1s//XvS76saX=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=O3uoJxaoE5k0+gRo1ynl+PWrW7d
- oACYY/NVBKwLuQqvBRBmIWhsc2X/FDsEvSQcAEy6RkrE3XH8jNeoMbF9WEo1msa3UfJxiaw7v5FOS
- oB23UjuKnM3xbGcUb5DVea6RHbJeiY7sxEnce9jAgYd5FLj/7ceCknQKwLQH2ipsDD6jlmQk5nLKe
- x/j4DJ/p87AyXU2Oc5vmLEyurFuSNjpfme9HFkC0+f7Y78dMoNm9uzZjeEvXgUzXiGEgx+ERpEAG3
- foFc8VdGBiVxnnCAO8ne+3yKuU4uj3PTiUo3moHqGimRBXUdOUdefxbRyH4Lu/DOfh6aMXi9uJGTw
- +3Us6CA==
-X-YMail-OSG: QVjNN0AVM1niDt92.V_klTWebaILEOHeIQsM76GC5a_z.xikM1GRHVP0eE04bnH
- 1RvFGDJCdz4BHO_4t8wR1JLme9jYY3U_g76Uw9bbpBdYoycpHH1dqpJJTJ77ZmdxlzaurPFyRt.C
- 7MbIzHsMpxBWTSTmpZ6M6TP7j0StEig9vseP6QzY442Jmx1ROkK_Xw1FgK8dMgHN16kkOGNwEeVQ
- NEMJayz6gDZAn6T1jC8jmxSKxe4VdCvP.oVy36p4KswqRbtjcGWVwYYDauYniw1gMFRIPfB1nd3e
- 5CD9cww1mR03El14uO.w.oU7NyJU_jKocHw3c_10gvgK472NTF4yYIZ2sSBG7Ne2SVO4HHY5wMPd
- kip9jFDtWPXq_3eQZvqHH33csEbACWM.N5bKyTGWx7sa6pGaoJKVcuxWbMafgXVDH.cRW3TINgUc
- aGs9Uwev.tTb385Dto3V6U6uQ4CO4sAo9NZcLptxlEHZURdBoK0oYi7mTmwgH6dEUJXQYWhpUOhS
- 3QQNjJPHvTuxB2VfxRzHpXr1Wmbidp.KG.pHTcVwnWyPUrX_OM3SzkSXkMArEND1aoZ_H6fn8fke
- 9MaSkYXXtKvp5Ow3SRxyOAC5vcU2gT23lVMBqBdSEmgHxjvwwcpOkaGFGUg3wEVWwQ3tvqrSPdnR
- bXWs6rT.maNOV4k3dgrSbCwRteneghoz9XJ4N8efugFlF9kITLyRBimsGI8BDJxFzfQ_jbnsrIK4
- PzybaLrB_oMS2yK_ldMw0waEuBjKnhfi2mNa86srfqXe2e2Jyq8g9BiLIEKhpwUipf8AxL_JMmOC
- bK6fEnVRXzkr8jyk.REfX.RgBFJ58fA9Ut0YnTbH1AgZk1QhcKHUBBIyB2l4GlF4v4Rv_vUqepOJ
- BnePQ9AkSDy56LKZ4T48Rw1NfYJzoFRf4qNG2rneuodWvy6blm28X0TrmkG.SqcDwi_6uNU._n7U
- vNgWI6EOh2vUH0zp4K2gDixtR.lfcJnYfyNrv65WTbBnaoRmzNUpH5uSNpKk6io3dxHjTr46RgTG
- nFH3mTI_imwdj41wa6_G5nBOKsn4EkCZGabYxEmZYSNDRg0VtEkQXXrOKRkGy5LsdcO15QzfO6FI
- wqzFCZ6s3_2MPfIWZSe_mxuBWZ6nu1T59RWj6KnLdkwBPI4l_8Py3QWKcc95HWL5KMsXddTtDEkd
- MezHFAJxKz0NxTCh3HLT1FqM2v0iBsCU3MwT7yCs6UCBWHxj56l02odPJWWb.GEfcO22tpe9oXTu
- 0c9GTiabMrSkUKGyiNq9CCmOUEJP2pWekToxgxW7.3.IvHWwIXLICVTz2YNvpUF_yzSwwWXs2O2e
- DEwcD_rzIguIFykKJ_5A_tOBnWOSgjBOsJYLsd6wVsua3s3R11Xeilz3wannMowX7_5CnRmv5gRW
- rlUWoarrzm6PcGbB4vKW1Dz7wFYOB3C6dR9GKTq.aTo1w_.K55jvw6QjKhVTJNHXB8_qjkfO25tw
- 2t0OXTNYTcI.7f1nAFr5umnnP9M4RHFg9FuzbqWSOVACqd93.vyU09EYTcEmboIcQDsO1KDYmpuL
- r_7e48dr4PFHpxytH4lSRWkouxs3._xAyjHtKCjzTEi596UFIbHMWE2ObMDxPvaWTyu0dEn0z0IO
- MFJ5j_wvS8EQQVFW06Qc1RPWb4T7KGhAT2XaqH5uk3k4cosFKFjgCTnQ1IzkUK.Owsxdocsn_d_N
- eW6KKptsoWaZnvhkUXRMK1bYFpIHZbWKLYzgBE0jbVtU4.8CH1xkTrVE_ofazHOYAExDNMVT71AJ
- g_AVFcbcoESopbfTscPUlzinBvS8OBXmUDBdLsLYLTYkQJrdhFggWrpT_l7qTdhXGjWbJDOAbboW
- rnqGArCwV1byAWXFjW7Ra9IR3pn7YmZUGRvTeitIAJ3uhXpXzUttXu264V43dQpjWp8CX1LDgtDG
- WhvYiI1Xdo3b3bwmQEGeMiJb1bKYjOKQ4OFvVEsUjIBpgPOM4ozSJwLwVZmCxXfnALLTm4RsEawT
- U.2gHTgCbJ_3Rr8qLnFd.pHCXrU4vcgXGrcPUQCW1P_eddEf0h63N6PGHMFL_RNKiOIPXX8.RQGF
- rrcp43BlmV89EOh_VwNFCL58Z2FRMKoGc4_2qSf2y6fnDPzCmdvFGsh2cUV9m_NUWepnhGkUM_oc
- wyWOJni8z07xD1ZSWI0EKnLBDuOEj7uSYbc1Xi3o0h1R8WVi7di8YjKxdehVZgezmbBEOAV7ZZ3w
- elfXzYcTjGSNPuWrswn_un6Ow8NqALFvhSRRaPrl.PUfMl1ls7CK9x2C_pnDvR7pC_Ct0aWR69gw
- QSUcB
-X-Sonic-MF: <casey@schaufler-ca.com>
-X-Sonic-ID: 414d051b-1716-48ed-876e-fa7b2c0dc918
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.ne1.yahoo.com with HTTP; Sat, 19 Dec 2026 21:27:27 +0000
-Received: by hermes--production-gq1-7c58b65db6-pzsvd (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 6d921a3a65475ed030a158ac6fe7630d;
-          Sat, 19 Dec 2026 21:27:26 +0000 (UTC)
-Message-ID: <a197c998-9486-409d-a98e-9ad443fa47e0@schaufler-ca.com>
-Date: Sat, 19 Dec 2026 13:27:23 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Fx2saCQI
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a43c0b706so5015171eec.0
+        for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 13:29:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797715769; x=1798320569; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=paXXpPQ02m28HbRvS3dkDBCZsIPfIJclAw5+5pgkFHo=;
+        b=Fx2saCQIwFbrIAYcVXJciaCnYhKWzb4mzKhiS4MabdS3e0Jd5sEeArDaLZjN0G9qj5
+         ZK9ALYgVfjJv1dfja0Zgcfv0mw13D42KTii2t0WPn4Bt0xQ51RrNok5wLOkJuTDcQ3BS
+         VtrOXKROk+yE1eI6LCB4JJXTOB5a3UUfwdccxQjq2JE5A6v0bH3C6BqNiKr6vG7Veabc
+         d7PLE7D5fEGtzp0AbiO3knb2Ht6fgV8gJHyxMO0QMdsDtbE7nT77orjf45WLL+Hy0Bo+
+         jNLfN01lZntbndwYpfDEGMk6LiY0/k2Rjtcy5DCPfEDi0mPOh6QaYZsi+xtawWOVgbrB
+         Esyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797715769; x=1798320569;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=paXXpPQ02m28HbRvS3dkDBCZsIPfIJclAw5+5pgkFHo=;
+        b=XE5cxH5w+ggf7H2LaQvkXqXCd2csqRQHFima8swQ3DXU2OtTuuO+Cay01R39cHvfIu
+         CFH1u7qrOzhTTaLgPSRuPQjJ0YEEuEb2i7cm/4jPoUbZ99bw1jTBOGQuhhW2DgcLIkUe
+         aPdTFijkhPz3OdJnQb8UIx9wXfdGAq8EIb3wtbJtSUxIokQ/+2sKupRdcDTniHpxhKsE
+         sbk3TkqjB1tmPfb5tX2uSUbzhDP+MqsEcx8iDFhBqoA6CY6iIE49ASjWIeZNVu+ueCYk
+         mBW88hC0ZMarsNzk6xY4yc5bBDkuaXiE8AvAi8OuBNvaswvUo3y56e4fJus9HjMbdtA8
+         MxSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFiKTYZ6TQVsyP7/Yk0/QNbfH2DuiblOiwxuJLVBZJy8ey1Gh0N+nFq1VsGZvJvT9aeS+SHBK7fgKc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmS2XvkkAUIJu39QSHz6t5oBXTcxtO1QCwXyd09iOm5bWHV9P1
+	mBVM+U0u/ErUYGrvYtmr7TSwv2sRfJq3ebcamG9AtcXFE47SovNYxKWbL/QW7Gn1azk=
+X-Gm-Gg: AZFdTZesK6YWYk4zrX4A5tD6Y0wDH8qDHU8Y0MBdGlEu4Z+6FMlsbj6Gf5+qAOMUtdl
+	l1t5ZZYt+WRVIwwZqTT/CWs0qGW86lPC6CBmPDsX419/7iQuNCZiNNOjMrmXMFBXMs7SZMYjCgL
+	jNWuIvC6niwt736tY9Qzlx4aS+ETFDA4WonCvUri2DXxri12twQbn6bAJl6MjoCO7dfJ2ffXmKO
+	GAv9RqGhZqroeDPbBZ8ITieMiKPXml0Cq2naD6F18VPDnPyi/iUtGrkYF+SCkbAyse+3E1JgJJE
+	XndESVmp8mDbfTrRv8lifssdSEb0UE5aQ+Y6hDo+TpHd0DZyD9e2Jls/5M/QJt/Udus8ioErPUF
+	CGz2eYQaRMF//cVD9NX6J9A17YDtI8EY04CKUxCYE32x8rLhSYEJhE2hPTHWukwttFVQaGVbAXn
+	sA6dKxHXFvhzgnTKcfrSQDj2bAERGiIAEoryVils7/PUwy5Hwhe2b7NHaxUg3MLEGp4QSYLaauY
+	BsQmrIzJORblTDr/ImzKbfWfsCp0fNq8luYDwOflchHlj8yOw7+3zB7w5MtMNB4bevTD3Tc8RhQ
+	aGXi253U9/wL8QHqpGoi1hrIyK82Fo/bpvkhj/hhaoWMOMjGZAaZBW/G5edrQpV+tNrn/430CfY
+	0rJQAJ85yfZfxsvG4O4KBwvyJ+NnINDIgGDuVwOe64HrzXz2pBXtlW7ONZ+IwMBRPTOZSnw==
+X-Received: by 2002:a05:7300:72c3:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38a99c8bdbfmr3760366eec.0.1797715768623;
+        Sat, 19 Dec 2026 13:29:28 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394418sm9020621eec.27.2026.12.19.13.29.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 13:29:27 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Ming Lei <tom.leiming@gmail.com>, Peter Graham <petegeeg@gmail.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-block@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261213154052.eebd759fb7418dfc@gmail.com>
+References: <20261213154052.eebd759fb7418dfc@gmail.com>
+Subject: Re: [PATCH v3 0/2] ublk: clear UBLK_F_NEED_GET_DATA for shmem zero
+ copy
+Message-Id: <179771576737.1184632.5697376169841825704.b4-ty@b4>
+Date: Sat, 19 Dec 2026 14:29:27 -0700
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -98,135 +101,34 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Andy Lutomirski <luto@amacapital.net>, Kees Cook <kees@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, Andy Lutomirski
- <luto@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com,
- "Hallgrimur H. Gunnarsson" <halg@google.com>,
- Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
- <mic@digikod.net>, Jonathan Calmels <jcalmels@3xx0.net>,
- Jann Horn <jannh@google.com>, =?UTF-8?Q?G=C3=BCnther_Noack?=
- <gnoack@google.com>, Singh KP <kpsingh@kernel.org>,
- Linux FS Devel <linux-fsdevel@vger.kernel.org>,
- LSM List <linux-security-module@vger.kernel.org>,
- Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
- keyrings@vger.kernel.org, "open list:DOCUMENTATION"
- <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org,
- LKML <linux-kernel@vger.kernel.org>, Casey Schaufler <casey@schaufler-ca.com>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
- <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
- <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
- <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org>
- <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
-Content-Language: en-US
-From: Casey Schaufler <casey@schaufler-ca.com>
-In-Reply-To: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On 12/19/2026 10:46 AM, Andy Lutomirski wrote:
-> On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
->> I think you're right about the hooks. NNP needs them because an LSM policy
->> may rely on it, but nobody can rely on a new flag that's documented to
->> go away with the next user namespace.
->>
->> I'd want two things from it:
->>
->> - A name and a prctl() of its own, so that nobody takes it for NNP by
->>   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
->>   would keep reporting only NNP.
->> - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
->>   and io_uring.
-> I think this latter one may almost completely defeat the purpose.
->
-> I thought about all this yesterday and overnight, and here's a sort of
-> philosophical answer in the form of a counterfactual scenario:
->
-> Suppose we we back in time (or had enormous staffing or, um, enormous
-> LLM resources) and we designed a spiritually Linux-like system from
-> scratch.  And we wanted to get the security model right, remembering
-> all the lessons from the last few decades.  I bet we would settle on
-> something where exec (or spawn) just starts a process and does nothing
-> that that a process couldn't do itself.  The evolution of a task's
-> permissions would be strictly downwards except to the extent that
-> another service actually hands it a capability.
 
-The strictly downward privilege model, while obvious, fails in many ways.
-In practice you end up with a system where dropping privilege does not
-happen, because there might be an unexpected case where privilege is required.
-It's not that we haven't tried that model, it's that someone always comes
-up with a situation where they need an exception. Passing file descriptors,
-setuid, setgid and file capabilities are all mechanisms that are there because
-someone needed it badly enough that violating "policy" was more comfortable
-than the alternative.
+On Sun, 13 Dec 2026 10:40:52 -0500, Peter Graham wrote:
+> With UBLK_F_SHMEM_ZC and UBLK_F_NEED_GET_DATA both set, matching shmem
+> zero-copy writes trigger UBLK_IO_RES_NEED_GET_DATA and clobber iod->addr
+> while UBLK_IO_F_SHMEM_ZC stays set, failing with -EINVAL or silently
+> writing wrong data if the bogus index hits a registered buffer.
+> 
+> Changes in v3:
+> - Patch 1: add Reviewed-by from Ming Lei (unchanged otherwise).
+> - Patch 2: simplify skip branches to exit "$UBLK_SKIP_CODE" after the
+>   echo and add _get_ublk_dev_flags() helper in test_common.sh (Ming Lei).
+> 
+> [...]
 
-> IOW the result would look like L4 or Fuscia or even Windows :)
->
-> And any task would be able to ptrace its children or seccomp them or
-> run them with full syscall interception freely with no interaction
-> with the system's security policy at all.  (Okay, if we went back in
-> time, the debugging API would not even slightly resemble ptrace.)
+Applied, thanks!
 
-Not trumpeting the virtues of ptrace, but any debug API that can't deal
-with the debugger having different privilege than the debuggee is
-pretty pointless. Pandering to the developer is one of the biggest
-reasons we have so many questionable interfaces with security implications.
+[1/2] ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy
+      commit: ad78e89530c1569bea8004a43c31213f9125351d
+[2/2] selftests: ublk: test shmem zero copy with NEED_GET_DATA
+      commit: b4157e095cd34c055d821541deaec9dab2d71209
 
->
-> And the system would have /dev/kvm or something like it, and it could
-> run a whole little bubble that runs actual Linux, because we brought
-> all of Linux and Github etc through our time machine, and doing this
-> is useful.  And, inside the bubble, no_new_privs starts out as zero
-> (because that's how Linux works), and ptrace has all of its warts,
-> etc.
+Best regards,
+-- 
+Jens Axboe
 
-Not to introduce reality very heavily in the discussion, but the machines
-you will have to implement your system on have to run in 640K of ram.
-The modern features you're depending on are not going to fit.
 
-> And it would be really useful to run non-VM containers, even
-> containers that work *exactly* like today's Linux, because, again,
-> there are terabytes of useful software that want this.  And the outer
-> system is enlightened and even formally proven correctly implemented,
-> so completely unprivileged outer tasks can run a little bubble inside.
-> (Unless their parent turned this off via seccomp or whatever.)
 
-Containers would have to be a kernel construct. I'm not saying that
-would be bad, but the argument is above my pay grade.
-
-> And here we have a choice to make.  In the outer system, we would have
-> a fully strict rule that there is no such thing as privilege elevation
-> on exec.  (It wouldn't be controllable -- this hypothetical outer
-> system would simply not *have* file caps or setuid bits or even LSM
-> labels that are consulted on exec for any purpose than asking for
-> permission to read/exec the file in the first place.)  But: to the
-> extent that the outer kernel views the inner tasks as tasks at all,
-> and to the extent that the outer kernel implements exec for the inner
-> tasks, what does the kernel do when an inner task calls exec on a
-> setuid root program?
->
-> I think the correct answer is that the outer kernel should honor that
-> setuid root within the scope of the little bubble it's in.  And that's
-> what my patches try to do.  Modulo the obnoxious LSM interaction,
-> since we don't actually live in greenfield paradise.
-
-I'm not going to disparage your patches. I do believe that your
-view of historical Linux (via UNIX) security is missing quite a bit,
-and that you may not see quite how intricately interwoven the various
-pieces are. While some of the LSM interactions are obviously obnoxious,
-many of the filesystem, memory management and networking are much more
-subtle and equally so.
-
->
-> --Andy
