@@ -1,104 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648502;
-	b=hW9/5PS5IHoubz7MVruEZvrlDg6hPjhC+K3Y0naHoyNqSPw0v0CCVj0psRpM0Qn7nGTx
-	 RpOGw3EAT8sUxAfpmqTLZrVQHAcXrngbhpwCMwdTo1MPoFpnrwxm0vZLU14FHZCC7/VEl
-	 kvQYfsekoMQRbXWvj51sgmwsvueCfjOk+4SMDfMC7COghNVfhmPf0t1Vhz6kWVFn2dj7O
-	 amMkvM1p/r+z3Qhak4bofWix+cb+i+9bYeq8reWF6ybP/GpuzQHqVV+LJzzmk6TmU8hLv
-	 Nyz/bLpS4LWYREH6zFeSotS0KZC6L2yuqJHlZyAcEA5iCCuhPwXU2HBiH7xxav9H1Rg==
+	t=1797650417;
+	b=EE6bo1lFt10VGGs/mmnsuerbNW4G0b9/EA4Y9MUp2uCxKQAuQ269A5l/ZTuEKJaWBdvn
+	 aLtelKajsluwUZEb8SDD3GZ8Id7An1L3z7onq4BHvL80Q7CajqflNIgDc1qAVqsLSgXXO
+	 3W1xR/Rh/IYsqnSHqkWYz48MrvG9GiCMrBpi263IOM+mk8xBzEnXTpM5y8Zivl166SEPd
+	 R5K77W4MI9IQbgGKM85AN5WTzW30hisP/U2Pn/fF9b6PBhDf0KSoRz0tfS8BLBFKXKje+
+	 D3yQcIigEqsDBnt6BheHWDfP3lD8nCKH3Boh7ma8+Wim08JwFTp38wzNgl8TOaiL9Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648502;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=uCL/ZIVAc61AC4fr/3y13V4MZarMOMhlprOJhYuW4nw=;
-	b=sLauHGUqFHvodpTkQCqR3N3FTzNNl/D4I+ZNJRFor+9HbYA42nEkGD2+yRiKZgoUxsT9
-	 yT0z32+jhGSPquqcZOTbTPMIAFyXYj+uKiyG8lbRUq+rG7Mm+1WojH3pmGuLeY3hrh2S4
-	 LnyVK0Xq9RHjpz+fdNngDp7QwtfkPC7XM6Z76c51qgJ9pu+0J0EpgggNRFI5FHiP44wcJ
-	 fSLpRxmHjvP1VtUUOXOQqhJe/EHwKF0f5fGTFj3HWF2Xbnq6SbziHuwAXKEUJk8y/fksN
-	 NQ/VEJMXcAAl3cadKQnx1B5dA+/o219PjW6MoyxBgC8yCNjSRTYwHw9SwTlzb9sQ0UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797650417;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=WnLs2/y99z9XW6qnRAwKmnOdGTNOddUocB55/0zKQmo=;
+	b=ACVKOp+Ks3flJeh8mFPyCaxO58kxcY7C0QLLcCO7/0H7Nnk3xO/pwD0qw9ZWhWaQ+dIu
+	 SnIWMPmN2i9pcuclqaunNvX6s57CvyHYT8winyHJ4CkKQ2uDUm8a1u7T3Hd92bG3BYGgE
+	 8d6gZKOFxn1W133C5WDSbNYpoSLDSSCzWglE31YpuESjqDhqt37Nn/unxJme6r09U93bJ
+	 AiDZrs4zWtYZwfguOVaric0TKK1zWfwpRq5fVe7YXoa4SazK/8/LQpcwTQ/AFMLX2BkaI
+	 9vN7CaLVdo2kvS6spz/tth4bv+yUXjebRD4jhnxIagXEUeLXd2zCQuBvOzabINgIM2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k4qxUkl0;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClllDAET;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95252606A32D;
-	Sat, 19 Dec 2026 02:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95252606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D4B1606A33B
+	for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 03:20:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D4B1606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k4qxUkl0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClllDAET
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd84544573so19386645e9.0
+        for <linux-doc@vger.kernel.org>; Fri, 18 Dec 2026 19:20:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797648502; x=1829184502;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=uCL/ZIVAc61AC4fr/3y13V4MZarMOMhlprOJhYuW4nw=;
-  b=k4qxUkl0ehTnNnoAvrGh7bjFlXTJbG7ReKVtsR53RbO2XVWkUdpHffzm
-   N9Pkg0nX6ngsD4eofnw9rGKIOUDfKhTrzDIHZqdoiAS+5+GCCrvuBW21H
-   DZ06pekwmz1UggNu3H+fMggrYk4z9n7m7jYxPgX+HzJNNMEjRsrA+4glV
-   auRikxCjtEOIbnF+oXldsbT2GLPLTgO1xPYze5JRxao/5xbsPSJHOGa9J
-   7Ygwd6bAaqyX0ZguRqq4r+L41kNfLgOQste3RQJ1xk2QePeUrCT2e959p
-   LaBbo5OJyGLc7SpPfOQ0YpV45BIJQ+Te0BOrzfTSWZL2yfYV6YT9Y19XA
-   g==;
-X-CSE-ConnectionGUID: Kh9XNnDNS0y62Hu8uM/i3Q==
-X-CSE-MsgGUID: Xrn6XMamQMSIYwZBNQCapA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6737627"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6737627"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 18:48:21 -0800
-X-CSE-ConnectionGUID: ygZWdfLxQKizOkn0MyQB4g==
-X-CSE-MsgGUID: V5JFXscRTO6NuO4DCsJmVQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="20147601"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 18:48:14 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xekUW-000000004oz-2q8R;
-	Sat, 19 Dec 2026 02:48:12 +0000
-Date: Sat, 19 Dec 2026 03:47:58 +0100
-From: kernel test robot <lkp@intel.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>
-Subject: Re: [PATCH v9 2/6] sched: Issue a warning for sysctl
- sched_rt_runtime_us on !RT_GROUP_SCHED
-Message-ID: <20261219034518.Z7yezPPw-lkp@intel.com>
-References: <20261218-sched_dl-v9-2-df55d88fc581@linutronix.de>
+        d=gmail.com; s=20260707; t=1797650415; x=1798255215; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WnLs2/y99z9XW6qnRAwKmnOdGTNOddUocB55/0zKQmo=;
+        b=ClllDAETJH7I8GiCYx/rJfOLWu2xGCN6Pk9cgOeuVbh888limRWPiX47QoAiZIFWpK
+         EkqtEujgOxJeztC0gHKDFwmnVHcmzQ7cu/4luUq8qErY0JNTCnhue5vT7OLD1VXlQjQg
+         h7+o1Uc5EbUYyzTkQLoSsVGCJiVzBFbQbIRQBRIgE/AamgJBGzxoe2lU6ozM5YKXLi5H
+         LS4FrysajMS2CKL5J41reDQ7XbgwvdMhiGcFQNFv0qPCK9w8GkzomxJmcm0m/bpZ/mLP
+         HsGzS8IttzYS9T8CqXJR3hMxizPMy1KNNP3Z6eWloHzwYCB73/UDIHOcO863vRNOMxPM
+         StbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797650415; x=1798255215;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=WnLs2/y99z9XW6qnRAwKmnOdGTNOddUocB55/0zKQmo=;
+        b=JIBIgzKjhkDBVhsFERMyncKC61UZlhz6v76RNiKtYTIwxRwsz8e1mCQ3lsrlp04gQI
+         RUgEQmnmYb2vRMDfI4W+kpP8iRdZiFlWSuth9V76erZFPFiG+8qKeB9Xb3tiNh29Xznm
+         LQZZdTI7BtpeYNlYWSklHFQugEfwrV0mBZ+tv1UmXLmjNuAjKeqToDKDJIYSfwfqx/7J
+         TjCcceueNv5Oeu4Cq+492FxjIFOXsBukeFIVoqHKznmXnXHN0m1ZvUXt34/pHAGBL/BG
+         1/bHnAK976DKLnrEQ9OBV+7qMH/ZwtMvzuHbROGImdOjoAVBHw6B6BCZvRVHoGnnWdsO
+         xyjA==
+X-Forwarded-Encrypted: i=1; AL+hErHGP6UXfU9hP1+SLKCkeCkeNQDQSn2wpueG5ijSwNVoifkGcY+u/dQSn7rZtZSD0UyUIqOAIOJmPEU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjT5V5xdir5x22aaxQu8FEqsX8+NRBwmBsyqaqX6ayKUYW1+Hu
+	G/iJKJfAHRW2X3iHkzkSWmKLM6d0VmhCXMtBKaSQq7wVLE5OLiPR5Jit
+X-Gm-Gg: AZFdTZcMsabPdIVobMRRBen05zFWWadrJshoZ62LwMGQDuPbLS4h916y60FsNvql0DN
+	MWYcYwzIMxAiwtTjFgtCdJW1poeveRSHffCWc1zAipmmgEHev4dsrLJ2v95OkiC3n5+9UAkuEju
+	jeVcm4DvDciRI//ioZ9uY4YmZWc8+7T6+V6DNCKbcdV/ewqQRMoz3l+ki1IfK8o/7YwEsLO9dvE
+	GJ40d9Vw7LQ0U2kZISo52np15mWnjKmAZ9beEkX/1hHFtpRDc9iBnnWwvu33XdYx/8Lmvj7O9Fy
+	ZujkVHbZlxGTdRf1SYBuNUdDSlyau4860Bh3KqtoVw8GM72b6cbF6NOQ4mVuyD12UM5QI8T0lMf
+	uFev+kaQnHVE+R1pqnZTq/upLTbBaDdkAobb2gV9kur9D9H6IKAN2MBTfV62fiRZ7n7t1NGr8Q/
+	eXHagGh8D5Vypvt1hFBoLQqag/U9yNN7XkHWJrQWDwsdm3ouMChm8fHhbLUgosEG6OgickOeUgj
+	a0eMCmLdogQj7Qdnpk/yIWw0mkML55iSJyeDMZrzn2Fe567vAnIC3YoiwfFynAwR1G+bY4FMRZF
+	WrK7wOH0Ejp+cqhUm7xUEiV+VcnusisDqNHP+l13MfZqqPpYKXxVE8EBAqj6kkHT9CR79pFiyvA
+	mS1s4lhd+UypkcEC1ie/NU+U7YX3bVLqOGmm2+lIlHgi6raoVxqfkS+VWSRbxZsM2EzysoyfY3v
+	AO6SKV5cFhhINKXiH+Jk7VsTveVIenpLqcJxRYbg9ead3qkVXpWO8m
+X-Received: by 2002:a05:600c:34d6:b0:4bd:8c55:bca6 with SMTP id 5b1f17b1804b1-4bdb24edcefmr4409445e9.3.1797650414768;
+        Fri, 18 Dec 2026 19:20:14 -0800 (PST)
+Received: from MacBook-Pro-von-Karl (dynamic-2a02-3100-b03a-9601-5141-2186-82cc-84e3.310.pool.telefonica.de. [2a02:3100:b03a:9601:5141:2186:82cc:84e3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm37711565e9.11.2026.12.18.19.20.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 19:20:14 -0800 (PST)
+Date: Sat, 19 Dec 2026 04:20:11 +0100
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Gabriele Monaco <gmonaco@redhat.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Andy Lutomirski <luto@kernel.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Wen Yang <wen.yang@linux.dev>, 
+	linux-trace-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 0/9] rv: Verify generic IRQ context transitions
+Message-ID: <ayX2H42VSuCT45AQ@gmail.com>
+References: <20261107171252.25090-1-kmehltretter@gmail.com>
+ <9419fa94de8acc8f1ae445004b77d20d0be3e98e.camel@redhat.com>
+ <awq_lh1x7P6NQrx8@gmail.com>
+ <38172c3464dce707eba16c238d05aeb0c7a2655b.camel@redhat.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -108,65 +112,90 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261218-sched_dl-v9-2-df55d88fc581@linutronix.de>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <38172c3464dce707eba16c238d05aeb0c7a2655b.camel@redhat.com>
 
-Hi Sebastian,
+On Mon, Dec 14, 2026 at 09:59:07AM +0100, Gabriele Monaco wrote:
+> > For irqstate, I injected faults on arm64 and x86_64, with and without
+> > lockdep, and went through past IRQ context fixes:
+> 
+> How do you inject faults? Do you change the code to allow some unexpected event
+> ordering? Or simply simulate events in the model?
 
-kernel test robot noticed the following build errors:
+I patched each fault into the kernel code and booted the modified
+kernels in QEMU. The monitor saw the events the patched code emitted.
 
-[auto build test ERROR on 225ee624ae3a8f070d51f99429a895faa3de765c]
+> So if we see something like this on a real run, do you see a potential kernel
+> bug tied to it? Or only wrong tracepoint reporting?
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261218-191312
-base:   225ee624ae3a8f070d51f99429a895faa3de765c
-patch link:    https://lore.kernel.org/r/20261218-sched_dl-v9-2-df55d88fc581%40linutronix.de
-patch subject: [PATCH v9 2/6] sched: Issue a warning for sysctl sched_rt_runtime_us on !RT_GROUP_SCHED
-config: loongarch-randconfig-2200-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219034518.Z7yezPPw-lkp@intel.com/config)
-compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219034518.Z7yezPPw-lkp@intel.com/reproduce)
+On arm64 I paired irq_enter_rcu() with __irq_exit_raw() on every
+1000th call to the exit wrapper per CPU. That balances the hardirq
+count and annotation but skips the pending softirq check and
+tick_irq_exit(). There was no generic exit to trace.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261219034518.Z7yezPPw-lkp@intel.com/
+irqstate reported a new hardirq entry while still in hardirq context.
+So a caller choosing the wrong helper is enough, without any broken
+tracepoint. A missing exit hook would give the same report, though. I
+haven't found a real instance of that pairing.
 
-All errors (new ones prefixed by >>):
+> > - A leaked PREEMPT_RT serving-softirq bit was reported first by RCU or
+> >   lockdep, even with lockdep compiled out.
+> 
+> Do you mean even without lockdep, RCU would eventually report it?
 
-   In file included from kernel/sched/build_policy.c:52:
->> kernel/sched/rt.c:2864:2: error: expected expression
-    2864 |         pr_warn_once("%s", msg);
-         |         ^
-   include/linux/printk.h:669:2: note: expanded from macro 'pr_warn_once'
-     669 |         printk_once(KERN_WARNING pr_fmt(fmt), ##__VA_ARGS__)
-         |         ^
-   include/linux/printk.h:650:2: note: expanded from macro 'printk_once'
-     650 |         DO_ONCE_LITE(printk, fmt, ##__VA_ARGS__)
-         |         ^
-   include/linux/once_lite.h:11:2: note: expanded from macro 'DO_ONCE_LITE'
-      11 |         DO_ONCE_LITE_IF(true, func, ##__VA_ARGS__)
-         |         ^
-   include/linux/once_lite.h:29:3: note: expanded from macro 'DO_ONCE_LITE_IF'
-      29 |         ({                                                              \
-         |          ^
-   1 error generated.
+Yes, in all four RT runs with lockdep compiled out, two with irqstate
+enabled and two without. I skipped the decrement of
+current->softirq_disable_cnt after the softirq exit event. That also
+skipped migrate_enable() and rcu_read_unlock().
 
+rcu_note_context_switch() warned on a voluntary switch inside the RCU
+read-side section. In the two monitored runs irqstate later reported
+softirq_suspend from idle.
 
-vim +2864 kernel/sched/rt.c
+> What bugs are you referring to? Can you think of what is the rule that is
+> essentially violated? Would that fit an RV model (e.g. DA/HA or LTL)?
+> 
 
-  2856	
-  2857	#ifdef CONFIG_SYSCTL
-  2858	static void sched_rt_proc_warning(void)
-  2859	{
-  2860		const char *msg =
-  2861			"sched_rt_runtime_us=-1 only disables SCHED_DEADLINE admission control.\n"
-  2862			"RT throttling is done by the fair server, see /sys/kernel/debug/sched/fair_server/cpuX/{runtime,period}\n"
-  2863	
-> 2864		pr_warn_once("%s", msg);
-  2865	}
-  2866	
+In commit f1a83e652bed ("lockdep: Correctly annotate hardirq context
+in irq_exit()") the rule is that locks taken in tick_irq_exit() still
+need hardirq attribution. I moved lockdep_hardirq_exit() to the start
+of __irq_exit_rcu(). v2 and lockdep's own checks stayed silent. An
+added lockdep_assert_in_irq() caught it, but that needs lockdep.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+So I tried one more arm64 RT build with IRQSOFF_TRACER=y and
+LOCKDEP=n. An extra check in the exit probe found hardirq_context zero
+with hardirq depth one. A local WARN_ON_ONCE() comparing the counts
+after tick_irq_exit() also caught it with irqstate disabled.
+
+For commit 0a0e0829f990 ("nohz: Fix missing tick reprogram when
+interrupting an inline softirq"), an IRQ interrupting a softirq
+started by local_bh_enable() can't rely on an outer IRQ exit to
+reprogram the tick. We'd need to observe when the tick needs
+reassessment and whether it gets one before return.
+
+Overall, I haven't shown that v2 catches a bug taht otherwise needs
+lockdep to find.
+
+RV itself might have a use for the entry hook. On x86, sts and nrp
+miss IRQ entry for vectors with neither an irq action nor a vector
+tracepoint, for example the KVM posted-interrupt wakeup vector.
+
+I forced that vector into the scheduler windows where this matters:
+
+  sts/nrp subscribed to                false reports
+  all existing x86 vector tracepoints  18 of 18
+  entry hook + reschedule_entry         0 of 17
+
+For nrp the extra entries also hide a second preemption without
+need_resched (the nested preemption caveat in the docs), so it fits
+sts better.
+
+Lot more details:
+
+https://github.com/kmehltretter82/linux-rv-lean/blob/766a3b52b6133469067fa68b25c03deafc29104f/formal/upstream-rv-audit/irq-observability/REPORT.md
+
+Thanks,
+Karl
+
