@@ -1,63 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797641807;
-	b=evpjfhVmUZpknWr2//tbCWBcOYb6w3cWIterAXdjzDiqt1a2b3cUPPkxXJ3PZ0NYLrwM
-	 KabAYaU4+/ho4jGjbZADggDZM64WJl/+vhjPUPAJuYIhGGZsgQD182eBLKeb4SlQB25Cm
-	 5/CjosecI7fJmUZld4OuIPBDLpi7IkxA8TePKVl1ntG+FXTjP9/MF3DbY7ec7u88+9D5/
-	 La8dAykr5koSJruTUtb2tjFyyqgWIvQ/6CFUhOuE/NG74MD1x4R2JtO/o0fkjE6DHTDo8
-	 yQinC6y+7e5YqQ/kRDMbWMmgcFYVTQeSIWdE+KJjrAnGYsS09hg4A76BHsFxpiyEjrA==
+	t=1797642615;
+	b=xcDrHMO8Iwrh8uwv1ASV30pshKbNkErUPXrIhirIpXd5tL4jRFZnzgwb/p4ROcvh+N4y
+	 zFxQVn0PiNI5ewBSg3PUW8SWahLwcjSb1qdPcHs3yAxLOxcYxtMvUxZgzPyA+b+IPb3Ui
+	 qLRBKQiVo9BC9bbAI06+uNIQ3HnZQWN9ql+nS7ZlMK6XvIaGqBElSGE/2CyDvA0YFY6z3
+	 FtArhW/EyKJymPGXSY9j5H7ox0paCIPOiQivtJhJ3jMbDEvZodGhA4F7yS6tZ1kDxLRCl
+	 Dhi/XNdn2Y+ZhIO9O/2Cdk4TcPnanxOVksK06au3riJWeW90v4rCLd8c6ASRUsyLCtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797641807;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cvr46CsQVfyVWmhsjxrRH7k+f65NHa6XdN8rUbI4zuw=;
-	b=fIExXjZ3SYOHky6xH19EJT11xlIHjqHrKaB/uCUjN2B2Ip+wBOTftSuh2Z0ObTTezru9
-	 gl+pcE9raynxxQcBb9R/UoeeGPRnDPbAYcNFWx5CsyYKEqBeXUa9lOj5nD1fzr0lATP5X
-	 wyTRKr7xg5LAkOHtNw48uzNXYqpDD0YYwNbrkGtOn2EIZLyUB3X5m4WmefE75hvAYv1M4
-	 Yht0zJDKk5y5JtzlFIGMdem/6miWE/Y7Hq9YZePHw41Tgsomv4SXhExfVRXru/10i1MKx
-	 LtNpUd/85dPGnJOt2ThUUkFE59NuyB3/4VcZ+vTtBPnQGYyS+17TE0HUkj9vysKnd+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642615;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:X-CID-P-RULE:
+	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
+	 X-UUID:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
+	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
+	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
+	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=hXz2lcpLBJ3c/8cFJBTz7X1yf5TgNPPJwx0u4ZdfoxM=;
+	b=Pbn22LJGku0pwMWxymiPgx2/Mx+OHZrfnvxeVOjDZ0/V7qGIFhrYyH+i1jyLpdPgxKie
+	 SCQ+jbxNDaDJZBakUJ5gK9tJpGOPVid3oY4R/atVWZNDTAkewXzGvlbmG4rNW+INeM/ds
+	 S2dCZU/LLeu3bYSWDfewOQ+2JO4SkOMqxRR+qL+5Ag+AvEpNWWibcU8lDvkq+Z01qUSBg
+	 guimdfDSbpFWRpcfsExm11jSOsNm/ugqIO8IRisMMqCKEgDBpZSxvZ4GwybKohxEB+IdD
+	 Rr/x1rXcgOPkkzyCE5g2hDnIl4l3u0HBDTq5Ke/M1H2Pdx2TjNy7fohpgyaJjr1Hrug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvQskaBi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=compal.com;
+	spf=pass smtp.mailfrom=compal.com;
+	arc=none smtp.remote-ip=59.120.207.196
+Received: from tpecef22.compal.com (exmail3.compal.com [59.120.207.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDA8606A32D;
-	Sat, 19 Dec 2026 00:56:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvQskaBi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EBBD1F000D9;
-	Sat, 19 Dec 2026 00:56:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797641806;
-	bh=cvr46CsQVfyVWmhsjxrRH7k+f65NHa6XdN8rUbI4zuw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BvQskaBiDvuHuEbhjSiaQGky5AvTWhAgxGYgQ7U6NI+NGCMvcuYiCJz2OHxFiOaHT
-	 AHzh3Dox8s2kzENPBYQawbcNuy5O1ml8/O/JM96j1WOJBW88SyJ+gj17P9kvGWMvw5
-	 HTOuJG4ZvkaYE6spSd9RsVR6TDDuALNjUGaS9dTUL4T0ikbp6gl3JNj+HJ+QfZN705
-	 IL95uPAZ+gtk0xW95HfcYaRAnZD9QwUoogBzowv90RHyNKDhnN9AN5pkmGo6WEQNEq
-	 P4z6GR7TtOPnlHGHtcxMAJvfzfIB7BIVLq3993zCcW9EF8FNuV9V60vpQatSRjFigE
-	 EZ6mCqRhGenDA==
-Date: Fri, 18 Dec 2026 16:56:45 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: James Hilliard <james.hilliard1@gmail.com>, Heiner Kallweit
- <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, Willem de
- Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon
- Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Oleksij
- Rempel <o.rempel@pengutronix.de>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v7 2/3] ethtool: document PHY-dependent receive
- counter coverage
-Message-ID: <20261218165645.3d0311dc@kernel.org>
-In-Reply-To: <2d96ae6c-8e91-43b0-9a20-1d5887273737@lunn.ch>
-References: <20261210-submit-acx00-phy-stats-v1-v7-0-d32bb6de5669@gmail.com>
-	<20261210-submit-acx00-phy-stats-v1-v7-2-d32bb6de5669@gmail.com>
-	<2d96ae6c-8e91-43b0-9a20-1d5887273737@lunn.ch>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFCC606A337;
+	Sat, 19 Dec 2026 01:10:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAFCC606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
+X-UUID: ea1169eafb4811f1a87c2323a98e90a4-20261219
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:493b12af-efc0-422e-9ebc-2b727523eb4f,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:291e20b,CLOUDID:d3932022-bdbe-4947-90a2-b6d10ffcbddc,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
+	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
+	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
+	,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: ea1169eafb4811f1a87c2323a98e90a4-20261219
+Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef22.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 509875730; Sat, 19 Dec 2026 09:10:00 +0800
+X-UUID: e710b188fb4811f1907ca11d1ee29896-20261219
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:f01253ff-5037-491c-9ebf-666d8331209a,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:e276073,CLOUDID:529d1e3d-56e5-4e86-b45f-fa67934bb70c,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
+	888|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0
+	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
+	RR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: e710b188fb4811f1907ca11d1ee29896-20261219
+Received: from sdbmbx11.tpe.compalcomm.com [(10.113.2.135)] by sdmg11.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES128-SHA 128/128)
+	with ESMTP id 756477292; Sat, 19 Dec 2026 09:09:55 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX11.tpe.compalcomm.com (10.113.2.135) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Sat, 19 Dec 2026 09:09:52 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
+ 15.02.2562.058; Sat, 19 Dec 2026 09:09:52 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
+	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
+	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: Re: [PATCH net-next v15 4/6] net: wwan: t9xx: Add control port
+Thread-Topic: [PATCH net-next v15 4/6] net: wwan: t9xx: Add control port
+Thread-Index: AQHdj1WmW/5uLlNubE25yBDayYnxkA==
+Date: Sat, 19 Dec 2026 01:09:52 +0000
+Message-ID: <264803d1d46d4a65809caa0117258453@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+ <20261209-t9xx_driver_v1-v15-4-14d1ca382e75@compal.com>,<CAFEp6-2eotMzzX4s1ivKd6Cm7WGgARTqKBtM+3sxbaqwUqYaoQ@mail.gmail.com>
+In-Reply-To: <CAFEp6-2eotMzzX4s1ivKd6Cm7WGgARTqKBtM+3sxbaqwUqYaoQ@mail.gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30390.003
+x-tm-as-result: No-10--13.139800-8.000000
+x-tmase-matchedrid: EefIVvJ/ke0uv++HU7VXryRFbfQbCufdN0X64jGy2dZa78hB0x+Gafm6
+	7EKzKVWWHe/Upp/4ecRkbVFFvzzCTuixK6eAKUfGfp4lMrDNO0RSJdgFmaKbI4fQwwjme4CtoTi
+	8KNSjzUkRRyTkqdEBYWBKI3+PKpaFw1Ig1YPEDneRj0jujuSQmjj61oDLR3drTWyDQcBBlE3TAX
+	13W70KYqZLbrmGih+G784idJ/bgoOHQaA1x89Vw1mcWIT2GKzJrPdhfR6o8Hm0r4/7hSwDxmNz3
+	0pjQR3yo4NJa7SjFsq4ssz2NHTRNT0wVpvG2n4d28gAxP/Ts6IH2l80MvY9heUo4N9PjSkTthRF
+	AcCnfMqntYDKPAj1Gwx3DZZB8wmHz2gUmgR2512mnAM83AFl3r3nMln9J/vi
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--13.139800-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30390.003
+x-tm-snts-smtp: 83EA7D9CB0D261688355A3AA22DE96749A131148931BCDEA6ED41F1B4842342C2000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -67,36 +136,19 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 14:23:35 +0100 Andrew Lunn wrote:
-> On Thu, Dec 10, 2026 at 05:17:56PM -0700, James Hilliard wrote:
-> > A PHY can count a frame with a bad FCS in its receive frame, byte and
-> > error counters. In particular, a frame error count does not tell us how
-> > many bytes were in the damaged frames. Describing both rx_packets and
-> > rx_bytes as successful traffic implies a guarantee that these hardware
-> > counters cannot provide directly.
-> > 
-> > Document that RxFrames and RxOctets may include errored traffic and that
-> > RxErrors can overlap RxFrames. This also covers PHYs that count only
-> > successful frames, without changing the values their drivers report.
-> > 
-> > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>  
-> 
-> Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-
-"may or may not" sort of definitions are pretty useless for the
-consumers IMHO. The commit message talks about how hard it
-is to subtract bad bytes, but the documentation now adds:
-
-  +Do not assume that adding ``RxErrors`` to ``RxFrames`` gives a total.
-
-So frames.. AFAICT there was some back and forth on this topic (why not
-subtract errors in drivers which need it), but I think we swung too far
-back.
-
-In my mind the definition of "success packets/bytes" should 
-be what was passed to the next layer. If we truly can't do the
-math that's fine, let's add a small asterisk. But let's _try_
-to have consistent definition across the devices.
+T24gRnJpLCBEZWMgMTgsIDIwMjYgYXQgNDoxMiBQTSBMb2ljIFBvdWxhaW4gbG9pYy5wb3VsYWlu
+QG9zcy5xdWFsY29tbS5jb20gd3JvdGU6DQo+IE92ZXJhbGwsIGl0IGxvb2tzIGdvb2QgdG8gbWUs
+IGp1c3QgYSBzbWFsbCBjb21tZW50Lg0KWy4uLl0NCj4+ICtjb25zdCBzdHJ1Y3QgbXRrX3BvcnRf
+b3BzICptdGtfcG9ydF9nZXRfb3BzKGVudW0gbXRrX3BvcnRfdHlwZSB0eXBlKQ0KPj4gK3sNCj4g
+WW91IG1heSB3YW50IHRvIGFkZCBhIGJvdW5kcyBjaGVjayBhZ2FpbnN0IFBPUlRfVFlQRV9NQVgg
+aGVyZSBhbmQNCj4gcmV0dXJuIE5VTEwgKG9yIGFuIGVycm9yL25vLW9wIG9wcyBzdHJ1Y3R1cmUp
+IGZvciBhbiBpbnZhbGlkIHR5cGUuDQo+IE90aGVyd2lzZSwgdGhpcyBmdW5jdGlvbiBwcm92aWRl
+cyBsaXR0bGUgdmFsdWUgb3ZlciBkaXJlY3RseQ0KPiBkZXJlZmVyZW5jaW5nIHRoZSB0YWJsZS4N
+Cg0KVGhhbmtzIGZvciB0aGUgcmV2aWV3IGFuZCBzdWdnZXN0aW9uLg0KDQpJIGFncmVlIHRoYXQg
+YWRkaW5nIGEgYm91bmRzIGNoZWNrIHdvdWxkIG1ha2UgdGhpcyBmdW5jdGlvbiBtb3JlIHVzZWZ1
+bCBhbmQgcm9idXN0Lg0KV291bGQgeW91IHByZWZlciBtZSB0byBpbmNsdWRlIHRoaXMgY2hhbmdl
+IGluIHYxNiwgb3IgYWRkcmVzcyBpdCBpbiBhIGZvbGxvdy11cCBzZXJpZXM/DQoNCklmIHYxNiBp
+cyBuZWVkZWQsIEkgd2lsbCBhbHNvIGFkZHJlc3MgdGhlIFNhc2hpa28gaXNzdWUgYW5kIHRoZSBj
+b21taXQgbWVzc2FnZSBpc3N1ZSBvZiBwYXRjaCA1LzYgaW4gdGhlIHNhbWUgcmV2aXNpb24uDQoN
+ClRoYW5rcw0KSmFjaw==
