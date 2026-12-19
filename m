@@ -1,77 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797694214;
-	b=33SPuIJzAgTIp3ebBf66m9Tsy5A3FlXROzjLW2IfqL8vVTnS9R4C07ySaG4ecbhgQSGK
-	 d4kqXBE3WmsLDf3mlApk0DvPMSZgtHTrUDn1W2hbib2T7Q2DGxvUACtMfwSUWEgxLD5Ci
-	 0POdXHUOOTA+qS31nsYpddwIr3x+YLrZRzzEhJaASoL4ySKEAkaf9Zx+ik2ZLMG7KnFI8
-	 Opk5si3RXWloCId5g2XeZJG4UR1svT/QSV19jbyBsERwwJe/nDMNYDceL2FUmOoCsUtjk
-	 Wvwihp8R3Tak214ML6gMAeFmeaUVJVJXzrshvlUoqvlY92yYCj8JZ0wc88n57ZvtArA==
+	t=1797695507;
+	b=fy6j/hUh4SFQmciUyzUWDXlnyE6SMGmG6p/s77Apq/8HGMFK5kl3+Ps9lFIF79vqgNHs
+	 8iudj/+BL9hXX3irlNg8vYae/RwQYbiMlBASh+R+574NM1uwTHMbYEPETVqUytxXmkBNo
+	 dvlofDxmM9ZWTObYNwPp7tGuQkE3As7keMLJ2q3eOygRvOhNN95kffQrUwGXLMSx6qNay
+	 ZkwnEMJB8oIpW0fhK6+oifZe+n/Lu6yiLaRc8tvB2QwRWpxfQWcOTKyYsrc1X4HXZ85gj
+	 3UTCY8aiQFFeiHmYJGzgCkJuBXLg5miLla59Hc6/Gd5gthDuGXvL6hGlvIT/FswRV4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797694214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695507;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DAPQmEtpj5CDMZwAIANTuRfD0i659eI+HrhIVYDw364=;
-	b=D+mQCVOOFqK1MtkmPzdM92eyoGyimb+e2GfKdcXtIjp38OdddkEIsMJY1b9jpLG9IhdD
-	 9lnqpu0+Zv00ne68ir4g6oIZrVo+DgNV/CrJNnhODOgRXRctfavNpOsKbeSplh5Yz1tWP
-	 pCh3xVZIihAfDu7HmS9bKV04NMwHluPhI0Q3AAsJeSXE0sESZ/X5dqwxly3q0gW9y8nBL
-	 FGToqZzeg0hoXseuWLJqBAqj/ZH1usbaeSFvSU4Z8t/xiM+AB4Sm3znIoW0tFPk/mnNBm
-	 KUmYrcOWBkw7fW2ZymzaVcCJ9rFmNwzGpTT+4igw0FbvXVqMxt+nJ9xHwXGwfNE47RQ==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=W43iaaPsAkO6M9qZmGT/CWdsj+UhFWuAWFKgikSmpmk=;
+	b=XloPVgVGjR7SYQVBXFYZmTNtNSCxD71ws86V9kKsw3TO28FTLgVwOQ/686yJC6sBrxH7
+	 rxlG1S+iQmT6G59AVIEl5OBB0+GniZ3oaNBFs6NkxA3eW/5jnVa4npNhxx/StEOuzZq/E
+	 ntFAZNebgksLwo8oVs/y1dgMGP1PkWDSdDdbN887DNNDanNFLjVt/CcIsTAvEc9AKFSOd
+	 aRt0g8fFXCdNFROtwaxECpZY+9YJU9P3JWfzDFrc4/feK7jMnBq7tXiS8B4yg4NMGFF1y
+	 DAWzFmn7B2eeHkqY5GPhWWnN6JdxNKEyI6jvadX+CO9v2erML12lmWSqIb+TPDatbaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTZsc4oK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzEwoB11;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E0C88606A32F;
-	Sat, 19 Dec 2026 15:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13FC606A32F;
+	Sat, 19 Dec 2026 15:51:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTZsc4oK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D24931F000D9;
-	Sat, 19 Dec 2026 15:30:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzEwoB11
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47E851F000D9;
+	Sat, 19 Dec 2026 15:51:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797694213;
-	bh=DAPQmEtpj5CDMZwAIANTuRfD0i659eI+HrhIVYDw364=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hTZsc4oKx8IjTOQE03QCS+DEEuKI6+mIaLYmYsIh8vrGwWyCBGPOz/rKRFbgq9Xyl
-	 2a844t5euO8rPcDYUw0B61r7x1qIRC7OkDFK1179LHPBOObB6XsUmbIBg5bRCJvy3I
-	 dd5+cBPYDPflUmzcvNKpiK318vn3avtj0yMfdB/MqJWqcRZIYTjW1hJg9P3JgyQ5x3
-	 vaTXuUnhKflGOqE/ogMCWqHLaYqRdq+9FsKg0DKCtIPHZaUHeqm+P1xjnvbFAv2c6T
-	 XJ6qKq+Q/d8pDjxx6qmbRe0CGxgmDl/H0KcrPn1T6oipXKrS3HMQFvInwLQzjF0xw/
-	 47gb5o8J1+n7g==
-Date: Sat, 19 Dec 2026 12:42:12 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v5 38/38] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayZfhD86HpQaLfTU@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-39-jarkko@kernel.org>
+	s=k20260515; t=1797695507;
+	bh=W43iaaPsAkO6M9qZmGT/CWdsj+UhFWuAWFKgikSmpmk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZzEwoB11fqrJNqTNH15ya/ek9FJ21AuL0tIWY8GyXWGOYu3CbB4pyZqxE3LvASNqF
+	 Gl6hfAW5B2jw+TSWw7ooB5jDNafz6FKNANSsuMSeASpOBRqujvYwlU5ymKBpv2H5D6
+	 +k324unxdHRb8zwA3VRZsY3mhHsZP2JVODmjf57Gb5QYMF/n96sm36bOS+p5MeKcwO
+	 f429ap6DUzlnPDntX7OuCO+M2MOlRqtBSJPItu6Cs0g+58bnuEo2AEBtUv1dPXfS/d
+	 caOEspe2TSttPlgL0AfCxl88mDjkO0Z+Kw/MSXILbbCtcCYUuzEtSo9IfEyODFlPmu
+	 LJ93S7HH+g3AA==
+Date: Sat, 19 Dec 2026 16:51:42 +0100
+From: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, corbet@lwn.net,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mchehab@kernel.org, Randy Dunlap <rdunlap@infradead.org>,
+ patches@lists.linux.dev, rust-for-linux@vger.kernel.org,
+ skhan@linuxfoundation.org
+Subject: Re: [PATCH v3 08/13] docs: maintainers_include: add a filtering
+ javascript
+Message-ID: <20261219165142.0b80fcd6@foz.lan>
+In-Reply-To: <CANiq72=AkgJ9pO3cYSODAz-4uXhfzz1253jr5hsSfCXxP045-g@mail.gmail.com>
+References: <6f87c233351595358fddba11d42171be464f0a65.1778309595.git.mchehab+huawei@kernel.org>
+	<20261218231904.92344-1-ojeda@kernel.org>
+	<20261219143723.1b5d49f6@foz.lan>
+	<CANiq72=AkgJ9pO3cYSODAz-4uXhfzz1253jr5hsSfCXxP045-g@mail.gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -81,107 +66,62 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-39-jarkko@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 01:51:06AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> The TPM2 command tests bypass the trusted key type. Use tpm2sh 1.5.1 and
-> OpenSSL to create TPMKey files and load them through keyctl. Check that
-> the recovered key decrypts a dm-crypt volume. For example, run the
-> SHA-384 PolicyOR recovery case with an empty owner authorization:
-> 
->   TRUSTED_KEYS_EMPTY_OWNER=1 ./validate.sh -t 0x09
-> 
-> Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On Sat, 19 Dec 2026 15:10:11 +0100
+Miguel Ojeda <miguel.ojeda.sandonis@gmail.com> wrote:
 
-tpm2sh v1.7.3 has experimental Remote Attestation subcommands, which
-are still experimental and I might do incompatible cli changes to
-them even between patchlevel versions.
+> On Sat, Dec 19, 2026 at 2:37=E2=80=AFPM Mauro Carvalho Chehab
+> <mchehab+huawei@kernel.org> wrote:
+> >
+> > Why are you replying today to a patch wrote back in May? You should pro=
+bably
+> > just send this as a separate patch mentioning the previous commit. =20
+>=20
+> Because I didn't know if the change here was intentional or not, so I
+> replied here and if it was an intentional change, then the patch
+> wouldn't matter (which is also why I marked it as RFC).
 
-E.g., here's an attestation client and server in bash and socat:
+The conversion into a table was intentional: it is easier seeing it
+as a table than as a list. It also makes easier to use the javascript
+to filter it.
 
-	#!/usr/bin/env bash
-	set -euo pipefail
-	umask 077
+What it was not intentional were to break cross-references.
 
-	ca=$(realpath -e -- "${1:?usage: bash attest.sh CA_DIR BASELINE [EVENT_LOG]}")
-	baseline=$(realpath -e -- "${2:?trusted PCR baseline required}")
-	log=/sys/kernel/security/tpm0/binary_bios_measurements
-	log=$(realpath -e -- "${3:-$log}")
-	tmp=$(mktemp -d)
-	port=23230
-	pcrs=sha256:0,2,7
-	trap 'if [[ -n ${pid:-} ]]; then kill "$pid" 2>/dev/null || :; fi
-	      rm -rf -- "$tmp"' EXIT
-	mkdir -- "$tmp/client" "$tmp/server"
+>=20
+> > Please ask it to generate a spartan concise description... Otherwise
+> > I'll need to ask my LLM to read it ;-) =20
+>=20
+> We can definitely move the alternatives out below the `---` line, but
+> to clarify: I wanted to keep them in the email at least because it is
+> a bit subtle why the others do not work (it actually picked one of the
+> others first which didn't work well in certain cases; e.g. the other
+> renderers).
 
-	send() { base64 -w0 -- "$1"; printf '\n'; }
-	recv() {
-	    local line
-	    IFS= read -r -t 90 -n 8388609 line
-	    [[ -n $line && ${#line} -le 8388608 ]]
-	    printf '%s' "$line" | base64 -d > "$1"
-	}
-	reject() { printf 'REJECT\n'; exit 1; }
+I got too bored while trying to read the LLM crappy description ;-)
 
-	server() {
-	    cd -- "$tmp/server"
-	    local nonce
-	    recv enrollment.pem
-	    tpm2sh challenge enrollment.pem --ca "$ca" --offline \
-		--secret expected.bin -O challenge.bin >&2 || reject
-	    send challenge.bin
-	    recv response.bin
-	    cmp -s expected.bin response.bin || reject
-	    rm -- expected.bin response.bin challenge.bin
+The description is a lot bigger than the actual fix, and it was very
+confusing to read. Just 3 or 4 lines of text would probably be enough
+to describe what the patch is intended to do.
 
-	    nonce=$(openssl rand -hex 32)
-	    printf '%s %s\n' "$nonce" "$pcrs"
-	    recv quote.bin
-	    recv boot.log
-	    tpm2sh verify enrollment.pem --nonce "$nonce" --baseline "$baseline" \
-		--event-log boot.log -I quote.bin >&2 || reject
-	    printf 'OK\n'
-	}
+>=20
+> > Otherwise, adding a reference for each maintainer's entry makes sense to
+> > me. It used to be like that, so if this is now broken, it is likely a
+> > regression, so a fixes tag may make sense. =20
+>=20
+> Since it seems it wasn't intentional, then indeed:
+>=20
+> Fixes: 11bb115dd5b0 ("docs: maintainers_include: add a filtering javascri=
+pt")
+>=20
+> I guess Cc: stable doesn't matter much since probably there aren't
+> links out there to the anchors of stable docs, but up to you of
+> course.
 
-	client() {
-	    cd -- "$tmp/client"
-	    export TPM2SH_VTPM="$PWD/cache"
-	    local ek ak nonce selection verdict
-	    ek=$(tpm2sh create-primary --ek rsa-2048:sha256)
-	    tpm2sh create "$ek" ecc-nist-p256:sha256:ecdsa -O ak.tpm \
-		--enrollment enrollment.pem >&2
-	    ak=$(tpm2sh load "$ek" -I ak.tpm)
-	    send enrollment.pem
-	    recv challenge.bin
-	    tpm2sh activate "$ak" -I challenge.bin -O response.bin >&2
-	    send response.bin
-	    rm -- response.bin challenge.bin
+Agreed: this doesn't require backports, but it is still goot to have
+the fixes there to point what broke it.
 
-	    read -r -t 90 -n 128 nonce selection
-	    [[ $nonce =~ ^[0-9a-f]{64}$ && $selection == "$pcrs" ]]
-	    cp -- "$log" boot.log
-	    tpm2sh quote "$ak" --nonce "$nonce" --pcrs "$selection" -O quote.bin >&2
-	    send quote.bin
-	    send boot.log
-	    IFS= read -r -t 90 -n 16 verdict
-	    [[ $verdict == OK ]]
-	    printf 'Attestation accepted\n' >&2
-	}
 
-	export ca baseline log tmp pcrs
-	export -f send recv reject server client
-	socat "TCP4-LISTEN:$port,bind=127.0.0.1" \
-	    'EXEC:bash -euo pipefail -c server,nofork' &
-	pid=$!
-	socat "TCP4:127.0.0.1:$port,retry=20,interval=0.1,connect-timeout=1" \
-	    'EXEC:bash -euo pipefail -c client,nofork'
-	wait "$pid"
-	unset pid
-
-Br, Jarkko
+Regards,
+Mauro
