@@ -1,96 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797674488;
-	b=1B7+0rejAFSWmuS27ysJe0ea0/mvDvcVbPbOHC+lI+FU8gLf0IdToHRUntRNzvXg73qE
-	 DGiKqvKwp53klyY1K0rSoELd524kuvJQAN26kbIhyc4Bs6YhsAcPOXcAVnRI2I7WMDZ0T
-	 WNzTidEJ6e4gWknpgtrWyGlF40VgatiueHbghfw9jfsWn3fGi30XMv5mOKYQchR+SY7e+
-	 BpOCIPm6jdC1bjAa1DZ51o/dJY1IEKEgM/EOpxyK4EsiwOIaPW9zp5JCZEJDKIoxY5sQH
-	 UpkvafQ4JtWcoVhw8gop0Ca3VH6wsqbw42nHisSARy3WoNupXHQrDU9+wGesecIoZdQ==
+	t=1797679676;
+	b=P+hosH5Y3DfhOCOgWux5UN7Cs2e+FVY0QRu1GWaojP0l28bTCKbDUoTTBwUZHay4tSgm
+	 TZg4sAxqAhybfZJvoKdld6OvjGrpOA1RkIhRgCAu3lcQqSalddSJ+/pfWoG3WWmBfjW6h
+	 Ns4tffl2jJz/mqDlv8XpKWkbLNPvHzXvaLUaw8YPkla5mM7aP/qVk7v8MgBbxu9yu86/T
+	 YSZMtqoY5addkBSnufwo+ZBQIv+996Np68hy1M7u7j2OJfHfttvtVJq1CBWO+X26w1pzX
+	 fzlR3bN54mMiiBzQ81BF00oCcDjMWy0B5QBzVgwIP2CLYng6grMNwoOndbfYXcudNqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797674488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VeSC+egPZjziEF2ghTptLCQE3zhA4v2qP2kg0/YgBUU=;
-	b=RYmHVH2SXy7oRvAqKVGoHJBsuMBG4fSZyVRyhjZse8fflcw8G3oN0O916U1T4qz3pIDp
-	 Okik23OTQVcY0ynDeVXUzbsv4e80Cy3e5tKalzKTNCg//cSAW3Pm0J0qsNotoSBo8mIWt
-	 4xx8kN+PLxN2kY7fGnKtnmclj21iaknJLKa3+3arpjswTi5jurm7l9jc3ac1D0ZTgEzKK
-	 QHYvi8hJ0djaSJyTlFhv/cFw8oUAfFTBajd4cwD9Sb7Wwlh0MLemYpQU9gpm4zTEvSrW7
-	 TjYoGGVNW1YidqMqdZB08GwSEyYPVn8anCtdl7Qnw45EGjtvtB8xkhvjgTWZ+FwthAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679676;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=o4gR+TiJ4FPuIWzOFXkXtVdZzVTCgqag2LbchnkWNZk=;
+	b=g8Bhw2xBd9Qrs8F4iqAiE8wrrb/XTyZNjvi9V9BZUiE9N1XVz5GY29uubV2DqOcZ3/zu
+	 ZqBRD2PTNPj7xdj4cFrPzvLY6YMSEeDLW17S018Q3DjTeFp1iZubnOtfWt8Iu+j00U7zo
+	 7VPlys5EhDRNxGH9lMaaUt4n9x9DkhENSiNwHVIHBYJkKnMw/y5CvYmfPnpLZdjp/qPbU
+	 UwRekdHRJ3QewcFF8VGjnRMy3SUjMEF0CoN5WhMgk3o+qfOjo72GIMEFuCyEIm3NcCN9i
+	 V6AvRpusTH1J3rwdmxNLGOJpIfOJI44Mf+UVbSP2vSyTNLIXxGgJuppe9yzXAiG0keA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9gLBOCf;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=IiEEf88Z;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C98606A32F
-	for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 10:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C98606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BE0606A32F;
+	Sat, 19 Dec 2026 11:27:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30BE0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9gLBOCf
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so1238650a12.3
-        for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 02:01:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797674487; x=1798279287; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VeSC+egPZjziEF2ghTptLCQE3zhA4v2qP2kg0/YgBUU=;
-        b=h9gLBOCfujLw6GKVKuE76MMgoIbGX4X/6mwCSEKfMNOuSSxauS0sPOPmp2NEeZnwaT
-         thGCsa78pBswKP3IHVmU2SsBTvpWqKbQnQRmFdYTtLLy+wKE4w1D/PRlP+LYuFUJLrMC
-         /EJJsVYmwvtYnHhLeJSDb93XsSI9yfLpSvGUFAf7DoLTerj0L4VEkr6sAXFBR97L5pzP
-         nDASw4T87/wU+zubXwtYoe9Vx2oXw+1xofcSFPoSY9TcD3/DVR35tt3XA5CfmMHuru/O
-         g3tmNx6iZ7bCxdst3pFr6NV4ATNCoza7V8bhUGnAch63qXjRpc5YJmPvKWFHUKndpX5Y
-         Upcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797674487; x=1798279287;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VeSC+egPZjziEF2ghTptLCQE3zhA4v2qP2kg0/YgBUU=;
-        b=jhIWs+R5TAZBMUGErEjTzemLul2nao3OaHL5fl+UiHgnaSKzOQE05dCxffX5P9923R
-         jhRo3J9xJqDjMszVTnyCHThly7QIaIWVWVHHJKXh6ViNKjASOflueFSwWOXDUC5OSvc5
-         V4+KrPbU+2b4XSa1NVpX6UWM4p8o4zAOtmcCC7Akq4tox9js2vrIabUSk2v2tMWZm3mE
-         Wjxqg/Va8wW3Amq2dQ2B7u8PtLGSI7YFKFmYLapW8WkoT5gla2SnIJYzSruUAz/n1WRW
-         i0BdMDsn5eSNZKS2L8xCNz39drlv6njDEktyWQZ88GX/A836+HOcCZ3rPWoM6vnp5OfC
-         oMwQ==
-X-Forwarded-Encrypted: i=1; AL+hErHHvdVu7EnelcaD1Br2kLQItX7XGsZhZDGEXewlvjXGiVs83muN2YBNX7xbF6L/2R9RGmkypLReEOg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEARo4NYb25DUZFe1fVGb/Gn3Pu8nHM3FIL66DeNAbJ36vgMIz9
-	SFxCsuZwcJZokWRH66UA0VxJhkc4OwApkaFnpm4ngo7X4keUt76wbLb8
-X-Gm-Gg: AZFdTZeK+SWi58Fyk9i9hZfThEYiau2QsUTEH718PBnnWsYWG8amPK2blc7aBysK2Yb
-	N0xJGXBgrBvdew2/Jky1a2CkkLd4+DrQoYVuyI7kWGYvj86DAKlgVsxQPuXSlV8hkBQ481uwCHP
-	1lgF761NvsGJnz8cqSDyWFijP5qDh2g25wkvK3Pm4PQT/fNMaUStDI+a4rvXbtrP72Ltz8Hf3hV
-	9hXY9OdfFGDj9lhCNWMX8sLociS2YFIZKw0ria5eIkcQ8G0yv29xfrBJIyMjKzqdgcIQEg+De1r
-	c0VZGf6tvK6/fI7ncgFlRjCxLME0snY5S+8DXIKi+N7NvFjwfAA9BDZuWZMN3W5xYgrvie6UdhP
-	evRwkvO9vSqo8Cf/afS2H7Nlr/AqgT4uUid5xSQdd67Q69VJpIbS0JVQaQ1rTnYaLTSqgK/86Zm
-	+8owxPEqsm19kJXprn1jYmrQyCU52AnAZpd3+ZLUrPxZqzr4ZenH88SxpvqVJXIG295T7G7pFgt
-	hnmugRwwlIVLFAeAq92pHUmf3ky3XdMPsjHZEeP3j3aa3gXY+w97vjBll6xwmOXwGl+SiTmT6Bt
-	VELZ7dJJEXfrV4pR+2J5rfMbipZ3phV62cXwmXRNuGw7HoXM4R6iKOY/eDr4jVEDLh+JpS1QCDI
-	BTEgaYa0Jp2jO7Y6eWxHOCLHIYB1FxxonEJswNBER4q0MOIyX1vDoWLSjb6CUc2Cd084+aF4ocw
-	==
-X-Received: by 2002:a05:6a20:c904:b0:41a:e1d6:7f0f with SMTP id adf61e73a8af0-42cb7d85ba7mr1222693637.87.1797674486634;
-        Sat, 19 Dec 2026 02:01:26 -0800 (PST)
-Received: from LAPTOP-OTIGOKOF ([210.79.151.26])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1456f6sm1146714a12.15.2026.12.19.02.01.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 02:01:26 -0800 (PST)
-From: Carson White <carsonwhite060@gmail.com>
-To: netdev@vger.kernel.org
-Cc: andrew@lunn.ch,
-	kuba@kernel.org,
-	willemb@google.com,
-	kory.maincent@bootlin.com,
-	corbet@lwn.net,
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=IiEEf88Z
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=o4gR+TiJ4FPuIWzOFXkXtVdZzVTCgqag2LbchnkWNZk=; b=IiEEf88Zo7mqsapMHKx/wl66w5
+	b4FD/hInrq88W6EQuG1BUt+bCm84R5MsbjYOaGxzc9HAciu8ZnHQuLYS9W40r+ZqfXVsih+d+etmY
+	O6QHcotj1Jm52M/iGoVwrQAU1rl/nLo73SU8wJBgMEZwUdnHmTm7JTT+tkR6q8MLnlmRnRX+V0PKC
+	FZh0ec8uezfRBeFGVOca+yVR3bLlElj+bpb9eTApapksa+ds4n3Vvfcyiq9wBJ6aQjRucOOX5kbPv
+	fNzJ0jsJhugC96/k9qP5heP+QDwYOlGz37XjqjQd2NIwotjmjIbeEgYPwK6KU+AiBUK8N+NJGgLMb
+	sfxWHQsA==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xesbM-001FHE-29;
+	Sat, 19 Dec 2026 11:27:49 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Even Xu <even.xu@intel.com>,
+	Xinpeng Sun <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-doc@vger.kernel.org
-Subject: [PATCH net v2] docs: networking: ethtool: Fix the C33 PSE substate list
-Date: Sat, 19 Dec 2026 19:01:14 +0900
-Message-ID: <20261219100114.532-1-carsonwhite060@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+Subject: [PATCH v13 0/6] HID: intel-thc-hid: intel-ipts: support THC IPTS ports
+Date: Sat, 19 Dec 2026 19:27:35 +0800
+Message-ID: <20261219112741.11-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,61 +71,78 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-The kernel-doc directive for ETHTOOL_A_C33_PSE_EXT_SUBSTATE names
-two substate enums that do not exist, class_num_events and
-pd_dll_power_type. It omits mr_mps_valid, so the generated page
-does not document the underload and open connection values.
+Some touch devices on the Tiger Lake, Lakefield, Alder Lake and Raptor
+Lake platforms use IPTS mode: plain SPI with a private framing instead of
+the HIDSPI framing intel-thc-hid uses today. This adds a backend for them
+next to intel-quickspi and intel-quicki2c, on top of the same core.
 
-List the eight substate enums in header order and remove the repeated
-introduction. Leave the PD_DLL_POWER_TYPE state unchanged.
+ 1/6: add the two core APIs IPTS mode needs
+ 2/6: add the IPTS driver framework and bring the port up
+ 3/6: receive reports
+ 4/6: add the HID device
+ 5/6: handle system sleep
+ 6/6: document the IPTS mode
 
-A comparison with the UAPI enums indexed by Coevon, assisted by Codex,
-revealed the mismatch. Running kernel-doc -Werror on the UAPI header
-with -function for each identifier in the directive produced seven
-substate enums before the change and all eight afterwards. No kernel
-selftests were run for this documentation-only change.
+The hardware facts this driver relies on - port IDs, the configuration
+block layout, frame codes and header sizes - were confirmed on a Surface
+Pro 8 with a 045e:0c37 controller.
 
-Fixes: e46296002113 ("net: ethtool: pse-pd: Expand C33 PSE status with class, power and extended state")
-Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
-Signed-off-by: Carson White <carsonwhite060@gmail.com>
 ---
-v2:
-  - Regenerate the patch against the latest net tree to preserve the
-    diff headers and tabs damaged by line wrapping and whitespace
-    conversion in v1. No change to the intended RST edit.
-  - Restore the single-line Fixes tag and add Kory's Reviewed-by.
-v1: https://lore.kernel.org/netdev/CAMrKeeFe7BYfWAecjC+adkWZtB=S=N0Mvc1b_n7gerVH2Uk6zw@mail.gmail.com/
 
-Codex assisted with the comparison, edit and commit message. AI tools
-also helped check the v1 mail, regenerate v2 and test application.
+Changes in v13:
 
- Documentation/networking/ethtool-netlink.rst | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ - Rebased onto for-7.5/intel-thc and the DMA reset patch.
+ - Addressed Even's v12 review: feature flags are now a feature_state
+   enum, recovery flags are a recover_state bitmask using atomic bit
+   operations, unnecessary comments were removed, and the IPTS
+   documentation was updated for bring-up order, platform wording,
+   overview, observed behavior, userspace flow and the input header
+   address.
+ - 1/6 and 2/6 carry Even Xu's Reviewed-by.
 
-diff --git a/Documentation/networking/ethtool-netlink.rst b/Documentation/networking/ethtool-netlink.rst
-index eba226c79..81e746a84 100644
---- a/Documentation/networking/ethtool-netlink.rst
-+++ b/Documentation/networking/ethtool-netlink.rst
-@@ -1875,17 +1875,16 @@ the extended error state of the C33 PSE. Possible values are:
-     :identifiers: ethtool_c33_pse_ext_state
- 
- When set, the optional ``ETHTOOL_A_C33_PSE_EXT_SUBSTATE`` attribute identifies
--the extended error state of the C33 PSE. Possible values are:
-+the extended error substate of the C33 PSE.
- Possible values are:
- 
- .. kernel-doc:: include/uapi/linux/ethtool.h
--    :identifiers: ethtool_c33_pse_ext_substate_class_num_events
-+    :identifiers: ethtool_c33_pse_ext_substate_mr_mps_valid
- 		  ethtool_c33_pse_ext_substate_error_condition
- 		  ethtool_c33_pse_ext_substate_mr_pse_enable
- 		  ethtool_c33_pse_ext_substate_option_detect_ted
- 		  ethtool_c33_pse_ext_substate_option_vport_lim
- 		  ethtool_c33_pse_ext_substate_ovld_detected
--		  ethtool_c33_pse_ext_substate_pd_dll_power_type
- 		  ethtool_c33_pse_ext_substate_power_not_available
- 		  ethtool_c33_pse_ext_substate_short_detected
- 
+v12: https://lore.kernel.org/linux-input/cover.1796968819.git.emfox@debian.org/
 
-base-commit: 48a871a505d87c116a7b9d88d74b9b0cf4e9280a
+
+Emfox Zhou (6):
+  HID: intel-thc-hid: intel-thc: Add two APIs for IPTS mode
+  HID: intel-thc-hid: intel-ipts: Add the IPTS driver framework
+  HID: intel-thc-hid: intel-ipts: Receive reports
+  HID: intel-thc-hid: intel-ipts: Add the HID device
+  HID: intel-thc-hid: intel-ipts: Handle system sleep
+  HID: intel-thc-hid: intel-ipts: Document the IPTS mode
+
+ Documentation/hid/intel-thc-hid.rst           | 171 +++++-
+ drivers/hid/intel-thc-hid/Kconfig             |  13 +
+ drivers/hid/intel-thc-hid/Makefile            |   5 +
+ .../hid/intel-thc-hid/intel-ipts/ipts-hid.c   | 266 ++++++++
+ .../hid/intel-thc-hid/intel-ipts/ipts-hid.h   |  10 +
+ .../intel-thc-hid/intel-ipts/ipts-protocol.c  | 428 +++++++++++++
+ .../intel-thc-hid/intel-ipts/ipts-protocol.h  | 122 ++++
+ drivers/hid/intel-thc-hid/intel-ipts/ipts.h   | 113 ++++
+ .../hid/intel-thc-hid/intel-ipts/pci-ipts.c   | 580 ++++++++++++++++++
+ .../intel-thc-hid/intel-thc/intel-thc-dev.c   |  55 ++
+ .../intel-thc-hid/intel-thc/intel-thc-dev.h   |   2 +
+ 11 files changed, 1758 insertions(+), 7 deletions(-)
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.h
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts.h
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
+
+
+
+This applies on top of the base below with one prerequisite series:
+
+  [PATCH v10 0/2] HID: intel-thc-hid: PRD tables after DMA reset
+  https://lore.kernel.org/linux-input/20261219032508.11-1-emfox@debian.org/
+
+The series keeps a PRD table from overrunning after a reset. The six
+patches here apply on top of it, not to the base alone: 1/6 extends the
+core file that series rewrites.
+
+base-commit: 80474561637d3ad6b9862dfadc9156614b18298c
+prerequisite-patch-id: 55cfd8e375f4f7ce9a15bd704f7d7d3de615e879
+prerequisite-patch-id: 78f2d27949251091ac698497668c6a5c1a46e74c
