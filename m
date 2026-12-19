@@ -1,125 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797669484;
-	b=lwiOmE4TSgP3n/KTB//RIvNXVR1vMOpesLQNotIgMtvyJQtBSdv3UPtfEElfT9AWxavy
-	 9K6YzC+Xuw/2y7VjCDOCEIYrXVN22cn5DOGHvl+oXYA1pq09cnvHToigreyTSpIkz1lnc
-	 QFaNSSpUUaJtSFAupC9aG4GbLeUBcj9SAT7QSnp95Xj+p1FYdpqx/1s86D/VdBtZmqugJ
-	 18FHU/L2/oGJCadrFlw12VJ69z+oDYViGyPEnRooL2HE43jA9TBhhGeKE/iFKayenn1js
-	 k1kxyi3OZmr/3w3sO/yug0u8/jNgda/mo3vLlVesPddzKDPHiLsTAX3dtMJFveIB3aA==
+	t=1797674488;
+	b=1B7+0rejAFSWmuS27ysJe0ea0/mvDvcVbPbOHC+lI+FU8gLf0IdToHRUntRNzvXg73qE
+	 DGiKqvKwp53klyY1K0rSoELd524kuvJQAN26kbIhyc4Bs6YhsAcPOXcAVnRI2I7WMDZ0T
+	 WNzTidEJ6e4gWknpgtrWyGlF40VgatiueHbghfw9jfsWn3fGi30XMv5mOKYQchR+SY7e+
+	 BpOCIPm6jdC1bjAa1DZ51o/dJY1IEKEgM/EOpxyK4EsiwOIaPW9zp5JCZEJDKIoxY5sQH
+	 UpkvafQ4JtWcoVhw8gop0Ca3VH6wsqbw42nHisSARy3WoNupXHQrDU9+wGesecIoZdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797669484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797674488;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6Sm9Qh4t8oYvm32bM9bvMSMGmcbzb4c5TeSZcs1RXak=;
-	b=h/Ts1FrXVhqCrfOG1J87050KBQYSn3OqzJp+Ex0KbREQLHaWPIYTKK6lT/q/0NyHnfpc
-	 x7PM96sG+S4UFK8D9itgbfBOXM+/QnEteLlgAMeGMaHmdSMl6CoohRcbwhlhWPUmrtA1H
-	 4pcp/fhLDSmIRkhRXWE9wI9iTspKqh2nE+5J8hgrlmlpm7i6bRiXjDc0gfmqy+NSU+5xE
-	 XZxMfHK6f0Wl6LUjWwt2fqtFqtm65Ziie9ilDk7niN9vUbnjzsY4Xe1+/NiR1P/vJoae2
-	 7WOUPVxBUD/E5hXKW5uIApr6JK7sTOOoQBxPiBNTyi8Ha0S2jgkycUE/r1O4fT3YIxg==
+	bh=VeSC+egPZjziEF2ghTptLCQE3zhA4v2qP2kg0/YgBUU=;
+	b=RYmHVH2SXy7oRvAqKVGoHJBsuMBG4fSZyVRyhjZse8fflcw8G3oN0O916U1T4qz3pIDp
+	 Okik23OTQVcY0ynDeVXUzbsv4e80Cy3e5tKalzKTNCg//cSAW3Pm0J0qsNotoSBo8mIWt
+	 4xx8kN+PLxN2kY7fGnKtnmclj21iaknJLKa3+3arpjswTi5jurm7l9jc3ac1D0ZTgEzKK
+	 QHYvi8hJ0djaSJyTlFhv/cFw8oUAfFTBajd4cwD9Sb7Wwlh0MLemYpQU9gpm4zTEvSrW7
+	 TjYoGGVNW1YidqMqdZB08GwSEyYPVn8anCtdl7Qnw45EGjtvtB8xkhvjgTWZ+FwthAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mt/qHdxs";
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9gLBOCf;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB3D606A332
-	for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 08:38:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB3D606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C98606A32F
+	for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 10:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C98606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mt/qHdxs
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so20324475e9.0
-        for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 00:38:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9gLBOCf
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so1238650a12.3
+        for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 02:01:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797669483; x=1798274283; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6Sm9Qh4t8oYvm32bM9bvMSMGmcbzb4c5TeSZcs1RXak=;
-        b=Mt/qHdxsEGmuDTtfZjbKw3C2rJIGhWagMJoOGcRb3JvbIJ09DEzFBTwNyP7xcHQD4H
-         xYDya6mDauN5x7Ye6EaRxObouAWrlrczjEV5tJjrb2NSoHuY0nOoKJ9nSnIbckjyCB7M
-         hKa5HEMZMEIZfnJ5CNJ+8wNUL7vqWm0tdSkY8yNEMvSBwfJqh0frygtJf0cRpl8rotlq
-         /iRGGt6FLmy3jWDAwfxKK1TbeFNAPS9UAKGNSNmdcukATN4F2lJMB3pXrzNop9Tr84I1
-         89sutGvQ+aeFtfCsuUsAc+mXC8Vtf2cK1YydoGZ9kirRSsREFm6K6gND/CK2GPuPCKhW
-         apqw==
+        d=gmail.com; s=20260707; t=1797674487; x=1798279287; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VeSC+egPZjziEF2ghTptLCQE3zhA4v2qP2kg0/YgBUU=;
+        b=h9gLBOCfujLw6GKVKuE76MMgoIbGX4X/6mwCSEKfMNOuSSxauS0sPOPmp2NEeZnwaT
+         thGCsa78pBswKP3IHVmU2SsBTvpWqKbQnQRmFdYTtLLy+wKE4w1D/PRlP+LYuFUJLrMC
+         /EJJsVYmwvtYnHhLeJSDb93XsSI9yfLpSvGUFAf7DoLTerj0L4VEkr6sAXFBR97L5pzP
+         nDASw4T87/wU+zubXwtYoe9Vx2oXw+1xofcSFPoSY9TcD3/DVR35tt3XA5CfmMHuru/O
+         g3tmNx6iZ7bCxdst3pFr6NV4ATNCoza7V8bhUGnAch63qXjRpc5YJmPvKWFHUKndpX5Y
+         Upcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797669483; x=1798274283;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6Sm9Qh4t8oYvm32bM9bvMSMGmcbzb4c5TeSZcs1RXak=;
-        b=JABx3LifL1V3M5epA5Tl8y1UU1A8OcJXlKgHzBlHuAelMQBWpHzLHqB3ae7wiLhrWc
-         FgPkrGAe6ACi5YWlGdZjDm+lRljppX60IJi/EakO1KNt9CiydrF6Xd9uAdlgK/NQuMRS
-         om+ol/0tZhAYlDX5ZRyB+5A4y7onXsYUBstGJ/xCCNxb+TbwltZXfiAIWxcIgNZR+tnw
-         GfKtX9bBZoBypcBtDuknHNohHaEL3uPF+/kZlB62s/C0Jlr1tVl33X2GeHtaua6Vu8jc
-         vhuXA5M8IW41mHbztTcgWxDZnpVLoK+ltbVyXo67p2iQMiIBx8i9boCUdN0eBlxYyzd+
-         3HhQ==
-X-Forwarded-Encrypted: i=1; AL+hErE524chTfJsRyTj2mrg5TUmkCr81V5h3iXpOVhVH8hEWVSYX2xKizQFheTnO0xd8ikErfVfbjITKkQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEo51YuvhGqYIc6xZn1EAkT6dy4MC8uZCISZLiGB/9qhZtaqjFd
-	mECEJOvUrFZAYwQxvm4sXO5ceC2QQWdboBXQzBm0EZSHp6knVcVkefPY
-X-Gm-Gg: AZFdTZf6rpGZa3O3iJeUSMjMFUrsiFKV+WXswhUuxMMOeiJUvpWlkiULQWildZaxciT
-	esXgbxMmRtsrB/P4trHF+26Nq8Mt1gQMiMc7iftBACETV0f/pXnQllDJdh/LXVXF4Ls1tIL/YRD
-	Rp7mqiRkLbWoLNQCKBPWH0G1zTWs3YIXToTlYEL+ZQaGIz3tLxuPW0VMeKf2mP72TB1dY8tPxoK
-	izyrCC34092N+no0UySp8CCIY6813q7ONXDFyCd+KtKpdpkUfXwroWkbo4b8mUybLPrGy4VL6tI
-	O5qtcgyFnKoosYOFjfsKZrWljVSyZXiJCn5OI3mtWbIkvXpQcpykJCK4lJdGq0XkUJzL31cqGU1
-	cG2n6WMo/ncCQsyL4c+WiJErTTtBWTJ9rtGBiZ4NGf2N0h92xt0DsLxhc907xqHGq04GQ9XQf/A
-	XezO4iyUcIpiJofcvjwA6noIPQdnx4gO/GFrg1SUfmtKraoGcALracdUdT/TnHP9/aingISKlwG
-	fHmBLe0QOxjuxt6KQ1U1j0PtKlGMNp00A2KlqvtbMCSSzMtngwWxsvQOVO5AscQcb4f3uexG6fD
-	FJM72duA0sgisg2HBETG+/PjRVCQ2kJUNt5JKfVZIVX2wgRN4GBV
-X-Received: by 2002:a05:600c:4e53:b0:4bd:94ff:c1e3 with SMTP id 5b1f17b1804b1-4bdb28dae42mr13051605e9.32.1797669482661;
-        Sat, 19 Dec 2026 00:38:02 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm94826405e9.2.2026.12.19.00.37.54
+        d=1e100.net; s=20260707; t=1797674487; x=1798279287;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VeSC+egPZjziEF2ghTptLCQE3zhA4v2qP2kg0/YgBUU=;
+        b=jhIWs+R5TAZBMUGErEjTzemLul2nao3OaHL5fl+UiHgnaSKzOQE05dCxffX5P9923R
+         jhRo3J9xJqDjMszVTnyCHThly7QIaIWVWVHHJKXh6ViNKjASOflueFSwWOXDUC5OSvc5
+         V4+KrPbU+2b4XSa1NVpX6UWM4p8o4zAOtmcCC7Akq4tox9js2vrIabUSk2v2tMWZm3mE
+         Wjxqg/Va8wW3Amq2dQ2B7u8PtLGSI7YFKFmYLapW8WkoT5gla2SnIJYzSruUAz/n1WRW
+         i0BdMDsn5eSNZKS2L8xCNz39drlv6njDEktyWQZ88GX/A836+HOcCZ3rPWoM6vnp5OfC
+         oMwQ==
+X-Forwarded-Encrypted: i=1; AL+hErHHvdVu7EnelcaD1Br2kLQItX7XGsZhZDGEXewlvjXGiVs83muN2YBNX7xbF6L/2R9RGmkypLReEOg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEARo4NYb25DUZFe1fVGb/Gn3Pu8nHM3FIL66DeNAbJ36vgMIz9
+	SFxCsuZwcJZokWRH66UA0VxJhkc4OwApkaFnpm4ngo7X4keUt76wbLb8
+X-Gm-Gg: AZFdTZeK+SWi58Fyk9i9hZfThEYiau2QsUTEH718PBnnWsYWG8amPK2blc7aBysK2Yb
+	N0xJGXBgrBvdew2/Jky1a2CkkLd4+DrQoYVuyI7kWGYvj86DAKlgVsxQPuXSlV8hkBQ481uwCHP
+	1lgF761NvsGJnz8cqSDyWFijP5qDh2g25wkvK3Pm4PQT/fNMaUStDI+a4rvXbtrP72Ltz8Hf3hV
+	9hXY9OdfFGDj9lhCNWMX8sLociS2YFIZKw0ria5eIkcQ8G0yv29xfrBJIyMjKzqdgcIQEg+De1r
+	c0VZGf6tvK6/fI7ncgFlRjCxLME0snY5S+8DXIKi+N7NvFjwfAA9BDZuWZMN3W5xYgrvie6UdhP
+	evRwkvO9vSqo8Cf/afS2H7Nlr/AqgT4uUid5xSQdd67Q69VJpIbS0JVQaQ1rTnYaLTSqgK/86Zm
+	+8owxPEqsm19kJXprn1jYmrQyCU52AnAZpd3+ZLUrPxZqzr4ZenH88SxpvqVJXIG295T7G7pFgt
+	hnmugRwwlIVLFAeAq92pHUmf3ky3XdMPsjHZEeP3j3aa3gXY+w97vjBll6xwmOXwGl+SiTmT6Bt
+	VELZ7dJJEXfrV4pR+2J5rfMbipZ3phV62cXwmXRNuGw7HoXM4R6iKOY/eDr4jVEDLh+JpS1QCDI
+	BTEgaYa0Jp2jO7Y6eWxHOCLHIYB1FxxonEJswNBER4q0MOIyX1vDoWLSjb6CUc2Cd084+aF4ocw
+	==
+X-Received: by 2002:a05:6a20:c904:b0:41a:e1d6:7f0f with SMTP id adf61e73a8af0-42cb7d85ba7mr1222693637.87.1797674486634;
+        Sat, 19 Dec 2026 02:01:26 -0800 (PST)
+Received: from LAPTOP-OTIGOKOF ([210.79.151.26])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1456f6sm1146714a12.15.2026.12.19.02.01.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 00:38:01 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Mark Yacoub <markyacoub@google.com>
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
-	Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	jose.exposito89@gmail.com,
-	Jonathan Corbet <corbet@lwn.net>,
-	Harry Wentland <harry.wentland@amd.com>,
-	Lucas De Marchi <demarchi@kernel.org>,
-	Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	sebastian.wick@redhat.com,
-	victoria@system76.com,
-	thomas.petazzoni@bootlin.com,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Simona Vetter <simona.vetter@ffwll.ch>,
-	llvm@lists.linux.dev,
-	=?utf-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito@redhat.com>
-Subject: Re: [PATCH v8 00/42] VKMS: Fix ConfigFS and introduce multiple configFS attributes
-Date: Sat, 19 Dec 2026 09:37:51 +0100
-Message-ID: <ayY-W-aasU11IsyI@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAC0gqY5AUXtXh1SJDoc=E9roeHQbY67o6hFUTotVG=6=rQoBQw@mail.gmail.com>
-References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com> <CAC0gqY5bBbv3drBRraNSBwOpbm7QT2XR-mOz_O8hOaeFqu7JnQ@mail.gmail.com> <ayYItNsuTvvbVrTa@Oarora> <CAC0gqY5AUXtXh1SJDoc=E9roeHQbY67o6hFUTotVG=6=rQoBQw@mail.gmail.com>
+        Sat, 19 Dec 2026 02:01:26 -0800 (PST)
+From: Carson White <carsonwhite060@gmail.com>
+To: netdev@vger.kernel.org
+Cc: andrew@lunn.ch,
+	kuba@kernel.org,
+	willemb@google.com,
+	kory.maincent@bootlin.com,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org
+Subject: [PATCH net v2] docs: networking: ethtool: Fix the C33 PSE substate list
+Date: Sat, 19 Dec 2026 19:01:14 +0900
+Message-ID: <20261219100114.532-1-carsonwhite060@gmail.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -129,56 +100,62 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-Hi Mark, Louis,
+The kernel-doc directive for ETHTOOL_A_C33_PSE_EXT_SUBSTATE names
+two substate enums that do not exist, class_num_events and
+pd_dll_power_type. It omits mr_mps_valid, so the generated page
+does not document the underload and open connection values.
 
-On Fri, Dec 18, 2026 at 11:24:42PM -0800, Mark Yacoub wrote:
-> Hi Oarora, Louis,
-> 
-> On Sat, Dec 19, 2026 at 05:47:21 +0100 Oarora Etimis
-> <oaroraetimis@gmail.com> wrote:
-> > I'd like us to start by laying the foundation for VKMS: separate the
-> > ConfigFS lifetime from the drm_device lifetime. The device owns its
-> > runtime state, ConfigFS only builds the configuration, and ownership is
-> > handed over once at the enable boundary.
-> 
-> That is a fair point on avoiding two mutable copies of the same fields.
-> Having the drm_device be the single owner of runtime state once enabled is
-> cleaner.
-> 
-> Two questions on how you picture that working with VKMS's runtime paths:
-> 
-> 1. Runtime ConfigFS updates: `connectors/<c>/status` is already upstream
->    ConfigFS ABI while the device is enabled, and live EDID swaps plus
->    dynamic connector hot-add/remove are core use cases for us. If
->    ownership moves to drm_device at enable, would ConfigFS forward those
->    stores directly into the running drm_device (guarded by
->    drm_dev_enter()/drm_dev_exit()) without keeping a duplicate runtime
->    copy, or did you have a different interface in mind?
-> 2. Teardown with an open fd: even with one-time handoff at enable,
->    `echo 0 > enabled` or `rmdir` still has to tear down a live device
->    while userspace may hold `/dev/dri/cardN` open. Holding a standard
->    drm_dev_get() reference from ConfigFS and calling drm_dev_unplug() +
->    drm_dev_put() on disable/rmdir handles that overlap cleanly without
->    any custom kref or RCU.
-> 
-> Does forwarding runtime attrs into a drm_dev_get()-referenced device
-> (instead of keeping two copies) match what you had in mind?
-> 
+List the eight substate enums in header order and remove the repeated
+introduction. Leave the PD_DLL_POWER_TYPE state unchanged.
 
-I agree with this!
+A comparison with the UAPI enums indexed by Coevon, assisted by Codex,
+revealed the mismatch. Running kernel-doc -Werror on the UAPI header
+with -function for each identifier in the directive produced seven
+substate enums before the change and all eight afterwards. No kernel
+selftests were run for this documentation-only change.
 
-ConfigFS becomes the command interface and the drm_device owns the single copy of runtime state. Runtime stores forward into device-owned state guarded by drm_dev_enter() / drm_dev_exit(). Teardown uses the standard ConfigFS-held drm_dev_get() reference with drm_dev_unplug() + drm_dev_put() on disable/rmdir, so open fds keep the device alive without a custom kref or RCU.
+Fixes: e46296002113 ("net: ethtool: pse-pd: Expand C33 PSE status with class, power and extended state")
+Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
+Signed-off-by: Carson White <carsonwhite060@gmail.com>
+---
+v2:
+  - Regenerate the patch against the latest net tree to preserve the
+    diff headers and tabs damaged by line wrapping and whitespace
+    conversion in v1. No change to the intended RST edit.
+  - Restore the single-line Fixes tag and add Kory's Reviewed-by.
+v1: https://lore.kernel.org/netdev/CAMrKeeFe7BYfWAecjC+adkWZtB=S=N0Mvc1b_n7gerVH2Uk6zw@mail.gmail.com/
 
-One refinement: the attribute classes are different and cannot share one handler. Construction-time attributes (plane topology, encoder topology, static connector configuration) determine how the device is created and return -EBUSY while enabled, the same pattern the XE configfs attributes use once the driver is bound. Runtime attributes (connector status, EDID, dynamic connector state) describe the device's current state and remain writable while enabled.
+Codex assisted with the comparison, edit and commit message. AI tools
+also helped check the v1 mail, regenerate v2 and test application.
 
-How each runtime attribute is locked, when hotplug is sent, and how the existing faux_device/devres teardown maps onto the final drm_dev_put() are open implementation questions for the series; Louis knows the current code best.
+ Documentation/networking/ethtool-netlink.rst | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-> Thanks,
-> Mark
+diff --git a/Documentation/networking/ethtool-netlink.rst b/Documentation/networking/ethtool-netlink.rst
+index eba226c79..81e746a84 100644
+--- a/Documentation/networking/ethtool-netlink.rst
++++ b/Documentation/networking/ethtool-netlink.rst
+@@ -1875,17 +1875,16 @@ the extended error state of the C33 PSE. Possible values are:
+     :identifiers: ethtool_c33_pse_ext_state
+ 
+ When set, the optional ``ETHTOOL_A_C33_PSE_EXT_SUBSTATE`` attribute identifies
+-the extended error state of the C33 PSE. Possible values are:
++the extended error substate of the C33 PSE.
+ Possible values are:
+ 
+ .. kernel-doc:: include/uapi/linux/ethtool.h
+-    :identifiers: ethtool_c33_pse_ext_substate_class_num_events
++    :identifiers: ethtool_c33_pse_ext_substate_mr_mps_valid
+ 		  ethtool_c33_pse_ext_substate_error_condition
+ 		  ethtool_c33_pse_ext_substate_mr_pse_enable
+ 		  ethtool_c33_pse_ext_substate_option_detect_ted
+ 		  ethtool_c33_pse_ext_substate_option_vport_lim
+ 		  ethtool_c33_pse_ext_substate_ovld_detected
+-		  ethtool_c33_pse_ext_substate_pd_dll_power_type
+ 		  ethtool_c33_pse_ext_substate_power_not_available
+ 		  ethtool_c33_pse_ext_substate_short_detected
+ 
 
-Thanks,
-Oarora
+base-commit: 48a871a505d87c116a7b9d88d74b9b0cf4e9280a
