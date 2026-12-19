@@ -1,55 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797666298;
-	b=LtTtPQ3SxZ8hiBnHIUw3GkK6NezK5oyH5vLOO17Kvhrwh2oce7JcUl/4ucjC+iNRqq4K
-	 5Tt16T0bFhUFZHSQeqLlMXsfRLKaFWO8HF0uvYjs0WEGGe/8imGVfZ7YjaPZBnTHpB/el
-	 jmYhzm5VBGiGGklug3atEs7/bYLwR/00YrNqg2aSJFg1rezVUf7w9y9w4lMwzNTHyddGk
-	 aQ5r0YncFYE1e5/u+1jeudZLwliRfZ71n7amm7eHNVWIC0wBNSWD9xOumnsx8rU7aiYrG
-	 1xzyxKRC/5DnYXu0GpWYyCGFrPsAvoYZauBtHfttZ8SKPGYQGy+L6zdYHtfCiPvSkow==
+	t=1797669484;
+	b=lwiOmE4TSgP3n/KTB//RIvNXVR1vMOpesLQNotIgMtvyJQtBSdv3UPtfEElfT9AWxavy
+	 9K6YzC+Xuw/2y7VjCDOCEIYrXVN22cn5DOGHvl+oXYA1pq09cnvHToigreyTSpIkz1lnc
+	 QFaNSSpUUaJtSFAupC9aG4GbLeUBcj9SAT7QSnp95Xj+p1FYdpqx/1s86D/VdBtZmqugJ
+	 18FHU/L2/oGJCadrFlw12VJ69z+oDYViGyPEnRooL2HE43jA9TBhhGeKE/iFKayenn1js
+	 k1kxyi3OZmr/3w3sO/yug0u8/jNgda/mo3vLlVesPddzKDPHiLsTAX3dtMJFveIB3aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797666298;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KPwYr0fmd7ohwRaLar2CAUeKlZiV15Y3SAuSXknB4Do=;
-	b=z1Q96/cXgmtXVCAjyKuPnU6ZeuZBnkI2F2PM6aIZg2qNDa5ZwKYx2heByDjRcAEYnI0I
-	 VUx4EmEx5WqRLFxJu4Ji7tExOuJroZdHLbWJs4kjfR6KFF1hqrMZ77NiTdO2C54WMMuTK
-	 xerGr+8mA6pSPb8r/KlTAjlYcW4nO8/gYel2yrdJB8ecSuo/515AJnRUzk6qE0BL/S/wB
-	 LyZytGP1zmYwbuFh1GReBdtAhXXkorgQ4YdjBxwDYchraaZoqk6oFnamc6bcHDisnYUUj
-	 EFvTP8iiTf8rJWXPS0eCdA5UwOqLEhd4fQA2zmEFQ9mJ54L69g2VbLsbSI1Q5lhFSZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797669484;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=6Sm9Qh4t8oYvm32bM9bvMSMGmcbzb4c5TeSZcs1RXak=;
+	b=h/Ts1FrXVhqCrfOG1J87050KBQYSn3OqzJp+Ex0KbREQLHaWPIYTKK6lT/q/0NyHnfpc
+	 x7PM96sG+S4UFK8D9itgbfBOXM+/QnEteLlgAMeGMaHmdSMl6CoohRcbwhlhWPUmrtA1H
+	 4pcp/fhLDSmIRkhRXWE9wI9iTspKqh2nE+5J8hgrlmlpm7i6bRiXjDc0gfmqy+NSU+5xE
+	 XZxMfHK6f0Wl6LUjWwt2fqtFqtm65Ziie9ilDk7niN9vUbnjzsY4Xe1+/NiR1P/vJoae2
+	 7WOUPVxBUD/E5hXKW5uIApr6JK7sTOOoQBxPiBNTyi8Ha0S2jgkycUE/r1O4fT3YIxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rbZnHoeo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mt/qHdxs";
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0E8606A331;
-	Sat, 19 Dec 2026 07:44:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB3D606A332
+	for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 08:38:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB3D606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rbZnHoeo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5D61F000D9;
-	Sat, 19 Dec 2026 07:44:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797666298;
-	bh=KPwYr0fmd7ohwRaLar2CAUeKlZiV15Y3SAuSXknB4Do=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=rbZnHoeoNqRkF3DHhlQRT5wbWmi7R1aMYDia1E5FXXr01wl7wVzZKQWxbsBrkOivK
-	 pdXn4UQBMKSzVccXNG58gRxtX29CuDI82779cE8LLB9rZ5J3BzcXxWrmEbKkRN7eGG
-	 BfyMEK03/C3NxGKML91HGnnoUgb6w7tr1taGDQog=
-Date: Sat, 19 Dec 2026 08:20:55 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Willy Tarreau <w@1wt.eu>, Security Officers <security@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mt/qHdxs
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so20324475e9.0
+        for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 00:38:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797669483; x=1798274283; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6Sm9Qh4t8oYvm32bM9bvMSMGmcbzb4c5TeSZcs1RXak=;
+        b=Mt/qHdxsEGmuDTtfZjbKw3C2rJIGhWagMJoOGcRb3JvbIJ09DEzFBTwNyP7xcHQD4H
+         xYDya6mDauN5x7Ye6EaRxObouAWrlrczjEV5tJjrb2NSoHuY0nOoKJ9nSnIbckjyCB7M
+         hKa5HEMZMEIZfnJ5CNJ+8wNUL7vqWm0tdSkY8yNEMvSBwfJqh0frygtJf0cRpl8rotlq
+         /iRGGt6FLmy3jWDAwfxKK1TbeFNAPS9UAKGNSNmdcukATN4F2lJMB3pXrzNop9Tr84I1
+         89sutGvQ+aeFtfCsuUsAc+mXC8Vtf2cK1YydoGZ9kirRSsREFm6K6gND/CK2GPuPCKhW
+         apqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797669483; x=1798274283;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6Sm9Qh4t8oYvm32bM9bvMSMGmcbzb4c5TeSZcs1RXak=;
+        b=JABx3LifL1V3M5epA5Tl8y1UU1A8OcJXlKgHzBlHuAelMQBWpHzLHqB3ae7wiLhrWc
+         FgPkrGAe6ACi5YWlGdZjDm+lRljppX60IJi/EakO1KNt9CiydrF6Xd9uAdlgK/NQuMRS
+         om+ol/0tZhAYlDX5ZRyB+5A4y7onXsYUBstGJ/xCCNxb+TbwltZXfiAIWxcIgNZR+tnw
+         GfKtX9bBZoBypcBtDuknHNohHaEL3uPF+/kZlB62s/C0Jlr1tVl33X2GeHtaua6Vu8jc
+         vhuXA5M8IW41mHbztTcgWxDZnpVLoK+ltbVyXo67p2iQMiIBx8i9boCUdN0eBlxYyzd+
+         3HhQ==
+X-Forwarded-Encrypted: i=1; AL+hErE524chTfJsRyTj2mrg5TUmkCr81V5h3iXpOVhVH8hEWVSYX2xKizQFheTnO0xd8ikErfVfbjITKkQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEo51YuvhGqYIc6xZn1EAkT6dy4MC8uZCISZLiGB/9qhZtaqjFd
+	mECEJOvUrFZAYwQxvm4sXO5ceC2QQWdboBXQzBm0EZSHp6knVcVkefPY
+X-Gm-Gg: AZFdTZf6rpGZa3O3iJeUSMjMFUrsiFKV+WXswhUuxMMOeiJUvpWlkiULQWildZaxciT
+	esXgbxMmRtsrB/P4trHF+26Nq8Mt1gQMiMc7iftBACETV0f/pXnQllDJdh/LXVXF4Ls1tIL/YRD
+	Rp7mqiRkLbWoLNQCKBPWH0G1zTWs3YIXToTlYEL+ZQaGIz3tLxuPW0VMeKf2mP72TB1dY8tPxoK
+	izyrCC34092N+no0UySp8CCIY6813q7ONXDFyCd+KtKpdpkUfXwroWkbo4b8mUybLPrGy4VL6tI
+	O5qtcgyFnKoosYOFjfsKZrWljVSyZXiJCn5OI3mtWbIkvXpQcpykJCK4lJdGq0XkUJzL31cqGU1
+	cG2n6WMo/ncCQsyL4c+WiJErTTtBWTJ9rtGBiZ4NGf2N0h92xt0DsLxhc907xqHGq04GQ9XQf/A
+	XezO4iyUcIpiJofcvjwA6noIPQdnx4gO/GFrg1SUfmtKraoGcALracdUdT/TnHP9/aingISKlwG
+	fHmBLe0QOxjuxt6KQ1U1j0PtKlGMNp00A2KlqvtbMCSSzMtngwWxsvQOVO5AscQcb4f3uexG6fD
+	FJM72duA0sgisg2HBETG+/PjRVCQ2kJUNt5JKfVZIVX2wgRN4GBV
+X-Received: by 2002:a05:600c:4e53:b0:4bd:94ff:c1e3 with SMTP id 5b1f17b1804b1-4bdb28dae42mr13051605e9.32.1797669482661;
+        Sat, 19 Dec 2026 00:38:02 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm94826405e9.2.2026.12.19.00.37.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 00:38:01 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Mark Yacoub <markyacoub@google.com>
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
+	Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	jose.exposito89@gmail.com,
 	Jonathan Corbet <corbet@lwn.net>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Lucas De Marchi <demarchi@kernel.org>,
+	Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] docs: security-bugs: ask for a fix up front for
- AI-found bugs
-Message-ID: <2026121946-boondocks-snowstorm-531f@gregkh>
-References: <20261217135322.3660927-1-kees@kernel.org>
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	sebastian.wick@redhat.com,
+	victoria@system76.com,
+	thomas.petazzoni@bootlin.com,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Simona Vetter <simona.vetter@ffwll.ch>,
+	llvm@lists.linux.dev,
+	=?utf-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito@redhat.com>
+Subject: Re: [PATCH v8 00/42] VKMS: Fix ConfigFS and introduce multiple configFS attributes
+Date: Sat, 19 Dec 2026 09:37:51 +0100
+Message-ID: <ayY-W-aasU11IsyI@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAC0gqY5AUXtXh1SJDoc=E9roeHQbY67o6hFUTotVG=6=rQoBQw@mail.gmail.com>
+References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com> <CAC0gqY5bBbv3drBRraNSBwOpbm7QT2XR-mOz_O8hOaeFqu7JnQ@mail.gmail.com> <ayYItNsuTvvbVrTa@Oarora> <CAC0gqY5AUXtXh1SJDoc=E9roeHQbY67o6hFUTotVG=6=rQoBQw@mail.gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,60 +129,56 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217135322.3660927-1-kees@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 09:33:07AM -0800, Kees Cook wrote:
-> The paragraph on AI-found bugs, which is the first thing an AI reporter
-> reads, says to treat the bug as public but doesn't ask for a fix. That
-> only comes much later, under "Propose a Fix", which also reads as
-> optional ("if a fix is proposed"), while coding-assistants.rst says that
-> writing the fix is not optional.
+Hi Mark, Louis,
+
+On Fri, Dec 18, 2026 at 11:24:42PM -0800, Mark Yacoub wrote:
+> Hi Oarora, Louis,
 > 
-> Ask for a tested fix in that first paragraph, rename the later point to
-> "Send a Fix" and say there that a fix is required, and rename its
-> section to include "and fix". And "resorted to" is weird; just say
-> "used".
+> On Sat, Dec 19, 2026 at 05:47:21 +0100 Oarora Etimis
+> <oaroraetimis@gmail.com> wrote:
+> > I'd like us to start by laying the foundation for VKMS: separate the
+> > ConfigFS lifetime from the drm_device lifetime. The device owns its
+> > runtime state, ConfigFS only builds the configuration, and ownership is
+> > handed over once at the enable boundary.
 > 
-> The next paragraph still asks everybody who is unsure to report
-> privately. Ask that only of those who didn't use AI.
+> That is a fair point on avoiding two mutable copies of the same fields.
+> Having the drm_device be the single owner of runtime state once enabled is
+> cleaner.
 > 
-> I found the line-wrapping hard to read the diff, so here's a trimmed
-> version of "git diff --word-diff":
+> Two questions on how you picture that working with VKMS's runtime paths:
 > 
->   If you [-resorted to-]{+used+} AI assistance to identify a bug, you
->   must treat it as public{+, and send a tested fix for it+}. While you
->   may have valid reasons to believe it is not{+ public+}, [...]
->   needless embargo. {+A tool able to find a bug is almost always able
->   to fix it (see "Send a Fix" below), and the fix is posted publicly
->   like any other fix (see "Sending a fix").+} This applies [...]
+> 1. Runtime ConfigFS updates: `connectors/<c>/status` is already upstream
+>    ConfigFS ABI while the device is enabled, and live EDID swaps plus
+>    dynamic connector hot-add/remove are core use cases for us. If
+>    ownership moves to drm_device at enable, would ConfigFS forward those
+>    stores directly into the running drm_device (guarded by
+>    drm_dev_enter()/drm_dev_exit()) without keeping a duplicate runtime
+>    copy, or did you have a different interface in mind?
+> 2. Teardown with an open fd: even with one-time handoff at enable,
+>    `echo 0 > enabled` or `rmdir` still has to tear down a live device
+>    while userspace may hold `/dev/dri/cardN` open. Holding a standard
+>    drm_dev_get() reference from ConfigFS and calling drm_dev_unplug() +
+>    drm_dev_put() on disable/rmdir handles that overlap cleanly without
+>    any custom kref or RCU.
 > 
->   If you {+did not use AI to find the issue and+} are unsure whether
->   [-an issue-]{+it+} qualifies, err on the side of reporting privately:
->   [...] Reporting ordinary {+or AI-discovered+} bugs to the security
->   list, however, [...]
-> 
->   Responsible use of AI to find {+and fix+} bugs
-> 
->   [-Propose-]{+Send+} a Fix: [...] [-Please ask-]{+Ask+} your tool to
->   [-propose-]{+write+} a fix and test it before reporting the
->   problem{+: a fix is required, as the procedure in
->   Documentation/process/coding-assistants.rst describes+}. [...] the
->   issue is likely not a security bug{+, but still worth fixing+}.
->   [-In any case, if a fix is proposed, it-]{+The fix+} must adhere to
->   [...]
-> 
-> Built with "make SPHINXDIRS=process htmldocs" (Sphinx 9.1.0); the
-> changed text adds no warnings.
-> 
-> Reviewed-by: Willy Tarreau <w@1wt.eu>
-> Signed-off-by: Kees Cook <kees@kernel.org>
-> ---
-> v2:
-> - Only ask those who didn't use AI to report privately when unsure (James
->   Bottomley)
-> v1: https://lore.kernel.org/all/20261217050604.i.756-kees@kernel.org/
+> Does forwarding runtime attrs into a drm_dev_get()-referenced device
+> (instead of keeping two copies) match what you had in mind?
 > 
 
-Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+I agree with this!
+
+ConfigFS becomes the command interface and the drm_device owns the single copy of runtime state. Runtime stores forward into device-owned state guarded by drm_dev_enter() / drm_dev_exit(). Teardown uses the standard ConfigFS-held drm_dev_get() reference with drm_dev_unplug() + drm_dev_put() on disable/rmdir, so open fds keep the device alive without a custom kref or RCU.
+
+One refinement: the attribute classes are different and cannot share one handler. Construction-time attributes (plane topology, encoder topology, static connector configuration) determine how the device is created and return -EBUSY while enabled, the same pattern the XE configfs attributes use once the driver is bound. Runtime attributes (connector status, EDID, dynamic connector state) describe the device's current state and remain writable while enabled.
+
+How each runtime attribute is locked, when hotplug is sent, and how the existing faux_device/devres teardown maps onto the final drm_dev_put() are open implementation questions for the series; Louis knows the current code best.
+
+> Thanks,
+> Mark
+
+Thanks,
+Oarora
