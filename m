@@ -1,97 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715770;
-	b=D2zgI6B6OA9UZ20H8Qo8kI4lYZ9/HA9pJZ5KF8AKOoUvuMNmvFbMrYxQP08iXuUN1Nj7
-	 PlZGW+HDtX5ZkS1O4iGOj8EK0x8qqdJ3pK/IUVOOjkKQycwAwp2E2DlAnWxHY2OiKD/h3
-	 Diw+KsVGl6txGmoZ3sI9V1xFQ5ff+0KLgTfG6TCnZQ6FAd90G/P/HWmWOPtachKui84qT
-	 DOE4qwPRaX5IVuBEF9cn4fYXwYgLHXkgYyb/sCh5VYp5Z2o2po62bJpQcdkYbGM3bir4f
-	 Iavwc1hpwEvRRkAEBVh1F/2Rm0NLqcJAXo3IR8acdGYPKS/97m0IrX2ObaAPr262OEA==
+	t=1797721936;
+	b=UrhwAwyC9HS+Q0sDyBmzV+AuZBfZx3fYX12dwGKpJxygOH+Snues3aZPMleU2dA4wWoy
+	 qLCIdykkMjkupQYBN4vqOkR1OoyPAohbW4Uen0Bm8dfwWxzmBwtSfU/vWzLG1gxDaX6jz
+	 Ux4pXHMN16chaA+3KClhqRA1bN6/U97/dpSV6rgYBgdP69wMLURDxNhPiX48NJriIDP6h
+	 Mlkcp6KzIPGqNIMSdlYrG4hD6TCeQMsThQoEjIUwgswLxaB6Z10KScwJBL0WINwf3TTS/
+	 4jvYmGzIjXVDypBRLB3Ei3tWKHu7+7USjgUHn0JjzXFy+g5cTmYP/5nTuL9U2zTZGdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715770;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=paXXpPQ02m28HbRvS3dkDBCZsIPfIJclAw5+5pgkFHo=;
-	b=fxpewWY7sFI0voDRDm9WMlOphhjbOXhVjeUy1e66J87ciAbC69P5dkykxbm5hLcTFu5l
-	 0Y4FgnhsLSbCj8MDowhgi/sxZCJ9bGCBMI/rws3hnEnIb11I1eIrvWGG6w9r9k/tlvAg4
-	 yxXvXtSU74XTaswtMZrin99iOf79e/yfpmOHaxUMhepN/d7ZDg5TUOdKOzipdOUX68kmX
-	 Cjbnuyt++wXej3R777cNpZUOP/O4qZVwuis09jFrlNvc5LHu6wZgXAX3h4mcn5PjKZvwW
-	 Dh8B+7i7zuLeWpBvau1lS/QcnoIaN5SFYDxS79ShdtkoGmP1zsQUFcg5mxOiSplnATA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721936;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IptcmKqCwWr0I8RKDSvcCmSpS5NeFCQnKMkA2Ypy5kE=;
+	b=XsuCeap1HjXMs9d+QLazn9sJa91i2+Ew1qdyXkFSpydocS/qmLKJToPq05X9ogpgX9Ji
+	 woLWncrrXGxp9I4bbwl+OKdTyJ3BP5gBX/wZTIjd/HnxKodV6F56hnz2Isevl9MFhZAhq
+	 oeBj/pYobEhQqzSPzdk0vD2QyhNiljl5PKoWrYWs6426JTjDq7nNNB6iCHCp12WORAoSy
+	 /era4gHBkuauQVwIS/B2m94wdc3h3xOXWP/0EJ8BBoIgSMHz3w0NmihUE/TTaCagh2WBi
+	 y5QDbyd14CTCBFOzx6erI21Q25QHoaX60N7ibsKFC5m6dFgzHuKiQWVtwysTvJ2B3Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Fx2saCQI;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqyJ64lK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B9B606A334
-	for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 21:29:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1B9B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41D3606A32F;
+	Sat, 19 Dec 2026 23:12:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Fx2saCQI
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a43c0b706so5015171eec.0
-        for <linux-doc@vger.kernel.org>; Sat, 19 Dec 2026 13:29:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797715769; x=1798320569; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=paXXpPQ02m28HbRvS3dkDBCZsIPfIJclAw5+5pgkFHo=;
-        b=Fx2saCQIwFbrIAYcVXJciaCnYhKWzb4mzKhiS4MabdS3e0Jd5sEeArDaLZjN0G9qj5
-         ZK9ALYgVfjJv1dfja0Zgcfv0mw13D42KTii2t0WPn4Bt0xQ51RrNok5wLOkJuTDcQ3BS
-         VtrOXKROk+yE1eI6LCB4JJXTOB5a3UUfwdccxQjq2JE5A6v0bH3C6BqNiKr6vG7Veabc
-         d7PLE7D5fEGtzp0AbiO3knb2Ht6fgV8gJHyxMO0QMdsDtbE7nT77orjf45WLL+Hy0Bo+
-         jNLfN01lZntbndwYpfDEGMk6LiY0/k2Rjtcy5DCPfEDi0mPOh6QaYZsi+xtawWOVgbrB
-         Esyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797715769; x=1798320569;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=paXXpPQ02m28HbRvS3dkDBCZsIPfIJclAw5+5pgkFHo=;
-        b=XE5cxH5w+ggf7H2LaQvkXqXCd2csqRQHFima8swQ3DXU2OtTuuO+Cay01R39cHvfIu
-         CFH1u7qrOzhTTaLgPSRuPQjJ0YEEuEb2i7cm/4jPoUbZ99bw1jTBOGQuhhW2DgcLIkUe
-         aPdTFijkhPz3OdJnQb8UIx9wXfdGAq8EIb3wtbJtSUxIokQ/+2sKupRdcDTniHpxhKsE
-         sbk3TkqjB1tmPfb5tX2uSUbzhDP+MqsEcx8iDFhBqoA6CY6iIE49ASjWIeZNVu+ueCYk
-         mBW88hC0ZMarsNzk6xY4yc5bBDkuaXiE8AvAi8OuBNvaswvUo3y56e4fJus9HjMbdtA8
-         MxSQ==
-X-Forwarded-Encrypted: i=1; AL+hErFiKTYZ6TQVsyP7/Yk0/QNbfH2DuiblOiwxuJLVBZJy8ey1Gh0N+nFq1VsGZvJvT9aeS+SHBK7fgKc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmS2XvkkAUIJu39QSHz6t5oBXTcxtO1QCwXyd09iOm5bWHV9P1
-	mBVM+U0u/ErUYGrvYtmr7TSwv2sRfJq3ebcamG9AtcXFE47SovNYxKWbL/QW7Gn1azk=
-X-Gm-Gg: AZFdTZesK6YWYk4zrX4A5tD6Y0wDH8qDHU8Y0MBdGlEu4Z+6FMlsbj6Gf5+qAOMUtdl
-	l1t5ZZYt+WRVIwwZqTT/CWs0qGW86lPC6CBmPDsX419/7iQuNCZiNNOjMrmXMFBXMs7SZMYjCgL
-	jNWuIvC6niwt736tY9Qzlx4aS+ETFDA4WonCvUri2DXxri12twQbn6bAJl6MjoCO7dfJ2ffXmKO
-	GAv9RqGhZqroeDPbBZ8ITieMiKPXml0Cq2naD6F18VPDnPyi/iUtGrkYF+SCkbAyse+3E1JgJJE
-	XndESVmp8mDbfTrRv8lifssdSEb0UE5aQ+Y6hDo+TpHd0DZyD9e2Jls/5M/QJt/Udus8ioErPUF
-	CGz2eYQaRMF//cVD9NX6J9A17YDtI8EY04CKUxCYE32x8rLhSYEJhE2hPTHWukwttFVQaGVbAXn
-	sA6dKxHXFvhzgnTKcfrSQDj2bAERGiIAEoryVils7/PUwy5Hwhe2b7NHaxUg3MLEGp4QSYLaauY
-	BsQmrIzJORblTDr/ImzKbfWfsCp0fNq8luYDwOflchHlj8yOw7+3zB7w5MtMNB4bevTD3Tc8RhQ
-	aGXi253U9/wL8QHqpGoi1hrIyK82Fo/bpvkhj/hhaoWMOMjGZAaZBW/G5edrQpV+tNrn/430CfY
-	0rJQAJ85yfZfxsvG4O4KBwvyJ+NnINDIgGDuVwOe64HrzXz2pBXtlW7ONZ+IwMBRPTOZSnw==
-X-Received: by 2002:a05:7300:72c3:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38a99c8bdbfmr3760366eec.0.1797715768623;
-        Sat, 19 Dec 2026 13:29:28 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394418sm9020621eec.27.2026.12.19.13.29.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 13:29:27 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Ming Lei <tom.leiming@gmail.com>, Peter Graham <petegeeg@gmail.com>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-block@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261213154052.eebd759fb7418dfc@gmail.com>
-References: <20261213154052.eebd759fb7418dfc@gmail.com>
-Subject: Re: [PATCH v3 0/2] ublk: clear UBLK_F_NEED_GET_DATA for shmem zero
- copy
-Message-Id: <179771576737.1184632.5697376169841825704.b4-ty@b4>
-Date: Sat, 19 Dec 2026 14:29:27 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqyJ64lK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B131F000D9;
+	Sat, 19 Dec 2026 23:12:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797721936;
+	bh=IptcmKqCwWr0I8RKDSvcCmSpS5NeFCQnKMkA2Ypy5kE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=cqyJ64lK2y8YlGtnvCLD9Ap+ovhP4VwB/ahNI97q137srR7+7yQz/sDUNHFJeDzLv
+	 n30PgVhtNwL0db6vpb9o/id4xmUHpZ5FABU43FM7cmxLjFA/lRVsv1L4tp7ydo3JbJ
+	 q1YvjIoG92Jq8wLoyBcsVXqydPxxpKDy/Qfg2FPbuUij+ayr5HMHNHG+XgVGVODsRq
+	 qwininMWm+NCRw++6ZrRJNXfF+ZGbPL9/1MpdfSnHN2AAEilMEuBMoLTQ0o1WnTLI5
+	 X0eFLkw/oRWZgrWTf9XLRXs3MP0Ju9SLBE3OglaAZANgopwVnx6DzAQcB1Yp2pryf0
+	 UYrgnYBohSwew==
+Date: Sat, 19 Dec 2026 15:12:15 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Cc: vjardin@free.fr, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Donald Hunter <donald.hunter@gmail.com>, Nicolas
+ Dichtel <nicolas.dichtel@6wind.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?B?QXNiasO4cm4=?= Sloth =?UTF-8?B?VMO4bm5lc2Vu?= <ast@fiberby.net>,
+ Danielle Ratson <danieller@nvidia.com>, Willem de Bruijn
+ <willemb@google.com>
+Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
+ Protocol)
+Message-ID: <20261219151215.0591f141@kernel.org>
+In-Reply-To: <20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
+References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
+	<20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,34 +69,91 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
 
-
-On Sun, 13 Dec 2026 10:40:52 -0500, Peter Graham wrote:
-> With UBLK_F_SHMEM_ZC and UBLK_F_NEED_GET_DATA both set, matching shmem
-> zero-copy writes trigger UBLK_IO_RES_NEED_GET_DATA and clobber iod->addr
-> while UBLK_IO_F_SHMEM_ZC stays set, failing with -EINVAL or silently
-> writing wrong data if the bogus index hits a registered buffer.
+On Wed, 16 Dec 2026 10:00:31 +0100 Vincent Jardin via B4 Relay wrote:
+> From: Vincent Jardin <vjardin@free.fr>
 > 
-> Changes in v3:
-> - Patch 1: add Reviewed-by from Ming Lei (unchanged otherwise).
-> - Patch 2: simplify skip branches to exit "$UBLK_SKIP_CODE" after the
->   echo and add _get_ublk_dev_flags() helper in test_common.sh (Ming Lei).
+> LISP (RFC 9300) carries the packets sent to an endpoint identifier
+> (EID) over UDP, to a routing locator (RLOC) of the site of that EID.
+> An EID prefix and its RLOCs are a mapping, which the LISP control
+> plane (RFC 9301) provides.
 > 
-> [...]
+> The data plane of a LISP router (xTR) is a tunnel device. It sends
+> IPv4 and IPv6 packets with a LISP header over UDP (port 4341).
+> 
+> A mapping is a route. The kernel takes the RLOC of a packet from its
+> tunnel metadata, which the lightweight tunnel encapsulation of the
+> route or of its nexthop provides:
+>   "encap ip" for an IPv4 RLOC
+>   "encap ip6" for an IPv6 one
+> whatever the family of the EID prefix.
+> 
+> Example:
+>   ip link add lisp101 type lisp id 101 local 192.0.2.1
+>   ip link set lisp101 master site up
+>   ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
+>   ip route add 10.2.0.0/24 vrf site nhid 1
+>   ip -6 route add 2001:db8:2::/48 vrf site nhid 1
+> 
+> The kernel has no map-cache and it does not resolve anything: it holds
+> no state that the packets of a host create. The routes and the nexthops
+> come from a control plane, in user space, as those of any other routing
+> protocol. A packet without RLOC ends up dropped.
 
-Applied, thanks!
+It'd be great to get a review here from someone with routing know-how.
+Perhaps FRR people since you mentioned FRR in the cover letter?
 
-[1/2] ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy
-      commit: ad78e89530c1569bea8004a43c31213f9125351d
-[2/2] selftests: ublk: test shmem zero copy with NEED_GET_DATA
-      commit: b4157e095cd34c055d821541deaec9dab2d71209
+Is there interest in deploying LISP on Linux?
 
-Best regards,
+> A remote site is a nexthop, shared by its EID prefixes.
+> 
+> Signed-off-by: Vincent Jardin <vjardin@free.fr>
+> ---
+>  MAINTAINERS                  |    6 +
+>  drivers/net/Kconfig          |   19 +
+>  drivers/net/Makefile         |    1 +
+>  drivers/net/lisp.c           | 1141 ++++++++++++++++++++++++++++++++++++++++++
+>  include/uapi/linux/if_link.h |   12 +
+>  5 files changed, 1179 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 0675dbf094ac..2f3f48cacded 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -15505,6 +15505,12 @@ F:	Documentation/misc-devices/lis3lv02d.rst
+>  F:	drivers/misc/lis3lv02d/
+>  F:	drivers/platform/x86/hp/hp_accel.c
+>  
+> +LISP DATA PLANE DRIVER
+> +M:	Vincent Jardin <vjardin@free.fr>
+> +L:	netdev@vger.kernel.org
+> +S:	Maintained
+> +F:	drivers/net/lisp.c
+
+All the files you create are yours. At a glance you missed
+selftests and docs.
+
+> +static int lisp_open(struct net_device *dev)
+> +{
+> +	struct lisp_dev *lisp = netdev_priv(dev);
+> +	struct lisp_sock *ls = NULL, *new = NULL;
+> +	struct lisp_sock *iter;
+> +	struct lisp_net *ln;
+> +	int ifindex;
+> +	int err;
+> +
+> +	ifindex = lisp_l3mdev(lisp);
+> +
+> +	if (!poll_state_synchronize_rcu(lisp->rcu_state))
+> +		synchronize_net();
+
+You(r LLM) seem to be using advance RCU APIs for no good reason.
+Please don't over-engineer (or explain why you needs this and no
+other tunnel does).
+
+> +	lisp->key.l3mdev = ifindex;
+> +
 -- 
-Jens Axboe
-
-
-
+pw-bot: cr
