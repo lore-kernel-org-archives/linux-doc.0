@@ -1,69 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.106
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797736276;
-	b=RQyyvi+nqFPQHITOxX0GPJZ1ygfEpYkoZEKUNrT6iv0gPOSfXIunlURIbfqak6/8EqNG
-	 VP+JEygxVzoM4dSReEYMQVArzzaQho6KrV4l5wsh4GbdstL7mHZ5jbRaoeisHwCdmAr0S
-	 Nq59+bLgIRirtVJjsM2jbd/J6hcuCc5WUG6zHnN2bChQEVpy4LhsoEeF3Kesmf+GnTBQc
-	 XYM6MnQy2LbFqCfRVau/eSWxBDECLsla4vEu37sWoRZ+dE9XruUdemDK3obWz4XerOh+V
-	 cu10UO9kMHV3KE9+xOl56qYqcXpALnGX7v4xYzYxJCT6Du8KIkAs+/qyPhypKpXQBiw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797736276;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=3XZM6R3DdVhLtUZBRO62h5LoTNVwSSFC5mXT3+nBKHc=;
-	b=Jz5MrrfjOeYDYnbFSR6wHQINgdmYb16PGlVjYZY82PJ+Es+41x5P1k8RAcz6GR+sXIwq
-	 OWJMbugCqMmXnH+UjBGhaqyWCSLoPKrQr3zhmABGdJgFrfLovSnqrdkMY+zNQFzrUU1DO
-	 SbkbsxtYYRqmhUsWEhAzvYKyU8vG656wjlKHB8888g9zqPcYhYPqTP+bbuBOsHShPWGMb
-	 iAf1C++VN6yReFpansLKpBWHP8N4ICkwIhMv056d98jxAqZmJ0BHpRdNzkHNWnmQM35J5
-	 sClmahdY4blFEJ6YqhtEMIEiAxUB2N22NvrAYZBbp4NDfVynuCOi2DpXJ5g6g+AzljQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tmYEUXrx;
-	arc=none smtp.remote-ip=95.215.58.106
-Received: from mta1.migadu.com (out-106.mta1.migadu.com [95.215.58.106])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797750160;
+	b=obIBdQo1xwF2jAGfj1X51B+B6qxNx7JJ2LuNddcE4jdgcYCAlyO9a65tK735I1Y1xNsG
+	 4ZLj3HNHvkSsJwPr1u6i2CcBj7pgV73CGKF2kKtZH3KdtILcgwDxcp0ShEbYmkFsZWNtR
+	 1n+1Wa3UVGHLVu4q/ufete88T3YekbZ56XxiWyT6QQ6rnG+SGR5xO1AAuwPvdUe2+K/rs
+	 Idm4k4APg8BYA3zWpBfHzSldlAlT+1xWaWWD5+RDsvfM3jxoa37QQzc6JN1s9TLCoLdML
+	 dUGUtRTLCtv6OhL9OW4jhdA6afc4R29YPc6xjfvRHO+k2RiGAyIXvPDTReh92yn288w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797750160;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DdvnOBRy+Vl3PfahaXnMGhLVnIgXwxuMLsDcJQhYEVE=;
+	b=UV2DcdCQmv3oEQtqzjEcYaICUiEl0UxBLbeCwWgsXC/3l6ItGZJTFufgpWidGRJhkbco
+	 +pKsEmPaFXCS3xtVtNjchU0CISBWBO/pix4QUzv4z8Yrv8fMtzlq4ILdsn1GKi3cLogrE
+	 zwAHbnxvSQ2I4B4fhT6Ugf9VrtZy1A9pmgt1Peh33wK6qM4dcuqqGF9aJWJJuB0sukro7
+	 laZ5P9doLNR5qf0wfPnMzM90hgKlNDG2mDND62oi0C9smYCGbtvxHlMybCOgfwUPZG2Bl
+	 hiyE+uwi/fhKg4uZ12296/QVqvduneuYgKJP1AUDXeOCdNPVtA2Eu2ZoPGQhavIkE7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JattjVCQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB71606A31A;
+	Sun, 20 Dec 2026 07:02:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JattjVCQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797750160;
+	b=Ap9Wgzyi1cT8cJiKTt7LylGhfWUQOquUOaRUZTWovacV+UJ7A0AfVGVCZav/rP0RB+tT
+	 B9skgRWfVjyZjn9Acn0fL305aKqPwhr7vatAmGsFHTHd7y5KT0K2WYoaQjloCequ7DqQN
+	 NwvfWy49jvTsEcBkNQLEjzRrgzzANiGNbcV/cvdRS4lHpa5idxTOtmSDSkWcHLNNse5CJ
+	 aXIhSsRRWxVMTjN8bEtnXJfcz6Zb2/AKemJiGWT7Wew0W4fvhikjWMqqEBC8ArzJONty4
+	 P52JrWZxRLQIrOHK9Ipq2uwDlaNlrgAz7xM1TyvNRHxZbWhuXaTWemrlYfaxJljvgbw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797750160;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DdvnOBRy+Vl3PfahaXnMGhLVnIgXwxuMLsDcJQhYEVE=;
+	b=r2Wt/Z1Pg5u0d/CYmQc+0kcuTLOOL1velWjj4YgyTbVW9b17fmIgcwaAbu4Vr4R7M01m
+	 I4QW1ABXAmHJMadZyffJMvt+9k1uZQblJlUpOTbNEiDN/LX9/Bf3CkkSTMQV0ptCaslhP
+	 FXQtXH1c1zWZkERPbB1sKplfVfcHtMiG0uz98X7CgG5JFRKx43OcTD23FUwvmObTi4iKb
+	 4wAlviiA9pUr6V78FZf1POj1hE2KE0Y0JTIQ62U8Q/DOMdmRxwQtKTtef2DsP8rE/RbE/
+	 vlEWpVn5yqEGgyt0b/Dz6WcBRiXoZKLFek50WVal2TwMpkpmk8W6yyN+LB0yZej3g7g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 026D8606A31A
-	for <linux-doc@vger.kernel.org>; Sun, 20 Dec 2026 03:11:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 026D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tmYEUXrx
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hGONMcZEyyyS58RmjPk6+pQKqpBFCSIi2efgS9uMJK4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797736272; v=1; x=1798341072;
- b=tmYEUXrxbJ6JkJg6vX/scdIKABSsYQq7qoqW0EEvOkW37FpsVSXJQRaH+jo+80S4s5WSrzn0
- ri/YklcgUNdJT+W/IoPBqLRpaFfCyj9mol4D+NckIr993XhOUDXXIOS8pn4ZNLsLTk45WR3iSaz
- dAvqLZuz3u4Ojuq7bJZGdgY4=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b95042713bb1672d;
-	Sun, 20 Dec 2026 03:11:12 +0000
-X-Mizu-Trace-ID: b95042713bb1672d
-X-Migadu-Flow: FLOW_OUT
-From: Ridong Chen <ridong.chen@linux.dev>
-To: Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Waiman Long <longman@redhat.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Zefan Li <lizefan@huawei.com>,
-	cgroups@vger.kernel.org (open list:CONTROL GROUP (CGROUP)),
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ridong Chen <chenridong@xiaomi.com>
-Subject: [PATCH v2 cgroup/for-7.5] cgroup/cpuset: Handle the mm of a thread group whose leader has exited
-Date: Sun, 20 Dec 2026 11:10:50 +0800
-Message-Id: <20261220031050.2078121-1-ridong.chen@linux.dev>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 386A71F000D9;
+	Sun, 20 Dec 2026 07:02:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797750160;
+	bh=DdvnOBRy+Vl3PfahaXnMGhLVnIgXwxuMLsDcJQhYEVE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JattjVCQyBhCUs85D2ViGM/xm28ybwxQt0JSIdRnGAy7AYt7pg2ndEbhLabr0ZaoL
+	 7+Tu4Asg7YMhctTceLf8QxMBxb01Kl4sROF/ZxJRMRpf9+V5nUF1X/pOU8JrXdIhJQ
+	 Ifjdk35xqIvbYii9nosBjtt2b3/9XY11cCE97H/F863nTOrz7P57WsjB1OAFkcMJHl
+	 5m1XSHyxnJoUk5IQMfVt19IGVN/lUf6i3/BuMacL1wjg1/9rIC5fDTGNZ/XQ3I7GN9
+	 pasUiZx3lATVvPPCt5entfBnAnJmoVkRdEj7pmeWhcViAZSSqkKkhn9qzs81V1sfYg
+	 Dd2X40BVhtZPw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8A81555B5E;
+	Sun, 20 Dec 2026 07:02:38 +0000 (UTC)
+From: Yuugo Yoneda via B4 Relay <devnull+yogo.0917.sabu.gmail.com@kernel.org>
+Subject: [PATCH RFC v4 00/13] SiRF AT550 / YPL514si initial RAM-boot
+ platform support
+Date: Sun, 20 Dec 2026 16:02:30 +0900
+Message-Id: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,259 +84,206 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0K6tqYzWGldmZh4ALfGRVsK1AiYF
+ omGcHcLbggxmc2f/Pf+QIL1zgZySAbibe+Ca5sYdpuEmEo1paUuj5kgwz0AZFR1nDPqC0N7oMg
+ lgOAKCytIRJ7eFu49667kcj6R2+8ZXvpuTTeJplrlQtf6zzzaw1z+74/HKBeZ5FlqtEB+LGvlH
+ lvT1rO6xwWMsIIxwpqlTOYsE1LjGk6X8Ho5jXCBiMCYkIB6CY/j+AWQbVXVOQEAAA==
+X-Change-ID: 20261117-at550-rfc-v1-2591185a2fe8
+To: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev, 
+ Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=9051;
+ i=yogo.0917.sabu@gmail.com; s=ypl514-20261117; h=from:subject:message-id;
+ bh=IeAWKpbI+DA63VVYq0OfAscsu232kwPqctK4gIKm8us=;
+ b=66YOAABdwtbDBgnEnw+YS6bbZXH1nMEofJAdfHkPUnmylKgamyPGVtoi8QmQmItIBRz6qzNaQ
+ 4gexyV+cj/wBwyMF5D3XP7IMZPpNJ7GPrzmRK/piPBv4jo6GgbywLG4
+X-Developer-Key: i=yogo.0917.sabu@gmail.com; a=ed25519;
+ pk=TIQ8Tk4xQrxyn8rmk3GI2f5qg/kO6g2KZm7YOOyBHeg=
+X-Endpoint-Received: by B4 Relay for
+ yogo.0917.sabu@gmail.com/ypl514-20261117 with auth_id=1550
+X-Original-From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+Reply-To: yogo.0917.sabu@gmail.com
 
-From: Ridong Chen <chenridong@xiaomi.com>
+This RFC adds initial platform support for the SiRF AT550 SoC
+(ARM1136 r1p5, MIDR 0x4117b365) and the Yupiteru YPL514si portable
+navigation device on top of 7.4-rc3.
 
-The VMA mempolicies of a process are rebound and its pages are migrated
-only for the thread group leader, both on attach and on a cpuset.mems
-change. Once the leader calls pthread_exit(), it becomes a zombie with
-no mm, and the other threads are skipped as they are not the leader. So
-nothing handles the mm, and the pages stay on nodes that are no longer
-allowed.
+The platform boots from RAM via a Windows CE bootloader trampoline using
+standard IRQCHIP_DECLARE, TIMER_OF_DECLARE, common clock, polled input,
+SDHCI PIO, and simplefb paths. Firmware initializes SDRAM, peripheral
+clocks, pin multiplexing, and the LCD before handoff. The bootloader
+supplies the Linux-owned RAM range in memory@c0000000 and the
+post-divider counter rate in clock-counter, reserves the framebuffer
+via a no-map reserved-memory node, and enables only handed-over
+peripherals.
 
-This can be reproduced on a 2-node system with cgroup v2: a process
-touches an anonymous region and a region bound to node 0 in a cpuset
-with cpuset.mems 0, then its main thread calls pthread_exit(). After
-the process is moved to a cpuset with cpuset.mems 1, or cpuset.mems of
-its cpuset is changed to 1, all its pages stay on node 0 and the bound
-region is still bind:0. With the leader alive, they move to node 1.
+Validation status:
+- Hardware: I booted v1, v2 and v4 on the YPL514si. v4 reached
+  userspace and ran normally; after several minutes idle, uptime and
+  date kept advancing as expected. The CE handoff logs of two v4 boots
+  show the same 32 MiB Linux allocation at 0xc1e00000 (8192 PFNs) as
+  v2, measured counter clocks of 124700660 and 124757370 Hz, and all
+  three gated peripherals enabled.
+- Local builds/checks for v4: at550_defconfig Image, DTB and modules
+  build (W=1), and multiplatform CONFIG_SMP=y + CONFIG_ARCH_AT550=y
+  object builds of the changed drivers (W=1). Bindings, DTS and the
+  touchscreen driver are unchanged from v3.
 
-Add task_handles_mm() to choose the thread that handles the mm: the
-leader if it is alive, or the first thread visited otherwise. The task
-that handled the mm last is recorded so that the other threads of its
-process skip it. Nothing changes when the leader is alive. mm->owner is
-not used as it only exists with CONFIG_MEMCG.
+Tool use:
+- v1-v3 were largely generated with an LLM coding assistant. The v4
+  changes to irq-at550.c, timer-at550.c and sdhci-at550.c and their
+  changelogs were drafted with an AI coding assistant (Claude Code)
+  from the review comments on v1-v3.
+- I checked the diff from v3 and verified on real hardware that,
+  after booting and leaving the system running for a few minutes,
+  uptime and date continue to advance as expected.
 
-The leader is looked at under RCU as it may be released concurrently.
-The task is recorded only after get_task_mm() succeeds, and is pinned in
-cpuset_update_tasks_nodemask() so that its signal_struct can't be
-reused. If the threads of a process are not visited one after another,
-the mm is handled more than once, which is harmless as mpol_rebind_mm()
-is idempotent. A new thread from CLONE_INTO_CGROUP still doesn't handle
-the mm in cpuset_fork().
+Scope of this RFC:
+- I have deliberately kept this series to the RAM-boot platform
+  bring-up and the firmware/DT handoff contract, and have not
+  extended testing beyond that scope.
+- Peripheral clock tree control, pinctrl, cold boot, SDHCI DMA
+  translation, and suspend/resume are not implemented in this
+  series.
+- The board DTS restricts SD to 25 MHz PIO, 3.3 V only, no MMC,
+  and no SDIO. SD writes and card removal were intentionally
+  not exercised.
+- Register layouts were cross-checked against a third-party
+  AT551 draft datasheet and observed CE mappings, which is not
+  a complete AT550 hardware specification.
 
-Fixes: 3df9ca0a2b8b ("cpuset: migrate memory only for threadgroup leaders")
-Fixes: eda17a3a7084 ("cgroup/cpuset: Rebind/migrate mm only for threadgroup leader in cpuset_update_tasks_nodemask()")
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+I would appreciate early feedback on the overall platform split and the
+firmware/DT handoff contract before extending clock, pinctrl, or DMA
+support.
+
+Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 ---
+Changes in v4:
+- irq-at550.c: describe the hardware in the changelog instead of the
+  bring-up history, sort the Kconfig and Makefile entries, use tabular
+  struct initializers, declare loop variables in the scope where they
+  are used, replace the chip ID and "no IRQ" magic numbers with
+  defines, and add blank lines to structure the code (Thomas Gleixner).
+- timer-at550.c: drop the counter re-check after programming MATCH0;
+  the minimum delta (at least 100 us) already covers the register
+  writes. Define the STATUS, ENABLE and DIVIDER bits with BIT() and
+  GENMASK() (Linus Walleij). Apply the same changelog and coding style
+  changes as for irq-at550.c.
+- sdhci-at550.c: fix the comment that wrongly mentioned PCI, and drop
+  SDHCI_QUIRK2_NO_1_8_V, as 1.8 V support is a board property already
+  described by "no-1-8-v" in the board DTS (Adrian Hunter).
+- Link to v3: https://patch.msgid.link/20261127-at550-rfc-v1-v3-0-f2221008912b@gmail.com
+
+Changes in v3:
+- Drop redundant <linux/mod_devicetable.h> includes from at550-ts.c and
+  sdhci-at550.c, as <linux/platform_device.h> already provides struct
+  of_device_id (Uwe Kleine-König).
+- List clocks before interrupts in sirf,at550-timer.yaml (properties,
+  required, and example), sirf,at550-ts.yaml, and
+  sirf,at550-sdhci.yaml to follow canonical DT schema property order.
+- Link to v2: https://patch.msgid.link/20261121-at550-rfc-v1-v2-0-b0309d0789b2@gmail.com
+
 Changes in v2:
-- Rebase on cgroup/for-7.5.
-- Read the leader under RCU (Sashiko).
-- Don't walk the thread list, record the task that handled the mm
-  instead (Sashiko).
-- Rename task_is_mm_owner() to task_handles_mm().
-- Link to v1: https://lore.kernel.org/all/20261212130049.185644-1-ridong.chen@linux.dev/
+- Use my real name (Yuugo Yoneda) in author headers, MAINTAINERS, DT
+  binding maintainers, and Signed-off-by trailers.
+- Split the monolithic bindings and platform patches into 13 commits
+  following subsystem and SoC conventions, and rewrite commit logs and
+  cover letter directly.
+- Select CPU_ARM1136R1 instead of CPU_V6 in arch/arm/mach-at550/Kconfig
+  (also avoiding !SMP conflicts in multiplatform builds), and disable
+  CONFIG_ARCH_MULTI_V7 in at550_defconfig.
+- Replace /memreserve/ with a /reserved-memory node using no-map in
+  at550-ypl514si.dts so simplefb ioremap_wc() does not alias the ARM
+  linear mapping.
+- Update DT schemas to describe hardware instead of driver/firmware
+  limits (allow optional interrupts/clocks in sirf,at550-ts.yaml and
+  optional clocks in sirf,at550-sdhci.yaml, drop no-1-8-v from required
+  in sirf,at550-sdhci.yaml, allow 1..6 match interrupts and maxItems: 1
+  clock in sirf,at550-timer.yaml, and revise schema descriptions).
+- Set IRQ_LEVEL on mapped level interrupts in irq-at550.c.
+- Enable the timer clock before MMIO reads, disable the timer before
+  reading/updating MATCH0, clear STATUS after writing MATCH0, and
+  implement set_state_oneshot_stopped in timer-at550.c.
+- Explicitly stop acquisition in at550_ts_close(), clear interrupts
+  after mode changes, include mod_devicetable.h and bits.h (dropping
+  unused bitfield.h), follow Input error-handling conventions, and fix
+  coding style in at550-ts.c.
+- Drop redundant ops/remove wrappers and premature caps/version checks,
+  and include mod_devicetable.h in sdhci-at550.c.
+- Sort subdir-y += sirf alphabetically with a trailing newline in
+  arch/arm/boot/dts/Makefile, and fix strict dt-check-style node/property
+  ordering and blank lines in at550.dtsi and at550-ypl514si.dts.
+- Link to v1: https://patch.msgid.link/20261117-at550-rfc-v1-v1-0-5879573cb825@gmail.com
 
- Documentation/admin-guide/cgroup-v2.rst | 12 ++---
- kernel/cgroup/cpuset.c                  | 71 +++++++++++++++++++------
- 2 files changed, 61 insertions(+), 22 deletions(-)
+---
+Yuugo Yoneda (13):
+      dt-bindings: vendor-prefixes: add Yupiteru
+      dt-bindings: arm: add SiRF AT550 and Yupiteru YPL514si
+      dt-bindings: interrupt-controller: add SiRF AT550 interrupt controller
+      irqchip/at550: Add SiRF AT550 interrupt controller driver
+      dt-bindings: timer: add SiRF AT550 system timer
+      clocksource/drivers/timer-at550: Add SiRF AT550 system timer driver
+      dt-bindings: input: touchscreen: add SiRF AT550 touchscreen
+      Input: add polled SiRF AT550 resistive touchscreen driver
+      dt-bindings: mmc: add SiRF AT550 SDHCI host controller
+      mmc: sdhci-at550: add SiRF AT550 programmed-I/O host driver
+      ARM: at550: add SiRF AT550 platform support
+      ARM: dts: sirf: add SiRF AT550 SoC and Yupiteru YPL514si board
+      ARM: configs: add at550_defconfig
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 2f792ff294250..b65cd42c96294 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -2633,12 +2633,12 @@ Cpuset Interface Files
- 	a need to change "cpuset.mems" with active tasks, it shouldn't
- 	be done frequently.
- 
--	For a multithreaded process, the threadgroup leader is
--	considered the owner of the group's memory. Memory policy
--	rebinding and migration will only happen with respect to the
--	threadgroup leader. To avoid unexpected results, non-leading
--	threads shouldn't be put into another cgroup whose "cpuset.mems"
--	doesn't fully overlap that of the threadgroup leader.
-+	For a multithreaded process, memory policy rebinding and
-+	migration will only happen with respect to the threadgroup
-+	leader. If the threadgroup leader has exited, it may happen
-+	with respect to any live thread. To avoid unexpected results,
-+	the threads shouldn't be put into cgroups whose "cpuset.mems"
-+	don't fully overlap each other.
- 
-   cpuset.mems.effective
- 	A read-only multiple values file which exists on all
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 60fb72efd8f3b..bd3688a5fbbab 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -2743,6 +2743,29 @@ static void cpuset_change_task_nodemask(struct task_struct *tsk,
- 
- static void *cpuset_being_rebound;
- 
-+/*
-+ * Check if @task should handle the mm of its thread group: the leader if it
-+ * is alive, or the first thread visited otherwise. @mm_done is the task whose
-+ * mm was handled last.
-+ */
-+static bool task_handles_mm(struct task_struct *task,
-+			    struct task_struct *mm_done)
-+{
-+	struct task_struct *leader;
-+
-+	lockdep_assert_cpuset_lock_held();
-+
-+	/* @leader may be released concurrently */
-+	scoped_guard(rcu) {
-+		leader = READ_ONCE(task->group_leader);
-+		if (!(READ_ONCE(leader->flags) & PF_EXITING) &&
-+		    READ_ONCE(leader->mm))
-+			return task == leader;
-+	}
-+
-+	return !mm_done || !same_thread_group(task, mm_done);
-+}
-+
- /**
-  * cpuset_update_tasks_nodemask - Update the nodemasks of tasks in the cpuset.
-  * @cs: the cpuset in which each task's mems_allowed mask needs to be changed
-@@ -2762,6 +2785,7 @@ static void *cpuset_being_rebound;
- void cpuset_update_tasks_nodemask(struct cpuset *cs)
- {
- 	static nodemask_t newmems;	/* protected by cpuset_mutex */
-+	struct task_struct *mm_done = NULL;
- 	struct css_task_iter it;
- 	struct task_struct *task;
- 
-@@ -2785,14 +2809,19 @@ void cpuset_update_tasks_nodemask(struct cpuset *cs)
- 
- 		cpuset_change_task_nodemask(task, &newmems);
- 
--		/* Rebind and migrate mm only for thread group leader */
--		if (!thread_group_leader(task))
-+		/* Rebind and migrate mm only for the task that handles it */
-+		if (!task_handles_mm(task, mm_done))
- 			continue;
- 
- 		mm = get_task_mm(task);
- 		if (!mm)
- 			continue;
- 
-+		/* Pin @mm_done so that its signal_struct can't be reused */
-+		if (mm_done)
-+			put_task_struct(mm_done);
-+		mm_done = get_task_struct(task);
-+
- 		migrate = is_memory_migrate(cs);
- 
- 		/*
-@@ -2807,6 +2836,8 @@ void cpuset_update_tasks_nodemask(struct cpuset *cs)
- 			mmput(mm);
- 	}
- 	css_task_iter_end(&it);
-+	if (mm_done)
-+		put_task_struct(mm_done);
- 
- 	/*
- 	 * All the tasks' nodemasks have been updated, update
-@@ -3188,6 +3219,7 @@ static void clear_attach_data(struct llist_head *head, bool cancel)
- /* Called by cgroups to determine if a cpuset is usable; cpuset_mutex held */
- static int cpuset_can_attach(struct cgroup_taskset *tset)
- {
-+	struct task_struct *mm_done = NULL;
- 	struct cgroup_subsys_state *css;
- 	struct cpuset *cs, *oldcs;
- 	struct task_struct *task;
-@@ -3210,13 +3242,13 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
- 	 * 2) Disabling v2 cpuset controller will move all the tasks in child
- 	 *    cpusets to the parent cpuset.
- 	 *
--	 * In the former case, it is the mm setting of the group leader that
--	 * really matters. So attach_ctx.old_cs should track the oldcs of the
--	 * group leader. It falls back to the oldcs of the first task if there
--	 * is no group leader in the taskset. In the latter case, effective_mems
--	 * of child cpusets must always be a subset of the parent. So no real
--	 * page migration will be necessary no matter which child cpuset is
--	 * selected as attach_ctx.old_cs.
-+	 * In the former case, it is the mm setting of the task that handles
-+	 * the mm that really matters. So attach_ctx.old_cs should track the
-+	 * oldcs of that task. It falls back to the oldcs of the first task if
-+	 * there is no such task in the taskset. In the latter case,
-+	 * effective_mems of child cpusets must always be a subset of the
-+	 * parent. So no real page migration will be necessary no matter which
-+	 * child cpuset is selected as attach_ctx.old_cs.
- 	 *
- 	 * For a v2 threaded subtree where cpuset isn't enabled in some of the
- 	 * cgroups, it is possible that oldcs == cs for some of the tasks.
-@@ -3248,9 +3280,11 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
- 		if (ret)
- 			goto out_unlock;
- 
--		/* Update attach_ctx.old_cs to the latest group leader */
--		if (task == task->group_leader)
-+		/* Track the oldcs of the task that handles the mm */
-+		if (task_handles_mm(task, mm_done) && READ_ONCE(task->mm)) {
- 			attach_ctx.old_cs = task_cs(task);
-+			mm_done = task;
-+		}
- 
- 		if (setsched_check) {
- 			ret = security_task_setscheduler(task);
-@@ -3310,7 +3344,8 @@ static void cpuset_cancel_attach(struct cgroup_taskset *tset)
- 	mutex_unlock(&cpuset_mutex);
- }
- 
--static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
-+static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task,
-+			       struct task_struct **mm_done)
- {
- 	struct mm_struct *mm;
- 
-@@ -3333,17 +3368,18 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
- 	cpuset_change_task_nodemask(task, &attach_ctx.nodemask_to);
- 	cpuset1_update_task_spread_flags(cs, task);
- 
--	if ((task != task->group_leader) || !attach_ctx.mems_updated)
-+	if (!attach_ctx.mems_updated || !task_handles_mm(task, *mm_done))
- 		return;
- 
- 	/*
--	 * Change mm for threadgroup leader. This is expensive and may
-+	 * Change mm for the task that handles it. This is expensive and may
- 	 * sleep and should be moved outside migration path proper.
- 	 */
- 	mm = get_task_mm(task);
- 	if (mm) {
- 		struct cpuset *oldcs = attach_ctx.old_cs;
- 
-+		*mm_done = task;
- 		mpol_rebind_mm(mm, &cs->effective_mems);
- 
- 		/*
-@@ -3366,6 +3402,7 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
- 
- static void cpuset_attach(struct cgroup_taskset *tset)
- {
-+	struct task_struct *mm_done = NULL;
- 	struct task_struct *task;
- 	struct cgroup_subsys_state *css;
- 	struct cpuset *cs;
-@@ -3400,7 +3437,7 @@ static void cpuset_attach(struct cgroup_taskset *tset)
- 	}
- 
- 	cgroup_taskset_for_each(task, css, tset)
--		cpuset_attach_task(cs, task);
-+		cpuset_attach_task(cs, task, &mm_done);
- 
- 	if (attach_ctx.task_work_queued)
- 		schedule_flush_migrate_mm();
-@@ -3827,6 +3864,8 @@ static void cpuset_cancel_fork(struct task_struct *task, struct css_set *cset)
-  */
- static void cpuset_fork(struct task_struct *task)
- {
-+	/* Only a new process handles its mm, not a new thread */
-+	struct task_struct *mm_done = task;
- 	struct cpuset *cs, *oldcs;
- 
- 	rcu_read_lock();
-@@ -3865,7 +3904,7 @@ static void cpuset_fork(struct task_struct *task)
- 	attach_ctx.cpus_updated = attach_ctx.mems_updated = true;
- 	attach_ctx.task_work_queued = false;
- 	attach_ctx.old_cs = oldcs;
--	cpuset_attach_task(cs, task);
-+	cpuset_attach_task(cs, task, &mm_done);
- 	if (attach_ctx.task_work_queued)
- 		schedule_flush_migrate_mm();
- 
--- 
-2.34.1
+ Documentation/arch/arm/at550.rst                   |  56 +++++++
+ Documentation/arch/arm/index.rst                   |   1 +
+ .../devicetree/bindings/arm/sirf,at550.yaml        |  22 +++
+ .../bindings/input/touchscreen/sirf,at550-ts.yaml  |  40 +++++
+ .../interrupt-controller/sirf,at550-intc.yaml      |  46 ++++++
+ .../devicetree/bindings/mmc/sirf,at550-sdhci.yaml  |  50 ++++++
+ .../bindings/timer/sirf,at550-timer.yaml           |  51 ++++++
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ MAINTAINERS                                        |  17 ++
+ arch/arm/Kconfig                                   |   1 +
+ arch/arm/Makefile                                  |   1 +
+ arch/arm/boot/dts/Makefile                         |   1 +
+ arch/arm/boot/dts/sirf/Makefile                    |   2 +
+ arch/arm/boot/dts/sirf/at550-ypl514si.dts          |  63 ++++++++
+ arch/arm/boot/dts/sirf/at550.dtsi                  |  69 ++++++++
+ arch/arm/configs/at550_defconfig                   |  35 +++++
+ arch/arm/mach-at550/Kconfig                        |  13 ++
+ arch/arm/mach-at550/Makefile                       |   2 +
+ arch/arm/mach-at550/at550.c                        |  11 ++
+ drivers/clocksource/Kconfig                        |   6 +
+ drivers/clocksource/Makefile                       |   1 +
+ drivers/clocksource/timer-at550.c                  | 174 +++++++++++++++++++++
+ drivers/input/touchscreen/Kconfig                  |  10 ++
+ drivers/input/touchscreen/Makefile                 |   2 +
+ drivers/input/touchscreen/at550-ts.c               | 123 +++++++++++++++
+ drivers/irqchip/Kconfig                            |   5 +
+ drivers/irqchip/Makefile                           |   1 +
+ drivers/irqchip/irq-at550.c                        | 153 ++++++++++++++++++
+ drivers/mmc/host/Kconfig                           |  10 ++
+ drivers/mmc/host/Makefile                          |   2 +
+ drivers/mmc/host/sdhci-at550.c                     |  54 +++++++
+ 31 files changed, 1024 insertions(+)
+---
+base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
+change-id: 20261117-at550-rfc-v1-2591185a2fe8
+
+Best regards,
+--  
+Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+
 
