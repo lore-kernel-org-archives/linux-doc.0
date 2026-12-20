@@ -1,64 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774907;
-	b=eQXJn0OAYQ34X43dytea/HUJUZynSzfTBDZGpUeTAoNq7UEtOCMLk2KSk528qWc/rpB5
-	 WpDC+r0+lF+jZ0Li6WK8Ugev6n1iA5Flp1xjTdjhOAYkmjX0JyakkYlOU0RwCuyWGujIb
-	 vICpZt1604DNoCHJKYZXo/l+jatx2d40zmm1GKORDqX6e6TimhQTBpMM8p8+c0pBB3FZM
-	 8LCwBbp20LNszkv4yaAX+HRcuwr+5ZHfoGY8XfciOpkwvDjs7n20VRSFIgQvqG33LhzhT
-	 j+vYJEdRD41s6jGioWgfNxPd5gJZT5uQ1r1isp4Q8cQ3EFes2DbLAtHiDxinX6x+nQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774907;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4uQy4EFiT0p8aKp9gSWmp5cANIgNPsfntyGewXu9Wfg=;
-	b=0U80maLE4n/QYjAm3K4KQE7Z3DGp8Y7L4SeF6APW1DVudCVNd7J+ukQD4tTjanP3tSUK
-	 XQccPF1UC0Nt4g0kUjd/CF153KFR+bPYXuDFEn1029Gym822i6zD65DXXJ33hSFO4rTW1
-	 00rZG2uYLjYn1T/eM8kk9E0sE36sTSSczUv0tpgt7v34ouf4xviRJHJuNgrPXtQ+Pj9MF
-	 QxuIJVj/cQ9IOJ1WIHIyXPhxxAB7/BuYsX5P1fEkpqIrPvcm6uvcCkElYVbtFkTLP/PUU
-	 9f0jFeeir70gPKla6WRJOFhziuNnNi85Ukar+m/8dY8q4zTGdmVzKb+NUp/Di3IQLYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNR9Qw5G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797776610;
+	b=ZxBh0myR8GofTnLCe3v5L9Gk3mgZcbm8LdnI+ff8ctQcZkt2v8MaAX7ov7d0+tZHP9fT
+	 Nhc4g5tmYD51MhFeRY4tTDT85r661iep1qKUx/J/4Ke/MRu6fMTxhYF7oA5UYRv25D7zw
+	 8WnThTg7cwfDSC7aH4/HMjvstazmoz4y9me/RLs128EDCjldfZAt5d6Djhi3xw+FLC/GF
+	 4c4NG481M+nmwQYitncq5ZG7gT4YMjHseFsgXsF8SPQ4RuzqPKw4EvzwkkYHWVdgqBRZy
+	 5ip0+vEFtia6BUUuJ5eLP9Odx4TjLhy//FVy5TJ/dOLDHrlgUzoxA9fSCfLMMsTPKeg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776610;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=b47dfIYalzIywrmCfIu9dy07Ub8WPubZREUCoUT1A4I=;
+	b=0DOwpewotHVdd37CzzM6LPzAoOd9vl25ET7y5kfOGvf44pmZZNrs2rxPedG8PBnBJHtJ
+	 xWMha+U3OrA51ZpK/ip+x1NabYLQatXiCPGYFQIi2zO0cBC2b6+rLoVamGRJkDdA3bq3m
+	 P1JoDCxyMa+46eHxKud606AABiSe5JHYig9BWaBVX/M5gdWDXHz3jSKngkUuYMAU4KvRr
+	 c+EQh7RyEUa4TvR3dpTAiNgHEpwMrJ/sUnenBoJrBELanSgDCNZuTZkjvGfRwDyg11gIY
+	 kfYdFulmq1D/TB19qiTBmLtyWjDhCBHwTmuXIrc9/kmomAkjIYbEFGvp3B+Z+sKCaXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tS2A9qRo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CE0606A31A;
-	Sun, 20 Dec 2026 13:55:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50951606A325
+	for <linux-doc@vger.kernel.org>; Sun, 20 Dec 2026 14:23:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50951606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNR9Qw5G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AB8B1F000D9;
-	Sun, 20 Dec 2026 13:55:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797774907;
-	bh=4uQy4EFiT0p8aKp9gSWmp5cANIgNPsfntyGewXu9Wfg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hNR9Qw5GtejhQH8OQP8Bdr5iAzUQkCP27MyvBm/6b1f2d1m6ZTw0Kh8xYIhOZP+AS
-	 767GYahlq7624IHPBcjmcGDvU22pu75lQUAWtW66jYAeohdHq6ofDVTZ5B6Lnla4z/
-	 xBAwqWhoDVAFeru4+9fx3fMTFmBV+P0FLV9DpFuv9/6L3FTEVl3iD3rADu69lGbOXR
-	 EenOmli+FUwZ1ji1F9m6qwKZXvqYf00PAirX7E4gojyaK3wrhnWda24UaYvwxNrdzh
-	 JeYFSUSsozoHrhqiSvD8XZ5FpzFjGikGI5j/USYPHL75n1Pp7HN2MVvm3SFytnop/m
-	 P+C9lir08SU9g==
-Date: Sun, 20 Dec 2026 13:54:56 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Rupesh Majhi <zoone.rupert@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Antoniu Miclaus
- <antoniu.miclaus@analog.com>, David Lechner <dlechner@baylibre.com>, Eddie
- James <eajames@linux.ibm.com>, Joel Stanley <joel@jms.id.au>, Jonathan
- Corbet <corbet@lwn.net>, Lucas Stankus <lucas.p.stankus@gmail.com>, Marcelo
- Schmitt <marcelo.schmitt@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
- Petre Rodan <petre.rodan@subdimension.ro>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>,
- linux@analog.com, linux-doc@vger.kernel.org, linux-iio@vger.kernel.org,
- crofts@kernel.org
-Subject: Re: [PATCH v6 0/8] iio: debugfs register access through regmap in
- the core
-Message-ID: <20261220135456.03c36f8e@jic23-hlaptop>
-In-Reply-To: <20261220000055.301209-1-zoone.rupert@gmail.com>
-References: <20261220000055.301209-1-zoone.rupert@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tS2A9qRo
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9215934a14cso41415016d6.0
+        for <linux-doc@vger.kernel.org>; Sun, 20 Dec 2026 06:23:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797776609; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FRXTcaBhRcpGXdcWlDE8AoL1F3u5mpF9wYDK+e5qZB5JeZxV2T/iq5BG/NGzVx0SMA
+         6Rk3MApCUEIQLmiJ2nCGrSA174g1wNpuHXpCT/jvhlvP1Bql0cVnvoCXPt+i0nKja+j9
+         /DaCCc5g8fgxCb/Yzhab2P13GuplSYy06BygQoQ2S1gAlU4+GTisUX8hWlqDpfSsoOT6
+         fQ9zGyoTHH00IuQhZMuy3DtvnA+63vheFOPY27c9Jil4ZfTJIEEt3M8rSafg+iuA3+yE
+         uIJCxxPfdEVv6rcOkE/hhYKRFYEkN18mHI1f25FsuNUsuqdKD2TJdF8qh0LM2B2zfvmk
+         7Ffw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=b47dfIYalzIywrmCfIu9dy07Ub8WPubZREUCoUT1A4I=;
+        fh=dFdaTU8bUNWZu8/A7cYK4dwHi+eI5JRv7+WMb/YtFDg=;
+        b=bfEpcP6z+UBfV7WwVTZfm+auJ5/ZKefmHlbDJR1w78fbgqWCxntowGsdBjtaiiBY5r
+         x361DAmXl85ggchcgw2VgbSm3qI2QG2tYx9/yW2wvUhuR0eKo5RImNDIFH+ZnIg/XTq3
+         MlbO7roB+Rmje67gRF2q4OGhC56mXQ3T1y8UWSsPwZQFxbPzPwmONaBoe1yKoXFnsJdE
+         x4/sCVpzkVEBqvZPfdWTs8jdVi/oTtXbWpk5hlBceCxJm0PrYxbY23AT4+ObPec7pVxn
+         gVTCSyrEwJ3BQtLwaf37m2v+56gcUcc4WG6w9rMOehMgZHcaCSG9rADREavkClu3nNmc
+         Blew==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797776609; x=1798381409; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=b47dfIYalzIywrmCfIu9dy07Ub8WPubZREUCoUT1A4I=;
+        b=tS2A9qRo2SBu0YHbarlvC2tQdOS9ECNOanJiHr1rUdQte1e7meUnfaYF+ATV7PhvlT
+         5cRq5SC7ffHVGywYTUDfDUdF3EVXJfNMvS0EypgM7ghIEP9By00gY5PDBWz05tHQLT4c
+         +WwCeS8UYu7ZX9NGs137Ok18oHZy+T5H3FGjqBtHpXDxHyM9caInFN8kS9JQdMoQkeNM
+         yrwpvZcZHCYPuamkX1fgX0qZhVkaTIpARNJ+Js91ac5n/2CTH5fILX/98fKBMLuMNvbj
+         pjAxvqn5pfRUJANJ+8GQvBGAT5rVAlw3ZiM8V4tmIBN6iGfxzjHUX4qMr8KDWAkCR0LL
+         JO/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797776609; x=1798381409;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b47dfIYalzIywrmCfIu9dy07Ub8WPubZREUCoUT1A4I=;
+        b=x1pCqQoU9x8UbhViP8phWs7aTDtxEU6Mbh71tnMHCXry9U6t+GAX61UIb9zsLSQG4c
+         PzDfhEQcG+E7F6Be0JQG27za98Pfi6nmXlwOjILuaRcHV2N66O/fkN5RPJKj9H16rMpq
+         ptRYlv2vdWgzIRHMWaDuRIApzd/EtGqJIEyk1CdvnsuzvYX3p1/13mjMBikClN0cv/tL
+         M/4je38WbVESHbii0z8NTehU8IUePiIHuRXT5mxdlB87kfa5GTl7VEaptsjM2N2WDbk6
+         xdMF2iRWewOm9ir6lQH9Pdl2ZkmDPr5ublzGNg+Fs2mKOvRxRXxBKS+Kae9PGSl2xgdE
+         Bprg==
+X-Forwarded-Encrypted: i=1; AL+hErF+/gWVWle6x0yaw6iKPReoFqtpv+V8T2qLzHBcCZ9+GS7rb3Wpm3Nn+qGVR3GV20S3l1+4ZDT6W90=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0Fm9YBF2d5XmSyoXf4iHprdMSPeUD7b6wDaUy5aRTy77dpSuI
+	0/jA52Rrex8qNW2ee8O7KJUMnl3P/DMymUxXJ+av/TyKobdszuACd2iAE2r5BsXa/72CKtpBKpi
+	msqDgg74U/HvIHtrGwkYfdtw7DNbVC1dEznCT+AM=
+X-Gm-Gg: AZFdTZeCNO8V4J4Zs8640i7nDggcbqeFvu/v1fq2CO/2oMYuQtUXZK4GjUe1izD8niP
+	qJKSNDPkb46zuioeAy/4QqmuWlPZPLbliXhcHCc0bQRzgOvLlEw1L+aFaZtHHx76/9RBkz/J6js
+	vE/5BYujwE0aqlvXvb+JTJgGHKxl8BtWQJeJv3VWi1ps9b0PuIiA3W8ccasDHKXiZPL6nbfNHOt
+	rN8E7POzVkkh/pPF4MYXET1z3Bry6Yn/uoz+RXSOQnAOYmbtXOtdq3KZeA2rASjzMMRfkOv41d2
+	qZzpRG1mEjhsnDNg6SRId/2ivfdLIP3dPLwNhbEmAkHxGHbb9E52jtV/8FYrPyNukDH9tORMPLL
+	pj5SFe5VJe/K67+lG9VicxRKftgeT3SRvLVoJzOO3oVUcf22H8hxsSSBZ1GuEgC2jxrydCpyRrc
+	aeTA1d0Yzolj02oqHa6bONoKDRQE3tab81X+k20mtw67lm07cYUh5YdsWLVGQMQyuJvGBXql/Nk
+	CufHO9ERyDK2+A/DuN37mo6z/ASXZiPxIs8y6J3/8evnyodNolPPxiA10+O7YDJf+M0oSByxaj4
+	NLVQ6HA/RuAgfJgwQ4bi
+X-Received: by 2002:a05:6214:5f12:b0:924:693d:4e50 with SMTP id
+ 6a1803df08f44-9246eb937damr76567476d6.16.1797776609259; Sun, 20 Dec 2026
+ 06:23:29 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,90 +107,53 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261217031405.39730-1-lucasadramalho@gmail.com> <20261217031405.39730-2-lucasadramalho@gmail.com>
+In-Reply-To: <20261217031405.39730-2-lucasadramalho@gmail.com>
+From: Daniel Pereira <danielmaraboo@gmail.com>
+Date: Sun, 20 Dec 2026 11:23:17 -0300
+X-Gm-Features: Aa3M54o1G8rrkfy8KMNFeESE1C7qAasZtV4LlqMyf8J1-XG05ctpBL48nHmwFhU
+Message-ID: <CAMAsx6cAzRaY1xU+PWq1KC6+xkrZa3NaFEGBe_D-a=fudUU2Gg@mail.gmail.com>
+Subject: Re: [PATCH 1/3] docs: translations: pt_BR: wrap long lines at 80 columns
+To: lucasadramalho@gmail.com
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 20 Dec 2026 02:00:47 +0200
-Rupesh Majhi <zoone.rupert@gmail.com> wrote:
+Em qui., 17 de dez. de 2026 =C3=A0s 00:14, Lucas Adryell Ramalho
+<lucasadramalho@gmail.com> escreveu:
+>
+Hi Lucas,
 
-> More than 25 IIO drivers implement .debugfs_reg_access() with only a
-> regmap_read() or regmap_write() on the regmap of the parent device.
-> Patch 2 adds a core helper for that, patches 3 to 6 use it in four
-> drivers and patch 8 adds register access to dps310 with it. The other
-> drivers can follow in batches. Callbacks that take a lock or claim
-> direct mode around the access are left alone.
-> 
-> Patch 1 moves the kernel-doc of iio_get_debugfs_dentry() to the C file,
-> as asked on v3. Patch 7 is new: Sashiko found on v4 that two dps310
-> registers are read from the regmap cache, which shows in debugfs.
-> 
-> Patches 7 and 8 are tested on a DPS310 on a BeagleBone Black. I don't
-> have the other parts, so adxl313, adxl372, bma220 and ina226 were run
-> on i2c-stub under QEMU: direct_reg_access gives the same results before
-> and after.
-> 
-> Based on iio togreg.
-Applied to the testing branch of iio.git.
+> +++ b/Documentation/translations/pt_BR/admin-guide/bootconfig.rst
+> - [bootconfig params][cmdline params] -- [bootconfig init params][cmdline=
+ init params]
+[...]
+> + [bootconfig params][cmdline params] -- [bootconfig init params][cmdline=
+ init
+> + params]
 
-Usual stuff applies at this point in a cycle. I'll be rebasing that on rc1
-once available.  Until then it'll not be included in linux-next
+Why wrap this one? It is a single line in the English text, and now it
+is split in the middle of "[cmdline init params]".
 
-thanks
+> +++ b/Documentation/translations/pt_BR/admin-guide/perf-security.rst
+> -  uid=3D1003(capsh_test) gid=3D1004(capsh_test) groups=3D1004(capsh_test=
+),1000(perf_users) context=3Dunconfined_u:unconfined_r:unconfined_t:s0-s0:c=
+0.c1023
+> +  uid=3D1003(capsh_test) gid=3D1004(capsh_test)
+> +  groups=3D1004(capsh_test),1000(perf_users)
+> +  context=3Dunconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
 
-Jonathan
+Same here: this is the output of "id", which prints a single line.
 
-> 
-> v6:
-> - 1: Return section says "or an error pointer if it could not be
->   created" rather than "if debugfs is not available" (Andy)
-> - 7: add the Fixes tag for the driver that introduced the volatile list
->   (Jonathan)
-> 
-> v5: https://lore.kernel.org/linux-iio/20261212095408.134360-1-zoone.rupert@gmail.com/
-> - 1: add the Return section (Andy, Jonathan)
-> - new patch 7: dps310 FIFO_STS and RESET volatile (Jonathan)
-> - Reviewed-by from Andy on 1 and 2
-> 
-> v4: https://lore.kernel.org/linux-iio/20261206100326.45569-1-zoone.rupert@gmail.com/
-> - new patch 1: kernel-doc of iio_get_debugfs_dentry() moves to
->   industrialio-debugfs.c (Andy, Jonathan)
-> - 2: no change to that kernel-doc any more
-> - 2: regmap lookup split from the declaration (Andy)
-> 
-> v3: https://lore.kernel.org/linux-iio/20261204181105.150419-1-zoone.rupert@gmail.com/
-> - rename to iio_access_debugfs_regmap_reg() (Andy)
-> - 1: kernel-doc of iio_get_debugfs_dentry() moves inside the #if (Andy)
-> - Reviewed-by from Andy on 2 to 6
-> 
-> v2: https://lore.kernel.org/linux-iio/20261128184025.87548-1-zoone.rupert@gmail.com/
-> - 1: the helper moves to industrialio-debugfs.c and is NULL without
->   CONFIG_DEBUG_FS (Andy)
-> - Reviewed-by from Nuno on all, Tested-by from Petre on 4
-> 
-> v1: https://lore.kernel.org/linux-iio/20261124065016.185124-1-zoone.rupert@gmail.com/
-> 
-> Cc: crofts@kernel.org
-> 
-> Rupesh Majhi (8):
->   iio: core: move iio_get_debugfs_dentry() kernel-doc to the C file
->   iio: core: add iio_access_debugfs_regmap_reg()
->   iio: accel: adxl313: use iio_access_debugfs_regmap_reg()
->   iio: accel: adxl372: use iio_access_debugfs_regmap_reg()
->   iio: accel: bma220: use iio_access_debugfs_regmap_reg()
->   iio: adc: ina2xx-adc: use iio_access_debugfs_regmap_reg()
->   iio: pressure: dps310: mark FIFO_STS and RESET volatile
->   iio: pressure: dps310: add debugfs register access
-> 
->  Documentation/driver-api/iio/core.rst |  2 ++
->  drivers/iio/accel/adxl313_core.c      | 12 +--------
->  drivers/iio/accel/adxl372.c           | 15 +----------
->  drivers/iio/accel/bma220_core.c       | 12 +--------
->  drivers/iio/adc/ina2xx-adc.c          | 15 ++---------
->  drivers/iio/industrialio-debugfs.c    | 37 +++++++++++++++++++++++++++
->  drivers/iio/pressure/dps310.c         |  4 +++
->  include/linux/iio/iio.h               |  8 +++---
->  8 files changed, 52 insertions(+), 53 deletions(-)
-> 
-> 
-> base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+> +++ b/Documentation/translations/pt_BR/process/maintainer-tip.rst
+> -    x86/intel_rdt/mbm: Corrigir o manipulador de overflow do MBM durante=
+ hotplug de CPU
+> +    x86/intel_rdt/mbm: Corrigir o manipulador de overflow do MBM durante=
+ hotplug
+> +    de CPU
 
+This is an example of a commit subject, which must be a single line.
+
+Thanks,
+Daniel
