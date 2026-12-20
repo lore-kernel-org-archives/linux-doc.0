@@ -1,60 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727968;
-	b=nYwc1oT+m+6xFx4bFD/rymM3DcLc4ObTAhCgRayl1yruC7mX7LhCKcSi6+QkWZYdZM9p
-	 J/eVwufxv1F2fpalqdHI806RDvSr+5TeWlAD2hghuKPL2VDheeV0LpCA83k47fwaJ007n
-	 NxNHvV7BD8Oo1mkfqMNyNLikOIJ46xFyz0VSumYPQN+LdWCa3lcBQKYhgFmaJ2grT5reJ
-	 swOFtAY7mBLIpICKeUZqJO4a92ivg81UrQIrJsOAD5k40leo80GdbeEuKBlJJIauPBD2e
-	 pkTH2K8hsDYjr4UnzPERi9CaEpFigXHMpwzxAYjjxVH6ZnIlC6FepgzFqKDVvOjrTFQ==
+	t=1797728167;
+	b=UJaXojwM3+0Jxm9/VY2BlVsprVWp7opHN8pcQkqW8DYcw4ikYi1p77s6v5hqxPX/wZpG
+	 FiSSZ14H7sp9pDCRKQnJ2uxK36hpjA+kR2QZ2YpYiWYrrRsAHAEZ2H/U2l4ne3ZflmBOj
+	 RS8AjwhopH6z5XDxwdXe8cuWJTjQuB746SNFFBXlXPTKtKAWaMdI2A0DkT8h3J/E1Kl3W
+	 1uALeom+g4Fn85E9K02yEtZGpddyf9dEIqnlhH2/zS2Da8ThpYxdRB0F/T9XR8tuXJuwn
+	 QxF21yWSwu5N66+iWnUuvv0H7EsM2qvkIP1QAWGjvi5OmTfWwDoacPgt5F3CCREwBGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728167;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Rx3XITn+VPeIjiybd1UU86BRkU2SiGTU77pJ9UYF3+4=;
-	b=ZzgPUcUhSVEndvPvISVigjmfQNVvea4u1ne3HkUA+vsFAPgrwT8boKcyho+eLuvH1NNW
-	 /wsMFf8JVybCOqe5LxdcivhZrrKrbt0C3tqVNlkNchORvoE38Rzow7r1WzSacvwCAW8vw
-	 7iBZNNST7J3L0D1vwW+5RQB/FV11tQ7pTNdSKmk9QPbe29RsbHu+YPH18ey2TB7p6e8xX
-	 btKMi0GXEcG7MJ7FCKpTj3jycJWRPIFMMupORomqeiCTbvtZy0Hoqva2yevjtTY3nbgmy
-	 6vJnb+q9x2Gpl3deCOt6V4EIxzmvYkH1jFPntd3yIhQcscxlUDU2DUQD3Sr5WdvFGkQ==
+	bh=AE1QITrjaPw92gwUkTEh8YMm9/nD5C3YCZkOAI+Z56U=;
+	b=5fs2Zuav90YHhg+r2TOPkwVC9/v4WlgB2URH4rSYdESbVPvqixBxybDU92K+FYvZ81Vo
+	 u6Z/ApY7XQrKu7Q9yinxtOrZjkYOmK0PshdSquKz8Pux6QcRCjEXHlAgIrVA9bIIen723
+	 xQuUS4j/BMjx922GURUN2fJKdmBCJAEfNCt5+8qoXmNkBy++qsQXtgxCITh4HA++sLi0m
+	 6w3/L2SbB+h+Hzj7+7ivY//uhHekxrZ4jxc4eFMuJ/ytkateTMMIQS7W8KNVeRB2DYRrM
+	 1aCjad2maWeg9BeEIpVg/NxXJEYgbjLIUqnEUXjX/vuNsZV3qSBK5XZTXijpdyslOSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9iKlF7h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc673xNn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4414606A332;
-	Sun, 20 Dec 2026 00:52:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73282606A332;
+	Sun, 20 Dec 2026 00:56:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9iKlF7h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8078B1F000DA;
-	Sun, 20 Dec 2026 00:52:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc673xNn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53EFC1F000D9;
+	Sun, 20 Dec 2026 00:56:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727968;
-	bh=Rx3XITn+VPeIjiybd1UU86BRkU2SiGTU77pJ9UYF3+4=;
+	s=k20260515; t=1797728167;
+	bh=AE1QITrjaPw92gwUkTEh8YMm9/nD5C3YCZkOAI+Z56U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=m9iKlF7h1A53PHegkOp8t48MeSthlQMihAN4rvAQrCD0XgYwgH4JyFh/APOSAAIB+
-	 ec/G/06tgSaP9d4eNNpNaeyXYWHM0M3Qjglh7I7aUH/aD2EZVG+1CPTPLoqG4gs7K3
-	 6B+SgNi7gvJIglhBraKVTPEEP5zWsazzzW/m05Nqqn7oYapS8IlD3BHNEfcW626MXu
-	 xRk72RumQPwXw/ZNXzPZuhPR2Vp6MQdleYs66KgHphLN8PP+24HpN7nxqgwk9JezRG
-	 SQMftWJiJ1OnsHYdTfznRo0K67UlIGYml2xqxg14aCN8rLpsBuDSiStZjwdmtCkxfg
-	 LymQQ66JBEQJg==
-Subject: Re: [PATCH net-next v2 1/2] net: ethernet: ti: cpsw_new: pass unknown
- VLANs to host in promiscuous mode
+	b=lc673xNnnXA2s2HCGc4GrE0nPJWAE1ueZrnURYqcCIspwFeewRgrBPhtpVqEwva22
+	 qNrHzZzJi0IMe1V/KTkjzlPZQrSi6UYy4KD9ZYSojjY4ChveiXotETQyOR1qemXbV/
+	 AshKDKXbWJhtKOgrEMFJ/yIFOZACg5wTRH3A3sR9WPM7R2hqQ9qxKMb6IX48juleLb
+	 hhSw6T2K0Y8P9Xzru+HlgWNqY16cS+RgACNr9Ku10mrtx6HXdFd1NeE3yyKza9smSk
+	 e3eiI52CVaYfT9ZvI6HueI/OzawmZ/6Hvwz2688i2QT0RFSJNermhShJuhdM7rNK11
+	 8Tv0Vuphc+ntA==
+Subject: Re: [PATCH net-next v8 1/3] xfrm: make the head private before the
+ output path writes to it
 From: netdev-bot+sashiko@kernel.org
-To: alexander.sverdlin@siemens.com
-Cc: netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, kmehltretter@gmail.com,
- haokexin@gmail.com, lgs201920130244@gmail.com, aleksandr.loktionov@intel.com,
- ilias.apalodimas@linaro.org, m-karicheri2@ti.com, grygorii.strashko@ti.com,
- mugunthanvnm@ti.com, linux-omap@vger.kernel.org, linux-doc@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:52:47 +0000
-Message-ID: <179772796706.3147.11821781796429475636@kernel.org>
-In-Reply-To: <20261218171001.2678600-2-alexander.sverdlin@siemens.com>
-References: <20261218171001.2678600-2-alexander.sverdlin@siemens.com>
-X-sashiko-severity: High
+To: julius@bairaktaris.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
+ ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
+ alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
+ tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me, nhudson@akamai.com,
+ mboone@akamai.com, ameryhung@gmail.com, izaiahsun@gmail.com,
+ zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:56:03 +0000
+Message-ID: <179772816387.3147.8955812501654306965@kernel.org>
+In-Reply-To: <20261218102241.3268842-2-julius@bairaktaris.de>
+References: <20261218102241.3268842-2-julius@bairaktaris.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
@@ -67,10 +78,10 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 2 · Low: 2
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,263 +89,156 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new Unknown VLAN member state is lost after suspend/resume.
-- [High] The patch breaks the hardware port isolation of dual-MAC mode.
-- [Medium] The commit message names LAN9303 as the motivating case, but
-  the patch only helps VIDs that have no ALE VLAN entry.
-- [Medium] Speculative, needs TRM confirmation.
-- [Low] The commit message describes a user-visible breakage ("This
-  breaks DSA switches with VLAN-based tagging protocols ...") but has no…
-- [Low] The new comments contradict the documentation added by the same
-  patch: - cpsw_init_host_port_dual_mac() says "Unknown VLANs never…
+- [Medium] The new xfrm_skb_check_space() call in xfrm_output() is meant
+  to make room once, so that xfrm_output_one() does not expand the head…
+- [Medium] The subject promises to make the head private before the
+  output path writes to it, and the commit message says…
+- [Low] The patch fixes a long-standing, user-visible bug, but has no
+  Fixes: tag and no Cc: stable.
 
 --
 
-net: ethernet: ti: cpsw_new: pass unknown VLANs to host in promiscuous mode
+xfrm: make the head private before the output path writes to it
 
-In dual-MAC mode, this patch makes the ALE Unknown VLAN member list follow
-the promiscuous slave ports. Frames with VIDs unknown to the ALE then reach
-the host, which DSA taggers such as LAN9303 rely on. It also limits the
-Unknown VLAN multicast flood masks to the host port, clears these registers
-in switch mode, and re-applies rx mode after a devlink switch mode change.
+This patch changes xfrm_skb_check_space() so that it also expands the head
+when the skb is header-cloned. Before, it expanded the head only when
+headroom or tailroom was short. It also adds a call to
+xfrm_skb_check_space() on the crypto offload GSO path in xfrm_output()
+before SKB_GSO_ESP is ORed into the shared info. The goal is that a clone
+held by a packet socket on an xfrm interface no longer sees headers
+rewritten under it.
 
-> diff --git a/Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst b/Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst
-> index 2f3c43a32bfc2..aa5e6ef78e6bf 100644
-> --- a/Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst
-> +++ b/Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst
-> @@ -32,7 +32,11 @@ Dual mac mode
->     So, Ports in promiscuous mode will keep possibility of mcast and vlan
->     filtering, which is provides significant benefits when ports are joined
->     to the same bridge, but without enabling "switch" mode, or to different
-> -   bridges.
-> +   bridges. Frames of VLANs not known to the ALE are still passed to the
-> +   Host on ports in promiscuous mode, which is required e.g. by DSA tagging
-> +   protocols encoding the source port in the VID. If both ports are in
-> +   promiscuous mode, unknown unicast of such VLANs can be forwarded between
-> +   them.
-
-[Severity: Medium]
-Does this work for LAN9303 on most boards? lan9303_rcv() in
-net/dsa/tag_lan9303.c takes the source port from VID bits 0-1. Frames from
-the switch therefore carry VID 1 or 2, optionally with BIT(3) or BIT(4)
-set.
-
-In dual-MAC mode, cpsw_port_add_dual_emac_def_ale_entries() makes each
-slave's port_vlan a known VLAN. Its members are the host plus that slave,
-and the host is in the untag list:
-
-    cpsw_ale_add_vlan(cpsw->ale, slave->port_vlan, port_mask,
-                      port_mask, port_mask, 0);
-
-port_vlan comes from ti,dual-emac-pvid. Without that property,
-cpsw_probe_dt() falls back to port_id, which is 1 or 2. Most in-tree
-am335x/am437x/dra7 board DTs that use ti,cpsw-switch set pvids 1 and 2.
-
-If the VID equals the other slave's pvid, the VLAN is known and the conduit
-port is not a member. VID_INGRESS_CHECK still drops the frame, because the
-Unknown VLAN member list doesn't apply to known VLANs.
-
-If the VID equals the conduit's own pvid, the frame is accepted. However,
-cpsw_rx_vlan_encap() sees p0_untag set for that VID and strips the tag
-without setting a hwaccel tag, so lan9303_rcv() can't recover the source
-port.
-
-The same applies to any VID that becomes known through ndo_vlan_rx_add_vid
-on the other slave.
-
-Should the documentation and the commit message say that the dual-EMAC
-reserved VLANs must not collide with the VIDs used by the tagger?
-
->   - learning disabled on ports as it make not too much sense for
->     segregated ports - no forwarding in HW.
->   - enabled basic support for devlink.
-> diff --git a/drivers/net/ethernet/ti/cpsw_new.c b/drivers/net/ethernet/ti/cpsw_new.c
-> index 9ea7b6ffc992b..908f418c58720 100644
-> --- a/drivers/net/ethernet/ti/cpsw_new.c
-> +++ b/drivers/net/ethernet/ti/cpsw_new.c
-
-[ ... ]
-
-> @@ -91,8 +92,10 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
->  	 */
->  	for (i = 0; i < cpsw->data.slaves; i++)
->  		if (cpsw->slaves[i].ndev &&
-> -		    (cpsw->slaves[i].ndev->flags & IFF_PROMISC))
-> +		    (cpsw->slaves[i].ndev->flags & IFF_PROMISC)) {
->  			enable_uni = true;
-> +			unknown_vlan_member |= BIT(i + 1);
-> +		}
-
-[Severity: High]
-With both slaves in IFF_PROMISC, the Unknown VLAN member list becomes 0x7
-(host plus both slave ports). Can this create a hardware forwarding path
-between the two slave ports?
-
-cpsw_init_host_port_dual_mac() limits only the unregistered and registered
-multicast flood masks to ALE_PORT_HOST, and the ALE has no unknown-unicast
-flood mask. Learning is disabled, and unicast entries are tied to the
-reserved VLANs.
-
-So a unicast frame that arrives on one port with any VID unknown to the ALE
-passes VID_INGRESS_CHECK and is flooded in hardware to the other slave.
-ALE_PORT_UNTAGGED_EGRESS stays 0, so the frame leaves with the sender's
-802.1Q tag.
-
-Both slaves are usually promiscuous in the setups cpsw_switchdev.rst
-recommends dual-MAC mode for:
-
-  - both ports in one bridge without switch mode
-  - each port in its own bridge
-  - both ports used as DSA conduits
-  - tcpdump running on both ports
-
-In that case, could an L2-adjacent sender on one segment inject tagged
-frames into the other segment without the host seeing them? That would
-bypass netfilter, ebtables and bridge VLAN filtering.
-
-With both ports in one bridge, the host also receives a copy because
-P0_UNI_FLOOD=1, and it may forward that copy again, so frames get
-duplicated.
-
-Hardware forwarding also ignores the bridge's STP port state, so a
-redundant link isn't blocked for these frames. Learning never makes them
-known, so can they loop indefinitely?
-
-Before this patch the member list was 0 and these frames were dropped. The
-new documentation mentions this in one sentence, but the same section still
-says "segregated ports - no forwarding in HW", and users can't opt in or
-out.
-
-Is it intended that dual-MAC mode loses port isolation whenever both ports
-are promiscuous?
-
->  
->  	if (!enable && enable_uni) {
->  		enable = enable_uni;
-> @@ -104,6 +107,11 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
->  		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
->  				     ALE_P0_UNI_FLOOD, 1);
->  
-> +		/* Let frames of unknown VLANs pass the ingress check of
-> +		 * the promiscuous ports, the flood masks keep them to the host
-> +		 */
+>     Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 
 [Severity: Low]
-This isn't a bug, but this comment and the one added to
-cpsw_init_host_port_dual_mac() contradict the documentation and commit
-message from the same patch:
+This fixes a user-visible problem that has been around for a while: a
+packet socket clone reads corrupted IPv4/IPv6 headers with a BEET mode SA.
+Should it carry a Fixes: tag, and possibly Cc: stable?
 
-    /* Unknown VLANs never reach the slave ports, see cpsw_set_promiscious() */
+The v8 changelog says the patch was rebased onto net-next. Would the net
+or ipsec tree be a better target, so that stable kernels pick up the fix?
 
-The documentation and commit message both say unknown unicast of unknown
-VLANs can be forwarded between two promiscuous ports. Only the multicast
-flood masks are limited to the host, and unknown_vlan_member includes every
-IFF_PROMISC slave port.
-
-The unchanged "segregated ports - no forwarding in HW" line in
-cpsw_switchdev.rst also stops being true in that case.
-
-Could these comments and that line be updated?
-
-> +		unknown_vlan_member |= ALE_PORT_HOST;
-> +
->  		dev_dbg(cpsw->dev, "promiscuity enabled\n");
->  	} else {
->  		/* Disable unknown unicast */
-> @@ -111,6 +119,9 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
->  				     ALE_P0_UNI_FLOOD, 0);
->  		dev_dbg(cpsw->dev, "promiscuity disabled\n");
->  	}
-> +
-> +	cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
-> +			     ALE_PORT_UNKNOWN_VLAN_MEMBER, unknown_vlan_member);
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index 60ffe9549c094..fc3825b5500a4 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+> @@ -34,12 +34,13 @@ static int xfrm_skb_check_space(struct sk_buff *skb)
+>  		- skb_headroom(skb);
+>  	int ntail = dst->dev->needed_tailroom - skb_tailroom(skb);
+>  
+> -	if (nhead <= 0) {
+> -		if (ntail <= 0)
+> -			return 0;
+> +	if (nhead < 0)
+>  		nhead = 0;
+> -	} else if (ntail < 0)
+> +	if (ntail < 0)
+>  		ntail = 0;
+> +	/* The mode and type outputs write into the head: make it our own. */
+> +	if (!nhead && !ntail && !skb_header_cloned(skb))
+> +		return 0;
 
 [Severity: Medium]
-This needs checking against the TRM: does the ALE_VLAN_AWARE bit interact
-with this register? cpsw_init_host_port() always sets it:
+The commit message says xfrm_skb_check_space() runs "before every mode
+output, type output and offload encapsulation, for every mode, family and
+transform of a bundle". Does that hold for IPTFS?
 
-	cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_VLAN_AWARE,
-			     CPSW_ALE_VLAN_AWARE);
+IPTFS does its encapsulation in dst->output: iptfs_output_collect() queues
+the skb, and iptfs_output_queued() later runs from a timer. Both run before
+xfrm_output(), so before any xfrm_skb_check_space() call. Nothing in the
+xfrm_iptfs.c output path unclones the skb before it writes to it.
 
-Some CPSW TRMs describe ALE_CONTROL bit 2 roughly as the action taken when
-a VLAN is not found: 0 = flood, 1 = drop.
+The head buffer gets written in iptfs_output_prepare_skb():
 
-Suppose the hardware applies that drop before, or independently of, the
-Unknown VLAN member list and VID_INGRESS_CHECK. Would setting
-ALE_PORT_UNKNOWN_VLAN_MEMBER here still let unknown-VID frames reach the
-host?
+net/xfrm/xfrm_iptfs.c:iptfs_output_prepare_skb() {
+    ...
+	h = skb_push(skb, hsz);
+	memset(h, 0, hsz);
+    ...
+}
 
-The only other in-tree user of these registers, netcp_ethss.c, programs the
-unknown-VLAN fields without setting ALE_VLAN_AWARE, so it doesn't answer
-the question. The commit message blames the drop only on VID_INGRESS_CHECK
-with a zero member list.
+The shared info gets written in iptfs_output_queued(). There a cloned skb
+only disables frag sharing, and skb2 is then linked into the frag_list of
+the skb_shared_info that the clone also uses:
 
-Was this tested on AM335x/AM437x/DRA7 with ALE_VLAN_AWARE set?
+net/xfrm/xfrm_iptfs.c:iptfs_output_queued() {
+    ...
+		if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
+			share_ok = false;
+    ...
+				/* Append to the frag_list */
+				*nextp = skb2;
+				nextp = &skb2->next;
+    ...
+		xfrm_output(NULL, skb);
+}
 
+With an IPTFS SA behind an xfrm interface, the skb can be cloned by
+dev_queue_xmit_nit() for a packet socket. Wouldn't the clone then end up
+with a frag_list that its own len and data_len do not account for?
+
+The IPTFS header lands in the clone's headroom, and the appended frag_list
+lies beyond the clone's len. So it is not clear the packet socket reads
+corrupted data. Still, this is the same kind of shared-info write the patch
+closes for the SKB_GSO_ESP gso_type update. Should IPTFS also make the skb
+private before iptfs_output_queued() modifies it?
+
+>  
+>  	return pskb_expand_head(skb, nhead, ntail, GFP_ATOMIC);
 >  }
+> @@ -814,6 +815,14 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>  			if (skb->inner_protocol && x->props.mode == XFRM_MODE_TUNNEL)
+>  				return xfrm_output_gso(net, sk, skb);
 >  
->  /**
+> +			/*
+> +			 * The GSO type is in the shared info. Make the room
+> +			 * of the first transform as well, so that
+> +			 * xfrm_output_one() need not expand the head again.
+> +			 */
+> +			err = xfrm_skb_check_space(skb);
+> +			if (err)
+> +				goto error;
 
-[ ... ]
+[Severity: Medium]
+Can xfrm_output_one() still expand the head a second time here when the
+output device has needed_tailroom > 0?
 
-> @@ -1769,6 +1795,14 @@ static int cpsw_dl_switch_mode_set(struct devlink *dl, u32 id,
->  		cpsw_ale_control_set(cpsw->ale, 0, ALE_BYPASS, 0);
->  		cpsw->data.dual_emac = true;
->  	}
-> +
-> +	/* The ALE has been reset above, restore the promiscuous state */
-> +	for (i = 0; i < cpsw->data.slaves; i++) {
-> +		struct net_device *sl_ndev = cpsw->slaves[i].ndev;
-> +
-> +		if (sl_ndev && netif_running(sl_ndev))
-> +			cpsw_ndo_set_rx_mode(sl_ndev);
-> +	}
+In xfrm_skb_check_space(), ntail is computed from skb_tailroom(), which
+always returns 0 for a nonlinear skb:
 
-[Severity: High]
-This restores the promiscuous state after a devlink mode switch. Does the
-suspend/resume path need the same restore?
+include/linux/skbuff.h:skb_tailroom() {
+	return skb_is_nonlinear(skb) ? 0 : skb->end - skb->tail;
+}
 
-cpsw_suspend() calls cpsw_ndo_stop() for every running ndev, so
-usage_count drops to 0. cpsw_resume() then calls cpsw_ndo_open() directly
-instead of dev_open(), so dev_set_rx_mode() never runs:
+GSO skbs are normally nonlinear. This new call does pskb_expand_head(skb,
+nhead, ntail, GFP_ATOMIC), and the skb is still nonlinear afterwards, so
+its tailroom still reads 0. The path then continues:
 
-cpsw_resume()
-  cpsw_ndo_open()
-    cpsw_init_host_port()            /* !cpsw->usage_count */
-      cpsw_init_host_port_dual_mac()
-        ALE_PORT_UNKNOWN_VLAN_MEMBER = 0
-        ALE_P0_UNI_FLOOD = 0
-    cpsw_restore()                   /* vlans, mqprio, cbs, flower only */
+xfrm_output()
+  xfrm_output2()
+    xfrm_output_resume(sk, skb, 1)
+      xfrm_output_one()
+        xfrm_skb_check_space()
+          pskb_expand_head(skb, 0, ntail, GFP_ATOMIC)
 
-cpsw_port_add_dual_emac_def_ale_entries() sets ALE_PORT_DROP_UNKNOWN_VLAN
-on the slave again. A conduit that is still IFF_PROMISC, such as a LAN9303
-DSA conduit, would then drop every unknown-VID frame after resume. This
-lasts until something else triggers ndo_set_rx_mode.
+Here ntail is positive again, so the head is reallocated and copied a
+second time. Truesize also grows twice for skbs without a socket.
 
-P0_UNI_FLOOD was already lost on this path before the patch, and the new
-Unknown VLAN member state is lost the same way.
+Before this patch, each such GSO packet was expanded once. This seems to
+contradict the comment above and the commit message, which says
+"xfrm_output_one() then finds the room made and does not expand the head
+a second time".
 
-Should rx mode also be re-applied on the resume/open path after
-cpsw_init_host_port()?
+xfrm_dev_offload_ok() returns true for an ESP state with type_offload even
+when x->xso.dev is NULL. So this looks like the normal software ESP GSO
+path, not only real hardware offload. The double expansion happens in
+transport or BEET mode, or tunnel mode without inner_protocol, when the
+output device has needed_tailroom set, such as DSA user ports with tail
+tags or VLANs on top of them.
 
-[Severity: Low]
-This isn't a bug, but the commit message describes user-visible breakage
-("This breaks DSA switches with VLAN-based tagging protocols ...") and has
-no Fixes: tag.
-
-This loop also fixes an older issue that the message doesn't mention.
-Before this patch, a devlink switch to dual-MAC transition ran ALE_CLEAR and
-then cpsw_init_host_port_dual_mac(), which forces ALE_P0_UNI_FLOOD to 0.
-Nothing re-applied rx mode afterwards, so a running IFF_PROMISC port
-silently lost unknown-unicast flooding.
-
-Should this carry Fixes: tags, and should the commit message mention the
-rx mode restore as a fix, so that stable backporters and the choice
-between net and net-next are clear?
-
->  exit:
->  	rtnl_unlock();
->
+>  			skb_shinfo(skb)->gso_type |= SKB_GSO_ESP;
+>  			goto out;
+>  		}
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218171001.2678600-1-alexander.sverdlin%40siemens.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218102241.3268842-1-julius%40bairaktaris.de
