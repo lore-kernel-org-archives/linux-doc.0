@@ -1,103 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774677;
-	b=l3hnAzl6oqXMbVVsT6IJMlYFBWiZKBD4is3n4imYtaHVgFAlal1JcR3K0/HoPXEQgNNc
-	 hZYuL4PYZp4eoLX4eap77zRi31kW7Q3y/O2OCGXy+AFtC3BZ+21GdNlQWKZUYMx8+LReh
-	 s1OakwINuXuHpT3cbO+3RXBLNnPw82FoOIW/vvWAOHslrtR2o5wUYwUgkT0PAQw2qQT2s
-	 Z1VtG+FcljHHwZDyH9pbicLEacgmSctFdMAxbuLWSTkHY6EOgflBWobG8xiOC/R0pDhao
-	 p6bUsbLD2mrK77YdP1CeDzBOhf66CeCDMTU/wSb+lEI6Y57pOebAhUxeJTFfV82Godw==
+	t=1797774907;
+	b=eQXJn0OAYQ34X43dytea/HUJUZynSzfTBDZGpUeTAoNq7UEtOCMLk2KSk528qWc/rpB5
+	 WpDC+r0+lF+jZ0Li6WK8Ugev6n1iA5Flp1xjTdjhOAYkmjX0JyakkYlOU0RwCuyWGujIb
+	 vICpZt1604DNoCHJKYZXo/l+jatx2d40zmm1GKORDqX6e6TimhQTBpMM8p8+c0pBB3FZM
+	 8LCwBbp20LNszkv4yaAX+HRcuwr+5ZHfoGY8XfciOpkwvDjs7n20VRSFIgQvqG33LhzhT
+	 j+vYJEdRD41s6jGioWgfNxPd5gJZT5uQ1r1isp4Q8cQ3EFes2DbLAtHiDxinX6x+nQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774677;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774907;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BydAvSDLs8KNDiNhLvAxmPKF8YKop/4sVe42m6S2qxQ=;
-	b=L37r0pN+g8eJl7GfUJDCl7P44OQkvNmfOaq0VDNaoVbb/5FD9HFDeLOxTElBgIPm0DDc
-	 numAFnKZ3OvPJ0gE6nFEpr/RN5m4kNIeaUPN3UeRjWubNfQRKfZzFU4TlZfvXe97CTDiG
-	 J7rzYxdaRRdD/SuIFcEAeuMvIkIEU5ObjjDDKbv4oPLgxV7M8bL9hfNtpUUjB/CsIahlb
-	 AZLW98tXUdtbJgfc4/ZTFCB4Zsz5ESM2aUgKYx+wdFESFxuhIHLM8Pmf2tAbQBo407loi
-	 htlOUpW1AS4/eIfR5mQomS0dJ1Z+T0LNya27abdv46bO1dGfx2swpHyEfAB90ltb85Q==
+	bh=4uQy4EFiT0p8aKp9gSWmp5cANIgNPsfntyGewXu9Wfg=;
+	b=0U80maLE4n/QYjAm3K4KQE7Z3DGp8Y7L4SeF6APW1DVudCVNd7J+ukQD4tTjanP3tSUK
+	 XQccPF1UC0Nt4g0kUjd/CF153KFR+bPYXuDFEn1029Gym822i6zD65DXXJ33hSFO4rTW1
+	 00rZG2uYLjYn1T/eM8kk9E0sE36sTSSczUv0tpgt7v34ouf4xviRJHJuNgrPXtQ+Pj9MF
+	 QxuIJVj/cQ9IOJ1WIHIyXPhxxAB7/BuYsX5P1fEkpqIrPvcm6uvcCkElYVbtFkTLP/PUU
+	 9f0jFeeir70gPKla6WRJOFhziuNnNi85Ukar+m/8dY8q4zTGdmVzKb+NUp/Di3IQLYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8V4cf2u;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNR9Qw5G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B603606A325
-	for <linux-doc@vger.kernel.org>; Sun, 20 Dec 2026 13:51:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B603606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CE0606A31A;
+	Sun, 20 Dec 2026 13:55:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8V4cf2u
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so1993733a91.2
-        for <linux-doc@vger.kernel.org>; Sun, 20 Dec 2026 05:51:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797774675; x=1798379475; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BydAvSDLs8KNDiNhLvAxmPKF8YKop/4sVe42m6S2qxQ=;
-        b=f8V4cf2ua8Gvy+SYyp4k+70O7talz3Nt/haSluUTsLtqq7Q6MOXcfwRMw04TJYMH5l
-         KGJdhHSLr0JfPI6p9MFTOIF9AWFd4Pf05OscRxE4GrX6XQY6aqdqKn2xz38ov2pd0YdD
-         SKdLSqnKiLJSqnfponZemAB69AX22QB0Ke2oMr7QYmMtUSy3XvaC8fCeu3dZyioYh0Va
-         /nKJPslazOsOR5FOA3Y9SNZcq5LnE0osdtWN807uApppws4N7piUIoN+kuN+pH1z+v7p
-         c9Qnk0vLCrzUrESdk6rGUwd6qS+YelQeux/03WR9WLmh2/v4FBSV7z5THYcAbyhUpKxr
-         aZXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797774675; x=1798379475;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BydAvSDLs8KNDiNhLvAxmPKF8YKop/4sVe42m6S2qxQ=;
-        b=uv+gbIsR4ldkx+4Hd63Jav13njcYpJ8WbdRkiXg3FeS4jn8VtPr3V79ozGUauy5S0j
-         AV/a+hYOYMFrgGfGi9V8DjVujuB7ZPBg9F1XhhS9wKvQ66z/kwgW5jR+S4wzLvli9Scp
-         NnWk4rrmPi4AivSUY7gCYsj59+VbvdIN7/gLoPnaIJYTZdfqCvU+1Xzyu9LBOFb36vk1
-         DVt91QpfUoF6+EpMkBHNuyPrfyqMRC3t9lBgpnEvRiduoq1IJHjO3FlZCDiMiVLyvALt
-         MLGwTwO9tN10+kekFKFCd2XO0jwxlLhNLjOiih7rGS78NFB/vMByJbx7WQ6rSVtbMvev
-         lVtQ==
-X-Forwarded-Encrypted: i=1; AL+hErE+ThIGdjqITsLN1Svt3SvL8BDaawiaG4ePNbvDkXFXQ9KgSRXbpIZ+BAj9181FsAHLQYaXeEjspwU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGj88k8AfHfQpOOp4tlLbM/1aMZM3cI7BsNeMyjArn8UXXFiIqx
-	ZmMqritWcu+bq6bVwHgnCHl/1nG+hroreFeKDCA2xdnxkmACl5TS1Nf4
-X-Gm-Gg: AZFdTZdv0dcePCwuUf9kt0eHBqhZPKEpUwMWJNrnj27OwspJfxOswh9nw4dPHMudwhq
-	SO63Xtf9E5UOcC+pTtwwPVdajrJOzMcBBxk7Gea/bebgRohQEP4dxa4qIayXfm4YWx6z2zdeC7g
-	vBswwP4oV37a6TqPZ+JAWl6wOXrhaE2FUxH7SMJYp7gByEzyiYD+xpll+LWIRDtV//poWh1ICae
-	WAvXfyNhN789P8rCv4v2TtbH/Yo2vK3bOMqSR1qHOm4ghmXKbRwIM4dlxAwfJRQWBpeoGMAwzep
-	WDdiIzDjWc7AbE/lTUjCQLOol3I99BOcrWeAfc02WFedu+6CBEQd1LvzpG+c80dKSLEU56G9KbK
-	kKg+gO1zDk1F8TMPWSREXOOzqGzkNzGYTkIPU3ssrZgHC9yYigfZ/fs/KH9f2k7v2Ios0dAgWg+
-	t73goiv1KdXcmiiKmLYuoIakjHJk9nzFp2Tg04z+W1JzPqLozR5jZRojop2UB9Z7jfbzfTTlupR
-	k5ceVG6h8c2gCixJMu87cRI8sYKr7Ht+VN+MO2EYXJ+BtdckvkBdeaQhiyvD5dw7w+SmrP7SXl1
-	HQRafnXnWobvjX4NTAoKtcKefnKt6DQFG8IL3PeM+y8OIagtjA==
-X-Received: by 2002:a17:90a:e184:b0:3b9:b75d:c4b3 with SMTP id 98e67ed59e1d1-3b9b75dc4e2mr2735499a91.15.1797774675519;
-        Sun, 20 Dec 2026 05:51:15 -0800 (PST)
-Received: from hs-server ([125.251.198.55])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm5516857a91.12.2026.12.20.05.51.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 05:51:15 -0800 (PST)
-From: Hyeonseok Seong <gustjr7297@gmail.com>
-To: dave@stgolabs.net,
-	jic23@kernel.org,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	vishal.l.verma@intel.com
-Cc: iweiny@kernel.org,
-	ming.li@zohomail.com,
-	icheng@nvidia.com,
-	benjamin.cheatham@amd.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	gourry@gourry.net,
-	anisa.su887@gmail.com,
-	linux-cxl@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: [PATCH] Documentation/cxl: Fix root decoder sysfs read examples
-Date: Sun, 20 Dec 2026 13:51:01 +0000
-Message-ID: <20261220135101.462328-1-gustjr7297@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNR9Qw5G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AB8B1F000D9;
+	Sun, 20 Dec 2026 13:55:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797774907;
+	bh=4uQy4EFiT0p8aKp9gSWmp5cANIgNPsfntyGewXu9Wfg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hNR9Qw5GtejhQH8OQP8Bdr5iAzUQkCP27MyvBm/6b1f2d1m6ZTw0Kh8xYIhOZP+AS
+	 767GYahlq7624IHPBcjmcGDvU22pu75lQUAWtW66jYAeohdHq6ofDVTZ5B6Lnla4z/
+	 xBAwqWhoDVAFeru4+9fx3fMTFmBV+P0FLV9DpFuv9/6L3FTEVl3iD3rADu69lGbOXR
+	 EenOmli+FUwZ1ji1F9m6qwKZXvqYf00PAirX7E4gojyaK3wrhnWda24UaYvwxNrdzh
+	 JeYFSUSsozoHrhqiSvD8XZ5FpzFjGikGI5j/USYPHL75n1Pp7HN2MVvm3SFytnop/m
+	 P+C9lir08SU9g==
+Date: Sun, 20 Dec 2026 13:54:56 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Rupesh Majhi <zoone.rupert@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Antoniu Miclaus
+ <antoniu.miclaus@analog.com>, David Lechner <dlechner@baylibre.com>, Eddie
+ James <eajames@linux.ibm.com>, Joel Stanley <joel@jms.id.au>, Jonathan
+ Corbet <corbet@lwn.net>, Lucas Stankus <lucas.p.stankus@gmail.com>, Marcelo
+ Schmitt <marcelo.schmitt@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Petre Rodan <petre.rodan@subdimension.ro>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ linux@analog.com, linux-doc@vger.kernel.org, linux-iio@vger.kernel.org,
+ crofts@kernel.org
+Subject: Re: [PATCH v6 0/8] iio: debugfs register access through regmap in
+ the core
+Message-ID: <20261220135456.03c36f8e@jic23-hlaptop>
+In-Reply-To: <20261220000055.301209-1-zoone.rupert@gmail.com>
+References: <20261220000055.301209-1-zoone.rupert@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -107,59 +68,90 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The root decoder examples pass an absolute path for target_list,
-but use relative paths for start and size. As a result, cat reads
-start and size from the current working directory rather than
-from the decoder directory.
+On Sun, 20 Dec 2026 02:00:47 +0200
+Rupesh Majhi <zoone.rupert@gmail.com> wrote:
 
-This can either result in missing file errors or silently display
-unrelated values if files with the same names exist in the current
-working directory.
+> More than 25 IIO drivers implement .debugfs_reg_access() with only a
+> regmap_read() or regmap_write() on the regmap of the parent device.
+> Patch 2 adds a core helper for that, patches 3 to 6 use it in four
+> drivers and patch 8 adds register access to dps310 with it. The other
+> drivers can follow in batches. Callbacks that take a lock or claim
+> direct mode around the access are left alone.
+> 
+> Patch 1 moves the kernel-doc of iio_get_debugfs_dentry() to the C file,
+> as asked on v3. Patch 7 is new: Sashiko found on v4 that two dps310
+> registers are read from the regmap cache, which shows in debugfs.
+> 
+> Patches 7 and 8 are tested on a DPS310 on a BeagleBone Black. I don't
+> have the other parts, so adxl313, adxl372, bma220 and ina226 were run
+> on i2c-stub under QEMU: direct_reg_access gives the same results before
+> and after.
+> 
+> Based on iio togreg.
+Applied to the testing branch of iio.git.
 
-Fix the examples by changing to the decoder directory in a subshell
-before reading the three attributes. Use && to avoid executing cat
-if changing directories fails.
+Usual stuff applies at this point in a cycle. I'll be rebasing that on rc1
+once available.  Until then it'll not be included in linux-next
 
-Fixes: 2e2865a1d0c5 ("cxl: docs/linux - add cxl-driver theory of operation")
+thanks
 
-Signed-off-by: Hyeonseok Seong <gustjr7297@gmail.com>
----
-Note: Used an LLM assistant to help review the documentation and draft
-the commit message.
+Jonathan
 
----
- Documentation/driver-api/cxl/linux/cxl-driver.rst | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/driver-api/cxl/linux/cxl-driver.rst b/Documentation/driver-api/cxl/linux/cxl-driver.rst
-index fd17ea5c444f..05837661829b 100644
---- a/Documentation/driver-api/cxl/linux/cxl-driver.rst
-+++ b/Documentation/driver-api/cxl/linux/cxl-driver.rst
-@@ -603,17 +603,17 @@ would result in 3 root decoders presenting in the root. ::
-   # ls /sys/bus/cxl/devices/root0/decoder*
-     decoder0.0  decoder0.1  decoder0.2
- 
--  # cat /sys/bus/cxl/devices/decoder0.0/target_list start size
-+  # (cd /sys/bus/cxl/devices/decoder0.0 && cat target_list start size)
-     7
-     0x100000000
-     0x100000000
- 
--  # cat /sys/bus/cxl/devices/decoder0.1/target_list start size
-+  # (cd /sys/bus/cxl/devices/decoder0.1 && cat target_list start size)
-     6
-     0x200000000
-     0x100000000
- 
--  # cat /sys/bus/cxl/devices/decoder0.2/target_list start size
-+  # (cd /sys/bus/cxl/devices/decoder0.2 && cat target_list start size)
-     7,6
-     0x300000000
-     0x200000000
-
-base-commit: 6b178a07f250df126d1d2f156e6918d6bf166321
--- 
-2.53.0
+> 
+> v6:
+> - 1: Return section says "or an error pointer if it could not be
+>   created" rather than "if debugfs is not available" (Andy)
+> - 7: add the Fixes tag for the driver that introduced the volatile list
+>   (Jonathan)
+> 
+> v5: https://lore.kernel.org/linux-iio/20261212095408.134360-1-zoone.rupert@gmail.com/
+> - 1: add the Return section (Andy, Jonathan)
+> - new patch 7: dps310 FIFO_STS and RESET volatile (Jonathan)
+> - Reviewed-by from Andy on 1 and 2
+> 
+> v4: https://lore.kernel.org/linux-iio/20261206100326.45569-1-zoone.rupert@gmail.com/
+> - new patch 1: kernel-doc of iio_get_debugfs_dentry() moves to
+>   industrialio-debugfs.c (Andy, Jonathan)
+> - 2: no change to that kernel-doc any more
+> - 2: regmap lookup split from the declaration (Andy)
+> 
+> v3: https://lore.kernel.org/linux-iio/20261204181105.150419-1-zoone.rupert@gmail.com/
+> - rename to iio_access_debugfs_regmap_reg() (Andy)
+> - 1: kernel-doc of iio_get_debugfs_dentry() moves inside the #if (Andy)
+> - Reviewed-by from Andy on 2 to 6
+> 
+> v2: https://lore.kernel.org/linux-iio/20261128184025.87548-1-zoone.rupert@gmail.com/
+> - 1: the helper moves to industrialio-debugfs.c and is NULL without
+>   CONFIG_DEBUG_FS (Andy)
+> - Reviewed-by from Nuno on all, Tested-by from Petre on 4
+> 
+> v1: https://lore.kernel.org/linux-iio/20261124065016.185124-1-zoone.rupert@gmail.com/
+> 
+> Cc: crofts@kernel.org
+> 
+> Rupesh Majhi (8):
+>   iio: core: move iio_get_debugfs_dentry() kernel-doc to the C file
+>   iio: core: add iio_access_debugfs_regmap_reg()
+>   iio: accel: adxl313: use iio_access_debugfs_regmap_reg()
+>   iio: accel: adxl372: use iio_access_debugfs_regmap_reg()
+>   iio: accel: bma220: use iio_access_debugfs_regmap_reg()
+>   iio: adc: ina2xx-adc: use iio_access_debugfs_regmap_reg()
+>   iio: pressure: dps310: mark FIFO_STS and RESET volatile
+>   iio: pressure: dps310: add debugfs register access
+> 
+>  Documentation/driver-api/iio/core.rst |  2 ++
+>  drivers/iio/accel/adxl313_core.c      | 12 +--------
+>  drivers/iio/accel/adxl372.c           | 15 +----------
+>  drivers/iio/accel/bma220_core.c       | 12 +--------
+>  drivers/iio/adc/ina2xx-adc.c          | 15 ++---------
+>  drivers/iio/industrialio-debugfs.c    | 37 +++++++++++++++++++++++++++
+>  drivers/iio/pressure/dps310.c         |  4 +++
+>  include/linux/iio/iio.h               |  8 +++---
+>  8 files changed, 52 insertions(+), 53 deletions(-)
+> 
+> 
+> base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
 
