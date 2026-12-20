@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727733;
-	b=Mjpt2hvaQyeGR+qEuUPWuMFIQqrdryyZyhLXVTUnXrbEddFHtDiPelFi544yYYM6DnPY
-	 a5bamUmh5TsH+J+jYMMCqg32vKVgi7tEmUfEjD03dzGM9V5fgW/6skdxR86qEzAfMnbgk
-	 nWUyXw/I3M1rfzvDYNCipD1JkjHe7wZA5bG4VCsPWo6DAbfthxQcG5N5M2IU/eyItmFX5
-	 EHi4vhoOZeXmsAgBYifd4xXepMor7HjaLKrg+lAsxZkugPAxMfz1/qBRutwl24v3BUmNB
-	 YVBNgRfrpu5cR9KQtjq4sCvW762zCRjVa4gPbpnkDvE5n/NqqI5lKfKpi1zhEbtv6IA==
+	t=1797727970;
+	b=DsMqwXBpLdBV0RrlI8UTlK2eVBp0VUFIrpn7mouuox3YmliJZ1bHhp3KoynJYFMrJW8q
+	 I8i20zmtVCwnb53IO5WWg9+Wk5ItiSNmoXckWJRffuCB20LfYDgUEcxWWFkc8M+NJ+zo7
+	 qdp+XJ+H5YqPg9hNxQhjk1dmO8LZGRvS3hy+nZTQgdOnS1syijbAe16LCKxFlW1sysvMH
+	 N6hLRSXBpdmAQZnN+MaeBGzp/WRPpDMh8uHJjTDH5z4BrM++Kbr3OJ73UB/YWM3Oao4lE
+	 /QHsmHJb/8luuVIGA7nHQg2XwC3nXRQA6liRNuQZIVMctKC0CKeYkKRiY734HiueTfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727970;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ra9T84FIvhSgM3Y/W6FDQRgkOa6kTwlVfFbNs7rDyrI=;
-	b=sKBPfPs1zpSA7xP+JSqAsoJOt/jyhF8MGkQyteX23IP5kxZNATxXyKZn2yVOwQYnAQ1R
-	 ZuS4ops9cTOJOAeme6T0WxTW2V14kootHiGSVqLqkghWvYA3HpJzA8fwVjNxxaLHwgoKF
-	 bIh+DNUk8lDeF0Em70D9tCZehxxZg+v5gfk5dZjZN6n+h4FwiVnTxUd/0zncjEET24HoB
-	 MO9sMlk5Xyq1yY5jqQh/m+bkIyAkI7qkjNkW1qG8Lf38YvR6B9w5PAwFJcTT2O+MK00w7
-	 Or1WjXvAoB7lGghjiGqhOvHeaC9Ybh+ptZ2VXpxx2nnFa2n6NkV38EcDC7Q5e0HZdLw==
+	bh=2qWZhaRKfOYk8OZL3maaCkbvMmKBr4RNtmVLvw44BZA=;
+	b=kwta6q92U67TpPAzKjxh5zZghq8kd1aQNzpEUWLzd+mqfuPQGXbfRP9IXIMHf7syaxne
+	 GJn7tUSz2N+IzwMpoICNEdJOHNEaGLO2dy9cWyYQXokWfDYf6YBxoVj7t0wFS7WW8dclu
+	 j1KL9UkOBls8ha0im6CmenmZ2N1iCKO+OsYSQjCuK9+unLkD35kqhjLyOZR92avXiGZdf
+	 PnIRnEAXS3XMKX5utUp8SWYQhVxwfWYYfbbTFgubg9B1h510+Hopu22hwHKZ5Y9AORuyp
+	 iLxkekCOgyNuBBv5dCCNOwIrajZHHyJm6aZpX85HHwbVidXLBX6i/DaNoakRDhveMfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGxITsbs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkmijM6m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B204F606A695;
-	Sun, 20 Dec 2026 00:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72940606A334;
+	Sun, 20 Dec 2026 00:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGxITsbs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AEC11F000D9;
-	Sun, 20 Dec 2026 00:48:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkmijM6m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AD5F1F000DB;
+	Sun, 20 Dec 2026 00:52:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727733;
-	bh=Ra9T84FIvhSgM3Y/W6FDQRgkOa6kTwlVfFbNs7rDyrI=;
+	s=k20260515; t=1797727970;
+	bh=2qWZhaRKfOYk8OZL3maaCkbvMmKBr4RNtmVLvw44BZA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TGxITsbsNpGprKaVIP5Javy+B0z/fy7axO9/aG2050TZTo2ehdpgQws+jSQKwMCUn
-	 6DyGIobLg/DGZxYKiS7HvqVLfbyvJseGVQBB+3kMm7YH/XJtHFDwmk2stdwXCt+jln
-	 21sbzZoSo590u8e1w0LCnRpZX/9PB0ep8Og2UvGYKRIQQQemwK9D6AVdVlQbxWrs2t
-	 P6mXLewA8vJg7M/cFvzG17q4Kw92UbUyRb8hb8Lt6fL/ZUpUo36fLNJPwfIhdvIrzn
-	 wtE5UVsh8iOX3SEFtliOwwtvi9PTgJ4trZ30y8TUKBeDi57S09PKQ3UV2i/xIwRMbz
-	 ZTfVpwE6UVEDg==
-Subject: Re: [PATCH v36 net-next 8/8] net/nebula-matrix: add common dev
- start/stop operation
+	b=VkmijM6mXPfSLwRt1+ihbFkFvcCuHvFUD9hMixXPW68LQVrHoK7v+ovmMUDzLqWoI
+	 J/aWcbOOqI+zRv5hei/uIzikWuk285wU6VJXNYzyDucHV8UGMRMnSJbdl/1O9Lx4fN
+	 YwHD2IXBW1zGoV9OEwPg0cGZDz2/2YHRwxxYo6NuDBHW6UUB3L8LCZ//oc3E+tOC0C
+	 NfPu3g3GyRXUplt1fiKDWr7uzfMnhXD7XAjS1ilGEP2Gz53RRI36F/s/vtF0cQaf7Y
+	 dJINNcB8hm8tK5aTSIBXLxbodr0YYWKv3/7J/ZVK+jgFW0L2hZIRcs1Wxw7aC4Mulq
+	 YtY2XNELPwbxg==
+Subject: Re: [PATCH net-next v2 2/2] net: ethernet: ti: cpsw: forward unknown
+ VLANs in promiscuous switch mode
 From: netdev-bot+sashiko@kernel.org
-To: illusion.wang@nebula-matrix.com
-Cc: dimon.zhao@nebula-matrix.com, alvin.wang@nebula-matrix.com,
- sam.chen@nebula-matrix.com, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
- corbet@lwn.net, kuba@kernel.org, horms@kernel.org, linux-doc@vger.kernel.org,
- pabeni@redhat.com, vadim.fedorenko@linux.dev, lukas.bulwahn@redhat.com,
- edumazet@google.com, enelsonmoore@gmail.com, skhan@linuxfoundation.org,
- hkallweit1@gmail.com, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:48:52 +0000
-Message-ID: <179772773216.3147.10976390645055462481@kernel.org>
-In-Reply-To: <20261218010807.4605-9-illusion.wang@nebula-matrix.com>
-References: <20261218010807.4605-9-illusion.wang@nebula-matrix.com>
-X-sashiko-severity: Low
+To: alexander.sverdlin@siemens.com
+Cc: netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, kmehltretter@gmail.com,
+ haokexin@gmail.com, lgs201920130244@gmail.com, aleksandr.loktionov@intel.com,
+ ilias.apalodimas@linaro.org, m-karicheri2@ti.com, grygorii.strashko@ti.com,
+ mugunthanvnm@ti.com, linux-omap@vger.kernel.org, linux-doc@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:52:48 +0000
+Message-ID: <179772796875.3147.12588154467802619005@kernel.org>
+In-Reply-To: <20261218171001.2678600-3-alexander.sverdlin@siemens.com>
+References: <20261218171001.2678600-3-alexander.sverdlin@siemens.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
@@ -67,207 +67,160 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-- [Low] The commit message gives the wrong teardown order.
-- [Low] nbl_dev_start() adds two probe-fatal RPCs, disp_ops->get_vsi_id()
-  and disp_ops->get_eth_id(), and nothing reads their results.
-- [Low] Two comments added by this patch describe the code wrongly.
-- [Low] The comment on the final cancel_work_sync() in nbl_dev_stop()
-  (nbl_dev.c ~703-708) says 'destroy_msix_map() sends ack-requested…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] After suspend/resume, the unknown-VLAN programming this patch
+  relies on is never re-applied.
+- [Medium] In switch mode, turning on host promiscuous mode now also
+  changes forwarding between the external slave ports.
+- [Low] The commit message presents the change as a fix for a user-
+  visible failure: "This breaks DSA switches with VLAN-based tagging…
 
 --
 
-net/nebula-matrix: add common dev start/stop operation
+net: ethernet: ti: cpsw: forward unknown VLANs in promiscuous switch mode
 
-This adds nbl_dev_start() and nbl_dev_stop(), called from nbl_probe() and
-nbl_remove() through nbl_core_start() and nbl_core_stop().  Start sets up
-the MSI-X map, fetches the VSI/ETH ids, allocates the vectors and arms the
-mailbox IRQ, and stop tears them down.  nbl_probe() also now rejects a
-function that has neither the ctrl nor the net capability.
+In switch mode the CPSW ALE is VLAN-aware. It drops frames whose VID has
+no ALE entry, because the Unknown VLAN register stays at its reset value
+of 0. This patch sets the unknown VLAN member list and the (un)registered
+multicast flood masks to all ports while the interface is promiscuous and
+clears them when promiscuous mode is turned off.
 
-> Start configures the device MSI-X map, resolves the VSI/ETH identity,
-> allocates the MSI-X vectors and arms the mailbox interrupt.  Stop does
-> the reverse: release the kernel vectors, destroy the hardware map and
-> free the mailbox IRQ.
-
-[Severity: Low]
-Does this match what nbl_dev_stop() does?  The code runs:
-
-nbl_dev_stop()
-    nbl_dev_disable_mailbox_irq()     /* clear IRQ_RDY, set_mailbox_irq(false) */
-    nbl_dev_free_mailbox_irq()
-    nbl_dev_clear_interrupt_scheme()  /* pci_free_irq_vectors() */
-    nbl_dev_destroy_msix_map()
-    cancel_work_sync(&common_dev->clean_mbx_task)
-
-The mailbox IRQ is freed first, not last.  The set_mailbox_irq(false)
-request, which is a mailbox RPC to the peer on non-control PFs, is not
-mentioned at all.
-
-The order in the code looks correct.  The comments in
-nbl_dev_clear_interrupt_scheme() and nbl_chan_teardown_queue() depend on
-the IRQ being freed before pci_free_irq_vectors().
-
-Could the commit message be updated to describe the actual order?
-
-> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
-> index 11e4d83e8f5e4..ef1379075d87c 100644
-> --- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
-> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
-
-[ ... ]
-
-> @@ -337,3 +580,130 @@ void nbl_dev_remove(struct nbl_adapter *adapter)
->  	if (common->has_ctrl)
->  		nbl_dev_remove_ctrl_dev(adapter);
->  }
-> +
-> +/* ----------  Dev start process  ---------- */
-> +int nbl_dev_start(struct nbl_adapter *adapter)
-> +{
-
-[ ... ]
-
-> +	ret = nbl_dev_cfg_msix_map(dev_mgt);
-> +	if (ret)
-> +		goto err_destroy_map;
-> +
-> +	/* Fetch VSI/ETH identity after cfg_msix_map */
-> +	ret = disp_ops->get_vsi_id(priv, NBL_VSI_DATA, &common->vsi_id);
-> +	if (ret)
-> +		goto err_destroy_map;
-> +	ret = disp_ops->get_eth_id(priv, common->vsi_id, &common->eth_num,
-> +				   &common->eth_id, &common->logic_eth_id);
-> +	if (ret)
-> +		goto err_destroy_map;
+> This breaks DSA switches with VLAN-based tagging protocols, like LAN9303,
+> which encodes the source port in the VID: DSA puts the conduit into
+> promiscuous mode, but the ALE drops the frames coming from the switch.
 
 [Severity: Low]
-Does anything use common->vsi_id, common->eth_id, common->eth_num or
-common->logic_eth_id yet?  These appear to be the only writes to them in
-the driver.  The only reader of vsi_id is the get_eth_id call right after
-it.
+This paragraph describes a breakage users can see, but the only trailer
+on the commit is Signed-off-by. Should it also have a Fixes: tag, and
+perhaps a stable Cc?
 
-A failure in either call still aborts probe through err_destroy_map.  On a
-sibling PF that includes -ETIMEDOUT from the mailbox RPC.  The responder
-side in nbl_res_get_eth_id() can also fail:
+The drop comes from cpsw_init_host_port(). It turns on ALE_VLAN_AWARE but
+never programs ALE_UNKNOWNVLAN:
 
-    if (abs_pf_id != pfid) { ... return -EINVAL; }
+	/* switch to vlan aware mode */
+	cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_VLAN_AWARE,
+			     CPSW_ALE_VLAN_AWARE);
+
+git blame traces this to commit 3b72c2fe0c6b ("drivers: net:ethernet:
+cpsw: add support for VLAN"). The companion commit "net: ethernet: ti:
+cpsw_new: pass unknown VLANs to host in promiscuous mode" has no Fixes:
+tag either.
+
+The patch also changes forwarding behaviour, so could the message say
+whether a backport is intended? If this is net-next enablement rather
+than a fix, could the message say that instead of calling the current
+behaviour broken?
+
+> diff --git a/drivers/net/ethernet/ti/cpsw.c b/drivers/net/ethernet/ti/cpsw.c
+> index 898f2b747739d..3c800de791a99 100644
+> --- a/drivers/net/ethernet/ti/cpsw.c
+> +++ b/drivers/net/ethernet/ti/cpsw.c
+> @@ -150,11 +150,27 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
+>  
+>  			/* Flood All Unicast Packets to Host port */
+>  			cpsw_ale_control_set(ale, 0, ALE_P0_UNI_FLOOD, 1);
+> +
+> +			/* Forward packets of VLANs unknown to the ALE */
+> +			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_VLAN_MEMBER,
+> +					     ALE_ALL_PORTS);
+> +			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_MCAST_FLOOD,
+> +					     ALE_ALL_PORTS);
+> +			cpsw_ale_control_set(ale, 0,
+> +					     ALE_PORT_UNKNOWN_REG_MCAST_FLOOD,
+> +					     ALE_ALL_PORTS);
+
+[Severity: Medium]
+Does setting these three fields to ALE_ALL_PORTS also forward traffic
+between the slave ports for every VID the host has never configured?
+
+The member list and both flood masks now cover slave ports 1 and 2, and
+the force untagged mask stays 0. A tagged frame with an unknown VID that
+arrives on one slave port is therefore switched to the other slave port
+with its tag intact. Before this patch those frames were dropped.
+
+Any privileged local action that sets IFF_PROMISC opens this path, for
+example ip link set promisc on, or tcpdump on a packet socket:
+
+cpsw_ndo_set_rx_mode()
+  cpsw_ndo_set_rx_mode_work()
+    cpsw_set_promiscious(ndev, true)
+
+The commit message points out that known VLANs already span all ports in
+switch mode (cpsw_add_default_vlan(), cpsw_add_vlan_ale_entry()). That
+only covers VIDs the host has configured, though.
+
+The companion commit "net: ethernet: ti: cpsw_new: pass unknown VLANs to
+host in promiscuous mode" keeps the flood masks at the host port in
+cpsw_init_host_port_dual_mac():
+
+	cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
+			     ALE_PORT_UNKNOWN_MCAST_FLOOD, ALE_PORT_HOST);
+	cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
+			     ALE_PORT_UNKNOWN_REG_MCAST_FLOOD, ALE_PORT_HOST);
+
+Would a narrower setting still get the LAN9303 tagged frames to the host
+without bridging unknown VLANs between the external ports? One option is
+ALE_PORT_HOST for the flood masks, and possibly for the member list too.
+Whether that works depends on hardware behaviour that hasn't been
+verified.
+
+[Severity: Medium]
+Is this programming restored after system resume?
+
+In cpsw.c, cpsw_set_promiscious() is the only function that writes the
+unknown VLAN fields. It is only reached from cpsw_ndo_set_rx_mode_work().
+
+On suspend, cpsw_suspend() calls cpsw_ndo_stop(), which calls
+cpsw_ale_stop(). On resume, the driver calls cpsw_ndo_open() directly
+instead of going through dev_open(), so ndo_set_rx_mode is never called:
+
+drivers/net/ethernet/ti/cpsw.c:cpsw_resume() {
     ...
-    if (rel_pf_id >= eth_info->eth_num) { ... return -ERANGE; }
-
-The comment in nbl_dev_setup_common_dev() says "Nothing consumes these ids
-yet".  The commit message lists resolving the VSI/ETH identity as a start
-step but does not say the results are unused.
-
-Could these two RPCs wait for the patch that adds their consumer, so probe
-does not gain new ways to fail on data nothing reads?
-
-[ ... ]
-
-> +void nbl_dev_stop(struct nbl_adapter *adapter)
-> +{
-> +	struct nbl_dev_mgt *dev_mgt = adapter->core.dev_mgt;
-> +	struct nbl_dev_common *common_dev = dev_mgt->common_dev;
-> +	int ret;
-> +
-> +	ret = nbl_dev_disable_mailbox_irq(dev_mgt);
-> +	if (ret)
-> +		dev_err(dev_mgt->common->dev,
-> +			"Failed to disable mailbox IRQ: %d\n", ret);
-> +	nbl_dev_free_mailbox_irq(dev_mgt);
-
-[ ... ]
-
-> +	ret = nbl_dev_destroy_msix_map(dev_mgt);
-> +	if (ret)
-> +		dev_err(dev_mgt->common->dev,
-> +			"Failed to destroy MSI-X map: %d\n", ret);
-> +
-> +	/*
-> +	 * destroy_msix_map() sends ack-requested messages which may
-> +	 * requeue clean_mbx_task via polling send path.  Drain work
-> +	 * after the operation.
-> +	 */
-> +	cancel_work_sync(&common_dev->clean_mbx_task);
-> +}
-
-[Severity: Low]
-Is this comment accurate for both PF types?
-
-On the control PF, destroy_msix_map points to nbl_disp_destroy_msix_map(),
-which makes a local call:
-
-static int nbl_disp_destroy_msix_map(struct nbl_dispatch_mgt *disp_mgt)
-{
-	struct nbl_common_info *common = disp_mgt->common;
-
-	return nbl_res_intr_destroy_msix_map(disp_mgt->res_mgt, common->mgt_pf);
+	for (i = 0; i < cpsw->data.slaves; i++)
+		if (cpsw->slaves[i].ndev)
+			if (netif_running(cpsw->slaves[i].ndev))
+				cpsw_ndo_open(cpsw->slaves[i].ndev);
+    ...
 }
 
-It sends no ack-requested message, so it never reaches the polling-path
-queue_work() in nbl_chan_send_msg().
+cpsw_ndo_open() then soft resets the controller and restarts the ALE:
 
-On a non-control PF, nbl_dev_disable_mailbox_irq() runs earlier in
-nbl_dev_stop().  It clears IRQ_RDY and then sends
-nbl_disp_chan_set_mailbox_irq_req() with ack=1 in polling mode, which can
-also requeue clean_mbx_task.  The comment does not mention that source.
+drivers/net/ethernet/ti/cpsw.c:cpsw_init_host_port() {
+    ...
+	/* soft reset the controller and initialize ale */
+	cpsw_soft_reset("cpsw", &cpsw->regs->soft_reset);
+	cpsw_ale_start(cpsw->ale);
+    ...
+}
 
-The drain runs after both RPCs, so the behaviour is fine.  Could the
-comment name the actual requeue sources?
+After that, cpsw_restore() replays only VLANs, MQPRIO and CBS.
 
-> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c
-> index 59999f0fd2a60..dc2087abfc6f6 100644
-> --- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c
-> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c
+ALE_UNKNOWNVLAN might be back at its reset value of 0 after resume, either
+from the soft reset or from loss of power domain context. In that case,
+won't the DSA conduit keep IFF_PROMISC set while the ALE drops the
+unknown-VID frames again? That would last until something else triggers
+set_rx_mode.
+
+The code alone doesn't show whether the register actually loses its
+value. That depends on what the soft reset covers and on the power
+domain.
+
+The companion cpsw_new commit re-applies rx_mode after a switch-mode
+change that resets the ALE. ALE_P0_UNI_FLOOD and the NOLEARN settings
+already have the same gap on resume. Would replaying the rx_mode or
+promiscuous programming in cpsw_resume() cover all of them?
 
 [ ... ]
 
-> @@ -382,6 +422,11 @@ static void nbl_remove(struct pci_dev *pdev)
->  	 * nbl_intr_quiesce_wait()).  Clearing Bus Master Enable first
->  	 * keeps the device from starting a new fetch at all, so that
->  	 * residual window only covers requests already in flight.
-> +	 *
-> +	 * nbl_core_stop() above has already torn down this function's own
-> +	 * map, so what is left to protect here is the control PF's table of
-> +	 * per-function entries, freed from nbl_intr_mgt_stop() inside
-> +	 * nbl_core_remove().
->  	 */
->  	pci_clear_master(pdev);
-
-[Severity: Low]
-Does this hold on a non-control PF?  nbl_res_remove_leonis() only calls
-nbl_intr_mgt_stop() on the control PF:
-
-	if (common->has_ctrl && res_mgt->intr_mgt)
-		nbl_intr_mgt_stop(res_mgt);
-
-So on a sibling PF, nbl_core_remove() does not free any map table.
-
-Also, nbl_dev_stop() treats destroy_msix_map as best-effort and only logs
-a failure.  The claim that the function's own map "has already torn down"
-is not guaranteed, and after a failed destroy the entry stays VALID.
-
-The comment added above the capability check in nbl_probe() has a similar
-problem:
-
-    leaves has_ctrl and has_net both clear.  That means a VF, or a
-    foreign device at a function other than 0
-
-VFs never reach this check, because the earlier pdev->is_virtfn check in
-nbl_probe() returns -EOPNOTSUPP first.
-
-The same comment lists cfg_msix_map, get_vsi_id, get_eth_id and
-destroy_msix_map as the NULL ops nbl_dev_start() would call.  It leaves
-out set_mailbox_irq.  nbl_disp_refresh_ctrl_ops() also sets that op only
-at the NBL_DISP_CTRL_LVL_MGT/NET levels, and both
-nbl_dev_enable_mailbox_irq() and nbl_dev_disable_mailbox_irq() call it.
-
-Could these two comments be corrected?
-
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218010807.4605-1-illusion.wang%40nebula-matrix.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218171001.2678600-1-alexander.sverdlin%40siemens.com
