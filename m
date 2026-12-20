@@ -1,69 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806994;
-	b=SGEk+OvPQSnjRQ+VDjeRq+qIXau9asaKD/jmQHNc9LNAr35g7LURs9D4klpH5x02zob0
-	 e5q3BXx0VY+oZn7V9i5Z/Vev/CPPx5IG80yCykExFJxOFJ+FdyE7d854RRLfPtlXX6Wyx
-	 HijBJ+mn24u7VO085nEbrTgFeEVvEvP2SAz7hldqhIda0ECzR1b6sxmXnpn/qRK1TqxTS
-	 9fvsE5JSua5vNIHYFoqtIK+CS7Pb6BD9k7664v4qlNrGCJ/LjDaELp3IRqXSZUhV6ZNct
-	 t1tFaeLiwJqSjTnUrUD5E8r4KzhZJbP4YNVoUYX5qvOymqPC7MkXqdAipycdXafuXnw==
+	t=1797808585;
+	b=3EKqYGbWj1mxcbXjzxj/8bIGKWGTGBNVoxo9xCmguqS2J8jjfzDCL2dJBexjFK9I+MMv
+	 2MtetA+fX/fDUSny0cVHmWJbtujUYGsrGxGzMhvAW0E35IhuwKRFi1Vy8MilIpFgvSECz
+	 4By2g7PX+ehuXuOHOAs1K2JwAWCrEDAhlLKYAaNsU4opuXofuX/6p1yLmapGTP+or2bei
+	 RaSEQ+4OXhs9tOQGy7+ZQcIb3MlSqnM5RN8GD0yvM5r4EOJYnP/J0WhbWymw2MAdNSrFB
+	 sINZM1yjyjmrqrjPt+u1tuFAbRiNvIonGBqJMldTQ3oJ4cyMSags42eq43w518a9ysg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806994;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IO90FIE4f/KBzLNccPmmc/5YgKQ5sN8aB+y4VbF3dMY=;
-	b=cQJ7qvTProfPsDTkhu+Efaui8Y1xFp1DkZkaqeq2GmrccwW+TL9KWy7RK4nUtQ8BnXFG
-	 VtCbTDet03e9K973o16f1lT7cm9rAAG6uWRFmEobbcFAkE57AaWSEJf4g1qgS3RKmFiQ9
-	 mPhe3ajSk6rHh0oBDyiuYSwqDeyzvNUrz+EZ2BHIfpAFGvYnfLkd7qeOAr+/En7XkD3Nw
-	 SD3ouaWYQaWy1pwvM0gPoiaFTmUcGDiDdvosVMkOSYVNeofCImYTIBnzY1lc9U3Yrnie+
-	 qdA1TbaD5AQZjrdFBzciKYwqUjRTJyeUKO3VggOLwuTjxaocUlpdE8M7VHaZBUhHINQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808585;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=86RO/MwQqr/HNpZrSMqFoMDpjGz6NoKDcS9tt8o5LAA=;
+	b=q/6KdWaHKZsxxZLoQnglX+gZPKsjYcEhjr4iqpCTbo4S1KkpF4OkauabmLZ2jUqwQMZp
+	 8w6dfbrUIqi1sPPgR+dgC1Cq6vko4h3iXa+MMyw6T5S4t0rQVyOkF0O/9nZncbtY0Teq2
+	 JOFCYhyi2L1VU7H+0svKGjyT6yE5XdUMaZg46uK8Yn6zzR5tQtz1tdgl6aFqpcj6bwJkZ
+	 YDTp3X3qUyGksaP8r4OPw6OxJk+4/7l9BlHKLAvHS/WI6b0K1yJV26vSivobkW09nhar4
+	 c55pJV3vHycjGOU1NZxj1tpCYaJhpK1XcebxDoc8B8XZGMXEax7rQs6OfgPQLeshQOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+kWM5Uv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzQD1sE1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80626606A31A;
-	Sun, 20 Dec 2026 22:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D263606A31A;
+	Sun, 20 Dec 2026 23:16:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+kWM5Uv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2881F000D9;
-	Sun, 20 Dec 2026 22:49:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzQD1sE1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ADB61F000D9;
+	Sun, 20 Dec 2026 23:16:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797806994;
-	bh=IO90FIE4f/KBzLNccPmmc/5YgKQ5sN8aB+y4VbF3dMY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=d+kWM5UvSXcuZv1YJ9+E+maKjRcwyd3WA1rIVDRJvsGsirioieGECvsAwi79iXPDX
-	 MKpIoLJl5MWvMzPdGyyNnkxTCMpMFysNMUACfgEoFfp1uGjHCwPzw/otXKxm73Mqxc
-	 X54rr61FdHqfyxo4tHFk5nnE1k0Kdu7i29GqbXJZtOK4CGhXiFDb66aPU5TSqZqwoD
-	 fLOwMKQ9HBx2zb9MMD2L32dIXLmVQwQMvIV6tgKnYBv9/x+1EWvRr8lEx2Dl1BU4L+
-	 Ah+T7m58i4apOjP4iw49aDE1DV1TO4ItIWJK7T8zCUcQ5a3ktDyUTgSCHuOuMq+US4
-	 uHkrG2+GUTDHw==
-Date: Sun, 20 Dec 2026 14:49:52 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Theodore Ts'o
- <tytso@mit.edu>, Lorenzo Stoakes <ljs@kernel.org>, Laurent Pinchart
- <laurent.pinchart@ideasonboard.com>, Vlastimil Babka <vbabka@kernel.org>,
- workflows@vger.kernel.org, ksummit@lists.linux.dev,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Mark Brown <broonie@kernel.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Andrew Morton
- <akpm@linux-foundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Krzysztof Kozlowski <krzk@kernel.org>, Mauro Carvalho Chehab
- <mchehab+huawei@kernel.org>, Leon Romanovsky <leon@kernel.org>, Konstantin
- Ryabitsev <konstantin@linuxfoundation.org>, Thorsten Leemhuis
- <linux@leemhuis.info>, "Michael S. Tsirkin" <mst@redhat.com>, Kees Cook
- <kees@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>, Dan Carpenter
- <error27@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Alexei Starovoitov
- <alexei.starovoitov@gmail.com>, Julia Lawall <julia.lawall@inria.fr>, SJ
- Park <sj@kernel.org>, Bradley Morgan <brads@mainlining.org>
-Subject: Re: [GIT PULL] Agent skills for v7.5
-Message-ID: <20261220144952.7355ed03@kernel.org>
-In-Reply-To: <20261211042531.621264-1-sashal@kernel.org>
-References: <20261211042531.621264-1-sashal@kernel.org>
+	s=k20260515; t=1797808585;
+	bh=86RO/MwQqr/HNpZrSMqFoMDpjGz6NoKDcS9tt8o5LAA=;
+	h=From:To:Cc:Subject:Date;
+	b=dzQD1sE1sofOeJZ6kl2LWTD+y17lnwStXCjc7dytLzlXvLHsIejazeTcqGiXGDz3V
+	 5cDH4qcShJXP4SumI3KhtxIFEBpYyrOHUY6r7VW/VGTlGuQYggny8VR650kkfifXtR
+	 yKfiNAhyy5VcRbn9JPa9x/ofZ6Jlp0at9p0bswLkFcvnFh3RvdfFDcDmlsawl98+uH
+	 kmxZEuYJkwvoJBUJrjuP9nlorADIWXLHaG6qz0AEbXXCkL2mpztFrekUOp1d/sfuAR
+	 NjvPUS0GAko1U4KySZlkVj+mhEjgQu2m74AmhGxZsk30NerSm40a+qsCKHJ73kHIL6
+	 UhYTRRWOEJdBg==
+From: Danilo Krummrich <dakr@kernel.org>
+To: gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	broonie@kernel.org,
+	geert+renesas@glider.be,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	vishal.l.verma@intel.com,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	iweiny@kernel.org,
+	mst@redhat.com,
+	jasowangio@gmail.com,
+	eperezma@redhat.com,
+	xuanzhuo@linux.alibaba.com,
+	jgross@suse.com,
+	sstabellini@kernel.org,
+	oleksandr_tyshchenko@epam.com,
+	baohua@kernel.org,
+	xiaqinxin@huawei.com,
+	m.szyprowski@samsung.com,
+	robin.murphy@arm.com,
+	u.kleine-koenig@baylibre.com
+Cc: driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	iommu@lists.linux.dev
+Subject: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+Date: Mon, 21 Dec 2026 00:15:44 +0100
+Message-ID: <20261220231616.2142382-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,40 +91,46 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 23:25:31 -0500 Sasha Levin wrote:
-> Add agents/ as a home for skills for coding assistants. Skills use the
-> Agent Skills format: one directory per skill with a SKILL.md entry point.
-> Each one points at the process documentation that covers its task and adds
-> only what assistants tend to get wrong.
-> 
->  - find-fixes determines the Fixes tag of a bug fix, and returns no tag
->    when the origin of the bug cannot be established
->  - stable-tag decides whether a fix goes to stable and which releases it
->    should reach
->  - find-siblings looks for the same bug elsewhere in the tree, with
->    Coccinelle when it is available, and reports the sites it finds
->  - commit-message writes or reviews commit messages, cover letters and
->    pull request text, keeping them short
->  - writing-kunit-tests, from Ted Ts'o, designs, writes, verifies and
->    reviews KUnit tests
-> 
-> coding-assistants.rst lists the skills, and its bug-fix procedure uses the
-> first four. Those four only inspect and report: they do not change files,
-> create commits or tags, or send mail.
+This series follows up on commit 9472d33e3998 ("driver core: Disable driver
+overriding by default") by opting in a few more drivers for which binding via
+driver_override is an expected use case.
 
-Is there any guidance on what should end up in the "skill" files
-and what is the sensitivity to different models here?
-The first two things you're adding (fixes and stable) most models
-get right (or should I say on a quick read on what you're adding 
-I don't think it will make much difference in cases they get wrong).
+It also addresses a regression in SPI's new_device interface, which sets
+driver_override even when the named driver already matches the device.
 
-For code review (sashiko, review prompts) we seem to periodically
-revisit the topic of models getting better and the written down
-instructions becoming noise / waste of input tokens.
+The intent here is solely to avoid regressions. Whether driver_override is the
+right mechanism for each of these use cases is a separate question.
 
-Is it reasonable to have some benchmarks to check which content
-matters and whether it still matters as training ingests
-all our rants?
+Danilo Krummrich (10):
+  driver core: fix allow_driver_override in the workaround comment
+  docs: driver-model: document driver_override restrictions
+  nvdimm: ramdax: Allow untainted use of driver_override
+  gpio: aggregator: Allow untainted use of driver_override
+  bus: simple-pm-bus: Allow untainted use of driver_override
+  vdpa: Allow untainted use of driver_override
+  xen/pciback: Allow untainted use of driver_override
+  dma-mapping: benchmark: Allow untainted use of driver_override
+  driver core: Add device_driver_override_excludes()
+  spi: Fix driver matching for devices created via new_device
+
+ .../driver-api/driver-model/binding.rst       | 10 ++-
+ Documentation/spi/instantiating-devices.rst   |  5 +-
+ drivers/base/bus.c                            | 72 +++++++++++++------
+ drivers/bus/simple-pm-bus.c                   |  1 +
+ drivers/gpio/gpio-aggregator.c                |  1 +
+ drivers/nvdimm/ramdax.c                       |  1 +
+ drivers/spi/spi.c                             | 18 +++--
+ drivers/vhost/vdpa.c                          |  1 +
+ drivers/virtio/virtio_vdpa.c                  |  1 +
+ drivers/xen/xen-pciback/pci_stub.c            |  1 +
+ include/linux/device.h                        |  2 +
+ kernel/dma/map_benchmark.c                    |  2 +
+ 12 files changed, 82 insertions(+), 33 deletions(-)
+
+
+base-commit: 35eaa53af173f9a52366eecf53205906e6e7415c
+-- 
+2.56.1
+
