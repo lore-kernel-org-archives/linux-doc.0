@@ -1,166 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.151.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797800133;
-	b=wSWOZphbNRT0Dty6G+TnlnQHVKfsVE7o6CyDEUPR3kWYnI40iMQdAHkkeuIftCWIqyAk
-	 6mdPYSVmImDl5Fo6Wh9Mx1vqhi/xUKuhzStMJJ5LmR8YnJUujoOyD+wXDJVKcIp87jfEG
-	 +VfKA8L10wR+68MVL767yfpw/9R+X09kY0dbe/DCC4SQ7btRL30Lpx2J/29GEuJliqVgS
-	 uslHGAmjb3I2WWtDS+JzjPhvfRlXdhnW8TqI8mVpvpM2WfX0m3PI9uV6apn34lkYoQNsF
-	 kh4UwU+htjOVvRAnrMy0+NC81O76oHDJAq7XPjXx4e1THr3BDOHenQ6C5EHOZqD8w6g==
+	t=1797802880;
+	b=O/jjnDnuTJFVL/hQFdyyAhrOhqtRmc9fD5uX/zg+MT1jAyojno/Sn8ocr/4CJBVf561+
+	 2Q6hBoYOzIAVrE//Hs76qXUbL8urmTd2f/jSTdX4OBZmfdlhU4bF+v2qVIQOmbnSjJldW
+	 TUssJMrFdBHU/iqUqRjTAHZsjy5DJOWKE1gSj8AD4ulEviEypZlIglZBYlLSpIDsdkhJz
+	 Xb5D9QuohgDASm1b4/1s4XbqeUthSa9db207c8VMoxLHCM2bufBTJJLSI0AQf5l/LMtZb
+	 w5qXnRKsPEMS1IXB9+D7dvk0+ybWQrjkhqgFnrxNQsvYPgQMRrKGa0as3uL5B+9GU4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797800133;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=xi0S5hHSSRzMX1l3AS+b1tToj5ygvqHb+QLINtkgNlM=;
-	b=N4c9XcSOOoBe6DPtgS2Q77Yl3axiEp+QE2jsmXxzVdz79Umkoq1EiI7/vztU5z8tIrAT
-	 QdIhOKdY/qtPmHEVbzIFuxN1snJSuFP7ToT5Sr+zZ4JcVnL1yhG5+lGCnFRKOQazOlnor
-	 5/vCMwgjf5gqZs1buKcdmI/2i9hDbK/HBGuWD3eiP3RdDO1lVz2+6omTqdoCzYYawpqGZ
-	 hwAyKakBVkwBQYiNtpLQR5Cnhjb9J+DKGXMVoMWnjZuSqWJ4davXQ6A9vGY9Oknb0gm3y
-	 EBi6nNrkUGcLyH2jD0ScrB/A5ArSYMKSdPzV/bfZdakMA4AT4WtOh0jlMcNCkhreSAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797802880;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=u+SbWNKwsngrc9JC2HUHFmZ4St1hnqrDBDtH8lLcQ7U=;
+	b=HDgJdA9eowPd5mSA6R7SJ+MMA6g/wntRLe9+DzdvgBEgx6FaET/08cAigjtAVR+gKj/B
+	 d3stQWFu0x/SmUnqgoM3lb/eMHKg4K/RfRUG1wQRJ4Nr0IBiouU1GS6grd0drShIgzxMu
+	 Wnsb6D3KihJ1jcqrBnNC7D40NOPrhd3ML1hHEWQ6VRVkMFVVeTzZL737dr9c1EhR3/Cnc
+	 iqoX2Y4LWimRJY6bLJ6lNQY7ySCgZ1ByR5DRipoYcL5+/OM2JFDR7oaF5b+VNo+PVfN6r
+	 YqOBy2F/MNmsNUOl4WcN0XHkxw1wWUJfhf/g66Qz6gyEg5YhowyzALhD07gpTIl5akg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=onsemi.com;
-	spf=pass smtp.mailfrom=onsemi.com;
-	dkim=pass header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=VAUFmL0Q;
-	arc=none smtp.remote-ip=170.10.151.120
-Received: from usb-smtp-delivery-120.mimecast.com (usb-smtp-delivery-120.mimecast.com [170.10.151.120])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=C6T6nAwJ;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9429C606A332
-	for <linux-doc@vger.kernel.org>; Sun, 20 Dec 2026 20:55:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9429C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=onsemi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onsemi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21AA606A32F
+	for <linux-doc@vger.kernel.org>; Sun, 20 Dec 2026 21:41:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D21AA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=VAUFmL0Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onsemi.com;
-	s=mimecast20250127; t=1797800127;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xi0S5hHSSRzMX1l3AS+b1tToj5ygvqHb+QLINtkgNlM=;
-	b=VAUFmL0QD2MNpFC6kMb2fxuuewUqpqWBTY4LnECW2MKSK9sIU//jzppGNaSTRKyThSqylC
-	D4sK+I+cQ6xkZ/3LIcuN4OlgwRuyquWFPeS6x7cheq5bs70mtBahybXcp5pgTdDDsmQCzt
-	+Tpx2693sTRYH2g/LyfUpv5mVjZxz5kkMenD3dWtSJ8/G0ll6e3NAUq2oZrkO9Jqn2M/y+
-	w51+H+u1zKqa1EhPVubVH26iL6euG8rzDWAyTIEmQDbgN1d8HXXZ1lZep2OX3isU+LMMl4
-	NYeceIhjKpXz9cwSP6h1UC5IZNROn1jogn5Z0eWgnLkSSkMbEyLAQBS/e3it5w==
-Received: from BYAPR05CU005.outbound.protection.outlook.com
- (mail-westusazon11010003.outbound.protection.outlook.com [52.101.85.3]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id usb-mta-29-XkF53hdLP2KyrNjxlGhrvQ-1; Sun,
- 20 Dec 2026 20:55:11 +0000
-X-MC-Unique: XkF53hdLP2KyrNjxlGhrvQ-1
-X-Mimecast-MFC-AGG-ID: XkF53hdLP2KyrNjxlGhrvQ_1797800105
-Received: from CH0PR02MB7867.namprd02.prod.outlook.com (2603:10b6:610:110::22)
- by MW6PR02MB9791.namprd02.prod.outlook.com (2603:10b6:303:243::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Sun, 20 Dec
- 2026 20:55:01 +0000
-Received: from CH0PR02MB7867.namprd02.prod.outlook.com
- ([fe80::d722:d686:a9cb:6c2e]) by CH0PR02MB7867.namprd02.prod.outlook.com
- ([fe80::d722:d686:a9cb:6c2e%5]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
- 20:55:00 +0000
-From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>, "parthiban.veerasooran@microchip.com"
-	<parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>,
-	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org"
-	<skhan@linuxfoundation.org>, "rdunlap@infradead.org" <rdunlap@infradead.org>,
-	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch"
-	<andrew@lunn.ch>, "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
-	"linux@armlinux.org.uk" <linux@armlinux.org.uk>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "piergiorgio.beruto@gmail.com"
-	<piergiorgio.beruto@gmail.com>, "willemb@google.com" <willemb@google.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
-	"jerry.ray@microchip.com" <jerry.ray@microchip.com>,
-	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
-Subject: RE: [PATCH net-next v14 09/15] net: ethernet: oa_tc6: Support for
- vendor specific MMS
-Thread-Topic: [PATCH net-next v14 09/15] net: ethernet: oa_tc6: Support for
- vendor specific MMS
-Thread-Index: AQHdjCRIohk9HgWMlEqvZWURtztNy7disHCAgADEw+A=
-Date: Sun, 20 Dec 2026 20:55:00 +0000
-Message-ID: <CH0PR02MB786767701C5E6BC40F28D443835A2@CH0PR02MB7867.namprd02.prod.outlook.com>
-References: <20261214-s2500-mac-phy-support-v14-9-75475944266b@onsemi.com>
- <179759393594.3147.598818995818681089@kernel.org>
-In-Reply-To: <179759393594.3147.598818995818681089@kernel.org>
-Accept-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH0PR02MB7867:EE_|MW6PR02MB9791:EE_
-x-ms-office365-filtering-correlation-id: 4d15cd60-73c2-461c-ebae-08df5edb8391
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|38070700021|18002099003|22082099003|10067099003|261009223027099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|11063799006|56012099006|4143699003
-x-microsoft-antispam-message-info: RbOjWNG9HcZVXtpMagMXUd2husGNnpM+CuWn3dJp406ZOdB58o1QphUmr6R8QICSIvaC80MuAMraE+H0UsWeIR+/vgeN61YX5hONBVQo84vnOrOhQ1y9q6t4dZDQ54apGoZvJsrr5+gEX7uOsKmBOe9uMHoodwK2+wYwOclkD4xWkezFTaAHPLNv6uCaE9CAdJB9mI34l9Hrtr+0gfnjqGMhhsXmqEh2KWzjzZ0jl49uj1mrK53av94biEuhGkLVPus2U+BVC+vxiB7Py6MxlPE8IpHqGBRNNYBRKY/5Cka0GQrJSQjE8Gu136IGvOZBH/CDpuYO48mMKtrsBbCIXE1x0tChQdP6BW8Wx30S9gyMix1j/TwWJAQd42Lk3+AiLQlpwjjmz9TiO5LcMl0pENvhujerQ7XMP2JNsvWdftOg7glJdcpiwrw6aDy2B/fLWOXl4vx2gmT3FScuc+0ybn/43ykZX+hfYlwyHH3rC9UKxVQNYxv7dBC85wiC/nzvvDRIAo3YXf7NH19nly05a8Dpz+xqpT1BrFNQsGxcIth4jtBfAAAzsWppOQ/7GJWPYldmZ0OfGOuSjmx0Vn+WkAgdyWnZJ6gnW528cNNMSbDvjn8/ujmiNIJmfakDjPhCBeRXpLCtiUWY3xUHauaRv03kvlP0LrsVSpWpA5I8kmM=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR02MB7867.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(38070700021)(18002099003)(22082099003)(10067099003)(261009223027099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?NkpjSGx5djBmN0IvQW5sOElrR0hvYlJPeVlWL0R3aXk2QW80aUZjODNWYm9a?=
- =?utf-8?B?T0hhSzQ2V2xvNkhwVlJLbXYwSTFibFpHUjB5QXh0bjlTb1M5bVY4UWNyOXJi?=
- =?utf-8?B?MStranpiTnB0Wk1EUzljbElXS1VzbkxtN0dSdHhKeGJEYVY1L1FEeXUxK3VS?=
- =?utf-8?B?WllwaTQ2QUE2VnVhL3VIMyt3UHV0WC9Zb1ZVSGJYY0xoRTh1WGNjellJMWdI?=
- =?utf-8?B?K3BhbHFwUEZOUlBlVTB5QUVydVpSZnM3TVNZR1IzNUN3MHIwbkxhWEpINU9T?=
- =?utf-8?B?QXFLQldkM1NleVpabFhxZ3UyT05MY3h3L2VLR3JhSXljZmF5akg4TUk2UThl?=
- =?utf-8?B?U0lnU2pGYTJLOUlWN3plbzdVMDhPTURmQ2djZEM0QWtLaVVYUXFIeWRQQkNF?=
- =?utf-8?B?T3VKeWI2aURnV28zQlpvTERLcXYreWkranNJSy9Kdko4THQ5cy94Ly9XTm9H?=
- =?utf-8?B?OHFoT1IyUUpEVERBU3FRU3A4b0hESDRBcVlIOGM4MDJhVTB1RHBzS1BxREVs?=
- =?utf-8?B?dlV2QWVteDdmdlE0bCtnZ0F6eTNzMFdPVndYWmg3OXg1d1hQWHNsVWpOYUll?=
- =?utf-8?B?TkFTekpRYzZlaDVETzRBSko0U1NsV1JueEJjaS94OXN2K25rcEtPNnpMS0hi?=
- =?utf-8?B?dFlaNzlZckd6cXZTMEJrb2tpRU4yanJ5R0pFTmx2Y25VQzBkTE83bHZZeFFE?=
- =?utf-8?B?K3hNWUxabDdXNkNyQkpKd2Z0RkQ1OGdONWZkbmVTR0VnclJjMXg3aVAvTENi?=
- =?utf-8?B?aFNxb3R6V2x6STA4R3B3dXRUWVBGNHhiTFZsaW5sWC9Ocnp6em1UK0pTQ2pJ?=
- =?utf-8?B?NXZjV2Z1bE5ZSndid2RYUnBVOEVUdTdVOVd5c3lWUEJDSmJhbXRxWlZYaDVo?=
- =?utf-8?B?VXBlS002Q3JiNFErMklmVnpmNTV3aHZ0VjIrQXdyNW9JcVlRTFNPWTRQaFhI?=
- =?utf-8?B?OFNacDNGOXJxTmdZZys5RDYwejVpSkNUVlRwU1d2V1F1MjIrUHBxdCt1OHFW?=
- =?utf-8?B?ZThjc2VWSzBVQXNhb21KWGtDcXJrZzRLUEowZVB6MG1Tb0hMdm5YWlEzb3pE?=
- =?utf-8?B?cmlBN3pQb0NyeDdOVGc3NWpPdzdQN1ZqeEhrUTZZWEFYTDRXejhuZER2ZjdP?=
- =?utf-8?B?aWZKRmFFWVp6SE1iMUFaZUF5NTR2RnJIWXVnTXlaSXgreWxZK1FMM0ZpQjZi?=
- =?utf-8?B?NXN1V1VCVjE4ZzFQZDM3d293MGRJeWdjK1pycFY1QzJCaS90TkRITTJNNkh2?=
- =?utf-8?B?THlrdVlQa1VqajNzUHNKMW9kaXMxUG4vMjdIeU1abGsvbnlqUTRGaUozRHRD?=
- =?utf-8?B?SGRHNk9iUzNnT0Y2MCtTTXh3UmFaUWphYU81SWZnT3BDWVJROFFnQ0UvMWFF?=
- =?utf-8?B?czBCeGVEV3dPSEs1MWtUOC9FQlpacnlHRWUxM0Fmc3RoTUdwQmFXWnhUNUo0?=
- =?utf-8?B?N2tpc1lPQzloOExvYUp1Y2JEeFR3MmFMUHJydnUwQW1DcVkvQmZPbmdOVzI4?=
- =?utf-8?B?TFpncVVMVlliSHdoWnduNmlMc0Z0TzdxRXY1blJHUVJJdGNMRGlCclNES0xZ?=
- =?utf-8?B?M3NtS3ZKMWIzdWVXZHZUOGZQV2piQzBjbGRSTGtycUVtakZDVXpCK0NrbUlr?=
- =?utf-8?B?YkdZcmFJSzNZSTBIanVkNE1SQTFrcm1OS0hNT3FBNFhiNCtNeGNEWFhLTDJO?=
- =?utf-8?B?OVdaZVdSV0xRVVloZnNvZDFlc2hQaElwYXljejFjMGZOZU1abHlvM3ZRVDNU?=
- =?utf-8?B?OVU0R2hYVVFMWU9mbGhxWlVDYkdtNitTMXlTeGQ1OTVpTEtOUnNnQzQyc2V2?=
- =?utf-8?B?NThRZUc5SVZBOWc0aVRoT09UK2xmYzRwT1QzR3huMGlOVDZjbkJYbUdMZ2Z3?=
- =?utf-8?B?NW5UbHpVREhNK1UvcXozM1I1Q3VmMTd3M1lwVWlySW5neWZGYm0xR1BpdTNz?=
- =?utf-8?B?MXUyWWxBeXM0cTJFOVQxc3cxTkVBSCs2ZUd2RitCZFlSWUZsRzU1N2pzOXpH?=
- =?utf-8?B?Q1Y2QlN1Mk16a2xDOXJRRTc3U3Q4MUNpcHp0YWZ2M081S01HeUNrdzlmNzZQ?=
- =?utf-8?B?d2h0TWZ2ejQxRGwwVW1QYjlxNklYWVNPa3BVOVY0UHZ0Sy9UaXE5ZGg2ZUdj?=
- =?utf-8?B?cFlyNGtYenZEaWg5MHRjbzVtTzB3UEdaa3FBZCszR3FMTXdMajFrb1hoa3JY?=
- =?utf-8?B?ZjJ0eGhjL1hoQVpaM1hsOS9VNkhRNVFYUUpac2Nvei9ZNzVCU1ZiQUkxUUVi?=
- =?utf-8?B?My96WUJPYTdCZ3oxSiswVjlmSHFGdUFUVVRXcm14UmRKNVJTcEFTR3Fzd2Rw?=
- =?utf-8?B?N2RpN0M0ZEN2UmRXZS9TU29adzZYMUFLVlV1a2IvcW4xbGxmY09vaXRIcGFq?=
- =?utf-8?Q?9fndxRzaZWgDeU9w=3D?=
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=C6T6nAwJ
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso1539629f8f.1
+        for <linux-doc@vger.kernel.org>; Sun, 20 Dec 2026 13:41:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797802878; x=1798407678; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u+SbWNKwsngrc9JC2HUHFmZ4St1hnqrDBDtH8lLcQ7U=;
+        b=C6T6nAwJnlItlHGCeqpzboloiE9n55vGGcpfG6rKFVz5Ue/CrCj9MpzZfj+1qPxrsM
+         ONb0tszn855/slp+G44llfakhIu0kW2NRhazWJTCqZw5SK/EcvCDXjYrEMqOwPBiH3EQ
+         qSTj8ybYXAJz4tk4ZyqE0Nsce2Z7TITF0PYpE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797802878; x=1798407678;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=u+SbWNKwsngrc9JC2HUHFmZ4St1hnqrDBDtH8lLcQ7U=;
+        b=IZ4xUOik6ZwnBQ/JAbO5vz4bzTGCCakj34/WeETWeX7HN55DyNJkKM7j5GqHHLcyga
+         1N2tNAEerKxcOTGCd4gmY31zAPkFFpBgzHVvePlQAicm2FIAfaduYqpMQAL2v7ZrnToR
+         3da6Q0gGJblEymErMWxc2OhecYwK38zlIO2INOmgSwKAKnSXvfCTypAZm69SVkR20sKJ
+         j0YzSkF1NhlYg8UEg9trYNd7FjcDh1Zv+hPDooLX00KVRvBQ8MG22yGwLXdnshfin/ON
+         UnrN+3WruRYZB9FRT5Z4udCa6DS7lLkR1zM3Kd4pH91GLySbgSIGzkIQZoF/8czzBpc8
+         4zNA==
+X-Forwarded-Encrypted: i=1; AL+hErG2pQE8Cf+HEdr1JwhwLe5MqBtgISBfJJrMvBsp/UnUhUq5LVjZ6fixVxi+tbYJIyXsMFoWHc+KPTk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyeHzCtWZPMoPEJBZt+o9fCWPpw61rv+9AuKqnI2ntHrslRHvm
+	p7OQvlGy1zRED4Bc+WmlE4YG+RUy9eEs50Ig+bgkvpvADq3KFDLqrs5WYgEKUIIzeqQ=
+X-Gm-Gg: AZFdTZetGclrL7sIlVhdRxZah8A8tERiuH3qnjz7nDsnQ3UiiTdy9Ge4HDPlHMRsCRJ
+	hH3byHp4W4eHh2VWvLpR/4GFEjFpUMt6atKsbZkYmtAdh8c4ze0+z+ooHd+ZPBtnFmIE591tCth
+	KLUGULfQ4U5l4cW0K0eW5V4EZyg74TVK6VD30LGoxlxSEbY8rw4hxioZT6a6VCqG0IXlrvuM2CV
+	0WShS5e19D6xvQehNmvbKw87i61DJRi53Y8FgRO88zb/dP3fCgU0TghksWACWBdb3q3FxNnzzfT
+	piuVrh/Min3ejP4t0vGEODSI7jCrNWnv4TW3ruN8rHEei7OXCaqNmkZQqdwGZpl0aSnbskdi7fg
+	f+5/tQOgFrlQGYXmlh7DwYEdkD2h85VOIypYL8amTT+zP8GD0G8UiJzwEXuwBgFEoLCR+fw+DXu
+	AyKaL40g3HabHc3rFJSOxznJmT6AzGY+mPL/SuP6eSj2nizp9KiiqVxvMSVPM7sCHuVyZkIMgUW
+	bmdRqtD2UXLclsUE8gW+EupN+lR4GV/TCvHpxkgZ/aeWdZGbP8p1of8AU9loy4asGgrNXeicbWp
+	Nfh2fnobfCgP2rVVcqTMr8KZcgHcofgGMKCL5BHJPVBSNqZx5vKa4Pdl0nDhdUYgabklVcpoGnK
+	e7Lqhkhvbw+oquh1mqvcC7wrOlHB5WqOZ6UoBaj5PTCrpXpLrxHAcvmPakGO3wS2DuOWblRwix2
+	ClcoIxphd1k1LtXNKU4g+EgJhu6ctM6h6FlSOqLzR45iqEtvFawTIAyrhtXH/ayP205I8fL/mhS
+	5z3Hdn154lAkGJ1nhchqgc10yJbzXPxG3oqC6ZNlHk=
+X-Received: by 2002:a05:6000:41dd:b0:4a6:67e2:5c6d with SMTP id ffacd0b85a97d-4eef68d0712mr8061585f8f.13.1797802877387;
+        Sun, 20 Dec 2026 13:41:17 -0800 (PST)
+Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm12905420f8f.53.2026.12.20.13.41.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 13:41:14 -0800 (PST)
+Date: Sun, 20 Dec 2026 13:41:12 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: [PATCH v3 0/8] kho, liveupdate: KHO/LUO observability
+Message-ID: <cover.1797802756.git.chris@chrisdown.name>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -170,44 +100,99 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: Ac0JWEzATFMN0WMfVVh0aRKjJGF5DbNvjYBFi934dONXQgmMlSzqrJ5DCdTJHiSd4UuJHlTaCdtFRacaQAhaI4sKdVvi5bUDnP2FmueJhCSoUTyt+G+rzd0ILrCplB5hyfg5HexAuqS61iHBzRHZv1BJivUC2lYeTgbt/Uu5ajLUfwj9gV6pOs/4KM6Nnayquf9tlOidRebLj3kBUJX/5lzRcnh4uk/1X17IXhJTqFKqfaNxF2Pgan/XLfinZilAINNPs7PpICbM3noR3/+vGeQxGN+sHFQ2IZwz5sqdZ2Yl/zQ05tCQ8BAkRTjl9FFSAHWwEWJ1kVgrvkCsOVl9Dg==
-X-OriginatorOrg: onsemi.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR02MB7867.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4d15cd60-73c2-461c-ebae-08df5edb8391
-X-MS-Exchange-CrossTenant-originalarrivaltime: 20 Dec 2026 20:55:00.8070
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 04e1674b-7af5-4d13-a082-64fc6e42384c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: n6qEhR+DN6QvcQRg3N2txeXgzi66/qeF/yF8kM/OzWCRP1F0fIm2GHkBRVFvQi41s/GanCc0h/Z8MUlWAbkCYQiOl/Qog2O6N96Eie9qhXA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR02MB9791
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: jVmP6jCThkstSBYz3MXYJk8xDsMCGMIwbb29IcMDZ74_1797800105
-X-Mimecast-Originator: onsemi.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IG5ldGRldi1ib3Qrc2FzaGlr
-b0BrZXJuZWwub3JnIDxuZXRkZXYtYm90K3Nhc2hpa29Aa2VybmVsLm9yZz4NCj4gU2VudDogRnJp
-ZGF5LCBEZWNlbWJlciAxOCwgMjAyNiAzOjM5IEFNDQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggbmV0
-LW5leHQgdjE0IDA5LzE1XSBuZXQ6IGV0aGVybmV0OiBvYV90YzY6IFN1cHBvcnQgZm9yIHZlbmRv
-cg0KPiBzcGVjaWZpYyBNTVMNCj4gDQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gV2l0aCBN
-RElPX01NRF9WRU5EMSBub3cgbWFwcGVkIHRvIGEgdmVuZG9yIE1NUywgQzQ1IHJlYWRzIG9mIHRo
-YXQNCj4gTU1EIGdvIHRocm91Z2ggb2FfdGM2X21kaW9idXNfcmVhZF9jNDUoKS4gVGhhdCBmdW5j
-dGlvbiByZXR1cm5zIHRoZQ0KPiByYXcgMzItYml0IHJlZ2lzdGVyIHZhbHVlIGFzIGl0cyBpbnQg
-cmVzdWx0Og0KPiANCg0KVGhhbmtzIGZvciByYWlzaW5nIHRoaXMuIEFncmVlIHRoYXQgdGhlIG1h
-cHBpbmcgY3VycmVudGx5IGhhcyBubyByZXN0cmljdGlvbiBwcmV2ZW50aW5nDQphY2Nlc3MgdG8g
-MzItYml0IHJlZ2lzdGVycy4gVXNhZ2Ugb2YgTURJT19NTURfVkVORDEgaXMgbm8gZGlmZmVyZW50
-IHRoYW4gYW55IG90aGVyIA0KZXhpc3RpbmcgTURJT19NTURfWFhYIGRldmljZSBJRC4NCg0KV2Ug
-Y2FuIEFORCB3aXRoIEdFTk1BU0soMTUsIDApIHRvIGVuc3VyZSBvbmx5IDE2LWJpdCB2YWx1ZXMg
-YXJlIHJldHVybmVkLiBCdXQgSSBiZWxpZXZlIHRoYXQgDQoxKSBJdCBpcyBhbiBleGlzdGluZyBj
-b2RlJ3MgYmVoYXZpb3IuDQoyKSBGaXggc2hvdWxkIGJlIGFkZGVkIHRvIHRoZSBzdGFibGUgcmVw
-byBhcyBhIHNlcGFyYXRlIGVmZm9ydCwgbm90IHdpdGggdGhpcyBjaGFuZ2UuDQoNCg0KPiANCj4g
-LS0NCj4gU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9uZXRkZXYtYWkuYm90cy5saW51eC5k
-ZXYvc2FzaGlrby8jL3BhdGNoc2V0LzIwMjYxMjE0LXMyNTAwLQ0KPiBtYWMtcGh5LXN1cHBvcnQt
-djE0LTAtNzU0NzU5NDQyNjZiJTQwb25zZW1pLmNvbQ0KPiA8aHR0cHM6Ly9uZXRkZXYtYWkuYm90
-cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNoc2V0LzIwMjYxMjE0LXMyNTAwLW1hYy1waHktc3Vw
-cG9ydC12MTQtMC03NTQ3NTk0NDI2NmIlNDBvbnNlbWkuY29tDQo+IG49bmV0ZGV2LWFpLmJvdHMu
-bGludXguZGV2Pg0KDQo=
+At Meta, we are moving towards using live update on hypervisors whose
+VMs can't be migrated away first. We also want to preserve service fd
+stores across systemctl kexec.
+
+Our kernel rollout is driven by health checks from each host. For
+example, an increase in rejected handovers or retrieval failures may be
+a reason to stop a rollout, and the sequence number helps us understand
+what is happening on which hosts. The series exposes:
+
+- whether the new kernel accepted the incoming handover
+- how much of the preserved memory has been restored
+- whether LUO could give back the state that userspace handed over
+
+We expose these in sysfs so the collector can read them without opening
+/dev/liveupdate, which starts deserialisation, or depending on debugfs
+or the kernel log.
+
+I also noticed that the incoming kexec metadata page stays reserved
+after boot, so free it once its contents have been copied.
+
+v3:
+
+- Move the LUO files from the misc device to
+  /sys/kernel/liveupdate/incoming/, set up in luo_sysfs.c (Pasha, Mike)
+- Split the LUO sysfs patch into the sysfs plumbing with incoming/state and
+  the session and file counters (Mike)
+- Give sessions and files a directory each inside incoming/ (Mike)
+- Mention sysfs in the subjects, use the imperative and take the
+  liveupdate.rst wording (Mike)
+- Start the KHO state as "none", set it to "failed" in kho_populate() and
+  only to "revived" in kho_memory_init() (Mike)
+- Keep preserved_size when the preserved memory walk fails, and drop the
+  casts in the size helpers (Mike)
+- Say in the ABI that memory used in place, such as a reserve_mem region,
+  never counts as restored
+- Use liveupdate@lists.linux.dev as the contact in the ABI files (Pasha)
+
+v2:
+
+- Rebase onto the current liveupdate next
+- Free the metadata page without reordering kho_init(), now that
+  kho/in/sub_fdts is gone (Pasha)
+- Drop the Fixes tag from the metadata page patch (Pasha)
+- Drop the bootmem size patch and its selftest (Pratyush)
+- Move the KHO files to /sys/kernel/kho/incoming/, set up by KHO in
+  kho_sysfs.c, so kexec_core.c is no longer touched (Mike)
+
+v2: https://lore.kernel.org/r/cover.1795857773.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/cover.1794383544.git.chris@chrisdown.name
+
+Chris Down (8):
+  kho: reclaim the metadata page left reserved after kexec
+  liveupdate: expose incoming session state in sysfs
+  liveupdate: add sysfs counters for incoming sessions and files
+  selftests/liveupdate: catch incorrect file accounting across kexec
+  kho: expose handover status in sysfs
+  kho: report how much handover memory is preserved and restored
+  liveupdate: expose the sequence number for consecutive live updates
+  selftests/liveupdate: check handover revival, sequence and memory
+    stats
+
+ Documentation/ABI/testing/sysfs-kernel-kho    |  27 ++
+ .../ABI/testing/sysfs-kernel-liveupdate       |  56 ++++
+ Documentation/admin-guide/mm/kho.rst          |  11 +
+ Documentation/userspace-api/liveupdate.rst    |   9 +
+ MAINTAINERS                                   |   2 +
+ kernel/liveupdate/Makefile                    |   6 +-
+ kernel/liveupdate/kho_core.c                  |  34 +++
+ kernel/liveupdate/kho_internal.h              |  10 +
+ kernel/liveupdate/kho_sysfs.c                 |  70 +++++
+ kernel/liveupdate/luo_core.c                  |   7 +
+ kernel/liveupdate/luo_file.c                  |  16 +-
+ kernel/liveupdate/luo_internal.h              |  42 +++
+ kernel/liveupdate/luo_session.c               |   7 +
+ kernel/liveupdate/luo_sysfs.c                 | 122 +++++++++
+ tools/testing/selftests/liveupdate/Makefile   |   1 +
+ tools/testing/selftests/liveupdate/init.c     |   5 +
+ .../selftests/liveupdate/luo_handover_stats.c | 258 ++++++++++++++++++
+ .../selftests/liveupdate/run-vmtests.sh       |   1 +
+ tools/testing/selftests/liveupdate/vmtest.sh  |   2 +
+ 19 files changed, 682 insertions(+), 4 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-kernel-kho
+ create mode 100644 Documentation/ABI/testing/sysfs-kernel-liveupdate
+ create mode 100644 kernel/liveupdate/kho_sysfs.c
+ create mode 100644 kernel/liveupdate/luo_sysfs.c
+ create mode 100644 tools/testing/selftests/liveupdate/luo_handover_stats.c
+
+
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+-- 
+2.56.1
+
