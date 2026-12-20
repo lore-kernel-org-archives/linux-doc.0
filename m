@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797730871;
-	b=qCPTHFeKfZBhU4FjioCx0HcHn9lnYGWwgaLY3V4sfVYqsJhaDubgpRLMMQl2ZuJl3XXe
-	 T5xeFyiyrKW19SdeJ0LS9xHQ6Ri6HAy7Vf3SSALaw8l9hvUpw6I2QD5FpIWBh6dx6W+xi
-	 YhWmLLMugJy+GBpdAQGE64P2ty6X+djrLWTOUa0AQahGX7a5TT5JHPz4GNhG1YSJnfJ+y
-	 Af4PMRm3AVEKLFiaokLaDa4YDCc6k5j5wvOlVScDr4Qt1FqyWOQ8WdCzObrmTB4tYjYCh
-	 v7C6UTukCqqnyWVE1+ERENWi9mrPcOgqNzIL7gTDHHhN4YPFMFimn9JhEJos0bCjwcA==
+	t=1797734068;
+	b=RoZxJVFtWrRkpLaacFUS+it5mTSEjWHEIG0+K7aY6alqa838zZpYjR1y6nOf9Ct4lmQi
+	 ZD+T4ojb6zsH5SC02ubsHbYot0/PmewEqY4rvwuErrthiyTrKCHoMRR3qAlWksjkPp3z4
+	 j/2dItMBAqP2fjLSKUvhV9grsZxGjOFQEWYHHH8yQ5YhxiP0NARYzZInu8UT77iFT95am
+	 lQqRE+n6Rf22hsnMXuC/DfsvZDDz7y4iAVLRNZkn8k+9CsX/phIu6MN54xb5vITsG3Z6i
+	 j9CIEqlXhVxH2wmNq0K7agCiFcPmbpGqiArz6/tKMrPJkVOEL8eUNARNPHnFxEYP2Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797730871;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=1ad6aLye/L+NqV3oTQ0HDoeWuoQrF9favWdUSQbcgMc=;
-	b=S7rkQDvG8h9LLANCAgtthMRmNcdUC5Z15a0XEfKYL8+wVkfXmGYyQKmCdAxvXg5Wcq+4
-	 pn+oclsFo9AJ+1QE5lAVTryxE/a3idqsU6N+7M6d0QJCrkJ4HHl4Y9pj8K45byRHObLpy
-	 xFYkiY1TnhNqyRCoxi0SirKpNXn77I+rWt57dTtCsUcWeEgfilRq92MBxCKbHpZIiaZZf
-	 AE2tbPebMgR0BiltsxAIYC1ol4jLl+5X/LzfhOQEoB0IpvOztl16p/BgxBzuK+ZEb1sgX
-	 +LO6zSto9izVOC/uB6LWzCLbFOG3dme/Iop9pIfzLn+FAVbKP5T2/yH4sRw5/Ae8A0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734068;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3oC+XGlxFjeMEI8sxj1pGSuyTMfHIuBHpfAN1H+Pr8w=;
+	b=Y61gXdlgkuzseMQURyXzRNs7I8jAH+7eJsFzF/uQhT/7YaTZw5SweTw0AOaudn84F5pj
+	 uOU85DdqFCvVH385blpxXY1t9Spxd0DyM6NnbxY/FgslKQnWFfhGAB3X+mEAjTNatojZJ
+	 MEv/QM8tG1ZmbHVjyNrHby1XbdfwjCCrJwItBNcBFEgeiWsv2PGt5V5MlhPRaO3G9HdbW
+	 b5knOEWeZp7SXCy/c98M0FbwD3Y22fUjyye6sE6z4aclq41Po64TlV0MHNU9pw3kSZ7RI
+	 fjVO/N9MF+ctszsk4zYH2WxEWYppH2Q09UzQt1BMaa7D4vbxJrBObEYaq4g9/7MmmfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+hKan88;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vr/dmJto";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65353606A33F;
-	Sun, 20 Dec 2026 01:41:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4F5606A31A;
+	Sun, 20 Dec 2026 02:34:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+hKan88
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D9961F008B4;
-	Sun, 20 Dec 2026 01:41:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vr/dmJto
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DABF1F000D9;
+	Sun, 20 Dec 2026 02:34:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797730871;
-	bh=1ad6aLye/L+NqV3oTQ0HDoeWuoQrF9favWdUSQbcgMc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=E+hKan88zCryvUsEbPqI+V0ORiCXD/bVDhYniam2HVN5Xp97Sk50HO3IpO7PYuWm3
-	 YU6Ehh6UB/As//kiPqTk1Ty5UHHHnVkyPLVj6dz6HAVRWp7y3Ri1ZIQmyZOTtNT+Pw
-	 EJBEsW95t7xitafJEaqAgGOPy4kvL9krEAj9lE5YEoRhxtaZWy6QnzJDOMCAAkNoBH
-	 W6lJKifF0j9OGTg5QE2tXwua8iMAsiyOgockCk6I+LNzuadLc2PTMB5E2XXWoEAB/z
-	 zRKU6co5Wox3OFt1i0GGChekWKrpkZcLn5T6cJkPtnk9Ai0hLfiRO711n/61mpDOxL
-	 EhEUnPC+t1Z8w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32A9239D5FDB;
-	Sun, 20 Dec 2026 01:41:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797734067;
+	bh=3oC+XGlxFjeMEI8sxj1pGSuyTMfHIuBHpfAN1H+Pr8w=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Vr/dmJtoSzmaGw/QFYrhHvdaCPws437PP/dkreVE2njE7SG1tN3inz3hjtue6s/LZ
+	 dop/1umcNG44KUKHHQOn4eaAuhUkldZZ5CwnOBERnbE3TJrIlQURKawjm7utFrap99
+	 49ytonUoWBJaG+y+RFTAQazedqbRfk4GAxqgW6MOAYLo1GJxYC/8AIFS5I8Xp6id+s
+	 HX0DNROKN4UH2ryb9DgLZBMIxzyG3hsvzn776IwuRFd0uc8JKyeNK2JrERJNU6Cpia
+	 NJCPBMoAd25LTF78Q5FeQSuVqni0uw1xGR0GhgmGeQGTrsiaMNa9qkLLtyfBi7Pbmh
+	 mVh9+U4zTFe2g==
+Date: Sat, 19 Dec 2026 18:34:26 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: "illusion.wang" <illusion.wang@nebula-matrix.com>
+Cc: dimon.zhao@nebula-matrix.com, alvin.wang@nebula-matrix.com,
+ sam.chen@nebula-matrix.com, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ corbet@lwn.net, horms@kernel.org, linux-doc@vger.kernel.org,
+ pabeni@redhat.com, vadim.fedorenko@linux.dev, lukas.bulwahn@redhat.com,
+ edumazet@google.com, enelsonmoore@gmail.com, skhan@linuxfoundation.org,
+ hkallweit1@gmail.com, linux-kernel@vger.kernel.org (open list)
+Subject: Re: [PATCH v36 net-next 0/8] nbl driver for Nebulamatrix NICs
+Message-ID: <20261219183426.3f2f75ac@kernel.org>
+In-Reply-To: <20261218010807.4605-1-illusion.wang@nebula-matrix.com>
+References: <20261218010807.4605-1-illusion.wang@nebula-matrix.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,44 +62,15 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] docs: net: fix claim about ndo_features_check
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179773086986.2565756.2906528150345499508.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 01:41:09 +0000
-References: <20261216173313.3128589-1-mmyangfl@gmail.com>
-In-Reply-To: <20261216173313.3128589-1-mmyangfl@gmail.com>
-To: David Yang <mmyangfl@gmail.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- linux-doc@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Fri, 18 Dec 2026 09:07:55 +0800 illusion.wang wrote:
+> This series continues and refines the previous v28 NBL NIC driver patch
+> set for Nebula-matrix m18110/m18000 (SNIC s1000) Ethernet adapters.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+I'll find the time to look at the code during the merge window but
+since we can't apply a new driver right now let's drop this from
+patchwork already:
 
-On Thu, 17 Dec 2026 01:33:09 +0800 you wrote:
-> ndo_features_check is not called for every skb that reaches
-> ndo_start_xmit: pktgen in start_xmit mode and teql call it directly,
-> netpoll calls ndo_features_check but ignores its result except for VLAN
-> tag insertion, and skbs produced by software GSO segmentation are not
-> checked again.
-> 
-> The statement "called for each skb" read as if ndo_start_xmit is
-> guaranteed to receive a checked skb. Fix the statement.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next,v2] docs: net: fix claim about ndo_features_check
-    https://git.kernel.org/netdev/net-next/c/02b027cfb3ba
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: defer
