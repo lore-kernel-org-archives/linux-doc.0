@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797750165;
-	b=ctMbBMIoXiGk/0COqMursy3mubnoeg+7i3/nHbzBZr2XSIWGNF9Ad50g86KoVuFEZV3v
-	 olxU4YEpLQIO8zwQIS7wU+GBI+5XRwDKcwZVvlMkhVm/VIzIuKiGDQTLODRgamUdiXWym
-	 c8ZliU3QJesD48yZTO8EzQA01uCegJbRH9PflUtNdzqTxHricdaLalufV1fVU3W+juH30
-	 Tf87DkmQkI66D+Yp8xH/BjNRcvODSVaB9mFWFRJKH/M4bchsJdVUP2d7aLKdKWaBuate7
-	 9uEU8I8qpnXe27K4J0vLMCGf9YHH35JN/aNEHSfSeXRMMzH/x1j69L6PGzaemMYRYdA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797750165;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ljKyg28qQ/WcmQgZfI4TeJvr5pB8EnQj+0JdpvK7SYE=;
-	b=zCpfxM6SBLTMiDEvllkxZkH5LJ5zQCwtEy9HwwyN4k3PKNjRgH0fR+0pWOlbqPNAsSIb
-	 Ue5mdtuI9aEtuCHv1Vpaqe3tofX4mO2Nq9iiMiz5sZb20pIpyuQG8wVJDUPGI/rDTD4QX
-	 ChyhYDjhriNPouXGIFDyaxjGkMlSz3KwF5/cVKLW9YDUz+uF044xWdfJeZl4JOf1hyQR7
-	 KjyEyaTTBogAaWYJ6hR1fwyAwNhVh/UgpHLg1kSbdftwuJEdboFIMh1+cIm3C5blXQLjR
-	 zhdKmlGqaWEpueCq1pn7Nz8xEGS7pCmgpFnLAigt+dB0Hb7jb4AKOdE5TCrWhBTgyNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYE0kkay;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797763274;
+	b=zPGes08JmGjq3wi3Gi9kFFZIMAtSKvKSCwUvaanYYhmlj09XOyEmID6v+TP8GomNjLMK
+	 xbL9iAr9HexChnW0hX4L9vSYG3ZTJlJriRq4sWkzoaCR3z8U0l+zuwhxFdOYBclG7lvJi
+	 i6IncgaL389lJ+w0ZGr+yz9YYyawPPPxHn0EpIvxjenInutj0RqoNOcPCXZo53G0m0Ln3
+	 aKqjYqZqP0oPAyCxnDU0FAw8uHaI9HUuMn3hF/hiabXVLisVf09UBPMxTlC4TfcunwB7Y
+	 mFfX66XnJMSJfJld70shGdiCCznn4a7nakNaemPCb9OO1pC/OYPPG0tKaSbnYt8Lc/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763274;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JH1MSO1UwuIUazNMKKVe6PUlv9sZoCqyLRFQpci66x8=;
+	b=FfAJ0MAVBnQx5U3yQQlzNPDZFnyKvwe/dLa7jdsvJ/bURd4z9xa935A+o2sj/0eL1TmP
+	 gFFlr+lyHBsp7g46T8+j63qcyJT8uI7105x9n8T60Y89wvOCjydE4LuJExJ7pMoFeVit5
+	 JP9hW5jTa5/4O4Tcn88zKwOrM2+Y/9ZdysQraOKnKfHqWkjUqdkPlDDvutfwerwWqKb6Q
+	 ziDSbWyWwB7aNEFd8f48IjRU8km0nDqqFMmdhNPHivdOetkfcAwcaA9fBbVsl2FwgXsg/
+	 NqHmx6gvfbs79CxxWhfIftBfxscs2OKPWZ1A0OyDH4hkAVNodGFwufLX/lSGcOy6JYg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF5IwPQy;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B3C606A333;
-	Sun, 20 Dec 2026 07:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1E2606A31A;
+	Sun, 20 Dec 2026 10:41:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYE0kkay
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797750164;
-	b=RkhkhtFCX1GLeRHeSEmlV+uMqtmEOuqHVQMkp3RR9NEedyrIK/5pND2M0n0X0fcB1TSO
-	 1yANLJxAyQ4m7cyUnkgaV707hxkWTzqLvA4BNyPCyFHAQ7G5JYkve+0VYtuFVRZSyzDUs
-	 MV+Y7QF/OKdjDhSswmfTnXYIkoqAX+bgE2jYlaNJt0c8J+PlfNqxTgV4Q3kndIoqa/rig
-	 AF47D/xw0vJDGZiUTh8qXnXIuIKaofXPTdst8geEb3lz3Lr0OLqMi7aMa6TtZr93uXfyH
-	 6dZXquD2F+I8Y21mCxxKEFNcNcgBF81udRPFnzbFi+/iA5Qmg/uDAglKSqY8mOW4Jcg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797750164;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ljKyg28qQ/WcmQgZfI4TeJvr5pB8EnQj+0JdpvK7SYE=;
-	b=Zfui3id69kw7SPdx81o7wU05qDX7GzaKQTP0Sh5Ct5X6mMYm0HP86ZZOhxinqZNiFHFm
-	 GNzvGH/2HPecaxX0VEgnIqwWySwzn+I9/i4sH0lZcqk49j8K5H5OxXt3PRmN/Q43P7qDc
-	 ygDttlWkMGGEAY+mjwp8OHx2UBBOuLuLgtLMZnfHQBwXKAg9Zq+vxml9kcZL2vIFVMlyU
-	 az07XN/EK9zDVkuQmjCnehR9RHP0+O/FerQJSCEpqkETLppGQ65qSOS9+wGOUposGjj4P
-	 /+vbd8V10OBNoemKFYBePO9ltoh8bgqL3NOLa1YPLJdv16x7I+hiDkB7svaHerbEwtg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3BF031F00AF7;
-	Sun, 20 Dec 2026 07:02:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF5IwPQy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375CB1F000D9;
+	Sun, 20 Dec 2026 10:41:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797750164;
-	bh=ljKyg28qQ/WcmQgZfI4TeJvr5pB8EnQj+0JdpvK7SYE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mYE0kkay3WiFxLza/gyB6b8bx1UYfFBzoaKp8PW1tGlsnkKa2KybfSdhEoWRfQjAf
-	 6jiorwCcvZ03xIPDQ2Psy5+CGufcL06dY9mlJCW3q0BZfsPF3pEjCSRYEMXCxwrwbq
-	 /K2olUF1/qLrWGId3MQUTF2m9epcGGwmKVz6BV2og2OZQBp4FUuEWYpgRtnTYWkzt9
-	 b2GRNkK2AKyq9L1NVH64F3hDMB3juRliScv7lgEYlwLO95szTujXQ8F9fg3hO4MbQm
-	 rxUcApUenz7tn0Yi1D8eVxu6du+X7mlKasZNTAAop1XyrtPNTt5nUOmEtEHRlsnOiV
-	 9w2AstCQKFg4w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A7FD855B86;
-	Sun, 20 Dec 2026 07:02:41 +0000 (UTC)
-From: Yuugo Yoneda via B4 Relay <devnull+yogo.0917.sabu.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 16:02:42 +0900
-Subject: [PATCH RFC v4 12/13] ARM: dts: sirf: add SiRF AT550 SoC and
- Yupiteru YPL514si board
+	s=k20260515; t=1797763274;
+	bh=JH1MSO1UwuIUazNMKKVe6PUlv9sZoCqyLRFQpci66x8=;
+	h=From:To:Cc:Subject:Date;
+	b=hF5IwPQyUfObNEzgPGw07va/TuMProHj4CU9pqpDdgc6La+zuPCtYWo6E0MJfEaCs
+	 T7GrbvhoQfHxQ+W2evbcN2JR/EhgV/3Yit+zHbarm1NyQeULIS1RwCE6N2ZqY33sFC
+	 aiE7MrMbNNceun53qLVM6AYr2veZ1WMK3m4CU7WHT81R76S06y9lwipDpPr6fno7ms
+	 QslF46QcKT5lmxUVU/Jgj4GhC9UhVULfpGoA8Yj8Wdih6NSRNThCO95NfzxVKUS6sA
+	 7KmS+iB3JgpZdY+0orDKVQmVunGnQKV5Ii8dSIkY7ZWv1xHwuJcu/pyA/HOTXnanXi
+	 ZPbLIIbAH5pzg==
+From: "Carlos Bilbao (Lambda)" <carlos.bilbao@kernel.org>
+To: corbet@lwn.net
+Cc: skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Carlos Bilbao (Lambda)" <carlos.bilbao@kernel.org>
+Subject: [PATCH] docs/sp_SP: Add translation of process/coding-assistants.rst
+Date: Sun, 20 Dec 2026 02:41:08 -0800
+Message-ID: <20261220104109.220504-1-carlos.bilbao@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,237 +59,124 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-at550-rfc-v1-v4-12-15a6f2a10d4e@gmail.com>
-References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
-In-Reply-To: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
-To: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Ulf Hansson <ulfh@kernel.org>, 
- Adrian Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>, 
- Arnd Bergmann <arnd@arndb.de>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
- linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev, 
- Yuugo Yoneda <yogo.0917.sabu@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=5087;
- i=yogo.0917.sabu@gmail.com; s=ypl514-20261117; h=from:subject:message-id;
- bh=kGHk9Marf5iU666/HWzBlN0H+fFM7mcgXprl/EQFvkQ=;
- b=t4HZ0RUicmZDNV+CmLadvyaWm8UEHAI1q/sFhDH3Q6Vy670T0RMv7pSARhSFHXp0cvT/LD2Ah
- m5y9PqfgQRrBSKC4B/ZY2Lk6ekpgnqX6+DWJ+abc3aP3qIx0kaMQn+b
-X-Developer-Key: i=yogo.0917.sabu@gmail.com; a=ed25519;
- pk=TIQ8Tk4xQrxyn8rmk3GI2f5qg/kO6g2KZm7YOOyBHeg=
-X-Endpoint-Received: by B4 Relay for
- yogo.0917.sabu@gmail.com/ypl514-20261117 with auth_id=1550
-X-Original-From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
-Reply-To: yogo.0917.sabu@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+Translate Documentation/process/coding-assistants.rst into Spanish.
 
-Add the SiRF AT550 SoC device tree include and the Yupiteru YPL514si
-board device tree.
-
-The bootloader fills in the Linux-owned RAM range and post-divider
-counter clock frequency at boot, enables only handed-over peripherals,
-and enables simple-framebuffer once display geometry is verified. The
-framebuffer range is reserved via a no-map reserved-memory node so
-simplefb ioremap_wc() does not alias the ARM linear mapping.
-
-Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+Signed-off-by: Carlos Bilbao <carlos.bilbao@kernel.org>
 ---
- MAINTAINERS                               |  1 +
- arch/arm/boot/dts/Makefile                |  1 +
- arch/arm/boot/dts/sirf/Makefile           |  2 +
- arch/arm/boot/dts/sirf/at550-ypl514si.dts | 63 ++++++++++++++++++++++++++++
- arch/arm/boot/dts/sirf/at550.dtsi         | 69 +++++++++++++++++++++++++++++++
- 5 files changed, 136 insertions(+)
+ .../sp_SP/process/coding-assistants.rst       | 91 +++++++++++++++++++
+ .../translations/sp_SP/process/index.rst      |  1 +
+ 2 files changed, 92 insertions(+)
+ create mode 100644 Documentation/translations/sp_SP/process/coding-assistants.rst
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 1f9c8c08b..c6f0f3fb6 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -25856,6 +25856,7 @@ F:	Documentation/devicetree/bindings/input/touchscreen/sirf,at550-ts.yaml
- F:	Documentation/devicetree/bindings/interrupt-controller/sirf,at550-intc.yaml
- F:	Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml
- F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
-+F:	arch/arm/boot/dts/sirf/at550*
- F:	arch/arm/mach-at550/
- F:	drivers/clocksource/timer-at550.c
- F:	drivers/input/touchscreen/at550-ts.c
-diff --git a/arch/arm/boot/dts/Makefile b/arch/arm/boot/dts/Makefile
-index 28fba538d..d28c8eb01 100644
---- a/arch/arm/boot/dts/Makefile
-+++ b/arch/arm/boot/dts/Makefile
-@@ -30,6 +30,7 @@ subdir-y += renesas
- subdir-y += rockchip
- subdir-y += samsung
- subdir-y += sigmastar
-+subdir-y += sirf
- subdir-y += socionext
- subdir-y += st
- subdir-y += sunplus
-diff --git a/arch/arm/boot/dts/sirf/Makefile b/arch/arm/boot/dts/sirf/Makefile
+diff --git a/Documentation/translations/sp_SP/process/coding-assistants.rst b/Documentation/translations/sp_SP/process/coding-assistants.rst
 new file mode 100644
-index 000000000..d1d3d5bfe
+index 000000000000..7d48b151d291
 --- /dev/null
-+++ b/arch/arm/boot/dts/sirf/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+dtb-$(CONFIG_ARCH_AT550) += at550-ypl514si.dtb
-diff --git a/arch/arm/boot/dts/sirf/at550-ypl514si.dts b/arch/arm/boot/dts/sirf/at550-ypl514si.dts
-new file mode 100644
-index 000000000..d34019858
---- /dev/null
-+++ b/arch/arm/boot/dts/sirf/at550-ypl514si.dts
-@@ -0,0 +1,63 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/dts-v1/;
-+#include "at550.dtsi"
++++ b/Documentation/translations/sp_SP/process/coding-assistants.rst
+@@ -0,0 +1,91 @@
++.. SPDX-License-Identifier: GPL-2.0
++.. include:: ../disclaimer-sp.rst
 +
-+/ {
-+	model = "Yupiteru YPL514si";
-+	compatible = "yupiteru,ypl514si", "sirf,at550";
++:Original: Documentation/process/coding-assistants.rst
 +
-+	chosen {
-+		ranges;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
++.. _sp_coding_assistants:
 +
-+		framebuffer@c0100000 {
-+			compatible = "simple-framebuffer";
-+			reg = <0xc0100000 0x3fc00>;
-+			width = <480>;
-+			height = <272>;
-+			stride = <960>;
-+			format = "r5g6b5";
++Asistentes IA para programación
+++++++++++++++++++++++++++++++++
 +
-+			status = "disabled";
-+		};
-+	};
++Este documento ofrece orientación para las herramientas de IA y los
++desarrolladores que se asistan de IA para contribuir al kernel de Linux.
 +
-+	memory@c0000000 {
-+		device_type = "memory";
-+		/* The bootloader supplies the region allocated for Linux. */
-+		reg = <0xc0000000 0>;
-+	};
++Las herramientas de IA que ayudan con el desarrollo del kernel de Linux
++deben seguir el proceso estándar de desarrollo del kernel:
 +
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
++* Documentation/process/development-process.rst
++* Documentation/process/coding-style.rst
++* Documentation/process/submitting-patches.rst
 +
-+		framebuffer@c0100000 {
-+			reg = <0xc0100000 0x40000>;
-+			no-map;
-+		};
-+	};
-+};
++Para instrucciones sobre contenido generado por asistentes de programación
++con IA, consulte:
 +
-+&sd0 {
-+	bus-width = <4>;
-+	max-frequency = <25000000>;
-+	no-1-8-v;
-+	no-mmc;
-+	no-sdio;
-+};
++* Documentation/process/generated-content.rst
 +
-+&sd2 {
-+	bus-width = <4>;
-+	max-frequency = <25000000>;
-+	no-1-8-v;
-+	no-mmc;
-+	no-sdio;
-+};
++Requisitos legales y de licencia
++================================
 +
-+&touchscreen {
-+	touchscreen-size-x = <4096>;
-+	touchscreen-size-y = <4096>;
-+};
-diff --git a/arch/arm/boot/dts/sirf/at550.dtsi b/arch/arm/boot/dts/sirf/at550.dtsi
-new file mode 100644
-index 000000000..0daf05eca
---- /dev/null
-+++ b/arch/arm/boot/dts/sirf/at550.dtsi
-@@ -0,0 +1,69 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/ {
-+	#address-cells = <1>;
-+	#size-cells = <1>;
-+	interrupt-parent = <&intc>;
++Todas las contribuciones deben cumplir con los requisitos de licencia del
++kernel:
 +
-+	counter_clk: clock-counter {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		/* Boot firmware supplies the rate after the hardware divider. */
-+		clock-frequency = <0>;
-+	};
++* Todo el código debe ser compatible con GPL-2.0-only
++* Utilice los identificadores de licencia SPDX apropiados
++* Consulte Documentation/process/license-rules.rst para más detalles
 +
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
++Signed-off-by y el Certificado de Origen del Desarrollador
++===========================================================
 +
-+		cpu@0 {
-+			device_type = "cpu";
-+			compatible = "arm,arm1136jf-s";
-+			reg = <0>;
-+		};
-+	};
++Los agentes de IA NO DEBEN añadir etiquetas Signed-off-by. Solo los
++humanos pueden certificar legalmente el Developer Certificate of Origin
++(DCO). El remitente humano es responsable de:
 +
-+	soc {
-+		compatible = "simple-bus";
-+		ranges;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
++* Revisar todo el código generado por IA
++* Asegurar el cumplimiento de los requisitos de licencia
++* Añadir su propia etiqueta Signed-off-by para certificar el DCO
++* Asumir la total responsabilidad de la contribución
 +
-+		sd0: mmc@56000000 {
-+			compatible = "sirf,at550-sdhci";
-+			reg = <0x56000000 0x1000>;
-+			interrupts = <36>;
++Procedimiento para encontrar y corregir errores
++================================================
 +
-+			status = "disabled";
-+		};
++Cuando se emplee un asistente de IA para encontrar y corregir errores,
++este **DEBE** seguir como mínimo los siguientes pasos:
 +
-+		sd2: mmc@56200000 {
-+			compatible = "sirf,at550-sdhci";
-+			reg = <0x56200000 0x1000>;
-+			interrupts = <20>;
-+
-+			status = "disabled";
-+		};
-+
-+		touchscreen: touchscreen@80120000 {
-+			compatible = "sirf,at550-ts";
-+			reg = <0x80120000 0x1000>;
-+
-+			status = "disabled";
-+		};
-+
-+		intc: interrupt-controller@90020000 {
-+			compatible = "sirf,at550-intc";
-+			reg = <0x90020000 0x1000>;
-+			interrupt-controller;
-+			#interrupt-cells = <1>;
-+			#address-cells = <0>;
-+		};
-+
-+		timer@90050000 {
-+			compatible = "sirf,at550-timer";
-+			reg = <0x90050000 0x1000>;
-+			interrupts = <0>;
-+			clocks = <&counter_clk>;
-+		};
-+	};
-+};
-
++1. Antes de comenzar, leer toda la documentación del proceso listada
++   anteriormente, así como cualquier otro documento mencionado en la
++   orden del usuario. No se puede simplemente confiar en partes aisladas
++   encontradas por búsqueda de palabras clave.
++2. Anotar el ID del commit y localizar un error (bug) según las
++   instrucciones.
++3. Para cualquier error encontrado que no sea trivial, verificar que
++   parece real, intentando reproducirlo como demostración (reproductor).
++   La ausencia de esto puede causar que el reporte sea ignorado, ya que
++   muchos informes de errores no verificados enviados a los maintainers
++   resultan ser inválidos. Detenerse aquí si finalmente parece incorrecto.
++4. Escribir código que arregle el error. Esta parte no es opcional: salvo
++   en casos muy raros, un asistente de IA capaz de encontrar un error es
++   capaz de corregirlo. Nótese que las correcciones escritas en la misma
++   sesión utilizada para encontrar el error generalmente conducirán a
++   correcciones mejores y más precisas, ya que el contexto de razonamiento
++   del LLM permanece presente.
++5. Compilar y verificar que la corrección funciona, ya sea usando el
++   reproductor o ejecutando un análisis completo nuevamente; descartar
++   cualquier corrección que no funcione e intentar otra. La corrección no
++   debe añadir advertencias de compilación y debe pasar las comprobaciones
++   de checkpatch.pl (ver submitting-patches.rst).
++6. Hacer commit de la corrección funcional con un mensaje detallado que
++   describa el problema, la solución y una etiqueta Fixes. No añadir una
++   etiqueta Signed-off-by.
++7. Identificar a los maintainers y listas usando
++   scripts/get_maintainer.pl.
++   Documentation/process/security-bugs.rst muestra cómo hacerlo.
++8. Indicar lo que no se pudo hacer. Si la corrección no pudo compilarse
++   o probarse, o si no se pudo producir un reproductor, decirlo
++   explícitamente: los maintainers actualmente pierden demasiado tiempo
++   analizando informes no verificados y correcciones no probadas.
++9. Leer Documentation/process/threat-model.rst para determinar si el error
++   es una vulnerabilidad o un error normal, y dejar el resultado al
++   usuario para su revisión (el asistente nunca debe enviar nada por sí
++   mismo). Los errores normales se envían como se describe en
++   Documentation/process/submitting-patches.rst, las vulnerabilidades como
++   se describe en Documentation/process/security-bugs.rst.
+diff --git a/Documentation/translations/sp_SP/process/index.rst b/Documentation/translations/sp_SP/process/index.rst
+index cff972fe0084..8ab2159ddcb0 100644
+--- a/Documentation/translations/sp_SP/process/index.rst
++++ b/Documentation/translations/sp_SP/process/index.rst
+@@ -30,3 +30,4 @@
+    submit-checklist
+    howto
+    maintainer-kvm-x86
++   coding-assistants
 -- 
-2.56.1
-
+2.53.0
 
