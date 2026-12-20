@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727732;
-	b=0UvX/bFEWUThuPsGvpWdT0UuV7yp8OyzP1ONDhaKhmUWeifhJSEfmvsjsubUEmX4xUAW
-	 fr0iUJ/IrIRTOl6NlaTb1EOgoDGLckPJc+tg3CI0oRR21l7CIJzTTZHyYTe2MC+++tbPX
-	 Xq2u/6SIR3WtdajGurMBiNi9JsaaomJ7Uw6WPPdjIcoBl2e8AD18B733q6iCxBqVp84u/
-	 ygfFVMBVn5/RjYnfu6ipxujGSPWc5qjFqpJsFAIMyxKFwGjps7va/FeVroVpW+vmhZgcY
-	 R7j8UowSN2ynN2/VoabGQJzSIfYaDigcnA+PZEDYd8qvzrVN5coXg6d2qfoI05DPZAw==
+	t=1797727733;
+	b=Mjpt2hvaQyeGR+qEuUPWuMFIQqrdryyZyhLXVTUnXrbEddFHtDiPelFi544yYYM6DnPY
+	 a5bamUmh5TsH+J+jYMMCqg32vKVgi7tEmUfEjD03dzGM9V5fgW/6skdxR86qEzAfMnbgk
+	 nWUyXw/I3M1rfzvDYNCipD1JkjHe7wZA5bG4VCsPWo6DAbfthxQcG5N5M2IU/eyItmFX5
+	 EHi4vhoOZeXmsAgBYifd4xXepMor7HjaLKrg+lAsxZkugPAxMfz1/qBRutwl24v3BUmNB
+	 YVBNgRfrpu5cR9KQtjq4sCvW762zCRjVa4gPbpnkDvE5n/NqqI5lKfKpi1zhEbtv6IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727733;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=FKifUniUiaI5kRFOi4DIGeaIgjLSbyifrpuGQng08W0=;
-	b=OJvx6opR/oFd19ZuWHHUxY89YTcQbsuAljpzmpoYAXt2vtENuCkAx1zafhsbz2b7BGiP
-	 dH46TlTL0IJQOqYNZVasMd2p0MOFR0472yvUI6uFp9zBmzjy0t3G5PXIRlCdsk5MspP0D
-	 o/bWlKEpClE4MCULeYyhOFE3twwbGSTivzNVcOtbjNMZfv8+uKi+CE74QECu2Wdp4MEkE
-	 Im7V+rDfZ6dyKyvmACJtAlqM7O033Ncw1K6l86cg9o18Bhy9PvL6I/Qzfcq0emlYszx9z
-	 Q0diXyWGdp0x9qrN8GSpKMaHcsYAI+EyWxwjc/hkC+EGTVE3CcI0O9mZT6MJLIa1YBA==
+	bh=Ra9T84FIvhSgM3Y/W6FDQRgkOa6kTwlVfFbNs7rDyrI=;
+	b=sKBPfPs1zpSA7xP+JSqAsoJOt/jyhF8MGkQyteX23IP5kxZNATxXyKZn2yVOwQYnAQ1R
+	 ZuS4ops9cTOJOAeme6T0WxTW2V14kootHiGSVqLqkghWvYA3HpJzA8fwVjNxxaLHwgoKF
+	 bIh+DNUk8lDeF0Em70D9tCZehxxZg+v5gfk5dZjZN6n+h4FwiVnTxUd/0zncjEET24HoB
+	 MO9sMlk5Xyq1yY5jqQh/m+bkIyAkI7qkjNkW1qG8Lf38YvR6B9w5PAwFJcTT2O+MK00w7
+	 Or1WjXvAoB7lGghjiGqhOvHeaC9Ybh+ptZ2VXpxx2nnFa2n6NkV38EcDC7Q5e0HZdLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPcPR6D9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGxITsbs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62223606A337;
-	Sun, 20 Dec 2026 00:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B204F606A695;
+	Sun, 20 Dec 2026 00:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPcPR6D9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10DF01F000DA;
-	Sun, 20 Dec 2026 00:48:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGxITsbs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AEC11F000D9;
+	Sun, 20 Dec 2026 00:48:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727732;
-	bh=FKifUniUiaI5kRFOi4DIGeaIgjLSbyifrpuGQng08W0=;
+	s=k20260515; t=1797727733;
+	bh=Ra9T84FIvhSgM3Y/W6FDQRgkOa6kTwlVfFbNs7rDyrI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VPcPR6D9M+2tuUQjF+boQHJV6vkYPRGX9WkBTqCp5O7BZipZ3IeH26Onebtngn+h9
-	 Ct+JEuOMoTJ+pYixDtoevakTsGo5T06viktRNeEF2MBEyaEK9WvqHZ1SMtNS3m4kZJ
-	 eMjmScAXUcB5+qwqHL6S1e5o5ta4uL6/6w36P4BLmzdyPO8VD5OXfOofmg5Buy18aw
-	 yWiKSpgieGKqQdL3KTTd3ZQKfX4TbxLJ9JNNqMFJPCppDicAzvrl5hO4YeGIXoiigc
-	 t17TPywfx6TosMaY3T1URwKx4QtzHMu2u2wzxC23ZPbVMnfwEcUJoMn5R+hmcgb6QD
-	 Timar1pl/dl/w==
-Subject: Re: [PATCH v36 net-next 7/8] net/nebula-matrix: add common/ctrl dev
- init/remove operation
+	b=TGxITsbsNpGprKaVIP5Javy+B0z/fy7axO9/aG2050TZTo2ehdpgQws+jSQKwMCUn
+	 6DyGIobLg/DGZxYKiS7HvqVLfbyvJseGVQBB+3kMm7YH/XJtHFDwmk2stdwXCt+jln
+	 21sbzZoSo590u8e1w0LCnRpZX/9PB0ep8Og2UvGYKRIQQQemwK9D6AVdVlQbxWrs2t
+	 P6mXLewA8vJg7M/cFvzG17q4Kw92UbUyRb8hb8Lt6fL/ZUpUo36fLNJPwfIhdvIrzn
+	 wtE5UVsh8iOX3SEFtliOwwtvi9PTgJ4trZ30y8TUKBeDi57S09PKQ3UV2i/xIwRMbz
+	 ZTfVpwE6UVEDg==
+Subject: Re: [PATCH v36 net-next 8/8] net/nebula-matrix: add common dev
+ start/stop operation
 From: netdev-bot+sashiko@kernel.org
 To: illusion.wang@nebula-matrix.com
 Cc: dimon.zhao@nebula-matrix.com, alvin.wang@nebula-matrix.com,
@@ -50,11 +50,11 @@ Cc: dimon.zhao@nebula-matrix.com, alvin.wang@nebula-matrix.com,
  pabeni@redhat.com, vadim.fedorenko@linux.dev, lukas.bulwahn@redhat.com,
  edumazet@google.com, enelsonmoore@gmail.com, skhan@linuxfoundation.org,
  hkallweit1@gmail.com, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:48:50 +0000
-Message-ID: <179772773064.3147.4191163995736229910@kernel.org>
-In-Reply-To: <20261218010807.4605-8-illusion.wang@nebula-matrix.com>
-References: <20261218010807.4605-8-illusion.wang@nebula-matrix.com>
-X-sashiko-severity: Medium
+Date: Sun, 20 Dec 2026 00:48:52 +0000
+Message-ID: <179772773216.3147.10976390645055462481@kernel.org>
+In-Reply-To: <20261218010807.4605-9-illusion.wang@nebula-matrix.com>
+References: <20261218010807.4605-9-illusion.wang@nebula-matrix.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
@@ -67,398 +67,207 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 5 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message misdescribes what happens when a mailbox
-  QINFO routing entry fails its read-back.
-- [Medium] nbl_dev_setup_chan_qinfo() treats !common->fw_words_settled as
-  meaning "a firmware reclaim pass may still be in flight" and turns any…
-- [Medium] The per-entry read-back does not do what the commit message
-  says.
-- [Medium] On any nbl_chan_setup_queue() failure,
-  nbl_dev_setup_common_dev() (nbl_dev.c) assumes there is "Nothing to…
-- [Medium] nbl: device-link ABA and torn-read races in
-  nbl_probe_chip_deps()
-- [Low] The comment above nbl_dev_remove_ctrl_dev() in nbl_dev.c states
-  that nbl_probe_chip_deps() "re-reads the supplier's links.status and…
-- [Low] The new error message in nbl_hw_cfg_mailbox_qinfo() prints the
-  routing entry as "bdf %u:%u.%u", so bus and device appear in decimal.
+- [Low] The commit message gives the wrong teardown order.
+- [Low] nbl_dev_start() adds two probe-fatal RPCs, disp_ops->get_vsi_id()
+  and disp_ops->get_eth_id(), and nothing reads their results.
+- [Low] Two comments added by this patch describe the code wrongly.
+- [Low] The comment on the final cancel_work_sync() in nbl_dev_stop()
+  (nbl_dev.c ~703-708) says 'destroy_msix_map() sends ack-requested…
 
 --
 
-net/nebula-matrix: add common/ctrl dev init/remove operation
+net/nebula-matrix: add common dev start/stop operation
 
-This adds nbl_dev.c with nbl_dev_init()/nbl_dev_remove(). On the control
-PF these program the mailbox QINFO routing table (each entry is now read
-back to check it stuck), set up the mailbox channel queue and run
-init_module. nbl_hw_init_leonis() now quiesces the stale mailbox TX/RX
-QINFO entries, and pci_set_master() moves into nbl_core_init() between
-resource init and nbl_dev_init().
+This adds nbl_dev_start() and nbl_dev_stop(), called from nbl_probe() and
+nbl_remove() through nbl_core_start() and nbl_core_stop().  Start sets up
+the MSI-X map, fetches the VSI/ETH ids, allocates the vectors and arms the
+mailbox IRQ, and stop tears them down.  nbl_probe() also now rejects a
+function that has neither the ctrl nor the net capability.
+
+> Start configures the device MSI-X map, resolves the VSI/ETH identity,
+> allocates the MSI-X vectors and arms the mailbox interrupt.  Stop does
+> the reverse: release the kernel vectors, destroy the hardware map and
+> free the mailbox IRQ.
+
+[Severity: Low]
+Does this match what nbl_dev_stop() does?  The code runs:
+
+nbl_dev_stop()
+    nbl_dev_disable_mailbox_irq()     /* clear IRQ_RDY, set_mailbox_irq(false) */
+    nbl_dev_free_mailbox_irq()
+    nbl_dev_clear_interrupt_scheme()  /* pci_free_irq_vectors() */
+    nbl_dev_destroy_msix_map()
+    cancel_work_sync(&common_dev->clean_mbx_task)
+
+The mailbox IRQ is freed first, not last.  The set_mailbox_irq(false)
+request, which is a mailbox RPC to the peer on non-control PFs, is not
+mentioned at all.
+
+The order in the code looks correct.  The comments in
+nbl_dev_clear_interrupt_scheme() and nbl_chan_teardown_queue() depend on
+the IRQ being freed before pci_free_irq_vectors().
+
+Could the commit message be updated to describe the actual order?
 
 > diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
-> new file mode 100644
-> index 0000000000000..11e4d83e8f5e4
-> --- /dev/null
+> index 11e4d83e8f5e4..ef1379075d87c 100644
+> --- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
 > +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_core/nbl_dev.c
-> @@ -0,0 +1,339 @@
 
 [ ... ]
 
-> +/* ----------  Channel config  ---------- */
-> +static int nbl_dev_setup_chan_qinfo(struct nbl_dev_mgt *dev_mgt, u8 chan_type)
+> @@ -337,3 +580,130 @@ void nbl_dev_remove(struct nbl_adapter *adapter)
+>  	if (common->has_ctrl)
+>  		nbl_dev_remove_ctrl_dev(adapter);
+>  }
+> +
+> +/* ----------  Dev start process  ---------- */
+> +int nbl_dev_start(struct nbl_adapter *adapter)
 > +{
-> +	struct nbl_channel_mgt *chan_mgt = dev_mgt->chan_mgt;
-> +	struct nbl_common_info *common = dev_mgt->common;
+
+[ ... ]
+
+> +	ret = nbl_dev_cfg_msix_map(dev_mgt);
+> +	if (ret)
+> +		goto err_destroy_map;
+> +
+> +	/* Fetch VSI/ETH identity after cfg_msix_map */
+> +	ret = disp_ops->get_vsi_id(priv, NBL_VSI_DATA, &common->vsi_id);
+> +	if (ret)
+> +		goto err_destroy_map;
+> +	ret = disp_ops->get_eth_id(priv, common->vsi_id, &common->eth_num,
+> +				   &common->eth_id, &common->logic_eth_id);
+> +	if (ret)
+> +		goto err_destroy_map;
+
+[Severity: Low]
+Does anything use common->vsi_id, common->eth_id, common->eth_num or
+common->logic_eth_id yet?  These appear to be the only writes to them in
+the driver.  The only reader of vsi_id is the get_eth_id call right after
+it.
+
+A failure in either call still aborts probe through err_destroy_map.  On a
+sibling PF that includes -ETIMEDOUT from the mailbox RPC.  The responder
+side in nbl_res_get_eth_id() can also fail:
+
+    if (abs_pf_id != pfid) { ... return -EINVAL; }
+    ...
+    if (rel_pf_id >= eth_info->eth_num) { ... return -ERANGE; }
+
+The comment in nbl_dev_setup_common_dev() says "Nothing consumes these ids
+yet".  The commit message lists resolving the VSI/ETH identity as a start
+step but does not say the results are unused.
+
+Could these two RPCs wait for the patch that adds their consumer, so probe
+does not gain new ways to fail on data nothing reads?
+
+[ ... ]
+
+> +void nbl_dev_stop(struct nbl_adapter *adapter)
+> +{
+> +	struct nbl_dev_mgt *dev_mgt = adapter->core.dev_mgt;
+> +	struct nbl_dev_common *common_dev = dev_mgt->common_dev;
 > +	int ret;
 > +
-> +	if (!nbl_chan_check_queue_exist(chan_mgt, chan_type))
-> +		return 0;
-> +
-> +	/*
+> +	ret = nbl_dev_disable_mailbox_irq(dev_mgt);
+> +	if (ret)
+> +		dev_err(dev_mgt->common->dev,
+> +			"Failed to disable mailbox IRQ: %d\n", ret);
+> +	nbl_dev_free_mailbox_irq(dev_mgt);
 
 [ ... ]
 
-> +	 * The pass that reclaims this routing is driven by the driver_status
-> +	 * 1 -> 0 transition, so whether it can still be running here is what
-> +	 * common->fw_words_settled records: a probe that had to re-read the
-> +	 * board words saw a reset, which leaves driver_status clear and the
-> +	 * pass with nothing to reclaim, while a probe that inherited both is
-> +	 * the kexec or rebind case that can still race it.  That case waits
-> +	 * one more bounded window right before the write.
-> +	 */
-> +	if (!common->fw_words_settled)
-> +		nbl_hw_sync_fw_cleanup();
-
-[Severity: Medium]
-The commit message says:
-
-    Each routing entry is read back immediately after it is programmed, and
-    a write that does not stick is retried before the probe is failed with
-    -EIO.
-
-Is this still accurate? When fw_words_settled is clear,
-nbl_dev_setup_chan_qinfo() sleeps once more in nbl_hw_sync_fw_cleanup()
-before the routing writes. It then turns the -EIO from
-nbl_chan_cfg_qinfo_map_table() into -EPROBE_DEFER (in the next hunk).
-
-The only place that sets the flag is nbl_res_wait_board_words(), and that
-only happens when the first board-word read is unusable:
-
-drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_resource_leonis.c:nbl_res_wait_board_words() {
-    ...
-		common->fw_words_settled = true;
-    ...
-}
-
-So the flag stays 0 on an ordinary cold boot, on kexec, on rebind and on
-every deferred retry. In practice the extra sleep and the deferral are
-the normal control PF behaviour, and the hard -EIO the message describes
-almost never happens. nbl_probe() also reports -EPROBE_DEFER only at
-dev_dbg level.
-
-Could the commit message mention the deferral and the extra wait?
-
+> +	ret = nbl_dev_destroy_msix_map(dev_mgt);
+> +	if (ret)
+> +		dev_err(dev_mgt->common->dev,
+> +			"Failed to destroy MSI-X map: %d\n", ret);
 > +
 > +	/*
-> +	 * The op programs one routing entry per unmasked PF and reads each
-> +	 * one back.  A mismatch that survives the op's own retries means the
-> +	 * entry did not stick, which would leave the inter-PF mailbox dead
-> +	 * and surface only as RPC timeouts on the sibling PFs.
+> +	 * destroy_msix_map() sends ack-requested messages which may
+> +	 * requeue clean_mbx_task via polling send path.  Drain work
+> +	 * after the operation.
+> +	 */
+> +	cancel_work_sync(&common_dev->clean_mbx_task);
+> +}
+
+[Severity: Low]
+Is this comment accurate for both PF types?
+
+On the control PF, destroy_msix_map points to nbl_disp_destroy_msix_map(),
+which makes a local call:
+
+static int nbl_disp_destroy_msix_map(struct nbl_dispatch_mgt *disp_mgt)
+{
+	struct nbl_common_info *common = disp_mgt->common;
+
+	return nbl_res_intr_destroy_msix_map(disp_mgt->res_mgt, common->mgt_pf);
+}
+
+It sends no ack-requested message, so it never reaches the polling-path
+queue_work() in nbl_chan_send_msg().
+
+On a non-control PF, nbl_dev_disable_mailbox_irq() runs earlier in
+nbl_dev_stop().  It clears IRQ_RDY and then sends
+nbl_disp_chan_set_mailbox_irq_req() with ack=1 in polling mode, which can
+also requeue clean_mbx_task.  The comment does not mention that source.
+
+The drain runs after both RPCs, so the behaviour is fine.  Could the
+comment name the actual requeue sources?
+
+> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c
+> index 59999f0fd2a60..dc2087abfc6f6 100644
+> --- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c
+> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_main.c
+
+[ ... ]
+
+> @@ -382,6 +422,11 @@ static void nbl_remove(struct pci_dev *pdev)
+>  	 * nbl_intr_quiesce_wait()).  Clearing Bus Master Enable first
+>  	 * keeps the device from starting a new fetch at all, so that
+>  	 * residual window only covers requests already in flight.
 > +	 *
-> +	 * If the pass can still be in flight, ask for a deferred probe: the
-> +	 * retry reruns this function once the pass is over, and the rewrite
-> +	 * then sticks.  With no pass in flight the same mismatch is a
-> +	 * programming failure that a retry cannot fix.
-> +	 */
-> +	ret = nbl_chan_cfg_qinfo_map_table(chan_mgt, common->hw_bus,
-> +					   common->devid);
-> +	if (ret == -EIO && !common->fw_words_settled)
-> +		return -EPROBE_DEFER;
-
-[Severity: Medium]
-Does fw_words_settled actually show whether a firmware reclaim pass can
-still be running here?
-
-The flag only records whether the board words had to be re-read. A pass
-is only started if this probe moved driver_status from 1 to 0.
-nbl_hw_clear_stale_status() knows whether it did, but does not pass that
-on:
-
-nbl_hw_clear_stale_status() {
-    ...
-	status = nbl_hw_rd32(hw_mgt, NBL_DRIVER_STATUS_REG);
-	if (!(status & BIT(NBL_DRIVER_STATUS_BIT)))
-		return;
-    ...
-}
-
-On a cold boot or a deferred retry the bit is already clear, so no pass
-starts, yet a read-back mismatch is still deferred. The retry also gets
-a freshly devm_kzalloc'ed adapter, so fw_words_settled is 0 again and the
-same path repeats.
-
-The comment above says "With no pass in flight the same mismatch is a
-programming failure that a retry cannot fix", but that case never turns
-into -EIO.
-
-Could a persistent mismatch (a register that won't latch, or a link
-returning all-ones) loop as -EPROBE_DEFER indefinitely? Each retry would
-also print another dev_err() from nbl_hw_cfg_mailbox_qinfo(), and that
-message is not ratelimited.
-
-Nothing triggers a retry when the firmware pass finishes, either. The
-driver core re-runs deferred probes when another device binds, at the
-late_initcall, or from the deferred probe timeout work. The sibling PFs
-are themselves deferred in nbl_probe_chip_deps() until func 0 binds, so
-they cannot provide that trigger.
-
-After a post-boot modprobe, could even a transient deferral leave the
-control PF, and every sibling linked to it, unbound?
-
-The handling is also inconsistent. The same firmware pass clears the
-TX/RX QINFO cfg entries, but an -EIO from nbl_hw_config_mailbox_queue()
-comes back through nbl_chan_setup_queue() to nbl_dev_setup_common_dev(),
-which returns it as a hard failure rather than a deferral.
-
-[ ... ]
-
-> +	ret = nbl_dev_setup_chan_queue(dev_mgt, NBL_CHAN_TYPE_MAILBOX);
-> +	if (ret) {
-> +		/*
-> +		 * Nothing to unwind: chan_info->active is only set on a
-> +		 * successful setup_queue(), so a failed one left no
-> +		 * sender, no registered work item and no mailbox
-> +		 * traffic.  Calling teardown_queue() here would only
-> +		 * take its "channel not active" early exit and emit a
-> +		 * misleading duplicate-teardown warning.  The partially
-> +		 * allocated DMA rings are intentionally kept until devres
-> +		 * releases them at detach (chan_info->dma_allocated
-> +		 * blocks a re-setup).
-> +		 */
-> +		return ret;
-> +	}
-
-[Severity: Medium]
-Is there really nothing to unwind in hardware here?
-
-nbl_chan_setup_queue() programs TX before RX:
-
-nbl_chan_setup_queue() {
-    ...
-	err = nbl_chan_config_queue(chan_mgt, chan_info, true); /* tx */
-	if (err)
-		return err;
-	err = nbl_chan_config_queue(chan_mgt, chan_info, false); /* rx */
-	if (err)
-		return err;
-    ...
-}
-
-nbl_hw_config_mailbox_queue() writes the ring base, size and QUEUE_EN=1,
-and only then reads the entry back:
-
-nbl_hw_config_mailbox_queue() {
-    ...
-	cfg_tbl.data[3] = FIELD_PREP(NBL_MAILBOX_QINFO_CFG_QUEUE_RST_MASK, 0) |
-			  FIELD_PREP(NBL_MAILBOX_QINFO_CFG_QUEUE_EN_MASK, 1);
-    ...
-	return -EIO;
-}
-
-The commit message says the firmware reclaim pass can make the RX
-read-back fail. If it does, the TX QINFO entry stays enabled and points
-at the dmam_alloc_coherent rings. A failed TX or RX verify can also leave
-a partly enabled entry.
-
-active stays false, so nbl_chan_teardown_queue() would take its early
-exit even if it were called. The nbl_core_init() unwind only clears bus
-mastering:
-
-out_clear_master:
-	pci_clear_master(pdev);
-	nbl_disp_remove(adapter);
-
-The probe then fails and devres frees the rings, while the device still
-has a QUEUE_EN entry whose base points at freed memory.
-
-Isn't this the same stale QINFO problem that nbl_hw_stop_mailbox_txq()
-and nbl_hw_stop_mailbox_rxq() in nbl_hw_init_leonis() now fix for kexec?
-Here it is only cleaned up if nbl binds again. Another driver such as
-vfio-pci that turns bus mastering back on first could expose it.
-
-Should this path call the stop helpers before returning? The final patch
-in the series does not change this path.
-
-[ ... ]
-
-> +/*
-> + * Tear down control device: deinit_module sets driver_status=false
-
-[ ... ]
-
-> + * binds - both of which device_links_busy() reports as busy.  That
-> + * function is deliberately lock-free, so it is the link state, not a
-> + * lock, that a supplier cannot slip past: it re-reads the supplier's
-> + * links.status and the new link's status after device_link_add() and
-> + * defers if the control PF started unbinding in between, so even a
-> + * sibling's first probe cannot come out of it holding a
-> + * SUPPLIER_UNBIND link.
-
-[Severity: Medium]
-The teardown ordering in this comment depends on
-nbl_probe_chip_deps() always leaving the sibling's new link in
-DL_STATE_CONSUMER_PROBE. Is that guaranteed?
-
-Both checks around device_link_add() are lock-free reads of
-mgt->dev.links.status and mgt->dev.driver, and neither looks at the
-link. On a sibling's first probe, before the link exists:
-
-- the sibling passes the pre-check while func 0 is bound to nbl
-- func 0 starts unbinding; device_links_busy() finds no consumer link,
-  sets links.status to DL_DEV_UNBINDING and returns false
-- device_link_add() runs and device_link_init_status() starts the
-  link in DL_STATE_SUPPLIER_UNBIND (or DL_STATE_DORMANT if the unbind
-  has already finished)
-- func 0 finishes unbinding and binds to nbl again:
-  device_links_driver_cleanup() leaves the link DORMANT, and
-  device_links_driver_bound() for func 0 moves it to
-  DL_STATE_AVAILABLE and sets links.status back to
-  DL_DEV_DRIVER_BOUND
-- the post-check sees DL_DEV_DRIVER_BOUND and the nbl driver, and
-  returns 0
-
-The sibling then continues into nbl_core_init() with the link in
-DL_STATE_AVAILABLE. When it finishes probing,
-device_links_driver_bound() for the sibling hits the WARN_ON() for a
-link that is not in DL_STATE_CONSUMER_PROBE. If func 0 is unbound
-again before that, device_links_busy() does not count an AVAILABLE
-link as busy, so nbl_remove() on func 0 can run
-nbl_dev_remove_ctrl_dev(), with its firmware QINFO reclaim, and
-nbl_res_remove_leonis() underneath the sibling's mailbox setup. The
-sibling's bind then forces the link to DL_STATE_ACTIVE,
-device_links_driver_cleanup() for func 0 warns, and the sibling stays
-bound while func 0 is unbound.
-
-The two reads in the post-check are not a consistent snapshot
-either. If func 0 is moved to another driver such as vfio-pci in that
-window and then back to nbl, links.status can be sampled while it is
-bound to vfio-pci, and dev.driver after really_probe() has already
-set it to nbl but before func 0 has finished probing. The sibling
-would then reach its mailbox setup before func 0's nbl_dev_init() has
-programmed the QINFO routing.
-
-This needs root to unbind and rebind func 0 during a narrow window,
-but the comment presents the ordering as a hard guarantee that
-nbl_dev_remove() relies on.
-
-Could the first probe, the one that creates the link, add it and
-then return -EPROBE_DEFER, so that the probe which actually proceeds
-has always gone through device_links_check_suppliers()? That check
-runs under device_links_write_lock() and serializes against
-device_links_busy(), which the lock-free reads here cannot do. Or is
-there another way you had in mind to close this window?
+> +	 * nbl_core_stop() above has already torn down this function's own
+> +	 * map, so what is left to protect here is the control PF's table of
+> +	 * per-function entries, freed from nbl_intr_mgt_stop() inside
+> +	 * nbl_core_remove().
+>  	 */
+>  	pci_clear_master(pdev);
 
 [Severity: Low]
-This isn't a bug, but does this comment match nbl_probe_chip_deps()?
-After device_link_add(), that function only re-reads the supplier's
-state:
+Does this hold on a non-control PF?  nbl_res_remove_leonis() only calls
+nbl_intr_mgt_stop() on the control PF:
 
-	if (READ_ONCE(mgt->dev.links.status) != DL_DEV_DRIVER_BOUND ||
-	    READ_ONCE(mgt->dev.driver) != pdev->dev.driver) {
+	if (common->has_ctrl && res_mgt->intr_mgt)
+		nbl_intr_mgt_stop(res_mgt);
 
-Its own comment says the returned link pointer "is good for the NULL
-check only", because the driver core can free the link. It also says the
-unbind race is covered "without reading link->status".
+So on a sibling PF, nbl_core_remove() does not free any map table.
 
-Could this comment be corrected so a later change doesn't add a
-link->status read based on it? The final patch in the series leaves this
-comment unchanged.
+Also, nbl_dev_stop() treats destroy_msix_map as best-effort and only logs
+a failure.  The claim that the function's own map "has already torn down"
+is not guaranteed, and after a failed destroy the entry stays VALID.
 
-[ ... ]
+The comment added above the capability check in nbl_probe() has a similar
+problem:
 
-> diff --git a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
-> index 35901ddcfa2af..a914d4c9be138 100644
-> --- a/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
-> +++ b/drivers/net/ethernet/nebula-matrix/nbl/nbl_hw/nbl_hw_leonis/nbl_hw_leonis.c
+    leaves has_ctrl and has_net both clear.  That means a VF, or a
+    foreign device at a function other than 0
 
-[ ... ]
+VFs never reach this check, because the earlier pdev->is_virtfn check in
+nbl_probe() returns -EOPNOTSUPP first.
 
-> @@ -1276,25 +1291,67 @@ static void nbl_hw_get_real_bus(struct nbl_hw_mgt *hw_mgt, u8 *bus)
+The same comment lists cfg_msix_map, get_vsi_id, get_eth_id and
+destroy_msix_map as the NULL ops nbl_dev_start() would call.  It leaves
+out set_mailbox_irq.  nbl_disp_refresh_ctrl_ops() also sets that op only
+at the NBL_DISP_CTRL_LVL_MGT/NET levels, and both
+nbl_dev_enable_mailbox_irq() and nbl_dev_disable_mailbox_irq() call it.
 
-[ ... ]
-
-> +	for (i = 0; i < NBL_QINFO_MAP_VERIFY_RETRIES; i++) {
-> +		spin_lock(&hw_mgt->reg_lock);
-> +		nbl_hw_rd_regs(hw_mgt, NBL_MAILBOX_QINFO_MAP_REG_ARR(func_id),
-> +			       &data, sizeof(data));
-> +		data = (data & ~mask) | want;
-> +		nbl_hw_wr_regs(hw_mgt, NBL_MAILBOX_QINFO_MAP_REG_ARR(func_id),
-> +			       &data, sizeof(data));
-> +		nbl_hw_rd_regs(hw_mgt, NBL_MAILBOX_QINFO_MAP_REG_ARR(func_id),
-> +			       &got, sizeof(got));
-> +		spin_unlock(&hw_mgt->reg_lock);
-> +
-> +		if ((got & mask) == want)
-> +			return 0;
-
-[Severity: Medium]
-Does this read-back catch the race the commit message describes?
-
-Each entry is checked once, a few MMIO accesses after its write. Then
-nbl_chan_cfg_qinfo_map_table() moves on to the next func_id:
-
-	for (func_id = 0; func_id < NBL_MAX_PF; func_id++) {
-		if (!(pf_mask & (1 << func_id))) {
-			ret = nbl_hw_cfg_mailbox_qinfo(p, func_id, bus,
-						       devid, func_id);
-
-For a given entry K there are three cases:
-
-- A pass that clears K before it is written does no harm, because the
-  write sticks.
-- A clear between the write and the read-back is caught.
-- A clear that lands after K's read-back is never seen. That covers the
-  rest of the loop, queue setup and init_module.
-
-If the pass is still running when the sync window ends, the third case
-seems the most likely. The probe then succeeds, nbl_hw_init_module() sets
-driver_status, and the routing quietly differs from what was programmed.
-That is the RPC timeout symptom on the sibling PFs that the commit
-message says this prevents.
-
-The TX/RX QINFO cfg entries that nbl_chan_setup_queue() writes later have
-the same gap. Its own comment admits the window between the read-back and
-the doorbell is not covered.
-
-Is a final re-check of the routing table and cfg entries needed once
-programming is complete?
-
-> +
-> +		if (i + 1 < NBL_QINFO_MAP_VERIFY_RETRIES)
-> +			usleep_range(NBL_QINFO_MAP_VERIFY_MIN_US,
-> +				     NBL_QINFO_MAP_VERIFY_MAX_US);
-> +	}
-> +
-> +	dev_err(hw_mgt->common->dev,
-> +		"qinfo %u (bdf %u:%u.%u) mismatch, read 0x%08x\n",
-> +		func_id, bus, devid, function, got);
-
-[Severity: Low]
-This isn't a bug, but the bus and device here are printed in decimal. The
-dev_err() prefix, lspci and pci_name() all use hex, so a bus of 0x3b
-shows up as 59. Would %02x:%02x.%u be easier to match against the
-device?
-
-[ ... ]
+Could these two comments be corrected?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218010807.4605-1-illusion.wang%40nebula-matrix.com
