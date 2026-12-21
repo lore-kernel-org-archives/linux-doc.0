@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874252;
-	b=J15z4S1sC5RjmDSzS6LGIpySgqaTOhRmVrMfOemI0WuSgXOReXBh7fCqXNC1DT4VU/Zd
-	 HE72wdAr+RQrzsjrdBcoJ4PTgrOveAJENnLpgp6nywWdfEGiLjnE//9TOKXaxh4O6RIx8
-	 dY+3auflygvi74kJY2+DcbYMIXeixeZCV+lE8rPjCHJhciE8NlAjgCRoOTStqdRz0Rcz+
-	 YKpJ2iVyRt31zaY4C4CmGPQIz0xzbnIqv1rKmit4sMau5hKszI9cfcbUADZBBwr249ut0
-	 mMWmCJur9v2KSeA/VieZi7XmmsVSFXzYm1V+tUhu/w3Y0bEmMm77eC8d9Mi88XPMLSw==
+	t=1797874269;
+	b=gAllFc+3KAxCMEUbgcWAzy8htmnD5Ml2fRTk94abpJ8LXHqL1HgOeT8vJp1A3C72Xvt1
+	 Iu6JeguemxP0gGBSHwlYu5ZX+0NODaCi6J4Z4nv+Mai9RfkQ4eiz8zu4ZPpaSVz2boDHy
+	 mKv4hUx+cJPEitT/ZqziUJxhdg0o7XxJ7pMCn7+rwD73h1SF5e/4AFJF5fby4yWeda9T+
+	 iCiBO/0EipS4rIJ9dBuzn/1X/Hlk6TZRUlxqoP2CEseuqZgPyLJ3fQ/cVj7Y936ZmPaGk
+	 9BB4HrzEsIc/EMq29cRew7O/yhvGKveXQ64FIg0nT4Gqtj2ObUOCQYwONbly8tC3X9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874269;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1kQbLOMqxRZYObZmsoywKvGxMozbas5MAZB0uWlli2I=;
-	b=EXl1z/6oHg8+72N6I29wfmTtZaz7lhXVjStVwOWb5hZWMGbcMNYuImDV24BqhlqwttTZ
-	 sdy9EMgETcqd0FYzYOzf3ytt5tC9qo4rNmJamVqJazqF2a2rypbpv5TIn5y3a94BG0+2r
-	 OgC3uyHmAP02eoy+/lrNrchxJuFMOxsq2c/aXvMdJb9Hl2kZwEkD2j+Hkm7X70jW433OZ
-	 5qQXUagx+W7t5qwbAd18gyDiWOzKlRBL2nux0ZvR+Le3S2BIxLjhfjfH4CTXgBfvq389B
-	 6bHxJbdjjhyNl9KvlyFkIPNFQGRFjqf3eW/P5XLh0oBopVMPF7VPaJBYEKHPtIjjN8A==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=9rhZGdkLv0zFeJdRzu3OwCkUBTfxbNU4dgDVeO636LE=;
+	b=4uKUK6FetNVnBhn6mIlGebjZjl2E2HVS8QwvgiDj+L7PUhmsW+FWGGjFJlsS4i+qQJZn
+	 4lSCdSkqCgY6q8WhdpCYRswAqBVUlkhXm7YJaWjFBxpyPnRyTyS8VHX0aF84eSWyHkgRC
+	 M2yAV9AGuqGTJFuPPbgRefCX4odpK2sWtBbuilJhkxamrwjXg7CxYio7G4EbX8QBJVmwI
+	 x/8diIvrTYzDxNY1C3gZi9DyvxdEFaMs3mow6VuhjpAryYXoGREQNiHdl+7BnGpqsJf1w
+	 TAtXYoqNcNE2kM/lKESknKSQxZUb5wfsKEBYGh3e44tB6JDVcz4BsnZLsCKxHZM9EHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJRrr9pq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRnLOCrH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDE66098ACD;
-	Mon, 21 Dec 2026 17:30:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D39C8606AF5C;
+	Mon, 21 Dec 2026 17:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJRrr9pq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59251F000D9;
-	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRnLOCrH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AEE41F00ACA;
+	Mon, 21 Dec 2026 17:31:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874251;
-	bh=1kQbLOMqxRZYObZmsoywKvGxMozbas5MAZB0uWlli2I=;
+	s=k20260515; t=1797874269;
+	bh=9rhZGdkLv0zFeJdRzu3OwCkUBTfxbNU4dgDVeO636LE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BJRrr9pq33vftsa7YCUHV1zMGtJEW3Z7+4g77Om6mP/WLf8Jc/KAMndjcbNHB+bXZ
-	 wGsld7sxW8V5+GaaiY1HzPGQ/zhIAviFDi5CmQUGN6V0Ognd6r9B3BlvVXkqnQF4rH
-	 VLJR0XHrRb77x9tLYoCUAdO0SkojxkGw2D2GeVxzAc0cw8Lcf1hkcKxWplW9cF5s9k
-	 YpMxUqI7IGmcgXlLItAHNkAEmT2RKgGKDTxytuy2mAkh8ZpT6fl/um+uo6jzq2vaIN
-	 fb7mRtDZrvQj/8cGZrZPVzoiKXe81u+QIHChR93QmFC8jEHgmCezpjIXbaXbJP0t1b
-	 vIFD4SDDVmjJQ==
+	b=FRnLOCrH5EcmuJUMGjTmR7J7RMqqyBgHJM6aZAipVGAVMV73tkLoLFCh1xyWd1tiM
+	 OAWcvaegl9gN9cyEm6FHiRTY6U9YsndDgwNl6LbQxKZ4+bLhB+O8yeGxfXSUMmkcRh
+	 n6D4dXuEBWr2lwLjsMjT50tBW7VEiTlSWD1LbQ23JrIB6kl84e6XlxN/8H+2bKvu0k
+	 l7D6yKDHGPMCcaHcCvZai7zaPvcBI3mQhajqPfFJ4wW292QrvHR84xXInlZXL5k6EO
+	 9SMK+F+YsOI0h5nHOtvi211n6tm29FAfxMu8BbTWX7QPbBAROSTe6E6mxJHstTLNS/
+	 78uI0z4O57luA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lincoln Wallace <locnnil0@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
+Cc: Chen-Yu Yeh <chenyou910331@gmail.com>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	Weijie Yuan <wy@wyuan.org>,
+	Alex Shi <alexs@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	src.res@email.cn,
 	corbet@lwn.net,
+	linux-doc-tw-discuss@lists.sourceforge.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] doc: describe CONFIG_LSM and lsm= as the selection mechanism
-Date: Mon, 21 Dec 2026 11:57:58 -0500
-Message-ID: <20261221171316.1184659-563-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs/zh_TW: process: localize terminology in 8.Conclusion.rst
+Date: Mon, 21 Dec 2026 11:58:07 -0500
+Message-ID: <20261221171316.1184659-572-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,312 +68,360 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lincoln Wallace <locnnil0@gmail.com>
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-[ Upstream commit 5a06263597a8b7b528d92999cf654667f61d92a7 ]
+[ Upstream commit d1bd27cb3af20cdd9e99f7b81303f96d0531c6b8 ]
 
-The LSM usage document states that security modules are selectable at
-build time via CONFIG_DEFAULT_SECURITY and can be overridden at boot
-time via the "security=..." kernel command line argument.
+Localize mainland terms to Taiwanese Mandarin (內核→核心, 代碼→程式碼,
+軟件→軟體, ...), normalize character conventions (爲→為, 裏→裡, 啓→啟,
+發佈→發布) to match the zh_TW glossary, fix the zh_CN cross-references
+to zh_TW, and rephrase a few sentences for fluency.
 
-CONFIG_DEFAULT_SECURITY no longer exists: LSMs are enabled via
-CONFIG_LSM, an ordered list of the LSMs to initialize, which can be
-overridden at boot time with the "lsm=" parameter. The "security="
-parameter remains as a deprecated way to choose a legacy "major"
-security module, and is ignored when "lsm=" is specified; see commit
-89a9684ea158 ("LSM: Ignore "security=" when "lsm=" is specified").
-
-Update the paragraph to describe CONFIG_LSM and "lsm=" as the current
-selection mechanism, keeping "security=" documented as the deprecated
-legacy option, matching the wording in kernel-parameters.txt.
-
-Signed-off-by: Lincoln Wallace <locnnil0@gmail.com>
-[PM: subject tweak, dropped refs to earlier rejected revisions]
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Reviewed-by: Dongliang Mu <dzm91@hust.edu.cn>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Signed-off-by: Alex Shi <alexs@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5a06263597a8` to the checked-out Linux v7.3.6 tree.** Its
-LSM usage guide directs administrators to `CONFIG_DEFAULT_SECURITY`, a
-symbol this tree does not define. The proposed paragraph correctly
-identifies `CONFIG_LSM` as the default ordered list, `lsm=` as its boot-
-time override, and `security=` as the legacy major-module selector. The
-exact patch applies cleanly, and the corrected paragraph renders without
-warnings. [Current guide](/home/sasha/linux-cve/Documentation/admin-
-guide/LSM/index.rst:9) · [Kconfig definition](/home/sasha/linux-
-cve/security/Kconfig:268) · [Boot-time selection](/home/sasha/linux-
-cve/security/lsm_init.c:433)
-
-## Verification
+**Backport `d1bd27cb3af2` to the checked-out Linux v7.3.6 tree.** Both
+LWN links in the local Taiwanese developer guide return HTTP 404. Both
+replacements return HTTP 200 and lead to the resources named in the
+chapter. The patch also corrects two misleading internal link captions.
+It applies cleanly, and a focused Sphinx build verified the rendered
+result. [Local chapter](/home/sasha/linux-
+cve/Documentation/translations/zh_TW/process/8.Conclusion.rst:22) · [LWN
+kernel index](https://lwn.net/Kernel/Index/) · [Linux Device Drivers,
+Third Edition](https://lwn.net/Kernel/LDD3/)
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding and verification |
-|---|---|
-| 1.1 Subject | `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
-The Makefile independently gives 7.3.6. A path-limited subject search
-found `5a06263597a8`. Prefix `doc`, verb `describe`, intent to correct
-the LSM selection instructions. |
-| 1.2 Tags | `git show` found exactly two trailers: `Signed-off-by:
-Lincoln Wallace <locnnil0@gmail.com>` and `Signed-off-by: Paul Moore
-<paul@paul-moore.com>`. Moore’s bracketed note records a subject edit
-and removal of references to earlier rejected revisions. There are no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
-or `Cc` trailers in the commit. |
-| 1.3 Body | The author identifies an obsolete configuration symbol and
-explains the precedence of the two boot parameters. The body cites
-`89a9684ea158`. It gives no affected release, crash trace, reproducer,
-or report of a deployed system failure. |
-| 1.4 Hidden fix | The documentation defect is explicit. The diff
-confirms that the entire change is in the administrator guide. |
+- **1.1 Record:** Subsystem `docs/zh_TW: process`. The verb is
+  `localize`. The stated intent is to bring the conclusion into line
+  with Taiwanese Mandarin usage.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Dongliang Mu
+  <dzm91@hust.edu.cn>`, `Reviewed-by: Weijie Yuan <wy@wyuan.org>`,
+  `Assisted-by: Claude:claude-opus-5`, `Signed-off-by: Chen-Yu Yeh
+  <chenyou910331@gmail.com>`, and `Signed-off-by: Alex Shi
+  <alexs@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The body describes mainland terminology, inconsistent
+  character forms, and `zh_CN` references in the Taiwanese translation.
+  It gives no affected version or runtime symptom.
+- **1.4 Record:** The diff contains a fix the body omits. It repairs the
+  URLs for the LWN kernel index and the online driver book. A reviewer
+  independently reported the book link returning 404. [Review discussion
+  ](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/00864.html)
 
-### Phase 2 — Diff and fix quality
+### Phase 2 — Diff
 
-| Step | Record: finding and verification |
-|---|---|
-| 2.1 Inventory | `git show --numstat` and the patch show one hunk, **5
-additions and 3 deletions**, in `Documentation/admin-
-guide/LSM/index.rst`. No function changes. |
-| 2.2 Before and after | The old paragraph names
-`CONFIG_DEFAULT_SECURITY` and presents `security=` as the override. Its
-replacement names the ordered `CONFIG_LSM` list, gives `lsm=` as the
-override, and retains the narrower purpose of `security=`. |
-| 2.3 Mechanism | The defect is incorrect configuration guidance. The
-similar-looking `CONFIG_DEFAULT_SECURITY_*` choices still exist, but
-their Kconfig help explains their role in supplying a default during
-configuration migration. The actual list is `CONFIG_LSM`. [Compatibility
-choice](/home/sasha/linux-cve/security/Kconfig:234) · [Ordered list and
-help](/home/sasha/linux-cve/security/Kconfig:268) |
-| 2.4 Quality | The replacement agrees with both parameter-reference
-entries and the implementation. `git diff --check` passed. I rendered
-the edited heading and paragraph with Docutils, checked all three
-command-line literals, and got no warnings. The patch changes no
-executable code. [Parameter reference for `lsm=`](/home/sasha/linux-
-cve/Documentation/admin-guide/kernel-parameters.txt:3747) · [Entry for
-`security=`](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
-parameters.txt:6938) |
+- **2.1 Record:** One file,
+  `Documentation/translations/zh_TW/process/8.Conclusion.rst`, with 30
+  insertions and 28 deletions. No functions or build files change.
+- **2.2 Record:** The first Git hunk adds a proofreader credit, updates
+  terminology, corrects two displayed paths, replaces the two LWN URLs,
+  and corrects Greg Kroah-Hartman’s surname. The second revises the
+  conclusion’s wording and line wrapping.
+- **2.3 Record:** The external links used lowercase URL paths. Following
+  either old HTTP link redirected to HTTPS and ended at 404. The two
+  internal references had a different defect. Their visible captions
+  said `zh_CN`, while their Sphinx targets already resolved to the
+  Taiwanese documents.
+- **2.4 Record:** The replacements match the local English original.
+  Both versions of the translated chapter passed a focused Sphinx HTML
+  build with warnings treated as errors. The rendered links confirm the
+  intended changes. Regression risk is confined to the translated page.
+  [English original](/home/sasha/linux-
+  cve/Documentation/process/8.Conclusion.rst:21)
 
 ### Phase 3 — Git history
 
-| Step | Record: finding and verification |
-|---|---|
-| 3.1 Blame and first affected release | `git blame -L 5,11` traces the
-wording to `e163bc8e4a0c`, first released in v3.3, with RST formatting
-from `504f231cda56`. The wording became obsolete in **v5.1**. Path-
-limited history found `13e735c0e953` introducing `CONFIG_LSM`,
-`79f7865d844c` introducing `lsm=`, and `70b62c25665f` removing `config
-DEFAULT_SECURITY`. Ancestry checks place all three in v5.1 and outside
-v5.0. The v5.1 guide still contained the old wording. |
-| 3.2 Referenced commit | There is no `Fixes:` target. I inspected the
-body reference `89a9684ea158`. Its diff explicitly gives `lsm=`
-precedence over `security=`, and `git merge-base --is-ancestor
-89a9684ea158 HEAD` succeeded. |
-| 3.3 File history and series | Local path history since `89a9684ea158`
-shows IPE and Landlock documentation additions. Upstream companion
-`7dfacee94c9c` edits a different paragraph about
-`/sys/kernel/security/lsm` display order. Its diff confirms that it is
-independent of the selection correction. |
-| 3.4 Author | Path-limited author logs show Wallace also authored the
-companion correction and the IMA fix `5ff232d31106`. `MAINTAINERS` lists
-signatory Paul Moore as a security subsystem maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:24772) |
-| 3.5 Prerequisites | All four implementation commits identified above
-are ancestors of local `HEAD`. A function-name history search found
-later LSM initialization renames and reorganization. The proposed prose
-uses no internal function names, and the current implementation verifies
-the same behavior. |
+- **3.1 Record:** Blame attributes the lowercase URLs to `390f915a12a6`,
+  which introduced the translation in v5.15. Commit `f949cb759051`,
+  first present in v6.7, changed the two displayed paths from `zh_TW` to
+  `zh_CN`. Both commits are ancestors of local `HEAD`. The URL history
+  establishes when the text appeared, not when LWN began returning 404.
+- **3.2 Record:** There is no `Fixes` trailer. Direct inspection of both
+  historical commits establishes the origins above.
+- **3.3 Record:** The latest local change to this chapter,
+  `335bbdf01d25`, updated an email address. The candidate belongs to a
+  broader localization series. Its edits are confined to this chapter.
+- **3.4 Record:** Chen-Yu Yeh and both reviewers are listed as
+  Traditional Chinese documentation maintainers. The author’s nearby
+  commits include corresponding edits to `howto.rst` and `submitting-
+  patches.rst`. [Local MAINTAINERS entry](/home/sasha/linux-
+  cve/MAINTAINERS:27795)
+- **3.5 Record:** No prerequisite was found. Both Sphinx targets exist
+  locally, and the chapter has no reference to the glossary added
+  elsewhere in the series.
 
-### Phase 4 — Mailing-list review
+### Phase 4 — Mailing lists
 
-| Step | Record: finding and verification |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig -c 5a06263597a8` matched the
-exact patch ID. `-a` returned v1, patch 1/2. The author-and-subject
-archive search found no later revision. Casey Schaufler raised a
-possible Kconfig simplification, Wallace treated it as separate work,
-and Moore accepted the documentation patch. I found no objection to this
-wording or stable nomination in the seven-message thread. [Submission
-and discussion](https://lore.kernel.org/all/20260714013832.977443-2-
-locnnil0@gmail.com/) · [Moore’s reply](https://lore.kernel.org/all/81cbd
-4589373304334c7df4c1eba3660@paul-moore.com/) |
-| 4.2 Recipients | `b4 dig -w` and the message headers confirm the patch
-went to Moore and documentation maintainer Jonathan Corbet, with the
-security, documentation, and kernel lists copied. Shuah Khan, Tetsuo
-Handa, and Randy Dunlap were also copied. Moore’s reply verifies his
-involvement. [Submission headers](https://lore.kernel.org/all/2026071401
-3832.977443-2-locnnil0@gmail.com/) · [Documentation
-maintainers](/home/sasha/linux-cve/MAINTAINERS:7793) |
-| 4.3 Original problem | The posted version links an earlier proposal by
-Dunlap. In that thread Handa and Moore explained why direct substitution
-changes the selected modules. Moore gave a concrete example:
-`security=apparmor` can preserve Yama from the built-in list, while
-`lsm=apparmor` omits Yama. This documents real confusion over the
-instructions. The number of affected installations is unknown. [Earlier
-discussion](https://lore.kernel.org/all/20250114225156.10458-1-
-rdunlap@infradead.org/) |
-| 4.4 Companion patch | The cover letter and patch 2 confirm that the
-companion corrects the *display order* of active modules. Patch 1 stands
-on its own. [Series cover letter](https://lore.kernel.org/all/2026071401
-3832.977443-1-locnnil0@gmail.com/) |
-| 4.5 Stable discussion and retrieval limits | Stable-archive searches
-by subject and by the two configuration symbols found no matching
-discussion. Direct web access to the lore pages failed. `b4 -m` and
-`lei` successfully retrieved the review thread, and `lei` retrieved all
-five messages in the earlier discussion. Two searches initially used an
-unsupported `lei` output option and succeeded when retried with JSONL. |
+- **4.1 Record:** After initial HTTP 503 responses, `b4 dig -a` located
+  v1, v2, and v3. The committed file matches v3, the latest revision
+  found. Dongliang Mu reviewed the earlier terminology work. Weijie Yuan
+  flagged the LWN URLs, and v2 incorporated the corrections. No
+  objection to this chapter appeared in the recovered v3 thread.
+  [Review](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/00864.html)
+  · [v2 submission](https://lists.openwall.net/linux-
+  kernel/2026/07/28/972) · [v3 submission](https://patch.msgid.link/2026
+  0806181949.65648-15-chenyou910331@gmail.com)
+- **4.2 Record:** `b4 dig -w` confirmed Jonathan Corbet and Alex Shi as
+  direct recipients. Cc included Dongliang Mu, Weijie Yuan, Yanteng Si,
+  Hu Haowen, Chen-Yu Yeh, `linux-doc`, and `linux-kernel`. [Archived
+  headers](https://lists.openwall.net/linux-kernel/2026/08/06/2018)
+- **4.3 Record:** Yuan reported the LDD3 404 during review. Direct HTTP
+  checks reproduced it and also found the index link broken. The number
+  of affected readers is unknown. [Reviewer’s
+  report](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/00864.html)
+- **4.4 Record:** This was patch 14 of 16. The series updates individual
+  chapters and adds a glossary in patch 16. The author reported an HTML
+  documentation build without new warnings. The local applicability and
+  rendering checks succeeded independently for patch 14. [Series cover l
+  etter](https://patchew.org/linux/20260806181949.65648-1-
+  chenyou910331%40gmail.com/)
+- **4.5 Record:** No stable nomination or objection surfaced in the
+  recovered discussion or indexed search. The direct stable archive
+  query returned 403, and two mirror queries returned 404. Stable-list
+  history remains unverified and carries no weight in the decision.
 
-### Phase 5 — Code semantics
+### Phase 5 — Semantic analysis
 
-`semcode` was unavailable. I checked the following paths with `git
-grep`, `rg`, and direct source reads.
+- **5.1 Record:** No function was added or modified.
+- **5.2 Record:** The relevant incoming reference is the Taiwanese
+  development guide’s table of contents, which includes `8.Conclusion`.
+  [Guide contents](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/development-
+  process.rst:28)
+- **5.3 Record:** The two internal targets are `tw_process_howto` and
+  `tw_submittingpatches`. The rendered destinations were identical
+  before and after the change. [HOWTO target](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/howto.rst:3) · [Patch
+  submission target](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/submitting-patches.rst:5)
+- **5.4 Record:** A reader reaches the chapter through the guide and
+  encounters the failure by following either LWN link. There is no
+  kernel execution path or privilege requirement.
+- **5.5 Record:** The same `zh_CN` caption paired with a `tw_` target
+  appears in the local `4.Coding.rst` and `5.Posting.rst`. The English
+  conclusion already uses both working LWN URLs. [Coding
+  chapter](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/4.Coding.rst:35) ·
+  [Posting chapter](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/5.Posting.rst:25)
 
-| Step | Record: finding and verification |
-|---|---|
-| 5.1 Modified functions | None. The hunk is entirely prose. |
-| 5.2 Callers | For the behavior being documented, the `__setup`
-registrations connect `security=` to `lsm_choose_security()` and `lsm=`
-to `lsm_choose_lsm()`. Both run during boot argument processing.
-[Handler registrations](/home/sasha/linux-cve/security/lsm_init.c:67) ·
-[Boot argument parsing](/home/sasha/linux-cve/init/main.c:1025) |
-| 5.3 Callees | The handlers save separate values. `security_init()`
-clears the legacy choice when `lsm=` is present and passes the command-
-line list to `lsm_order_parse()`. Otherwise it parses the built-in list
-initialized from `CONFIG_LSM`. [Built-in value](/home/sasha/linux-
-cve/security/lsm_init.c:25) · [Precedence branch](/home/sasha/linux-
-cve/security/lsm_init.c:433) |
-| 5.4 Reachability | `start_kernel()` processes the boot arguments and
-later calls `security_init()`. The parser matches list entries to built-
-in mutable LSMs and handles fixed-order modules separately. The
-documented choice concerns kernel configuration and boot, with no
-syscall trigger for the documentation defect. [Boot call
-site](/home/sasha/linux-cve/init/main.c:1169) · [List
-parser](/home/sasha/linux-cve/security/lsm_init.c:198) |
-| 5.5 Similar guidance | An exact-symbol search found the obsolete name
-in the guide and in Kconfig’s migration explanation. The local AppArmor
-guide already describes `CONFIG_LSM` as controlling order and selection.
-[AppArmor guide](/home/sasha/linux-cve/Documentation/admin-
-guide/LSM/apparmor.rst:23) |
+### Phase 6 — Local applicability
 
-### Phase 6 — Applicability to this checkout
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The incorrect captions are on lines 22 and 24. The
+  broken URLs are on lines 32 and 43. [Local chapter](/home/sasha/linux-
+  cve/Documentation/translations/zh_TW/process/8.Conclusion.rst:22)
+- **6.2 Record:** `HEAD`, the working-tree file, and the candidate’s
+  parent all have the same chapter blob, `d1634421b62c`. `git apply
+  --check --verbose` succeeded. No adjustment is needed.
+- **6.3 Record:** The local chapter history and file contents show no
+  equivalent correction.
 
-| Step | Record: finding and verification |
-|---|---|
-| 6.1 Defect present | Line 9 of the v7.3.6 guide still names the
-removed symbol. The local file, its `HEAD` blob, and the candidate’s
-parent blob have the same object ID, `b44ef68f6e4da…`. [Affected
-paragraph](/home/sasha/linux-cve/Documentation/admin-
-guide/LSM/index.rst:8) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` passed. Applying the exact diff to a temporary copy produced
-a byte-for-byte match with upstream blob `c24310c709dcd…`. The checkout
-remained unmodified. |
-| 6.3 Equivalent local fix | A path-limited history search found no
-equivalent correction. The identical preimage and the text at `HEAD`
-independently establish that the defect remains. |
+### Phase 7 — Subsystem
 
-### Phase 7 — Subsystem context
-
-| Step | Record: finding and verification |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** for administrators configuring the
-Linux Security Module framework. The changed file is its administrator-
-facing usage guide. |
-| 7.2 Activity | The last 20 changes under `security/` and the LSM
-documentation include recent LSM, AppArmor, IPE, and LoadPin work. The
-index file’s own history and blame show that its opening instructions
-persisted across that activity. |
+- **7.1 Record:** Traditional Chinese process documentation.
+  **PERIPHERAL** for kernel runtime criticality. The affected audience
+  is readers of this guide.
+- **7.2 Record:** The translation tree is maintained. Its recent local
+  history includes terminology, reference, and table fixes. This
+  particular chapter’s last local edit was in 2023.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding and verification |
+- **8.1 Record:** The affected population is readers of the Taiwanese
+  developer guide, independent of hardware and kernel configuration.
+- **8.2 Record:** Ordinary navigation reproduced both failures. Reading
+  the chapter also exposes the incorrect captions. Reader frequency is
+  unknown.
+- **8.3 Record:** **LOW severity.** Two named development resources are
+  inaccessible through the published URLs. The internal links work but
+  display the wrong locale. The patch changes no executable code.
+- **8.4 Record:** The benefit is narrow and verified. Risk is very low
+  because the change touches one translated chapter, applies against
+  identical source, and renders successfully.
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting includes two reproduced 404s,
+  two verified replacements, a reviewer’s report, and a clean standalone
+  application. The limitations are low severity and the inclusion of
+  wording edits beyond the link repairs. Reader count and complete
+  stable-list history are unknown.
+- **9.2 Record:** The requested stable checklist gives the following
+  results. The local rules exclude trivial changes without user benefit.
+  Restoring access to two documented resources provides that benefit.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | HTTP checks, English-source
+  comparison, and focused HTML builds |
+  | Fixes a real user-facing bug | PASS | Both published LWN URLs ended
+  at 404 |
+  | Important runtime issue | FAIL | Low-severity documentation
+  navigation failure |
+  | Small and contained | PASS | One RST file, 97 diff lines including
+  headers and context |
+  | No new feature or API | PASS | Only documentation text and links
+  change |
+  | Applies to this tree | PASS | Identical source blob and successful
+  apply check |
+
+- **9.3 Record:** The requested **documentation-fix exception** applies.
+  The decisive edits repair incorrect references in the local guide.
+- **9.4 Record:** The verified reader benefit and very low regression
+  risk justify taking the complete commit for v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
 |---|---|
-| 8.1 Population | Kernel builders and administrators selecting LSMs are
-the affected readers. The local `LSM` Kconfig entry depends on
-`SECURITY`. [Kconfig dependency](/home/sasha/linux-
-cve/security/Kconfig:268) |
-| 8.2 Trigger | Consulting the guide to choose the build default or boot
-override exposes the error. Any reader can encounter it. Changing the
-selected list requires control over the configuration or boot arguments.
-Frequency is unverified. |
-| 8.3 Severity | **LOW** for the demonstrated failure: incorrect
-administrative instructions. Reviewers established that choosing the
-wrong form can change which optional LSMs initialize. I found no report
-of a crash, data loss, or security incident attributable to this
-paragraph. [Review discussion](https://lore.kernel.org/all/2025011422515
-6.10458-1-rdunlap@infradead.org/) |
-| 8.4 Risk and benefit | **Concrete benefit, very low regression risk.**
-The correction tells readers how to select the intended LSM list and
-preserves the legacy option for those who need it. The single prose hunk
-applies exactly and changes no configuration default, parser, or ABI. |
-
-### Phase 9 — Stable rules and decision
-
-**9.1 Record:** The evidence for backporting is the demonstrably wrong
-symbol in this checkout, confirmed boot-parameter semantics, documented
-reader confusion, maintainer acceptance, and exact patch applicability.
-The limiting evidence is severity: the verified defect concerns
-instructions. The incidence of deployment mistakes is unknown. Testing
-covered the exact patch and the edited RST paragraph. I did not run a
-kernel boot test or a full documentation build.
-
-**9.2 Record:** I checked the six requested criteria against the local
-rules, which require a real user benefit and exclude trivial edits
-without one. [Local stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:7)
-
-| Criterion | Result | Basis |
-|---|---|---|
-| Obviously correct and tested | PASS | Verified against Kconfig, both
-boot handlers, the selection branch, and the parameter reference. The
-edited paragraph rendered cleanly. |
-| Fixes a real user-facing bug | PASS | The guide points readers to a
-removed symbol and omits the ordered-list override. |
-| Serious runtime issue | FAIL | No verified crash, corruption,
-deadlock, or security incident. |
-| Small and contained | PASS | One paragraph in one file, +5/−3. |
-| No new feature or API | PASS | Documents existing behavior. |
-| Applies to this tree | PASS | Dry run succeeded and an isolated
-application reproduced the upstream file exactly. |
-
-**9.3 Record:** The requested **documentation-fix exception** applies.
-This corrects operational instructions for selecting security modules.
-
-**9.4 Record:** Backport the patch unchanged to the checked-out v7.3.6
-tree. It corrects a verified error for administrators and requires no
-prerequisite backport.
+| 1 | Located the candidate by path-limited subject search. Read its
+complete Git message and trailers. |
+| 2 | Inspected `git show --numstat --patch`, counted 97 diff lines, and
+compared the English chapter. HTTP GETs confirmed both `301 → 404`
+failures and both replacement `200` responses. |
+| 3 | Ran line-limited blame, inspected the introducing diffs, checked
+release boundaries and local ancestry with `git merge-base --is-
+ancestor`, and examined path-limited file and author histories. Checked
+all three maintainer names locally. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Recovered three revisions,
+recipient headers, and a 25-message v3 thread. Cross-checked the v1
+review and v2 changes in public archives. The separate stable-list
+lookup remained inconclusive. |
+| 5 | Searched local RST files for incoming references, target
+declarations, and sibling caption errors. Compared generated HTML and
+confirmed both internal destinations and all four external URL values. |
+| 6 | Checked `git describe HEAD`, Makefile version fields, file hashes,
+local file history, and `git apply --check --verbose`. The target is
+v7.3.6 and the patch applies directly. |
+| 7 | Read the Traditional Chinese `MAINTAINERS` entry and inspected the
+latest 20 path-limited translation-tree commits. |
+| 8 | Built the complete chapter before and after with Sphinx 9.2.0,
+using the local disclaimer and target-document excerpts. Both focused
+builds passed with warnings treated as errors. A full local
+documentation build was not run. |
+| 9 | Compared the verified impact, diff size, and applicability with
+the checked-out stable rules and the requested documentation exception.
+|
 
 **YES**
 
- Documentation/admin-guide/LSM/index.rst | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../zh_TW/process/8.Conclusion.rst            | 58 ++++++++++---------
+ 1 file changed, 30 insertions(+), 28 deletions(-)
 
-diff --git a/Documentation/admin-guide/LSM/index.rst b/Documentation/admin-guide/LSM/index.rst
-index b44ef68f6e4da..c24310c709dcd 100644
---- a/Documentation/admin-guide/LSM/index.rst
-+++ b/Documentation/admin-guide/LSM/index.rst
-@@ -6,9 +6,11 @@ The Linux Security Module (LSM) framework provides a mechanism for
- various security checks to be hooked by new kernel extensions. The name
- "module" is a bit of a misnomer since these extensions are not actually
- loadable kernel modules. Instead, they are selectable at build-time via
--CONFIG_DEFAULT_SECURITY and can be overridden at boot-time via the
--``"security=..."`` kernel command line argument, in the case where multiple
--LSMs were built into a given kernel.
-+CONFIG_LSM, an ordered list of the LSMs to enable, and can be
-+overridden at boot-time via the ``"lsm=..."`` kernel command line
-+argument. The ``"security=..."`` kernel command line argument remains
-+available to choose a legacy "major" security module, but has been
-+deprecated by the ``"lsm=..."`` parameter.
+diff --git a/Documentation/translations/zh_TW/process/8.Conclusion.rst b/Documentation/translations/zh_TW/process/8.Conclusion.rst
+index d1634421b62cc..8f9b4ec6845f6 100644
+--- a/Documentation/translations/zh_TW/process/8.Conclusion.rst
++++ b/Documentation/translations/zh_TW/process/8.Conclusion.rst
+@@ -11,45 +11,46 @@
  
- The primary users of the LSM interface are Mandatory Access Control
- (MAC) extensions which provide a comprehensive security policy. Examples
+  吳想成 Wu XiangCheng <bobwxc@email.cn>
+  胡皓文 Hu Haowen <2023002089@link.tyut.edu.cn>
++ 葉宸佑 Chen-Yu Yeh <chenyou910331@gmail.com>
+ 
+ .. _tw_development_conclusion:
+ 
+-更多信息
++更多資訊
+ ========
+ 
+-關於Linux內核開發和相關主題的信息來源很多。首先是在內核源代碼分發中找到的
+-文檔目錄。頂級
+-:ref:`Documentation/translations/zh_CN/process/howto.rst <tw_process_howto>`
++關於Linux核心開發和相關主題的資訊來源很多。首先是在核心原始碼分發中找到的
++文件目錄。頂級
++:ref:`Documentation/translations/zh_TW/process/howto.rst <tw_process_howto>`
+ 文件是一個重要的起點；
+-:ref:`Documentation/translations/zh_CN/process/submitting-patches.rst <tw_submittingpatches>`
+-也是所有內核開發人員都應該閱讀的內容。許多內部內核API都是使用kerneldoc機制
+-記錄的；“make htmldocs”或“make pdfdocs”可用於以HTML或PDF格式生成這些文檔
+-（儘管某些發行版提供的tex版本會遇到內部限制，無法正確處理文檔）。
++:ref:`Documentation/translations/zh_TW/process/submitting-patches.rst <tw_submittingpatches>`
++也是所有核心開發人員都應該閱讀的內容。許多內部核心API都是使用kerneldoc機制
++記錄的；“make htmldocs”或“make pdfdocs”可用於以HTML或PDF格式產生這些文件
++（儘管某些發行版提供的tex版本會遇到內部限制，無法正確處理文件）。
+ 
+-不同的網站在各個細節層次上討論內核開發。本文作者想謙虛地建議用 https://lwn.net/
+-作爲來源；有關許多特定內核主題的信息可以通過以下網址的 LWN 內核索引找到：
++不同的網站在各個細節層次上討論核心開發。本文作者想謙虛地建議用 https://lwn.net/
++作為來源；有關許多特定核心主題的資訊可以透過以下網址的 LWN 核心索引找到：
+ 
+-  http://lwn.net/kernel/index/
++  https://lwn.net/Kernel/Index/
+ 
+-除此之外，內核開發人員的一個寶貴資源是：
++除此之外，核心開發人員的一個寶貴資源是：
+ 
+   https://kernelnewbies.org/
+ 
+-當然，也不應該忘記 https://kernel.org/ ，這是內核發佈信息的最終位置。
++當然，也不應該忘記 https://kernel.org/ ，這是核心發布資訊的最終位置。
+ 
+-關於內核開發有很多書：
++關於核心開發有很多書：
+ 
+-  《Linux設備驅動程序》第三版（Jonathan Corbet、Alessandro Rubini和Greg Kroah Hartman）
+-  線上版本在 http://lwn.net/kernel/ldd3/
++  《Linux設備驅動程序》第三版（Jonathan Corbet、Alessandro Rubini和Greg Kroah-Hartman）
++  線上版本在 https://lwn.net/Kernel/LDD3/
+ 
+-  《Linux內核設計與實現》（Robert Love）
++  《Linux核心設計與實現》（Robert Love）
+ 
+-  《深入理解Linux內核》(Daniel Bovet和Marco Cesati）
++  《深入理解Linux核心》(Daniel Bovet和Marco Cesati）
+ 
+ 然而，所有這些書都有一個共同的缺點：它們上架時就往往有些過時，而且已經上架
+-一段時間了。不過，在那裏還是可以找到相當多的好信息。
++一段時間了。不過，在那裡還是可以找到相當多的好資訊。
+ 
+-有關git的文檔，請訪問：
++有關git的文件，請造訪：
+ 
+   https://www.kernel.org/pub/software/scm/git/docs/
+ 
+@@ -58,16 +59,17 @@
+ 結論
+ ====
+ 
+-祝賀所有通過這篇冗長的文檔的人。希望它能夠幫助您理解Linux內核是如何開發的，
++祝賀所有通過這篇冗長的文件的人。希望它能夠幫助您理解Linux核心是如何開發的，
+ 以及您如何參與這個過程。
+ 
+-最後，重要的是參與。任何開源軟件項目都不會超過其貢獻者投入其中的總和。Linux
+-內核的發展速度和以前一樣快，因爲它得到了大量開發人員的幫助，他們都在努力使它
+-變得更好。內核是一個最成功的例子，說明了當成千上萬的人爲了一個共同的目標一起
++最後，重要的是參與。任何開源軟體專案都不會超過其貢獻者投入其中的總和。Linux
++核心的發展速度和以前一樣快，因為它得到了大量開發人員的幫助，他們都在努力使它
++變得更好。核心是一個最成功的例子，說明了當成千上萬的人為了一個共同的目標一起
+ 工作時，可以做出什麼。
+ 
+-不過，內核總是可以從更大的開發人員基礎中獲益。總有更多的工作要做。但是同樣
+-重要的是，Linux生態系統中的大多數其他參與者可以通過爲內核做出貢獻而受益。使
+-代碼進入主線是提高代碼質量、降低維護和分發成本、提高對內核開發方向的影響程度
+-等的關鍵。這是一種共贏的局面。啓動你的編輯器，來加入我們吧；你會非常受歡迎的。
++不過，核心總是可以從更大的開發人員基礎中獲益。總有更多的工作要做。但是同樣
++重要的是，Linux生態系統中的大多數其他參與者可以透過為核心做出貢獻而受益。
++使程式碼進入主線是提高程式碼品質、降低維護和分發成本、提高對核心開發方向的
++影響程度等的關鍵。這是一種共贏的局面。啟動你的編輯器，來加入我們吧；你會非
++常受歡迎的。
+ 
 -- 
 2.53.0
 
