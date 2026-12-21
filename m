@@ -1,54 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880863;
-	b=O7vbcFdMzNaNARdj5SVUHhvEGPN0MJGqKmY0DJwkA7g9YrDkBMtza7IT342dCMTNgoPm
-	 tf8+KZrZpFmOr4qaRqGtgwoUUBpaWf1pT7uoRwaO+vbNZ4ocqi6PVb5evHd8WznuyPdHU
-	 6W7VW7OtQnmULyPa++8ZRczO5CdKQJKSBrerBay1VCkI95eyBjh/7lMRHwZu/hTfRu0Wm
-	 X0EAWfMMJAsNNN9j79UPgLs3ZdwurQ4P4jwaSKKarbD2DCr15gCdcw4anic9IMD3+MGdp
-	 ex7kUMOxDDhm1Gf8zThcUzMkOBNxHJjzopCOca72u2tjGkZQP02nX2ZOdRnl225Ij4w==
+	t=1797882679;
+	b=oaArBaGyFXlToJXJZ/8lJ/+H9Sb/JCvNioY6/eBK+R1kOKyYlD8ycKTzP6tz6PG2X0ir
+	 nfQmz7QdjSR2t9i/wD6JYqXnUJZB71i7hDoKOAS/bXGE4qYICJkFXgGJNuAmhtIR1/pHM
+	 5cX8fBVO4xmviAsTsU7ASxBJjWBbW0NQaMTUNMHr8p1wh29ZnjD4hg6cmyS5dn61sR/iA
+	 j6nay7X0ziJewZ4LfsOzyTJ9jXKG8sLBZ69+z5IVKnKyDM6AJHc1Ke+gEegzakleLkEd8
+	 d+M3pwzvAku3X32jEp6TpIQmjWgNAFiQFXHbcYx1gbiDkGUhSvf1CT6x0Vhu37/beyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882679;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=taVlQ4CqSDOMz3heoZf8KxqD1bnJPIufDE6yC7z8/z4=;
-	b=3UwW1s/Pv/DanI+s08wZHyVr/0OOQjKE9YfumRCDjmxUN2mwKzknVMywnBI3w0iDEl2r
-	 Zy39WxDXTwFHxR2xiHTSr95Z88sgoOKEV6gXqnVhMxZK+IqF1gHMSOdzKtsPXUTj8KLdX
-	 QNBM34eM9/2YlNXrm9IawjVkvv6lQqQQ6xDuCVgtbvmICX37LRUzy1CVdzCfTdfmfV3ZG
-	 0j2COhvwKos9rZDvbhQS0irTV7AOF0kjHOOLlvQG8HN5K/Y9xKxP2cOnzykTosy9MFwfA
-	 5G6OQ+9M+NhHnThJ+FsOepgZqa3dgViOt9lJD3LDg7EkRhhYx8zPMTzx3jwn78eWeOw==
+	bh=SW+vn5ootvYNzwZm/Nq9BMXJkajVEQwuwQrE/fbIVm4=;
+	b=h098iJxqthGtY6C+hiWcrpLV3abfmznbJ1vWZhVMhxyOz05XkiowxuH5ywVJVAIGigCf
+	 nuCL7BqYSlCuu8SO4ws7womGMl9NuOzhOgYfvJxj/iuQ28ZE7u21LdiMfZxEby/H2Sy4i
+	 GviQdwWuWNtr9rrulZ2ykceX85FvgB5a23Ih8jVdkw6rTOk9VUZhAySRozH7zmA0jKUPN
+	 mPKrlZ4fehKNkeSyy996oDdGGK0MwZUTw78zy+PKyvvsZEzHkvsFjpOocQ90LbIJW7Jx+
+	 ym3uxEsYD6pyv9hsFWA5F2Ap3y2NpVmzvXiRQ9KnQpL6k7kl4Ys8ia507TapCKWVsUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY0mCG39;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1SsORIi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F0F606A330;
-	Mon, 21 Dec 2026 19:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF4D606A31A;
+	Mon, 21 Dec 2026 19:51:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY0mCG39
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 159721F000D9;
-	Mon, 21 Dec 2026 19:21:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1SsORIi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 843FE1F000D9;
+	Mon, 21 Dec 2026 19:51:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797880863;
-	bh=taVlQ4CqSDOMz3heoZf8KxqD1bnJPIufDE6yC7z8/z4=;
+	s=k20260515; t=1797882678;
+	bh=SW+vn5ootvYNzwZm/Nq9BMXJkajVEQwuwQrE/fbIVm4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iY0mCG39rgFG3pALngBkqVrGeiaLEf/GHRs9x3//IPP8xfZvZbIdIIwYZnlAc/Wa9
-	 RlNKHYYToBCBkEpUmLCulcAeiNHXUqLwuWu/5q0E5j9Z/hKKV7w5aj/XMU8bRaWWs3
-	 bgkvQrgKKCgrj6UclBqNUnJmWJWgAGewjTfO32rX7wQLYbfYX41ed4O8GqBQFgCBt3
-	 VOeZm3NSs636bx2bu7brKum/FVodSxvUn9s0hHNpk9TVfLwTmZhUJkrVf51r/sEfgw
-	 hKT7BP4k5WabwNuFItaL/cMD4Tmh/5rz0dvYH0K5pA1tGdfjyrkyyecKFjk3IBerrY
-	 7Jl9tTh9HqFzg==
-Date: Mon, 21 Dec 2026 19:21:01 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: shao.mingyin@zte.com.cn
-Cc: dm-devel@lists.linux.dev, agk@redhat.com, snitzer@kernel.org,
-	mpatocka@redhat.com, bmarzins@redhat.com, sarthakkukreti@google.com,
-	bgeffon@google.com, stevensd@chromium.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v3] dm-verity: clarify try_verify_in_tasklet description
-Message-ID: <20261221192101.GB16085@google.com>
-References: <202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn>
+	b=U1SsORIicUJLUUoJv8u3rjDpDqW4NtiNwzyYOe3Rltk4xXwvZFHsvL7RvOkkUJL7q
+	 nGkbUxOssRGQ0ATHZZuU3t8VvDHm6HfAd5heraSqCekW9fd0sOeQBGL+jLiYe/Qfp9
+	 l1HTb0M/gCuOBxgVnFqHm7RwH1XNugLg5BM4Vr/43caMZGMEV5sYKCRyi1WiVhzxge
+	 /drvM/K1q/XkAOxOgCXJjcUT03pQk/zP13d0zsQ7IYNVMlE9ihuWJi4UcaJwXoi5Vl
+	 Umg0QaEjnLcgGt8+1QtnoM4NWbRRwEWyrIX+8yilDL43K/e3BilTVDGsMLwIaWsWGJ
+	 Gd6MRyVQVWqgA==
+Date: Mon, 21 Dec 2026 19:51:13 +0000
+From: Conor Dooley <conor@kernel.org>
+To: rodrigo.alencar@analog.com
+Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org,
+	linux@analog.com, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH v2 01/11] dt-bindings: iio: frequency: add adi,admv1355
+Message-ID: <20261221-camper-starter-ea99c2928c2c@spud>
+References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
+ <20261221-admv1355-driver-v2-1-c8e081967204@analog.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,88 +68,137 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="sRwNStaXuv0dlI3/"
+Content-Disposition: inline
+In-Reply-To: <20261221-admv1355-driver-v2-1-c8e081967204@analog.com>
+
+--sRwNStaXuv0dlI3/
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn>
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 10:07:01PM +0800, shao.mingyin@zte.com.cn wrote:
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
-> 
-> The description of try_verify_in_tasklet implies that small reads with
-> cached hashes are always verified in a bottom half. Verification can
-> also run inline at I/O completion or go directly to the target's
-> workqueue if the CPU needs to reschedule.
-> 
-> Describe both ways dm-verity can verify data blocks without sleeping.
-> Explain why a cache miss or a hash mismatch can force a retry on the
-> target's workqueue.
-> 
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+On Mon, Dec 21, 2026 at 10:15:56AM +0000, Rodrigo Alencar via B4 Relay wrot=
+e:
+> From: Rodrigo Alencar <rodrigo.alencar@analog.com>
+>=20
+> Add the devicetree binding for the Analog Devices ADMV1355, a 17.7 GHz
+> to 55 GHz wideband microwave upconverter. It integrates an LO chain with
+> a x2 multiplier (8.85 GHz to 27.5 GHz LO input), an I/Q mixer fed by
+> baseband, complex IF or IF hybrid inputs, and two switchable RF output
+> chains. It is configured over a 3-wire or 4-wire SPI.
+>=20
+> The LO input can be described as a clock. The clock is optional, as the
+> LO source is not always a clock provider: it can be a synthesizer
+> modeled by another subsystem, an external instrument, or external
+> hardware that hops the LO frequency and selects the matching filter
+> settings through the ADD_F balls. The device needs six supplies, and has
+> optional reset and chip enable GPIOs. Up to four devices can share a
+> chip select, selected by the CHIP_ADD0 and CHIP_ADD1 balls, which is
+> described by the standard spi-device-addr property.
+>=20
+> The mixer input in use depends on how the board is wired, so it is
+> selected by the required adi,input-mode property. The baseband
+> common-mode voltage property only applies to the baseband input.
+>=20
+> Co-developed-by: George Mois <george.mois@analog.com>
+> Signed-off-by: George Mois <george.mois@analog.com>
+> Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 > ---
-> Changes in v3:
-> - Drop the Workqueue tuning section.
-> - Explain why verification falls back to the target's workqueue on
->   a hash cache miss or when error handling (including FEC) may sleep.
-> 
-> v2: https://lore.kernel.org/all/20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn/
-> v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
-> 
-> Documentation only. Checked the described fallback paths in
-> drivers/md/dm-verity-target.c on next-20261204 and rendered verity.rst
-> with rst2html --halt=warning.
-> 
-> OpenAI Codex helped check the review comments against the source,
-> revise the documentation and commit message, and run the checks.
-> 
->  Documentation/admin-guide/device-mapper/verity.rst | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
-> index 9e9d4b8157c0..70e6efa9209b 100644
-> --- a/Documentation/admin-guide/device-mapper/verity.rst
-> +++ b/Documentation/admin-guide/device-mapper/verity.rst
-> @@ -169,9 +169,15 @@ root_hash_sig_key_desc <key_description>
->      can no longer be turned off.
->  
->  try_verify_in_tasklet
-> -    If verity hashes are in cache and the IO size does not exceed the limit,
-> -    verify data blocks in bottom half instead of workqueue. This option can
-> -    reduce IO latency. The size limits can be configured via
-> +    For I/O within the size limit for its priority class, dm-verity may
-> +    verify data blocks inline at I/O completion or in softirq context.
-> +    This can reduce latency when the required hash blocks are cached.
+>  .../bindings/iio/frequency/adi,admv1355.yaml       | 162 +++++++++++++++=
+++++++
+>  MAINTAINERS                                        |   6 +
+>  2 files changed, 168 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/iio/frequency/adi,admv1355=
+=2Eyaml b/Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
+> new file mode 100644
+> index 000000000000..f30f1ee6974a
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
+> @@ -0,0 +1,162 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +# Copyright 2026 Analog Devices Inc.
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/frequency/adi,admv1355.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +    If verification cannot complete without sleeping, dm-verity retries
-> +    it on the target's workqueue. For example, it may need to read an
-> +    uncached hash block or handle a hash mismatch, possibly using FEC.
+> +title: Analog Devices ADMV1355 Microwave Upconverter
 > +
+> +maintainers:
+> +  - George Mois <george.mois@analog.com>
+> +  - Rodrigo Alencar <rodrigo.alencar@analog.com>
+> +
+> +description: |
+> +  The ADMV1355 is a highly integrated microwave upconverter optimized for
+> +  wideband radio designs operating in the 17.7 GHz to 55 GHz RF range.
+> +
+> +  The integrated local oscillator (LO) signal chain accepts LO input
+> +  signals in the 8.85 GHz to 27.5 GHz range with an internal 2x frequency
+> +  multiplier, programmable harmonic-reject filter, and I/Q phase-adjust
+> +  circuitry.
+> +
+> +  Three frequency translation mixer modes are supported: baseband I/Q
+> +  differential input (DC to 12 GHz), complex IF input (1 GHz to 12 GHz),
+> +  and IF hybrid input (8 GHz to 12 GHz).
+> +
+> +  Datasheet:
+> +    https://www.analog.com/en/products/admv1355.html
+> +
+> +properties:
+> +  compatible:
+> +    const: adi,admv1355
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  spi-max-frequency:
+> +    maximum: 50000000
+> +
+> +  spi-3wire: true
+> +
+> +  spi-device-addr:
+> +    maxItems: 1
+> +    items:
+> +      enum: [0, 1, 2, 3]
+> +    default: 0
+> +    description:
+> +      Chip address selected by the CHIP_ADD0 and CHIP_ADD1 balls, allowi=
+ng up
+> +      to four devices to share a single SPI chip select. A ball left flo=
+ating
+> +      reads as 1 due to its internal pull-up.
+> +
+> +  clocks:
+> +    description:
+> +      LO input clock. When absent, the LO input is driven by a source th=
+at is
+> +      not described as a clock, such as a synthesizer controlled by anot=
+her
+> +      driver, or a test instrument.
 
-Maybe "on a kworker" instead of "on the target's workqueue".  The latter
-conflates the concept of workqueues (which includes the BH workqueue)
-with the kworker execution context, and it commits to a one-to-one
-mapping between targets and workqueues (which could change in the
-future).
+Why would the source being controlled by another driver affect the
+hardware description? Sounds like you're tying the linux driver model
+into your hardware description.
 
-The new wording also isn't clear whether the described behavior is with
-the option or without the option.  The first sentence should either
-continue to use the imperative tense ("For I/O within the size limit for
-its priority class, try to verify ..."), or it should have the option as
-the subject of the sentence ("For I/O within the size limit for its
-priority class, this option causes dm-verity to try to verify ...").
+Sounds like there needs to be, if there isn't one already, a way to link
+a device to the dds etc that is providing the clock signal.
 
-Note that inline verification is also intentionally conditional
-!need_resched(), i.e. it isn't done if the scheduler wants to switch
-away from current.  The proposal still misleadingly implies that "If
-verification cannot complete without sleeping" is the only condition.
+> In frequency hopping systems, external
+> +      hardware, such as an FPGA, switches the LO frequency and selects t=
+he
+> +      matching filter settings through the ADD_F balls.
 
-There are likely to be some other conditions in the future too, as we
-work to find the optimal conditions for it.
-https://lore.kernel.org/linux-block/20261214022608.72385-5-ebiggers@kernel.org/
-for example adds inline verification for blk-crypto-fallback decryption
-with slightly different conditions.  The conditions it uses are likely a
-bit better than what dm-verity uses and should be adopted there too.
+--sRwNStaXuv0dlI3/
+Content-Type: application/pgp-signature; name=signature.asc
 
-So please try to avoid over-documenting implementation details, as they
-can and will change in the future.
+-----BEGIN PGP SIGNATURE-----
 
-- Eric
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymDMQAKCRB4tDGHoIJi
+0r1uAQCL40JaJiTVpAXbRHq0S0lyvcLjg13x3h8CbLSkLEYtPQEAhgPfgTwUH8xb
+qJt95eMPHiDUgxEuXPp2fTgsDUTP8wc=
+=7tf1
+-----END PGP SIGNATURE-----
+
+--sRwNStaXuv0dlI3/--
