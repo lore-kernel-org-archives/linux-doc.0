@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875070;
-	b=IPEuF0Nqzxo7w9MPpEBZ77EeEFtWIYCL+LPZSduzibwXvYc8UkjR3cDRQD4oEsZOKdd/
-	 t/Fc4eiDGUXW7aBzu7uMJqd85qS2HUA/M20kBtp+JA6bmxAAX7jE/WWUt7srLR7/z5U6G
-	 XOcznAxuG9jCtEqhquEQkV0LH/DR2J3cd178t3IWenv42kuNmVohA63aDCMgCMx7TMSxq
-	 T9+ljKdQ6s8vv9ONudgAm8r2LyenW+Ucy61vx+zO7Gzb7qH/BbHd3CRJza/DHktbGjZQt
-	 Y1XoWajdVOWgftgZ6Y8HCMZ7T1c+lo5HBSFmm0LJtdlDVkyVRzpu+jm5N87WqGNKo1A==
+	t=1797875082;
+	b=vh0iGSFMTEd4EIqLME/XsvDndJviqpP7d3mxmjMACE1BwOWwqqg9U2ZPVRCeeRXGyBWY
+	 jGHIOVQAWKUUaRv7HGC+QVIQhSuPrCXZZGadkUp8VyawBZ1jVA20wCvl4Qmbx9NVCPK9X
+	 B7VKyIg8fZCbVlHOsZnyEo/7SgLy0uB/z8M99OTHAuEJWUXdHZDetcUMzBJedLAVFa1Bn
+	 wK5qmjmSkDAxvKMrxtXVdvK0nJ2DgHjoeqfPRWVVfbrXTQcUaTJArZE4TLh+ytXKCs32A
+	 oo50PIkQ+7XMu6cC8atNkXJg8ObxTwZUylkBYOUGC4wtlqYD5RlGjddwIkydL1m1O7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875082;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Y+wiFTEiNY1fY6trtvUb6zz8c8x8AQF/uiuQjhH8Cb0=;
-	b=dz3rHMlBpe7kyIGnHipMrEYTlBSbZfUuyz2m+3ZTRsQB5hAhKhg1+B7H+aU/JLIBaCtP
-	 M/GkybhsxNV1dVocBZVKbBkERN7TBlMLMf61W6bGTPtJENlA7GRVCj3NQJnc83a8hjt/G
-	 o5+GeEnSO/NtbHO7IFP5LbPSmrU4JJdD5fxlaMp+j5SrfJXR2yzgxCmxlFIdBSP1vdsPo
-	 IYvxTAz0ChMWDdzqcTYwp+DWbA8kKKOcg9jXldjMZMN16td5CB5KNgezsNCfXO/PGnjm0
-	 StNl1FR0+aC8A9cYfUBx8SXjk0c9nd2FiRlACP+iOOI+PCdB9oiKu9qZJZ1gq2mpU1g==
+	bh=myPYPtDMFyGFAwVcF0oXaesU8NzUulVx5WwBmspMbs0=;
+	b=Qak2yXAWVDYqtRV39FV56CqMmyzDkslbU83IfJgIn7X1Cgf1jC8H6JOOS3+zplxrP8AF
+	 +Jgwf+UCKFABnBCk2mJb07qXVosX2vrfu/l6J6ssBavNYcps7B0TLjXD/+5JspFTHgFrH
+	 ybFz2qf4Br6Pm8VX2ceB0X5QlZMqmXPwfADd/LGhdIRWlFIrUNFJxD9bjXIakz6ZU4z6R
+	 VsK4iYlrptYAwU6u5GeV30MKMq4lwxBCUG6ivGNSGVf6HXKBGmc4eymMvKogw+X6giR1r
+	 vaP9UIgkOYc0piD2F/rGexsYg/iQP7CmAnGzPZh79am/TU6WlkeJURHGRtd5MAJ9/EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCCrqnw5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRVHFAAg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27836088A1D;
-	Mon, 21 Dec 2026 17:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EAE60CB315;
+	Mon, 21 Dec 2026 17:44:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCCrqnw5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786E51F000DE;
-	Mon, 21 Dec 2026 17:44:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRVHFAAg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D35B1F000D9;
+	Mon, 21 Dec 2026 17:44:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875070;
-	bh=Y+wiFTEiNY1fY6trtvUb6zz8c8x8AQF/uiuQjhH8Cb0=;
+	s=k20260515; t=1797875082;
+	bh=myPYPtDMFyGFAwVcF0oXaesU8NzUulVx5WwBmspMbs0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BCCrqnw5mYmu+686b7Pa0XhUlL59r1CZbiV0ZykbxxHmeKbbHlwk3QImD8JmcZWx6
-	 vh6Bp/3WF5l9vruHA8Ce69qJHKNmvqKNlPJxnV56CWfvVZPpz7/NxNNmuSq0Mlp/NI
-	 8EtOErIw/H4ikhH6ADvjxJ5G6GlTfNSe7jwPk5r1FSiYpsgF3sUfozWM95UjD/mje0
-	 iWHqjNaNKEWu9yM9aC3Et4vjqKuJsL9ulVFGOF8/SiDsaOjlS8rexiaF7VX/lTu4SF
-	 aEu4/AiZEx2Gxw+ejKZtOZtzMoLn1lhBp43LTaIYuUzLI5dts12/jUbXwzS15k6HY9
-	 Ykrd/6NtdXyRw==
+	b=WRVHFAAgEfHG+nuztVesH0sM4O1dH/1/2kyfiS+TkWgQXvj4rWhBSrGCJzHj/26IR
+	 LtUfOX/cWwy/V5+A1gjlAYixMQ2xvZ+B7xOOzbYTMY19XL25LSAUS2rtB3ZwuTkw6/
+	 Vo5WpowsREKiBSiNeN5L20C9/xROY2hXeRRs2JA27OfjA+YdVK37vF2MIM45zjDJBo
+	 9slir30T+cNWAoXRNsVWsMNwhgwDiXlL85hwkmMcqK/ciD7/nPDTQ7jDRsmh/HZPiR
+	 GaKZNtkOeynyIMRVvuhAVHbkd5f+Sw3EfbL1rGqdGc5ZniuOtt/Uv2pH3gsMBoBXVw
+	 HgaxYfF7T9TvA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Doehyun Baek <doehyunbaek@gmail.com>,
-	Alex Shi <alexs@kernel.org>,
+Cc: Shaojie Sun <sunshaojie@kylinos.cn>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>,
-	siyanteng@loongson.cn,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
 	corbet@lwn.net,
+	netdev@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] docs/zh_CN: update DAMON start translation
-Date: Mon, 21 Dec 2026 12:05:39 -0500
-Message-ID: <20261221171316.1184659-1024-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] netfilter: conntrack: fix nf_conntrack_expect_max default value in documentation
+Date: Mon, 21 Dec 2026 12:05:46 -0500
+Message-ID: <20261221171316.1184659-1031-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,364 +75,282 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Doehyun Baek <doehyunbaek@gmail.com>
+From: Shaojie Sun <sunshaojie@kylinos.cn>
 
-[ Upstream commit 4bc546fdee6e96e8c7310805a499176db4996217 ]
+[ Upstream commit 409df11c5674e1e6c8a79e8d008f007ad6f9b448 ]
 
-Update the Chinese translation of .../admin-guide/mm/damon/start.rst.
+The documentation for nf_conntrack_expect_max incorrectly states that the
+default value is nf_conntrack_buckets / 256. However, the code in
+nf_conntrack_expect_init() shows:
 
-Update the translation through commit c9380cdd949d
-("Docs/{admin-guide,mm}/damon: fix DAMON documentation details").
+    nf_ct_expect_hsize = nf_conntrack_htable_size / 256;
+    nf_ct_expect_max = nf_ct_expect_hsize * 4;
 
-Signed-off-by: Doehyun Baek <doehyunbaek@gmail.com>
-Signed-off-by: Alex Shi <alexs@kernel.org>
+This means the default value is actually nf_conntrack_buckets / 64
+(i.e. 4 times the hash table size, which defaults to
+nf_conntrack_buckets / 256).
+
+Fix the documentation to reflect the correct default value and add
+explanation of the calculation.
+
+Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4bc546fdee6e9` to the checked-out Linux v7.3.6 tree.** Its
-Simplified Chinese DAMON guide still teaches a deprecated heatmap
-command and scheme-file format. The proposed translation brings all six
-example blocks into byte-for-byte agreement with this tree’s English
-guide. It applies cleanly and renders successfully. The one drawback is
-the loss of a working `sysfs` hyperlink. [Local Chinese
-guide](/home/sasha/linux-cve/Documentation/translations/zh_CN/admin-
-guide/mm/damon/start.rst:60) · [Local English guide](/home/sasha/linux-
-cve/Documentation/admin-guide/mm/damon/start.rst:111)
+Backport `409df11c5674e` to the checked-out **Linux v7.3.6** tree. Its
+guide understates the default conntrack expectation limit by a factor of
+four. With 65,536 conntrack buckets and default settings, the guide
+predicts **256** expectations, while the local initialization code sets
+**1,024**. The candidate corrects that number with a one-line
+documentation change and applies cleanly. [Local
+guide](/home/sasha/linux-cve/Documentation/networking/nf_conntrack-
+sysctl.rst:45) · [Initialization code](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_expect.c:799)
 
-### Phase 1. Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `docs/zh_CN`, verb `update`. The stated intent is to
-bring the DAMON getting-started translation up to date. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Doehyun Baek
-<doehyunbaek@gmail.com>` and `Signed-off-by: Alex Shi
-<alexs@kernel.org>`. |
-| 1.3 Body | The author names `c9380cdd949d` as the translation
-baseline. The message gives no affected release, failed command, crash,
-or user report. |
-| 1.4 Hidden fix | The history substantiates a documentation defect
-behind the neutral subject. `60eb644b01279` identifies the old DAMOS
-scheme-file format as deprecated. `d24393450b830` identifies `damo
-report heats` as deprecated and recommends `damo start` for the scheme
-example. |
+- **1.1 Record:** The subsystem is `netfilter: conntrack`. The verb is
+  `fix`. The stated intent is to correct the documented default for
+  `nf_conntrack_expect_max`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Shaojie Sun
+  <sunshaojie@kylinos.cn>` and `Signed-off-by: Pablo Neira Ayuso
+  <pablo@netfilter.org>`. There are no other trailers.
+- **1.3 Record:** The author identifies the root cause: the guide
+  reports the divisor used to size the expectation hash, but the kernel
+  multiplies that size by four to set the entry limit. The message
+  identifies no affected release, crash, or user incident.
+- **1.4 Record:** This is an explicit documentation fix. The diff
+  contains no executable change.
 
-### Phase 2. Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `Documentation/translations/zh_CN/admin-
-guide/mm/damon/start.rst`, with 54 insertions and 9 deletions. All edits
-are reStructuredText. |
-| 2.2 Before and after | The first edit retains the mounted-`sysfs`
-requirement, removes its hyperlink, adds a live snapshot example, and
-moves the `masim` build before its first use. The recording example then
-reuses that build. The visualization edit replaces `damo report heats
---heatmap stdout` with `damo report heatmap`. The pageout edit replaces
-a scheme file and `damo schemes -c` with one `damo start` command that
-explicitly identifies the target PID. |
-| 2.3 Mechanism | The translated examples lagged behind the English
-guide as DAMO’s command syntax evolved. The replacement preserves the
-pageout example’s thresholds of at least 4 KiB, zero accesses, and an
-age of at least 60 seconds. |
-| 2.4 Quality and risk | All six proposed example blocks, including
-sample output, match the local English source exactly. A focused Sphinx
-build rendered the snapshot heading and all six blocks. I also verified
-that the removed `sysfs` link resolves in this tree. Its loss is a minor
-navigation regression. |
+- **2.1 Record:** One file, `Documentation/networking/nf_conntrack-
+  sysctl.rst`, changes by one insertion and one deletion. No function
+  changes.
+- **2.2 Record:** The sole hunk changes `nf_conntrack_buckets / 256` to
+  `nf_conntrack_buckets / 64`. It retains “Minimum is 1.” The
+  calculation is explained in the commit message only.
+- **2.3 Record:** The bug is an incorrect numeric default. With
+  `expect_hashsize` unset, the exact initializer is `4 * max(1,
+  floor(buckets / 256))`. The main hash allocation rounds the bucket
+  count before expectation initialization. An explicit `expect_hashsize`
+  overrides automatic sizing. [Hash allocation](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_core.c:2523) · [Expectation
+  sizing](/home/sasha/linux-cve/net/netfilter/nf_conntrack_expect.c:787)
+- **2.4 Record:** The edit is surgical. I compiled the sizing statements
+  from this checkout and checked the proposed divisor against 1,021
+  bucket counts from 1,024 through 262,144 in increments of 256. Every
+  comparison passed. The sysctl separately enforces a writable minimum
+  of one, so the retained sentence is accurate. [Sysctl
+  definition](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_standalone.c:681)
 
-### Phase 3. Git history
+### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `94b140b085972`, first present in v5.18, introduced the
-translated heatmap and scheme-file examples. They became stale later.
-The English scheme-format correction first appeared in v6.5 and the
-heatmap command update in v6.14. `9a833802a04d5` introduced the
-translated `sysfs` link. |
-| 3.2 Referenced commit | There is no `Fixes:` trailer. I checked the
-named baseline separately. `c9380cdd949d` changes English `usage.rst`
-and `design.rst`. Local commit `914a458277987` has the identical patch
-ID. Neither changes `start.rst`. |
-| 3.3 Related history | The relevant English changes are `60eb644b01279`
-for scheme syntax, `752f18b9d9c23` for snapshots, `d24393450b830` for
-updated commands, and `bff3026320ada` for explicit `--target_pid`. All
-four are ancestors of local `HEAD`. |
-| 3.4 Author | Doehyun Baek also contributed the DAMON design,
-statistics, and index translations in the series. `MAINTAINERS` lists
-signatory Alex Shi as a Chinese documentation maintainer. |
-| 3.5 Prerequisites | The candidate can be applied independently. The
-translated page and its index entry exist, and the English guide already
-documents every example. |
+- **3.1 Record:** Blame traces the incorrect wording to Jiri Pirko’s
+  `c9f9e0e1597f9`, which first shipped in v3.9. The code at that commit
+  already multiplied by four. Blame of today’s initializer points to
+  `83b4dbe19844b`, which moved the existing calculation.
+- **3.2 Record:** There is no `Fixes:` trailer. I checked the
+  introducing documentation commit directly and verified it is an
+  ancestor of local `HEAD`.
+- **3.3 Record:** `13df433f8c133` converted the guide to
+  reStructuredText. `d532bcd0b2699` revised the main conntrack table
+  defaults. Neither corrected the expectation-limit entry. The candidate
+  stands alone.
+- **3.4 Record:** The path-limited author history through the candidate
+  returned only this change for Shaojie Sun. `MAINTAINERS` identifies
+  signer Pablo Neira Ayuso as a Netfilter maintainer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:18837)
+- **3.5 Record:** History searches found earlier changes to allocation
+  and error unwinding in `nf_conntrack_expect_init()`. The documentation
+  edit requires neither. Its entire preimage matches the local file.
 
-### Phase 4. Mailing-list research
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v8 patch 4/7 by patch
-ID. It identified series revisions v1, v3, v4, v6, v7, and v8. The
-archives also confirm v2 of the earlier series. The v6, v7, and v8
-patches for this page have identical before-and-after blob IDs. V8 was
-the latest match found. [V6 patch](https://lists.openwall.net/linux-
-kernel/2026/07/08/568) · [V7
-patch](https://lkml.iu.edu/2608.1/07237.html) · [V8 Lore submission](htt
-ps://lore.kernel.org/r/20260818070358.455768-5-doehyunbaek@gmail.com) |
-| 4.2 Review | Recipients included Chinese documentation maintainers
-Alex Shi and Yanteng Si, reviewer Dongliang Mu, DAMON maintainer SJ
-Park, Jonathan Corbet, Shuah Khan, and the DAMON, MM, documentation, and
-kernel lists. Dongliang suggested terminology changes across the series.
-The automated reply to patch 4 reported no issue. Alex acknowledged the
-series. The retrieved thread contains no patch-specific human test
-report, objection, or stable nomination. [Original
-recipients](https://lists.openwall.net/linux-kernel/2026/08/18/447) ·
-[Series discussion](https://lore.kernel.org/r/33037304-19c4-4d28-a550-
-b0b45a560f55@gmail.com) |
-| 4.3 Bug report | The candidate has no `Reported-by:` or `Link:`
-trailer. The evidence for the stale instructions comes from the English
-guide’s history. The number of affected readers is unverified. |
-| 4.4 Series | The six sibling patches cover design, statistics, the
-index, usage, reclaim, and LRU sorting. Patch 4 changes only the
-existing start page and passes the apply check independently. [Series
-cover letter](https://lkml.rescloud.iu.edu/2608.2/03286.html) |
-| 4.5 Stable discussion | The retrieved thread and indexed search
-yielded no stable-specific rationale either way. Direct stable-archive
-searches returned HTTP 403, so wider stable-list discussion remains
-unverified. |
+- **4.1 Record:** `b4 dig` recovered the original August 20, 2026
+  submission by author and subject after its patch-ID lookup returned a
+  server error. `b4 dig -a` found one posted revision. Pablo asked the
+  author to remove the parenthetical explanation, and the committed diff
+  incorporates that request. The recovered thread contains no objection
+  to `/64` or stable nomination. [Original submission](https://lore.kern
+  el.org/all/20260820125718.1027116-1-sunshaojie@kylinos.cn/) ·
+  [Maintainer
+  reply](https://lore.kernel.org/all/aqreZOGHlFJfrZYd@chamomile/)
+- **4.2 Record:** `b4 dig -w` listed Shaojie Sun, Pablo Neira Ayuso,
+  Florian Westphal, Phil Sutter, Jonathan Corbet, `netfilter-devel`, and
+  `coreteam`. Pablo’s reply verifies his review participation. The
+  recipient list alone establishes only who received it.
+- **4.3 Record:** There is no `Reported-by:` or `Link:` trailer. The
+  original submission documents the arithmetic discrepancy. Neither
+  message reports an operational incident or gives an affected-user
+  count.
+- **4.4 Record:** The posted `[PATCH]` contains one documentation
+  change. `b4 dig -a` identified no companion patch or later posted
+  revision.
+- **4.5 Record:** Separate stable-list discussion is **unverified**.
+  Direct archive searches returned HTTP 403 or 404, and a site-
+  restricted web search returned no result. This carries no weight in
+  the verdict.
 
-### Phase 5. Semantic analysis
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff changes no functions or executable files. |
-| 5.2 Callers | The relevant entry point is the `start` entry in the
-Chinese DAMON guide’s `toctree`. [Local index](/home/sasha/linux-
-cve/Documentation/translations/zh_CN/admin-guide/mm/damon/index.rst:19)
-|
-| 5.3 Callees | The shell commands and sample output render as literal
-blocks. Building or reading the guide does not execute them. |
-| 5.4 Reachability | A reader reaches the stale examples by opening the
-guide. Following the examples is a separate action. The patch changes no
-syscall, interrupt, or kernel execution path. |
-| 5.5 Similar patterns | A scoped search found the same old heatmap and
-scheme-file examples in the Traditional Chinese guide. That file is
-outside this candidate. |
+- **5.1 Record:** No function is modified. The function that determines
+  whether the wording is correct is `nf_conntrack_expect_init()`.
+- **5.2 Record:** The initialization chain is
+  `nf_conntrack_standalone_init()` → `nf_conntrack_init_start()` →
+  `nf_conntrack_expect_init()`. The last function runs after allocation
+  of the main hash table. [Module initialization](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_standalone.c:1140) · [Core
+  initialization](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_core.c:2664)
+- **5.3 Record:** The expectation initializer sets `nf_ct_expect_max`
+  before creating the expectation cache and allocating its hash table.
+  `__nf_ct_expect_check()` later compares the network namespace’s
+  expectation count against that limit. [Limit
+  initialization](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_expect.c:806) · [Limit
+  enforcement](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_expect.c:521)
+- **5.4 Record:** The `nf_conntrack_expect_max` sysctl exposes
+  `nf_ct_expect_max` directly. A user can therefore observe the
+  discrepancy by comparing the guide with the initialized sysctl value.
+  No packet traffic or timing condition is required. [Sysctl
+  binding](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_standalone.c:681)
+- **5.5 Record:** The nearby `nf_conntrack_max` entry describes a
+  distinct limit for ordinary connection tracking entries. A search of
+  the networking guide found one `nf_conntrack_expect_max` entry to
+  correct. [Adjacent setting](/home/sasha/linux-
+  cve/Documentation/networking/nf_conntrack-sysctl.rst:94)
 
-### Phase 6. Local-tree applicability
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | Both `git describe HEAD` and `make -s kernelversion`
-identified v7.3.6, at `1a0388846138`. The stale heatmap example is at
-line 60 and the scheme-file invocation at line 124 of the local Chinese
-guide. |
-| 6.2 Application | The local file and candidate preimage have the same
-Git blob ID, `cff7b6f98c594`. `git apply --check --index --verbose`
-passed without adjustment. |
-| 6.3 Equivalent fixes | The local English guide contains the
-corrections. The Chinese page’s content and path history confirm that it
-still needs this update. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
+  Makefile agrees. Local commit `1a0388846138e` contains both the
+  incorrect `/256` documentation and the factor-of-four initializer.
+- **6.2 Record:** `git apply --check --index --verbose` passed for the
+  exact candidate diff. The local documentation blob is identical to the
+  candidate parent’s blob, `35f889259fcdd`. No backport adjustment is
+  needed.
+- **6.3 Record:** The local file still gives the old divisor. File
+  history and sysctl-specific history searches found no equivalent
+  correction.
 
-### Phase 7. Subsystem context
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral** for this change. Its scope is the
-Simplified Chinese administration guide for DAMON. |
-| 7.2 Activity | The local Chinese start page has three commits in its
-history. The English DAMON administration directory shows continuing
-updates through July 2026. The two histories explain how the examples
-diverged. |
+- **7.1 Record:** **IMPORTANT** — Netfilter connection tracking. The
+  affected artifact is the networking sysctl reference used by readers
+  configuring or inspecting conntrack.
+- **7.2 Record:** The local `net/netfilter` history shows active
+  maintenance, including conntrack and flowtable fixes dated November
+  23, 2026. The documentation defect itself dates to v3.9.
 
-### Phase 8. Impact and risk
+### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Simplified Chinese readers using the DAMON getting-
-started guide, particularly administrators following the monitoring and
-pageout examples. |
-| 8.2 Trigger | Any reader can encounter the stale instructions. The
-revised monitoring and pageout examples use `sudo`. Exposure depends on
-consulting the guide and the installed DAMO version. |
-| 8.3 Severity | **Low.** The verified failure is inaccurate guidance
-about the recommended tool syntax. The evidence does not establish that
-every old command fails on every DAMO release. |
-| 8.4 Trade-off | The benefit is concrete for readers following the
-tutorial. Regression risk is low and confined to documentation. Updating
-the commands outweighs the loss of the `sysfs` link. |
+- **8.1 Record:** The affected population is readers of conntrack
+  documentation, particularly administrators checking defaults on
+  systems with `CONFIG_NF_CONNTRACK` and sysctl support.
+- **8.2 Record:** The discrepancy arises when interpreting the
+  documented default. The sysctl’s read permissions allow an
+  unprivileged reader to observe it where the sysctl is exposed. The
+  number of users who acted on the incorrect guidance is unverified.
+- **8.3 Record:** **LOW severity.** The verified consequence is a
+  materially understated capacity figure. Neither the diff nor the
+  mailing-list thread establishes a crash, security failure, or data
+  loss.
+- **8.4 Record:** The benefit is accurate guidance for an observable
+  limit. Runtime regression risk is negligible because the patch changes
+  one documentation numeral. The clean applicability and verified
+  arithmetic favor inclusion.
 
-### Phase 9. Decision
+### Phase 9 — Stable criteria and decision
 
-**9.1 Record:** The case for backporting rests on documented
-deprecations, exact agreement with this release’s English examples,
-successful rendering, and clean application. The drawbacks are low
-severity and the lost hyperlink. I did not execute DAMO against a live
-workload. The verdict does not depend on runtime test coverage or
-mailing-list nomination.
+- **9.1 Record:** Evidence for backporting includes the local mismatch,
+  the arithmetic check, maintainer review, and exact applicability. The
+  limiting consideration is low operational severity. Separate stable
+  discussion and the number of affected readers remain unverified.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  local stable rules distinguish user-benefiting corrections from
+  trivial edits. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.2 Record:** I checked the requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Local initializer inspected and
+extracted arithmetic tested |
+| Fixes a real user-facing bug | PASS | The published default conflicts
+with the sysctl’s initialization |
+| Fixes a serious runtime issue | FAIL | Verified severity is low and
+confined to documentation |
+| Small and contained | PASS | One line replaced in one guide |
+| No new feature or API | PASS | Only the divisor changes |
+| Applies to this tree | PASS | Identical preimage and successful apply
+check |
 
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** for the documentation change.
-All example blocks match the English guide and render in Sphinx. |
-| Fixes a real user-facing bug | **PASS.** The guide teaches syntax
-documented as deprecated. |
-| Fixes a serious runtime issue | **FAIL.** The verified impact is a
-low-severity documentation defect. |
-| Small and contained | **PASS.** One page, 63 changed lines, 87 lines
-including standard diff context. |
-| No new feature or API | **PASS.** The examples describe existing
-operations. |
-| Applies to this tree | **PASS.** Exact preimage match and successful
-apply check. |
-
-**9.3 Record:** The documentation-fix exception applies. Correcting
-commands readers are instructed to run provides a practical benefit.
-
-**9.4 Record:** Backport the candidate to v7.3.6 as submitted. It needs
-no sibling patch or kernel-side change.
+- **9.3 Record:** The requested **documentation correction** exception
+  applies. The edit corrects the meaning of an existing setting.
+- **9.4 Record:** Include the candidate in this tree. The factor-of-four
+  error is verifiable, and the exact patch corrects it without a
+  prerequisite.
 
 ### Verification
 
-- **Phase 1.** Located the commit by path-limited history and inspected
-  the full Git message, author, committer, and trailers.
-- **Phase 2.** Inspected the complete diff, `--numstat`, whitespace
-  check, and context count. Compared all six indented example blocks
-  with local English and rendered both page versions. An initial
-  isolated build omitted the `sysfs` target. Repeating it with the real
-  target confirmed the original hyperlink works and both start pages
-  render without page warnings.
-- **Phase 3.** Ran scoped blame, file and author histories, subject
-  searches, release-tag ancestry checks, and `HEAD` ancestry checks.
-  Inspected the English correction messages and compared patch IDs for
-  the cited baseline and its local equivalent.
-- **Phase 4.** Ran `b4 dig` and its revision, recipient, and mbox modes
-  separately after the combined invocation rejected mutually exclusive
-  options. Read the retrieved thread and cross-checked archived
-  submissions. Some Lore requests returned 503, direct archive reads
-  returned 403, and one mirror was unreachable. V5 and a comprehensive
-  stable-list history remain **unverified**. [Earlier v2
-  submission](https://lists.openwall.net/linux-kernel/2026/06/08/316)
-- **Phase 5.** Semcode was unavailable. Inspected the diff, `toctree`,
-  parsed Sphinx literal blocks, and sibling translations using local
-  source and scoped `git grep`.
-- **Phase 6.** Checked the release, HEAD, file history, preimage and
-  working-file hashes, and clean application. The target file remained
-  unmodified.
-- **Phase 7.** Checked the Chinese documentation, DAMON, and
-  documentation maintainer entries and both documentation directories’
-  scoped histories.
-- **Phase 8.** Checked the displayed commands, prerequisites,
-  deprecation explanations, and rendered link behavior. Local `damo` was
-  unavailable. Live command behavior and reader counts remain
-  **unverified**.
-- **Phase 9.** Read the checked-out stable rules and verified upstream
-  ancestry, diff size, page scope, rendering, and local applicability
-  before weighing the documentation exception.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate with a path-limited subject search and read
+the full Git message. The subject, body, and two sign-offs match the
+supplied candidate. |
+| 2 | Inspected `git show --numstat`, the full diff, the two
+initializers, and the sysctl bounds. `git diff --check` passed. Compiled
+the extracted sizing code and verified all 1,021 aligned cases,
+including 65,536 → 1,024. An explicit expectation hash size of 17
+produced 68. |
+| 3 | Ran targeted blame, inspected the introducing and relocation
+commits, and checked ancestry against v3.8, v3.9-rc1, v3.9, and `HEAD`.
+Searched file, function, and author history and checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the two-
+message mailbox and compared the posted diff with the commit. The
+browser could not open the thread directly. The mailbox supplied the
+review evidence. Separate stable-list research was inconclusive. |
+| 5 | Used `git grep` and direct source reads to trace initialization,
+hash sizing, limit enforcement, sysctl registration and permissions, and
+the adjacent setting. Semcode was unavailable. |
+| 6 | Checked `HEAD`, `git describe`, Makefile version fields, local
+file contents, preimage blob IDs, path history, and the exact indexed
+apply check. The relevant working-tree files were clean. The matching
+project directory had no `memory/` subdirectory. |
+| 7 | Read the Netfilter maintainer entry and the 20 most recent local
+`net/netfilter` commits to assess ownership and activity. |
+| 8 | Checked Kconfig, Makefile selection, sysctl permissions, sizing
+arithmetic, and the retrieved thread. These establish observability and
+documentation impact. No live-kernel test or affected-user count is
+claimed. |
+| 9 | Read the checked-out stable rules and checked the candidate’s
+mainline ancestry. Applied the requested documentation exception to the
+verified local defect. |
 
 **YES**
 
- .../zh_CN/admin-guide/mm/damon/start.rst      | 63 ++++++++++++++++---
- 1 file changed, 54 insertions(+), 9 deletions(-)
+ Documentation/networking/nf_conntrack-sysctl.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/translations/zh_CN/admin-guide/mm/damon/start.rst b/Documentation/translations/zh_CN/admin-guide/mm/damon/start.rst
-index cff7b6f98c594..1a7f3382dd158 100644
---- a/Documentation/translations/zh_CN/admin-guide/mm/damon/start.rst
-+++ b/Documentation/translations/zh_CN/admin-guide/mm/damon/start.rst
-@@ -35,18 +35,63 @@ https://github.com/damonitor/damo找到。下面的例子假设DAMO在你的$PAT
- 这并不是强制性的。
+diff --git a/Documentation/networking/nf_conntrack-sysctl.rst b/Documentation/networking/nf_conntrack-sysctl.rst
+index 35f889259fcdd..4426cce2a73f3 100644
+--- a/Documentation/networking/nf_conntrack-sysctl.rst
++++ b/Documentation/networking/nf_conntrack-sysctl.rst
+@@ -44,7 +44,7 @@ nf_conntrack_events - BOOLEAN
  
- 因为DAMO使用了DAMON的sysfs接口（详情请参考:doc:`usage`），你应该确保
--:doc:`sysfs </filesystems/sysfs>` 被挂载。
-+``sysfs`` 被挂载。
-+
-+
-+拍摄数据访问模式快照
-+====================
-+
-+下面的命令展示程序在执行时刻的内存访问模式。::
-+
-+    $ git clone https://github.com/sjp38/masim; cd masim; make
-+    $ sudo damo start "./masim ./configs/stairs.cfg --quiet"
-+    $ sudo damo report access
-+    heatmap: 641111111000000000000000000000000000000000000000000000[...]33333333333333335557984444[...]7
-+    # min/max temperatures: -1,840,000,000, 370,010,000, column size: 3.925 MiB
-+    0   addr 86.182 TiB   size 8.000 KiB   access 0 %   age 14.900 s
-+    1   addr 86.182 TiB   size 8.000 KiB   access 60 %  age 0 ns
-+    2   addr 86.182 TiB   size 3.422 MiB   access 0 %   age 4.100 s
-+    3   addr 86.182 TiB   size 2.004 MiB   access 95 %  age 2.200 s
-+    4   addr 86.182 TiB   size 29.688 MiB  access 0 %   age 14.100 s
-+    5   addr 86.182 TiB   size 29.516 MiB  access 0 %   age 16.700 s
-+    6   addr 86.182 TiB   size 29.633 MiB  access 0 %   age 17.900 s
-+    7   addr 86.182 TiB   size 117.652 MiB access 0 %   age 18.400 s
-+    8   addr 126.990 TiB  size 62.332 MiB  access 0 %   age 9.500 s
-+    9   addr 126.990 TiB  size 13.980 MiB  access 0 %   age 5.200 s
-+    10  addr 126.990 TiB  size 9.539 MiB   access 100 % age 3.700 s
-+    11  addr 126.990 TiB  size 16.098 MiB  access 0 %   age 6.400 s
-+    12  addr 127.987 TiB  size 132.000 KiB access 0 %   age 2.900 s
-+    total size: 314.008 MiB
-+    $ sudo damo stop
-+
-+上面示例的第一条命令下载并构建一个名为 ``masim`` 的人工内存访问
-+生成程序。第二条命令要求 DAMO 用给定命令启动该程序，并让 DAMON
-+监测新启动的进程。第三条命令从 DAMON 取回该进程当前被监测访问
-+模式的快照，并以人类可读的格式显示该模式。
-+
-+输出的第一行以单行热图格式显示各区域的相对访问温度（热度）。热图
-+中的每一列表示被监测虚拟地址空间上大小相同的区域。列在该行中的
-+位置和列上的数字表示该区域的相对位置和访问温度。``[...]`` 表示
-+虚拟地址空间中未映射的巨大区域。第二行显示帮助理解热图的附加信息。
-+
-+从第三行开始，输出的每一行显示进程的哪个虚拟地址范围
-+（``addr XX size XX``）被访问得有多频繁（``access XX %``），以及
-+持续了多长时间（``age XX``）。例如，大小约为 9.5 MiB 的第十一个
-+区域在最近 3.7 秒内被访问得最频繁。最后，第四条命令停止 DAMON。
-+
-+请注意，DAMON 不仅能监测虚拟地址空间，还能监测包括物理地址空间在内
-+的多种地址空间。
-+
+ nf_conntrack_expect_max - INTEGER
+ 	Maximum size of expectation table.  Default value is
+-	nf_conntrack_buckets / 256. Minimum is 1.
++	nf_conntrack_buckets / 64. Minimum is 1.
  
- 记录数据访问模式
- ================
- 
- 下面的命令记录了一个程序的内存访问模式，并将监测结果保存到文件中。 ::
- 
--    $ git clone https://github.com/sjp38/masim
--    $ cd masim; make; ./masim ./configs/zigzag.cfg &
-+    $ ./masim ./configs/zigzag.cfg &
-     $ sudo damo record -o damon.data $(pidof masim)
- 
--命令的前两行下载了一个人工内存访问生成器程序并在后台运行。生成器将重复地逐一访问两个
-+第一行命令再次运行该人工内存访问生成器程序。生成器将重复地逐一访问两个
- 100 MiB大小的内存区域。你可以用你的真实工作负载来代替它。最后一行要求 ``damo`` 将
- 访问模式记录在 ``damon.data`` 文件中。
- 
-@@ -57,7 +102,7 @@ https://github.com/damonitor/damo找到。下面的例子假设DAMO在你的$PAT
- 你可以在heatmap中直观地看到这种模式，显示哪个内存区域（X轴）何时被访问（Y轴）以及访
- 问的频率（数字）。::
- 
--    $ sudo damo report heats --heatmap stdout
-+    $ sudo damo report heatmap
-     22222222222222222222222222222222222222211111111111111111111111111111111111111100
-     44444444444444444444444444444444444444434444444444444444444444444444444444443200
-     44444444444444444444444444444444444444433444444444444444444444444444444444444200
-@@ -117,8 +162,8 @@ https://github.com/damonitor/damo找到。下面的例子假设DAMO在你的$PAT
- 数据访问模式感知的内存管理
- ==========================
- 
--以下三个命令使每一个大小>=4K的内存区域在你的工作负载中没有被访问>=60秒，就会被换掉。 ::
-+以下命令使每一个大小>=4K的内存区域在你的工作负载中没有被访问>=60秒，就会被换掉。 ::
- 
--    $ echo "#min-size max-size min-acc max-acc min-age max-age action" > test_scheme
--    $ echo "4K        max      0       0       60s     max     pageout" >> test_scheme
--    $ damo schemes -c test_scheme <pid of your workload>
-+    $ sudo damo start --damos_access_rate 0 0 --damos_sz_region 4K max \
-+                      --damos_age 60s max --damos_action pageout \
-+                      --target_pid <pid of your workload>
+ nf_conntrack_frag6_high_thresh - INTEGER
+ 	default 262144
 -- 
 2.53.0
 
