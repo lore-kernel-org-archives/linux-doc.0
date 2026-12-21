@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873822;
-	b=I1Nc0iidrmg9rekDQDX6zIJW/fIEn03jZHp8ZsBErnlVGcbTn8Ldu5VgDwgpE138IrF9
-	 CUDbzu0ImWnO9+MGuJyySiRRNVgLQ/PZxDmPz9J1UZL03BWAaR7WEJ4wtZ9/8YTj1BhX1
-	 g56zlEEe8hmZYFWtzKy9F1H1+f1ffEjeVGnGNsYmus0X3bFeWvOIX0fTyQ7D6tPNM6Sii
-	 i0P2T7scvyhmzGXdvg59atfvB/exj8q8ruvZt0JXsFLtFU1FMsIKL6FFfJ4z1KGVsn/BG
-	 ryv5mGVwWWi/ZkFhl1g957EYlojeVpd1YMcMlevTPVjGM0ZBX8kZhP+upqp4HLQLwIw==
+	t=1797873850;
+	b=R5Zx3IIQqL9TELjJXH1clyNZdaEOMQe27su6HETPS2lCdR7oMm2fQWsDnF4ZdUDGhTF5
+	 xm9FI/2rV01ATnOm9dq2LEOKbVhcGJ+IPiMusO69K9PCaF2Z6T5O3QFhhqYvEb1+xIcSA
+	 HA6FjZBYTxeHMs/MSGhAr+lS9EDHO+otTPN+UREA0+YRkqEhorEnO+uNBXM5xP81WlX/a
+	 oEDq0U6nwQeHDqv04QREnaa3KFUSh6C9GSNddtnuwSUFme1vdwozSO+20xhde21zHwxsw
+	 kYirKV7ZRFOnQukH8x2mpXaZy0agMwnJYXq0uf2BRiKpZ5NJpmioYhBiBkJfzjTeDWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873850;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
-	b=tohq2aPn8WrFK6ddYiXnQkOao+ED2ajqd2bh2lG0sLWACuPXigajYmbRVOj6fRc2t9Gr
-	 eCCIj1MERb1CfCMTCXIrsjDl4yateOeCJTZxO8KmdZx6fs2M2CwEVlqWZgpGYr3itbxiP
-	 lnbQVFnZEb3UC7AguCl0dm0h803UYFc/ZM0vmiRsH89lrcd4zEF2f18EKIcqN9SRWqioS
-	 bmtBvbx5NneqsCZ3kR1tlgsV7dHQZDYuE2FCoPX1CgNiMUBDkzQiUJQDKP2ODbmeIBCmc
-	 qdJcGSzB5QOGvID96AgNaNbYrbTXcZMei/GCm+p5YePDmFF6BsQCm72TVC8pIF3+hsw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=W5xFN+iL11cGacORWcjdQ21KQ54e5PKYy65c+H76h6I=;
+	b=1pZbcyDxT1rtPUYHM8KfqkKxkcYnNYGt7WDAG6mE+QF8pdn451TnFQG0LvIoNfzWEYuM
+	 AOdBW0ZSWAXMXONnBxNFlB0WchTaSJJ9YYlxfhT8eGp6cJ6BL9HEv+kr6rYOAVKLRIt0r
+	 19TP7rMd1qHLp3FRTIuJApJ5ldEOSD1oeKODy4F/ZgdqNdr2Vapdyr4iNFWGVuXOFMrpk
+	 jOdpN6BVtwJrpqtYK/zNdmz2bcjcQ6nrDRr4N1YxY8GF1gSFS/dLRDxCugbKmu8gJkpCa
+	 cWXFkDUuG/Tu4vkRFr8n3Uf51r4NFXli3phecUp35zauuOej75R7hAMVp5jeP/LVIcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErLPRZeT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22326084258;
-	Mon, 21 Dec 2026 17:23:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DC26085577;
+	Mon, 21 Dec 2026 17:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32AD61F00AC4;
-	Mon, 21 Dec 2026 17:23:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErLPRZeT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FCA61F000DC;
+	Mon, 21 Dec 2026 17:24:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873822;
-	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
+	s=k20260515; t=1797873850;
+	bh=W5xFN+iL11cGacORWcjdQ21KQ54e5PKYy65c+H76h6I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d5mOsZHrkzq3vW6q9SWFiWx7h6K1KPEjriTqVuaT4u2F1H+PaGUBw+giYvTnZH/Cv
-	 i0eLe8WzqHO12SjmYXejshxEScwY3dAy2bSNMs4RNhnMTfaGmPLzR/UNWeGdApHhl6
-	 l96ZOrJDaYwOGPlIRB98jCJEji9xxO4npbeXRkB0wi4zSRh9xUshoqfLkVPMvzL7xT
-	 6utruT3RzZIywHOQv/d35PGweXRxuxeB4CiUSLXj2IO7d6w27q6rLIJovwWTP91Hv9
-	 jcbup7vJjKDupbg1eY5ZiK1IogjOatofzowRmnaPlBmdqpLXd1zCODTwT4GXNcrwk6
-	 mlJXVOvHq8l6A==
+	b=ErLPRZeT49/9He6Yv71zfPCVb+5HYmLvjh0hKeJvw9aHREWJdl3ON82hI9pMaDklS
+	 +gZApyG8bxKWxnEJJm9YWrlDfQ363nd4yV0bzsK6kodKT6jjA2FRzLBBwMwBr7ZN13
+	 JYFNwrGEjO+a80lJTLUTAqXq0kIzhN+k9vfvnM87tJ0lcEk9kCYQPKql2GhNCn9P3A
+	 xh0RJ/MyGQPrvAZ/cyPWIDUkK7BNQFxOV0GtS8MqMeWSdzM4v+Y0o3EkAr6WTXQg+s
+	 kWBhs+ZMiA/1w0MsDZXtt+fThjKHoSEmH0+0QpIDC2Xj9QUZwxHNHPgh9iKIyTptYZ
+	 mPYHGPNN1C/aA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
 	corbet@lwn.net,
-	jiri@nvidia.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
 	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] devlink: fix the enum behind DEVLINK_ATTR_RELOAD_LIMITS
-Date: Mon, 21 Dec 2026 11:54:15 -0500
-Message-ID: <20261221171316.1184659-340-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: ethtool: re-align module-fw-flash-status
+Date: Mon, 21 Dec 2026 11:54:32 -0500
+Message-ID: <20261221171316.1184659-357-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,352 +68,240 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Asbjørn Sloth Tønnesen <ast@fiberby.net>
 
-[ Upstream commit 6c53effab88df871c5196b4f026cdac6943283e2 ]
+[ Upstream commit a9a98457342a8a353671bf09dee4bc226d84f209 ]
 
-DEVLINK_ATTR_RELOAD_LIMITS carries enum devlink_reload_limit, the spec
-says enum devlink_reload_action. The two are unrelated, and have
-a different set of values (bits 1, 2 vs bits 0, 1).
+Correct the values for enum ethtool_module_fw_flash_status:
 
-AFAICT this is a cosmetic change - both DEVLINK_RELOAD_LIMIT_UNSPEC
-and the out of bounds bit 2 will be rejected either way because drivers
-don't declare them as supported. User will see either a policy
-validation failure or "Requested limit is not supported by the driver".
+- ETHTOOL_MODULE_FW_FLASH_STATUS_STARTED is 1, not 0.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_IN_PROGRESS is 2, not 1.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_COMPLETED is 3, not 2.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_ERROR is 4, not 3.
 
-While at it annotate the right enum for reload-stats-limit
+Re-align the YNL spec by explicitly setting the first value to 1.
 
-Link: https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+CC: Andrew Lunn <andrew@lunn.ch>
+CC: Oleksij Rempel <o.rempel@pengutronix.de>
+Reviewed-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Asbjørn Sloth Tønnesen <ast@fiberby.net>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260925213918.204767-7-ast@fiberby.net
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6c53effab88df` to the checked-out v7.3.6 tree.** The current
-kernel rejects the documented `devlink dev reload DEV action fw_activate
-limit no_reset` request before the driver sees it. iproute2 sends
-selector `0x3` and value `0x2`. In a focused test using v7.3.6’s own
-validator, that request returned `-EINVAL` with the current policy and
-passed with the candidate. This restores an existing administrative
-operation on supporting devices. [iproute2 request encoder](https://gith
-ub.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L2476-L2483) ·
-[Kernel reload documentation](/home/sasha/linux-
-cve/Documentation/networking/devlink/devlink-reload.rst:49) · [Bitfield
-validator](/home/sasha/linux-cve/lib/nlattr.c:66)
+# Backport analysis: "netlink: specs: ethtool: re-align module-fw-flash-
+status" for 7.3.6
 
-### Phase 1 — Commit message
+My verdict for this tree (v7.3.6) is YES. The patch changes only the YNL
+spec file, so the kernel binary does not change at all. It fixes a bug I
+reproduced here: in-tree YNL tooling gives the wrong name for every
+module firmware flash status, and the Python tool fails on an actual
+error status. The patch adds one line and applies cleanly.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `devlink`. Action `fix`. The stated intent is
-to associate `DEVLINK_ATTR_RELOAD_LIMITS` with the reload-limit enum. |
-| 1.2 Tags | The complete trailers are `Link:
-https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. |
-| 1.3 Body | The author identifies the wrong enum and expects only a
-difference in where unsupported values are rejected. The body also
-mentions annotating the statistics attribute. It gives no affected
-version, crash trace, or user report. |
-| 1.4 Hidden impact | The body considers which **value** bits drivers
-support. Netlink also validates the **selector** independently. iproute2
-sets selector bit 0 while leaving value bit 0 clear. That distinction
-explains the failure of a valid request. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** Subsystem `netlink: specs: ethtool:`. The verb is
+  "re-align", which means a correction. Intent: make the spec's enum
+  values match the uapi header.
+- **1.2 Tags.** Reviewed-by from Jakub Kicinski (netdev maintainer) and
+  Hangbin Liu. Signed-off-by from the author (Asbjørn Sloth Tønnesen)
+  and Paolo Abeni (netdev maintainer, who applied it). Andrew Lunn and
+  Oleksij Rempel are on CC. There is a Link: to the v2 submission. There
+  is no Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body.** The spec numbers `module-fw-flash-status` from 0
+  (started=0 … error=3). The uapi header numbers it from 1 (STARTED=1 …
+  ERROR=4). The patch sets `value: 1` on the first entry.
+- **1.4 Hidden fix?** No, it is an open correction. Anything that
+  decodes using the spec is off by one.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `Documentation/netlink/specs/devlink.yaml` changes by
-+14/−1 and `net/devlink/netlink_gen.c` by +1/−1. Total +15/−2. The only
-changed C object is the static policy table `devlink_reload_nl_policy`.
-|
-| 2.2 Hunks | The first YAML hunk defines `reload-limit` with `unspec=0`
-and `no-reset=1`. The second assigns that enum to the request bitfield.
-The third assigns it to the `u8` statistics field. The generated C hunk
-changes the request mask from `0x6` to `0x3`. |
-| 2.3 Mechanism | Request-validation logic error. For selector `0x3`,
-the existing check evaluates `0x3 & ~0x6` to `0x1` and returns
-`-EINVAL`. With mask `0x3`, validation passes and the handler extracts
-`0x2 & 0x3 = 0x2`, selecting `NO_RESET` alone. |
-| 2.4 Quality | The new mask matches `DEVLINK_RELOAD_LIMITS_VALID_MASK`
-in the local UAPI. The compatibility risk is specific: a client sending
-undefined selector bit 2 alongside a valid value can now receive
-`-EINVAL`. The statistics annotation also changes how schema-aware tools
-can display the existing `u8`. [UAPI definition](/home/sasha/linux-
-cve/include/uapi/linux/devlink.h:370) |
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1** One file, `Documentation/netlink/specs/ethtool.yaml`, +1/-0,
+  in the `module-fw-flash-status` definition.
+- **2.2** Before: the entries take implicit values 0..3. After: they are
+  1..4, the same as `include/uapi/linux/ethtool.h:1089-1092`.
+- **2.3** This is a logic/value fix (off by one). It falls in the
+  documentation exception: a machine-readable spec that was wrong.
+- **2.4** It is plainly correct when compared with the uapi enum. The
+  kernel binary does not change, so it has no runtime risk.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `f2f9dd164db079` introduced both the wrong YAML enum and
-generated mask `6`. Its parent used the UAPI mask in the handwritten
-policy. `cebe7306073d4` removed the old small-ops table. The generated
-reload policy was in use by v6.7-rc1, and both commits are ancestors of
-local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of the blame-identified commit shows the error arose when
-devlink commands were described for generated split operations. |
-| 3.3 File history | Recent changes include devlink index support,
-resource dumping, and nested-device descriptions. The candidate is the
-first patch in its series and needs none of those other series patches
-to correct this mask. |
-| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski as a general
-networking maintainer and Jiri Pirko as the devlink maintainer. Path-
-limited author history also shows Kicinski maintaining this
-specification, including its nested-device descriptions. |
-| 3.5 Prerequisites | The local tree already has the UAPI enum,
-`bitfield32` generator support, reload handler, and statistics field.
-Applying the candidate by itself and regenerating the C policy confirmed
-it is standalone. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing-list research
+- **3.1** `git blame` shows the uapi enum (`STARTED = 1`) came from
+  46fb3ba95b93d1 (Danielle Ratson, v6.11 cycle). The spec entries came
+  from 0187e602c03c87 ("ynl: add missing pieces to ethtool spec…", v6.14
+  cycle), which left out `value: 1`. The mismatch has existed since
+  v6.14 and is present in this tree.
+- **3.2** No Fixes: tag. The bug was introduced by 0187e602c03c8, which
+  is in this tree.
+- **3.3** In mainline this is a9a98457342a8, patch 6 of a 9-patch v2
+  series (merge 62d7b9186cad0, "netlink: specs: enum alignment fixes").
+  Its siblings fix other enums in other specs, plus `c33-pse-ext-state`
+  in the same file. They are independent, and none is needed for this
+  patch.
+- **3.4** The author regularly contributes YNL/spec work. Netdev
+  maintainers reviewed and applied the patch.
+- **3.5** No dependencies.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
-It found v1 1/8 on September 10 and v2 1/9 on September 15, 2026. For
-this patch, v2 added the commit-message sentence about statistics. In v2
-review, Sashiko identified the full-selector failure and suggested a
-`Fixes:` tag. Kicinski replied that bit 1 was the only practically
-useful limit. The iproute2 encoder confirms the selected value is bit 1
-**and** the selector includes bit 0. [v1](https://lore.kernel.org/netdev
-/20260910200312.2665792-2-kuba@kernel.org/) · [v2](https://lore.kernel.o
-rg/netdev/20260915161341.1053476-2-kuba@kernel.org/) · [Author’s reply](
-https://lore.kernel.org/netdev/20260917181926.5bb21a6b@kernel.org/) |
-| 4.2 Reviewers | `b4 dig -w` confirmed that netdev, Jiri Pirko,
-networking maintainers, and driver contributors were included. The
-retrieved discussion contains automated review and the author’s
-response. It establishes neither an independent human test nor a formal
-NAK. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-selector issue was raised in review. I found no independent field report
-or affected-user count. |
-| 4.4 Series | The other v2 patches concern port, nested-device, region,
-line-card, padding, and rate attributes. The local application and
-regeneration checks succeeded with patch 1 alone. [Series cover letter](
-https://lore.kernel.org/netdev/20260915161341.1053476-1-
-kuba@kernel.org/) |
-| 4.5 Stable discussion | The reviewer explicitly raised stable-backport
-implications on netdev. The successful stable-list search returned
-unrelated results, and narrower archive queries encountered server
-errors. A separate stable-list request remains unverified. [Review messa
-ge](https://lore.kernel.org/netdev/178958611873.22033.170375096187910352
-32@kernel.org/) |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1** `b4 dig -a` found v1 as "[PATCH net-next 07/10]" (2026-09-11)
+  and v2 as "[PATCH net-next v2 6/9]" (2026-09-25, the version applied).
+  Jakub reviewed the whole series on v1 and his only request was to drop
+  the netkit patch. Hangbin Liu reviewed v2. No NAKs or concerns.
+- **4.2** The netdev maintainers and the relevant ethtool people were
+  included.
+- **4.3** No bug report. The author found the problem by auditing the
+  spec against uapi.
+- **4.4** The series patches are independent.
+- **4.5** There was no stable discussion. The series went to net-next,
+  not net, so the maintainers did not treat it as urgent.
 
-| Step | Record: |
-|---|---|
-| 5.1 Affected code | No function body changes. `DEVLINK_CMD_RELOAD`
-references the modified `devlink_reload_nl_policy` table and dispatches
-to `devlink_nl_reload_doit()`. [Operation
-registration](/home/sasha/linux-cve/net/devlink/netlink_gen.c:992) |
-| 5.2 Callers | Generic Netlink parses the request attributes before
-invoking the operation’s `pre_doit` and `doit` callbacks. A policy
-failure returns immediately. [Dispatch](/home/sasha/linux-
-cve/net/netlink/genetlink.c:1092) |
-| 5.3 Callees | `validate_nla_bitfield32()` checks selector, value, and
-their consistency. Once parsing succeeds, `devlink_nl_reload_doit()`
-checks the selected limit, driver support, and action/limit combination
-before calling `devlink_reload()`. Statistics use
-`devlink_reload_stat_put()` to emit the limit as `u8`. [Reload
-handler](/home/sasha/linux-cve/net/devlink/dev.c:520) · [Statistics
-encoder](/home/sasha/linux-cve/net/devlink/dev.c:58) |
-| 5.4 Reachability | iproute2 parses `no_reset`, constructs
-`DEVLINK_CMD_RELOAD`, and emits the full UAPI selector. The command
-requires `CAP_NET_ADMIN`. Both mlx5 and bnxt implement a firmware live-
-patch path for `FW_ACTIVATE` with `NO_RESET`. [Permission
-check](/home/sasha/linux-cve/net/netlink/genetlink.c:1182) ·
-[mlx5](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/devlink.c:228) ·
-[bnxt](/home/sasha/linux-
-cve/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c:468) |
-| 5.5 Sibling patterns | The flash-overwrite bitfield already uses its
-own enum and generated mask. The reload-actions-performed field
-correctly uses `reload-action`. The mismatch identified here is on
-`reload-limits`. |
+## Phase 5: Impact
 
-### Phase 6 — Local applicability
+- **5.1** No C functions change. The consumers are YNL's spec loader and
+  code generator.
+- **5.2 Kernel side.** `net/ethtool/module.c:513` sends the status with
+  `nla_put_u32(…, status)` using the uapi values 1..4. Only the
+  attribute IDs are in `ethtool_netlink_generated.h`; the enum values
+  are not. The kernel build does not use this enum from the spec.
+- **5.3 Python ynl.** `tools/net/ynl/pyynl/lib/ynl.py:918-926`,
+  `_get_enum_or_unknown()`, maps raw values through `entries_by_val`.
+  For a value it doesn't know, it raises `KeyError` unless `--process-
+  unknown` is given.
+- **5.4 C ynl.** `ynl_gen_c.py` `put_enum_to_str()` builds
+  `[entry.value] = "name"` from the spec. As a result,
+  `ethtool_module_fw_flash_status_str(COMPLETED=3)` returns "error", and
+  `ERROR=4` returns NULL.
+- **5.5 Reproduced here.** I loaded the 7.3.6 spec with `SpecFamily`. It
+  gives `{'started': 0, 'in-progress': 1, 'completed': 2, 'error': 3}`,
+  and kernel value 4 maps to None.
+  - Effect: `ynl --family ethtool` monitoring of a module firmware flash
+    shows a successful flash as "error".
+  - Without `--process-unknown`, a real error crashes the tool with
+    `KeyError`.
+- **5.6** The same kind of misalignment exists elsewhere (`c33-pse-ext-
+  state` and others in the series).
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe --exact-match HEAD` returned `v7.3.6`,
-commit `1a0388846138e`. Its YAML assigns `reload-action` to `reload-
-limits`, and the compiled-source policy still specifies `6`. [Local
-YAML](/home/sasha/linux-
-cve/Documentation/netlink/specs/devlink.yaml:776) · [Local
-policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:337) |
-| 6.2 Application | `git apply --check` passed for both files. I also
-applied the unmodified patch to temporary copies of the local files and
-regenerated the policy with this checkout’s YNL generator. The output
-matched the patched C file byte for byte. |
-| 6.3 Equivalent fixes | Path-limited history and direct inspection
-found no equivalent correction. The old mask is active in the registered
-reload operation. |
+## Phase 6: This tree
 
-### Phase 7 — Subsystem
+- **6.1** v7.3.6. The spec has no `value:` on `started` (lines 41-58),
+  and the uapi header has `STARTED = 1`. The bug is present.
+- **6.2** `git apply --check` succeeds; the patch applies cleanly.
+- **6.3** The spec commits after v7.3 here are two devlink spec fixes,
+  one of them carrying Fixes:. That shows 7.3.y already takes spec-only
+  fixes. Nothing here already fixes this enum.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — devlink is the networking device-
-management interface. This failure is confined to a privileged reload
-operation with an explicit limit. |
-| 7.2 Activity | The latest 20 local `net/devlink/` changes include
-active work on reload, regions, parameters, and rate management. The
-mask itself still blames to the original generated-policy change. |
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1** Networking/ethtool YNL spec and in-tree tooling. Peripheral:
+  it matters to YNL users who flash module firmware.
+- **7.2** The spec is actively maintained.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Administrators using iproute2 to request no-reset
-firmware activation on supporting devices. The local mlx5 and bnxt
-implementations establish concrete hardware paths. |
-| 8.2 Trigger | An authorized request with `action fw_activate limit
-no_reset`. The policy rejection is deterministic for iproute2’s encoding
-and occurs before hardware state matters. |
-| 8.3 Severity | **MEDIUM** — the kernel blocks a documented maintenance
-operation that lets an administrator require activation without reset or
-link flap. The observed failure is `-EINVAL` during validation. |
-| 8.4 Trade-off | **High benefit for affected users, low regression
-risk.** The patch restores the documented operation and confines
-stricter validation to an undefined selector bit. Passing validation
-still leaves firmware and device-specific checks in force. |
+## Phase 8: Risk and benefit
 
-### Phase 9 — Synthesis
+- **8.1 Who is affected.** Users of the in-tree YNL tools (Python CLI or
+  C library built from this tree) who watch ethtool module firmware
+  flash notifications.
+- **8.2 Trigger.** Every flash notification is decoded wrong. Flashing
+  needs CAP_NET_ADMIN.
+- **8.3 Severity.** Low to medium: a userspace tool shows the wrong
+  status, and an exception on the error status. No kernel crash or data
+  corruption.
+- **8.4 Benefit and risk.** The benefit is small but real: correct
+  status decoding. The risk is essentially none: one YAML line, no
+  kernel object changes, and the new values are the ones the kernel
+  actually sends.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For** — an established client sends the rejected
-encoding, two local drivers implement the operation, the focused test
-confirms the failure and correction, and the patch applies cleanly.
-**Against** — clients using undefined selector bit 2 can lose previously
-accepted behavior, and schema-aware statistics output can change.
-**Unresolved** — field prevalence, independent hardware testing, and
-separate stable-list discussion. |
-| 9.2 Stable rules | **1 PASS** — UAPI agreement, six validator cases,
-and byte-identical regeneration. **2 PASS** — a real iproute2 command is
-affected. **3 PASS** — a supported no-reset maintenance operation is
-blocked, a functional regression of medium severity. **4 PASS** — +15/−2
-across one spec and its generated policy. **5 PASS** — the UAPI already
-defines the operation and enum. **6 PASS** — clean application to
-v7.3.6. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 9.3 Exceptions | No exception is needed. The documentation change
-accompanies a verified runtime fix. |
-| 9.4 Decision basis | Restoring the established userspace request
-warrants the small, independently applicable correction on this
-checkout. |
+## Phase 9: Synthesis
 
-### Verification
+**For backporting:**
+- The bug is real and I reproduced it in this tree.
+- The fix is obviously correct when checked against the uapi header.
+- It is one line, applies cleanly, and does not change kernel runtime
+  behaviour.
+- The netdev maintainer reviewed it.
+- Spec-only fixes already go into 7.3.y.
 
-- **Phase 1.** Matched the supplied subject against path-limited
-  upstream history and read the full commit body and trailers with `git
-  show`.
-- **Phase 2.** Inspected `git diff`, `--numstat`, both UAPI enums, and
-  the generated policy. Confirmed four logical hunks, two files, and one
-  changed C initializer.
-- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
-  commit and its parent, checked ancestry with `git merge-base --is-
-  ancestor`, and read path-limited file, author, and policy history.
-  This identifies the generated mask’s origin and the removal of the
-  handwritten policy.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
-  Read the archived v1 feedback, v2 thread, author response, and series
-  cover. Direct web access failed and some archive requests returned
-  HTTP 403/503. The retrieved mbox established the review discussion.
-  The stable-list results were inconclusive.
-- **Phase 5.** Traced registration, permission checking, attribute
-  parsing, handler dispatch, statistics encoding, and driver callbacks
-  in the checkout. Cross-checked the request construction against
-  iproute2’s released source and bundled UAPI header. [iproute2 encoder]
-  (https://github.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L
-  2476-L2483) · [iproute2 UAPI header](https://github.com/iproute2/iprou
-  te2/blob/v6.12.0/include/uapi/linux/devlink.h#L362-L373)
-- **Phase 6.** Confirmed the exact release by Git tag and Makefile,
-  checked clean application, regenerated the C file from the patched
-  local YAML, and compared it byte for byte. The tracked files were
-  unchanged by the investigation.
-- **Phase 7.** Checked `MAINTAINERS`, devlink’s Kconfig entry, and the
-  latest 20 commits scoped to `net/devlink/`.
-- **Phase 8.** Compiled the checkout’s `validate_nla_bitfield32()` in a
-  focused harness. For `(selector, value) = (3, 2)`, the result changed
-  from `-22` to `0`. `(2, 2)` passed both policies, and `(6, 2)` changed
-  from `0` to `-22`, confirming the compatibility trade-off. All six
-  assertions passed. End-to-end firmware activation on physical hardware
-  was unverified.
-- **Phase 9.** Compared the verified operation failure, diff size, test
-  results, and local applicability against
-  `Documentation/process/stable-kernel-rules.rst`. The decision rests on
-  the userspace regression and its tested policy correction.
+**Against:**
+- It affects only userspace tooling, not the kernel.
+- It has no Fixes: tag and went through net-next, so the maintainers saw
+  it as low priority.
+
+**Stable rules checklist:**
+1. Correct: PASS (matches the uapi enum; reviewed by the maintainer).
+2. Real bug: PASS (wrong YNL decoding, reproduced).
+3. Important: borderline FAIL (wrong tool output and a Python exception,
+   not a kernel crash), but covered by the documentation/spec exception.
+4. Small: PASS (+1 line).
+5. No new features: PASS.
+6. Applies: PASS (clean).
+
+**Exception category:** documentation fix (machine-readable spec) with
+no runtime risk.
+
+**Decision:** The importance is low, but the bug is real and present in
+this tree. The patch carries no risk to the kernel, and spec corrections
+are already accepted into 7.3.y. Benefit outweighs risk.
+
+## Verification
+
+- [Phase 1] Read a9a98457342a8 (found via `git log an/linus-next --grep
+  -- ethtool.yaml`). Tags are as listed above, with no Fixes:, Cc:
+  stable or Reported-by.
+- [Phase 2] `git show --stat`: 1 file, +1 line.
+- [Phase 3] `git blame` of uapi `ethtool.h:1089`: 46fb3ba95b93d1. `git
+  blame` of spec lines 44-49: 0187e602c03c87. `git describe --contains
+  0187e602c03c87`: acpi-6.14-rc1-2, so the 6.14 cycle.
+- [Phase 3] `git log 62d7b9186cad0^1..62d7b9186cad0^2`: 9 independent
+  series patches, none carrying Fixes:.
+- [Phase 4] `b4 dig -c a9a98457342a8 -a`: v1 (2026-09-11) and v2
+  (2026-09-25), v2 applied. Read the v1 cover letter and Jakub's reply:
+  Reviewed-by, no concerns, no stable mention.
+- [Phase 5] `net/ethtool/module.c:513/538-564`: the kernel sends uapi
+  values 1..4. `ethtool_netlink_generated.h` has only the attribute IDs,
+  not the enum values.
+- [Phase 5] Loaded the 7.3.6 spec with
+  `tools/net/ynl/pyynl/lib/nlspec.SpecFamily`: values 0..3, and 4 maps
+  to None. `ynl.py:918-926`: unknown values raise `KeyError` without
+  `process_unknown`.
+- [Phase 5] Read `ynl_gen_c.py:2031-2084`: the C strmap is indexed by
+  spec values, so the generated `_str()` helpers return wrong names or
+  NULL.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` on the
+  patch: clean. `git log v7.3..HEAD -- Documentation/netlink/specs/`:
+  two devlink spec fixes (496a3e469fe0f with Fixes:, d9a8d1dc40a65 as a
+  Stable-dep-of).
+- UNVERIFIED: how many distributions ship the YNL tools or specs built
+  from stable kernel sources.
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml | 15 ++++++++++++++-
- net/devlink/netlink_gen.c                |  2 +-
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ Documentation/netlink/specs/ethtool.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 31667f43b8488..5a01304ef9715 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -174,6 +174,18 @@ definitions:
-         value: 1
+diff --git a/Documentation/netlink/specs/ethtool.yaml b/Documentation/netlink/specs/ethtool.yaml
+index 5dd4d1b5d94bb..ba34d853a5f5c 100644
+--- a/Documentation/netlink/specs/ethtool.yaml
++++ b/Documentation/netlink/specs/ethtool.yaml
+@@ -47,6 +47,7 @@ definitions:
        -
-         name: fw-activate
-+  -
-+    type: enum
-+    name: reload-limit
-+    entries:
-+      -
-+        name: unspec
-+        doc: no constraints
-+      -
-+        name: no-reset
-+        doc: >-
-+          No reset allowed, no down time allowed, no link flap and no
-+          configuration is lost.
-   -
-     type: enum
-     name: param-cmode
-@@ -775,7 +787,7 @@ attribute-sets:
+         name: started
+         doc: The firmware flashing process has started.
++        value: 1
        -
-         name: reload-limits
-         type: bitfield32
--        enum: reload-action
-+        enum: reload-limit
-         enum-as-flags: true
-       -
-         name: dev-stats
-@@ -793,6 +805,7 @@ attribute-sets:
-       -
-         name: reload-stats-limit
-         type: u8
-+        enum: reload-limit
-       -
-         name: reload-stats-value
-         type: u32
-diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
-index dec00133178d1..30f01901b5877 100644
---- a/net/devlink/netlink_gen.c
-+++ b/net/devlink/netlink_gen.c
-@@ -334,7 +334,7 @@ static const struct nla_policy devlink_reload_nl_policy[DEVLINK_ATTR_INDEX + 1]
- 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
- 	[DEVLINK_ATTR_RELOAD_ACTION] = NLA_POLICY_RANGE(NLA_U8, 1, 2),
--	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(6),
-+	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(3),
- 	[DEVLINK_ATTR_NETNS_PID] = { .type = NLA_U32, },
- 	[DEVLINK_ATTR_NETNS_FD] = { .type = NLA_U32, },
- 	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
+         name: in-progress
+         doc: The firmware flashing process is in progress.
 -- 
 2.53.0
 
