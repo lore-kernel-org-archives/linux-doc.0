@@ -1,100 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865341;
-	b=09FkwU+7VcTjpntBltoiAMTiFDF9XXoWbJ9HmQXclqog8BYctheUrIyVxHaUTd837ZK4
-	 HnkMi5w+z9SPnpS91CMBiyAUuvARmCklGVN6Zb1q2rHSjx6KTU95WKt1S+QF83JAwM4e+
-	 mXXkm02Lyga0UH05deVJx9HNAZUcIxGZKId8onM72Rj7tavr+B+qXc0Zth9Ry+tOjBiTg
-	 jUno+PY3PmZPFXFsA4zPdT0GV9eavx5ruV1/qhXvMwHXY4Qye94GTY2YCH6eZpAmtJMFj
-	 x/nIRLBPbVyaa4WpTCCIgNpy1/2vO/4FgKsO2Ul3MxgU+O/tYP3AZRiMlTvcnA4lXnA==
+	t=1797865609;
+	b=SLClMC+xxWwTp1Ov0K4lPIu+d6c+7xNCxegN+eJo4VL76jW691k5zdD94o/NsTB1AoZ9
+	 CdeEaYyU0f9GZxxDCBhIzVEvSQ1K+Dt/yFsN06COcQrXQHqsUA7gx9ftugjCug9vD/yyE
+	 oJriFDT1isqG4mGzeI9ISTFErgEOyRTTa1nRZs7v1Un1ArH05SlMJsNiGGJaPJCpItU+M
+	 vrrf09ZIsjdvYWOXfPMrGlLlWwJKBlmP68b7dMMyKwqSSLlnd1nq0CJItq5n5oN9eouzA
+	 5HSMK/MpBfin6yZCQaj76BNNpCQUJyVGsE87+GOwZpF1LXcNv6gG9ww6tSCH1HWqg5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-	b=WEIct4Fu3gCFfBDDUwe1GyjgrL3z2gSx2B9M7OEnK1pDu4ejE9zWADX0X4YRU6LvTVyX
-	 MZDlIJCQq+ZR/wYanOtSCJpiWvdPUzpGLai71ifC3JDqSn8KhcLatAY22DHfCGr592meW
-	 Z7Cwk3zWOkPqw3CDepUSVL2QG8a+P7LlZ8IvbKksHah04f1ORsvKIcJB8I/s7dgF0DVLd
-	 0qDPKDIlQZJ/0Zb3iNvUS1jvADsLTycOfJKFFg00VCxZGFZpVixwP7M6uXtenaoHuIRX2
-	 TCEE8w4VbJNguPI/TdsjEsI+mYC1w5Uro4tf1rgZBVB57yvP8uX+f6f8XTGtmOyuBVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865609;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=;
+	b=csww5wq/FPKSEXbl28xBbqxZ8oQHG6Cw87BlobsGJkGIZHyYk/6mtABUtTwJbYAv/b8i
+	 aXX9so/+bBaKIf0uSE5Lym4x7azWkRaPBYZXrnYvIuDOrThieDPoxO/0oTYXidcD2RdGm
+	 +JSZp4Z44Z0AVFdT2tf1Wa8OvFXKo2XyqS6XBxQI1cQdStp6y6r3aHNJIj/uqUFmQWf/E
+	 VUX9zt6GBM+Ql2Jxll/jFCluzkM6LiX4p3s5l3cHQJ2ragv5yDzZFHwgIdFexu5WXuTjQ
+	 pdHbOpWW4mKwKv9TYXJfTAZbFS+Oc4jwauM3LAoUiKrytMXqZNFtDhsLMGfgstobaPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UhlXG4ep;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89375606A333
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 15:02:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89375606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650A3606A31A
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 15:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650A3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UhlXG4ep
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so419930f8f.2
-        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 07:02:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797865340; x=1798470140; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-        b=UhlXG4epN8L3w9rPMQzd60YUlzJvQhMKiav/LOAef3EjoArpkx/XwXVOj25jS/Pkgh
-         OOeuK1rIektE/xeGFs77LaxUmHLIngUOy2FhtYkdQFSvv17g2pMZGQZKk3Uiheo2A47L
-         RMo6l9r5HBtWgtorh1l2X0567m71evXjXX3jg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865340; x=1798470140;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-        b=Z74wCZPYVW6wIKR9xuiCo63wAlLBWWnUVI8J3sLEfv9M0E6J0AEDapsTLxid55GWM7
-         siQQumWqSHUT9hR3a7PynzvJXTjB0ORjzi2XJaNySQhXslIG4neXYiOrL3tM0zmRR0I3
-         JkHgXD5e9otsLwGmlF3HMrGJpKFUCh3ExUVIf6i0dw33/B441AirVv06gtjqcdHub87r
-         TcCqp7fxwQbV0wgaxn9YGF//Gw8+PXBLV7FIdMJ4s4iGkSn/hxG3dILJkz1HJ/QZufd6
-         3Lbsdh1Fmr/QBhPreqWoVmNA0sWd9R73DEBuh9IGG1g3qMOMr6XbNRvhIrBBPGvEkwo4
-         LIAw==
-X-Forwarded-Encrypted: i=1; AL+hErGXnTxSSSfGWgpoFWXjKOx9eDU/X/m+4uEM8oyyitQMtxalI4iwWz13QRzQtmH0bYiCAll11o0e7mQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkWQrSXu0/iqAtvTJ9uj/0L7ZrNnT0/WNY4nVxMx9RnNdA4oU0
-	SEaLlc4xSs+F8WpbPj0pHTEyRm9tim/y+AC+dYrKxVwboVNj3Dt+wyXo0HCAtxwzTLc=
-X-Gm-Gg: AZFdTZczZMgp/oD3vJ6jG7nGNJ0GNvLiVO42KkaXLssyVUk1KrB5XO5yN3vES5CEn1F
-	g7CLFVle2MsLXjkEvjft5TybJf0ogWB3/PxtreJnEA6IPRxxXqkx1/09WGNPXiRIVyeI6Nybh1J
-	4vc2gNbOBVrfqZ3XFflziQFDwyqr/KYDHGZ/qYXZ8b/i8c4oZ0U1tArHfdQH69o7WSozlwhR9Tq
-	uu3+DO7ky4sr0IEcCwFBHB/Lfej+oAAD2A9K4O9eI4Qo1ptKzgD8o7DmroMuAcN1saJ3BidY6t4
-	KrblF8VCLhhTGosokVuBtrjPdCeZFNm3p63KpVIDHsLeoorGu1k7eOyT1TwjfUgXcKiIMa/TfAn
-	vT94mfwsMBESv/hqSuIE4OgDSy9qxCL9w0EXxQX33Syh1O1ngdVgSVPMfjOoI0mTx9137xdjizR
-	7ma+O9v/8lot0CKAWpIg0rFc30SlczhLa+c+RK6FXWUex6czi/pOu7kH63e//+w9cB4yWrDbuBB
-	QL9WBEw9BH+G+2tx2c2FKgzxQmrGdVQuAAqet7qOzyM3neV2LOGGustMe1PHaTrjZWkMy9MUSU8
-	cnhA0H+3KBMCxkn2VCZwN/8VyCrZfImUSZry9FNjZ24vlHYsSRsv4oV9FN4+zm54Bv7DmUydW/O
-	Zy2s3LFRHjICT9hLytPOQQ+4F/xrjtZscYQfp8LciEuwIrrGS85lbmO5Yzizc5xNVGyXYoZhY8S
-	C6xZNEI9mTLY5GdKQ+tYn2yfxppvqdd5EAl6WOY8nULlvdHyqrHweYSsgEJ4n/cyoIpoZE++VKa
-	YnglEH69w==
-X-Received: by 2002:a05:6000:184b:b0:4ef:da14:d2a4 with SMTP id ffacd0b85a97d-4efda14d551mr5609080f8f.11.1797865339869;
-        Mon, 21 Dec 2026 07:02:19 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f46147sm17848209f8f.11.2026.12.21.07.02.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:02:18 -0800 (PST)
-Date: Mon, 21 Dec 2026 15:02:15 +0000
-From: Chris Down <chris@chrisdown.name>
-To: kernel test robot <lkp@intel.com>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, oe-kbuild-all@lists.linux.dev,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <ayk_dwokAfDX6Mvf@chrisdown.name>
-References: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
- <20261221121842.6RpCe6Ib-lkp@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=ZcAKupAG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kv2mcnJ4
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id C9EFF7A0138
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 10:06:42 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 10:06:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797865599;
+	 x=1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=
+	ZcAKupAGSWa3hy8R4kwAPnsO82FwQyfZuOWfKnjZN9g8OE6Mv2rGaMOLPyUOUCWY
+	2qzQ04WWIg4hDEaJ7TKCQCwziy+MhJXvqcBlU4ZlkyVoVr6yPxo/BUZv83x9/N+Z
+	gxJ22YKqK4z84SrO2/ftyh0Gu49vGLGDvleZ8i196vyys9K8EjPjAvsBGu4CPPMY
+	pzpJiBUgpG8Br/oEHyj9SM4qfHQA+/IZVFvt1yeQmD629v4r7B+pC14XybmxfBLl
+	1Gd1vly1p0I8dJO7EM1u5/wk16Zda8Abzn26q86Q8igaEjsqEUUkKce2/TNSw+zO
+	6NVu4QWok4UwUIjmVLKQ+A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797865599; x=
+	1797951999; bh=Qokf3UHx1r2GQAupiBAVyvo2hFVG+7nbu9V0xpFcwmw=; b=k
+	v2mcnJ466MRA9ag/+wRTDfENfpFrz2Ci7WSkWfVF/uGazf7TeSw0A80Ia7syyTMD
+	hsRu1QdvTFtZvqH54Ih7zSe/HAfRvEo0JijNebCHZk9oyNtbDf3VFM8P/yadVhUh
+	TPEfmTipb97AR8vlpjzOtvXTCemr40kWFZJ/YoEj43ektlMvKVMPKE8EgtO44MLP
+	G8ZPVmC7DR5ueFPiOznXQUT1IcJX1gXhi99WQET4CFtNSNxY3GP9bE50J0Ux7B7w
+	J8jOObza4I0W6xSj5FMFrPSvxL0xOe3sih/VUXlgt999WQbKPBBijq0saSXgXfuM
+	hI64u1ch7SPFBgzhrextg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797865599; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:APwlOIZpH4C2JTzomPmvZv4LxHn+KXa69eELqgAc66w0s2H
+	xISksCtn8S8H2n81RkdONH0r5WP3VhYxzfCXVCB01pQe6GF/xBGj5dJl0mZjusvu
+	JV+geiwkNePOhgEtBMBhSD8YqHCkExD3aHG8TvPDxW6cBFCZB2KatOU8irLB/8o3
+	RdPWS82YHuWeC6KbL0DQEGVeyjzbIc+vP6XfXUrLgTy0yPWOLeRpeWJ0+BBuiXOx
+	cuwWgEnVpKn345uHFtuorAe+Gft6HfLrfj3x9ZXE0pSTHB9MH8tWXKGvzLEvSCIf
+	pIwgBREJvigFT+QCF/5Mbtz0fJN2KUYMmZcnq2w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:eQ7/GGKHgkQq91TDqsIHCP7OHEbtnD1v2x2Pl3FHWtA=:hMYIWMJ8my2/zxP+Ii4XbQ/kMWWkZr4aq4Ds6ni9uBg=;
+X-ME-Sender: <xms:f0ApayNhK-9R8p8DlMYvta6TtIMMZf53Ab98cSW7WHOsWQauUoyCAg>
+    <xme:f0Apa-YT3Ad_rzWd5-7l8dixlKG0JduiuK8W4OHj4cF5lIDWDinL42e8TgGI1F6a3
+    9jMKEYMld0G0WiAGxjr8ljKZECvI0-AycH17Q2pyTpnqQvqf3K4YGY>
+X-ME-Received: <xmr:f0Apa5PY7fwHZq_yxFmu0b7M7aITxT2AvDLmOryH9aTVUMh3OACNldpRwVfEaQ>
+X-ME-Proxy-Cause: dmFkZTEqobTcF90xhcuEE6INedGZHXl8aeyYTVOtVY4HWExLUdRvuk6K8M2rfLcJzEicdn
+    q0wjjTIjUr7WvUpbvGFt1ORdgvRTYgDz7Ae9McUKxAlCpkopoQ6nTIFo0i50HvCtXwc3Qr
+    6XibA47XzBhesI3tAlyKMQ4/J30dQrwsxvtQxutoIgvEUEmCxk+YXnPJbnFrZm926n31we
+    twxZIRNWfBkG4VkKmzt6StsUdYHsVGO6KquJb88X2KYNjRhEfPUN8HSohLzBgWmvbxyn3z
+    Sdp+powZ+/qFdYDPyM6Fr5jYvKg8vfYVJF6JF6tvUghYdIcxu77sVbvg9riApJWGl/aUK0
+    FxV9lBCKarDkPvjsQW5apPTPuVd8KPbavHjRviestQt5VIwbo3KrqLeaC8cqDRn9aDxUPL
+    bdsKHn1oypdXE1HbTX0aFe93S20bKi+PGRZfkrFDxV04LafDkSPPQkSnV6G+vq/NJ9ZS39
+    EQ7oOQgj9JX0HDQvPKnHlfVSF3dsTJGENisWr3aM6D1quxyVa77NkIpmc9V8y6nEV9KVy2
+    uO+dQJTfVMreR4YVyiHe8nFxRsNN+HCQ2eInEcIoVZDY7vPvJ8Lk9c8QsPyX7iTC4735kb
+    4x3qkdK5R8KP/1cgc1TqzSX0sSZm040/CcobE9akHGDbR+3UEpmvW/yICPtg
+X-ME-Proxy: <xmx:f0Apa0Xhoe3uiHt7S2sNZfILgrlgbUZqYL6JDfbWfJkBXb-2cwmykQ>
+    <xmx:f0Apa6dAsUrOPDW68ZWL1UV5y18qjI3BWv-rrjinulUetYOR_z2log>
+    <xmx:f0Apa9jC4GoJOOb0DzsZHhtluunNHMgM6u143qiaRgQPCbcHnGf7IQ>
+    <xmx:f0ApazhvsqmXWm80GMnSgu15UyXq2Ym18mLVv0ogDe1K8q0xRm_yeg>
+    <xmx:f0Apa1XTLsG3gquz6ujzsxwdvrkbO7JwbaqpDmMxmxAQraEvrEqqujTa>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 21 Dec 2026 10:06:37 -0500 (EST)
+Date: Mon, 21 Dec 2026 08:06:35 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Narayana Murty N <nnmlinux@linux.ibm.com>
+Cc: David Matlack <dmatlack@google.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>, Nick
+ Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+ Justin Stitt <justinstitt@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Raghavendra Rao Ananta <rananta@google.com>, Alex Mastro <amastro@fb.com>,
+ Sean Christopherson <seanjc@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Rubin Du <rubind@nvidia.com>, Josh Hilke <jrhilke@google.com>, Shivaprasad
+ G Bhat <sbhat@linux.ibm.com>, Harsh Prateek Bora <harshpb@linux.ibm.com>,
+ kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ llvm@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, alex@shazbot.org
+Subject: Re: [PATCH 00/15] vfio: selftests: Add 64-bit PowerPC and sPAPR TCE
+ v2 IOMMU support
+Message-ID: <20261221080635.07eba344@shazbot.org>
+In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,14 +136,32 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221121842.6RpCe6Ib-lkp@intel.com>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-kernel test robot writes:
->   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
->>> Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+On Mon, 21 Dec 2026 20:00:54 +0530
+Narayana Murty N <nnmlinux@linux.ibm.com> wrote:
 
-Whoops, the list in sysfs-kernel-kho from patch 5 also has the same
-problem, so I'll fix both in v4.
+> The VFIO selftests currently build only for arm64 and x86, and use
+> iommufd as the default IOMMU backend. PowerPC hosts using the sPAPR TCE
+> IOMMU require the legacy VFIO group interface and memory registration
+> before DMA mapping, and the VFIO device cdev interface is not available
+> with CONFIG_SPAPR_TCE_IOMMU. The DMA address space is a default window
+> plus optional dynamic DMA windows (DDW) that userspace creates and
+> removes.
+> 
+> This series makes the selftests build and run on 64-bit PowerPC, adds
+> the sPAPR TCE v2 mode of the legacy VFIO container to libvfio, and
+> tests its window and mapping handling. The existing Type1 and iommufd
+> modes remain supported, and variants that a host cannot use are skipped.
+
+TBH, I don't see why we should bother with this.  SPAPR needs to move to
+IOMMUFD, legacy support will eventually be phased out, we can't even
+get SPAPR support for patches proposed on list[1][2].  I can't see any
+reason to add 2500 more lines of code for something we're already
+failing to maintain or advance.  Thanks,
+
+Alex
+
+[1]https://lore.kernel.org/all/20261204102826.6541bfc6@shazbot.org/
+[2]https://lore.kernel.org/all/20261204101403.6ab8973b@shazbot.org/
