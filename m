@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797846153;
-	b=w8ihDfev39T8sZnfrruGImqW87XD879rmvOuYVX2Vzk6840darJibJ/YrHHDSN2UOkRC
-	 aIVFE4MAvpczCFTEWgXcafgzO+IvXzHsvrzbvOq+IzY37X2o9VsamyJ0dBZ/WvwUWzSP/
-	 TBHtJRnIqtoHQWJaJaCNq1XUvtcz6xgEzGsI28u6aDda88Wmxx/MXQSnXC5qQbv+lTi7N
-	 WRBZq4xmhtBDuceB1+kLQ+Jwt2HP69/yFTPy1zpxjL2KLxCmmYHfXIhgZn2/hRw0l/bsc
-	 nQy6jMq3AIkOCjsTpUMmZK9SYHosKzJcGxf6MgiOdmInOrtc2VXEKIPtIO333Yju39g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846153;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=nbGYsOiYJDq5YvdPP5+2v4GsU6BQZ4jxu2rrvgxeMBU=;
-	b=2CSQ+hayf/zSCpaM/yc3VU4ioLMHJs3sSKzRqTgzZIo6wYh60DSinF9zl0ktITsEPywO
-	 qX60hI81CAbrnUMGiHH8FIwadiEy9cgXLUFmlOTQO7sPdg3xFCsPOXsqy25JnKGQHnOTg
-	 41gidKzB0FsOTQ2TWa/FIR33z6bT4nzd37ZWZcWSCkh6mHxHgQo9Lo/uXVbNZlY9mieGP
-	 zliidkQhDhQYVqspWdS41N2+E0WIWJtPzQ/jwNHEHk0KqgmAetTMfjLp1ihvAtQdWvuaV
-	 yJ8uJTyr14Pnzb+mwhDLsrQd+7ehPfe9la3sRmpOkz/HnLhZQKEhmZ7CGFsUFE4ntew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UdVd5fjg;
-	arc=fail smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797846579;
+	b=twqb3+D4gExzUs46+0/gXQIfwAEjobuAlY2BjbJUxD3ZugJxsm1qAUqLU2Pl9b65O7OI
+	 hzYHParKHWj4QvrKVWXPgOmAh7zlyE9N5t04Ak2TYcmnLNVKdH4nFCKMpp5bCiiqEldZ1
+	 qYv0DHZoUKD3gwFTkvGUqU+F9GebJcosVjAhqWdBkkpMolYM3oCs+Y6u0Xv7+EqODQ3P+
+	 JBRSZEmxYulSgUhslYPCHhgDjVoLFmSpyl3d6OxZ5Ip4ycKxJAQqp9lgSneg/EapqyD6q
+	 Q1EFlU3yqNQjMMl5rvvsNjWe26Nd9+bn4eIX1qgv0yMLn4GWoMVva0Te+W5zTj9SuNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846579;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kDxzY7LMND4AY4VWkRmWGLzMDPK8x+4FmPTmHksADgA=;
+	b=oEQ6fJKsAsIp7E83KOajwOiNmXQW4lBcGRkQKJRTYAPzAK4BjmBSGH6mi/JQM40bFhjP
+	 QM+dupjcEnemBgWabSQLEjfkY80dgCxMU2RkpaO1JXEqSYOBSmqzupsmzL7BvrMZwNKnF
+	 0QNZjEQbA4B0iXKhHEz4PARpHCVfwPzjk92VDC/EGZOMvcX2STh/TioCOJg3S2vTTH6ly
+	 CCAe5X0MwDn+zbnfup8XcK8TBk6la6YSoSf/1dus/5joxwQfSZ5+AiKQpGnlYOIFLMU8g
+	 OlZh2ZFLgBlX5HLc1bquPl8ngpfEaLGFKoJusWdl9jNHwcT0vArmFhKTzJtUNxYNYMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MlmT0CJy;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3714C606A31A
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 09:42:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3714C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D94606A31A;
+	Mon, 21 Dec 2026 09:49:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94D94606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UdVd5fjg
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94c91e29ebaso559796885a.0
-        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 01:42:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797846152; cv=none;
-        d=google.com; s=arc-20260327;
-        b=A467KH/gSz3WoranbQzrgDQGxC8GsC7JvnqwD7LI/p6yK5/f3zxS4SbuGtVxUMobF9
-         g3bv9yuviWpGI4+yZqfrY1EHBaYG4KFPL1IRO6pEBDu+Np/2eHHwGokR7vlNWmYobf72
-         M5vSLQbrzGPmPZda+AvZjqfUh6wkqmfVrh4DovbrV0oOcYKqQU5PU8IOxoSnF5jlXvLV
-         zd5d+dIluhERMpjLIsxpxUd5EnLl/pvkL2L4xJe+2hQZlubGzcCU/fdITyof1O0cLn9j
-         6Cd7DJ3dC2S+SsXh7mQBu98Td5ZtxvF2JtSkEZrVmHq7ls9gW1dPDd++z3d4vAKDUO7E
-         hdXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=nbGYsOiYJDq5YvdPP5+2v4GsU6BQZ4jxu2rrvgxeMBU=;
-        fh=Fyk5hBt3BLJdSd62FXSaDwgJY8xAid9HpbSdj3Qg3mo=;
-        b=XeKzeerJrqMNf1t6OgDE2KZYF0qtOQteO1Rn4X20C5z5QnPhaYdXOzgU5HgZM1WPFI
-         4tNtpOwBUvP9jIlUzlXnFvse7ZW6JE56BNHFKlqbalPVywVBbolFYNDOD8V194EFGfIp
-         dLud70lYJAS+mJkZoQVkhAU041410hOlHhTauAJkHHHOltYQJhyOoYTYZGBBpJTyqVc0
-         4yyhtJBwe/owJKG4ljPRmdVUKy62p1HzBW7/sQY7zOwudeAiqdoDYCvhjN0VRHO38MUN
-         cq46Ypmcio0jDkCQoVoUSkPxuerj2pql45xOctHJ5Kt+txkpsi/I7PaqcHn3qJjqBmAV
-         IQMA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797846152; x=1798450952; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nbGYsOiYJDq5YvdPP5+2v4GsU6BQZ4jxu2rrvgxeMBU=;
-        b=UdVd5fjgOnBckwWkcQysW7EOark3yrtLQq0+E3kvgs9h9p+oElJnchvWrMzC4y/ibo
-         oug0axfaZuHXp/H9jff0WcUOgeMYVa4xhGey5FZzeK4hxpJzapzRLYPrt/aWFJTwDxHG
-         1GNDXg/4i7uEm6wRENF1WL7Eu8hUmRVfqXuIwf6Qvmt4WfAlZQEvwhRrmOjbO+VZ/Wtx
-         IthW5Dcl3glrShhTlIzZs7e79AHMdFLeoAQ4tNCl5eZOogtjEKq40SdcGLeeZrUkkPgQ
-         LHR+a7qrw4b9d/41wcjCslWlNUAci/lMnozkTYVYytpHKjcju1Kf+Q3Yj5h5daOOuec2
-         GXbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797846152; x=1798450952;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nbGYsOiYJDq5YvdPP5+2v4GsU6BQZ4jxu2rrvgxeMBU=;
-        b=qnpnn4+kRz4cv1sNx0W8uB6JZj9545xaiNexqCHMrY9tg46JoBBXvhqhkrwGwZXbGC
-         0l+NPmvwGdKK5LS88/mKMO0IhunJ5uMU1p1bJEkU4paChZNkmMW/+oMdPw9jeaNG2Fsd
-         x0CsEh+Tih2kwNSVDWPTHNpeCTOySFlygvEC93uNbWfIT1fiYBUW3HRg61mT/n2T4Kpd
-         VUYcGMEiKb2HFKRJQcwKLlvBobzpuLrTmOo8G3TO7RXOPW3+xdXroomTInO7WknoqnYd
-         CHNSHbXOl1v+cycxXZFYS70jYVKvGJmANNIixuxWdEEu/agMyZInylbGqN+UbslM49wW
-         rTcg==
-X-Forwarded-Encrypted: i=1; AL+hErGDGElbkXu0a4pHHuPyhhQWAdZ4tgCffhtvve7O2wHKIrAaAUdsMDoSaC59IXg5tXx98VQMChKOJDo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBvHzefRarS5kPLLN1mcdhsxOEsny16McozjEyTxKCjbf8yD7f
-	eHdb6rK14WBuh2rPh8LsVZFP9yqT+EJDKahnJ3PCWr1BZHQWUWknF+RNSdjTwdFyCOqv/T5uiSx
-	6EX+Dbuo1uw2fRy6iIZRJfE7FdqyMwWY=
-X-Gm-Gg: AZFdTZfq0aoeFTXyrQk2rUFpGhTV1KSH80Ho25Bm7d5+4ymGSROKe18l83BtYnamg+M
-	H3VdZpgaohA3p9zLGb383dQDTRYJ9zq2w2fsh2yzJm+RSrvLMDz2At6uwaQO7D9tDC/a5PmTpKs
-	R7UnNYHdUi4Z3lWahdGlYkE7nrVP4QkCreZZ+g5uF6hca2j+eDMWrLRsPfkH7ZinSo5Klnb1xtO
-	qP+M/Q2YR7qQBdrop98KWSwup5TR1NwaAS4kWymZRTGUwjs+FSnKwrpGfkHW/XUH4ZifJjQfABh
-	boDe5bfrcrtDMAQRDC0TMz4GeFq3yP2Ef//ZhKG7wSpE8MzeT1iVJL+hPMK/NG/LYLcAD+Jw/2i
-	N4UjKEfo8LqkiX2MDEBCsw2jXwwOBobe8NCyATHuYgL/qqidYhnFpQ34QnVd8+gzXj/RmWlzkcG
-	0EhGnek7V6gFuPWNkhardV7B6hNaW+hqPiJGVa/k3OtVbtTsVAQ2HIxBYDi85/C+21Ud2ZzhlYn
-	VrAUL9ffYbGspusoRkhvw==
-X-Received: by 2002:a05:620a:2941:b0:94e:49e3:9f26 with SMTP id
- af79cd13be357-9520c3262ffmr1112008485a.80.1797846152047; Mon, 21 Dec 2026
- 01:42:32 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MlmT0CJy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=kDxzY7LMND4AY4VWkRmWGLzMDPK8x+4FmPTmHksADgA=;
+	b=MlmT0CJy4ydE/AIQuAMMkrBULBIt32WqqOQ2Fqak7UzeUfp6BVW9lA7HkPhKrJ
+	tYNZor8aEdjdnru+iDGfeoG2i5E+vcGylICdW4FVpjPo0Ql/CuzVFwdzIsdLOcup
+	K2RyTMb+aKXlTIs1fe9JXGBmAikXmNxjkAEFSqTulZgHE=
+Message-ID: <bc163699-178a-45ab-ab09-cc033429ad7f@163.com>
+Date: Mon, 21 Dec 2026 17:48:07 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,38 +51,103 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAMrKeeFe7BYfWAecjC+adkWZtB=S=N0Mvc1b_n7gerVH2Uk6zw@mail.gmail.com>
- <20261217013623.622920-1-willemb@google.com>
-In-Reply-To: <20261217013623.622920-1-willemb@google.com>
-From: Carson White <carsonwhite060@gmail.com>
-Date: Mon, 21 Dec 2026 18:42:09 +0900
-X-Gm-Features: Aa3M54ogJnwSjtEagtQrVW6dguhIXEeW1B_Z6dNm2-xB_I5TKNhUEo0seMYJL0w
-Message-ID: <CAMrKeeHq+zWZyTT=y=33KiR+mUjhYrQEVhvWJL4GaBc58FmeBg@mail.gmail.com>
-Subject: Re: [PATCH net] docs: networking: ethtool: Fix the C33 PSE substate list
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew@lunn.ch>, 
-	Jakub Kicinski <kuba@kernel.org>, Kory Maincent <kory.maincent@bootlin.com>, 
-	Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] kgdb: Warn against sharing the console UART with
+ nokgdbroundup
+To: Daniel Thompson <daniel@riscstar.com>
+Cc: jason.wessel@windriver.com, danielt@kernel.org, corbet@lwn.net,
+ gregkh@linuxfoundation.org, jirislaby@kernel.org, dianders@chromium.org,
+ skhan@linuxfoundation.org, rdunlap@infradead.org,
+ kgdb-bugreport@lists.sourceforge.net, linux-serial@vger.kernel.org,
+ linux-doc@vger.kernel.org, workflows@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Xionggui Chen <chenxionggui@lanxincomputing.com>
+References: <20261217073956.16265-1-evers_chen@163.com>
+ <20261218022301.31414-1-evers_chen@163.com> <ayT9bwODv9bu0WdD@aspen.lan>
+Content-Language: en-US
+From: Xionggui Chen <evers_chen@163.com>
+In-Reply-To: <ayT9bwODv9bu0WdD@aspen.lan>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:QCgvCgAHWJDX9ShrJRczNA--.12434S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuF4rZrWDJw48GFW8KFyxAFb_yoW5XF4fpa
+	yDKa409F97XFn8J3Z7t3W7Wry7t3ykKF4jgry8A34xtan0qr1Fgr4Sq34YgFyDXr4rta4a
+	vrs8XFyj9FyqyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UIZXrUUUUU=
+X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7BmYomso9dlbegAA3B
 
-Hi Willem and Kory,
 
-On Wed, 16 Dec 2026 20:36:23 -0500, Willem de Bruijn wrote:
-> This patch does not apply cleanly to the current net tree. As a result,
-> the NIPA checks could not run. Please rebase onto the latest net and
-> resend as v2.
+Hi Daniel,
 
-Thanks for flagging this, Willem. I reproduced the failure with the
-original email. The diff --git line was split in two and the tabs
-in the context lines had been expanded to spaces.
+Thanks for the feedback.
 
-I sent v2 to myself and verified that the received message applies
-cleanly with git am --whitespace=error-all to a copy of the RST file
-from net at 57f37cc793dc. I'll recheck against the latest net before
-resending with git send-email.
-
-Thanks for the review, Kory. I've kept the same RST edit and
-carried your Reviewed-by over to v2.
+That makes sense. I'll use your suggested wording in v3 and
+keep the warning in the existing paragraph without describing
+the specific failure mechanism.
 
 Thanks,
-Carson White
+Xionggui
+
+On 12/18/26 17:31, Daniel Thompson wrote:
+> On Fri, Dec 18, 2026 at 10:23:01AM +0800, Xionggui Chen wrote:
+>> From: Xionggui Chen <chenxionggui@lanxincomputing.com>
+>>
+>> When debugging CPU roundup problems with nokgdbroundup, other CPUs
+>> continue to run while kgdboc polls the UART. If kgdboc shares the
+>> port with the system console, a UART interrupt handler on another
+>> CPU can consume incoming GDB packets before kgdboc reads them.
+>>
+>> On a four-CPU RISC-V QEMU guest with roundup disabled, GDB failed
+>> to connect in seven of eight boots when the UART interrupt and KGDB
+>> ran on different CPUs. With roundup enabled, all eight attempts
+>> succeeded.
+>>
+>> Expand the existing warning next to kgdb_do_roundup to mention
+>> this failure mode.
+>>
+>> Link: https://lore.kernel.org/r/20261216120825.1396323-1-evers_chen@163.com
+>> Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
+>> ---
+>> Changes in v2:
+>> - Move the warning from the kgdboc documentation to the existing
+>>    nokgdbroundup comment, as suggested by Doug Anderson.
+>>
+>>   kernel/debug/debug_core.c | 6 +++++-
+>>   1 file changed, 5 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/kernel/debug/debug_core.c b/kernel/debug/debug_core.c
+>> --- a/kernel/debug/debug_core.c
+>> +++ b/kernel/debug/debug_core.c
+>> @@ -132,7 +132,11 @@
+>>    * all other CPUs) is a problem [this should be extremely rare],
+>>    * then use the nokgdbroundup option to avoid roundup. In that case
+>>    * the other CPUs might interfere with your debugging context, so
+>> - * use this with care:
+>> + * use this with care.
+>> + *
+>> + * With nokgdbroundup, avoid sharing a serial port between kgdboc
+>> + * and the system console. Another CPU may handle receive interrupts
+>> + * and consume characters intended for kgdboc.
+> This doesn't read quite right. Your patch is an extension of existing
+> warning (that other CPUs might interfer with your debugging
+> context) so making it an additional paragraph seems odd to me.
+>
+> Also we don't need to describe the mechanism of failure. There are
+> multiple ways for this to break. Racing to read characters from the
+> FIFO is simply the easiest one to reproduce.
+>
+> Something more like this would be better:
+>
+>    In that case the other CPUs might interfere with your debugging
+>    context. In particular, sharing a serial port between kgdboc and the
+>    system console will almost certainly be unreliable or broken. Use
+>    this with care:
+>
+>
+> Daniel.
+>
+>>    */
+>>   static int kgdb_do_roundup = 1;
+>>
+>>
+
