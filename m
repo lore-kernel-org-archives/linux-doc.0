@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874557;
-	b=O4Bn+67XsSqL19SeRm54VVrtzo/G9P/MJqlbOWznapUpmmy8GLPnUkahTVO95esqdgjf
-	 ZyvrMJ3KLXwwBXz5V96Dgc5KbnHQlFqlwiPUEO5urMapmeQIJNsZ41Re0EhBzqqY7nHu+
-	 cPetWX3hiX9UcCEBWcoEMeyNrzGZEWFYri57NEtNz1tJarGFezJcQamfnXBkzloSMY/mP
-	 uTDNCoOVdoPrvNQOLO0Ch5pHQ0KCUNNGX4EKxuZkMpTIFUhHZT0UG7lwowfGyeY3c/bIw
-	 l4ac2KkpfalxhNppN8pgQaXId2kSKzpjsOYjKIkJWBP6TJ69EEkFsPWIqANc2e7Abyw==
+	t=1797874570;
+	b=RsftCrpsn9ZWoswPt5UkSUH8rcBn/hjR/O+ifEcs/5zyodQBC57aHB8zHras00AskBfM
+	 SU830lJXqTyBB6BYJAoLzodKuaWgWh/1hlF13I0qIjB2mSwAsxgOvlFFx1xWdQZbtKB2o
+	 25M8GiNsqLbRbICWtFg8g23+PLO61BI9/CrZ4UDMRG9SnvBkd/pKut2yG6RzZBog/B/lF
+	 MoxjPfAL9UAyjT/8+gfYmNVwr+3Se3uefSdupogE6soYqgnPQs7dypxu1E0qfCuU7qDht
+	 QyvCJnxNUvDXUWEuL4B8klJjs1b3e0q+EYoOoYUKXUsRno8v0yDBg9ijeKxd7zR6Qxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874570;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Q+cjDzlTpjb1dMYwFN4MxT1sOpypFvK5ffRWBTQ4uqM=;
-	b=Ds5AvRQNL2eoMUMASWMfYoiMksPms6KSCVcyf/bKJBCwS96AOT4BFY0LlBCMy+AI2RHE
-	 4BSG9DSv9SzJsKS8++733UubmCQJ5Inc0YVZDmq2Fqr7y4XQLRjSLf/TbvGjjVkKGxGTf
-	 TIDem7f62VnR5/FdKRqTe+x5/+64At+WUJ0/Fjbi+RaGPHGyK54VWMRevYS/lX1cMFsXk
-	 zxuXLTIFP3o7dHVuPDqSnq9kR6FMFACmzL0rZehkQEKpO7rCnzaLHjCsc8JR4yqxIOrc4
-	 O1QkpJ04G2upimAvaRJxHDpJGX8JexzqamOF2zZG3ZbkUGSpKeaImeeT3ZiCb4EmXzw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=+sTKHLJm25Hw2C/t44cGUQfVFB4BYzK8CYIcVXuSMAI=;
+	b=AvKd4+13NcOPjLBBgGQKxUVxPVIgdj0+2Q3k1aoLiW5DnSuuKmwkXBc7vUtCI/rGEQ4B
+	 V+Fywk1o8MAQ2GXzS8RxRsIJgk9r0ozEjC3x/AvujxT5K8IVIjtsP4nUKoV00TLG9GVP3
+	 3gmxIOe48B1vhhevhR+AYwgkl0rDqR1nUpu/lr+leRBMju+AlCD9R4sPO0iDdSwUBNTE+
+	 kXh9ibNRzeN87ay5eG5z14jfx4PW7B1isNutg2F1f3FQz9ihR1Vp7YcJ+atm4Dj8AoUGT
+	 X3qTISZ6tc7ejIUR5eQaaqV+ZNUohWp+Siy1u1JxGQO2zxFEQq3RfosX7h8ZLulRaAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHbOxPg8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOVvpphM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C57612A707;
-	Mon, 21 Dec 2026 17:35:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E555160AE6CB;
+	Mon, 21 Dec 2026 17:36:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHbOxPg8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203FC1F008B4;
-	Mon, 21 Dec 2026 17:35:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOVvpphM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB56A1F000DA;
+	Mon, 21 Dec 2026 17:36:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874557;
-	bh=Q+cjDzlTpjb1dMYwFN4MxT1sOpypFvK5ffRWBTQ4uqM=;
+	s=k20260515; t=1797874569;
+	bh=+sTKHLJm25Hw2C/t44cGUQfVFB4BYzK8CYIcVXuSMAI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gHbOxPg8bRGBbmb2epV/suIzWYPebBuJn2fex2xZxV6EDVUClWPyEeBbGVCQpuSi1
-	 3bPbZdQ79TRHQcyfClDs3s+nhNCK1zhqy8Of99c/W9OGpJ9WwUL8TFWriyYABfq6BO
-	 hDH8jdbdofpkhM9/r5GLLNktB+e3w2zLz92kxn7faGzuVDszqCEkPKqt1agn8GSER+
-	 r0Om7U2xK1X3Vz4aUDsS7Nd5uxJPW3+JM8LivDXCDcTyxfuuh4OPQDcSzgpEztmuEx
-	 MZxJnnBWaypvPCFB4GP+tciw1goNQ4c6HQxJ8tZLfj6L4PYYXFYX6u4VrT1/mGPKl7
-	 LFRd+v5lNdSyg==
+	b=XOVvpphMZo9H2X2kfElBvo+cVjOY7VC86SweaTgD53e2gZfpspaBlK54wHBFfQNBn
+	 88+Oh4+4ax6ibJAPA+zdAV1U23dOOm+REHlZLCINeZTVXA5CQTWl9sEnRzAPgcsxjl
+	 1Xx6+uBkc283qNvOAsBN3OKx1oINTOl76SZj6bbBAwMH8G/vFRdB8kE6TZjxikfAKA
+	 vTiiEUAjDTCiZuwzVxRQ0ixbWyB+l2K5cSGlDQlaVdXynOMdl6eNHiEmcgtN54T0A4
+	 blJVWWnpmhfLVFFRxieq3MO9hrLmFRGjW0uAvo6ySoyzHFkuXOYKycRoDlbLdjzw44
+	 /gK/0Nmgf5eRw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mike Snitzer <snitzer@kernel.org>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	chuck.lever@oracle.com,
-	jlayton@kernel.org,
-	trond.myklebust@hammerspace.com,
-	anna@kernel.org,
-	corbet@lwn.net,
-	linux-nfs@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] NFS/localio: give the LOCALIO probe a short timeout of its own
-Date: Mon, 21 Dec 2026 12:00:49 -0500
-Message-ID: <20261221171316.1184659-734-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs: ioctl: fix stale NVMe registry entry and note N conflict
+Date: Mon, 21 Dec 2026 12:00:56 -0500
+Message-ID: <20261221171316.1184659-741-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,425 +63,284 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mike Snitzer <snitzer@kernel.org>
+From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-[ Upstream commit 5e810a57a1cf2fc785d89e711ff40f1112f6404c ]
+[ Upstream commit 322695d64f868da8d1091ea93c7c8f47bcc41220 ]
 
-The LOCALIO probe clones the NFS client with rpc_bind_new_program(),
-which NULL-pings the new program before the probe sends UUID_IS_LOCAL.
-Both calls use the mount's timeout.  With timeo=600 and the default
-retrans, a server that does not answer the LOCALIO program holds each
-probe for about 170 s.  The client then logs "nfslocalio: server ... not
-responding, timed out".  On such a server, one mkdir took about 170 s
-of a 202 s run and ended when the probe gave up.
+The NVMe row pointed at drivers/block/nvme.c, which no longer exists,
+and ioctl numbers 0x80-0x83 overlap between ntsync.h and nvme_ioctl.h
+without a conflict! marker.
 
-Give the probe a soft timeout of its own, with no retries and no log
-message.  The new nfs module parameter localio_timeout sets it in
-seconds, 10 by default and at most 600.  Set it on a private clone of
-the NFS client before rpc_bind_new_program(), so that the ping uses it
-as well.  Clear cl_noretranstimeo, which NFSv4 mounts set, because with
-it a sent call does not time out while the connection stays up.  With
-localio_timeout set to 0, the probe uses the NFS client's timeouts, as
-before.  The probe still shares the NFS client's transport and runs
-beside its RPCs.  The NFS client's own timeouts do not change.
-
-Tested through a proxy that drops every call to the LOCALIO program:
-the probe gave up after 10.6 s and logged nothing.  With
-localio_timeout=0 it took 182.9 s and logged the message above.  The
-probe still succeeds against a server that supports LOCALIO: with no
-proxy, a 64 MiB O_DIRECT write through LOCALIO sent no WRITE RPCs.
-
-Signed-off-by: Mike Snitzer <snitzer@kernel.org>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260831143125.151360-7-ivanrwcm25@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5e810a57a1cf` to the checked-out v7.3.6 tree.** An optional
-LOCALIO probe can spend minutes waiting for a server that otherwise
-serves NFS requests. The author measured 182.9 seconds with the existing
-timeout policy and 10.6 seconds with the fix. The original patch needs
-two context adjustments on v7.3.6. I verified that the adjusted patch
-preserves every upstream added and removed line, passes `git apply
---check`, and builds `fs/nfs/localio.o` with LOCALIO enabled. [Context-
-adjusted patch](/tmp/verify-nfs-timeout-5155l9qq/localio-
-timeout-v7.3.6.patch)
+Backport `322695d64f86` to the checked-out **Linux v7.3.6** tree. Its
+ioctl registry points to a removed NVMe file and attributes the entire
+`N:80–8F` block to ntsync. The local headers confirm that NVMe and
+ntsync share exactly four sequence numbers, `0x80–0x83`. The patch
+applies cleanly, and the corrected table passed a focused rendering
+check.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `NFS/localio`. Action verb `give`. The
-  intent is to give capability discovery its own short timeout.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Mike Snitzer
-  <snitzer@kernel.org>` and `Signed-off-by: Anna Schumaker
-  <anna.schumaker@hammerspace.com>`. The commit has no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc`
-  trailer. Snitzer describes his tests in the body.
-- **1.3 Record:** With `timeo=600` and default retransmissions, the
-  author observed a probe lasting about 170 seconds and a timeout
-  notice. One `mkdir` took about 170 seconds of a 202-second run and
-  finished when the probe gave up. A controlled dropped-reply test
-  confirmed the probe delay. The message names no affected release and
-  gives no stack trace establishing where `mkdir` waited. [Original
-  submission](https://lore.kernel.org/linux-
-  nfs/20261102215220.16055-4-snitzer@kernel.org/)
-- **1.4 Record:** This is an explicit latency fix. The measurable defect
-  is that discovery of an optional service inherits the ordinary NFS
-  client's long wait for replies.
+| Step | Record: findings |
+|---|---|
+| 1.1 | **Subsystem:** `docs: ioctl`. **Actions:** `fix` and `note`.
+Correct the NVMe header reference and identify the shared allocation. |
+| 1.2 | The complete trailers are `Signed-off-by: Iván Ezequiel
+Rodriguez <ivanrwcm25@gmail.com>`, `Signed-off-by: Jonathan Corbet
+<corbet@lwn.net>`, and `Message-ID:
+<20260831143125.151360-7-ivanrwcm25@gmail.com>`. There are no reporter,
+tester, reviewer, acknowledgment, `Fixes`, `Link`, or stable-copy
+trailers. |
+| 1.3 | The author describes two symptoms for registry readers.
+Following the NVMe entry leads to a nonexistent file, and looking up
+`N:80–83` gives only one of its two users. The commit body names no
+affected release and reports no runtime failure. |
+| 1.4 | The documentation defect is explicit. The diff contains no
+hidden runtime fix. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** `fs/nfs/localio.c` changes by +54/−3 and
-  `Documentation/filesystems/nfs/localio.rst` by +9/−0. The patch adds
-  `localio_timeout_set()` and changes `nfs_init_localioclient()`. It
-  touches one runtime source file.
-- **2.2 Record:** The documentation hunk defines a per-reply timeout.
-  The parameter hunk registers a writable `uint`, default 10 seconds,
-  accepting 0–600. The initialization hunk uses a private clone for a
-  nonzero value, sets equal initial and maximum timeouts with zero
-  retries, enables soft failure, clears `cl_noretranstimeo` and
-  suppresses the timeout notice. It then binds the LOCALIO program and
-  releases the private clone. Zero takes the original bind path.
-- **2.3 Record:** This fixes RPC timeout policy. Binding sends a NULL
-  ping *before* returning the program client. Configuring the private
-  parent before the bind covers both that ping and the subsequent
-  `UUID_IS_LOCAL`. On this tree the NULL helper already clears
-  `RPC_TASK_NO_RETRANS_TIMEOUT` for its own task. Clearing the client
-  flag also covers the ordinary UUID call on NFSv4. [Program
-  binding](/home/sasha/linux-cve/net/sunrpc/clnt.c:1082) · [NULL
-  preparation](/home/sasha/linux-cve/net/sunrpc/clnt.c:2875) · [Soft
-  timeout handling](/home/sasha/linux-cve/net/sunrpc/clnt.c:2564)
-- **2.4 Record:** The bound client copies the timeout into its own
-  storage and holds a parent reference. The original NFS client and
-  shared transport timeout are never written by the patch. The main
-  regression risk is that a slow but capable server can miss discovery
-  and use ordinary NFS I/O. Zero restores the previous policy. [Timeout
-  copy](/home/sasha/linux-cve/net/sunrpc/clnt.c:414) · [Parent
-  reference](/home/sasha/linux-cve/net/sunrpc/clnt.c:440) · [I/O
-  fallback](/home/sasha/linux-cve/fs/nfs/pagelist.c:766)
+| Step | Record: findings |
+|---|---|
+| 2.1 | One hunk in `Documentation/userspace-api/ioctl/ioctl-
+number.rst`, **3 insertions and 2 deletions**. No functions change. |
+| 2.2 | The `40–7F` row now points to `uapi/linux/nvme_ioctl.h`. The
+former ntsync-only `80–8F` row becomes a shared `80–83` row marked
+`conflict!` and an ntsync `84–8F` row retaining the Wine contact. |
+| 2.3 | This fixes an allocation-table error. The shared fields are the
+type letter and sequence number. The NVMe definitions in this range are
+`NVME_URING_CMD_*` operations dispatched through `io_uring`. The headers
+and dispatch code support the registry correction without implying that
+an ordinary ntsync ioctl can execute an NVMe operation. |
+| 2.4 | The hunk agrees with both headers. Docutils parsed all four
+columns and placed the conflict marker and contact in their intended
+cells. The change has no kernel runtime regression surface. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the direct bind and synchronous UUID
-  call to `56bcd0f07fdb`, “nfs: implement client support for
-  NFS_LOCALIO_PROGRAM.” Ancestry checks place it after v6.11, in
-  v6.12-rc1, and in the checked-out HEAD.
-- **3.2 Record:** There is no `Fixes` target. Inspection of the blame-
-  identified change and the current function confirms that the original
-  bind survived into v7.3.6.
-- **3.3 Record:** Local history includes `1ff4716f420b5`, which moved
-  normal probing to asynchronous work. Upstream, the candidate follows
-  `000a879102135`, which changes work-item lifetime, and
-  `b3497ac6e96ef`, which reprobes when `localio_enabled` is switched on.
-  The latter explains both patch-context conflicts.
-- **3.4 Record:** Snitzer authored the original client probe and
-  subsequent LOCALIO fixes, including `f29fa7b0e4d77` and
-  `ca85441a75b52`. The local `MAINTAINERS` file lists Anna Schumaker and
-  Trond Myklebust for the NFS client. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:19335)
-- **3.5 Record:** The essential SUNRPC behavior, passing
-  `old->cl_timeout` into the bind, is present through `0dc9f430027b8`.
-  The range setter and clone APIs also exist locally. Neither preceding
-  series patch supplies a function or field needed by this change. The
-  standalone build verifies that conclusion.
+| Step | Record: findings |
+|---|---|
+| 3.1 | `b60503ba432b1` added the original NVMe row in v3.3.
+`729dd1bd802ac` renamed the file in v3.10, making the path stale.
+`b46271ec40a05` registered `N:80–8F` for ntsync in v6.10, when NVMe
+already used numbers in that range. The four-way sequence overlap was
+present by v6.14. |
+| 3.2 | There is no `Fixes:` target to follow. Direct inspection of the
+introducing commits and ancestry checks confirmed that the driver
+rename, ntsync registration, and later wait command are in local `HEAD`.
+|
+| 3.3 | Blame also identifies `08536105d93fe`, the ReST conversion, and
+`15afd5def819e`, a column-width change. Neither originated the
+underlying defects. The nearby upstream correction `8fccf18973891`
+concerns the separate `0xEC` row. |
+| 3.4 | Rodriguez previously corrected the ntsync documentation in
+`2fded3140d606`, which is in this tree. The local `MAINTAINERS` file
+lists Corbet as documentation maintainer. |
+| 3.5 | The hunk requires the two UAPI allocations to exist. Both do.
+The other patches in the submission are unnecessary for this change, as
+confirmed by applying this diff alone in the applicability check. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` found patch 3/3 by author and subject after
-  its patch-ID queries returned server errors. `b4 dig -a` found v1.
-  Schumaker asked what zero meant in a comment. Snitzer supplied clearer
-  wording, which Schumaker agreed to fold in and which appears in the
-  commit. The retrieved thread contains no NAK or stable nomination.
-  [Submission](https://lore.kernel.org/linux-
-  nfs/20261102215220.16055-4-snitzer@kernel.org/) · [Maintainer’s
-  reply](https://lore.kernel.org/linux-
-  nfs/66beadbd-5735-4941-821e-059d5cb9850a@app.fastmail.com/)
-- **4.2 Record:** `b4 dig -w` listed Snitzer, Schumaker, Myklebust, and
-  `linux-nfs@vger.kernel.org`. The thread verifies Schumaker’s
-  participation. It establishes recipient status for Myklebust.
-- **4.3 Record:** A search for `UUID_IS_LOCAL`, `mkdir`, and the
-  reported timing returned the author’s series and replies. I found no
-  independent bug report or affected-user count. The author also
-  reported that a 64 MiB `O_DIRECT` write to a supporting server
-  generated no WRITE RPCs. [Author’s test
-  results](https://lore.kernel.org/linux-
-  nfs/20261102215220.16055-4-snitzer@kernel.org/)
-- **4.4 Record:** The cover letter identifies three distinct changes
-  covering client lifetime, reprobe on re-enable, and timeout policy.
-  Only the third is needed for this timeout backport. [Series cover
-  letter](https://lore.kernel.org/linux-
-  nfs/20261102215220.16055-1-snitzer@kernel.org/)
-- **4.5 Record:** The broad stable-archive search yielded no message
-  matching the candidate title, parameter, or distinctive test timing.
-  Exact archive searches returned errors. A separate stable nomination
-  or objection remains unverified.
+| Step | Record: findings |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID to **v1, patch 6/7**, dated
+August 31, 2026. `b4 -a` found only v1. The retrieved thread contains no
+objection or stable nomination specific to patch 6. [Original submission
+](https://lore.kernel.org/r/20260831143125.151360-7-
+ivanrwcm25@gmail.com/) |
+| 4.2 | `b4 -w` confirmed that Corbet, `linux-doc`, and `linux-kernel`
+received the patch. Corbet’s reply confirms he accepted patches 1–6
+upstream. Bartosz Golaszewski’s `Reviewed-by` was on patch 3. No
+independent review or test tag was found for patch 6. [Maintainer
+reply](https://lore.kernel.org/r/87mrti70vy.fsf@trenco.lwn.net/) |
+| 4.3 | The cover letter says the author found the discrepancies by
+comparing documentation with the implementation on v7.3-rc1. The archive
+search found the submission but no separate user incident. The number of
+affected readers is unknown. [Cover letter](https://lore.kernel.org/r/20
+260831143125.151360-1-ivanrwcm25@gmail.com/) |
+| 4.4 | The series also covers futex2, Landlock, GPIO, DMA heaps, and
+VDUSE. Patch 6 is the only one touching this registry. Corbet’s wording
+concern concerned patch 5. [Series
+discussion](https://lore.kernel.org/r/87mrti70vy.fsf@trenco.lwn.net/) |
+| 4.5 | Targeted stable-archive searches for the subject and for the
+underlying overlap returned no results. No stable-specific rationale for
+or against this change was verified. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The two affected functions are `localio_timeout_set()`
-  and `nfs_init_localioclient()`. Semcode was unavailable, so I used
-  scoped `git grep` and read the function bodies.
-- **5.2 Record:** Module-parameter parsing and sysfs writes invoke the
-  setter through its registered callback. The initializer has one direct
-  caller, `nfs_server_uuid_is_local()`, reached from
-  `nfs_local_probe()`. [Parameter dispatch](/home/sasha/linux-
-  cve/kernel/params.c:579) · [Probe caller](/home/sasha/linux-
-  cve/fs/nfs/localio.c:149)
-- **5.3 Record:** The setter calls `param_set_uint_minmax()`, which
-  rejects out-of-range values. The initializer calls
-  `rpc_clone_client()`, `rpc_bind_new_program()`, and
-  `rpc_shutdown_client()`. After a successful bind, the caller issues
-  the synchronous UUID RPC and releases the program client. [Range
-  check](/home/sasha/linux-cve/kernel/params.c:244) · [UUID
-  call](/home/sasha/linux-cve/fs/nfs/localio.c:158)
-- **5.4 Record:** New-client initialization, NFSv4 state recovery,
-  flexfiles data-server connection, and optionally throttled NFSv3 I/O
-  queue probe work. Local filehandle revalidation also calls the probe
-  synchronously on selected errors. This establishes reachability from
-  mount and file activity. The `mkdir` path dispatches to the protocol
-  operation, and I found no direct call from it to the probe. [Client
-  initialization](/home/sasha/linux-cve/fs/nfs/client.c:459) ·
-  [Revalidation](/home/sasha/linux-cve/fs/nfs/localio.c:245) · [`mkdir`
-  dispatch](/home/sasha/linux-cve/fs/nfs/dir.c:2479)
-- **5.5 Record:** The NFSv3 ACL client also uses
-  `rpc_bind_new_program()`. NFS already uses a clone’s
-  `cl_timeout_default` for private timeout storage. The candidate
-  changes only the LOCALIO caller. [ACL client](/home/sasha/linux-
-  cve/fs/nfs/nfs3client.c:33) · [Existing private
-  timeout](/home/sasha/linux-cve/fs/nfs/client.c:659)
+| Step | Record: findings |
+|---|---|
+| 5.1 | No function or command definition is added or modified. |
+| 5.2 | There are no callers of the changed rows. For context, the local
+ntsync character-device and object ioctl handlers use the four ntsync
+definitions, and NVMe dispatches its four definitions through
+`ioucmd->cmd_op`. |
+| 5.3 | Callee analysis is inapplicable to the ReST edit. |
+| 5.4 | The affected path is a reader consulting the userspace API
+documentation. Its ioctl index includes `ioctl-number`. No syscall,
+device access, privilege, or kernel configuration is required to
+encounter the error. |
+| 5.5 | Nearby registry entries, including the shared `L` allocation,
+use the same `conflict!` convention. [Local registry](
+/home/sasha/linux-cve/Documentation/userspace-api/ioctl/ioctl-
+number.rst:174) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138`. The local initializer still binds directly from
-  `clp->cl_rpcclient`. [Affected code](/home/sasha/linux-
-  cve/fs/nfs/localio.c:135)
-- **6.2 Record:** The original `git apply --check` failed at the
-  parameter declaration and documentation insertion. In an isolated
-  copy, the functional hunk applied with a line offset alone. Adjusting
-  the other two hunks’ context preserved the exact upstream
-  addition/deletion sequence. The resulting patch passed `git apply
-  --check`, and the LOCALIO object compiled for x86-64. [Verified
-  patch](/tmp/verify-nfs-timeout-5155l9qq/localio-timeout-v7.3.6.patch)
-- **6.3 Record:** Local code and path-limited history show earlier
-  changes to probe scheduling and revalidation. Neither supplies a
-  private timeout. The reviewed checkout files remained unchanged.
+| Step | Record: findings |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. Lines
+184–185 contain both incorrect rows. `drivers/block/nvme.c` is absent.
+The two UAPI headers are present, and their type-`N` sequence sets
+intersect at exactly `80`, `81`, `82`, and `83` hexadecimal.
+[Registry](/home/sasha/linux-cve/Documentation/userspace-
+api/ioctl/ioctl-number.rst:184) · [NVMe definitions](/home/sasha/linux-
+cve/include/uapi/linux/nvme_ioctl.h:97) · [ntsync
+definitions](/home/sasha/linux-cve/include/uapi/linux/ntsync.h:43) |
+| 6.2 | `git apply --check --verbose` accepted the exact upstream diff
+against this checkout. No context adjustment or prerequisite patch is
+needed. |
+| 6.3 | The local rows still exhibit both defects, and the path-limited
+history search found no equivalent correction. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, with config-specific exposure. This
-  affects NFS client capability discovery. `CONFIG_NFS_LOCALIO` depends
-  on `NFS_FS` and `NFSD` and defaults off. When built, the runtime
-  `localio_enabled` switch defaults on. [Kconfig](/home/sasha/linux-
-  cve/fs/Kconfig:387) · [Runtime default](/home/sasha/linux-
-  cve/fs/nfs/localio.c:57)
-- **7.2 Record:** The latest 20 local `fs/nfs` commits include LOCALIO,
-  flexfiles, and NFS protocol fixes. The subsystem is active, while
-  blame shows this particular bind has persisted since LOCALIO client
-  support was introduced.
+| Step | Record: findings |
+|---|---|
+| 7.1 | **IMPORTANT** as a userspace API reference shared across
+drivers. The registry instructs driver authors to consult it when
+choosing an unused block. [Registry instructions](/home/sasha/linux-
+cve/Documentation/userspace-api/ioctl/ioctl-number.rst:29) |
+| 7.2 | The last 20 path-limited commits show ongoing maintenance,
+including registrations, driver removals, and header-path corrections. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is limited to clients with LOCALIO compiled
-  and enabled whose probe passes the `RPC_AUTH_UNIX` gate. A remote
-  server can trigger the wait because the purpose of probing is to
-  discover whether it is local. [Eligibility checks](/home/sasha/linux-
-  cve/fs/nfs/localio.c:182)
-- **8.2 Record:** The measured trigger is an eligible probe whose
-  LOCALIO RPC receives no reply. An ordinary user’s I/O can initiate a
-  throttled NFSv3 reprobe on an existing mount if the administrator
-  enabled that option. Its default is zero. Server prevalence is
-  unverified. [NFSv3 probe trigger](/home/sasha/linux-
-  cve/fs/nfs/nfs3proc.c:866)
-- **8.3 Record:** **HIGH latency impact for the affected workload.** The
-  evidence establishes a multi-minute probe delay and timeout notice.
-  The `mkdir` observation is evidence of user-visible impact, with its
-  exact blocking dependency unverified. No crash, corruption, or system-
-  wide lockup was reported.
-- **8.4 Record:** **High benefit for affected clients, low regression
-  risk.** The fix shortens the wait for an optional service without
-  shortening data RPC timeouts. Its costs are an extra clone per
-  nonzero-timeout probe, possible fallback for a slow responder, and a
-  new administrator-visible parameter. Ten seconds is a per-reply
-  setting, not an end-to-end deadline for the two-call sequence.
+| Step | Record: findings |
+|---|---|
+| 8.1 | The affected population is developers and other readers looking
+up these allocations in the stable tree. |
+| 8.2 | Reading either inaccurate row exposes the defect every time. How
+often readers consult these rows is unverified. |
+| 8.3 | **LOW severity.** The demonstrated failure is a dead source
+reference and incomplete allocation information. No crash, misdispatch,
+corruption, or security incident was reported or established. |
+| 8.4 | **Modest benefit, very low risk.** Stable readers gain the
+correct declaration location and both owners of the shared range. The
+complete change is five edited lines of documentation, with content and
+table structure checked. |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** The measured delay, confirmed local mechanism,
-  successful supporting-server test, and standalone build favor
-  backporting. The new parameter and earlier fallback weigh against it.
-  Independent runtime reproduction, the precise `mkdir` dependency, and
-  the number of affected installations remain unverified.
-- **9.2 Record:** The requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+**9.1 Record:** Both defects are directly observable in v7.3.6. The
+corrected range is exact, the patch stands alone, and its formatting was
+tested. The consideration against backporting is its low severity.
+Reader incidence and independent testing remain unverified and do not
+drive the decision.
 
-| Criterion | Result | Evidence |
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Timeout inheritance and
-ownership verified in code. Author tested both failure and success.
-Adjusted object built locally. |
-| Fixes a real bug | PASS | Dropped LOCALIO replies produced a measured
-182.9-second wait under the old policy. |
-| Important issue | PASS | A multi-minute delay in optional discovery is
-material to an otherwise usable NFS workload. |
-| Small and contained | PASS | +63/−3 across one source file and its
-documentation, 88 hunk lines including standard context. |
-| No new feature or API | FAIL | `localio_timeout` adds a writable
-administrator interface. Its zero setting also provides a compatibility
-fallback. |
-| Applies to this tree | PASS | Context-adjusted patch passed the apply
-check and compiled independently of the other series patches. |
+| Obviously correct and tested | PASS | Compared against both local
+headers and parsed the patched table with Docutils. |
+| Fixes a real user-facing defect | PASS | Readers encounter a removed
+path and an incomplete allocation entry. |
+| Fixes an important runtime issue | FAIL | The demonstrated impact is
+documentation accuracy. |
+| Small and contained | PASS | One ReST hunk, +3/−2. |
+| No new feature or API | PASS | No header, driver, or command
+definition changes. |
+| Applies to this tree | PASS | The exact diff passed `git apply
+--check`. |
 
-- **9.3 Record:** No device-ID, quirk, device-tree, build, or
-  documentation-only exception applies.
-- **9.4 Record:** The demonstrated wait justifies the bounded probe on
-  v7.3.6. The parameter is a real interface cost, but it also lets
-  administrators restore inherited timeouts on slow systems.
+**9.3 Record:** The requested documentation-fix exception applies. The
+local stable rules exclude trivial edits *without user benefit*.
+Correcting where to find the declarations and which interfaces use the
+range provides a concrete benefit. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
+
+**9.4 Record:** The verified documentation benefit and clean standalone
+application justify backporting this commit to v7.3.6.
 
 ### Verification
 
-- **Phase 1:** Matched the subject to the upstream commit, read its full
-  message and trailers, and checked its ancestry against
-  `origin/master`.
-- **Phase 2:** Inspected the diff and `--numstat`, counted the hunk
-  lines, ran `git diff --check`, and traced timeout copying, retry
-  flags, logging, parent acquisition, and release in SUNRPC.
-- **Phase 3:** Blamed both changed files, inspected the introducing and
-  neighboring commits, checked release and HEAD ancestry, and searched
-  scoped file, function, and author history.
-- **Phase 4:** Ran `b4 dig` and its revision, recipient, and mbox modes.
-  Read the seven-message thread and checked the folded comment against
-  the commit. Direct archive HTML access failed, but the Lore mbox
-  succeeded. Stable-specific search limitations are recorded in 4.5.
-- **Phase 5:** Traced callers with `git grep` and inspected the mount,
-  recovery, I/O, revalidation, parameter, and RPC paths. Checked the ACL
-  sibling and the network-I/O fallback.
-- **Phase 6:** Confirmed the version with the Makefile and `git
-  describe`. Tested the original and adjusted patches, compared upstream
-  and adjusted edits, built `fs/nfs/localio.o` with
-  `CONFIG_NFS_LOCALIO=y`, and verified the parameter symbol in the
-  object.
-- **Phase 7:** Read Kconfig, the NFS Makefile, `MAINTAINERS`, and the
-  last 20 local `fs/nfs` commits.
-- **Phase 8:** Checked the authentication gate, trigger defaults, and
-  `mkdir` dispatch against local source. The timings and successful
-  direct-I/O result are the author’s measurements. I did not run a
-  patched kernel or independently reproduce them.
-- **Phase 9:** Compared the verified scope, user impact, interface
-  addition, and build result with the checked-out stable rules.
+- **Phase 1.** Identified the checkout with `git rev-parse`, `git
+  describe HEAD`, and the Makefile. A path-limited subject lookup found
+  `322695d64f86`. `git show --format=fuller` verified the subject, body,
+  identities, and complete trailers. Initial sandbox commands failed
+  because `/tmp` had exhausted its inodes. The read-only checks
+  succeeded on retry.
+- **Phase 2.** `git show --numstat --patch` verified the file, line
+  counts, and single hunk. `git diff --check` passed. Docutils parsed
+  the patched local `N` rows, and assertions verified the column count,
+  both header names, conflict marker, and Wine contact.
+- **Phase 3.** Range-limited `git blame`, whitespace-insensitive blame,
+  path-limited `git log`, and `git show` distinguished content changes
+  from formatting. `git merge-base --is-ancestor` verified the cited
+  release boundaries and local ancestry. Author-filtered history and
+  `MAINTAINERS` verified the contributor and maintainer roles.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` verified the exact
+  submission, revision, recipients, and replies. The web fetch failed,
+  direct HTTP GETs returned 403, and initial `lei` searches were
+  inconclusive. The `b4` mailbox supplied the thread. Exact public-inbox
+  queries then returned the original posting from the general archive
+  and “No results found” from the stable archive.
+- **Phase 5.** No semcode tool was available. Scoped `git grep`, the
+  headers, the two driver dispatch implementations, the documentation
+  index, and adjacent registry entries verified the command usage,
+  reader path, and marker convention. [ntsync
+  dispatch](/home/sasha/linux-cve/drivers/misc/ntsync.c:1174) · [NVMe
+  dispatch](/home/sasha/linux-cve/drivers/nvme/host/ioctl.c:695)
+- **Phase 6.** `git ls-tree`, direct inspection of `HEAD`, and a
+  computed intersection of the header definitions verified the missing
+  file and exact overlap. The affected files matched `HEAD`. The patch
+  dry-run passed, and the registry remained unmodified.
+- **Phase 7.** Read the registry’s allocation instructions and inspected
+  the last 20 commits under `Documentation/userspace-api/ioctl`.
+- **Phase 8.** Assessed severity and risk from the documentation-only
+  diff, actual command definitions, and retrieved thread. Reader
+  frequency and the number of affected users remain unverified.
+- **Phase 9.** Compared those results with the checked-out stable rules
+  and confirmed upstream ancestry. Testing covered the affected table.
+  No full documentation build or independent `Tested-by` was verified.
 
 **YES**
 
- Documentation/filesystems/nfs/localio.rst |  9 ++++
- fs/nfs/localio.c                          | 57 +++++++++++++++++++++--
- 2 files changed, 63 insertions(+), 3 deletions(-)
+ Documentation/userspace-api/ioctl/ioctl-number.rst | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/filesystems/nfs/localio.rst b/Documentation/filesystems/nfs/localio.rst
-index 79808b37d7457..a02e043fcd452 100644
---- a/Documentation/filesystems/nfs/localio.rst
-+++ b/Documentation/filesystems/nfs/localio.rst
-@@ -313,6 +313,15 @@ Module Parameters
- controls if LOCALIO is enabled, defaults to Y. If client and server are
- local but 'localio_enabled' is set to N then LOCALIO will not be used.
- 
-+/sys/module/nfs/parameters/localio_timeout (uint)
-+sets how many seconds the LOCALIO probe waits for each reply from the
-+server, defaults to 10, at most 600.  A server that does not support
-+LOCALIO may not answer the probe at all.  If no reply comes in time,
-+the probe gives up without a log message.  The client then does not use
-+LOCALIO.  The mount's timeouts do not apply to the probe.  Set to 0, the
-+probe uses the mount's timeouts instead, as an NFS RPC would.  A change
-+applies to the next probe.
-+
- /sys/module/nfs/parameters/localio_O_DIRECT_semantics (bool)
- controls if O_DIRECT extends down to the underlying filesystem, defaults
- to N. Application IO must be logical blocksize aligned, otherwise
-diff --git a/fs/nfs/localio.c b/fs/nfs/localio.c
-index d5859e8c2a2a8..2478d3abcccca 100644
---- a/fs/nfs/localio.c
-+++ b/fs/nfs/localio.c
-@@ -57,6 +57,25 @@ struct nfs_local_fsync_ctx {
- static bool localio_enabled __read_mostly = true;
- module_param(localio_enabled, bool, 0644);
- 
-+/*
-+ * Seconds the LOCALIO probe waits for each reply.  With 0, the probe uses
-+ * the NFS client's timeouts instead.
-+ */
-+static unsigned int localio_timeout __read_mostly = 10;
-+
-+static int localio_timeout_set(const char *val, const struct kernel_param *kp)
-+{
-+	return param_set_uint_minmax(val, kp, 0, 600);
-+}
-+
-+static const struct kernel_param_ops localio_timeout_ops = {
-+	.set = localio_timeout_set,
-+	.get = param_get_uint,
-+};
-+module_param_cb(localio_timeout, &localio_timeout_ops, &localio_timeout, 0644);
-+MODULE_PARM_DESC(localio_timeout,
-+		 "LOCALIO probe timeout in seconds (default 10), 0 to use the mount's default");
-+
- static void nfs_local_do_read(struct nfs_local_kiocb *iocb,
- 			      const struct rpc_call_ops *call_ops);
- static void nfs_local_do_write(struct nfs_local_kiocb *iocb,
-@@ -131,13 +150,45 @@ const struct rpc_program nfslocalio_program = {
- 
- /*
-  * nfs_init_localioclient - Initialise an NFS localio client connection
-+ *
-+ * A server that does not support LOCALIO may not answer its RPCs at all.
-+ * The probe shares the NFS client's transport and runs beside its RPCs.
-+ * With localio_timeout set, it gets a quiet, soft timeout of that many
-+ * seconds of its own, whatever timeouts the mount uses.  With 0, it uses
-+ * the NFS client's timeouts, as an NFS RPC would.
-  */
- static struct rpc_clnt *nfs_init_localioclient(struct nfs_client *clp)
- {
--	struct rpc_clnt *rpcclient_localio;
-+	unsigned int timeout_secs = READ_ONCE(localio_timeout);
-+	struct rpc_clnt *parent = clp->cl_rpcclient;
-+	struct rpc_clnt *probe = NULL, *rpcclient_localio;
-+
-+	/*
-+	 * rpc_bind_new_program() pings the new program with the timeout of
-+	 * the client it clones, so set the probe's timeout on a private
-+	 * clone first.  The clone's cl_timeout points at the transport's
-+	 * timeout: give it its own copy rather than write through it.
-+	 */
-+	if (timeout_secs) {
-+		probe = rpc_clone_client(parent);
-+		if (IS_ERR(probe))
-+			return probe;
-+		probe->cl_timeout_default = (struct rpc_timeout) {
-+			.to_initval	= timeout_secs * HZ,
-+			.to_maxval	= timeout_secs * HZ,
-+			.to_retries	= 0,
-+		};
-+		probe->cl_timeout = &probe->cl_timeout_default;
-+		probe->cl_softrtry = 1;
-+		probe->cl_noretranstimeo = 0;
-+		probe->cl_chatty = 0;
-+		parent = probe;
-+	}
- 
--	rpcclient_localio = rpc_bind_new_program(clp->cl_rpcclient,
--						 &nfslocalio_program, 1);
-+	rpcclient_localio = rpc_bind_new_program(parent, &nfslocalio_program, 1);
-+	/* The new client holds a reference to its parent, the probe clone */
-+	if (probe)
-+		rpc_shutdown_client(probe);
- 
- 	dprintk_rcu("%s: server (%s) %s NFS LOCALIO.\n",
- 		__func__, rpc_peeraddr2str(clp->cl_rpcclient, RPC_DISPLAY_ADDR),
+diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+index 2fc53093752d1..bb7004e6043d1 100644
+--- a/Documentation/userspace-api/ioctl/ioctl-number.rst
++++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+@@ -181,8 +181,9 @@ Code  Seq#    Include File                                             Comments
+ 'M'   01-03  drivers/scsi/megaraid/megaraid_sas.h
+ 'M'   00-0F  drivers/video/fsl-diu-fb.h                                conflict!
+ 'N'   00-1F  drivers/usb/scanner.h
+-'N'   40-7F  drivers/block/nvme.c
+-'N'   80-8F  uapi/linux/ntsync.h                                       NT synchronization primitives
++'N'   40-7F  uapi/linux/nvme_ioctl.h
++'N'   80-83  uapi/linux/ntsync.h and uapi/linux/nvme_ioctl.h           conflict!
++'N'   84-8F  uapi/linux/ntsync.h                                       NT synchronization primitives
+                                                                        <mailto:wine-devel@winehq.org>
+ 'O'   00-06  mtd/ubi-user.h                                            UBI
+ 'P'   all    linux/soundcard.h                                         conflict!
 -- 
 2.53.0
 
