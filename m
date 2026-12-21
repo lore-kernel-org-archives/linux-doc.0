@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874849;
-	b=r5Rse8ccnN+xfflsWAtIUSMafFxeTzihjJrDD/hKrXXHu2SSdp/SI3wp1UwTl1StI3SI
-	 zyqqe4MR+PpykOQ2ETU7Z/LmPLOA8gJGcm8ygTms2DXCvcfQyp7DKx0XkI0DRHw5dLXbX
-	 hP5vK3MRSN8kHrtUlhFUlSfDHUijQb58ja/mDqQNtsNtccmv9z4avVlWRdscakwqRQebk
-	 kHduRVTTYL99BkQI7RUrw3yfFXaaspppVxcPoy4Ps99grR4pDE+DRcr45naNk4N1HB7yp
-	 00K0y01MLpbezAfV8Vo2j5H77+ttfsb6581ejl5ppU8zUVP1MnHzpUEAeSGe6S77O+Q==
+	t=1797874893;
+	b=B9tFw0zrs9IzQgqvYLrTuCSbLJUgK2LuWY6xWtC05OMT/hpKVnOp1prOJK/9dYzPzlcU
+	 JX5d4VQ5hypvfSTOH0+qZ7dMmBcPw5jVeaQjcMd/4C/AvdJwoU3GfKRobHMueHsehWnRx
+	 aJkGpxGdA0yZbKVajNd+k0WHsGjVLl/tN0dvdA012/qknEAM73fGJmA5SdwmKBy98/adW
+	 vZJDSnNEs26iZbtd/ucDBEZJLZ97Ht2PsWc40s8POACMQqtC6klDHbdT+it1rJaWcxO+1
+	 FdDeDQVV0op6I8Z6kfa5ywcUJxhrj2a1rhobqVQ/OMyKwU8OV3MbSZOY4EI/k+QlBxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874893;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=VEjpl4GrNUypgJxUtnvp2azZD5fsg6nSOI4rDUKg0EA=;
-	b=jufdlRD4FxGa8N3RuQ8ttS3broLIrRoe6rZ+4XIQxKByLDHytjRjQQvvZP6Z69Zum3tO
-	 cc4Yj2nfI+qQy5v9faqspkPgO4qvPoVoJqiNjjKtWTbZeYk83bMSknTggTuN52GqyPSfb
-	 pcCXYUsF/NMy+RzBrUylDLJ64CBx9K8WpyoMpJe3xG7g5ug4Ee15AeVEBBOwL2b2pU5Z6
-	 1WTkgSSjoZ9X1TEt7tAaS0GjHI8zSrozCAcZ2w7y3NI4hap6ZSJVcjyBYApwcmP2PbJP/
-	 nB6vPVwP4bx6uJ2XfnlkNOWbmfGwJSTYv5fqkVDaI0jOfXRGm+lRrrWcJ8SG18xgjNw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=m7y6+wSxn5TF2RenSDj7sk4pEsu6PU0EHq/Ytlg3n3g=;
+	b=bhc/jzdEGnZ+1TMbFDgy9N6PWSlnD+j6gZUitWtClUML69scMXg3D0uoQK2q9K1lJk9w
+	 544nymrgxHN+y/ZED31CwcVhzRkusVbR/sRYjPe9hHA4nCQmQM9nqsJZMuB9HpnAonej8
+	 8qGiwIkLNBB8BbGGXZpvwl9T9MRjxoXNjjj0nKjiUN19GHa2sm21xK25MDABAmJAG8fXu
+	 TfpsfPnJMFIf0g7Gw4bOKfwt7JJO+qMHydh6dYIriYXO2VDgvAOdZ0lE6NTTOVP4bEE31
+	 sdW1/1pwUsTSzooSguuJUInOLMohG9/y0Fhvke1hv0g/yKvJVaw4VjR15jSEQ0MWB+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gE7Fwntn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFhDJ28Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F86C615466F;
-	Mon, 21 Dec 2026 17:40:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBDB60C07BB;
+	Mon, 21 Dec 2026 17:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gE7Fwntn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A4C41F000E7;
-	Mon, 21 Dec 2026 17:40:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFhDJ28Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3CAE1F008B4;
+	Mon, 21 Dec 2026 17:41:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874849;
-	bh=VEjpl4GrNUypgJxUtnvp2azZD5fsg6nSOI4rDUKg0EA=;
+	s=k20260515; t=1797874893;
+	bh=m7y6+wSxn5TF2RenSDj7sk4pEsu6PU0EHq/Ytlg3n3g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gE7Fwntna7QY51V57AG43xAgeGWvY95QCb/mYqDRyodLPXGEGJGD23rDr9k6OLLXc
-	 ckqxKs81hgX7wY77+LxZqs0LdbNeQrYYxYl+fh8lJ7N/DMWuSj/RK5fVrKKUY2tqsK
-	 AZ0kYKmxmJMAlWjPgAYKftdDf5P2dj2tYprYKTSaZwamrwUzSC5yPcKlXt2s2DaQg9
-	 H5yV042EMNLsXvvunD4NbZCi43Xs4R1SoPXxJmCjItCW9KSqFf/I1XHrWewBp3Flv1
-	 DaNTwicSsDkavcB09wrNgM1ko0ZTLQLUMkVHDTLmRta7UU4IeDShls+Mw2W03f5rGg
-	 a74TFjnHANyQA==
+	b=nFhDJ28QTxhlnQWJwpDCLmpj+hFhDkN5piRmNnLAT6oGM0/EH4ZI26S2hQZkgm6ur
+	 9oHSuX79W/Mv2qraGXNl13mrlEIZa1F+snjiDiEUxJrxy2m8x9eAPuWOYSZ6amuZUv
+	 3XQ1YQrApFV9twpbDw6IX6fj9bt9dnapcTdIq0X2nTjUFEQKAkCMwDVvT1o7r7oKul
+	 GvfW9JMaVYZ16AuCrjYJXsaiJsNnYB4qMWLZ0kmtTCGNtG0W54+eIGDQxnLc+FCtXl
+	 bf0GsoXdBpeBeVMj6anGqumCI0BrIeFOBxqbQH9uJG4+jmjL7yO5jhSplbIKbdRTNb
+	 V2FOv6TcPCL2g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Guopeng Zhang <zhangguopeng@kylinos.cn>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Waiman Long <longman@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lizefan.x@bytedance.com,
+	hannes@cmpxchg.org,
+	corbet@lwn.net,
+	cgroups@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] docs: dma-buf-heaps: fix CMA heap name typo
-Date: Mon, 21 Dec 2026 12:03:31 -0500
-Message-ID: <20261221171316.1184659-896-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] docs: cgroup-v2: Describe boot-isolated CPUs in cpuset.cpus.isolated
+Date: Mon, 21 Dec 2026 12:03:57 -0500
+Message-ID: <20261221171316.1184659-922-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,277 +69,317 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+From: Guopeng Zhang <zhangguopeng@kylinos.cn>
 
-[ Upstream commit a3d89b0eaae5ec25981776e3e4a90efc059b3c48 ]
+[ Upstream commit 7abedcd2ab797d9e4ae739402250c2d8a88a95e7 ]
 
-Line 39 used default-cma-region with hyphens; the registered heap name
-is default_cma_region, already named correctly at line 26.
+cpuset.cpus.isolated is documented as empty when no isolated partition
+exists. This is not true when CPUs are isolated at boot with
+isolcpus=domain. cpuset_init() adds those CPUs to the isolated mask,
+and isolcpus=<cpu-list> uses domain isolation by default. They remain
+listed after a partition using them is released.
 
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260831143125.151360-5-ivanrwcm25@gmail.com>
+Document the boot-isolated CPUs as well.
+
+Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Signed-off-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+Reviewed-by: Waiman Long <longman@redhat.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `a3d89b0eaae5` to the checked-out **Linux v7.3.6** tree. Line
-39 of the userspace guide gives the wrong name for a real device. The
-local driver registers `default_cma_region`, which yields
-`/dev/dma_heap/default_cma_region`. The one-line correction applies
-cleanly, and both references in the corrected document match the driver.
-[Local guide](/home/sasha/linux-cve/Documentation/userspace-api/dma-buf-
-heaps.rst:39) · [Driver constant](/home/sasha/linux-cve/drivers/dma-
-buf/heaps/cma_heap.c:30)
+Backport `7abedcd2ab797` to the checked-out **v7.3.6** tree. Its guide
+says `cpuset.cpus.isolated` will be empty when no isolated partition
+exists. On this kernel, a CPU isolated at boot with `isolcpus=domain,15`
+can appear in that file before any partition is created and remain there
+after a partition releases it. Both behaviors are implemented in this
+checkout. The patch corrects one paragraph and applies unchanged. [Local
+guide](/home/sasha/linux-cve/Documentation/admin-
+guide/cgroup-v2.rst:2656) · [Boot initialization](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:4055) · [Release guard](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:1299)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 1.1 Subject | Subsystem `docs: dma-buf-heaps`. Action `fix`. The
-author intends to correct the spelling of the default CMA heap name. |
-| 1.2 Tags | `Signed-off-by: Iván Ezequiel Rodriguez
-<ivanrwcm25@gmail.com>`; `Signed-off-by: Jonathan Corbet
-<corbet@lwn.net>`; `Message-ID:
-<20260831143125.151360-5-ivanrwcm25@gmail.com>`. The commit has no other
-trailers. |
-| 1.3 Body | The author identifies the contradiction precisely. Line 39
-uses hyphens, while line 26 gives the registered name with underscores.
-The body identifies no affected version, observed application failure,
-or crash. |
-| 1.4 Hidden fix | The subject accurately describes the edit. Its
-practical significance is that the misspelled text is a literal
-userspace identifier. |
+| 1.1 Subject | `docs: cgroup-v2`. The verb is **Describe**. The intent
+is to explain why the root cpuset file can list boot-isolated CPUs. |
+| 1.2 Tags | `Suggested-by: Ridong Chen <ridong.chen@linux.dev>` ·
+`Reviewed-by: Ridong Chen <ridong.chen@linux.dev>` · `Signed-off-by:
+Guopeng Zhang <zhangguopeng@kylinos.cn>` · `Reviewed-by: Waiman Long
+<longman@redhat.com>` · `Signed-off-by: Tejun Heo <tj@kernel.org>`. No
+`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or stable Cc
+trailer appears. |
+| 1.3 Body | The author identifies `cpuset_init()` as the source of the
+boot-time entries, explains that `isolcpus=<cpu-list>` defaults to
+domain isolation, and describes the observable result after partition
+release. The message gives no affected version, crash trace, or user
+count. |
+| 1.4 Hidden fix | This is an explicit documentation correction. It
+fixes a verifiably false prediction about what a user will read. |
 
 ### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 2.1 Inventory | One file, `Documentation/userspace-api/dma-buf-
-heaps.rst`, with one line removed and one added. No function changes. |
-| 2.2 Hunk | The paragraph about reusable device-tree pools compares
-their buffer semantics with `default-cma-region`. The patch changes that
-reference to `default_cma_region`. It preserves the explanation of how
-each pool gets its own name. |
-| 2.3 Mechanism | Incorrect documentation of a device name. The default
-heap’s registration and allocation behavior are unaffected. |
-| 2.4 Quality | The replacement matches the driver constant exactly. The
-corrected RST parses successfully, with the correct name appearing twice
-as an inline literal. |
+| 2.1 Inventory | `Documentation/admin-guide/cgroup-v2.rst`, **+3/−2**,
+one hunk under *Cpuset Interface Files*. No function changes. |
+| 2.2 Before and after | The old paragraph promises an empty file in the
+absence of isolated partitions. The replacement includes CPUs isolated
+by the boot-time `domain` flag and explains their persistence after
+release. |
+| 2.3 Mechanism | The guide accounts for only one of the two sources of
+CPUs in the mask. The kernel read handler prints the mask directly. |
+| 2.4 Quality | The change is confined to the inaccurate sentences. The
+`domain` qualification matters because `isolcpus` also accepts `nohz`
+and `managed_irq`, which individually select different flags. Both the
+original and revised RST entries parsed successfully. [Boot-option
+parser](/home/sasha/linux-cve/kernel/sched/isolation.c:328) |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 3.1 Blame | `4f5f8baf73411` introduced the paragraph and its
-hyphenated spelling. The commit is absent from `v6.18`, present in
-`v6.19-rc1`, and an ancestor of local `HEAD`. The document at
-`v6.19-rc1` contains the typo. |
-| 3.2 Introducing change | There is no `Fixes:` trailer. Inspection of
-the blamed commit confirms that it added per-region CMA heaps and the
-corresponding documentation. The earlier `854acbe75ff40` established the
-fixed default heap name. |
-| 3.3 File history | The later `15818b2cd42df` documented
-`system_cc_shared`. The erroneous CMA reference survived that edit. The
-candidate stands alone within its submission series. |
-| 3.4 Author | Rodriguez also contributed userspace documentation
-corrections for futex2 and ntsync. `MAINTAINERS` lists Jonathan Corbet
-for documentation and Sumit Semwal for DMA-BUF heaps. |
-| 3.5 Prerequisites | The paragraph and the fixed driver name both exist
-locally. The candidate uses no function or structure introduced by
-another patch in its series. |
+| 3.1 Blame and introduction | `877c737db935` introduced the public file
+and the original wording in the v6.8 development cycle. The wording
+became stale in the v6.12 cycle when `c188f33c864e` added boot-isolated
+CPUs to the reported mask. `0f4dfdc17b3c` later converted that
+initialization to `HK_TYPE_DOMAIN_BOOT`. |
+| 3.2 `Fixes` target | The candidate has no `Fixes` trailer. Blame and
+the historical diffs independently identify when the documentation
+diverged from the implementation. |
+| 3.3 Related changes | `6c37d7e074a4` fixed partition release clearing
+a boot-isolated CPU. It entered mainline between v7.3-rc1 and v7.3-rc2.
+This is the prerequisite for the proposed paragraph’s last sentence. |
+| 3.4 Author | Guopeng Zhang also authored `6c37d7e074a4`, its
+regression test `87d347a8c854`, and other cpuset fixes. `MAINTAINERS`
+lists Waiman Long as cpuset maintainer and Ridong Chen as reviewer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:6674) |
+| 3.5 Dependencies | Ancestry checks place the interface, boot
+accounting, mask conversion, and release fix in local `HEAD`. The
+documentation patch therefore stands alone here. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list research
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
-patch **4/7**. Its revision search found v1 only. In the 12-message
-thread, Corbet accepted the documentation patches and raised a wording
-concern about patch 5. There was no objection or stable nomination for
-patch 4 in that thread. [Original patch](https://lore.kernel.org/all/202
-60831143125.151360-5-ivanrwcm25@gmail.com/) · [Corbet’s
-reply](https://lore.kernel.org/all/87mrti70vy.fsf@trenco.lwn.net/) |
-| 4.2 Recipients | `b4 dig -w` identified Corbet, Semwal, `linux-doc`,
-and `linux-kernel` among the recipients. Corbet signed off. The thread
-contains no patch-specific review from Semwal. |
-| 4.3 Bug report | The cover letter says the author found the
-discrepancy by comparing documentation with the implementation on
-`v7.3-rc1`. No affected-user count or application incident was reported.
-[Cover letter](https://lore.kernel.org/all/20260831143125.151360-1-
-ivanrwcm25@gmail.com/) |
-| 4.4 Series context | The other six patches concern futex2, Landlock,
-GPIO, VDUSE, or the ioctl registry. None supplies a prerequisite for
-this edit. |
-| 4.5 Stable discussion | **Unverified outside the original thread.**
-Direct stable-archive queries returned HTTP 403, and list-filtered
-queries through b4 returned HTTP 404. |
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+**v3 1/2**. It found v1, v2, and v3. Ridong suggested clearer wording in
+v1. The author retained the `domain` qualification in v2, and patch 1
+was unchanged in v3. An automated review questioned persistence on
+release. The author identified the older code behind that objection and
+pointed to `6c37d7e074a4`. I found no outstanding NAK or stable
+nomination in those threads. [v3 patch](https://lore.kernel.org/all/2026
+0922092034.68840-2-guopeng.zhang@linux.dev/) · [Author’s response](https
+://lore.kernel.org/all/ac00f803-bc13-40f7-8493-1d7b24010c75@linux.dev/)
+|
+| 4.2 Review | `b4 dig -w` confirmed that the cpuset and cgroup
+maintainers and the `cgroups`, `linux-doc`, and `linux-kernel` lists
+received the patch. Ridong reviewed the wording, Waiman reviewed the
+series, and Tejun signed the commit. [Ridong’s review](https://lore.kern
+el.org/all/ae7daed1-8fc6-408f-8201-756efc8c5c7d@linux.dev/) · [Waiman’s
+review](https://lore.kernel.org/all/9fadb6a1-df92-4c8f-96f3-
+f5fdf43e68d4@redhat.com/) |
+| 4.3 Bug report | No separate reporter or linked incident appears in
+the documentation commit. The earlier runtime submission gives a
+concrete CPU 15 example and describes the old release behavior. The
+number of affected users is unknown. [Runtime fix discussion](https://lo
+re.kernel.org/all/20260824020140.21130-3-guopeng.zhang@linux.dev/) |
+| 4.4 Series | Patch 2 documents `cpuset.cpus.effective` for partition
+roots. It changes a different entry and supplies no prerequisite for
+patch 1. [Series cover letter](https://lore.kernel.org/all/2026092209203
+4.68840-1-guopeng.zhang@linux.dev/) |
+| 4.5 Stable history | The stable archive search found discussion of the
+underlying runtime fix. I found no stable-specific request or objection
+for this documentation change in the returned results. [Runtime fix on
+the stable list](https://lore.kernel.org/stable/20260917151351.560072032
+@linuxfoundation.org/) |
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
 | 5.1 Functions | The patch modifies no functions. The relevant
-implementation is the local CMA heap registration path. |
-| 5.2 Callers | `module_init(add_cma_heaps)` registers the
-initialization function. When a default CMA area exists,
-`add_cma_heaps()` calls `__add_cma_heap(default_cma, DEFAULT_CMA_NAME)`.
-[CMA initialization](/home/sasha/linux-cve/drivers/dma-
-buf/heaps/cma_heap.c:397) |
-| 5.3 Callees | `__add_cma_heap()` passes the name to `dma_heap_add()`.
-That function uses it in `device_create()`, and `dma_heap_devnode()`
-formats the node as `dma_heap/%s`. [Heap
-registration](/home/sasha/linux-cve/drivers/dma-
-buf/heaps/cma_heap.c:372) · [Device creation](/home/sasha/linux-
-cve/drivers/dma-buf/dma-heap.c:277) · [Node naming](/home/sasha/linux-
-cve/drivers/dma-buf/dma-heap.c:318) |
-| 5.4 Userspace relevance | The in-tree selftest constructs
-`/dev/dma_heap/<name>` and passes it to `open()`. This verifies why the
-exact spelling matters. An application failure attributable to this typo
-remains unverified. [Selftest](/home/sasha/linux-
-cve/tools/testing/selftests/dmabuf-heaps/dmabuf-heap.c:90) |
-| 5.5 Similar patterns | A search of userspace documentation, DMA-BUF
-sources, and DMA-BUF heap selftests found one hyphenated occurrence, at
-line 39. The driver and line 26 both use underscores. |
+implementation is `housekeeping_isolcpus_setup()`, `cpuset_init()`,
+`isolated_cpu_update()`, and `cpuset_common_seq_show()`. |
+| 5.2 Callers | Boot initialization calls `cpuset_init()`. A write of
+`member` reaches `update_prstate()` through `cpuset_partition_write()`.
+Removing a valid partition also reaches `update_prstate(...,
+PRS_MEMBER)` through `cpuset_css_killed()`. [Boot
+call](/home/sasha/linux-cve/init/main.c:1179) · [Partition
+write](/home/sasha/linux-cve/kernel/cgroup/cpuset.c:3679) ·
+[Removal](/home/sasha/linux-cve/kernel/cgroup/cpuset.c:3868) |
+| 5.3 Callees and mask operations | `cpuset_init()` seeds
+`isolated_cpus` with possible CPUs outside the boot-domain housekeeping
+mask. On release, `isolated_cpus_update()` calls `isolated_cpu_update()`
+for each affected CPU. The latter returns before clearing a CPU outside
+that housekeeping mask. [Initialization](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:4055) · [Per-CPU update](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:1287) |
+| 5.4 User reachability | The root-only `cpus.isolated` entry selects
+`FILE_ISOLATED_CPULIST`. Its read handler prints `isolated_cpus` without
+filtering by current partitions. Reading the root file is sufficient to
+observe the discrepancy. [File registration](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:3775) · [Read handler](/home/sasha/linux-
+cve/kernel/cgroup/cpuset.c:3637) |
+| 5.5 Corroboration | The boot-parameter guide identifies `domain` as
+the default. The in-tree `test_boot_isolated()` puts a boot-isolated CPU
+in an isolated partition, switches it back to `member`, and checks the
+reported mask against the boot baseline. [Parameter
+guide](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
+parameters.txt:2785) · [Regression test](/home/sasha/linux-
+cve/tools/testing/selftests/cgroup/test_cpuset_prs.sh:1224) |
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 6.1 Local defect | `HEAD` is `1a0388846138e`, tagged exactly `v7.3.6`.
-Its Makefile agrees. The typo is present at line 39. |
-| 6.2 Backport difficulty | **Clean apply.** The local document blob is
-`f56b743cdb365`, the candidate’s exact preimage. `git apply --check
---verbose` passed without adjustment. |
-| 6.3 Equivalent fix | The checked-out document still has the
-contradictory spellings. The path-limited history and subject search
-found no local correction. |
+| 6.1 Local defect | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The old empty-file promise is present at line 2660
+alongside both runtime behaviors described by the patch. [Local
+paragraph](/home/sasha/linux-cve/Documentation/admin-
+guide/cgroup-v2.rst:2660) |
+| 6.2 Application | The exact upstream diff passed `git apply --check
+--whitespace=error`. No context adjustment or companion patch is
+required. |
+| 6.3 Equivalent fix | Local file history and the current text confirm
+that the guide still needs the correction. The related runtime fixes
+already supply the documented behavior. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** subsystem, DMA-BUF heaps. The affected
-material is its userspace guide. |
-| 7.2 Activity | The latest 20 path-limited DMA-BUF history entries
-include fixes to heap file-descriptor publication, scatter-gather
-handling, and DMA fences. Blame establishes the age of this typo
-independently of that activity. |
+| 7.1 Criticality | **IMPORTANT**, cgroup v2 cpuset administration. The
+affected interface is specific to users inspecting CPU isolation. |
+| 7.2 Activity | The last 20 local `kernel/cgroup` commits include
+several changes to partition invalidation and isolated-CPU accounting,
+including `439b2fa8a24b` and `7784be974273`. The read and release paths
+above were checked against local `HEAD`. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 8.1 Population | Readers identifying the default CMA heap are affected
-by the misleading reference. The device itself requires
-`CONFIG_DMABUF_HEAPS_CMA` and a default CMA area.
-[Kconfig](/home/sasha/linux-cve/drivers/dma-buf/heaps/Kconfig) |
-| 8.2 Trigger | A reader can copy the hyphenated spelling when
-identifying the device. Reading the guide requires no kernel privilege
-or timing condition. The frequency of this mistake is unknown. |
-| 8.3 Severity | **LOW.** The verified defect is an incorrect device
-identifier in the guide. No crash, corruption, security impact, or
-actual failed lookup was reported. |
-| 8.4 Balance | Modest, concrete benefit for readers using the device
-name. Regression risk is very low: the entire edit replaces two hyphens
-inside one RST literal. |
+| 8.1 Population | Readers of the cgroup v2 root cpuset interface on SMP
+systems with `CONFIG_CPUSETS` and boot-time domain isolation.
+[Configuration](/home/sasha/linux-cve/init/Kconfig:1314) |
+| 8.2 Trigger | Boot with a valid domain-isolated CPU, including through
+the default `isolcpus=<cpu-list>` form, and inspect the root file before
+creating a partition or after releasing it. The result is deterministic.
+An unprivileged reader with access to the mounted file can observe it.
+[File permissions](/home/sasha/linux-cve/kernel/cgroup/cgroup.c:1597) |
+| 8.3 Severity | **LOW.** The guide gives an administrator the wrong
+expectation about a visible CPU list. The candidate changes no runtime
+behavior. |
+| 8.4 Trade-off | The benefit is an accurate interpretation of a
+nonempty mask after teardown. Regression risk is very low: the complete
+diff is five changed lines of prose, and the replacement agrees with the
+local implementation. |
 
-### Phase 9 — Decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting rests on the local driver, the
-contradictory local documentation, the exact preimage match, and the
-successful content test. The limiting factor is low severity. User
-incident frequency and separate stable-list discussion remain
-unverified. Neither is needed to establish the documentation error.
+**9.1 Record:** The evidence for backporting is the direct contradiction
+in the local guide, the presence of both runtime prerequisites,
+subsystem review, regression-test coverage, and clean application. The
+limiting factor is severity. I did not boot this checkout to rerun the
+cpuset selftest, and the number of users who encountered the misleading
+wording is unverified.
 
-**9.2 Record:**
+**9.2 Record:** The six requested stable criteria evaluate as follows.
+The local rules exclude trivial edits without user benefit. This change
+corrects the meaning of a user-visible value. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — parsed the corrected RST
-and checked both literals against the local driver constant. |
-| 2. Fixes a real user-facing bug | **PASS** — the guide gives an
-incorrect spelling for the registered device name. |
-| 3. Important runtime issue | **FAIL** — low-severity documentation
-defect. |
-| 4. Small and contained | **PASS** — one replacement line in one
-document. |
-| 5. No new features or APIs | **PASS** — only RST text changes. |
-| 6. Applies to this tree | **PASS** — exact preimage and successful
-apply check. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both claims match the local
+source. The revised RST parsed successfully, and the tree contains a
+regression test for release persistence. |
+| Fixes a real user-facing bug | PASS | The old guide predicts an empty
+file in a configuration where the read handler returns boot-isolated
+CPUs. |
+| Important runtime issue | FAIL | Low-severity documentation defect. No
+crash, corruption, deadlock, or security failure is claimed. |
+| Small and contained | PASS | One paragraph, +3/−2. |
+| No new feature or API | PASS | The file, its permissions, and its
+behavior already exist. |
+| Applies to this tree | PASS | Exact patch passed the local apply
+check. |
 
-**9.3 Record:** The documentation-fix exception applies. The local
-stable rules exclude spelling cleanups *without user benefit*. Here the
-two characters distinguish the actual device name from the one printed
-in the guide. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:14)
+**9.3 Record:** The requested documentation-fix exception applies. The
+incorrect statement concerns observable behavior.
 
-**9.4 Record:** The correction merits inclusion in v7.3.6 on its own,
-without the other series patches.
+**9.4 Record:** Backport the paragraph unchanged to this checkout.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Verified repository root, Makefile version, `HEAD`, and exact tag.
-The matching project directory had no `memory/` index. Initial sandbox
-reads failed because `/tmp` was full, then read-only checks succeeded
-outside it. Path-limited subject searches on `master` and `HEAD`
-returned no match. The `docs-next` search located the commit, and `git
-show` verified its author, message, and trailers. |
-| 2 | `git show --numstat`, the one-hunk diff, and `git show --check`
-confirmed the scope and clean formatting. |
-| 3 | Used line-limited blame, `git show` on the introducing and naming
-commits, release ancestry checks, tagged-file searches, path-limited
-file and author logs, and `MAINTAINERS` to verify provenance, release
-boundary, related changes, and roles. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. The initial temporary-cache
-attempt failed for lack of space, then the normal cache worked. Browser
-fetches failed, but a direct fetch of lore’s thread mbox succeeded and
-all 12 messages were inspected. The stable archive returned 403. After
-correcting a b4 initialization error, list-filtered searches returned
-404 and the unrestricted subject search returned the original thread. |
-| 5 | Semcode was unavailable. Inspected local Kconfig, both
-registration functions, the device-node callback, the selftest’s
-`open()` path, and scoped spelling-search results. |
-| 6 | Compared the `HEAD` blob with the patch preimage, ran the apply
-check, searched local file history, and confirmed the inspected working-
-tree files matched `HEAD`. |
-| 7 | Checked the DMA-BUF heaps and documentation maintainer entries and
-the latest 20 path-limited subsystem history entries. |
-| 8 | Parsed the original and corrected RST with Docutils. The original
-produced one literal of each spelling. The correction produced two
-matching driver-name literals and zero hyphenated literals. No runtime
-incident or user count was verified. |
-| 9 | Read the checkout’s stable rules and verified that the candidate
-is an ancestor of the upstream `v7.4-rc4` tag. The verdict concerns only
-the checked-out v7.3.6 tree. |
+- **Phase 1:** Matched the subject in path-limited history and read the
+  original commit with `git show`. Its author, message, and five
+  trailers match the supplied candidate.
+- **Phase 2:** Inspected the complete patch and `--numstat`. Docutils
+  parsed both revisions as the same `cpuset.cpus.isolated` definition-
+  list entry with the intended change in text.
+- **Phase 3:** Blamed the guide, initializer, and release guard.
+  Inspected the introducing commits, recent file history, author
+  history, and `MAINTAINERS`. `git merge-base --is-ancestor` verified
+  the release boundaries and all four relevant implementation/interface
+  commits against `HEAD`.
+- **Phase 4:** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the three
+  revision threads and searched the stable archive by subject and
+  interface name. Direct web and Atom fetches failed, but the mailing-
+  list messages were retrieved through `b4`, lore mboxes, and `lei`. A
+  temporary-space error saving the separate regression-test thread was
+  recovered by reading it as a stream.
+- **Phase 5:** Used scoped Git and source searches to trace boot
+  parsing, partition writes and removal, mask updates, root-file
+  registration, and reads. Cross-checked the parameter guide and the
+  selftest’s expected boot mask.
+- **Phase 6:** Verified the tag, Makefile version, unchanged local
+  source files, and stale paragraph. The exact upstream patch passed the
+  apply and whitespace checks. Temporary sandbox-space failures on
+  source and history reads were retried successfully.
+- **Phase 7:** Read the cgroup and cpuset maintainer entries and the
+  latest 20 local `kernel/cgroup` commits.
+- **Phase 8:** Checked Kconfig, cgroup file-mode generation, and the
+  isolation parser. Severity and risk are assessments based on the
+  observed interface discrepancy and the prose-only diff.
+- **Phase 9:** Compared the findings with the checkout’s stable rules
+  and the requested documentation exception. No live-boot test result or
+  affected-user count is assumed.
 
 **YES**
 
- Documentation/userspace-api/dma-buf-heaps.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/admin-guide/cgroup-v2.rst | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/userspace-api/dma-buf-heaps.rst b/Documentation/userspace-api/dma-buf-heaps.rst
-index f56b743cdb365..92099188893e5 100644
---- a/Documentation/userspace-api/dma-buf-heaps.rst
-+++ b/Documentation/userspace-api/dma-buf-heaps.rst
-@@ -36,7 +36,7 @@ following heaps:
-  - A heap will be created for each reusable region in the device tree
-    with the ``shared-dma-pool`` compatible, using the full device tree
-    node name as its name. The buffer semantics are identical to
--   ``default-cma-region``.
-+   ``default_cma_region``.
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index f8bc721ec408f..4afca41193adc 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2657,8 +2657,9 @@ Cpuset Interface Files
+ 	A read-only and root cgroup only multiple values file.
  
- Naming Convention
- =================
+ 	This file shows the set of all isolated CPUs used in existing
+-	isolated partitions. It will be empty if no isolated partition
+-	is created.
++	isolated partitions or isolated at boot time via the "domain"
++	flag of "isolcpus". The latter remain listed even after any
++	partition using them is released.
+ 
+   cpuset.cpus.partition
+ 	A read-write single value file which exists on non-root
 -- 
 2.53.0
 
