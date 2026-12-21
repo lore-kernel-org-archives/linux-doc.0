@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863674;
-	b=tZ5LjJkcE59BtyLDuETZzURYiAFf7Ab4LyOs7YSD5xPG+eyfXJB5vz8ZP/+Pi1v6Pvl5
-	 uqOoGnfQ8CcQKzxiAISwy4UqS/7TaH8HjebMZWOCFfxrUAyQ0xVUcBCpdD95iBDiu11au
-	 niJ3CtA/pB1PbJbG3AzSQiH3E7EqniV5/Q6pUC2W4rC312sAFtxDJN5LyZi0zof5GClWh
-	 cWfcMRdUnGkLGHZSjz8TyQQmTBlQUS4/B/+B8ZNHZ9ZtF6Jqacygiw+vNxC0mQ6uAm76t
-	 MdXJoH2zft3uk399S6PFaomGi8Wr0lloWOl/WmDZgikeS5WYlN+qIRJtiARuZDd0WkQ==
+	t=1797863979;
+	b=xC/QdpCLIAHT5k04Y6OymjldJ5Knh+QHi0ZgT53yZyUMK6dCaqqai8pDvw+1RrbLaBVZ
+	 hK7nrhKU3S79ZkyDNPIZQMBsio26UgIQGEzAHBnblBhSthkCzT++e1x3OVHon/bvz+xok
+	 DX53W63t2W7Be/9IHRsxLdXDNOSDju2sHMTRTX4trPCG1OhCOKv9pAhuoe+BT50H5PD+W
+	 wNnO8vLRkvPZlFkRqAtJqbGq/1Hg+zmz1b1u8LQqf4NbVGlw6WbOKSK8H7n1eNaj+kCTY
+	 kQfgcNbX8L3JDy22aBu0dCC4XfasaoDraFskadKiBWGx1Iy6YgMg1PLSwTXijAUUwKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863979;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ngTu3qzaMkfxNktd0lVDGN5NWTlbM7PJDnyaPInN9GU=;
-	b=jU0poMe/RKmuDs91h5xgUGcXfiE2Snk2JBN0nMZsbEaWRD5ZwLTxHY/++zeTQHmriZBH
-	 /6cShigLrXPBCBFfmvJRdEZE7vLld/YKCudpnzE28YLds3FlaGmooxZdcOwtNjyWalO9C
-	 1MhxaK+WlaXeJBkwGVMZUekrRGT/7XiW6ad5+ef1wGQo05u/t+w8iho6mLhqS71OuJz7A
-	 V44WGjDD7EiD4vnOYhdwlytZ80dtd/4zPSZl0iGMG8Yux/FBxDWRkmQoTmQeRWkIO5Xeq
-	 I0L9YW3HRRaFU/w4S9DHvj2drn/G581r0cRvV9Dh9STNyKwczjobpcwS0LZuk5MbgTQ==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JU0k/sZPTfzT5bx3Fpai9FQ2geftBNgB56RowdPhsCA=;
+	b=xRg+Ib1+GN0uuHeU1t48k0F3RMXZf+sC0jTwCFp+2RiMh0BHIuENLlSmKeQvT2zct63y
+	 AwAbtJFzxi+DGWpDv7/wZ35V6jiwRecZzAPrN8ePbg/y6YrWC+zPq++wdVo2GNyhC4BmL
+	 xDXva8lAw22Q1j+ptkr8uA6hMJG7405m3j/CVcQKrr5kIwL9vvMIjdYHfw/sYFKCLOMr/
+	 B79pDNYh18E9WSIO2Ay21XRHB3neRpmliVFrAUhnTYF0YqYB3Ri/ZjRzaSNBRSz3fxpvi
+	 yCK06F0601YevWrW/qqyAc3SG0nW/65NEq4XuSEY9wi2FVgUW+Gc+gKOPFxIE/JCqxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bMd8FUbz;
-	arc=none smtp.remote-ip=91.218.175.251
-Received: from mta0.migadu.com (out-251.mta0.migadu.com [91.218.175.251])
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=sPBOpXXy;
+	arc=none smtp.remote-ip=95.215.58.135
+Received: from mta1.migadu.com (out-135.mta1.migadu.com [95.215.58.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F12F606A682
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 14:34:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F12F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC140606A31A
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 14:39:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC140606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bMd8FUbz
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=sPBOpXXy
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aZjfpx0HYX0Tsy0HOoZ9ZtGeVFxs66BBZ76MvkumiyU=;
- c=simple/simple; d=linux.dev;
+DKIM-Signature: a=rsa-sha256; bh=BVbrfxKU5N4VH7BfYeipJB6y8/19XSDMnldAXSvsDLk=;
+ c=simple/simple; d=wyuan.org;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797863670; v=1; x=1798468470;
- b=bMd8FUbzkdjwfyfELXU+ONKl/eaC0tjvxWMJnPkKdLWK71zaa6fp7Yu+jsH0009kJ74m5aAn
- uvc+4iea2nl6BE3OvSpkPPfl9dfYQzSImO4IsCAfn2wLzXbBM9rV0CS2J9EDpw/GVBcJL68Z5+1
- GBvSKbi8TtAMKQCXOn1LJ6DI=
+ t=1797863976; v=1; x=1798468776;
+ b=sPBOpXXyaHVqZMimcUDn6iWKrQqyhL1oU6CGY5x8esCF188PCi/8Wpk+2UquVD60mq32LAul
+ zo84mtWwqo16Q8BGg8h+Jm491x4ubptp9ibVpRXtBEhezU22jtdXO7yRrgKRqVA8VTduBZe0Ap8
+ 54KA0TnAjxGyKC92bS74BXPf8r2nHVygsE2G7no4RLdRCtQXQHwQL7BLvvspAsd+Q0lUwINBGzj
+ 1oR8OhqEj37K1k4Q4dhyVnCMGqQtm5+aBuMXAzz0rbqHunFI95yNHrmmDE6Han35FsdvDzULquK
+ JHkeVtLIMZqxIB4lEY4fOwjr/IBtcXfV3A0KZnOvOdZUQ==
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b0df192249c8a99a;
-	Mon, 21 Dec 2026 14:34:29 +0000
-X-Mizu-Trace-ID: b0df192249c8a99a
+Received: by smtp.migadu.com with ESMTPS id bd717f5fff49ef39;
+	Mon, 21 Dec 2026 14:39:36 +0000
+X-Mizu-Trace-ID: bd717f5fff49ef39
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <7c62cdcf-3c25-4b5d-8d79-c55ff76e6567@linux.dev>
-Date: Mon, 21 Dec 2026 22:34:18 +0800
+Date: Mon, 21 Dec 2026 22:39:32 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Yi Dongquan <1050663363@qq.com>
+Cc: linux-doc@vger.kernel.org, alexs@kernel.org, si.yanteng@linux.dev,
+	dzm91@hust.edu.cn, corbet@lwn.net, chao.liu@processmission.com
+Subject: Re: [PATCH 0/4] docs/zh_CN: translate key management documentation
+Message-ID: <ayk6JMxbSZ0D58Ke@wyuan.org>
+References: <tencent_04A8CD331A1AEE04D231705EEE3B98D03808@qq.com>
+ <tencent_2706883B82F40D5C91BB3F261A8E6C339606@qq.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,180 +66,41 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/5] irqchip/gicv3: Add workaround for FUJITSU-MONAKA
- Erratum E#030003
-To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
- Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, Vladimir Murzin <vladimir.murzin@arm.com>,
- Kohei Enju <enju.kohei@fujitsu.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-perf-users@vger.kernel.org, kvmarm@lists.linux.dev
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
- <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
-Content-Language: en-US
-From: Zenghui Yu <zenghui.yu@linux.dev>
-In-Reply-To: <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_2706883B82F40D5C91BB3F261A8E6C339606@qq.com>
 
-On 11/27/26 1:36 PM, Tomohiro Misono wrote:
-> From: Kohei Enju <enju.kohei@fujitsu.com>
+On Mon, Dec 21, 2026 at 03:42:03PM +0800, Yi Dongquan wrote:
+> Hi all,
 > 
-> On affected FUJITSU-MONAKA CPUs, the erratum may occur when an SGI is
-> generated by writing to ICC_SGI0R_EL1, ICC_SGI1R_EL1, or ICC_ASGI1R_EL1,
-> if the operation races with CPU interface processing triggered by the
-> arrival of a higher-priority interrupt, an update to a pending
-> interrupt, or a transition of the PE to the Sleep state. When the
-> erratum occurs, the SGI is lost and the system register write does not
-> complete, causing the issuing core to hang.
-> 
-> Guest accesses to these registers are not affected by this erratum, as
-> they are trapped to EL2 and handled without issuing the affected system
-> register write.
-> 
-> Work around the erratum by writing 1 to the bit corresponding to the
-> target SGI INTID in GICR_ISPENDR0 of each target PE's GIC Redistributor,
-> instead of writing to the affected system registers.
-> 
-> Accessing a target PE's GICR_ISPENDR0 requires its Redistributor base to
-> have been discovered. Affected platforms conform to SBBR, which requires
-> PSCI for secondary CPU boot. They therefore do not use the ACPI Parking
-> protocol, which sends an IPI before the secondary CPU has initialized
-> its Redistributor. With PSCI, a secondary CPU discovers its
-> Redistributor before becoming an IPI target.
-> 
-> Signed-off-by: Kohei Enju <enju.kohei@fujitsu.com>
-> Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-> ---
-> Changes in v4:
-> - Fix unused variable 'gic_fujitsu_030003_erratum' warning.
-> 
-> Changes in v3:
-> - Remove the unnecessary DSB after writes to GICR_ISPENDR0.
-> - Fix build issue when CONFIG_ARM=y.
-> - Add an SoB of Tomohiro.
-> 
-> Changes in v2:
-> - Clarify the erratum description and document that virtual accesses are
->   unaffected.
-> - Remove the gic_send_sgi_via_rdist() helper.
-> - Remove the write-count rationale.
-> - Use the CPU MIDR instead of the SoC ID for filtering.
-> ---
->  Documentation/arch/arm64/silicon-errata.rst |  2 ++
->  drivers/irqchip/irq-gic-v3.c                | 35 +++++++++++++++++++++++++++++
->  2 files changed, 37 insertions(+)
-> 
-> diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-> index 01db1b906ba4..e6bbc54208b1 100644
-> --- a/Documentation/arch/arm64/silicon-errata.rst
-> +++ b/Documentation/arch/arm64/silicon-errata.rst
-> @@ -403,6 +403,8 @@ stable kernels.
->  +----------------+-----------------+-----------------+-----------------------------+
->  | Fujitsu        | MONAKA          | E#030002        | FUJITSU_ERRATUM_030002      |
->  +----------------+-----------------+-----------------+-----------------------------+
-> +| Fujitsu        | MONAKA GICv3/v4 | E#030003        | N/A                         |
-> ++----------------+-----------------+-----------------+-----------------------------+
->  +----------------+-----------------+-----------------+-----------------------------+
->  | ASR            | ASR8601         | #8601001        | N/A                         |
->  +----------------+-----------------+-----------------+-----------------------------+
-> diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
-> index 94873646d46f..c28447966158 100644
-> --- a/drivers/irqchip/irq-gic-v3.c
-> +++ b/drivers/irqchip/irq-gic-v3.c
-> @@ -80,6 +80,8 @@ static DEFINE_STATIC_KEY_FALSE(gic_nvidia_t241_erratum);
->  
->  static DEFINE_STATIC_KEY_FALSE(gic_arm64_2941627_erratum);
->  
-> +static __maybe_unused DEFINE_STATIC_KEY_FALSE(gic_fujitsu_030003_erratum);
-> +
->  static struct gic_chip_data gic_data __read_mostly;
->  static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
->  
-> @@ -240,6 +242,9 @@ static DEFINE_PER_CPU(bool, has_rss);
->  #define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
->  #define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
->  #define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
-> +#define gic_data_rdist_cpu(cpu)		(per_cpu_ptr(gic_data.rdists.rdist, cpu))
-> +#define gic_data_rdist_rd_base_cpu(cpu)	(gic_data_rdist_cpu(cpu)->rd_base)
-> +#define gic_data_rdist_sgi_base_cpu(cpu)	(gic_data_rdist_rd_base_cpu(cpu) + SZ_64K)
+> My email provider rewrote the outgoing Message-ID headers without
+> updating the In-Reply-To references. As a result, the four patches
+> were archived separately from the cover letter.
 
-Nitpick: these macros can be better aligned if you write them as:
+Thanks for pointing that. Very glad to hear the author point out this
+problem himself. If you can not avoid using qq.com, you may want to take
+a look at my workaround.
 
-#define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
-#define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
-#define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
+https://lore.kernel.org/all/ayN0FSBDQwk99ZFP@wyuan.org/
 
-#define gic_data_rdist_cpu(c)		(per_cpu_ptr(gic_data.rdists.rdist, c))
-#define gic_data_rdist_rd_base_cpu(c)	(gic_data_rdist_cpu(c)->rd_base)
-#define gic_data_rdist_sgi_base_cpu(c)	(gic_data_rdist_rd_base_cpu(c) + SZ_64K)
+> Here are the archived patches, in order:
+> 
+> 1. eCryptfs encrypted keys translation
+> https://lore.kernel.org/all/tencent_03380ECD711A49EED3D2DC705BEE41986008@qq.com/
+> 
+> 2. Keys core documentation
+> https://lore.kernel.org/all/tencent_4A26E904384D77214C641CBB666A0D41F707@qq.com/
+> 
+> 3. Key request documentation
+> https://lore.kernel.org/all/tencent_172CEE05D237708CEEA098193831CDE31A08@qq.com/
+> 
+> 4. Trusted and encrypted keys documentation
+> https://lore.kernel.org/all/tencent_173EF724E96BB83DF74C4C099C80E6738D07@qq.com/
+> 
+> Sorry for the threading issue, and thank you for your review.
 
->  
->  /* Our default, arbitrary priority value. Linux only uses one anyway. */
->  #define DEFAULT_PMR_VALUE	0xf0
-> @@ -1388,6 +1393,16 @@ static void gic_ipi_send_mask(struct irq_data *d, const struct cpumask *mask)
->  	 */
->  	dsb(ishst);
->  
-> +	if (static_branch_unlikely(&gic_fujitsu_030003_erratum)) {
-> +		for_each_cpu(cpu, mask) {
-> +			void __iomem *base = gic_data_rdist_sgi_base_cpu(cpu);
-> +
-> +			writel_relaxed(BIT(d->hwirq), base + GICR_ISPENDR0);
-> +		}
-> +
-> +		return;
-> +	}
-> +
->  	for_each_cpu(cpu, mask) {
->  		u64 cluster_id = MPIDR_TO_SGI_CLUSTER_ID(gic_cpu_to_affinity(cpu));
->  		u16 tlist;
-> @@ -1874,6 +1889,18 @@ static bool gic_enable_quirk_rk3399(void *data)
->  	return false;
->  }
->  
-> +#ifdef CONFIG_ARM64
-> +static bool gic_enable_quirk_fujitsu_030003(void *data)
-> +{
-> +	if (read_cpuid_implementor() != ARM_CPU_IMP_FUJITSU ||
-> +	    read_cpuid_part_number() != FUJITSU_CPU_PART_MONAKA)
-> +		return false;
-> +
-> +	static_branch_enable(&gic_fujitsu_030003_erratum);
-> +	return true;
-> +}
-> +#endif
-> +
->  static bool rd_set_non_coherent(void *data)
->  {
->  	struct gic_chip_data *d = data;
-> @@ -1954,6 +1981,14 @@ static const struct gic_quirk gic_quirks[] = {
->  		.mask	= 0xff000fff,
->  		.init	= gic_enable_quirk_rk3399,
->  	},
-> +#ifdef CONFIG_ARM64
-> +	{
-> +		.desc	= "GICv3: FUJITSU-MONAKA Erratum E#030003",
-> +		.iidr	= 0x0403043b,
-> +		.mask	= 0xffffffff,
-> +		.init	= gic_enable_quirk_fujitsu_030003,
-> +	},
-> +#endif
->  	{
->  	}
->  };
+However, "b4" is not happy with current situation. I tried two or three
+ways, seems that there's no way to make "b4 am/shazam" work ideally.
+Now I'm going to do this manually ;-).
 
-Otherwise this looks good,
-
-Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
-
-Thanks,
-Zenghui
+Thanks.
