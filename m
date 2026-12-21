@@ -1,74 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861385;
-	b=zRivUpeO/tni2YE/i8MHpM2privP4+YIGG6TyX6MTKksO0CMPi9mGVIQMHprMk7O2Lpd
-	 FPMLkZjrol8XUC7GFX9/e/Z055EEpEXM//OxAA/zk9i/yVOsaKBpM/ANtj+KJhiCy7xZX
-	 PxskOgeQ/9dn62plk95qyO04jOsKPISXIOJfscJKUnc9HA3WTxIBixEDOepG/8zCGMR4t
-	 6pCQHPxBfyWtsOzgFFndqJdG/unWhWHfImsi59n8tshbLS3T8WsR2vCjTN0P5HC5WDixg
-	 PTIxZPDbqv9R6m0S1JjGNfjfoqx0kP4PP6q8y1jnlZU58NhEpy7Yndnuk5Ffg/1Z90g==
+	t=1797862026;
+	b=qVmkGx0S3rX8VPGftYIheu8td/mGqhUxx6pUJPDxseeKc6DPpIpatbLT3EboXOPnnx9g
+	 0TgwZOb/ymgElA+V74Ahpa98EP110wuiVm3Du360thxPiCD+aun3vj1bJxUEMxi1XWJDt
+	 XwLP7qtUocwohcMp4fJ5amnabBdlqApktqNZU94rpNcSskByoP1PAmDAYFBG59uTMnfh9
+	 Y0rmaoQhou+NF6IibLIlIDjSw2NfxhyLpP5VUAPwnfo1oALMmdfruF7dcS7V42bCxBq6Y
+	 6/flzzmXZhdZcq8KvNUGzer6h3jtcka67DRm8ZexdjOXoq8uTKbZMRvdr97EPJvXhRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861385;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QgA18pWsq18UOY/1NxWB6gXJ3ZZ2BxhZzFVfIkmjNuk=;
-	b=M/B+CjDdI/477BxL0geJtOA+AWIz8sPVLeylnAyy38ohY1WG74YBN5mXjdyiZghsBh0I
-	 rwbQMeDDa/uaSBQeOyzKy7S3nu5A+Mv4ToSidvSpvamvbtLsicVb27IaD7OHRCK8n2gzu
-	 1eISruR1gEAi3BT/TOVX2v9FgW6on5zidNsPCpo++nnbCJ3YS/qeFHT79ISyOMCIFowVL
-	 //dJQEelu9ZfzD+sQRmoISDuoj35IBIUbKshHPiLlPhBR2KGqszh0N9G1HQtyJvmaaWi4
-	 2Af9EKezjXL+I9NzrecWM+UBmpAthafTGvPoyUjasmXDE2xGXJKCIIFQUeYyQqt43Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862026;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=4rUORbZLCt0M1s0KdsV1yEHyTiCpd2qwbTafCMACh64=;
+	b=exmE4c3UvGAdVUgeW+D5xjI0Pp5P9dUDUfAw+7R3JM0zXJP/JjHVovDwZg0Kc6s6taqY
+	 X+zpb0ZIOliqrVeIS6/qrdfqtrzOVzr/VMMZaB5TmC+BHZ1yDykbnriGEA3fEHvf7aEl8
+	 A3QEe/JwD47GdvkggbAg/oCSSGFs8ouH/rvjzuApGmEtK/SniIGMj2Xi9CwuCZg5I4HXH
+	 Bl9SOS0MpVHzLr7DWndP6e7EpG/6Pl9sEgmpvArnZY2exQPJgDbqubWqHGW+gwtqewSrO
+	 LEcGltk7+v2F24dGUxqjqlRQeNHFUdADFpkJ3SPscvw+uOSk+iZKN6eU5Z9dTVGXTww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seznam.cz;
-	spf=pass smtp.mailfrom=seznam.cz;
-	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=dc8t71r3;
-	arc=none smtp.remote-ip=77.75.78.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=jjR9ERly;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820DC606A31A;
-	Mon, 21 Dec 2026 13:56:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 820DC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0F5606A31A;
+	Mon, 21 Dec 2026 14:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE0F5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=dc8t71r3
-Received: from email.seznam.cz
-	by smtpc-mxd-64cc55b57b-5nwbq
-	(smtpc-mxd-64cc55b57b-5nwbq [2a02:598:64:8a00::1000:a10])
-	id 48c35298f8b560c84ed462c5;
-	Mon, 21 Dec 2026 14:56:07 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
-	t=1797861367; bh=QgA18pWsq18UOY/1NxWB6gXJ3ZZ2BxhZzFVfIkmjNuk=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	b=dc8t71r3AEnPAluYfQpx1aqLPZaYbc7sy6d6CCcbDNqiI9geeZJx2Bcuyxy0xo5rh
-	 BQ5C33A4gK0tUFGLmA9iAq/uSyhbAFPx1szu1NbgQeIPP8EwlXYYVPNHLAipIn0O3q
-	 kJkCLjZ2bo9svc4jweZmIWdqUaMfsxKMq9W1zT0d7PMlFNc3Nhf/pQtaOFPC5uqphO
-	 nms6h65q18RKxDj3FocOR1fYmxOgmVHlzVPUS38xhKRil3hpMPBuwLtTbm1y2ZH71j
-	 IHw+jojEKfyxd9xN/jceTguYGs2oNmVro3E9PxtBZp4UdJTvi+q/SxtWDawmSxxspL
-	 ANeUkB5ynoSDQ==
-Received: from NETHERITE-LOPATA ([5.104.23.254])
-	by smtpd-relay-5dfd47847-m8lsd (szn-email-smtpd/2.1.9) with ESMTPSA
-	id b749ce86-c1d3-4692-b8fc-d328b1f2e897;
-	Mon, 21 Dec 2026 14:56:05 +0100
-From: =?UTF-8?q?Tom=C3=A1=C5=A1=20Proch=C3=A1zka?= <tomas.prochazka1884@seznam.cz>
-To: Michal Pecio <michal.pecio@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Nikhil Solanke <nikhilsolanke5@gmail.com>,
-	Ishaan Dandekar <ishaan.dandekar@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-usb@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 0/2] USB: read strings before config descriptors for ShanWan pads
-Date: Mon, 21 Dec 2026 14:55:54 +0100
-Message-ID: <20261221135554.86912-1-tomas.prochazka1884@seznam.cz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221112511.3c2bf8bd.michal.pecio@gmail.com>
-References: <20261221112511.3c2bf8bd.michal.pecio@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=jjR9ERly
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jtKng3zFVz7QqdW;
+	Mon, 21 Dec 2026 22:07:03 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797862023;
+	bh=udlZCpZZ+SrXJbKQXP9EleBMGFJTQZC0vJxKKKfRZj4=;
+	h=Date:From:To:Cc:Subject;
+	b=jjR9ERlyP2Lrf45aOVH02ptHJCNxphUA1cnvO3DG1ZTKzPXZxCZHkNTAvKcCWO8EG
+	 5j4NBGX7mex1sKq1UZgrfTPAEhC5YU7qtICVHD73zC95khj6qWFbC/lcSgilvKzgX9
+	 RbIfsJOd7740bJc5aYcEne6OlLstX8fpuYJTu/aRUw4u0TmUH9ki+Qk+y3xjffWUTs
+	 4jsDL0Du29t1z9Jg1IiYjs16l+zI0B4VGWwG2aW9Fe/PHRFGZe+pTlFLsqRKklku5B
+	 tfX7Jd8Z41kD3PJv9X1ZK6QEYjst9YCPNcx/XTV8zdTM0DB2mBkZJHps4l1f70x2nU
+	 XNDzGQE4mQp3A==
+Received: from xaxapp01.zte.com.cn ([10.88.99.176])
+	by mse-fl1.zte.com.cn with SMTP id 6BLE6vMJ069710;
+	Mon, 21 Dec 2026 22:06:57 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Mon, 21 Dec 2026 22:07:01 +0800 (CST)
+X-Zmail-TransId: 2afa6b2932855ba-fd427
+X-Mailer: Zmail v1.0
+Message-ID: <202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn>
+Date: Mon, 21 Dec 2026 22:07:01 +0800 (CST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,33 +69,79 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
+        <mpatocka@redhat.com>, <bmarzins@redhat.com>
+Cc: <sarthakkukreti@google.com>, <ebiggers@kernel.org>, <bgeffon@google.com>,
+        <stevensd@chromium.org>, <linux-kernel@vger.kernel.org>,
+        <linux-doc@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIHYzXSBkbS12ZXJpdHk6IGNsYXJpZnkgdHJ5X3ZlcmlmeV9pbl90YXNrbGV0IGRlc2NyaXB0aW9u?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BLE6vMJ069710
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Mon, 21 Dec 2026 22:07:03 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B293287.000/4jtKng3zFVz7QqdW
 
-On Mon, Dec 21, 2026 at 11:25 AM +0100, Michal Pecio wrote:
-> Windows reads 255, not 9, and then everything, only if it exceeds 255.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-I just triple-checked with QEMU to make sure, and I see 255 in the
-first read, but in the second read, Windows 11 asked for 9 bytes and
-then wTotalLength. This is what it sent to the pad in 045e:028e mode,
-the same on all three plugs, except that 0xEE was only requested on
-the first one:
+The description of try_verify_in_tasklet implies that small reads with
+cached hashes are always verified in a bottom half. Verification can
+also run inline at I/O completion or go directly to the target's
+workqueue if the CPU needs to reschedule.
 
-  GET_DESCRIPTOR device         64
-  GET_DESCRIPTOR device         18
-  GET_DESCRIPTOR config        255
-  GET_DESCRIPTOR string 0xee    18
-  GET_DESCRIPTOR string 0      255
-  GET_DESCRIPTOR string 2      255
-  GET_DESCRIPTOR qualifier      10
-  GET_DESCRIPTOR device         18
-  GET_DESCRIPTOR config          9
-  GET_DESCRIPTOR config         48
-  GET_STATUS                     2
-  SET_CONFIGURATION
+Describe both ways dm-verity can verify data blocks without sleeping.
+Explain why a cache miss or a hash mismatch can force a retry on the
+target's workqueue.
 
-It's only one device though, so other devices or Windows versions
-might do it differently.
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
+Changes in v3:
+- Drop the Workqueue tuning section.
+- Explain why verification falls back to the target's workqueue on
+  a hash cache miss or when error handling (including FEC) may sleep.
 
-Tomáš
+v2: https://lore.kernel.org/all/20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn/
+v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
+
+Documentation only. Checked the described fallback paths in
+drivers/md/dm-verity-target.c on next-20261204 and rendered verity.rst
+with rst2html --halt=warning.
+
+OpenAI Codex helped check the review comments against the source,
+revise the documentation and commit message, and run the checks.
+
+ Documentation/admin-guide/device-mapper/verity.rst | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
+index 9e9d4b8157c0..70e6efa9209b 100644
+--- a/Documentation/admin-guide/device-mapper/verity.rst
++++ b/Documentation/admin-guide/device-mapper/verity.rst
+@@ -169,9 +169,15 @@ root_hash_sig_key_desc <key_description>
+     can no longer be turned off.
+ 
+ try_verify_in_tasklet
+-    If verity hashes are in cache and the IO size does not exceed the limit,
+-    verify data blocks in bottom half instead of workqueue. This option can
+-    reduce IO latency. The size limits can be configured via
++    For I/O within the size limit for its priority class, dm-verity may
++    verify data blocks inline at I/O completion or in softirq context.
++    This can reduce latency when the required hash blocks are cached.
++
++    If verification cannot complete without sleeping, dm-verity retries
++    it on the target's workqueue. For example, it may need to read an
++    uncached hash block or handle a hash mismatch, possibly using FEC.
++
++    The size limits can be configured via
+     /sys/module/dm_verity/parameters/use_bh_bytes. The four parameters
+     correspond to limits for IOPRIO_CLASS_NONE, IOPRIO_CLASS_RT,
+     IOPRIO_CLASS_BE and IOPRIO_CLASS_IDLE in turn.
+
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.43.0
