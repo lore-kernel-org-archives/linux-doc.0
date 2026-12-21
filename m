@@ -1,56 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873213;
-	b=wjNV0ZVnT5Kgpx3LbRPgwLWSdLMH9fZ4QyabyD8qp7ll9QoObiGEFrjSDLSrgAGy+mki
-	 wKTTIgFmym9gjW1sEdq91sPZ+WPAK6OH0q8Jm0UFXT1UzzggT8Ou46MWdmGDZp8QO87qd
-	 70qI63y0u46haCc2uY0GcFgiJL9RmtGsbrN2FjzNgM1z588348QFWHEvbVymcrJyQh85m
-	 8GwlbLHKsZ86zudaKSBbBx3K2rhUoNX1dtmDpeLXsEXbNcdjMfKuYppjh6I3VzWiLKrL3
-	 ZyvdFOVkcsiX42hsUNG+C2WvRGI3bh59ZmPZr/7dVcflyiiI9/tIlgbza9EikrX99Cg==
+	t=1797873247;
+	b=POj9LssR473sqwcb2ZjGbznqcVvYxKxOjt6mSSjGQcvze9VB1nzWc7kLPBd+tt+yDZH3
+	 rhPpLuFnA1fxtmoMh5wjA+j7xKP/8AEN6AxMU98+GvTL5fQGB8D5oNoKvV3FjJoTtP5yX
+	 FFJ9IWu+awTs6PyuFbjvddjVDhcZ76XjfMnsybbaQZ9iRU+Zu6nW9U1dE2KxA6Ik1p2eH
+	 U+pGSOGnfaWGVHyr+WBslkaVe6vO1j0394pNmFM7vNo6UV7dR0bS3ghoQ12QG+iW8ROHS
+	 yZvbT1aCuPi1zqOUJYBTMh7QSp1IxOX4TlXdnJeraPLJT4OoBJzDfsXmXNO+EfbggXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873247;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zt8kIcyhHuKAq9rgrJ1qqc0mK+Gr1C+2EqQXyMb4pG0=;
-	b=A0hq6V+5lJkyX4PYzldUxiOZWpm2vmgrNHC4UhekYUSSzc3x9APwmLnpOmqnprzkSbfM
-	 KfjjVP4OvYTyfqYYKjd78Xovr4SRlu5z/XuAL3bAHHPnyyyco/d45b5JaCuyieEtOw1GR
-	 mM1iLki6wuoWJc7/xAZhIY8IPblE4AxzNbVmY2yNgdhN3wHXmUKJ+9YypPqsFVBglNHwb
-	 1C+TBg59iPcklZ3laLn8pqbKgQ5tWfXJll7N6g7gv7M26M9sszdfuLzzBrm8ZxfV8EfWu
-	 qcn0WOXUCF/BP5yiYIj7IbtpQvn2WVapFYp+olZLeUwXIi3rOWBTt6Tg1rJI6E8Hm4Q==
+	bh=OytuyvgZMTveiWNHPPBg29uvHhR8dI4K8RgkOSvgmzg=;
+	b=CkgWw+VxoN9c9hVEQUZWQf4QpbHdgwkiaXeLd2OjnJHHTAUbD7N5USBKgK61a1Ctp98A
+	 6WTNhBsWKXlliVryyUrCiP8TpqvLfr5BjXloLxHzCQjNNIga+26npN/Xd3fnSfGiabxxR
+	 WdKP1grVWU/nuw5NOwYx2htmswRyb+9re/2b8T8YHLyFOtj2/aT7aArffVNPkizyN+Z5i
+	 c21RQWTBy9a/VHLkp0Sv0WI83eGZZNfRGFLK6T45KF/+KmK0+qqvt7xnk9iSHqrxL2WzL
+	 65We3KSm88mVLuqBB8EiWe6kZhNG/dWbh4osRsFi1aGedQtikCfI2LvZ06zdJMOwekw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+IR27Rp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jZPFn/Yr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1C1606A339;
-	Mon, 21 Dec 2026 17:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60D9606A6A9;
+	Mon, 21 Dec 2026 17:14:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+IR27Rp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF361F00AE7;
-	Mon, 21 Dec 2026 17:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZPFn/Yr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29F6C1F008B4;
+	Mon, 21 Dec 2026 17:14:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873212;
-	bh=zt8kIcyhHuKAq9rgrJ1qqc0mK+Gr1C+2EqQXyMb4pG0=;
+	s=k20260515; t=1797873247;
+	bh=OytuyvgZMTveiWNHPPBg29uvHhR8dI4K8RgkOSvgmzg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i+IR27RpWGfxiL/v15j9Nu2IBCeIqzXhGVIpNJdY3h4PjxIVFPq4rCHk4yskiIPoG
-	 nGlNG2sAN7Ueo4WxUp+vUsOpDLdNrmH8WzrsxVLOaR9eTPaf0k4z42uJrZUsXdbdI9
-	 VwDlngh/Yy/qZMXi2eYMI9ltmtdN1VVUwXVDy3uw65/VQQUbOJ4JrZOgLmgNxQr529
-	 HrYCl7dwmJpYmjMQEZSM8v5rrq3YCEIa7ICDCcBmvPiIMz9lREsLutA+YlacDKVMYW
-	 j+90qcLD3xfuuxXhVG51ePj5mwH08cw2C9JzqknIcwhh0LELDfDxwWJHDcUnOrJeGI
-	 DkbINLORpJhqg==
+	b=jZPFn/YrxZyRZRMWkpBz3NPLMTYSBiYa3rFm/En+LnfHXbLG1ESAJRS9n073sefC3
+	 8QuK5peR+eBzPxsFOLj7402rEYMlqZUzTEKrHbnj8hK6VKakREezuyzpPxQ0yxacOB
+	 hQR4hDxKlkqWSdU/pZ+E65MRl9EENrJuAsc3vn21CjbMOKlldq4nu0XdquqjQ7d5dF
+	 AsG8lnTT4Rxxh+3CZP3DCS+sMBQGQ78lwEsNqU635TishL5zyHtkXqvY5rti1zZo0Z
+	 vkn9x7aLLOxT2Esifp/AOJEgz48hgx5gLv6kgIUPlWYNK1/nxZhRWzQJOa73CYlip6
+	 upKMocjdn6qJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	jk@codeconstruct.com.au,
+	matt@codeconstruct.com.au,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	corbet@lwn.net,
+	netdev@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: kernel-doc: inform that '@' applies to other fields
-Date: Mon, 21 Dec 2026 11:48:45 -0500
-Message-ID: <20261221171316.1184659-10-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: mctp: Fix the struct net_device name
+Date: Mon, 21 Dec 2026 11:49:03 -0500
+Message-ID: <20261221171316.1184659-28-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,265 +77,258 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit 5fccf2b932d6bfbf5340d9087b533f6821d6d9bc ]
+[ Upstream commit a07a9480298f666f92577fbe8c63d28bb9ed5e46 ]
 
-The '@' sign applies to struct members, union members, and enum
-values as well as function parameters. Document that.
+struct netdevice does not exist; the type is struct net_device.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260911184213.4143776-1-rdunlap@infradead.org>
+Use it.
+
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260905095116.42147-1-kmehltretter@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The documentation correction in `5fccf2b932d6` should be backported to
-the checked-out **Linux v7.3.6** tree. Its guide says `@name` denotes a
-function parameter. I ran this tree’s kernel-doc on four examples and
-verified that it also formats struct members, union members, and enum
-values exactly as the patch describes. The patch applies cleanly and
-changes one sentence.
+**Backport `a07a9480298f` to the checked-out v7.3.6 tree.** Its MCTP
+guide names the interface type `struct netdevice`. The local kernel
+defines `struct net_device`, and MCTP stores a pointer to that exact
+type. The patch corrects the identifier a reader needs to find in the
+source. It applies cleanly and changes one line of documentation. [MCTP
+guide](/home/sasha/linux-cve/Documentation/networking/mctp.rst:22) ·
+[MCTP device member](/home/sasha/linux-cve/include/net/mctpdevice.h:20)
+· [Type definition](/home/sasha/linux-
+cve/include/linux/netdevice.h:2163)
 
-### Phase 1 · Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `docs: kernel-doc`. The action verb is
-  “inform.” The stated intent is to document the other meanings of `@`
-  in kernel-doc descriptive text.
-- **1.2 Record:** The complete trailer list is `Signed-off-by: Randy
-  Dunlap <rdunlap@infradead.org>`, `Signed-off-by: Jonathan Corbet
-  <corbet@lwn.net>`, and `Message-ID:
-  <20260911184213.4143776-1-rdunlap@infradead.org>`. There are no other
-  trailers.
-- **1.3 Record:** The author identifies an omission in the guide and
-  names the three missing cases. The message reports no crash, build
-  failure, affected release, or user incident.
-- **1.4 Record:** This is an explicit documentation correction. The diff
-  contains no hidden implementation fix.
+- **1.1 Record:** Subsystem `docs: mctp`. Action `Fix`. The subject
+  identifies an incorrect structure name in the MCTP guide.
+- **1.2 Record:** The complete commit trailers are `Signed-off-by: Karl
+  Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Randy Dunlap
+  <rdunlap@infradead.org>`, `Link:` to the original submission, and
+  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. [Original submissio
+  n](https://patch.msgid.link/20260905095116.42147-1-
+  kmehltretter@gmail.com)
+- **1.3 Record:** The body identifies the missing underscore and gives
+  the correct C name. It cites no affected version, runtime symptom, or
+  user report.
+- **1.4 Record:** The fix is explicit. The diff contains no hidden
+  change to kernel behavior.
 
-### Phase 2 · Diff
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `Documentation/doc-guide/kernel-doc.rst`,
-  with two lines added and one removed. One prose hunk changes. No
-  function is modified.
-- **2.2 Record:** The `@parameter` entry formerly named only function
-  parameters. The replacement also names struct members, union members,
-  and enum values. It preserves the explanation that `@` provides
-  formatting without creating a cross-reference. [Local
-  guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:424)
-- **2.3 Record:** The defect is incomplete reference documentation. A
-  reader looking up inline markup receives an incomplete list of
-  supported uses.
-- **2.4 Record:** The change is minimal and matches the tested formatter
-  output. It edits no parser, build rule, API, or running-kernel path.
+- **2.1 Record:** `Documentation/networking/mctp.rst` is the sole
+  changed file, with one insertion and one deletion. No function
+  changes.
+- **2.2 Record:** The only hunk replaces `struct netdevice` with `struct
+  net_device` in the paragraph defining an MCTP interface. Both versions
+  render the name as an inline literal.
+- **2.3 Record:** This is a documentation correctness bug. The old
+  spelling fails to identify the C type used by `struct mctp_dev`.
+- **2.4 Record:** The one-character change agrees with both the type
+  definition and the MCTP member declaration. The rendered paragraph
+  check passed, and the diff touches no executable code. [Type
+  definition](/home/sasha/linux-cve/include/linux/netdevice.h:2163) ·
+  [Member declaration](/home/sasha/linux-
+  cve/include/net/mctpdevice.h:19)
 
-### Phase 3 · Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the sentence to Jani Nikula’s
-  `17defc282fe6`, “Documentation: add meta-documentation for Sphinx and
-  kernel-doc.” Ancestry checks place it after v4.7 and in v4.8-rc1,
-  v4.8, and local `HEAD`. The wording dates to v4.8.
-- **3.2 Record:** There is no `Fixes:` target to follow. The origin
-  above was established independently through blame.
-- **3.3 Record:** File history includes `dd3e817e879c8`, which added
-  nearby `%CONST` examples, and `213a1765719d4`, which documented
-  `define` elsewhere in the guide. Neither is a prerequisite. The latter
-  accounts for the **only** file difference between local `HEAD` and the
-  candidate’s parent.
-- **3.4 Record:** Randy Dunlap is a listed documentation reviewer and
-  authored earlier guide corrections, including the `%CONST` examples.
-  Jonathan Corbet, who signed off and committed the change, is the
-  listed documentation maintainer. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:7793)
-- **3.5 Record:** The commit cites no prerequisite. It uses existing
-  markup, and its diff applies independently to the local file.
+- **3.1 Record:** Blame attributes line 22 to Jeremy Kerr’s
+  `6a2d98b18900`, “mctp: Add MCTP overview document.” Ancestry checks
+  place its first mainline release at v5.15 and confirm it is an
+  ancestor of this checkout.
+- **3.2 Record:** The committed message has no `Fixes:` trailer. The
+  original submission did cite `6a2d98b18900`, and inspecting that
+  commit confirmed it added the incorrect line. The intervening local
+  file history leaves the line intact. [Original submission](https://pat
+  ch.msgid.link/20260905095116.42147-1-kmehltretter@gmail.com)
+- **3.3 Record:** Local guide changes covered kernel internals, socket
+  address types, and tag-control ioctls. A neighboring upstream patch,
+  `0b799884350f7`, corrects `struct mctp_sk_key` in a separate packet-
+  flow example around line 299. The two edits are independent.
+- **3.4 Record:** Karl Mehltretter authored both MCTP documentation
+  corrections and a contemporaneous Phonet documentation fix,
+  `413999d2e588a`. The local maintainers file lists Jeremy Kerr and Matt
+  Johnston for MCTP. [MCTP maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:15712)
+- **3.5 Record:** No prerequisite is needed. The local guide is byte-
+  identical to the candidate’s parent version, and the corrected type
+  already exists here.
 
-### Phase 4 · Mailing lists
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the submission by author and subject
-  after its patch-ID query returned a server error. `b4 dig -a` found
-  one revision, v1. The retrieved thread contains the patch and Corbet’s
-  reply, “Applied, thanks.” Neither message raises an objection,
-  requests changes, or nominates it for stable.
-  [Submission](https://lore.kernel.org/linux-
-  doc/20260911184213.4143776-1-rdunlap@infradead.org/) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  doc/87a4pi9w30.fsf@trenco.lwn.net/)
-- **4.2 Record:** `b4 dig -w` identified Randy Dunlap, Jonathan Corbet,
-  Shuah Khan, Mauro Carvalho Chehab, `linux-doc`, and `linux-kernel`.
-  Corbet’s reply confirms his involvement. The thread contains no
-  independent test report.
-- **4.3 Record:** There is no `Reported-by:` or bug-report link, and the
-  retrieved thread identifies no affected-user count.
-- **4.4 Record:** The submission was a single unnumbered `[PATCH]`. `b4`
-  found no companion patch or later revision.
-- **4.5 Record:** A web search restricted to the stable archive returned
-  no results. Direct archive queries were inaccessible, so separate
-  stable-list discussion remains **unverified** and carries no weight in
-  the decision.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID and found
+  one revision, v1. The three-message thread contains the submission,
+  Randy Dunlap’s review, and a Patchwork notification. It contains no
+  objection, revision request, or stable nomination. The posted patch
+  also carried `Assisted-by: LLM` and the `Fixes:` trailer noted above.
+  [Patch thread](https://lore.kernel.org/netdev/20260905095116.42147-1-
+  kmehltretter@gmail.com/T/)
+- **4.2 Record:** The author addressed both MCTP maintainers and copied
+  `netdev`, `linux-doc`, Jonathan Corbet, Shuah Khan, and Randy Dunlap.
+  Dunlap, a listed documentation reviewer, supplied the review. Jakub
+  Kicinski, a listed networking maintainer, signed off. [Review reply](h
+  ttps://lore.kernel.org/netdev/f63c002a-39ce-490f-9a7b-
+  4f6baa8147b6@infradead.org/) · [Documentation
+  reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) · [Networking
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  thread contains no separate incident report, reporter count, or
+  observed runtime failure.
+- **4.4 Record:** This was a standalone submission. The same author
+  posted the `mctp_sk_key` correction under a separate message ID.
+  [Sibling submission](https://lore.kernel.org/netdev/20260905095150.421
+  80-1-kmehltretter@gmail.com/)
+- **4.5 Record:** Stable-list searches by exact subject and by MCTP plus
+  the erroneous spelling returned no matches. Discussion under unrelated
+  wording remains unverified.
 
-### Phase 5 · Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Record:** No function changes. The relevant existing
-  implementation is `RestFormat`, whose `type_param_ref` rule converts
-  `@name` to reStructuredText strong emphasis. [Formatter
-  rule](/home/sasha/linux-cve/tools/lib/python/kdoc/kdoc_output.py:291)
-- **5.2 Record:** The kernel-doc command selects `RestFormat` for
-  reStructuredText output. The Sphinx `kernel-doc` directive also
-  invokes the documentation libraries to parse and render source
-  comments. [Command](/home/sasha/linux-cve/tools/docs/kernel-doc:325) ·
-  [Sphinx directive](/home/sasha/linux-
-  cve/Documentation/sphinx/kerneldoc.py:223)
-- **5.3 Record:** `output_highlight()` passes descriptive text to
-  `highlight_block()`, which applies the substitutions. The `@name` rule
-  emits `**name**` without a cross-reference target. [Highlighting
-  implementation](/home/sasha/linux-
-  cve/tools/lib/python/kdoc/kdoc_output.py:117)
-- **5.4 Record:** I exercised the userspace command on a function,
-  struct, union, and enum, each with an inline `@name` in its
-  description. All four produced the expected emphasis. The command
-  exited successfully with empty stderr.
-- **5.5 Record:** The same guide already documents `@member:`
-  declaration entries for structs, unions, and enums. It also shows
-  inline member references such as `@bar2` and `@foo.bar2`. The
-  correction makes the highlighting reference consistent with those
-  examples. [Declaration syntax](/home/sasha/linux-
-  cve/Documentation/doc-guide/kernel-doc.rst:178) · [Inline
-  examples](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:318)
+- **5.1 Record:** The diff modifies no function.
+- **5.2 Record:** Caller analysis is inapplicable to the changed prose.
+- **5.3 Record:** There are no changed callees. The implementation
+  confirms the wording independently. `mctp_add_dev()` accepts `struct
+  net_device *dev` and assigns it to `mdev->dev`. [Function and
+  assignment](/home/sasha/linux-cve/net/mctp/device.c:333)
+- **5.4 Record:** There is no syscall, interrupt, or device-operation
+  trigger. The networking documentation index includes the affected
+  guide. [Documentation index](/home/sasha/linux-
+  cve/Documentation/networking/index.rst:73)
+- **5.5 Record:** A scoped search found the erroneous spelling only in
+  the guide among the MCTP core, MCTP device header, and main netdevice
+  header examined. The MCTP registration declarations use `struct
+  net_device`. [Registration declarations](/home/sasha/linux-
+  cve/include/net/mctpdevice.h:47)
 
-### Phase 6 · Local applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile independently reports `7.3.6`. The
-  incomplete sentence is present at line 425. [Local
-  passage](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:425)
-- **6.2 Record:** `git apply --check` passed on the exact commit diff.
-  No backport adjustment is needed.
-- **6.3 Record:** The local file still contains the original wording,
-  and the path-limited local history search found no equivalent subject.
-  The other examples in the guide leave this specific reference entry
-  incomplete.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The committed guide and working copy both contain the
+  erroneous line.
+- **6.2 Record:** The candidate’s actual diff passed `git apply --check`
+  against the working tree and `git apply --check --index`. No backport
+  adjustment is needed.
+- **6.3 Record:** The local file history, content, and comparison with
+  the candidate’s parent confirm that no equivalent correction is
+  present.
 
-### Phase 7 · Subsystem
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL for runtime criticality.** The affected
-  file is the documentation authoring guide. Its audience is people
-  writing or reviewing kernel-doc comments.
-- **7.2 Record:** The latest 20 local commits under `Documentation/doc-
-  guide/` show ongoing maintenance, including updates to markup, tooling
-  locations, and build guidance. Blame establishes the age of this
-  particular sentence independently of that activity.
+- **7.1 Record:** **PERIPHERAL** for this change. Its scope is the MCTP
+  networking guide.
+- **7.2 Record:** MCTP itself is active. The local 20-commit subsystem
+  history includes 2026 changes to reassembly, device initialization,
+  and routing. The affected documentation line still dates to the
+  original overview.
 
-### Phase 8 · Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is readers of the v7.3.6
-  kernel-doc guide, independent of hardware or kernel configuration.
-- **8.2 Record:** The issue arises when a reader consults the inline
-  highlighting entry for a member or enum value. The formatter test ran
-  as UID 1000. No timing, privilege, or kernel runtime condition is
-  involved. How frequently readers encounter the omission is unverified.
-- **8.3 Record:** **LOW severity.** The demonstrated failure is
-  inaccurate guidance. The existing formatter produces the correct
-  output in all four cases.
-- **8.4 Record:** The benefit is modest and concrete. Readers get an
-  accurate reference for the tool shipped with this tree. Regression
-  risk is very low because the tested change is confined to prose and
-  applies without modification.
+- **8.1 Record:** The affected population is readers using the MCTP
+  guide to identify the kernel interface type.
+- **8.2 Record:** The error is visible whenever someone reads that
+  paragraph. Privileges, configuration, hardware, and timing play no
+  role. Actual readership is unverified.
+- **8.3 Record:** **LOW** severity. The guide gives readers an incorrect
+  source identifier. The patch changes no kernel execution path.
+- **8.4 Record:** The benefit is modest and concrete. A reader can use
+  the documented name to locate the declaration. Regression risk is very
+  low given the single literal replacement and successful rendering
+  check.
 
-### Phase 9 · Stable decision
+### Phase 9 — Decision
 
-- **9.1 Record:** Evidence for backporting includes the verified local
-  omission, four passing formatter examples, maintainer acceptance, and
-  a clean standalone patch. The limiting consideration is low severity.
-  Separate stable-list discussion and the number of affected readers
-  remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local stable rules exclude trivial edits without user benefit. This
-  correction supplies missing technical information. [Local stable
+- **9.1 Record:** Evidence for backporting includes the demonstrably
+  wrong local identifier, agreement between the correction and the
+  implementation, independent documentation review, clean application,
+  and verified rendering. The limiting factor is low severity. The
+  number of readers affected and any stable discussion under different
+  wording are unknown.
+- **9.2 Record:** The six requested criteria evaluate as follows.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Local declaration, MCTP use, and
+focused rendering check agree. |
+| Fixes a real user-facing bug | PASS | The published guide gives the
+wrong identifier for the type it describes. |
+| Fixes an important runtime issue | FAIL | The consequence is confined
+to documentation. |
+| Small and contained | PASS | One character in one line of one file. |
+| No new feature or API | PASS | Only an existing type’s spelling
+changes. |
+| Applies to this tree | PASS | Both patch application checks succeeded.
+|
+
+- **9.3 Record:** The requested documentation-fix exception applies. The
+  local stable rules exclude trivial spelling changes *without user
+  benefit*. Here the underscore determines whether the documented
+  identifier matches the source declaration. [Local stable
   rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | All four documented cases
-  produced the claimed markup locally. |
-  | Fixes a real user-facing bug | PASS | The local reference omits
-  three supported uses. |
-  | Important crash, security, corruption, or comparable issue | FAIL |
-  The impact is limited to documentation accuracy. |
-  | Small and contained | PASS | One guide, one hunk, +2/−1. |
-  | No new feature or API | PASS | The formatter already implements the
-  behavior. |
-  | Applies to this tree | PASS | The exact patch passed `git apply
-  --check`. |
-
-- **9.3 Record:** The **documentation-fix exception** specified in the
-  review criteria applies.
-- **9.4 Record:** The verified documentation benefit and very low
-  backport risk justify inclusion in v7.3.6.
+  rules.rst:30)
+- **9.4 Record:** The exact identifier is worth correcting in v7.3.6.
+  The patch delivers that benefit directly and requires no dependency or
+  adaptation.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | `git rev-parse`, `git describe HEAD`, and the Makefile established
-the target. The matching project directory had no memory index. The
-local `master` predates submission, so a path-limited search through
-`v7.4-rc4` located the exact commit. `git show` verified its author,
-body, and trailers. Initial sandbox commands failed at startup because
-`/tmp` was full. The read-only checks succeeded outside it. |
-| 2 | `git show --numstat --patch` verified the sole file, +2/−1 count,
-and complete hunk. `rg` located the original wording in the checkout. |
-| 3 | `git blame -L 424,426`, `git show`, and `git merge-base --is-
-ancestor` established provenance and release boundaries. Path-limited
-file, author, and `@parameter` history searches checked related work.
-`MAINTAINERS` verified the reviewer and maintainer roles. |
-| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` recovered the submission,
-revision, recipients, and two-message thread. Direct web retrieval
-failed, direct HTTP and Atom requests returned 403, and the stable-
-specific web search returned no results. `b4 --help` confirmed the mbox
-option after an unsupported configuration-display option failed. |
-| 5 | Inspected the local CLI, Sphinx directive, formatter, and guide
-examples. Ran `tools/docs/kernel-doc -rst` against four in-memory
-declarations and checked each descriptive output line. All assertions
-passed. |
-| 6 | Compared the relevant working files with `HEAD`, compared the
-guide with the candidate’s parent, searched local file history, and ran
-`git diff --check` and `git apply --check`. The sole parent-file
-divergence is unrelated, and the patch passed both checks. |
-| 7 | Read the `DOCUMENTATION` entry in `MAINTAINERS` and the latest 20
-path-limited `Documentation/doc-guide/` commits. |
-| 8 | Checked the test UID, actual output, and patch scope. These
-establish unprivileged tool use, correct existing rendering, and
-documentation-only impact. Reader frequency remains unverified. |
-| 9 | Compared the evidence with the checked-out stable rules and the
-requested documentation exception. The focused formatter test passed. A
-full Sphinx build was not run. |
+| 1 | Located the exact subject in path-limited `origin/master` history.
+Read the commit body, author, committer, and all trailers with `git
+show`. |
+| 2 | Inspected `git show --numstat --patch`, the type definition, and
+the MCTP member declaration. Compared the old and new guide text and
+parsed both affected paragraphs with Docutils. All assertions passed. |
+| 3 | Ran line-limited `git blame`, inspected the introducing commit,
+and checked ancestry against v5.14, v5.15-rc1, v5.15, and `HEAD`.
+Examined path-limited file and author histories, the sibling diff, and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+all three messages. Direct web access failed, but b4 retrieved the
+thread. After correcting a b4 library initialization error, archive
+queries found the separate sibling submission. Stable-list queries
+returned the archive’s no-match response. |
+| 5 | Read the hunk, searched the relevant headers and MCTP
+implementation, checked the pointer assignment, and located the guide in
+the networking index. |
+| 6 | Checked `git describe`, the Makefile version, HEAD, the file blob,
+and local history. Compared the guide with the candidate’s parent and
+ran both dry-run application checks. The guide’s final `git status
+--short` was clean. |
+| 7 | Read the MCTP maintainer entry and the latest 20 local commits
+under `net/mctp/`. |
+| 8 | Checked the scope of the entire diff and the rendered paragraph
+against the local declaration. These establish the reader-facing error
+and its limited severity. No reader count was available. |
+| 9 | Compared the verified scope, application, and rendering results
+with the six requested criteria and the checkout’s stable rules. A full
+documentation build was not run. |
 
 **YES**
 
- Documentation/doc-guide/kernel-doc.rst | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ Documentation/networking/mctp.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/doc-guide/kernel-doc.rst b/Documentation/doc-guide/kernel-doc.rst
-index 8f4042be23104..48f62e59c455f 100644
---- a/Documentation/doc-guide/kernel-doc.rst
-+++ b/Documentation/doc-guide/kernel-doc.rst
-@@ -422,7 +422,8 @@ Domain`_ references.
-   Function reference.
+diff --git a/Documentation/networking/mctp.rst b/Documentation/networking/mctp.rst
+index c628cb5406d2d..3bff00c11702e 100644
+--- a/Documentation/networking/mctp.rst
++++ b/Documentation/networking/mctp.rst
+@@ -19,7 +19,7 @@ networks.
  
- ``@parameter``
--  Name of a function parameter. (No cross-referencing, just formatting.)
-+  Name of a function parameter, struct member, union member, or
-+  enum value. (No cross-referencing, just formatting.)
+ An interface (or "link") is an instance of an MCTP physical transport binding
+ (as defined by DSP0236, section 3.2.47), likely connected to a specific hardware
+-device. This is represented as a ``struct netdevice``.
++device. This is represented as a ``struct net_device``.
  
- ``%CONST``
-   Name of a constant. (No cross-referencing, just formatting.)
+ A network defines a unique address space for MCTP endpoints by endpoint-ID
+ (described by DSP0236, section 3.2.31). A network has a user-visible identifier
 -- 
 2.53.0
 
