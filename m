@@ -1,69 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.108
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797845948;
-	b=ta0dvmbthjhPEm2R1uAvsvoj7mTWMH9OR73NXsC8gZujMQ4TnG4FCYQsruwEfD90EAZO
-	 DBzr6TqJUoZz4XxqAVPaGSss3v2RwUztdnsgoCxqCth0wGVeU/o8egv1p7+HjYcXcYzFL
-	 9qkkLJ4VkeCW7S72IfmrmXPcqAf19CKIy0M4cw5IVV4K3TIVs4a/aFJ/b9QgWVACL5Jxj
-	 ga5ZMschhjGRDyJ2i3eORLhz2wO6ccGxgru4MS/WOYNnI+YFr9eG2jEolzSaZrFliRsDH
-	 /UxxlCBULTNRcMcGDmPyGmHNQ8gcm65PSl1DDSR5x4IAd3wmXpYLxy/gw+xfBJX3Ncw==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797846153;
+	b=w8ihDfev39T8sZnfrruGImqW87XD879rmvOuYVX2Vzk6840darJibJ/YrHHDSN2UOkRC
+	 aIVFE4MAvpczCFTEWgXcafgzO+IvXzHsvrzbvOq+IzY37X2o9VsamyJ0dBZ/WvwUWzSP/
+	 TBHtJRnIqtoHQWJaJaCNq1XUvtcz6xgEzGsI28u6aDda88Wmxx/MXQSnXC5qQbv+lTi7N
+	 WRBZq4xmhtBDuceB1+kLQ+Jwt2HP69/yFTPy1zpxjL2KLxCmmYHfXIhgZn2/hRw0l/bsc
+	 nQy6jMq3AIkOCjsTpUMmZK9SYHosKzJcGxf6MgiOdmInOrtc2VXEKIPtIO333Yju39g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845948;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=;
-	b=xU+ay7egErJ6E+KihQye13EaQXQiF6ilbwchs3cSlnqa7nh6zXx73S5kWbbRSlZqd1T9
-	 YTG+TJubVylbSspvBUprQudDo+qp98oNcjA816HFdd6qMh38Y134p7xtrhPPuqwE68Aaz
-	 ToqFd0ozYp6Kl0vY4TePJ5uvScNNot49Fex+224/XANtydrB8KzqKCOL4LBRIn7sCSE/Q
-	 NpBOod8LfYkAxSzmxvmNx7tzBF5QIeSq+/S0qfNlE5OVsEZYtQIXxyduBDGnXsrtWtZId
-	 RLESqkEa2xxNr75xy8oLDjhdTTU570ZCnIogOFVDSsWJKTE3Xnf5MDkG2wVVlyzw6yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846153;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=nbGYsOiYJDq5YvdPP5+2v4GsU6BQZ4jxu2rrvgxeMBU=;
+	b=2CSQ+hayf/zSCpaM/yc3VU4ioLMHJs3sSKzRqTgzZIo6wYh60DSinF9zl0ktITsEPywO
+	 qX60hI81CAbrnUMGiHH8FIwadiEy9cgXLUFmlOTQO7sPdg3xFCsPOXsqy25JnKGQHnOTg
+	 41gidKzB0FsOTQ2TWa/FIR33z6bT4nzd37ZWZcWSCkh6mHxHgQo9Lo/uXVbNZlY9mieGP
+	 zliidkQhDhQYVqspWdS41N2+E0WIWJtPzQ/jwNHEHk0KqgmAetTMfjLp1ihvAtQdWvuaV
+	 yJ8uJTyr14Pnzb+mwhDLsrQd+7ehPfe9la3sRmpOkz/HnLhZQKEhmZ7CGFsUFE4ntew==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b="NIY/J0qk";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.108
-Received: from sender5-pp-e108.zoho.com (sender5-pp-e108.zoho.com [165.173.182.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UdVd5fjg;
+	arc=fail smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717FE606A31A;
-	Mon, 21 Dec 2026 09:39:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717FE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3714C606A31A
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 09:42:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3714C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=NIY/J0qk
-ARC-Seal: i=1; a=rsa-sha256; t=1797845387; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=F9BzRDHivcty+azzPWxNKVYJeNHQNRBpSW9wIaHqdMX/TfefTjs6Erh0kZ/J6iBN9S1XhnXU2IjwwLscYPKri7pcRFVV1uyf2rLDkwAOkag2ikn3v6ipcylb30JeaXDk924vCSVwRn1965oeBIAyFtNoqIIHQQs1rmYlIpQm41s=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797845387; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=; 
-	b=ezV6dBv0OxHp5Y3CRdieZ+7DmlDCUhVqPuisL/iPr/r9KpvHUJw3GtXK9vbNK4qtDkne5upPZfIql2MXVWXUmBS1VlgKUIr18cEtUCGahnYWFBiAwzG3qwWSd3JoLKG2UtxmXszFycOXthOS3+nlDXlLBU1qtSpWSKw2sNs37lQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=NIY/J0qkfUZMsllQXM3h5+vSQOp6vk3bz1bCqyMoCU/0AW2q4s9vCnELNgz6i9aOFkPtRiT2gprTFyR23E9IRcjAktKjOtz/6vUqTLvxIDGY/6qyik+t7aE1Bdg8M6Ma2+B9iFJpB2G56rqGcPBoYvqhBU/epAXyrkeONwIiCjY=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17978453865131007.189795171161;
-	Mon, 21 Dec 2026 01:29:46 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Jean Delvare <jdelvare@suse.com>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Frank Crawford <frank@crawford.emu.id.au>,
-	Brian Mak <brian@bmak.me>
-Subject: [PATCH 9/9] hwmon: (it87) Restore limits and settings after resume
-Date: Mon, 21 Dec 2026 01:28:29 -0800
-Message-ID: <20261221092829.1053733-10-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221092829.1053733-1-brian@bmak.me>
-References: <20261221092829.1053733-1-brian@bmak.me>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UdVd5fjg
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94c91e29ebaso559796885a.0
+        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 01:42:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797846152; cv=none;
+        d=google.com; s=arc-20260327;
+        b=A467KH/gSz3WoranbQzrgDQGxC8GsC7JvnqwD7LI/p6yK5/f3zxS4SbuGtVxUMobF9
+         g3bv9yuviWpGI4+yZqfrY1EHBaYG4KFPL1IRO6pEBDu+Np/2eHHwGokR7vlNWmYobf72
+         M5vSLQbrzGPmPZda+AvZjqfUh6wkqmfVrh4DovbrV0oOcYKqQU5PU8IOxoSnF5jlXvLV
+         zd5d+dIluhERMpjLIsxpxUd5EnLl/pvkL2L4xJe+2hQZlubGzcCU/fdITyof1O0cLn9j
+         6Cd7DJ3dC2S+SsXh7mQBu98Td5ZtxvF2JtSkEZrVmHq7ls9gW1dPDd++z3d4vAKDUO7E
+         hdXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=nbGYsOiYJDq5YvdPP5+2v4GsU6BQZ4jxu2rrvgxeMBU=;
+        fh=Fyk5hBt3BLJdSd62FXSaDwgJY8xAid9HpbSdj3Qg3mo=;
+        b=XeKzeerJrqMNf1t6OgDE2KZYF0qtOQteO1Rn4X20C5z5QnPhaYdXOzgU5HgZM1WPFI
+         4tNtpOwBUvP9jIlUzlXnFvse7ZW6JE56BNHFKlqbalPVywVBbolFYNDOD8V194EFGfIp
+         dLud70lYJAS+mJkZoQVkhAU041410hOlHhTauAJkHHHOltYQJhyOoYTYZGBBpJTyqVc0
+         4yyhtJBwe/owJKG4ljPRmdVUKy62p1HzBW7/sQY7zOwudeAiqdoDYCvhjN0VRHO38MUN
+         cq46Ypmcio0jDkCQoVoUSkPxuerj2pql45xOctHJ5Kt+txkpsi/I7PaqcHn3qJjqBmAV
+         IQMA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797846152; x=1798450952; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nbGYsOiYJDq5YvdPP5+2v4GsU6BQZ4jxu2rrvgxeMBU=;
+        b=UdVd5fjgOnBckwWkcQysW7EOark3yrtLQq0+E3kvgs9h9p+oElJnchvWrMzC4y/ibo
+         oug0axfaZuHXp/H9jff0WcUOgeMYVa4xhGey5FZzeK4hxpJzapzRLYPrt/aWFJTwDxHG
+         1GNDXg/4i7uEm6wRENF1WL7Eu8hUmRVfqXuIwf6Qvmt4WfAlZQEvwhRrmOjbO+VZ/Wtx
+         IthW5Dcl3glrShhTlIzZs7e79AHMdFLeoAQ4tNCl5eZOogtjEKq40SdcGLeeZrUkkPgQ
+         LHR+a7qrw4b9d/41wcjCslWlNUAci/lMnozkTYVYytpHKjcju1Kf+Q3Yj5h5daOOuec2
+         GXbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797846152; x=1798450952;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nbGYsOiYJDq5YvdPP5+2v4GsU6BQZ4jxu2rrvgxeMBU=;
+        b=qnpnn4+kRz4cv1sNx0W8uB6JZj9545xaiNexqCHMrY9tg46JoBBXvhqhkrwGwZXbGC
+         0l+NPmvwGdKK5LS88/mKMO0IhunJ5uMU1p1bJEkU4paChZNkmMW/+oMdPw9jeaNG2Fsd
+         x0CsEh+Tih2kwNSVDWPTHNpeCTOySFlygvEC93uNbWfIT1fiYBUW3HRg61mT/n2T4Kpd
+         VUYcGMEiKb2HFKRJQcwKLlvBobzpuLrTmOo8G3TO7RXOPW3+xdXroomTInO7WknoqnYd
+         CHNSHbXOl1v+cycxXZFYS70jYVKvGJmANNIixuxWdEEu/agMyZInylbGqN+UbslM49wW
+         rTcg==
+X-Forwarded-Encrypted: i=1; AL+hErGDGElbkXu0a4pHHuPyhhQWAdZ4tgCffhtvve7O2wHKIrAaAUdsMDoSaC59IXg5tXx98VQMChKOJDo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBvHzefRarS5kPLLN1mcdhsxOEsny16McozjEyTxKCjbf8yD7f
+	eHdb6rK14WBuh2rPh8LsVZFP9yqT+EJDKahnJ3PCWr1BZHQWUWknF+RNSdjTwdFyCOqv/T5uiSx
+	6EX+Dbuo1uw2fRy6iIZRJfE7FdqyMwWY=
+X-Gm-Gg: AZFdTZfq0aoeFTXyrQk2rUFpGhTV1KSH80Ho25Bm7d5+4ymGSROKe18l83BtYnamg+M
+	H3VdZpgaohA3p9zLGb383dQDTRYJ9zq2w2fsh2yzJm+RSrvLMDz2At6uwaQO7D9tDC/a5PmTpKs
+	R7UnNYHdUi4Z3lWahdGlYkE7nrVP4QkCreZZ+g5uF6hca2j+eDMWrLRsPfkH7ZinSo5Klnb1xtO
+	qP+M/Q2YR7qQBdrop98KWSwup5TR1NwaAS4kWymZRTGUwjs+FSnKwrpGfkHW/XUH4ZifJjQfABh
+	boDe5bfrcrtDMAQRDC0TMz4GeFq3yP2Ef//ZhKG7wSpE8MzeT1iVJL+hPMK/NG/LYLcAD+Jw/2i
+	N4UjKEfo8LqkiX2MDEBCsw2jXwwOBobe8NCyATHuYgL/qqidYhnFpQ34QnVd8+gzXj/RmWlzkcG
+	0EhGnek7V6gFuPWNkhardV7B6hNaW+hqPiJGVa/k3OtVbtTsVAQ2HIxBYDi85/C+21Ud2ZzhlYn
+	VrAUL9ffYbGspusoRkhvw==
+X-Received: by 2002:a05:620a:2941:b0:94e:49e3:9f26 with SMTP id
+ af79cd13be357-9520c3262ffmr1112008485a.80.1797846152047; Mon, 21 Dec 2026
+ 01:42:32 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,168 +105,38 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+References: <CAMrKeeFe7BYfWAecjC+adkWZtB=S=N0Mvc1b_n7gerVH2Uk6zw@mail.gmail.com>
+ <20261217013623.622920-1-willemb@google.com>
+In-Reply-To: <20261217013623.622920-1-willemb@google.com>
+From: Carson White <carsonwhite060@gmail.com>
+Date: Mon, 21 Dec 2026 18:42:09 +0900
+X-Gm-Features: Aa3M54ogJnwSjtEagtQrVW6dguhIXEeW1B_Z6dNm2-xB_I5TKNhUEo0seMYJL0w
+Message-ID: <CAMrKeeHq+zWZyTT=y=33KiR+mUjhYrQEVhvWJL4GaBc58FmeBg@mail.gmail.com>
+Subject: Re: [PATCH net] docs: networking: ethtool: Fix the C33 PSE substate list
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew@lunn.ch>, 
+	Jakub Kicinski <kuba@kernel.org>, Kory Maincent <kory.maincent@bootlin.com>, 
+	Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Some systems reset the chip during suspend, which loses the limits and beep
-settings set by the user. This was seen with IT8696E on a Gigabyte Z890
-AORUS ELITE WIFI7, where the limits and beep settings are back at their
-defaults after resume from S3.
+Hi Willem and Kory,
 
-Refresh the cached register values before suspend, and write the voltage,
-fan, and temperature limits, the temperature offsets, and the beep settings
-back on resume. On chips with fan clock dividers, restore those as well,
-since the fan limits depend on them.
+On Wed, 16 Dec 2026 20:36:23 -0500, Willem de Bruijn wrote:
+> This patch does not apply cleanly to the current net tree. As a result,
+> the NIPA checks could not run. Please rebase onto the latest net and
+> resend as v2.
 
-Do not restore the fan control settings, since the BIOS can set its own
-values. On this board, it sets its own fan curves again before the driver
-resumes. The nct6775 and w83627ehf drivers do not restore fan control
-either.
+Thanks for flagging this, Willem. I reproduced the failure with the
+original email. The diff --git line was split in two and the tabs
+in the context lines had been expanded to spaces.
 
-This applies to all chips supported by the driver, but has only been tested
-on IT8696E. If the chip was not reset, the same values are written again.
+I sent v2 to myself and verified that the received message applies
+cleanly with git am --whitespace=error-all to a copy of the RST file
+from net at 57f37cc793dc. I'll recheck against the latest net before
+resending with git send-email.
 
-Signed-off-by: Brian Mak <brian@bmak.me>
----
- drivers/hwmon/it87.c | 83 ++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 73 insertions(+), 10 deletions(-)
+Thanks for the review, Kory. I've kept the same RST edit and
+carried your Reviewed-by over to v2.
 
-diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index ecb22f9b0f52..097bf02afb9c 100644
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -1827,6 +1827,18 @@ static ssize_t set_fan(struct device *dev, struct device_attribute *attr,
- 	return count;
- }
- 
-+static void it87_write_fan_div(struct it87_data *data)
-+{
-+	u8 val;
-+
-+	val = it87_read_value(data, IT87_REG_FAN_DIV) & 0x80;
-+	val |= (data->fan_div[0] & 0x07);
-+	val |= (data->fan_div[1] & 0x07) << 3;
-+	if (data->fan_div[2] == 3)
-+		val |= 0x1 << 6;
-+	it87_write_value(data, IT87_REG_FAN_DIV, val);
-+}
-+
- static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 			   const char *buf, size_t count)
- {
-@@ -1835,7 +1847,6 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 	int nr = sensor_attr->index;
- 	unsigned long val;
- 	int min, err;
--	u8 old;
- 
- 	if (kstrtoul(buf, 10, &val) < 0)
- 		return -EINVAL;
-@@ -1844,8 +1855,6 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 	if (err)
- 		return err;
- 
--	old = it87_read_value(data, IT87_REG_FAN_DIV);
--
- 	/* Save fan min limit */
- 	min = FAN_FROM_REG(data->fan[nr][1], DIV_FROM_REG(data->fan_div[nr]));
- 
-@@ -1860,12 +1869,7 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 		else
- 			data->fan_div[nr] = 3;
- 	}
--	val = old & 0x80;
--	val |= (data->fan_div[0] & 0x07);
--	val |= (data->fan_div[1] & 0x07) << 3;
--	if (data->fan_div[2] == 3)
--		val |= 0x1 << 6;
--	it87_write_value(data, IT87_REG_FAN_DIV, val);
-+	it87_write_fan_div(data);
- 
- 	/* Restore fan min limit */
- 	data->fan[nr][1] = FAN_TO_REG(min, DIV_FROM_REG(data->fan_div[nr]));
-@@ -4256,6 +4260,61 @@ static void it87_resume_sio(struct platform_device *pdev)
- 	superio_exit(data->sioaddr, has_noconf(data));
- }
- 
-+/*
-+ * The chip can be reset during suspend. Restore the limits, temperature
-+ * offsets, and beep settings from before. Do not restore the fan control
-+ * settings, since the BIOS can set its own values before the driver resumes.
-+ */
-+static void it87_restore_settings(struct it87_data *data)
-+{
-+	int i;
-+	u8 reg;
-+
-+	for (i = 0; i < NUM_VIN_LIMIT; i++) {
-+		if (!(data->has_in & BIT(i)))
-+			continue;
-+		it87_write_value(data, IT87_REG_VIN_MIN(i), data->in[i][1]);
-+		it87_write_value(data, IT87_REG_VIN_MAX(i), data->in[i][2]);
-+	}
-+
-+	/* The fan limits depend on the clock dividers of older chips */
-+	if ((data->has_fan & 0x07) && !has_16bit_fans(data))
-+		it87_write_fan_div(data);
-+
-+	for (i = 0; i < NUM_FAN; i++) {
-+		if (!(data->has_fan & BIT(i)))
-+			continue;
-+		it87_write_value(data, IT87_REG_FAN_MIN[i],
-+				 data->fan[i][1] & 0xff);
-+		if (has_16bit_fans(data))
-+			it87_write_value(data, IT87_REG_FANX_MIN[i],
-+					 data->fan[i][1] >> 8);
-+	}
-+
-+	/* Bit 7 enables writing the temperature offsets */
-+	reg = it87_read_value(data, IT87_REG_BEEP_ENABLE) & ~0x87;
-+	it87_write_value(data, IT87_REG_BEEP_ENABLE,
-+			 reg | (data->beeps & 0x87));
-+
-+	for (i = 0; i < data->num_temp_limit; i++) {
-+		if (!(data->has_temp & BIT(i)))
-+			continue;
-+		it87_write_value(data, IT87_REG_TEMP_LOW[i], data->temp[i][1]);
-+		it87_write_value(data, IT87_REG_TEMP_HIGH[i], data->temp[i][2]);
-+		if (has_temp_offset(data) && (data->beeps & 0x80))
-+			it87_write_value(data, IT87_REG_TEMP_OFFSET[i],
-+					 data->temp[i][3]);
-+	}
-+}
-+
-+static int it87_suspend(struct device *dev)
-+{
-+	/* Update the settings to restore on resume, see it87_resume() */
-+	it87_update_device(dev);
-+
-+	return 0;
-+}
-+
- static int it87_resume(struct device *dev)
- {
- 	struct platform_device *pdev = to_platform_device(dev);
-@@ -4275,6 +4334,10 @@ static int it87_resume(struct device *dev)
- 	it87_check_tachometers_reset(pdev);
- 	it87_check_tachometers_16bit_mode(pdev);
- 
-+	/* Without valid data, there is nothing to restore */
-+	if (data->valid)
-+		it87_restore_settings(data);
-+
- 	it87_start_monitoring(data);
- 
- 	/* force update */
-@@ -4287,7 +4350,7 @@ static int it87_resume(struct device *dev)
- 	return 0;
- }
- 
--static DEFINE_SIMPLE_DEV_PM_OPS(it87_dev_pm_ops, NULL, it87_resume);
-+static DEFINE_SIMPLE_DEV_PM_OPS(it87_dev_pm_ops, it87_suspend, it87_resume);
- 
- static struct platform_driver it87_driver = {
- 	.driver = {
--- 
-2.56.1
-
+Thanks,
+Carson White
