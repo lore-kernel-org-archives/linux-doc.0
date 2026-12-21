@@ -1,99 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797850231;
-	b=MkuL/hdCnPPJ7QS3fZ+5/9pIr6Db3dNvmFexNFmX5bP+NTtRvwb2KVN5y0+pP6PW4Jqh
-	 6eVqCv+eltnxqKwxlL6bJoeipFnk/hA9ovBB7/0icZ5mItX25fNRvPx//sQy/W1oP+kWb
-	 6FGeMTZhR/Kg09Y0vXHli9aGNZzCqckdP4+9TbQ5M068Mg0f8oZLiYpxJYI4f+N7q2qjj
-	 KJeP2GKxCsI+43JMmVwdD4bgnqwybIqXO+LIrGwcCGYCjj5VsyWOOp9sUl567xQM3c3ZE
-	 KAeO7007uy/05I5x5nIRKK5mw57CYet0qyBxLps/BtY5oNQPQ4jtMFqsPqMbpzg/KZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850231;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=V3tmLLAXGEpwkRiE9sE2G9GcQxjScGiVKePhvg1RVyc=;
-	b=h0aDJJSeweVeDhqj7YvEgB8o7zNn4Bi39L5Atx7NZmSsB1mMKF8vr+Mwk1sEIKH8e3z5
-	 wHlab/vqEViHsNC6ty9nLs2TQUppS8GFAvnElF4oYUjxAOVbNqTdfcLsnoPvOG7V7UNlN
-	 SuOrkLC7w7VcGITPDZFePnUphhx0BhQ66tWfg4UUOxsnh2oKD+LYB0iCtZTTKhqhEPxFV
-	 qujwQiEPUYd58wn1ncRkccRjwI65DoYFulUu3O8mrQtca5WUnNuiv/Y2UKPbq07k/A5L8
-	 JaNKYxSWvy/Ccepg6pPSWWMtWat0MzYZseVLwe6Es0GWYOr0HKxj2RC9V2TVQV3iEuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qnPFo+PC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.38
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010038.outbound.protection.outlook.com [52.101.85.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA50D606A31A;
-	Mon, 21 Dec 2026 10:50:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA50D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797851689;
+	b=JpXGN1V2ef7x9UWRnpOyDjFQ7FhJn+/rC3S5x4oyiV9agAYShg4MsFgUsm6DX+iZUY2m
+	 wsuC5LEgAgjGS7ECYz97jHa1FnyvMlam0wvp5nfS3hSLIcXUyuLWejpw8EpFRJ7spqZnD
+	 K67m0LWT+Q2t+5xgrL5YbTRYRf5LvdugAPImpi8e5UesMhn7o3Z+HHb6SNfpDnt9Dfs9u
+	 EPQYUIqofEvD6bL8yv/l4AScKpczzEacpAsgfVpabxdxrUuLYeIXn/bnzA+6w3oAph3IY
+	 Nv49wrgRH0L+/wSuR5FUUDAKL0Jo8I83I+/1OmQRgGoXI/WrXvrkqQh2dH7vKVPO7hg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851689;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3megvBqZF/WK6NEqMZXo+jQsI1yPKUWsdi097YSBGX0=;
+	b=U4p+xycEGpzadisIU5ZgOhgX86jpHMclJmibflQQLw1VRBeJA7RIz4wCTg3P7BccKyx2
+	 EpGYXehkjEtk3R6ziI+jFsGv9MeBZu47lAMTPMN3qyvHuD+JaV5X5s3QYPeTk09Imcnlk
+	 r6H3Fu+pmVmwClgK1oeuCAv35WNtlIxJA1VD4Clu1uNH+TP5H7hRlt5knMB2BsCgGPmqE
+	 gxcO/2n1dM4lVrOEBN/zf0K426CSA7eU1Yw5Smp+ymYEAw6XH4kjGfx3cFlmR75o2rgvc
+	 B31h4kxQKQWWY09MKvKEsz+AAvnVfqe1dw+dNKaNDa/lkGWGd9AYxcJIlS+gYtPTjJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=IPtNrmrq;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37A2F606A334;
+	Mon, 21 Dec 2026 11:14:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A2F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qnPFo+PC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=B/vSigVZ3jVAjdRc4vH1qCmU+f43QybNbDgdXdbfzn0++U8bVroOruUNh/rKS9x1QjALILA2XQr1morZsc0S7TsRR0xaQX2c2gvweEzVz+nNMlk6sgQSk0098HYmd4kQuPyQqTWa0OZhKKXbVPa3Dr0+LHtpR9jwE13LLKvXCUAEsVY5apLnUet2rAlBHCeoPGLbafmCUOmiX0cEjalMWxKNkpp6BnoPG3gpgvOgjhoNu5BqKKv7jlPz/o2d9nvEZOFXLH+ojvsdXJIn0oxLK92z0WhjFnojSZvjnHQtzsTcsuSa2tEEQN2FdOSE4dl5FV+J7iN1O9I7pdLucxfx3Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=V3tmLLAXGEpwkRiE9sE2G9GcQxjScGiVKePhvg1RVyc=;
- b=jNum0mVYX/uT2OFyLeQ0YW/KAFNxmx/1Yg4C/HCJyGGxG4LJwQnsuoq2U3PTMATFSF4C7BFFDwpWcWuPs6m04nR0GO9+2frodypWXtNjTjpk+v1pXXq0ftYSAJHG5R/cJDU2DjI2DhNVSuKUSVl4biJZCt7cZ6/owCqHdTpe7mTGGSG8dnjWcVbmrs7VwwvKKgo+pKlmZUVd4DwtsrKb1xxd9rW/2a0RrGYi4ofI6YyKKSOhqD5RtW7qAKy39I5ltnmv0sA4+MCdOZFRcMYEJ9ML07DnV4Q76cSeyMX2aToMQ4hXIZZu/KJ4xI3SkvSvEukV90bHlnSL7/vW9ZwG6Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=V3tmLLAXGEpwkRiE9sE2G9GcQxjScGiVKePhvg1RVyc=;
- b=qnPFo+PC7XPk655pcTskCiajGG2QdNZeB3zk+0jt8XGDc4NjPjMR8xxP9JIuvqpL6nmMTz3Ems4KI/O6KmsFbNjhg3eMItFu8ThDpHlU1CbHLqNxU0qBSTpcW2YTSAmro3dztnII2GabO2/KI15R3RIIN3ODW8QEq3Mn5SIUb9w=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from LV0PR12MB259608.namprd12.prod.outlook.com
- (2603:10b6:408:3ef::11) by CY8PR12MB8266.namprd12.prod.outlook.com
- (2603:10b6:930:79::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 10:50:28 +0000
-Received: from LV0PR12MB259608.namprd12.prod.outlook.com
- ([fe80::d791:2bb7:b2ca:7b9f]) by LV0PR12MB259608.namprd12.prod.outlook.com
- ([fe80::d791:2bb7:b2ca:7b9f%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 10:50:27 +0000
-Message-ID: <88290115-02ef-4c13-891f-3e096d19e038@amd.com>
-Date: Mon, 21 Dec 2026 16:20:18 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 2/4] dt-bindings: hwmon: add DIMM thermal sensor
- properties
-To: Rob Herring <robh@kernel.org>, Akshay Gupta <Akshay.Gupta@amd.com>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, linux@roeck-us.net,
- krzk+dt@kernel.org, conor+dt@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, arnd@arndb.de,
- gregkh@linuxfoundation.org, naveenkrishna.chatradhi@amd.com,
- Anand.Umarji@amd.com
-References: <20261116120228.865196-1-Akshay.Gupta@amd.com>
- <20261116120228.865196-3-Akshay.Gupta@amd.com>
- <20261201024149.GA3978064-robh@kernel.org>
-Content-Language: en-US
-From: "L k, Prathima" <prathima.Lk@amd.com>
-In-Reply-To: <20261201024149.GA3978064-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0093.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1d4::19) To LV0PR12MB259608.namprd12.prod.outlook.com
- (2603:10b6:408:3ef::11)
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=IPtNrmrq
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 94671C9336; Mon, 21 Dec 2026 20:14:40 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1797851680;
+	bh=VXa/SsmD0yPM9soEgq8B1ootjWxQSDrYPpVJVPYJBKU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=IPtNrmrqs4Dea0CnPJ19ig8LQhkwGK2ZvsMuWxUL1LO+OXvjuuQce9Wx7rLn3shjL
+	 RLo6e4fsdJFyAuuUo/rpJ04JWZAX8sC407ukRgWLOJhjomUb0kCgXaRF1UWtThxsbq
+	 HvgWPkXddz9IX2rRxvqxN3H1+NbysNrV45FR7PcremV/g1IhcFlXUK5V/wyxP77F+u
+	 B9GGwqbbQYOO85ewNmtCekhMJ1oZKwGzSBIZYoVPnAtuf0nb+P8cUeVMVKFJ7stcaN
+	 P5KyI0ku5uyZ6e0Izy/Rz7vUCIGvGzVINusm+pFu5iEEQTx7puVeuGnBPe2qquIYZA
+	 OyK8XhC2dOODA==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Eugenio Pérez <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	Björn Töpel <bjorn@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [PATCH RFC net v13 00/10] more virtio-net csum hardening
+Date: Mon, 21 Dec 2026 20:14:20 +0900
+Message-ID: <20261221.rfcv13-reply-mst.zakinko@snowrabbit.org>
+In-Reply-To: <20261209124715-mutt-send-email-mst@kernel.org>
+References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
+	<20261209124715-mutt-send-email-mst@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -103,218 +84,355 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV0PR12MB259608:EE_|CY8PR12MB8266:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5672e191-9acc-4c50-a8cf-08df5f503999
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|10067099003|261009223027099003|18002099003|22082099003|3023799007|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261021123027099003|11063799006|4143699003|56012099006|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	jzfHzyKrY/G2xuvGxXUyQIYdAxp3JcUCN6j+AOTYRoWhQ+s00iNZt5t/rEezVn93UMP/3OkGnVwBGPebG/mub7rVRWyVNRo15GPsfYTkYQZNtjgE5LoB5HOcjWcvTGCvroSLTd5kJg2HNukIaRb6xfFyDN9pkvgs6AkON2MmnXQnYVDyFyxSEPpeOVCvNAcVvFnKYbV3E6ZXUz3zHsDlL5ETcamr8OFK2Lo62w0s9abPcicoiIJP73emGvfcHOlKFJRbtbZJ1EbUvUytm2xcK0HnPuYgHEv8Vf363pcTM0iEK6Gf4xj93x66DzpycZ9j73E6GoK5FB7B2Q3VMxYZpz2yQGYGQNBeBW3AKL3I+y3y0DIC7HgfmDq87qMvHksBU1WSPVFubQnm24o0kZLhpEEzDeM0iGWDCG3efDNAOvXaS45m/ta81008t/1ShJUopQKaNOsGxldXs+pzd/SxQMXjhADLB64bB6+7YtQdS4Tq600Hs/QgxlXHd/G/cY5r5GwESku1Rnn57haViJSNk9Us/2RBcwzd6HfU961GGaqkneekRI39YKGIEtpAjiqGhMjt6FSb3QWC8SAXwCafTf1Hjw1S+ifAf9j2yFnFjKk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV0PR12MB259608.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(10067099003)(261009223027099003)(18002099003)(22082099003)(3023799007)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261021123027099003)(11063799006)(4143699003)(56012099006)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MFRjVjhxMXhnVzZRV2x3dm1qRHUwdnpnTlVyVi9XSXRiLzJjd3BqYzBQaS8x?=
- =?utf-8?B?OXdNSkVJbzdxeVBRWTNKVU5vVmlYRklhOWh5ZkxMR0lEdEIyblJRZXJTWGN3?=
- =?utf-8?B?Y3ZtQ2pFRnZJZHFsOUYzb1NUYVBGd1VsZ3FGdXdDcm5PYWhWZkJ1ZXBjNDM5?=
- =?utf-8?B?Sk9OOTBxb1kzMmxDa3ZRRmpKWGszamc5dy9CWE1EbXFpWlRpZldjdjZ4R0ds?=
- =?utf-8?B?SGs2UHFjY3VOSkhhR2JnVGNpb2xMNm9aRUFKSzRzU1d1Zm5YVFRvWXd5MGJ5?=
- =?utf-8?B?UkRDMldWUUY4UGNpQjJQcksxYW9zUWlLS1RlSTdRaE1IMGt6NThsSDhVZlhy?=
- =?utf-8?B?MXk4dkpQM1poM1JQWWFEVDRQQVJIbXZvZzVSZ1hhRmpsOEJUbGJGYi9lUmR4?=
- =?utf-8?B?eERwWGovUmdVVnQ2ekNrd0laRWJlQ1VLZkxzWXhOUzlTdkpHMFR0cEZlZ3Uv?=
- =?utf-8?B?dW1SSWxwcWVZdUxPVVdENmgxZXhPdHlqZ1pCaFRPenA5K0FLVHVEWmlQSEEy?=
- =?utf-8?B?dmJremd3TkxNdHY3eVVFemhBNzlhVU1zODJBR3ZYbHZySmRvam9oUHFyWHlG?=
- =?utf-8?B?V0YrakU3U2MveXZmbVJlNW1uZ3M2eEQyZUd0Zm1Ea3FJdEU0VnYrSHNZd1dt?=
- =?utf-8?B?VTNSWklUbEF6NldjSzNMTEI3anJEZUVUN0VOMUIzdzByUncyYWdlbmRMWUtE?=
- =?utf-8?B?OVRvMXc2elpLV3FNQW14Tk84Nll3Kzhxd0JCZjAybkt0NTZ5ZW9IWlVDMWxj?=
- =?utf-8?B?d29XZHdYSzdpWHd3RjBMa21QTU9haTdwWGF6QTRpM2ozVVZMOTFrRWtpVXhS?=
- =?utf-8?B?dFZ2bk9yR0NKa0xZVGdlb2tjZFpOb3BHOVFYNERmbHhYTzFTWTMwQzNWRlZr?=
- =?utf-8?B?RTNodmY0R0tIcWZkY3B3QlFVTCsyQmRXMjBmRURKTG5jWFIveFdtUXVZQXFL?=
- =?utf-8?B?RUNQUlAvRmlXZUNKUEY2dmo4aFgvbyszTkNvKzRRS3VlbVlFc3hUM1lGdTQ3?=
- =?utf-8?B?VTZwSHJ1OWtESkE0MmtWWlNyZE5SQUJXRThVbDhOOGlERzd6b2tJZ29kOXdh?=
- =?utf-8?B?b3FBVzR6ckwxbk10UzFpTnBvM0UrYjNHQmVMRjlLRnd1RFVPYWVtVnNHbkE5?=
- =?utf-8?B?Y2F0UFR3OVVnbENKcTZhMnRXZDRXbDM0S3p3eEZxMFNTcWNpL1drYzJvYVEw?=
- =?utf-8?B?OUJZcFZJTVVtL0lmWk01VlVickQ3OFpaZEppU2ZsaHBhMDFnTkxzbGV2YjdE?=
- =?utf-8?B?M2o1VlB1anNpS2VyaVZWeXNLMys3dnlpMWtwZXdBVW1IYTZmekxBNkRMak1M?=
- =?utf-8?B?cUQ2cjBHRVlzL25nS0EvU25hU3E4Qks3YWtQa2lyUDdRWEVDVFoydGEybnMy?=
- =?utf-8?B?MlB4MEZEam1GdlMvMG1yTjFpOXhlVjBYSHpUTEJ0VjVTbjRVNVd2RUdHQVpt?=
- =?utf-8?B?eXBwWVQrajFVc3pIYlB0Y2tpa1lPY29jcHBxc0pLQlRncHJIQjhORE5qUnNa?=
- =?utf-8?B?ZXJuY0QyeHhpK3pwWUdmNDNEL09SRXFYMlR1K09xRGdHWU5UdHRrbGY2OHpm?=
- =?utf-8?B?WkJCcldiUEVGd0hKRllMMklaTHR6QWxaUTZGMXRpdkVxcjg5SmpJQW1qRXIr?=
- =?utf-8?B?US9NalpKOFVhdkM0S1ZsZ054UHhnTFZGaGRpbXhQTElkTittRzYrVWJ3bUxF?=
- =?utf-8?B?NWJIUm5jbElVbThRRFk2alc3aDhjWWh4UkhEbFR1b1FIUXpOVkRrcktPeVRQ?=
- =?utf-8?B?YnczQytKOU5HWngvcFV5TWFPT3drb0RvQ1FVTVN5L0FyakpuVEJWTTR3RWVS?=
- =?utf-8?B?ZGtjMExTWkxhUTg2QitNcnkwNFh3cnhwWkhvekR0bjYzMm1tVEZwWXp4Zmhk?=
- =?utf-8?B?ZzhxdE1vMDBOM05kYVRwbDVhVVdlNnFCbWV3WTFTckR5WXh3NkJqQ2hiV2pG?=
- =?utf-8?B?MHdtQ25jWUQ1TUdXVTU5dGF5U0JvbmU0TlppSDBNOWxQZisrekFlQkpETlB1?=
- =?utf-8?B?QW41THp5UUlvelZtQzByMlRrSkFVK1JybWtEd3YyNFE3eVp6MEoxY0c4TE1N?=
- =?utf-8?B?eGZhRGNQSXRQWTVuTGJWUFZiRTdkR041VUZhZzFxOGpQanFnTGM2cGpZRVhL?=
- =?utf-8?B?Uk4yQUptei8yU2UreHBjUlB3SXhDQVdUdXVBMkNWK2U4MjZaeXNlK3RFZDN4?=
- =?utf-8?B?a0g4SzQ3TmxPeEZyQzRSWGozWWt6UFN0Z3Qzd2VoSFoxNHh2VVMvUUJKZk9U?=
- =?utf-8?B?WkFSOXlzNXZJYldseUVPTUFBbzlHZGhBaVozMUxoaXllOVFDb1BoZGxiV2hE?=
- =?utf-8?Q?oSKa6OumQm7iiJ4+10?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5672e191-9acc-4c50-a8cf-08df5f503999
-X-MS-Exchange-CrossTenant-AuthSource: LV0PR12MB259608.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 10:50:27.9218
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: I67OJpPUMkott/quEx4PUFR4q4gojlBuwBvf+vRndY6jZEHCe4b6CbhVT44dzeig
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8266
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
+On Wed, Dec 09, 2026 at 12:48:07PM -0500, Michael S. Tsirkin wrote:
+> > The second open issue, completing the checksum at input under nf/BPF
+> > programs that rely on CHECKSUM_PARTIAL, is still open, hence the RFC.
+>
+> So we can alleviate this a bit by detecting that someone is
+> looking at the packet and only doing all of these tricks then?
 
-On 01-12-2026 08:11, Rob Herring wrote:
-> Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
->
->
-> On Mon, Nov 16, 2026 at 05:32:26PM +0530, Akshay Gupta wrote:
->> From: Prathima Lk <Prathima.Lk@amd.com>
->>
->> The SB-RMI mailbox also reports the temperature of the TS0/TS1 thermal
->> sensors on each DIMM (command 0x48, Mode 1 DIMM_ADDRESS). Boards differ
->> in how many DIMMs are fitted per memory channel and which sensors are
->> populated, so describe both in the binding.
->>
->> Add two optional properties:
->>
->>   - amd,dpc: uint8, DIMMs per channel, 1 or 2 (default 1).
->>
->>   - amd,dimm-ids: uint8 array of 1 to 32 unique Mode 1 DIMM_ADDRESS
->>     values, one per sensor to report. Encoding: bit[7]=1 (Mode 1),
->>     bit[6] sensor (0=TS0, 1=TS1), bit[5] reserved, bit[4] DIMM slot,
->>     bit[3:0] memory channel. When absent, the TS0 and TS1 sensors of
->>     all 16 DIMMs are reported.
-> All this is defined in the diff itself. No need to put in the commit msg
-> too.
-Thank you Rob. I will address this in v2.
->
->> The allowed amd,dimm-ids values depend on amd,dpc: with one DIMM per
->> channel 0x80-0x8f and 0xc0-0xcf; with two, 0x80-0x87, 0x90-0x97,
->> 0xc0-0xc7 and 0xd0-0xd7. This rejects the reserved bit, a slot bit
->> without a second DIMM, and channels above 7 with two DIMMs per channel.
->>
->> Also mention the DIMM sensors in the title and description and extend
->> the example.
->>
->> Signed-off-by: Prathima Lk <Prathima.Lk@amd.com>
->> Signed-off-by: Akshay Gupta <Akshay.Gupta@amd.com>
->> ---
->>   .../devicetree/bindings/hwmon/amd,sbrmi.yaml  | 59 +++++++++++++++++--
->>   1 file changed, 55 insertions(+), 4 deletions(-)
->>
->> diff --git a/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml b/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml
->> index 353d81d89bf5..f08b62133996 100644
->> --- a/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml
->> +++ b/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml
->> @@ -4,9 +4,7 @@
->>   $id: http://devicetree.org/schemas/hwmon/amd,sbrmi.yaml#
->>   $schema: http://devicetree.org/meta-schemas/core.yaml#
->>
->> -title: >
->> -  Sideband Remote Management Interface (SB-RMI) compliant
->> -  AMD SoC power device.
->> +title: AMD SoC SB-RMI power and DIMM thermal sensor
->>
->>   maintainers:
->>     - Akshay Gupta <Akshay.Gupta@amd.com>
->> @@ -16,7 +14,8 @@ description: |
->>     interface that reports AMD SoC's Power (normalized Power) using,
->>     Mailbox Service Request and resembles a typical 8-pin remote power
->>     sensor's I2C interface to BMC. The power attributes in hwmon
->> -  reports power in microwatts.
->> +  reports power in microwatts. The same mailbox also reports the
->> +  temperature of the TS0/TS1 thermal sensors on each populated DIMM.
->>
->>   properties:
->>     compatible:
->> @@ -33,10 +32,60 @@ properties:
->>         \[open source SoC register reference\]
->>           https://www.amd.com/en/support/tech-docs?keyword=55898
->>
->> +  amd,dpc:
-> amd,dimms-per-chan
-I will update the naming in v2
->
->> +    $ref: /schemas/types.yaml#/definitions/uint8
->> +    enum: [1, 2]
->> +    default: 1
->> +    description:
->> +      DIMMs per channel (dimms-per-channel), the number of DIMM slots per
->> +      memory channel.
-> You've said the same thing 3 times.
-I will rephrase the description.
->
->> +
->> +  amd,dimm-ids:
->> +    $ref: /schemas/types.yaml#/definitions/uint8-array
->> +    minItems: 1
->> +    maxItems: 32
->> +    uniqueItems: true
->> +    description: |
->> +      Mode 1 SB-RMI DIMM_ADDRESS of each DIMM thermal sensor to report.
->> +      Encoding: bit[7]=1 (Mode 1), bit[6] sensor (0=TS0, 1=TS1), bit[5]
->> +      reserved, bit[4] DIMM slot, bit[3:0] memory channel ID. With one DIMM
->> +      per channel bit[4] is 0; with two, the memory channel ID is 0-7.
->> +      When absent, the TS0 and TS1 sensors of all 16 DIMMs are reported.
->> +
->>   required:
->>     - compatible
->>     - reg
->>
->> +allOf:
->> +  - if:
->> +      required:
->> +        - amd,dpc
->> +      properties:
->> +        amd,dpc:
->> +          const: 2
->> +    then:
->> +      properties:
->> +        amd,dimm-ids:
->> +          items:
->> +            anyOf:
-> oneOf
->
-> An entry can't be more than 1 number.
-Thank you, I will update.
->
->> +              - minimum: 0x80
->> +                maximum: 0x87
->> +              - minimum: 0x90
->> +                maximum: 0x97
->> +              - minimum: 0xc0
->> +                maximum: 0xc7
->> +              - minimum: 0xd0
->> +                maximum: 0xd7
->> +    else:
->> +      properties:
->> +        amd,dimm-ids:
->> +          items:
->> +            anyOf:
-> oneOf
->
->> +              - minimum: 0x80
->> +                maximum: 0x8f
->> +              - minimum: 0xc0
->> +                maximum: 0xcf
->> +
->>   additionalProperties: false
->>
->>   examples:
->> @@ -48,6 +97,8 @@ examples:
->>           sbrmi@3c {
->>               compatible = "amd,sbrmi";
->>               reg = <0x3c>;
->> +            /* TS0 sensors of the DIMMs on memory channels 0-7 */
->> +            amd,dimm-ids = /bits/ 8 <0x80 0x81 0x82 0x83 0x84 0x85 0x86 0x87>;
->>           };
->>       };
->>   ...
->> --
->> 2.34.1
->>
+Thank you, I tried it to see what it takes and what it gives.
+
+Most of what can look at a packet between the tap and the wire already
+has a static key: ingress_needed_key, egress_needed_key and
+tcx_needed_key for the tc and tcx hooks, tcf_sw_enabled_key for
+classifiers that run in software, generic_xdp_needed_key. Netfilter
+has one key per family and hook, nf_hooks_needed[][], so I added a
+counter that nf_static_key_inc() and nf_static_key_dec() move along
+with those, for any family and hook. Open vSwitch has no key either,
+so a datapath moves the same counter when it is created and destroyed.
+One helper in net/core/dev.c says whether any of these is on. As all
+of them do, it answers for the whole host and not for a namespace or a
+device, and I think it has to: a packet from a tap can be forwarded
+into any namespace and out of any device.
+
+The sysctl of patch 7 was the natural place for it. I gave it a third
+value: 0 never validates, 1 always, as now, and 2 only while the helper
+says someone can look. It is consulted where the sysctl already is,
+once per CHECKSUM_PARTIAL packet. The default is still 1.
+
+With 2 and nothing attached, a packet whose csum_start matches no
+transport header goes through as it does without the series, and a GSO
+packet with csum_start 4 bytes off is accepted. After "nft add chain
+inet t c { type filter hook forward priority 0; }" the first has its
+checksum completed and the second gets EINVAL; after the table is
+deleted both go through again. A clsact qdisc on some other device,
+an nft chain in another network namespace, and an Open vSwitch datapath
+switch it on in the same way.
+
+What I measured does not make a strong case for it, though.
+
+The check itself is cheap. Writing the same IPv4/TCP frame with
+NEEDS_CSUM into a tap, in an arm64 VM, the median over 31 rounds is 271
+ns per frame with 1, 266 ns with 0 and 267 ns with 2 and nothing
+attached; with the nft chain it is 266, 263 and 269. A frame without
+NEEDS_CSUM, which is not checked with any of the three, takes 273 ns
+with nothing attached. So the check is some 4 ns, about 2% of a write,
+and the measurement does not resolve much less than that.
+
+And it does not help the program named in the open issue, because that
+program is itself someone looking. I bridged two taps and put a tc
+pedit on the egress of the second that sets one payload byte and has no
+csum action. A TCP packet written with NEEDS_CSUM leaves with a correct
+checksum on the base and with the series. So does a VXLAN packet on
+4789 with a partial inner checksum, since patch 10. The same packet on
+8472, or behind GUE, is not followed: with v13 its checksum is
+completed at ingress, the byte is edited afterwards, and it leaves with
+a wrong TCP checksum. Value 2 does not change that, as the clsact
+qdisc the pedit sits on is what turns the validation on. Without the
+pedit, value 2 does leave that packet alone.
+
+So it would restore the old behaviour, and the old cost, on hosts that
+have no netfilter, tc or XDP anywhere, and nowhere else.
+
+It also leaves things uncovered, and the list is open-ended, which is
+what worries me most: a hook attached while a packet is queued behind
+ingress sees that packet unvalidated; a native XDP program on the
+device, LWT BPF programs and xfrm policies have no key; and anything
+that takes packets through an rx_handler would have to register
+itself.
+
+For the pedit case itself v14 has something else, a patch of its own.
+The checksum is still completed at ingress, and an skb extension notes
+where it was stored, what was stored and what the field held before.
+Where the packet leaves the stack the sum is taken again from the
+note, and the checksum is stored anew if something wrote to the packet
+in between. With that the 8472 and GUE packets above leave with a
+right TCP checksum, and with the patch below on top, with value 2 as
+well. It has costs of its own, which are in the v14 cover letter: what
+a hook saw can differ from what leaves once something behind the hook
+edits the packet, it takes the last skb extension id, and it does not
+reach an edit behind a veth pair or a packet delivered to the host
+itself.
+
+I have not put the third value into v14. It is below as a patch on top
+of v14, so that it can be looked at. If it is what you had in mind, I
+can add it to the next round.
+
+Showta
+
+-- >8 --
+Subject: [PATCH] net: virtio_net_hdr_validate=2, validate only while packets
+ are observed
+
+A sketch of what Michael suggested on v13: do the validation, and the
+software checksum that follows a mismatch, only while something that
+can look at a packet between ingress and egress is attached.
+
+The stack has static keys for most of these already: the ingress,
+egress and tcx hooks, classifiers that run in software, generic XDP.
+net_skb_observed() is true while any of them is on, or while a counter
+is that netfilter bumps for every hook it registers, of any family, and
+openvswitch for every datapath.  All of this is for the whole host: a
+packet that enters through a tap can be forwarded into any network
+namespace and out of any device.
+
+The sysctl gets a third value for it.  With 2 the answer is taken once
+per CHECKSUM_PARTIAL packet, where the sysctl is consulted already.
+The default stays 1.
+
+Not covered: a hook attached while a packet is queued behind ingress, a
+native XDP program, LWT BPF programs, xfrm policies, packet sockets.
+
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ Documentation/admin-guide/sysctl/net.rst |  4 +++
+ include/linux/netdevice.h                | 11 ++++++
+ include/linux/virtio_net.h               | 18 +++++++---
+ net/core/dev.c                           | 44 +++++++++++++++++++++++-
+ net/core/sysctl_net_core.c               | 12 ++++---
+ net/netfilter/core.c                     |  2 ++
+ net/openvswitch/datapath.c               |  2 ++
+ 7 files changed, 84 insertions(+), 9 deletions(-)
+
+diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
+index 22faaebfcf09..5e99f6550630 100644
+--- a/Documentation/admin-guide/sysctl/net.rst
++++ b/Documentation/admin-guide/sysctl/net.rst
+@@ -258,6 +258,10 @@ When disabled, the header is trusted not to corrupt the packet, and the
+ checksum is offloaded to hardware (or not verified if it never reaches
+ hardware). This is only safe if no protocol is processing the packets.
+ 
++With 2, the packet is validated only while something that can look at
++packets is attached anywhere on the host: a netfilter hook, a tc or tcx
++classifier, generic XDP or an openvswitch datapath.
++
+ The setting is per network namespace, but only writable by the host
+ root: it is read-only in a network namespace owned by a user namespace
+ other than the initial one, so root there cannot disable the validation.
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 171ea992ad63..16368fa70548 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -3595,6 +3595,17 @@ static inline bool dev_validate_header(const struct net_device *dev,
+ 	return false;
+ }
+ 
++/* Is anything attached that can look at a packet between the point
++ * where it enters the stack and the point where it leaves: a netfilter
++ * hook, a tc or tcx classifier, generic XDP, or a datapath that
++ * registered itself with net_skb_observer_inc()?  The answer is for the
++ * whole host, not for one network namespace or device, as a packet
++ * can go on to any of them.
++ */
++bool net_skb_observed(void);
++void net_skb_observer_inc(void);
++void net_skb_observer_dec(void);
++
+ static inline bool dev_has_header(const struct net_device *dev)
+ {
+ 	return dev->header_ops && dev->header_ops->create;
+diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+index 18bbff300354..d968d801f12a 100644
+--- a/include/linux/virtio_net.h
++++ b/include/linux/virtio_net.h
+@@ -95,15 +95,23 @@ static inline struct iphdr *virtio_net_ip4_parse(struct sk_buff *skb,
+ 	return (struct iphdr *)(skb->data + nhoff);
+ }
+ 
++/* Values of net.core.virtio_net_hdr_validate. */
++enum {
++	VIRTIO_NET_HDR_VALIDATE_OFF,
++	VIRTIO_NET_HDR_VALIDATE_ON,
++	/* Only while something that can look at packets is attached. */
++	VIRTIO_NET_HDR_VALIDATE_AUTO,
++};
++
+ /* Defined in net/core/dev.c, enabled while any network namespace
+- * has net.core.virtio_net_hdr_validate set to 0.
++ * has net.core.virtio_net_hdr_validate set to something other than 1.
+  */
+ DECLARE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
+ 
+ static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
+ {
+ 	const struct net *net;
+-	bool disabled;
++	u8 mode;
+ 
+ 	if (!static_branch_unlikely(&virtio_net_hdr_validate_disabled_key))
+ 		return false;
+@@ -113,10 +121,12 @@ static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
+ 	 */
+ 	rcu_read_lock();
+ 	net = dev_net_rcu(skb->dev);
+-	disabled = !READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
++	mode = READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
+ 	rcu_read_unlock();
+ 
+-	return disabled;
++	if (mode == VIRTIO_NET_HDR_VALIDATE_AUTO)
++		return !net_skb_observed();
++	return mode == VIRTIO_NET_HDR_VALIDATE_OFF;
+ }
+ 
+ /* nsh_gso_segment() gives up once the GSO recursion count passes
+diff --git a/net/core/dev.c b/net/core/dev.c
+index ff2ac808ba75..e0ffea3549db 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -2432,7 +2432,7 @@ DEFINE_STATIC_KEY_FALSE(netstamp_needed_key);
+ EXPORT_SYMBOL(netstamp_needed_key);
+ 
+ /* Enabled while any network namespace has net.core.virtio_net_hdr_validate
+- * set to 0.
++ * set to something other than 1.
+  */
+ DEFINE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
+ EXPORT_SYMBOL(virtio_net_hdr_validate_disabled_key);
+@@ -6019,6 +6019,48 @@ void generic_xdp_tx(struct sk_buff *skb, const struct bpf_prog *xdp_prog)
+ 
+ static DEFINE_STATIC_KEY_FALSE(generic_xdp_needed_key);
+ 
++/* Observers that have no static key of their own here: netfilter
++ * hooks of any family, the openvswitch datapath.
++ */
++static DEFINE_STATIC_KEY_FALSE(net_skb_observers_key);
++
++void net_skb_observer_inc(void)
++{
++	static_branch_inc(&net_skb_observers_key);
++}
++EXPORT_SYMBOL_GPL(net_skb_observer_inc);
++
++void net_skb_observer_dec(void)
++{
++	static_branch_dec(&net_skb_observers_key);
++}
++EXPORT_SYMBOL_GPL(net_skb_observer_dec);
++
++bool net_skb_observed(void)
++{
++#ifdef CONFIG_NET_INGRESS
++	if (static_branch_unlikely(&ingress_needed_key))
++		return true;
++#endif
++#ifdef CONFIG_NET_EGRESS
++	if (static_branch_unlikely(&egress_needed_key))
++		return true;
++#endif
++#ifdef CONFIG_NET_XGRESS
++	if (static_branch_unlikely(&tcx_needed_key))
++		return true;
++#endif
++#ifdef CONFIG_NET_CLS_ACT
++	/* Classifiers on a qdisc that is not clsact or ingress. */
++	if (static_branch_unlikely(&tcf_sw_enabled_key))
++		return true;
++#endif
++	if (static_branch_unlikely(&generic_xdp_needed_key))
++		return true;
++	return static_branch_unlikely(&net_skb_observers_key);
++}
++EXPORT_SYMBOL_GPL(net_skb_observed);
++
+ int do_xdp_generic(const struct bpf_prog *xdp_prog, struct sk_buff **pskb)
+ {
+ 	struct bpf_net_context __bpf_net_ctx, *bpf_net_ctx;
+diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
+index fc4e0e9e865d..74537ac9f871 100644
+--- a/net/core/sysctl_net_core.c
++++ b/net/core/sysctl_net_core.c
+@@ -706,6 +706,7 @@ static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
+ 					  size_t *lenp, loff_t *ppos)
+ {
+ 	u8 *value = table->data;
++	bool was_on, is_on;
+ 	u8 old, new;
+ 	int ret;
+ 
+@@ -720,8 +721,10 @@ static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
+ 	old = READ_ONCE(*value);
+ 	ret = proc_dou8vec_minmax(table, write, buffer, lenp, ppos);
+ 	new = READ_ONCE(*value);
+-	if (write && !ret && old != new) {
+-		if (new)
++	was_on = old == VIRTIO_NET_HDR_VALIDATE_ON;
++	is_on = new == VIRTIO_NET_HDR_VALIDATE_ON;
++	if (write && !ret && was_on != is_on) {
++		if (is_on)
+ 			static_branch_dec(&virtio_net_hdr_validate_disabled_key);
+ 		else
+ 			static_branch_inc(&virtio_net_hdr_validate_disabled_key);
+@@ -798,7 +801,7 @@ static const struct ctl_table netns_core_table[] = {
+ 		.mode		= 0644,
+ 		.proc_handler	= virtio_net_hdr_validate_sysctl,
+ 		.extra1		= SYSCTL_ZERO,
+-		.extra2		= SYSCTL_ONE
++		.extra2		= SYSCTL_TWO
+ 	},
+ 	/* sysctl_core_net_init() will set the values after this
+ 	 * to readonly in network namespaces
+@@ -914,7 +917,8 @@ static __net_exit void sysctl_core_net_exit(struct net *net)
+ 	tbl = net->core.sysctl_hdr->ctl_table_arg;
+ 	unregister_net_sysctl_table(net->core.sysctl_hdr);
+ 	BUG_ON(tbl == netns_core_table);
+-	if (!net->core.sysctl_virtio_net_hdr_validate)
++	if (net->core.sysctl_virtio_net_hdr_validate !=
++	    VIRTIO_NET_HDR_VALIDATE_ON)
+ 		static_branch_dec(&virtio_net_hdr_validate_disabled_key);
+ #if IS_ENABLED(CONFIG_RPS)
+ 	kfree(net->core.rps_default_mask);
+diff --git a/net/netfilter/core.c b/net/netfilter/core.c
+index 44c856c1e621..cd327dd0f9f0 100644
+--- a/net/netfilter/core.c
++++ b/net/netfilter/core.c
+@@ -358,6 +358,7 @@ static inline bool __maybe_unused nf_egress_hook(const struct nf_hook_ops *reg,
+ 
+ static void nf_static_key_inc(const struct nf_hook_ops *reg, int pf)
+ {
++	net_skb_observer_inc();
+ #ifdef CONFIG_JUMP_LABEL
+ 	int hooknum;
+ 
+@@ -373,6 +374,7 @@ static void nf_static_key_inc(const struct nf_hook_ops *reg, int pf)
+ 
+ static void nf_static_key_dec(const struct nf_hook_ops *reg, int pf)
+ {
++	net_skb_observer_dec();
+ #ifdef CONFIG_JUMP_LABEL
+ 	int hooknum;
+ 
+diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
+index b2a0b09fd4a5..c71e9b0807e8 100644
+--- a/net/openvswitch/datapath.c
++++ b/net/openvswitch/datapath.c
+@@ -1926,6 +1926,7 @@ static int ovs_dp_cmd_new(struct sk_buff *skb, struct genl_info *info)
+ 
+ 	ovs_net = net_generic(ovs_dp_get_net(dp), ovs_net_id);
+ 	list_add_tail_rcu(&dp->list_node, &ovs_net->dps);
++	net_skb_observer_inc();
+ 
+ 	ovs_unlock();
+ 
+@@ -1974,6 +1975,7 @@ static void __dp_destroy(struct datapath *dp)
+ 	}
+ 
+ 	list_del_rcu(&dp->list_node);
++	net_skb_observer_dec();
+ 
+ 	/* OVSP_LOCAL is datapath internal port. We need to make sure that
+ 	 * all ports in datapath are destroyed first before freeing datapath.
