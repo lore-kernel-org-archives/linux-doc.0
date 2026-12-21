@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875304;
-	b=JpaoxcOFptoMlb7YsZg+rrxriyJ5Wmi+q4y0boWdxnZhcXPuyZnPkRSkM7qu6kxr46OB
-	 rF7PLp/6HyglwmZqScjd3S/GVY1fhW7SrEYbg1Cj3bQGb4smK7HuO/wyAEjCEeGMpz/wa
-	 bqmkJRMYey3vKAG7WORxdSjw7xsxlaVl+RhVFi4jotF/Dul29MoIhSfvhyXCzF5sN4eFl
-	 E54NebnTyALQVMLNbX/mKVknhNlQks/7ZSV5zGpADbfZOSSyWG8Yu8aEIl9bAFdZXay5a
-	 MSiV/6IVUBXnL4pbiZxvd36yF2vR3UXonUAdlYzZ5F2Niibu3VItnROqaO7adDynZHQ==
+	t=1797875344;
+	b=l8RuHahM1Mk86+2RYLvJbkktO4v8koHtsSUd3F01YQGqoXaw+fkjOIDjf+5bcxL0nnPy
+	 sek9UrafI400tEakodSyGuw9gUueiMr4Qyxssx1i4orsrYZTNup9M7GyMVovGBJVFxm6p
+	 W4LFTF0aHKoO59ojG7HQ+rxGsdNQ5i6EXKfrjT2pwccMzPQLOa4WpsDeAVN31mIsMOa+J
+	 TRbGwp+I00wuJiN30U4KCR4QVO9OBH0AnzHVqAwyV8xLXLjtRt5IG+WyB6oK+ndXriUxL
+	 dPfkmh+zoIhjlBygjM+O5xW5e/pp9CrQSUGkwrfsXcH4F6VkPkPPqmpc2I0PO8wcaqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875344;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6+7eUPPr6X6bDINlH1Q1nbyyJd9rM7fENCGjSmv+WyQ=;
-	b=GD5DjubXi39Y9O00IczF4izHeHYz8YInwmxeCgyQpQPcyMy8KmuPlTnlxGjUE3F0sX4V
-	 aZbj+d1V4J61Kc3PUytOdobIxvDgBqZf2Mvtvze0skH7/4Y0m2ssV95D4Af3GLDOPVms2
-	 4YOmvCBSm77DDwFtsdPWYYUEaNmwF++MNQoh05WtzIN+3d7W62+00S5uuy7uu0pFGv/hA
-	 SQ8lFJ6Ro9Z2ZQhFbvIVOfawQuqBJfBA/biARlu74cYlQi6tYFV2s82M8sfIf0zP0+iSZ
-	 wPvn+PIoGzoy6znbQKRmTHByKkFcCyGyww+bdrL52pCchaP+P70wox8Sb+z/JEdX5/g==
+	bh=fdyhcRCHiUIYEqaF8T8fYNU6trvRYL3rtevACIg7Kio=;
+	b=EbIPGL6I1P+4bhYImZf2ZLa0I9xaWk1VBzKUCaFptlSQ3L6epN943TQ5QYXwwjpMvYiz
+	 x0Bpe1HCl+MPk7nUTNnGiPsn5jGo7LFL13fa0Yn2e1jTZwFipMNArMjLCTfmPOGciOLeO
+	 HN8mkQMi7xrVmDd1//nhKLGEoI5jG2nicjymcAneED7Gx4uAGbpaL2oPNWasXERrqIJ6o
+	 1PajDOPofzQq8RYYRIAW6dJu8+JKZjvubi+w53O8U9/W9qMjNdsMorTzzsMzvISuoaP6b
+	 im0xhGOOYkZqkoMVDu7+flm0/VXOyugjRfU2oHjJCW9oCXmI8xTYklqtynI3eRoSLmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1623aWW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQylwAoN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5F06074FAE;
-	Mon, 21 Dec 2026 17:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787E761A5DA3;
+	Mon, 21 Dec 2026 17:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1623aWW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB771F000D9;
-	Mon, 21 Dec 2026 17:48:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQylwAoN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764961F000DB;
+	Mon, 21 Dec 2026 17:49:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875304;
-	bh=6+7eUPPr6X6bDINlH1Q1nbyyJd9rM7fENCGjSmv+WyQ=;
+	s=k20260515; t=1797875344;
+	bh=fdyhcRCHiUIYEqaF8T8fYNU6trvRYL3rtevACIg7Kio=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y1623aWWEftHJE1cMunyeZkg4p/yzhOr2M2rD1y7s/2euyY4T37V+mhvGovGXzF/5
-	 qJsiX9BaQn4N2hx8VNjmaQhVVmWYizt8Am/vDh/h2hlF96IjqpAZ8rWQoPer3HYAO3
-	 sZ9W2NLQVHyRYGBBRUum7jqcqvr+2XlYGpa1xlKCoxUKCstcpEGXtwASQIcqyq0mJi
-	 r+shWMg7IhT6ENLXTOghv+s9xY5kp5xyzSmij0QZ3WAkiwW5m56W3PdHcLjBca6zQi
-	 7XUdUQiF5eDCMSHbVJxmGaynLm/xVTZlUcXNsPE+1EdNVwQDXZmsdmApGTGCKM3DjL
-	 rGb+3W6wzgMPw==
+	b=WQylwAoNd2ZmaR7Wr+Leot5X/IN8IovMb4Ta4lrUk0FstPU112rJhpQkMlFC1gSKl
+	 62FbCDXb6JrTszEcM0MMjxQ3wkzgD7zJe0jwdt90iRTCcBkiyMd6BjJ9xUURCrw7pF
+	 2nj5oRLJoIKp0x6bxYFyk4wIa81wvryEMqgems7YQ0V5Gq8EcMd1/rLAqHcF5gIjKn
+	 f+zWF05ggs4tmYDKxGNntgcZN1BsoTk27Hp7Arl85+6l+I3GWb89eA1AVqGTq+XtDQ
+	 Pgu25ZvS55I2OBpGB/4gybIy+9MZ/Zyo9nhQUwXsP9lzG+7yUhceGoQ71nZq684g6g
+	 VVDyR4fMm4blw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
 Cc: Jakub Kicinski <kuba@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Ivan Vecera <ivecera@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
 	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix the per-CPU stats reply
-Date: Mon, 21 Dec 2026 12:07:41 -0500
-Message-ID: <20261221171316.1184659-1146-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: dpll: drop the reference to DPLL_MODE_DETACHED
+Date: Mon, 21 Dec 2026 12:08:04 -0500
+Message-ID: <20261221171316.1184659-1169-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,305 +72,297 @@ Content-Transfer-Encoding: 8bit
 
 From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit f869aa4ceaa2daeb4320a0d83fa212dad3709785 ]
+[ Upstream commit 863da457b407f84beb8d60f8d13384e2b13e2b13 ]
 
-ctnetlink_ct_stat_cpu_fill_info() emits CTA_STATS_INVALID but
-does not emit CTA_STATS_SEARCHED. Update the attr list, and
-remove the false annotation of invalid as obsolete.
+The lock-status doc tells userspace that DPLL_LOCK_STATUS_UNLOCKED
+can be forced by setting DPLL_A_MODE to DPLL_MODE_DETACHED.
+But no such value has been defined so far. enum dpll_mode has only
+MANUAL and AUTOMATIC. Let's make sure the doc reflects current
+reality.
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260910003852.2184031-7-kuba@kernel.org
+Reviewed-by: Ivan Vecera <ivecera@redhat.com>
+Link: https://patch.msgid.link/20260924231211.568213-4-kuba@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `f869aa4ceaa2` to the checked-out **Linux v7.3.6** tree. Its
-generated `get-stats` documentation advertises `searched` and omits
-`invalid`. The local kernel emits `invalid` in every successful per-CPU
-stats record. I applied the candidate by itself to a copy of the v7.3.6
-specification and verified that the corrected reply lists all ten
-attributes emitted by the kernel, in order. [Local
-specification](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:638) · [Kernel reply
-encoder](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:2499)
+Backport `863da457b407` to the checked-out **Linux v7.3.6** tree. Its
+DPLL Netlink specification and exported header both tell userspace to
+select `DPLL_MODE_DETACHED`, a constant the header does not define. A C
+compiler confirmed the documented name is undeclared. The patch applies
+independently, and regenerating the header from the corrected
+specification reproduced the patched header byte for byte.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `netlink: specs: conntrack`, verb `fix`. The
-stated intent is to correct the per-CPU statistics reply specification.
-|
-| 1.2 Tags | `Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The only other
-trailer is the [Link to the submission](https://patch.msgid.link/2026091
-0003852.2184031-7-kuba@kernel.org). |
-| 1.3 Body | The author identifies two errors. The reply list
-substitutes `searched` for `invalid`, and the attribute definition
-labels `invalid` obsolete. The message gives no affected version, crash
-trace, or user incident. |
-| 1.4 Hidden fix | The subject and body describe the bug directly. The
-observable symptom is an incorrect published description of the reply. |
+| 1.1 Subject | Subsystem `netlink: specs: dpll`. Action `drop`. The
+stated intent is to remove an invalid mode reference from the lock-
+status documentation. |
+| 1.2 Trailers | `Reviewed-by: Ivan Vecera <ivecera@redhat.com>` ·
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>` · `Link:` [original su
+bmission](https://patch.msgid.link/20260924231211.568213-4-
+kuba@kernel.org). These are the complete trailers. |
+| 1.3 Body | The author identifies a contradiction. The description of
+`DPLL_LOCK_STATUS_UNLOCKED` says userspace can force that status by
+setting `DPLL_A_MODE` to `DPLL_MODE_DETACHED`. The mode enum defines
+only `MANUAL` and `AUTOMATIC`. The message gives no affected version,
+crash trace, or user incident. |
+| 1.4 Hidden fix | The documentation bug is explicit. Both diff hunks
+correct that same instruction. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file,
-`Documentation/netlink/specs/conntrack.yaml`, with two insertions and
-two deletions in two hunks. No function changes. |
-| 2.2 Before and after | The first hunk replaces the `obsolete`
-description of `invalid` with “packets which could not be tracked.” The
-second removes `searched` from the `get-stats` dump reply and lists
-`invalid` immediately after `found`. |
-| 2.3 Mechanism | The machine-readable reply list disagrees with the
-encoder. The local UAPI header also marks `CTA_STATS_SEARCHED` as
-unused, and conntrack increments `invalid` when it cannot associate a
-packet with a connection. [UAPI enum](/home/sasha/linux-
-cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:246) · [Counter
-update](/home/sasha/linux-cve/net/netfilter/nf_conntrack_core.c:2050) |
-| 2.4 Quality | The corrected list matches every `nla_put_be32()` in the
-encoder. Local YNL parsing confirmed identical attribute IDs, types,
-byte orders, and operation IDs before and after. Regression risk is very
-low. |
+| 2.1 Inventory | `Documentation/netlink/specs/dpll.yaml` **+1/−2** and
+`include/uapi/linux/dpll.h` **+1/−2**. Total **+2/−4**. Two
+documentation hunks, zero functions modified. |
+| 2.2 Before and after | The YAML hunk removes the purported way to
+force `unlocked` and retains the description that the DPLL has not yet
+locked to a valid input. The header hunk makes the corresponding edit to
+the kernel-doc comment. The `unlocked` value remains `1`. |
+| 2.3 Mechanism | Incorrect userspace API documentation. The instruction
+names a nonexistent enumerator. Compiling a declaration that uses that
+name against the local header produces an undeclared-identifier error. |
+| 2.4 Quality | The correction is limited to the inaccurate clause in
+both published forms. Parsed YAML differs in one `doc` field.
+Preprocessed headers, including macros, are identical before and after.
+|
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Both errors originated in `23fc9311a526a`, Florian
-Westphal’s addition of the conntrack dump specification. Its first
-mainline release was v6.15, and it is an ancestor of local `HEAD`. The
-encoder history predates the specification. `392025f87a510` added the
-`invalid` output, and `8e8118f893138` later removed `searched` from the
-output. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of the commit identified by blame independently confirmed
-that it introduced both incorrect YAML entries. |
-| 3.3 File history | Local commits `2a004bfb62bdb` and `8b348496cbec0`
-corrected the filter type and dump masks. Both incorrect stats entries
-survived those edits. The candidate belongs to a seven-patch series. |
-| 3.4 Author | Jakub Kicinski is listed as a YNL and networking
-maintainer. His adjacent conntrack changes cover timestamps, reply
-lists, SCTP names, NAT IDs, and helper information. [YNL
-maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
-| 3.5 Prerequisites | The patch uses attributes and an operation already
-defined in v7.3.6. Applying and validating patch 6 alone confirmed it
-has no prerequisite from the series. |
+| 3.1 Blame | Both incorrect passages trace to `3badff3a25d81`, “dpll:
+spec: Add Netlink spec in YAML,” dated September 13, 2023. It added both
+files with the mismatch already present. Ancestry checks place its first
+mainline release at **v6.7** and confirm it is in this checkout. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. Blame
+independently identified the introducing commit, whose original header
+already lists the two valid modes. |
+| 3.3 File history | Subsequent changes include `e3f6c65192fe4`, which
+added a device operation to set the working mode. The incorrect
+instruction survived that change. The candidate was submitted as patch 3
+of 3. |
+| 3.4 Author | Jakub Kicinski is listed as a YAML Netlink and general
+networking maintainer. His local history includes DPLL work such as
+`d798162eb364d`, which checks reference-sync pin membership. [YAML
+Netlink maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
+| 3.5 Prerequisites | The other series members address pin-frequency
+validation and padding in nested attributes. Neither supplies anything
+this text edit needs. Applying patch 3 alone and regenerating its header
+succeeded. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Original discussion | `b4 dig` matched the exact patch ID to
-`[PATCH net-next 6/7]` and found one revision, v1. Hangbin Liu reviewed
-the series and confirmed that the changes matched the conntrack code.
-The retrieved thread contained no objection or stable nomination. [Submi
-ssion](https://lore.kernel.org/netdev/20260910003852.2184031-7-
-kuba@kernel.org/) ·
-[Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/) |
-| 4.2 Recipients | `b4 dig -w` confirmed the recipients included YNL
-maintainer Donald Hunter, Netfilter maintainers Pablo Neira Ayuso and
-Florian Westphal, and the `netdev` and `netfilter-devel` lists. Hangbin
-supplied the recorded review. [Cover thread](https://lore.kernel.org/net
-dev/20260910003852.2184031-1-kuba@kernel.org/T/) |
-| 4.3 Bug report | The commit link leads to the patch. The cover letter
-describes issues found during review. An archive search for both
-attribute names found the submission and historical patches. I found no
-separate incident report or affected-user count. |
-| 4.4 Series | Patches 1–5 cover other conntrack definitions. Patch 7
-adjusts other obsolete attributes. The isolated apply and validation
-establish that patch 6 can travel independently. [Series](https://lore.k
-ernel.org/netdev/20260910003852.2184031-1-kuba@kernel.org/T/) |
-| 4.5 Stable discussion | Two stable-list archive searches, one for the
-subject and one for both constants plus `conntrack`, returned “No
-results found.” The verdict rests on the local implementation and tests.
-|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
+found one revision, v1, submitted September 24, 2026. Ivan Vecera
+replied with `Reviewed-by`. The retrieved thread contains no objection,
+requested revision, or stable nomination for this patch. [Submission](ht
+tps://patch.msgid.link/20260924231211.568213-4-kuba@kernel.org) · [Revie
+w](https://lore.kernel.org/netdev/c8628f3c-03d6-47df-8f37-
+3dda11123460@redhat.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that netdev, DPLL maintainers
+Vadim Fedorenko, Arkadiusz Kubalewski and Jiri Pirko, listed DPLL
+reviewer Ivan Vecera, and YNL maintainer Donald Hunter were included.
+Vecera supplied the recorded review. [DPLL maintainers and
+reviewer](/home/sasha/linux-cve/MAINTAINERS:7914) |
+| 4.3 Bug report | The cover letter attributes discovery to an LLM scan
+of the specification. The commit link leads to the patch submission. The
+archive subject search located the submission and review. A separate
+user incident and the number of affected users remain unverified. [Cover
+letter](https://lore.kernel.org/netdev/20260924231211.568213-1-
+kuba@kernel.org/) |
+| 4.4 Series | Patch 1 widens a pin-frequency check. Patch 2 declares
+padding in nested attributes. Patch 3 corrects the lock-status prose.
+The local standalone application confirms their independence for this
+backport. [Series](https://lore.kernel.org/netdev/20260924231211.568213-
+1-kuba@kernel.org/) |
+| 4.5 Stable discussion | Searches of the stable archive for
+`DPLL_MODE_DETACHED` in the subject and as a general term returned no
+hits. No stable-specific rationale entered the decision. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The patch modifies YAML only. The corresponding kernel
-function is `ctnetlink_ct_stat_cpu_fill_info()`. |
-| 5.2 Callers | Its sole direct caller is
-`ctnetlink_ct_stat_cpu_dump()`, which iterates possible CPUs and obtains
-each CPU’s statistics for the network namespace. [Dump
-callback](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:2525) |
-| 5.3 Callees | The encoder builds the header with `nfnl_msg_put()`,
-emits ten big-endian counters with `nla_put_be32()`, and finishes with
-`nlmsg_end()`. It cancels an incomplete record on failure.
-[Encoder](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:2486) |
-| 5.4 Reachability | A userspace `IPCTNL_MSG_CT_GET_STATS_CPU` dump
-reaches `ctnetlink_stat_ct_cpu()`, which starts the dump callback.
-`nfnetlink_rcv()` requires `CAP_NET_ADMIN` in the user namespace
-governing the socket’s network namespace. [Dispatch](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_netlink.c:3791) · [Permission
-check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659) · [Namespace
-lookup](/home/sasha/linux-cve/net/netlink/af_netlink.c:899) |
-| 5.5 Similar patterns | A search of `include`, `net`, and `tools` found
-`CTA_STATS_SEARCHED` only in the UAPI enum. The separate proc statistics
-output also reads `st->invalid`, corroborating that the counter is
-active. [Proc statistics](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_standalone.c:456) |
+| 5.1 Functions | Neither hunk modifies a function. The header hunk sits
+in the comment introducing `enum dpll_lock_status`. |
+| 5.2 Callers | Inapplicable. The changed text has no kernel callers. |
+| 5.3 Callees | Inapplicable. Neither edited passage executes or calls
+anything. |
+| 5.4 Reachability | The relevant path is specification → generated UAPI
+header → userspace developer. Regeneration verified the first link. A
+compiler check against the exported header demonstrated the consequence
+of following the instruction. |
+| 5.5 Similar references | A scoped search of documentation, headers,
+DPLL drivers, and YNL tools found the invalid name only in the two
+edited passages. The DPLL driver guide describes manual and automatic
+operation. [Driver guide](/home/sasha/linux-cve/Documentation/driver-
+api/dpll.rst:78) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile agreed. The false `obsolete` annotation is
-at line 513 and the erroneous reply list starts at line 648.
-[Annotation](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:513) · [Reply
-list](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:648) |
-| 6.2 Apply check | `git apply --check --verbose` accepted both upstream
-hunks with line offsets only. Applying the exact patch to a temporary
-copy of the `HEAD` file also succeeded. No backport adjustment is
+| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile agrees. Both files at this revision contain
+the incorrect instruction. [Specification](/home/sasha/linux-
+cve/Documentation/netlink/specs/dpll.yaml:32) · [Exported
+header](/home/sasha/linux-cve/include/uapi/linux/dpll.h:32) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted both hunks. The exact patch also applied to
+temporary copies of the two files from `HEAD`. No adjustments were
 needed. |
-| 6.3 Equivalent fix | Path-limited history and direct inspection
-confirmed that both errors remain at `HEAD`. Generating the reference
-documentation from the unpatched file reproduced both. |
+| 6.3 Equivalent fixes | A path-limited literal history search found
+only the introduction of `DPLL_MODE_DETACHED` in these files. Direct
+inspection confirms the defect persists in both. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to the Netfilter conntrack
-statistics interface and its Netlink specification. |
-| 7.2 Activity | The last 20 commits touching
-`Documentation/netlink/specs` include active interface corrections,
-including the two local conntrack fixes identified in Phase 3. |
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects readers
+of the DPLL Generic Netlink interface documentation. The common Netlink
+implementation is outside the diff. |
+| 7.2 Activity | The latest 20 path-limited DPLL commits include
+reference-sync validation and several `zl3073x` driver fixes. The
+subsystem is active, while blame dates this particular wording to the
+original specification. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | Readers of the conntrack reference and consumers
-relying on its reply list receive the incorrect description. Access to
-the running kernel’s interface depends on `CONFIG_NF_CT_NETLINK`.
-[Kconfig](/home/sasha/linux-cve/net/netfilter/Kconfig:366) |
-| 8.2 Trigger | Generating the reference from the shipped YAML
-reproduces the error deterministically. On the wire, every successful
-per-CPU record includes `invalid`, even when its value is zero. Reading
-the specification requires no privilege. Issuing the dump requires the
-capability identified in Phase 5. |
-| 8.3 Severity | **LOW** for kernel runtime. The demonstrated failure is
-an incorrect interface reference. A deployed application failure, data
-loss, or security impact is unverified. |
-| 8.4 Trade-off | The benefit is concrete and narrowly scoped. Stable
-users get an accurate definition of a counter the kernel already
-exposes. The two YAML edits carry very low regression risk and require
-no runtime change. |
+| 8.1 Affected population | Userspace developers and other readers
+consulting the DPLL specification or generated header for the meaning of
+`UNLOCKED`. |
+| 8.2 Trigger | A reader follows the documented instruction and uses the
+named constant. The compiler failure is deterministic and requires
+neither hardware nor kernel privileges. How often anyone encounters it
+in practice is unverified. |
+| 8.3 Severity | **LOW.** The verified consequence is incorrect
+programming guidance and an undeclared identifier in code that follows
+it. The patch changes no executable kernel path. |
+| 8.4 Risk and benefit | **Modest benefit, very low regression risk.**
+The change removes an impossible instruction from both sources users
+consult. The generated-header and preprocessing comparisons verify that
+the correction preserves the C interface. |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting is the reproduced documentation
-error, exact agreement with the local encoder after patching,
-independent review, and clean standalone application. The limiting
-factor is severity. The number of affected users and any deployed client
-failure remain unknown.
+**9.1 Record:** The local defect, compiler diagnostic, subsystem review,
+clean standalone application, and exact header regeneration favor
+backporting. The limiting factor is severity. The observed failure
+concerns source code written to follow incorrect documentation. User
+incidence is unknown.
 
-**9.2 Record:** The stable criteria evaluate as follows. [Local stable
+**9.2 Record:** The six requested criteria evaluate as follows. The
+local stable rules distinguish trivial edits without user benefit from
+corrections with a concrete benefit. [Local stable
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10)
+rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Local schema validation, YNL
-parsing, before-and-after documentation generation, and exact comparison
-with the encoder. |
-| Fixes a real user-facing bug | PASS | The generated reference
-demonstrably lists the wrong field and mislabels a live counter. |
-| Important crash, security, corruption, or deadlock issue | FAIL | The
-verified impact is documentation accuracy, with low runtime severity. |
-| Small and contained | PASS | Two insertions and two deletions in one
-specification. |
-| No new feature or API | PASS | Existing counters, IDs, types, and
-message encoding are preserved. |
-| Applies to this tree | PASS | Both original hunks apply cleanly to
-v7.3.6. |
+| 1. Obviously correct and tested | **PASS** | The enum contradicts the
+removed instruction. Local compiler, parsed-YAML, and header-generation
+checks passed. |
+| 2. Fixes a real user-facing bug | **PASS** | The exported
+documentation directs readers to use an identifier the exported header
+cannot resolve. |
+| 3. Fixes a serious runtime issue | **FAIL** | Low-severity
+documentation defect. |
+| 4. Small and contained | **PASS** | Two hunks, +2/−4, covering one
+description and its generated copy. |
+| 5. No new features or APIs | **PASS** | The sole parsed YAML
+difference is prose. The preprocessed C interface is identical. |
+| 6. Applies to the local tree | **PASS** | Both hunks apply cleanly to
+`v7.3.6` without the sibling patches. |
 
-**9.3 Record:** This qualifies under the requested documentation-fix
-exception. It corrects the meaning and contents of a machine-readable
-interface used to generate the reference.
+**9.3 Record:** The requested **incorrect-documentation exception**
+applies. The benefit is concrete because the removed text specifies an
+operation userspace cannot express with the documented constant.
 
-**9.4 Record:** Backport the candidate independently to this checkout.
+**9.4 Record:** Backport the standalone correction to `v7.3.6`.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`,
-and the Makefile. A path-limited subject search found the exact upstream
-commit on `origin/master`. `git show` confirmed the author, body, and
-three trailers. The optional `v7.4` final-tag lookup was unavailable and
-was unnecessary for identifying the candidate. |
-| 2 | `git show --numstat` and the two diff hunks established the scope.
-Read the local UAPI enum, the complete encoder, and the `invalid`
-increment paths. |
-| 3 | Ran line-limited blame on both YAML regions and the encoder.
-Inspected the introducing commits, checked ancestry against `HEAD` and
-the release boundaries, and examined path-limited file, author, and
-function-name history. Checked maintainer roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the saved
-11-message thread. Direct archive HTML access returned HTTP 403. The
-archive’s mailbox endpoint supplied the thread and search results,
-including explicit empty results for both stable-list queries. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-inspection to verify the caller, dispatch table, dump registration,
-encoder, capability check, namespace lookup, UAPI constants, and proc
-counter. |
-| 6 | Checked local file history and searched for an equivalent
-correction. Ran a clean-apply check and applied the exact diff to a
-temporary copy. Validated both YAML versions against `netlink-raw.yaml`.
-YNL parsed all 15 attribute definitions with the same IDs and types and
-retained `0x104` for the request and reply. The patched reply matched
-all ten encoder fields in order. |
-| 7 | Read the YNL, Netfilter, and networking maintainer entries and
-examined the last 20 path-limited specification commits. |
-| 8 | Checked the Kconfig and Makefile wiring. Ran the in-tree RST
-generator before and after patching. Its output changed in exactly the
-reply list and the `invalid` description. No live kernel dump was run,
-and no deployed client failure was verified. |
-| 9 | Compared those results with the checked-out stable rules and the
-requested documentation exception. Verified that the tracked
-specification was untouched by the tests. |
+| 1 | Located the candidate by path-limited subject search. Read its
+complete commit message and trailers with `git log` and `git show`. |
+| 2 | Inspected `git show --numstat --patch` and both local enum
+definitions. Confirmed the two hunk counts, the retained numeric value,
+and the absence of function changes. |
+| 3 | Blamed both passages, inspected the introducing commit and its
+original header, and ran `git merge-base --is-ancestor` against release
+tags and `HEAD`. Examined path-limited file, author, and subject
+histories, sibling commit stats, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the eight-message
+thread and checked the review reply. Direct browser access failed and
+raw HTTP returned 403. `b4` retrieved the thread, and `lei`
+independently found the submission and review. Exact-term stable archive
+searches returned no matches. |
+| 5 | Inspected hunk boundaries, the header’s generation notice, YNL
+generation code, and the driver guide. Scoped `git grep` and `rg`
+searches found the two incorrect references. |
+| 6 | Checked `git describe HEAD`, the Makefile, both files at `HEAD`,
+path-limited literal history, and `git apply --check`. Applied the patch
+to temporary copies. A final diff confirmed both checkout files remained
+untouched. |
+| 7 | Read the DPLL and YNL ownership entries and the most recent 20
+commits scoped to the DPLL subsystem and specification. |
+| 8 | Compiled a reference to `DPLL_MODE_DETACHED` and confirmed the
+undeclared-identifier diagnostic. Compared parsed YAML and preprocessed
+headers including macros. Ran the checkout’s YNL generator against the
+patched spec and compared its output byte for byte with the patched
+header. |
+| 9 | Read the checkout’s stable rules, verified mainline ancestry, and
+applied the requested documentation exception. Real-world incident
+frequency and the existence of discussion under unrelated search terms
+remain unverified and did not determine the verdict. |
 
 **YES**
 
- Documentation/netlink/specs/conntrack.yaml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ Documentation/netlink/specs/dpll.yaml | 3 +--
+ include/uapi/linux/dpll.h             | 3 +--
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
-index df19026243852..1357a34b88831 100644
---- a/Documentation/netlink/specs/conntrack.yaml
-+++ b/Documentation/netlink/specs/conntrack.yaml
-@@ -530,7 +530,7 @@ attribute-sets:
-         name: invalid
-         type: u32
-         byte-order: big-endian
--        doc: obsolete
-+        doc: packets which could not be tracked
+diff --git a/Documentation/netlink/specs/dpll.yaml b/Documentation/netlink/specs/dpll.yaml
+index 64a45088c0273..16cf8a7561cf7 100644
+--- a/Documentation/netlink/specs/dpll.yaml
++++ b/Documentation/netlink/specs/dpll.yaml
+@@ -31,8 +31,7 @@ definitions:
        -
-         name: ignore
-         type: u32
-@@ -665,8 +665,8 @@ operations:
-         reply:
-           value: 0x104
-           attributes:
--            - searched
-             - found
-+            - invalid
-             - insert
-             - insert-failed
-             - drop
+         name: unlocked
+         doc: |
+-          dpll was not yet locked to any valid input (or forced by setting
+-          DPLL_A_MODE to DPLL_MODE_DETACHED)
++          dpll was not yet locked to any valid input
+         value: 1
+       -
+         name: locked
+diff --git a/include/uapi/linux/dpll.h b/include/uapi/linux/dpll.h
+index 85b898b1db5ee..8c71fc3f98634 100644
+--- a/include/uapi/linux/dpll.h
++++ b/include/uapi/linux/dpll.h
+@@ -29,8 +29,7 @@ enum dpll_mode {
+ /**
+  * enum dpll_lock_status - provides information of dpll device lock status,
+  *   valid values for DPLL_A_LOCK_STATUS attribute
+- * @DPLL_LOCK_STATUS_UNLOCKED: dpll was not yet locked to any valid input (or
+- *   forced by setting DPLL_A_MODE to DPLL_MODE_DETACHED)
++ * @DPLL_LOCK_STATUS_UNLOCKED: dpll was not yet locked to any valid input
+  * @DPLL_LOCK_STATUS_LOCKED: dpll is locked to a valid signal, but no holdover
+  *   available
+  * @DPLL_LOCK_STATUS_LOCKED_HO_ACQ: dpll is locked and holdover acquired
 -- 
 2.53.0
 
