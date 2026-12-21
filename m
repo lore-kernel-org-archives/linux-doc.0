@@ -1,70 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853387;
-	b=dqh0nVrpXWAn4sgn/iPKCVXj9W7Ah+Zqt8osPShzbGXD1QtLaUYMjoLnH5nUO2pSUmuu
-	 SYS5abWYlARmjqe7fzisldSSGWl89qO57ZSsxR8jo3bYI6JEYZB3kSRjqmoEhtKV5Cngw
-	 INy307UG1AgdEsu2Ks85Qpm/dCb0BY0fkdPHdQche5gbScmDGMbGKdD/gWSuPJsFfSoYR
-	 jDqXEHqnk1xZKOUSZ31qOtdmfBhnNAq5ehSrnK25i6pyq1cVUIEsrT4+SXmJi2/OOsSW0
-	 5a5bcfaumT2wVnn/FV9mKptJy5NZZ1iPrK9/bl29LcXBiNnzFxWgP7crTWnpSFqew6g==
+	t=1797853667;
+	b=S4QLOItsfQMqaAXMSwFLWUpwipVScUZPuZcFPMsvAzor4eV2D5yg/nHjdTrhCjViDfr1
+	 ymua4KMBDKgkh4V3ie8zTNyaGkOdsfNrI8+AjUXDoFVWJgJ5UgE7eGX5FD3dtrfIypAxo
+	 rjfkR18BIjMLxhMkdZQc+eiyHq3furjXQLhys75f5wN2tOmgD8bfJoo0eU/0oNnKrrn/6
+	 pcqrwLHdtTqDohXQd9dXfcqd88cUJXHjVrfUYK2cyNPUGQCiC7wVXmy19ge0tGDh0CK6M
+	 cRp71DEqtkJzUfQD/kR1Xupo7aZ5MIBTTu+45TaXZ6TjlMLnhL0sGipy/2e9F1Ngn3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853387;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=w7VvacIUqXfrAo2n3FBw8nhTwbGWrv8DtuDkkLqAQ4M=;
-	b=i7RhAR2YXecDEiV3j+2uc+McQgZFicubp07hdr8P8ZZe2isZnISd5SPhSyltUNQ9DE3J
-	 UZ39C1oOoEJGHMFsQlEpmJ7j35SzAwrAkq27c0am5ja65xkfrPKlysb9WiMbSotssFQKG
-	 XyciCU7e7YAo0Hw4N8AH9ZvvrEOMdyxwjH0Kz2OBrGDD9afiSl2KBc47+oQUcZh+Ms2D1
-	 wpBrSluy/bSz9dqP36YM+huTgIYfBbNVtpu65wJlF29mkOdHv7WKd56n/vsw4d3HjIdCh
-	 OPhxypLJTzucrtjrBPvJAfsiKVP05iU2M/neNHexXQ5v31W/wQ6fj+efyux0Rwjzwyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853667;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=RRf0IbRv9BmsJfpQTAKvMorrxKQe7XMgDV151PRtfvA=;
+	b=lGRu/9htiOaic3zny8zix+ePlhOnJRPYv5eH9PlNhsTaHFy1tKOv+Onhe2I68KM7z1VA
+	 SzMyWlh6dgTx6X//D0SIkeWFow03CtS/tGwG6Yrqtncmk+JjUb0zlsfnBcJknI7WlyrF+
+	 E5EyG+6wwO93AQTPQQ/ybZWZQzJB+X0QKq9ZE2z6Mk6r0sZ1yd13ZHgW4Qul7yPl0qMfk
+	 3FUBGaH6FHhSbasw2eZQ1gEV6nDF+71tbMmrFbWpqKWoC1f2ij6q36BQfPK7xTv84ZZdl
+	 5TxJGsGJjvgMUaxYJUDI2ui2rkbnVAQUFnN7Wokw+AMWXtoYoQjK2T5rdPWjIIFOReA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MC41CJWj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=suEHfhUn;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7aqmFi0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DC7606A31A;
-	Mon, 21 Dec 2026 11:43:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35DC7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 374F7606A31A;
+	Mon, 21 Dec 2026 11:47:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MC41CJWj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=suEHfhUn
-Date: Mon, 21 Dec 2026 12:43:03 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797853384;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=w7VvacIUqXfrAo2n3FBw8nhTwbGWrv8DtuDkkLqAQ4M=;
-	b=MC41CJWjn1bEg7nzf0aIl0MJtC3BXB4snq3yUU5gvQc0Kl+Eeh9ePFmnGj69KF37qMMUJj
-	OLxdv9EglqeeKqeJkfIuTE1wjdIMeVMV6wrHM+JnALif87wYSkqH6og41yxryUC9xJRKfO
-	UMVHv+2O5hW3dzdp95qoyEXjD6aMO2ywIaMKRkVdNQaSP5rhGorMbTzfQVZ3pWilW+r0TQ
-	32ImAVU+g0nHBhj+igYY6Axhyt6KBEDjpdFUTR5XelNudAg8lWImbYi6MpETAX99uEicyE
-	o3dbtuRXvhr2Jq2n0rXt8RbRS7ZZIpfOkSgVnjB24Np5Hs173u0ltxzcF9tcuA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797853384;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=w7VvacIUqXfrAo2n3FBw8nhTwbGWrv8DtuDkkLqAQ4M=;
-	b=suEHfhUnVSzNSP1e0691ypE+KEGOAb5a6wXzPgw9GfRKaTRK1WuKqK2MWBIb/U2PbPSjGi
-	x+cGZ2osVLiPaoAg==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: bigeasy@linutronix.de, frederic@kernel.org, john.ogness@linutronix.de,
-	clrkwllms@kernel.org, rostedt@goodmis.org
-Cc: Zixin Wang <w1355457260@gmail.com>, corbet@lwn.net, wagi@monom.org,
-	atomlin@atomlin.com, linux-doc@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8] Documentation: real-time: Add runtime tuning guide
-Message-ID: <aykQx6J7LONT-M67@lx-t490>
-References: <20261201092418.804018-1-w1355457260@gmail.com>
- <axbrtasNDcyFrK6G@lx-t490>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7aqmFi0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4EE1F000D9;
+	Mon, 21 Dec 2026 11:47:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797853666;
+	bh=RRf0IbRv9BmsJfpQTAKvMorrxKQe7XMgDV151PRtfvA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R7aqmFi0vl9uz+cn+k6bz8A1SxLrhYi8gV0hjXpCeUakN1eRBEnsDg2z0Zn9UcU2L
+	 uwFh7DMb2sKJB8sTypiVzNBIAzSbqHyrOzB6qw/ccP0qenVNqtcLw3NfLXJ1yJ/pTN
+	 SGpRVbhwU9iumPnWsO6v015HKQcTwi54mVLE1y5GrrcmFKCaGstUkObypkTM2ywhtB
+	 1wDt3j4P1f+gZohQAJbCQ8togrrWLDe+t2oEvclAGzsyJpByZXvpZqsCjUeny4QjQ/
+	 gwen22Ny2hemm2cUF6oWJwAdDJbdaZVEc6i6qzirMx7QFFt+32rvZo4/hojIOsGTKk
+	 FefeKQOgsb8nA==
+Date: Mon, 21 Dec 2026 12:47:43 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Michiel van Beers <michielvanbeers@gmail.com>
+Cc: Andreas Kemnade <andreas@kemnade.info>, 
+	Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Pablo Mazzini <pmazzini@gmail.com>
+Subject: Re: [PATCH v3 1/3] regulator: dt-bindings: Add Maxim MAX17135
+Message-ID: <20261221-determined-elusive-smilodon-b91bcb@quoll>
+References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+ <20261218-max17135-v3-1-812e15abee9d@gmail.com>
+ <20261218162238.765007e8@kemnade.info>
+ <CALcvxfH0sdgeO5ODYqEDD_V7W60CR5==WAmE0U6yYV28ksLU5w@mail.gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,31 +66,25 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <axbrtasNDcyFrK6G@lx-t490>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <CALcvxfH0sdgeO5ODYqEDD_V7W60CR5==WAmE0U6yYV28ksLU5w@mail.gmail.com>
 
-Hi,
+On Fri, Dec 18, 2026 at 08:12:50PM +0100, Michiel van Beers wrote:
+> On Fri, Dec 18, 2026 at 4:22=E2=80=AFPM Andreas Kemnade <andreas@kemnade.=
+info> wrote:
+> > it is hardwired internally, what about just adding .desc.supply_name
+> > to the driver?
+>=20
+> max17135_vcom_desc in patch 2 has .supply_name =3D "vposneg". My board
+> names the rails "epd_vposneg" and "epd_vcom", so the lookup by name
+> fails and vcom gets the dummy regulator as its supply, without an
+> error.
 
-On Mon, 07 Dec 2026, Ahmed S. Darwish wrote:
->
-> On Tue, 01 Dec 2026, Zixin Wang wrote:
-> > v7 -> v8:
-> >   - Set CONFIG_RCU_NOCB_CPU to expectation enabled and severity low,
-> >     as suggested by Ahmed S. Darwish.
-> >   - Add a four-CPU PREEMPT_RT CPU isolation example, as suggested by
-> >     Ahmed S. Darwish.
-> >   - Drop the Reviewed-by carried over from v6, since the patch has
-> >     changed since that review; please re-review.
-> >
->
-> Thanks a lot for incorporating all the feedback.
->
-> Reviewed-by: Ahmed S. Darwish <darwi@linutronix.de>
+I still don't get why do you need to express internal supply
+dependencies. I don't see DTS, so tricky to judge overall usage of it.
 
-For the people at "To:", will this be merged somewhere?
+Best regards,
+Krzysztof
 
-I have some patches I'd like to submit on top.
-
-Thanks!
-Ahmed
