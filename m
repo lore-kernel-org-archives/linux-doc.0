@@ -1,113 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883120;
-	b=l8sYQwgZEuyHMq9B+BNWlSCnHtlSqwuOS9wr4X/XzCXJMkBEUuVckLTVpHRxppt7o/Rx
-	 w4ssTBcE7b6TrmRI9N0oe8TJOtrO2zpI2UJjAhcOZw5WsdolKhhi/B0bjxS4FR4jhl2NB
-	 pCkGPQpA2OBN83uzeQxDboI6AnR581jq94JlnpD9xfinjsSlzRQYL/mT9E2fo3hrHCyIB
-	 23uiwqbaUvVcLbB8giwUy83ClPiLvGjJwAGIkoQ2mz6Ew+fPI4dygi/dPVX4BH+OqnMOU
-	 iaxG905uZBGoIVuZY2g2yvYM4aTiAMJdmKb2VqxzJSa6CtpsQidaLFdCyJS01PrGj9A==
+	t=1797885543;
+	b=k4+uPIA18BYcgqFwLA3u8TaDquNN32rMu2LUISqpn41/EyStc4zS6Lmt+dKWykvSXqWx
+	 x4ikJBtUzpwxspJN9e5Kq8S0jkpKMgK8JpIiYfwoDzKZCxnMvuRsu9AMchHYTBRp32WxE
+	 /MndEIzqjGX1FhqEnbTyxEnnYQE61ECrCAwgzmbOMHB6YcQHrLDv/MBrnJz78B4AoR8TP
+	 f2MthEgJG5LbfUoO5w1mINMosH3Gj2BcOv/CrMsNqJwtF0LJoFdloBg57Gfk8kmhm3hdq
+	 j6cZ2k1TaG0Yc9yvf1yIK/MnRoiBGJ1ITp0K5DtwCZnmFLi+gH9R5SELz8AnxIlTQvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883120;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=T4nEK/x1/jxSFObF6QvMENWhYvTrnDbZR58cTJdmFnw=;
-	b=qNPy1EJYp8AWr0WdJLpdY24iY8EVrmeoDdNIZhLqE/TL8sADweLyPdBZimrLJ5fKXIAR
-	 j2lk60Db/gs9QbS4sanBs1VnLMMAfyfL98vST/eEMz8D7vs9ZGzqj/R6AC4Dn29MK4ry9
-	 EqMZwVjKO6MmYxA+goucsr4W9hKaXw0kL9Aebg1vpN0dAezJORUTJiwue2Pfss2gPiPaH
-	 AHQPLJWCm3rTesgzr25QuXkKVLmyrgFzIfKeWuBxXbd1lHj3HZtxO6nRidJhqEmguZLP3
-	 atgk+Er0E363U6fL7cvIlqxG2neIBiiJVrfPyZjMC5Af/Mlf9PubQUu1P1TdptYrdpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797885543;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VV5utiNiIZHuYQMK3SHY/u40Jl5XVa+mizAYrcwcSzI=;
+	b=bnUAEmHkX2HMzYzMPZg/9ZGZuokX4wgfWhOpMpdS86MaTUeYOxuOeAkAHv998ipF43FX
+	 kl3+ndGNWTVe0qlBk/UNiHrEiyfHlYgDQU0QLv+SDTsjBC2URg3EkKNfMS5zCEESQkQiN
+	 C9o0Vt75AH/0G7aw/h/38JaAgXi51ez4wr+FTeuYclAk7N+3tgxeRQ9W3AN0s1+FaoEWh
+	 u/4vwm9xGIEyglVG8sByDCLYhiUgsoJbY9UkG8lfFREbb70nagZLaeTW/UgzkWk4Lw6hi
+	 OWBfuWKr9zWnAwPYwMjAn8xlcuEfdP+oU/QvovqWP7L+vxhxMro6kYAmBlCDp9uepLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ltzHxrLI;
-	arc=none smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtLKW8XX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FAE606A334
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 19:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76FAE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52D5606A31A;
+	Mon, 21 Dec 2026 20:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ltzHxrLI
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-924892c0677so41376d6.2
-        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 11:58:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797883118; x=1798487918; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T4nEK/x1/jxSFObF6QvMENWhYvTrnDbZR58cTJdmFnw=;
-        b=ltzHxrLIHPY3O0/6NjZVYob6swThUguzOpRJyMixKv0DYEuvShOdnmfcALIBFuVlSC
-         ZB2jUZhO6zzGklmD23qNYq/LJwnnuj6+MQ9HvbAAhExUsGn1gYvDSGGT9ie9miFyzyU9
-         beGOBBk3kGdWsFjn8JHW4yfLnIRiHp2vRYcv7uaUJmGRDwOamNhSqWMvst/1cvEOA5lV
-         1gars4U8NZ2vrGB+q1VbuweOMCAgEpWk3/K54eTnv+Q4Y8ed1ZmOiqRggzJjziAfP3pb
-         yZ36eU1cgSAyEtNQXwmxHidC8R0PF0yIx0bR0a9HARZee4rCxU3siO08fBKuNo3eNgnI
-         x9wA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797883118; x=1798487918;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T4nEK/x1/jxSFObF6QvMENWhYvTrnDbZR58cTJdmFnw=;
-        b=IIQYb/yOHxpyPgb6Dvd1itFSDsvH4h/ukSF416I7yLBg/vQDHTFSvbF8eEFQ1nALb6
-         njsWSyUIAon6iqlOC73ETnId7UV3bSUqBTzP7A4HaBo3FEwjOkYkeVP2LOPt8dkd07nv
-         47OGX4Lg5jTBK5TSrU0YP+fO+Ro15mmUbyCAoFdE88P3Iuw59GPEjpdy8Ul2yCVwgd82
-         ZnyGLN7zsjKcMCPnRNVYvgociBUxxgkBEHwoy0id8aDn9yRNX8+V1/8k9D2f5Z9uZN/k
-         0snSfoiyMmJ6vtGsSrW6OFQUroeXygOpY+YCpR55xlzd3oyw6pgkAMaeDviL/7QIKg3H
-         JDoA==
-X-Forwarded-Encrypted: i=1; AL+hErGIZDSgfXVcZnpV87Ajg3p4ooERDwFd3c1Wbn0xNbEodPUl7RkqjeucAPy2eB/r2viOiTus2TdWKR8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENxQf/HsDQz1B1sG+lpF6rd5hD3fgBgtoR54Phm8gtMGKEdNvD
-	/vB02G+TvUKka1ADKHiu9BQ/jm3hV4pOdjJD6nhzBObqnZQpeV6smeweu/6HbBYyzag=
-X-Gm-Gg: AZFdTZcY1TCNhHrl/eF9aE+EcEw9due1E0QhDHUSMl37elGJjBggGo6R5Mrbc9O/KD0
-	KCB9XMtBlSezEQROPsNQWuxCC5bG7kGKLZH8c0+C/6JkcuHDlAgPm1pIpxc2NUsTu5EGCFLLxea
-	yQeH0+LKLRBAcYvU2MpV9CprtvBExxPnBvu9EteZJAfvs26JsTWd5zbE9TyJiNNstzex0xspixJ
-	i6+d2WxBBtM5CvQ4IfEKb1nT808GQ3pEkkN0RTh0nOTdfQXVX6n1lBvo/kxiVthNehlEN+Qkro2
-	SffWO/BHE3l1BalufE1bN9XiN9oETUMPztUWqJNM45ooYmIAReCPGafKSreFzmX0zE787LS59At
-	3BITRYLmHTFNM6XgodAg4EgTVXen16JAoydw3+cGIA0MfUZuvJg4ZgLPMixe2wErGftuXFtLNxb
-	hZUBVZ+flN+90r1Zfm5Bt4Sp+kcoqJFvb8C6T8bFuHQkb/lP9pj1VPHZVAwSocWvfvFrt+/tVyz
-	VIWqRNtzJmRilxEg43l/D1LaVhzq9etsFdnn9FF6TEP0BXNPEup1PMMNJHEjuBvW5CTXW6IWdj7
-	pS5AOJl2v56h8/WluoJYPyS6hU4oZG5hJGy+DW8P+QCZA5oSiKX2vGifcbcrpGazwhLja1CnHuB
-	7mQcQ9pThC878ZR4nzpS36LjXoykD78LG5MsqeNILczGMPNfoZhu8
-X-Received: by 2002:a05:6214:2507:b0:924:97ff:b26c with SMTP id 6a1803df08f44-92497ffb2e0mr46599386d6.50.1797883118414;
-        Mon, 21 Dec 2026 11:58:38 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92495da04ecsm19621256d6.26.2026.12.21.11.58.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:58:37 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xfjWn-00000001Ogz-1Pgd;
-	Mon, 21 Dec 2026 15:58:37 -0400
-Date: Mon, 21 Dec 2026 15:58:37 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com, linux-integrity@vger.kernel.org,
-	GONG Ruiqi <gongruiqi1@huawei.com>
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <20261221195837.GG134039@ziepe.ca>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <4a90aeaab09ff623384a55d81d9f156d9f9b25e2.camel@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtLKW8XX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9F71F000D9;
+	Mon, 21 Dec 2026 20:39:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797885543;
+	bh=VV5utiNiIZHuYQMK3SHY/u40Jl5XVa+mizAYrcwcSzI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AtLKW8XX7y3x1Vpm8j2NKPlVPq3J0F8NUPgm2D28hgA+JGSIpsA2cYFe14YSk2BbP
+	 fHlTdC4y+9pznwPKdcK8V0aG8W7D3JZOc+WaFhSC+yOVwfcFzJ/M4sBK0h0T6WZLAj
+	 +xndPDVErAU64VYo8fPgm5R7efvo9nEFKOyzvv3WounBR1sG0xQWs2ALrDdWUPlXk7
+	 k2lZd6bMOL3642ju5RroYcQn6lGeN4EJhjlFloCtszGOs3AzR8i+8k6zeUY6zemaIx
+	 ui48GGuTkry1lInbvZIL/ZfyR1TtA9cUymQBbdGcSK1siAXgefUBT5uro5+JWThGIU
+	 Vp7+stmPnnpTg==
+Subject: Re: [PATCH net-next v3 03/15] page_pool: Let memory providers take
+ back net_iovs
+From: netdev-bot+sashiko@kernel.org
+To: bjorn@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
+ magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
+ saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
+ razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
+ ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
+ sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Mon, 21 Dec 2026 20:39:00 +0000
+Message-ID: <179788554042.3133.12321049884450664259@kernel.org>
+In-Reply-To: <20261218133846.1145413-4-bjorn@kernel.org>
+References: <20261218133846.1145413-4-bjorn@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -117,58 +76,195 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4a90aeaab09ff623384a55d81d9f156d9f9b25e2.camel@huaweicloud.com>
 
-On Fri, Dec 18, 2026 at 03:05:09PM +0100, Roberto Sassu wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> First, a RoT needs to be registered very early, before IMA starts or
-> in general before the first measurement arrives. Requiring the core
-> to be built-in is not enough: the providers must be guaranteed to be
-> registered before IMA initializes too (tdx-guest can still be a
-> module). Currently, if the selected RoT is not registered yet, IMA
-> initialization fails.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Sure, I think if anyone wants to use this configuration they are going
-to need to built-in alot of the attestation drivers. DRTM needs them
-too, and it will need them even earlier than IMA.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I don't know if there is a need to further try to split them into
-smaller non-modular portions, but that is an optimization we can
-examine with data when we get an idea how much size we are talking
-about here.
+- [Medium] page_pool: missing release-acquire ordering in
+  net_mp_release_page_pool()
+- [Low] The new memory_provider_ops::hand_off callback has no documented
+  contract, but several new comments send the reader to it as the…
 
-Maybe there is some merit in trying to split the uapi into its own
-modules so less has to be built in but I don't know how complicated
-that would make things. We did some of that in rdma, but I don't think
-it was that useful in the end as we never split the drivers..
+--
 
-> Unmapped TPM algorithms (those without an enum hash_algo) must be
-> handled as well: currently, the core accepts only enum hash_algo
-> values, so such banks cannot be described.
+page_pool: Let memory providers take back net_iovs
 
-How do you propose to handle them?
+This adds a memory_provider_ops hand_off() callback. A memory provider
+can mark a net_iov so that its last put goes to the provider instead of
+the page pool cache. It also adds net_mp_release_page_pool() and
+net_mp_hold_page_pool(), which let a provider account net_iovs off their
+page pool and back on in bulk.
 
-> The next step is the unified log. I understand the need to coordinate
-> PCR extends on shared PCRs, so that the log can be verified. But
-> coordination requires everyone to use the same interface, agree on the
-> log format, etc. That removes a lot of the current flexibility, and
-> every attestation solution probably already has its own mechanism to
-> achieve the same goal.
+> diff --git a/include/net/netmem.h b/include/net/netmem.h
+> index 2cdfdd8fd6e6c..90c62bad9146f 100644
+> --- a/include/net/netmem.h
+> +++ b/include/net/netmem.h
 
-I think we can push a shared log even further out, if at all. I think
-it will be hard to fit everything into 4 MRs like TDX has, but perhaps
-things will work out.
+[ ... ]
 
-> I think only maintaining the ordered list of RoT/PCR #/digests extended
-> should be in the kernel (along with an option to stage it to user
-> space, like IMA does now), and the rest should be moved to user space.
+> @@ -190,6 +197,15 @@ static inline struct net_iov *netmem_to_net_iov(netmem_ref netmem)
+>  	return NULL;
+>  }
+>  
+> +/* A provider takes the netmem back at its last put, see
+> + * &memory_provider_ops.hand_off. Never true for pages.
+> + */
+> +static inline bool netmem_mp_hand_off(netmem_ref netmem)
 
-This seems like it would work to me if need it.
+[ ... ]
 
-But this series has dropped all the IMA bits and we are working on the
-ROT framework, particularly the uapi side with an eye to having things
-in a shape that can get to the above.
+> diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_pool/memory_provider.h
+> index bceb5f7740e2f..7ae173751f5e4 100644
+> --- a/include/net/page_pool/memory_provider.h
+> +++ b/include/net/page_pool/memory_provider.h
+> @@ -22,6 +22,7 @@ struct sk_buff;
+>  struct memory_provider_ops {
+>  	netmem_ref (*alloc_netmems)(struct page_pool *pool, gfp_t gfp);
+>  	bool (*release_netmem)(struct page_pool *pool, netmem_ref netmem);
+> +	bool (*hand_off)(struct page_pool *pool, netmem_ref netmem);
 
-Jason
+[Severity: Low]
+This isn't a bug, but could this member get a comment or kernel-doc
+describing its contract?
+
+Several new comments send the reader here as the reference. The struct
+net_iov @mp_hand_off kernel-doc points to netmem_mp_hand_off(). The
+comment above netmem_mp_hand_off() points to
+&memory_provider_ops.hand_off. So do the comment above
+page_pool_hand_off() and the updated comment on
+net_mp_niov_set_page_pool(). But the member itself has no comment, and
+nothing under Documentation/ covers it. That is still the case at the
+end of the series.
+
+The patch creates obligations for a provider that are written down only
+in the commit message, or not at all:
+
+- What true and false mean: taken, or declined so that normal recycling
+  continues.
+- The calling context: never hard IRQ, and for the AF_XDP provider only
+  the single owner of the queue.
+- The callback is required once a provider sets niov->mp_hand_off,
+  because page_pool_hand_off() calls pool->mp_ops->hand_off without a
+  NULL check.
+- pp_ref_count is left at 1.
+- The core skips page_pool_dma_sync_for_device() for a handed-off niov,
+  so the provider has to sync it before reuse.
+- The provider must later call net_mp_release_page_pool(). Otherwise the
+  pool's inflight count never reaches zero, and page_pool_release_retry()
+  keeps reporting a stalled shutdown.
+
+The only provider in the series, xsk_mp_hand_off() in net/xdp/xsk_mp.c,
+does follow these rules. A future provider author would have no in-tree
+statement of them, though.
+
+[ ... ]
+
+> diff --git a/net/core/page_pool.c b/net/core/page_pool.c
+> index 1624c3f4f93db..78a1873db406e 100644
+> --- a/net/core/page_pool.c
+> +++ b/net/core/page_pool.c
+> @@ -836,6 +836,15 @@ static bool __page_pool_page_can_be_recycled(netmem_ref netmem)
+>  	return likely(page_ref_count(page) == 1 && !page_is_pfmemalloc(page));
+>  }
+>  
+> +/* A memory provider takes back a free net_iov it marked, see
+> + * &memory_provider_ops.hand_off
+> + */
+> +static bool page_pool_hand_off(struct page_pool *pool, netmem_ref netmem)
+> +{
+> +	return unlikely(netmem_mp_hand_off(netmem)) &&
+> +	       pool->mp_ops->hand_off(pool, netmem);
+> +}
+
+[ ... ]
+
+> @@ -1347,7 +1364,8 @@ bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr)
+>  }
+>  
+>  /* Associate a niov with a page pool. Should follow with a matching
+> - * net_mp_niov_clear_page_pool()
+> + * net_mp_niov_clear_page_pool(), or net_mp_release_page_pool() for a niov
+> + * that its provider takes back, see &memory_provider_ops.hand_off
+>   */
+
+[ ... ]
+
+> @@ -1368,3 +1386,36 @@ void net_mp_niov_clear_page_pool(struct net_iov *niov)
+>  
+>  	page_pool_clear_pp_info(netmem);
+>  }
+> +
+> +/**
+> + * net_mp_release_page_pool() - account niovs that left their page pool
+> + * @pool: page pool that the niovs were taken from
+> + * @nr: number of niovs
+> + *
+> + * Accounts @nr free niovs that only the provider holds, as a hand-off
+> + * leaves them, as released from @pool, as page_pool_return_netmem() would,
+> + * without calling the provider. They keep their page pool info: the
+> + * provider gives them to a page pool again with net_mp_niov_set_page_pool(),
+> + * or to @pool with net_mp_hold_page_pool(). Not traced per niov.
+> + *
+> + * @pool may go away at once, as the niovs may have been its last.
+> + */
+> +void net_mp_release_page_pool(struct page_pool *pool, u32 nr)
+> +{
+> +	atomic_add(nr, &pool->pages_state_release_cnt);
+> +}
+> +
+> +/**
+> + * net_mp_hold_page_pool() - account niovs that their page pool takes again
+> + * @pool: page pool whose info the niovs still have
+> + * @nr: number of niovs
+> + *
+> + * Accounts @nr niovs that net_mp_release_page_pool() released from @pool as
+> + * held by @pool again, as net_mp_niov_set_page_pool() would. Called where
+> + * @pool allocates, from &memory_provider_ops.alloc_netmems. Not traced per
+> + * niov.
+> + */
+> +void net_mp_hold_page_pool(struct page_pool *pool, u32 nr)
+> +{
+> +	pool->pages_state_hold_cnt += nr;
+> +}
+
+[Severity: Medium]
+The kernel-doc says @pool may go away at once after this call, as the
+niovs may have been its last. atomic_add() is a void RMW, though, and
+it has no ordering at all (see Documentation/atomic_t.txt).
+
+On weakly ordered machines such as arm64, powerpc or riscv, the
+provider's earlier accesses can become visible after the increment of
+pool->pages_state_release_cnt. Those accesses include reads of
+pool->mp_priv and stores to provider and niov state. Examples are
+niov->mp_hand_off, niov->mp_state, and the returned-list bookkeeping
+that the AF_XDP provider does later in the series.
+
+On another CPU, page_pool_release_retry() calls page_pool_release(),
+which reads the counter with a plain atomic_read() in
+page_pool_inflight(). The producer_lock lock/unlock that follows gives
+no synchronization edge here, because net_mp_release_page_pool() never
+takes that lock. If inflight reads as zero, __page_pool_destroy() calls
+pool->mp_ops->destroy() and frees the pool. The releasing CPU may still
+have accesses in flight to the pool, or to provider state that
+destroy() tears down. That is a use-after-free window on teardown.
+
+This mirrors the existing atomic_inc_return_relaxed() in
+page_pool_return_netmem(), so the same question may apply there. The
+new helper widens it, though: it is called from provider code that
+touches shared state right before the release.
+
+Would atomic_add_return_release() work here, or smp_mb__before_atomic()
+ahead of the atomic_add()? It would need to pair with acquire ordering
+on the inflight check before __page_pool_destroy(). Or is there an
+ordering edge in the AF_XDP provider that I am missing?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218133846.1145413-1-bjorn%40kernel.org
