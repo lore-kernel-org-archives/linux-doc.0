@@ -1,69 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838200;
-	b=zGWBFIce4IKSJMvDr1CNTXjhKPPN3VZkKWeDh7zQhKo1pZIF6zWM2O6zvYU1zIEnFVSF
-	 nOnmwOiYZGtWxjsEXm/hAFsMvK1G3tuQbl99AJbdsqywe/y3dnSk5IUiv6wjnmsP/ZQPf
-	 yUtl+GKLGtibmBs/mwnXjAljE/ruEf896P+9cxGSEOqwAOjNTJClujB3oMYGq6PbkcyZD
-	 ErdcrIXlg8FmubgrIXvD9sDhPJ5IV9DZ5Mfh9bJs5vfmzoeMWuyDi+RKJ3ETOmz/S1sCo
-	 EhTFdlu+nXsy4bTZp8yEM79GLEFF0RHGMeDJmwIIaY9X0MK45MTNRDYecPWqiHEfo2g==
+	t=1797838212;
+	b=etaQMjZ3HRoPdHPgCqXeeLIcKWGuZS5M6vhCwR7mB/wU/EltqkLsFpTVrdqralZPfbha
+	 YyXrt1nvXnqsaEiLgy9CE6vyeCo6A5geaez9KEdCuhPkFG0CEwUhyn0m/XuMUahsCb1V1
+	 6khPIZUrkYudoCBcnR5fYC7j40RBLVu5rNsy6hNDNkS15lxgGyXd9uONXvy9JvFH4gmE+
+	 e4tMFiBPTeihLmPNsHHQYIb842TO6lzupLhCBWH8VEYVk0jTy4vMmTfZMKUGbqSd3fi6p
+	 +tyiXZyyveqSxsoJsXV3GVwJJZfx55M1pWa1IGVJfWj/CDEcMDYe/XwuCnqtjGYveeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838200;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=AnXhriAXJUpJ5EzMr1zmPlgEHlClFap+kNZmysPEJyc=;
-	b=ojeT8l5zfFEDGh1OupuHdgWOiBNje3/+1Cqz3YO0pgiq3GMdmgrmNFkpt8zqTl423Goo
-	 uLYJoVwgNbHtBlrshm0EFUrCnpnKhP2jrAdm+P3sZIhq1mYZ+tH37zRVYGeu2IbH6NYiK
-	 H3awXiNGiA+AyHfiZ1Om8H0x3SszL8/vHumheB9n0a13w8lp+4cVqFvkNBkCWSiCGyjvI
-	 +eg9+xSa2m21U5w2vWs93LeX92VxHem88cRzsxJq2GZxeXAWGDW/SBYABpkbK/vHB7Atb
-	 WTyVPmFixH3IdGAM+1Pszt+Wg0nbsRgs4JdCRgpsOZguZWR1fnESbQ/6vXyg9RkPNLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838212;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=h04VK55yfCC38JVpOoopTm2bf7rUyJ2N//tsWaRHMvc=;
+	b=MONQ0B5cbNDmHsqGddKCVKfQiarJbCWs2HzlNTDLEw8+LJQt6+KwOvrlFIq+euuE1WAl
+	 ykyyPMSbRrGIKqABEd1UVvGFimC+iqZPWBj/NHEI76uutBmHXrByC/knahx77zZw3Zf7Y
+	 DGTNHt9RJb6k68Wrg09XQUpnulwWukdAVPBJg3LBZG2ei397NfS3kPaGPeMXVgcll8tCJ
+	 7LT/21EyhKDWpCYLldAP6qxVRFLqV6rEd8uzYSVJjv13frMYot9MZw3UiG+Z+FHoT6ME/
+	 8wjlFnk6pBNDw3Gw5FdjibJusan33rWyM4bDG6yIbCLp/xjS7o6ynH1/HxY+xkEw8PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=bnCYT6eF;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=s1sboCXp;
+	arc=none smtp.remote-ip=203.205.221.233
+Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9308F606A31A;
-	Mon, 21 Dec 2026 07:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9308F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53028606A31A
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 07:30:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53028606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=bnCYT6eF
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jt8zN27Snz5B1Jy;
-	Mon, 21 Dec 2026 15:29:52 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797838192;
-	bh=AnXhriAXJUpJ5EzMr1zmPlgEHlClFap+kNZmysPEJyc=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=bnCYT6eFGh0SfAB6TWbHCtjykjrxL9qlno0T1n4bFhLs7wK5bPYX8NhRXxt1JIWEI
-	 2EHEH/RDyrRKqlJ8ROQGAyLhSxe8jKrxTLrvvB1x7jqVTCNP+A2Q7i87KSPu79KVHW
-	 wp0j58M+peJcncybP4syQWiTH3y6VrKZvXCuRdIaS6sPEzWBf0Lh/Qk46bJPUcsS+1
-	 ArbLxFQ7Zhra1R6BzGzHBGGKiNkkmr41F5oa9Mxs7HYll6q01P0Xrota7zIw028V+5
-	 Ux7TDc08JDyIkFhw5BYmTmeo86t/V3+aV0ZRnCVVqHvJo+F01lW1GuDHzhdA4761Wg
-	 bSPd24vr2pJJA==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl1.zte.com.cn with SMTP id 6BL7Tjh9087795;
-	Mon, 21 Dec 2026 15:29:46 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp01[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Mon, 21 Dec 2026 15:29:48 +0800 (CST)
-X-Zmail-TransId: 2af96b28d56cf22-62029
-X-Mailer: Zmail v1.0
-Message-ID: <20261221152948037OSngdU2JzhOueMoeZFufm@zte.com.cn>
-In-Reply-To: <CADR0QSKOZEKXGyd0VWOctEB3C4odEMuZH1HVRp3pT630hB6HDQ@mail.gmail.com>
-References: 20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn,CADR0QSKOZEKXGyd0VWOctEB3C4odEMuZH1HVRp3pT630hB6HDQ@mail.gmail.com
-Date: Mon, 21 Dec 2026 15:29:48 +0800 (CST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=s1sboCXp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797838208; bh=h04VK55yfCC38JVpOoopTm2bf7rUyJ2N//tsWaRHMvc=;
+	h=From:To:Cc:Subject:Date;
+	b=s1sboCXpqYr+GHyoDsoGhBlQitpwjcMmXi+O6Hu+yAeqhdiCKwsz18x+chXw5s29a
+	 dDgeSbh5WlrASYYrH756Th4ZBqqAsMnigX+4I401bQrX5Yaf5/NEbhVe7My+NV6lS5
+	 pidL6m92NmAThKXFNjvVfX5xQd/OybjabEDrR+no=
+Received: from DESKTOP-FHCFD8R.localdomain ([61.185.212.140])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 7760021A; Mon, 21 Dec 2026 15:29:54 +0800
+X-QQ-mid: xmsmtpt1797838194t9rsprm3e
+Message-ID: <tencent_04A8CD331A1AEE04D231705EEE3B98D03808@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznAAU+Sot/06Czt6+bWsb7psScwJCXuuJbsoGBVAZd9yRFalTD7R
+	 uHhBQRXjev8EHBec5FG6vDI+zXGi/zEXUfc78sX9KiavLtVcPnYqzsqSjoC7r9vqxKmtZVUTC01z
+	 xiMFZD6RjwEZi+dpMj+l2osOM5KldMktkF7Opa2crpacAmbYADErm8+GKY0yhkAOccdrrUc8arOO
+	 pRw0i3vmYAMeyeGRXTSdxHkSFME3eURUhHQyvZiwNbfDKrwL2Rh0rs/4lu6gyl08n/4mWFk7TGW2
+	 o2nCfFeuN5IsJPxap4QbqNH3j1ZQNryOhqNrFOkihAGMR06rfd+F4RAabkICPmArBH9E1MOpq7lK
+	 5wuZuQoJNjnCmt3LjIb/R49ePbygpV0ulYhyt/eIIVNrtn1MrrQTET3GbSOpOMoBURQOxoyTmezY
+	 gvOP+pcoJyu8cfBpO4AMt6hKeYT3z/tSR5tz90mDS7bzmp63bsuH1qIGG0/DUee5CUKpAFdE0oal
+	 R5HZWPfLL6U6cJQoJ0thgD+blm4IiOUz6PvadLuX/u3a1AjSalAO595dSLpr1vxKh46eyaNbDDNj
+	 u3rSmP3oMbLjCzG7m+qnVYQ4x7BUmSIhAgZ33Kv805Gy94BptyOKUqFr9eX3hUS8+3JdpiOc4V4A
+	 ZAR7ha/Ue+Lolg4k3tkxy+gnTkV3cyJQDl6wLtn0Ra5/tj+2MPpeVQbtE/9U2IAonomaY/vXPudI
+	 97AdedW4y2jcXaKTN4NyRc8Q7A62N8QrMS9qYZY/hXLY8TMGT807r6VN7UPuLlGJ0h6RXICQRWKJ
+	 klcPTvnWi1ZMyMb/rOTn9a9TZjKUUbyJH0zc2zBQaelH+IZ1OjMbvAxTI7L24IeH+L17zS2PAApf
+	 z+CWxN2XbujAetc+eehNOPWKHFHaku75U9I8u5nKof/zejlLnn/pxzl6FsztaQ+4GUkT0zTo459A
+	 It/+DPpQKo8T44qkuSQ9Tx7Nz4UJEhYHcNEea9Mj0ySsWjMoAHAyNnuAnn//zC1vH2lkq0lMaPuH
+	 Kpjz0LOae4lNEl1TXjkIC68ulVuhrdP+7akhNwUTtZln59VfshXt5Xzd2/xcawIWWY9L8D18fRs6
+	 OeMYDkUyu5iCp2Y1H0OFNJPm+dYNLQN89osJll5aIWELyUudA=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Yi Dongquan <1050663363@qq.com>
+To: linux-doc@vger.kernel.org
+Cc: alexs@kernel.org,
+	si.yanteng@linux.dev,
+	dzm91@hust.edu.cn,
+	corbet@lwn.net,
+	chao.liu@processmission.com
+Subject: [PATCH 0/4] docs/zh_CN: translate key management documentation
+Date: Mon, 21 Dec 2026 15:24:58 +0800
+X-OQ-MSGID: <20261221072945.199503-1-1050663363@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -72,46 +79,31 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <sarthakkukreti@google.com>
-Cc: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
-        <mpatocka@redhat.com>, <bmarzins@redhat.com>, <ebiggers@kernel.org>,
-        <bgeffon@google.com>, <stevensd@chromium.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSCB2Ml0gZG0tdmVyaXR5OiBkb2N1bWVudCB0aGUgc2NvcGUgb2YgbWF4X2FjdGl2ZQ==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BL7Tjh9087795
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Mon, 21 Dec 2026 15:29:52 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B28D570.000/4jt8zN27Snz5B1Jy
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Sarthak,
 
-> Thanks for the documentation fix. Slight correction here: verification
-> also falls back to verify_wq when it cannot complete without sleeping
-> (e.g., error handling/FEC), not only on a hash cache miss.
+Hi all,
 
-Agreed. I'll update the option description to say that verification
-falls back to the target's workqueue when it cannot complete in that
-context, such as on a hash cache miss or when error handling (including
-FEC) is needed.
+As requested by Dongliang Mu, I am resending this four-patch
+series with a cover letter. The patches are unchanged from
+the previous submission.
 
-> I agree with Eric: the workqueue tuning specifics should already be
-> covered in the workqueue documentation and internal workqueue
-> naming/lookup details should not be in the verity documentation
-> either. Adding it here just adds more scope for drift if/when
-> dm-verity's workqueue usage or WQ_SYSFS tunables change. The same is
-> true for dm-verity using dm-bufio and dm-crypt also using WQ_SYSFS.
-> Please drop this section and keep just the try_verify_in_tasklet
-> update.
+This series adds Chinese translations of the following key
+management documents and updates the documentation index:
 
-Agreed. I'll drop the Workqueue tuning section and send v3 with only
-the try_verify_in_tasklet update.
+  1. eCryptfs encrypted keys
+  2. Keys core documentation
+  3. Key request documentation
+  4. Trusted and encrypted keys
 
-Thanks,
-Shao
+The translations were prepared with AI assistance and
+reviewed by me against the English documents.
+
+Previous submission:
+https://lore.kernel.org/r/20261221070619.198650-1-1050663363@qq.com
+
+Thank you for your review.
+
+Yi Dongquan
+
