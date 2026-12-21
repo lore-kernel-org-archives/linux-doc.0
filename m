@@ -1,64 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797830035;
-	b=YWbIhCeY45cfR2d62I+tALIkRancck2Fq4itCZ9HiV3RcH/Xw+jeQ7npyd0M/6vNk3dv
-	 cHLo+BCt22X2XlFtN9KHKL7ywxl9DUXN3ElR1UO9WXe8sy9uQJRti0PuZfZ8APFBq3Ks8
-	 pX2V+yXZN8myg6yv5lPx2RjCSCoKsEMdjUBdjLP/nLc7C+1QarLiLPt75ld0MgKqKIVY4
-	 KtAWOyWtySasTrhMV6ZX5tcvoQ0pk6q+FejMYfxP5ySgiNjBn9rjQ62OavE3rR7G+hLVO
-	 C4ND6uRAJAHc2sCVE3M+aKwt/1hYSnFKroOZI2ecHliFylaQ987PyoTgF3F6tI8tZOw==
+	t=1797830121;
+	b=rdwSRTRIkFuJleA0llrmT8W427yf7Bc4TUEGBRMVzepMObbI36gp8AqK1arSv7oNAa0i
+	 v8tjBM7+li+Q5ovONnkobupW1UXkfygP/EYkjf1qi6W6qUrTS+kD7sVmzoWT2thFrFMwO
+	 HaQBmmuEoL6v0G0Kg6IgZQvhjBQoyu6lSbWENTSIbSLW3fCdwCOPa5R7ihLFEZGUUB7/I
+	 pUrPUpkDolKoH0J8qx+SFjo1HCMUa+/DlL4beCowUQTxoqXHPAs74nTnPUtLlh0EEb4Q5
+	 ydEycpcR8ESsFxgPMoEuYG9Dfc3pEmNFxqbc1EYrreWycsGxSBbBlK8FkKLOw+SY8lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797830035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797830121;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3emz2lQfxrbhNnWyK6+vCvJgsb/spR/lVP5AKWcLBWo=;
-	b=EJb+ZgIimf0UK9aMqtXGThmVZCmjNE/TIi0xUGnTEZPL85kimVwMIVyXJh/m+wKLpXy6
-	 LSYVxMlyck47CW6sbbBWX9ZSMCHpnLUsNLMbVZJ83T92lRqKUcQrkw5Z+pO2o08wtpKeO
-	 uGh+q6Ol8CQNrZBSJlZmtqEzv7tgxPqNcNYVsJ/bWfilbiyT2tGW2Nz2Org0OTS9RTLX1
-	 l9qMbewvMnro+blJ9nU25jz9fXQjdc+Zgniyqa+iickmvfczAtGXtVgN9mUXSDfydlncv
-	 hiLSqiqiyny8q3Vw9zh1t/jHyFAbHjFCLCZTviqfYLT8Wq2lbAaZqotf6a+qXkMuSQA==
+	bh=kcOqidm7h2Op72qZWimhei7TLeI2TACF1PFai3ue2jo=;
+	b=xKY5hYhaIqB+NvObaGc1RStekaomy9uzLpLV4QG7D//I8ow9p85v1wZkSHBez8Bpy8RY
+	 xrr9rOqF9ur2IJtfhB5R9grxzS0NgxDZsmgvk8Td8twJRXMnEFghy3pHTe1LHluuf/XnC
+	 CXU0qIC/UhrcyDhPyCQ6pg3PLmnlhqRSUctGpah1ujFnpBhWagK4xQmCdkoZSe5HaUWvt
+	 U896m50GzmOc8jGUderla74nWn0MSlW81K2b9yj5q5JMdDhcflHWoOV5U6ii0qZvk2fYB
+	 IIR08VXZ6iy4sPBJlZZedHQNSx6KSyeZ83JkxKZRX3D/8Gecy54+Is2p02YsgI9glPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wyuan.org;
 	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=O4Jpt+uR;
-	arc=none smtp.remote-ip=91.218.175.2
-Received: from mta0.migadu.com (out-2.mta0.migadu.com [91.218.175.2])
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=XO+IBeuO;
+	arc=none smtp.remote-ip=95.215.58.168
+Received: from mta1.migadu.com (out-168.mta1.migadu.com [95.215.58.168])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699B5606A31A
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 05:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699B5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A521606A31A
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 05:15:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A521606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=O4Jpt+uR
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=XO+IBeuO
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=a6cs9UG2XyKTpS4hE1L3ZqftZIIW4LQ4o2B5smUP/HE=;
+DKIM-Signature: a=rsa-sha256; bh=YgO7hRRDxWZ/v7OyX3SF6GLYg93dhg86/NRBdookbwE=;
  c=simple/simple; d=wyuan.org;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797830032; v=1; x=1798434832;
- b=O4Jpt+uRoVxqVx7hWAhT9lcEkGIVK5/KSDDQd3e1M/m2gaTHcDlFjPZHehmhApLh4TrqAYYY
- 4+lDgp8FExmxfPA8rqNKxBjz5EVUH1BTTppsN0SnHdnKDq7E0gEbv7//It3f+D8lmTVulCjolYp
- V/JTjz43kCUzFNYZB53Hnn66o9zOv052oDKdOsWwTsWWbO4IsxPkHqJAeo2fAqtGSR7DnlANQL7
- kvQAIjIyC5VQeOghCtbCVqpjfa7UQ+csOnZ7EbGYTIXrjLkcJ5itJm285CIxYMyi7BF9tkSHaqk
- D7YNnoajUiv+8qzFn7T/+QA8lYdu9CBVs7SCN/aZuOXnQ==
+ t=1797830118; v=1; x=1798434918;
+ b=XO+IBeuOBsaVWu9jM2a0DJKZAc5TgFmPVv4Mm7hN7ytZLRgVYb7cwNUnzQAb6al4Com2m3RG
+ CReGx9R/ocV64zWaaExNq5+gdsE3PLJG5QW6584qSq9lZGLlYYb8RAtaxrYwlASFqFv0ddg6Lfk
+ 6hnDfwpcDWs81aOb5dinLmV9u7nzPUNngf38iAsVxtvJCuDvt0hB57hhMnReKZHCw/qQaF+FTlN
+ Ha1mnADHGp6YXCFpEilAIhsohHd0WUZvLcPVvy8fxpCZvFwN68lusdfMBy/M+IFmM4wncKckYG2
+ 3cypKjWQTbbB7V/CG50GuyD0wcKDPfbM0xE091A4WX7Vw==
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ee7449c531df9465;
-	Mon, 21 Dec 2026 05:13:52 +0000
-X-Mizu-Trace-ID: ee7449c531df9465
+Received: by smtp.migadu.com with ESMTPS id a2e60a704e43cb78;
+	Mon, 21 Dec 2026 05:15:17 +0000
+X-Mizu-Trace-ID: a2e60a704e43cb78
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 21 Dec 2026 13:13:49 +0800
+Date: Mon, 21 Dec 2026 13:15:09 +0800
 From: Weijie Yuan <wy@wyuan.org>
 To: YikunWei <YikunWei@126.com>
 Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn,
 	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v6 2/4] docs/zh_CN: Add deprecated translation
-Message-ID: <ayi1jZCGFRjxcK_W@wyuan.org>
+Subject: Re: [PATCH v6 3/4] docs/zh_CN: Add backporting translation
+Message-ID: <ayi13ZhOif9n8nuf@wyuan.org>
 References: <20261212073757.4-1-YikunWei@126.com>
  <20261219053319.6-1-YikunWei@126.com>
- <20261219053319.6-3-YikunWei@126.com>
- <ayi1IvO8Szh479OU@wyuan.org>
+ <20261219053319.6-4-YikunWei@126.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,29 +69,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayi1IvO8Szh479OU@wyuan.org>
+In-Reply-To: <20261219053319.6-4-YikunWei@126.com>
 
-On Mon, Dec 21, 2026 at 01:12:06PM +0800, Weijie Yuan wrote:
-> On Sat, Dec 19, 2026 at 01:33:17PM +0800, YikunWei wrote:
-> > From: Yikun Wei <YikunWei@126.com>
-> > 
-> > Translate Documentation/process/deprecated.rst into Chinese.
-> > 
-> > Update translations/zh_CN/process/index.rst to reference the new
-> > translation and drop the item from the TODOLIST.
-> > 
-> > Signed-off-by: Yikun Wei <YikunWei@126.com>
+On Sat, Dec 19, 2026 at 01:33:18PM +0800, YikunWei wrote:
+> From: Yikun Wei <YikunWei@126.com>
 > 
-> Although it has been a while since I last read this article word by
-> word, I still remember that it flowed smoothly and had no major
-> issues. So I will no longer nitpick now. Hope this translation could
-> help those folks dealing with stable tree, or hope we could get some
-> feedbacks from them, as I heard many discussions and grumbles during
-> the CLK conference last month.
+> Translate Documentation/process/backporting.rst into Chinese.
 > 
-> Reviewed-by: Weijie Yuan <wy@wyuan.org>
+> Update translations/zh_CN/process/index.rst to reference the new
+> translation and drop the item from the TODOLIST.
+> 
+> Signed-off-by: Yikun Wei <YikunWei@126.com>
 
-Ouch, I'm replying to a wrong email.
+Although it has been a while since I last read this article word by
+word, I still remember that it flowed smoothly and had no major
+issues. So I will no longer nitpick now. Hope this translation could
+help those folks dealing with stable tree, or hope we could get some
+feedbacks from them, as I heard many discussions and grumbles during
+the CLK conference last month.
 
-This should go to [PATCH v6 3/4] docs/zh_CN: Add backporting
-translation.
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+
+> ---
+>  .../zh_CN/process/backporting.rst             | 458 ++++++++++++++++++
+>  .../translations/zh_CN/process/index.rst      |   2 +-
+>  2 files changed, 459 insertions(+), 1 deletion(-)
+>  create mode 100644 Documentation/translations/zh_CN/process/backporting.rst
