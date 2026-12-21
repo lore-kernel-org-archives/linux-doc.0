@@ -1,87 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885855;
-	b=yUcsgS6SyPWPE57V2Vy72dy8zTXia6xmS/A36Gfaue1yujc3fGJb8j/riKtu8EPyoP+h
-	 F30MR8TA9pdMSMaxwFsTrQJVPHmJnaRxf8V7Ru02rfQOxRB32IsX9U4U0ILsw6F4SBRvB
-	 uri4gl+GKYJ3euIizAIYAusJACrdTrvHTyyMhxE0XYF5RZWWI4oZLB+Ik3HABxWLSZb2x
-	 zRbbeDkCaOyOdH1WDtysxeqi+cWbuMDasL5z87s/2Y0muNYTYd3FJyGPG/QE6rb6gu+yy
-	 lE80DgXIzdgtjFeKKAvb6EVP7cl5pDd27MHP3gVUAn8vh3zKIUoii5Aw50B33x5YSqA==
+	t=1797888952;
+	b=17+cuKCNtBPbDBMB3R6RFevfiuZ9d9r54Snm6wGwNmwuz2DD5UjxZIx9o2/2nYQoYtdL
+	 S0JIIVTCJ0tbffWVpVotwzPBXovwemJ4BdHHPc9wT6yNbc/OD/dQmSC0GVXA06ukIIIh+
+	 zdjhO7JjsdSevuvY39L8/gSEufqGmWKhOeR2bRC3YeVP+lXVnKl7HsmndiI9Cbe+Q6En+
+	 EMGZujaUsgQBWw05PyiF1A+M5coKDXYAm9ekKM66wuVrD4SPaRo/6MzR7q68zxarTpFMv
+	 IUTqgCBu6WlL5CNQi3ltoWFcYNoN8Fedgmxa6uZL4xZ6oytBsBsBCe50BCkC9z7K/jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885855;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=qMUJAa0Ar0C+NJLZAA2jNQvU7bHACB/YXacdYUyzu4k=;
-	b=c4EoBF1B2kGKMs4s0rBcjaFZ3F1nx+B4XO5SveyhgeWjo7weDMsPLuB5/HeA0TXDBjNW
-	 n+EYP1JkVNaK8WXCKQ4HHgyrsSO3ltUazFhN3DpVe0645wOAJC6HszAw4dS1viFKXbyNd
-	 OZeE698uE/pinMy94o3nj6TWERWhOE1xNZ6ZH/xoETBHGkn0CGTCVUAhGWWS+NZqWgHVd
-	 W8VnSOJgYYbdHh8sz45qRF+ZFKd7xMhMeZJq0R7OtfYwgrmCOLE9s9BuP/pNzq3B5GNKw
-	 mbxnBR6OC2roHtVy3nmDT++NlKwkCrtgnhEooGMHfiozYmCV3XPSU/amvaYEm6eO8nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888952;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Ngi7yMVUNTOQJXVJNAOlLGPegoXTJxuvoKPC5WbN0T0=;
+	b=2TNdrgHH7vJja6xHLQO6qAC0ay/zD1lhLJvEajX0IBiuvel7GHhUyhs77eakxYcXEXHo
+	 2hOBbfMvsQRyK63GsIaAzcpoqTgbFByYMNbVP1EvPisTyJf5l7yMQxanS3V/zKs3nszjj
+	 cOzVELRIHo6ROF/dxh23N6aTW52kk+lrESgIdkIGVdzFhzc0pdDVmd8UyE00pazd7YLvv
+	 2JJnLKPZULJViSMrbc/32kcaxaNm2nU90HKcU4JsFmPr1Do9XP/DKIz0ANrJRU9OPvCKP
+	 OG9OUdYglChFfiwB/1055U2BX3N8snSi9Zp2toE+3Y1jfLbxkwC29zSqUyBWRjrRVoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dilger.ca;
-	spf=pass smtp.mailfrom=dilger.ca;
-	dkim=pass header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tNuud95l;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKbWE4C5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78E9606A336
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 20:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D78E9606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dilger.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dilger.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196E9606A31A;
+	Mon, 21 Dec 2026 21:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dilger-ca.20260707.gappssmtp.com header.i=@dilger-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tNuud95l
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f2417f38baso113806b3a.0
-        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 12:44:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dilger-ca.20260707.gappssmtp.com; s=20260707; t=1797885853; x=1798490653; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qMUJAa0Ar0C+NJLZAA2jNQvU7bHACB/YXacdYUyzu4k=;
-        b=tNuud95lVjEq8d1Im2KS6hkSf2W0OFYpEqrGfWAfHIaPYJI0IlWslrzaxU6DPhcnqp
-         8/eBkQOSWNC//3iket6aqFW5rb3/H9Igi4rLfeu9mNytU1cYnnNRDSyNUi8AfgWYXfbS
-         SPWlwiIyJNYtrbcsCgXs1KD8fO+2YbrOk9lef6k3/ONRAPuKi7Wb7ss2KY3BMVHzNvKm
-         gN1pOiJw4rAijDt4KZYSf9bwqeihzSIk/goq7K/Nu7gPcbp2aJMJsthcQMYKDHiIIJ4/
-         LJ7oAlS/rYPKtos5lRGdwpG+3bTYeaWiUhzcqXuYrIUO0f8YjVRrb4oX3jmVdhm/JuC4
-         9Uug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797885853; x=1798490653;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qMUJAa0Ar0C+NJLZAA2jNQvU7bHACB/YXacdYUyzu4k=;
-        b=i73GeC0sHJ5BE8gye/5PsHdjL8kdazr5x+sclXehmDzBKrBMGX4dOCZOduoOoEbwO1
-         JRxb9iCiLVyWtfgrT26QE/6u0X/iFTdQDW6E/YSWRuOgW/aiDdY8VWCog0SYSdVZ3Ahr
-         QZXLb1pGVjVzyl/NPI9gjkzv+4TKrq7Y3Gg936QPYJfISZIghzHwLynRPgiUyl6QVo/V
-         ZF7Iv8Ya/oAM/9liNZYFZX8/pQGhXXAGDcZ+pMblQHCYkzb1XoMP/jKyP5X9hCEDY5qz
-         mTpBnepF0unZ+3dPcUc75uw/v9oviJk6sZviVlMsMhDrny+fUH+cBKjoN9/mcWTDPo6k
-         I4BA==
-X-Forwarded-Encrypted: i=1; AL+hErGHV4JA+8Lu0nrMrr6NiYGhf3nxAHbc6u4wRwYff1j9KrxAcbRmwfskGMICzH1b4veIxVcdJHIKSw8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwubFKRdDYXFmxfWff6MfqhjK94K3YVaLKcqVzpy3Fa+safYM8
-	MQYI575xn2kL/dYkz9GA59WCWI/8xVV9UovdWWtMF9x5Ts59i7lK6WJnSNpO9UVJ1TU=
-X-Gm-Gg: AZFdTZevRdKvYfI+BTL16jq8CuNFdO1bCDBIL2IkD/0xffeQjnMkFfoZdoSUhctg9Zq
-	sI32S4wCgOMl+D0YqRRqNIM87g0lGqhqo/NVyiNkkXQ/ii6zuVmIAJ95iphWppHE+Npi2TKcN4d
-	IwxMEUu67ddTIpY2fYjxJm7+ywxS183CSOUnRiViPmNrDGt/8d0Z0qi4yxtZh5lYClEBHKdfO6A
-	RI4VOqD3Kc7NSRy92gtirRWu+E0KYPJFp+gKDts/iEtufFMnA55nsM0y9YwkpNvEwe/Ra9LeF06
-	DFvXiXUQ4qgxA2HGaiol4un139ztTSR2GNWLl4y4fpv6lnk3fDyFdnmck5er9fYX2cD0UdGf05G
-	KRM6wMFFJtNkOmohUyDt+ik2gP+xf5UOq9kJHzekfAjeWuvfqvf7iWMhOtzripuUIGlYo9woGeh
-	QeyLspfV//73iCPwxjhipsL7HVgOAS5xUX67m5DXWscsqNCEM9PtXKKFxK22/lfDW3aCK7q+Qxv
-	iAN8T54P9wsaY10A8k6mq4K3cRxVEis6xg2Lh2KmbEjGdLpl86W7xhEdF72+25HBzu3yBXCbyY5
-	LETJ+n05geyb6Ep70DkIom/RUGubB+Zz59ZO/yYnJtECELO42DzCdrAuL2tUkgwHB9cfTftUKQM
-	yLdbJ6qPTgraS3pG19n4xcdfl6H76Bg==
-X-Received: by 2002:a05:6a00:194d:b0:8e9:395e:9346 with SMTP id d2e1a72fcca58-8f2460c2c6dmr6343161b3a.37.1797885852934;
-        Mon, 21 Dec 2026 12:44:12 -0800 (PST)
-Received: from smtpclient.apple (S01068c763f81ca4b.cg.shawcable.net. [24.64.171.237])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fbd3sm6258495b3a.54.2026.12.21.12.44.11
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 21 Dec 2026 12:44:12 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKbWE4C5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2E971F000DA;
+	Mon, 21 Dec 2026 21:35:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797888951;
+	bh=Ngi7yMVUNTOQJXVJNAOlLGPegoXTJxuvoKPC5WbN0T0=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=FKbWE4C5ppedBetCw2msgCIzLa4FZ7u01+iYARntENHwkzpd9AzQFqAYKLt26NszP
+	 vwCDzn46w2DyeA5Weh+rzeQ7YKZyEAdI4SqGfs+RPu4g9rv2PgsKE4pLfK5YgpOhmV
+	 txYlc7o1VjWjYUvT3Kr+iwFOn0u+LZ6MXNvtiGTzRxNmYwROt5q0opl9K/7joXeBpP
+	 ieSMntydXyXi0XhHoovxi/KLeElwPAcaI3YBWOkVm4AqcpPIum1G0yl0TlDAD+qGjB
+	 uM8bcLXXwZTYBuDZbDUsVbr2k98JpP6o532I15EOPASiJXbolHj9AOQcn8zL7uzPJ/
+	 VOOSJKcOxS19Q==
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -90,320 +48,55 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.3\))
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] ext4, doc: remove unnecessary bracket
-From: Andreas Dilger <adilger@dilger.ca>
-In-Reply-To: <20261221171316.1184659-1040-sashal@kernel.org>
-Date: Mon, 21 Dec 2026 14:44:00 -0600
-Cc: patches@lists.linux.dev,
- stable@vger.kernel.org,
- Manuel Ebner <manuelebnerli@mailbox.org>,
- Jan Kara <jack@suse.cz>,
- Randy Dunlap <rdunlap@infradead.org>,
- Theodore Ts'o <tytso@mit.edu>,
- corbet@lwn.net,
- linux-ext4@vger.kernel.org,
- linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <086B4B51-C3E8-4964-9F30-D358DB6A7A16@dilger.ca>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-1040-sashal@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-X-Mailer: Apple Mail (2.3864.700.51.1.3)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/8] kho: reclaim the metadata page left reserved
+ after kexec
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, kernel-team@meta.com, 
+ Breno Leitao <leitao@debian.org>, sashiko-bot@kernel.org
+In-Reply-To: <305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
+References: <cover.1797802756.git.chris@chrisdown.name>
+ <305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
+Date: Mon, 21 Dec 2026 16:35:44 -0500
+Message-Id: <179788894483.2551658.8542818051030492489.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=516; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=2sN0fpY6pu68HIy3HIQKHRDYOJwNkdiUFEhSuxcUUXQ=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKZuynt+KEwJdmEIj+uX5KAdKeIM7waV0hCAmd
+ F7mpz9FGUKJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCaymbsgAKCRC7dyhM23N6
+ 3mmREADDOjUFEnyCGoHVPugbaD7+MhKNifei6UDl8TtlA5EM5t/b3/kjkjgNUGEYOfzesxu9JnX
+ lpXP1k2vKWzjheIerkX6YeHpV8jI/8xQ74GEDZAaXbKlxJRTBvVZ7nM4X7LHVQeH8CAW7LwCrw8
+ Ej5CgD3tVoMZUt9J15HoiXtY3a0CG8JY5hUznVW5aq8kW4gY7Nx+zoFWmy4qN25G8f57jtNq8iq
+ gv7XH8+QwEwzHl4m7kXMTlLhl+lzlGiN2HTK0Y98PzFVJcDVXr/D4LwofSkGttAe/Jd+xqs3sBf
+ frvh624WHAbyEqrEi7hAVuVFdb9wSjCYMcgJL7MC7vvZHkPS9B69GFohm2lCrOiZTl6nzSlFF5H
+ aN2gki8qkQmp83fbWz5yLLZpYQKhIswmc09PegkKz5/MGZO0/N1S7p75+Ql5P/ajRLGjxcPYt7t
+ d8tQxwSreEx9YNDwAWIq6/nuefPo1GSjgzYMXcmNZDnFvhZV9JKGGQGE0SDDGwVmqW45aWxRpFB
+ tKxcDzHU/yuc9to1fR6yWn9w1pn2rKrtAcz1VvkDsiXGZPopprpRnly1FYhyWJw0KyJhhY6B8sW
+ /HEQVCG5YhzxREW495Uv3/AtFVpwUOze+4Y8tQGVVXgfF8O4Bb3W+2MTK015JRNnNI3UhjH9ygo
+ eo5G9w313J2r1gg==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-Backporting a one-character typo fix in a documentation file seems like
-a waste of time and effort?
+On Sun, 20 Dec 2026 13:41:16 -0800, Chris Down <chris@chrisdown.name> wrote:
+> After a KHO kexec, the new kernel keeps the page holding the previous
+> kernel's kexec metadata reserved for as long as it runs. It only needs
+> the page once, since kho_in_kexec_metadata() copies the previous release
+> and the kexec count out of it at boot, and nothing reads it again.
+> 
+> Free it with kho_restore_free() once copying is complete.
+> 
+> [...]
 
-Cheers, Andreas
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-> On Dec 21, 2026, at 11:05, Sasha Levin <sashal@kernel.org> wrote:
->=20
-> From: Manuel Ebner <manuelebnerli@mailbox.org>
->=20
-> [ Upstream commit addc6c34e5aec1ee279d820b3468718adda38040 ]
->=20
-> Fix sentence structure to improve readability
->=20
-> Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
-> Reviewed-by: Jan Kara <jack@suse.cz>
-> CC: Randy Dunlap <rdunlap@infradead.org>
-> Acked-by: Randy Dunlap <rdunlap@infradead.org>
-> Link: =
-https://patch.msgid.link/20260916104251.296148-3-manuelebnerli@mailbox.org=
-
-> Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
->=20
-> LLM Generated explanations, may be completely bogus:
->=20
-> Backport `addc6c34e5aec` to the checked-out **v7.3.6** tree under your
-> documentation-fix exception. Its ext4 guide contains an unmatched
-> opening parenthesis in the sentence about rebuilding a directory index
-> with `e2fsck -D`. The patch applies cleanly, and I verified that the
-> rendered page changes only at the corrected punctuation. The benefit =
-is
-> clearer recovery guidance for readers. The edit has no kernel runtime
-> effect.
->=20
-> ### Phase 1 =E2=80=94 Commit message
->=20
-> | Step | Record: |
-> |---|---|
-> | 1.1 Subject | `ext4, doc` is the subsystem prefix. The verb is
-> `remove`. The stated intent is to improve sentence structure. |
-> | 1.2 Tags | `Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>` =
-=C2=B7
-> `Reviewed-by: Jan Kara <jack@suse.cz>` =C2=B7 `CC: Randy Dunlap
-> <rdunlap@infradead.org>` =C2=B7 `Acked-by: Randy Dunlap
-> <rdunlap@infradead.org>` =C2=B7 `Signed-off-by: Theodore Ts'o
-> <tytso@mit.edu>`. The `Link:` trailer identifies the [v2 =
-submission](htt
-> ps://patch.msgid.link/20260916104251.296148-3-
-> manuelebnerli@mailbox.org). There are no `Fixes:`, `Reported-by:`,
-> `Tested-by:`, or stable `Cc:` trailers. |
-> | 1.3 Body | The author identifies readability as the problem. The =
-diff
-> shows the cause: an opening parenthesis that never closes. The message
-> gives no affected version, runtime symptom, or bug report. |
-> | 1.4 Hidden fix | The stated intent accounts for the entire diff. =
-There
-> is no hidden change to checksum handling or recovery. |
->=20
-> ### Phase 2 =E2=80=94 Diff
->=20
-> | Step | Record: |
-> |---|---|
-> | 2.1 Inventory | One file, one hunk, one insertion and one deletion. =
-No
-> function is modified. [Changed sentence](/home/sasha/linux-
-> cve/Documentation/filesystems/ext4/directory.rst:432) |
-> | 2.2 Before and after | `directory index (which` becomes `directory
-> index, which`. The sentence still gives the same command, condition, =
-and
-> reason for rebuilding the index. |
-> | 2.3 Mechanism | An editorial correction replaces an unmatched =
-opening
-> parenthesis with a comma before the explanatory clause. |
-> | 2.4 Quality | The edit is minimal. Both versions of the complete =
-page
-> rendered without warnings, and their HTML bodies differed only at the
-> intended punctuation. |
->=20
-> ### Phase 3 =E2=80=94 Git history
->=20
-> | Step | Record: |
-> |---|---|
-> | 3.1 Blame | `60edae3a0424f` introduced the wording when Darrick J.
-> Wong imported the directory-layout chapter in 2018. The commit is =
-absent
-> from v4.18 and present in v4.19-rc1 and v4.19, making v4.19 the first
-> final release containing it. It is an ancestor of local `HEAD`. |
-> | 3.2 Introducing commit | There is no `Fixes:` target. The =
-introducing
-> commit was verified independently from blame and its added text. |
-> | 3.3 File history | `3103084afcf23` removed escaping in nearby lines.
-> `4b471b736ea1c` revised the hash-tree description. The unmatched
-> parenthesis survived both edits. |
-> | 3.4 Author | The author-scoped history of `fs/ext4` and its
-> documentation returned this candidate as Manuel Ebner=E2=80=99s only =
-match on
-> `origin/master`, and none on local `HEAD`. The local maintainer entry
-> names Theodore Ts=E2=80=99o as maintainer and Jan Kara as reviewer.
-> [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:9852) |
-> | 3.5 Dependencies | The commit references no prerequisite. Its =
-parent=E2=80=99s
-> complete file blob matches the local `HEAD` blob, and the patch =
-applies
-> independently. |
->=20
-> ### Phase 4 =E2=80=94 Mailing lists
->=20
-> | Step | Record: |
-> |---|---|
-> | 4.1 Discussion | `b4 dig` matched v2 by patch ID. In v1, Ebner =
-deleted
-> the parenthesis. Dunlap suggested closing it or using a comma. V2
-> adopted the comma, Dunlap acknowledged it, and Kara confirmed his =
-review
-> still applied. V2 was the latest revision found. Neither thread
-> contained a NAK or stable nomination. [v1 =
-discussion](https://lore.kerne
-> l.org/all/20260902143254.702971-2-manuelebnerli@mailbox.org/) =C2=B7 =
-[v2 disc
-> ussion](https://lore.kernel.org/all/20260916104251.296148-3-
-> manuelebnerli@mailbox.org/) |
-> | 4.2 Recipients | `b4 dig -w` confirmed that Ts=E2=80=99o, Kara, =
-Dunlap,
-> Jonathan Corbet, the other listed ext4 reviewers, and the =
-`linux-ext4`,
-> `linux-doc`, and `linux-kernel` lists received the submission. |
-> | 4.3 Bug report | The commit link leads to the patch. The retrieved
-> threads document the punctuation problem. They give no report of a
-> failed recovery or a count of affected users. |
-> | 4.4 Series | V1 and v2 were revisions of one patch. The =
-maintainer=E2=80=99s
-> reply identifies it as `[1/1]`. |
-> | 4.5 Stable discussion | Stable-archive searches by subject, message
-> ID, and date-bounded topic terms returned no matches. An unrestricted
-> body search timed out, so the archive-wide absence of discussion is
-> unverified. |
->=20
-> ### Phase 5 =E2=80=94 Code semantics
->=20
-> | Step | Record: |
-> |---|---|
-> | 5.1 Functions | The sole hunk changes an ordinary reStructuredText
-> paragraph. There are no modified or added functions. |
-> | 5.2 Callers | No function has a changed call site. |
-> | 5.3 Callees | `e2fsck -D` appears as reader-facing text. The =
-document
-> does not invoke it. |
-> | 5.4 Reachability | Readers encounter the defect when reading the
-> directory-index checksum section. There is no syscall, mount, or
-> recovery execution path through the edit. |
-> | 5.5 Similar patterns | A search of the local ext4 documentation =
-found
-> the exact malformed phrase once. |
->=20
-> ### Phase 6 =E2=80=94 Local applicability
->=20
-> | Step | Record: |
-> |---|---|
-> | 6.1 Presence | `git describe HEAD` returned `v7.3.6`, consistent =
-with
-> the Makefile. The typo is present at [directory.rst line
-> 432](/home/sasha/linux-
-> cve/Documentation/filesystems/ext4/directory.rst:432). |
-> | 6.2 Backport difficulty | Clean apply. `git apply --check` passed.
-> Applying the patch to a temporary copy of the local file produced a
-> byte-for-byte match with the candidate=E2=80=99s resulting file. |
-> | 6.3 Equivalent fix | The old wording is still present, and the local
-> file is identical to the candidate=E2=80=99s preimage. No equivalent =
-correction
-> is in this checkout. |
->=20
-> ### Phase 7 =E2=80=94 Subsystem
->=20
-> | Step | Record: |
-> |---|---|
-> | 7.1 Criticality | **IMPORTANT** subsystem, ext4. The affected =
-material
-> is its on-disk directory-format documentation. |
-> | 7.2 Activity | The latest 20 subsystem entries include active fixes =
-to
-> mapping, encryption, and directory handling. The local history of this
-> documentation file shows five entries since its move to the current
-> path. |
->=20
-> ### Phase 8 =E2=80=94 Impact and risk
->=20
-> | Step | Record: |
-> |---|---|
-> | 8.1 Population | Readers consulting the ext4 directory-index
-> documentation. |
-> | 8.2 Trigger | Reading the paragraph exposes the typo. No privilege,
-> kernel configuration, or timing condition is required. The frequency =
-of
-> readership is unverified. |
-> | 8.3 Severity | **LOW.** The sentence has malformed punctuation. The
-> prescribed recovery command and its meaning are intact. |
-> | 8.4 Trade-off | The readability benefit is small and verified by
-> review. Regression risk is negligible given the identical preimage,
-> clean application, and rendered-output comparison. |
->=20
-> ### Phase 9 =E2=80=94 Stable criteria and decision
->=20
-> | Step | Record: |
-> |---|---|
-> | 9.1 Evidence | The defect exists locally, the reviewer-requested
-> wording resolves it, and the patch applies and renders correctly. The
-> case against backporting is its low severity. The in-tree rules =
-exclude
-> trivial edits without user benefit. Here the demonstrated benefit is
-> readability, and your rubric expressly includes documentation fixes.
-> [Local stable =
-rules](/home/sasha/linux-cve/Documentation/process/stable-
-> kernel-rules.rst:30) |
-> | 9.2 Criteria | **1 PASS** =E2=80=94 reviewed and render-tested. **2 =
-PASS** =E2=80=94
-> corrects a visible defect for documentation readers. **3 FAIL** =E2=80=94=
-
-> cosmetic severity, with no operational failure established. **4 PASS** =
-=E2=80=94
-> one changed line in one file. **5 PASS** =E2=80=94 no feature or API =
-change. **6
-> PASS** =E2=80=94 applies exactly to v7.3.6. |
-> | 9.3 Exception | Documentation fix. |
-> | 9.4 Decision | Include the one-line correction in this tree under =
-the
-> stated exception. |
->=20
-> ### Verification
->=20
-> - **Phase 1.** A path-limited exact-subject search located
->  `addc6c34e5aec` on `origin/master`. I checked its subject, body, and
->  trailers against the supplied message.
-> - **Phase 2.** `git show --numstat`, the full diff, and `git diff
->  --check` confirmed the single punctuation edit and clean whitespace.
-> - **Phase 3.** Blame at local `HEAD` and at the candidate=E2=80=99s =
-parent
->  identified the same origin. I inspected the introducing diff, checked
->  release and `HEAD` ancestry, and searched path-limited file, author,
->  and topic histories.
-> - **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch ID
->  match, revisions, recipients, and v2 thread. `lei` retrieved the v1
->  discussion and queried the stable archive. Direct web fetches failed,
->  and the unrestricted body search timed out. The thread findings come
->  from the retrieved mail.
-> - **Phase 5.** Manual hunk inspection and `git grep` verified the =
-prose-
->  only scope and the single occurrence of the malformed phrase in the
->  ext4 documentation.
-> - **Phase 6.** `git describe`, the Makefile, blob comparison, `git =
-apply
->  --check`, and an application to a temporary copy verified the target
->  and exact backport. Full-page Docutils HTML comparison verified the
->  rendered result.
-> - **Phase 7.** The local `MAINTAINERS` entry and path-limited =
-subsystem
->  history verified ownership and activity.
-> - **Phases 8=E2=80=939.** I checked the impact assessment against the =
-original
->  and rendered paragraphs, the review discussion, the in-tree stable
->  rules, and your documentation exception.
->=20
-> **YES**
->=20
-> Documentation/filesystems/ext4/directory.rst | 2 +-
-> 1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/Documentation/filesystems/ext4/directory.rst =
-b/Documentation/filesystems/ext4/directory.rst
-> index 9b003a4d453fe..6d8021309ca45 100644
-> --- a/Documentation/filesystems/ext4/directory.rst
-> +++ b/Documentation/filesystems/ext4/directory.rst
-> @@ -429,7 +429,7 @@ block (precisely the length of one dx_entry) are =
-used to store a
-> ``count`` entries in the dx_root/dx_node structures are adjusted as
-> necessary to fit the dx_tail into the block. If there is no space for
-> the dx_tail, the user is notified to run e2fsck -D to rebuild the
-> -directory index (which will ensure that there's space for the =
-checksum.
-> +directory index, which will ensure that there's space for the =
-checksum.
-> The dx_tail structure is 8 bytes long and looks like this:
->=20
-> .. list-table::
-> --=20
-> 2.53.0
->=20
-
-
-Cheers, Andreas
-
-
-
-
+-- 
+Pasha
 
