@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875082;
-	b=vh0iGSFMTEd4EIqLME/XsvDndJviqpP7d3mxmjMACE1BwOWwqqg9U2ZPVRCeeRXGyBWY
-	 jGHIOVQAWKUUaRv7HGC+QVIQhSuPrCXZZGadkUp8VyawBZ1jVA20wCvl4Qmbx9NVCPK9X
-	 B7VKyIg8fZCbVlHOsZnyEo/7SgLy0uB/z8M99OTHAuEJWUXdHZDetcUMzBJedLAVFa1Bn
-	 wK5qmjmSkDAxvKMrxtXVdvK0nJ2DgHjoeqfPRWVVfbrXTQcUaTJArZE4TLh+ytXKCs32A
-	 oo50PIkQ+7XMu6cC8atNkXJg8ObxTwZUylkBYOUGC4wtlqYD5RlGjddwIkydL1m1O7g==
+	t=1797875099;
+	b=dt3s32I0fRD719WU8X0d0ZUB49YwzbrGNXn/4JCQk/TbqPUOEJG9jsW9hKD4GgbcMIvx
+	 UreZZe/ctxoEHA+83fNJ/L/04qYhZIhLTgDrsIZmhc1kkIUNTsHnRr6Rs3At3mSJc5had
+	 TEtskxzRXclvM8eV59RzE4JIOYPoLz3mI9wY4gtqHuv6mFEDE1thvYO/0LaDF4v8/W0ak
+	 xJJ5fBprMSkoqwCa9qVYzvpuEV2MFFgMaqBf2KUkQIsHvrf/G46z1i/zxddtn8b92KwG4
+	 ntkyzvOH7sic5bwQrLNlrWX5g6Z4BAte8Lcc0fjOuYMJVG48ILeuv6xHguITsHBx5RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875099;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=myPYPtDMFyGFAwVcF0oXaesU8NzUulVx5WwBmspMbs0=;
-	b=Qak2yXAWVDYqtRV39FV56CqMmyzDkslbU83IfJgIn7X1Cgf1jC8H6JOOS3+zplxrP8AF
-	 +Jgwf+UCKFABnBCk2mJb07qXVosX2vrfu/l6J6ssBavNYcps7B0TLjXD/+5JspFTHgFrH
-	 ybFz2qf4Br6Pm8VX2ceB0X5QlZMqmXPwfADd/LGhdIRWlFIrUNFJxD9bjXIakz6ZU4z6R
-	 VsK4iYlrptYAwU6u5GeV30MKMq4lwxBCUG6ivGNSGVf6HXKBGmc4eymMvKogw+X6giR1r
-	 vaP9UIgkOYc0piD2F/rGexsYg/iQP7CmAnGzPZh79am/TU6WlkeJURHGRtd5MAJ9/EA==
+	bh=DIe2xBwVw7qjTdLc7zOoPG5ve1JWMYKPwBHgo9fNkEs=;
+	b=Lyzwa1NczexZi7G4AGrxtBJU9O6v97yATeL4R5BjpkcBst+0jb1V8PCe24sVDBJFgxs0
+	 b2IzZHOWKobMpDQc1x6LwyK6+ofaAg+goO3drQiZTbdgNL4W4DyUdQvghEeStwNBc6BXx
+	 5kZ1vOBqx+R0x9GcipvpwiY38WNMW/wP67yTd9wa3lvyTrP/cbMMiZ+bW+fzQ2cEuSGKr
+	 PwsPqXqqVA1CbwTDbcannfVibrYMZG/XXcQIJyx4XpG8BCp5CgpxCZqFjLyB5HZEWRPFt
+	 vcloFPPfNO231kEWMfCq96vYnjasB+pLD29iIN8E4naTdq3VIrAcDk/l9iLp6nRpygg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRVHFAAg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf73CQG6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EAE60CB315;
-	Mon, 21 Dec 2026 17:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368AC608902A;
+	Mon, 21 Dec 2026 17:44:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WRVHFAAg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D35B1F000D9;
-	Mon, 21 Dec 2026 17:44:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nf73CQG6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7871F00AE9;
+	Mon, 21 Dec 2026 17:44:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875082;
-	bh=myPYPtDMFyGFAwVcF0oXaesU8NzUulVx5WwBmspMbs0=;
+	s=k20260515; t=1797875098;
+	bh=DIe2xBwVw7qjTdLc7zOoPG5ve1JWMYKPwBHgo9fNkEs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WRVHFAAgEfHG+nuztVesH0sM4O1dH/1/2kyfiS+TkWgQXvj4rWhBSrGCJzHj/26IR
-	 LtUfOX/cWwy/V5+A1gjlAYixMQ2xvZ+B7xOOzbYTMY19XL25LSAUS2rtB3ZwuTkw6/
-	 Vo5WpowsREKiBSiNeN5L20C9/xROY2hXeRRs2JA27OfjA+YdVK37vF2MIM45zjDJBo
-	 9slir30T+cNWAoXRNsVWsMNwhgwDiXlL85hwkmMcqK/ciD7/nPDTQ7jDRsmh/HZPiR
-	 GaKZNtkOeynyIMRVvuhAVHbkd5f+Sw3EfbL1rGqdGc5ZniuOtt/Uv2pH3gsMBoBXVw
-	 HgaxYfF7T9TvA==
+	b=Nf73CQG6EtspzDFwzn5W1HQifZ7vpr8MpB1LCPrwSzgYQH9YZsPaaRrAN1lMe3tsH
+	 Gc4yad7dpj6BL7ll85AYml+F2p9Y2WYuYX6OehVmxKADYC8MpjFIsgj4yaP3hzVWUu
+	 NIP+HkWTV/TtjFNXFx9ADDQpsGogsww/nkPNBi1XkhDKkrJV626jcenlUsW6/NAe/l
+	 QK1iML6oquFBln59k5guQxjer4Oom/lG5YOWNxoCUnqHaUumTk2Kc9WCIHXwv5wUca
+	 NgbdjBEXOz1WEbjebNSXQpSu2Q202S4tGexmdhipQtyLJ6sKtby/wDwMlpuhrrrSCA
+	 CB2qal35YSOUQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shaojie Sun <sunshaojie@kylinos.cn>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	Jan Kara <jack@suse.cz>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Theodore Ts'o <tytso@mit.edu>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
+	adilger.kernel@dilger.ca,
 	corbet@lwn.net,
-	netdev@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] netfilter: conntrack: fix nf_conntrack_expect_max default value in documentation
-Date: Mon, 21 Dec 2026 12:05:46 -0500
-Message-ID: <20261221171316.1184659-1031-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ext4, doc: remove unnecessary bracket
+Date: Mon, 21 Dec 2026 12:05:55 -0500
+Message-ID: <20261221171316.1184659-1040-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,282 +74,237 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shaojie Sun <sunshaojie@kylinos.cn>
+From: Manuel Ebner <manuelebnerli@mailbox.org>
 
-[ Upstream commit 409df11c5674e1e6c8a79e8d008f007ad6f9b448 ]
+[ Upstream commit addc6c34e5aec1ee279d820b3468718adda38040 ]
 
-The documentation for nf_conntrack_expect_max incorrectly states that the
-default value is nf_conntrack_buckets / 256. However, the code in
-nf_conntrack_expect_init() shows:
+Fix sentence structure to improve readability
 
-    nf_ct_expect_hsize = nf_conntrack_htable_size / 256;
-    nf_ct_expect_max = nf_ct_expect_hsize * 4;
-
-This means the default value is actually nf_conntrack_buckets / 64
-(i.e. 4 times the hash table size, which defaults to
-nf_conntrack_buckets / 256).
-
-Fix the documentation to reflect the correct default value and add
-explanation of the calculation.
-
-Signed-off-by: Shaojie Sun <sunshaojie@kylinos.cn>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Reviewed-by: Jan Kara <jack@suse.cz>
+CC: Randy Dunlap <rdunlap@infradead.org>
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260916104251.296148-3-manuelebnerli@mailbox.org
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `409df11c5674e` to the checked-out **Linux v7.3.6** tree. Its
-guide understates the default conntrack expectation limit by a factor of
-four. With 65,536 conntrack buckets and default settings, the guide
-predicts **256** expectations, while the local initialization code sets
-**1,024**. The candidate corrects that number with a one-line
-documentation change and applies cleanly. [Local
-guide](/home/sasha/linux-cve/Documentation/networking/nf_conntrack-
-sysctl.rst:45) · [Initialization code](/home/sasha/linux-
-cve/net/netfilter/nf_conntrack_expect.c:799)
+Backport `addc6c34e5aec` to the checked-out **v7.3.6** tree under your
+documentation-fix exception. Its ext4 guide contains an unmatched
+opening parenthesis in the sentence about rebuilding a directory index
+with `e2fsck -D`. The patch applies cleanly, and I verified that the
+rendered page changes only at the corrected punctuation. The benefit is
+clearer recovery guidance for readers. The edit has no kernel runtime
+effect.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `netfilter: conntrack`. The verb is
-  `fix`. The stated intent is to correct the documented default for
-  `nf_conntrack_expect_max`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Shaojie Sun
-  <sunshaojie@kylinos.cn>` and `Signed-off-by: Pablo Neira Ayuso
-  <pablo@netfilter.org>`. There are no other trailers.
-- **1.3 Record:** The author identifies the root cause: the guide
-  reports the divisor used to size the expectation hash, but the kernel
-  multiplies that size by four to set the entry limit. The message
-  identifies no affected release, crash, or user incident.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no executable change.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ext4, doc` is the subsystem prefix. The verb is
+`remove`. The stated intent is to improve sentence structure. |
+| 1.2 Tags | `Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>` ·
+`Reviewed-by: Jan Kara <jack@suse.cz>` · `CC: Randy Dunlap
+<rdunlap@infradead.org>` · `Acked-by: Randy Dunlap
+<rdunlap@infradead.org>` · `Signed-off-by: Theodore Ts'o
+<tytso@mit.edu>`. The `Link:` trailer identifies the [v2 submission](htt
+ps://patch.msgid.link/20260916104251.296148-3-
+manuelebnerli@mailbox.org). There are no `Fixes:`, `Reported-by:`,
+`Tested-by:`, or stable `Cc:` trailers. |
+| 1.3 Body | The author identifies readability as the problem. The diff
+shows the cause: an opening parenthesis that never closes. The message
+gives no affected version, runtime symptom, or bug report. |
+| 1.4 Hidden fix | The stated intent accounts for the entire diff. There
+is no hidden change to checksum handling or recovery. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `Documentation/networking/nf_conntrack-
-  sysctl.rst`, changes by one insertion and one deletion. No function
-  changes.
-- **2.2 Record:** The sole hunk changes `nf_conntrack_buckets / 256` to
-  `nf_conntrack_buckets / 64`. It retains “Minimum is 1.” The
-  calculation is explained in the commit message only.
-- **2.3 Record:** The bug is an incorrect numeric default. With
-  `expect_hashsize` unset, the exact initializer is `4 * max(1,
-  floor(buckets / 256))`. The main hash allocation rounds the bucket
-  count before expectation initialization. An explicit `expect_hashsize`
-  overrides automatic sizing. [Hash allocation](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_core.c:2523) · [Expectation
-  sizing](/home/sasha/linux-cve/net/netfilter/nf_conntrack_expect.c:787)
-- **2.4 Record:** The edit is surgical. I compiled the sizing statements
-  from this checkout and checked the proposed divisor against 1,021
-  bucket counts from 1,024 through 262,144 in increments of 256. Every
-  comparison passed. The sysctl separately enforces a writable minimum
-  of one, so the retained sentence is accurate. [Sysctl
-  definition](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_standalone.c:681)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one hunk, one insertion and one deletion. No
+function is modified. [Changed sentence](/home/sasha/linux-
+cve/Documentation/filesystems/ext4/directory.rst:432) |
+| 2.2 Before and after | `directory index (which` becomes `directory
+index, which`. The sentence still gives the same command, condition, and
+reason for rebuilding the index. |
+| 2.3 Mechanism | An editorial correction replaces an unmatched opening
+parenthesis with a comma before the explanatory clause. |
+| 2.4 Quality | The edit is minimal. Both versions of the complete page
+rendered without warnings, and their HTML bodies differed only at the
+intended punctuation. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the incorrect wording to Jiri Pirko’s
-  `c9f9e0e1597f9`, which first shipped in v3.9. The code at that commit
-  already multiplied by four. Blame of today’s initializer points to
-  `83b4dbe19844b`, which moved the existing calculation.
-- **3.2 Record:** There is no `Fixes:` trailer. I checked the
-  introducing documentation commit directly and verified it is an
-  ancestor of local `HEAD`.
-- **3.3 Record:** `13df433f8c133` converted the guide to
-  reStructuredText. `d532bcd0b2699` revised the main conntrack table
-  defaults. Neither corrected the expectation-limit entry. The candidate
-  stands alone.
-- **3.4 Record:** The path-limited author history through the candidate
-  returned only this change for Shaojie Sun. `MAINTAINERS` identifies
-  signer Pablo Neira Ayuso as a Netfilter maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:18837)
-- **3.5 Record:** History searches found earlier changes to allocation
-  and error unwinding in `nf_conntrack_expect_init()`. The documentation
-  edit requires neither. Its entire preimage matches the local file.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `60edae3a0424f` introduced the wording when Darrick J.
+Wong imported the directory-layout chapter in 2018. The commit is absent
+from v4.18 and present in v4.19-rc1 and v4.19, making v4.19 the first
+final release containing it. It is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` target. The introducing
+commit was verified independently from blame and its added text. |
+| 3.3 File history | `3103084afcf23` removed escaping in nearby lines.
+`4b471b736ea1c` revised the hash-tree description. The unmatched
+parenthesis survived both edits. |
+| 3.4 Author | The author-scoped history of `fs/ext4` and its
+documentation returned this candidate as Manuel Ebner’s only match on
+`origin/master`, and none on local `HEAD`. The local maintainer entry
+names Theodore Ts’o as maintainer and Jan Kara as reviewer.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:9852) |
+| 3.5 Dependencies | The commit references no prerequisite. Its parent’s
+complete file blob matches the local `HEAD` blob, and the patch applies
+independently. |
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` recovered the original August 20, 2026
-  submission by author and subject after its patch-ID lookup returned a
-  server error. `b4 dig -a` found one posted revision. Pablo asked the
-  author to remove the parenthetical explanation, and the committed diff
-  incorporates that request. The recovered thread contains no objection
-  to `/64` or stable nomination. [Original submission](https://lore.kern
-  el.org/all/20260820125718.1027116-1-sunshaojie@kylinos.cn/) ·
-  [Maintainer
-  reply](https://lore.kernel.org/all/aqreZOGHlFJfrZYd@chamomile/)
-- **4.2 Record:** `b4 dig -w` listed Shaojie Sun, Pablo Neira Ayuso,
-  Florian Westphal, Phil Sutter, Jonathan Corbet, `netfilter-devel`, and
-  `coreteam`. Pablo’s reply verifies his review participation. The
-  recipient list alone establishes only who received it.
-- **4.3 Record:** There is no `Reported-by:` or `Link:` trailer. The
-  original submission documents the arithmetic discrepancy. Neither
-  message reports an operational incident or gives an affected-user
-  count.
-- **4.4 Record:** The posted `[PATCH]` contains one documentation
-  change. `b4 dig -a` identified no companion patch or later posted
-  revision.
-- **4.5 Record:** Separate stable-list discussion is **unverified**.
-  Direct archive searches returned HTTP 403 or 404, and a site-
-  restricted web search returned no result. This carries no weight in
-  the verdict.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched v2 by patch ID. In v1, Ebner deleted
+the parenthesis. Dunlap suggested closing it or using a comma. V2
+adopted the comma, Dunlap acknowledged it, and Kara confirmed his review
+still applied. V2 was the latest revision found. Neither thread
+contained a NAK or stable nomination. [v1 discussion](https://lore.kerne
+l.org/all/20260902143254.702971-2-manuelebnerli@mailbox.org/) · [v2 disc
+ussion](https://lore.kernel.org/all/20260916104251.296148-3-
+manuelebnerli@mailbox.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that Ts’o, Kara, Dunlap,
+Jonathan Corbet, the other listed ext4 reviewers, and the `linux-ext4`,
+`linux-doc`, and `linux-kernel` lists received the submission. |
+| 4.3 Bug report | The commit link leads to the patch. The retrieved
+threads document the punctuation problem. They give no report of a
+failed recovery or a count of affected users. |
+| 4.4 Series | V1 and v2 were revisions of one patch. The maintainer’s
+reply identifies it as `[1/1]`. |
+| 4.5 Stable discussion | Stable-archive searches by subject, message
+ID, and date-bounded topic terms returned no matches. An unrestricted
+body search timed out, so the archive-wide absence of discussion is
+unverified. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** No function is modified. The function that determines
-  whether the wording is correct is `nf_conntrack_expect_init()`.
-- **5.2 Record:** The initialization chain is
-  `nf_conntrack_standalone_init()` → `nf_conntrack_init_start()` →
-  `nf_conntrack_expect_init()`. The last function runs after allocation
-  of the main hash table. [Module initialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_standalone.c:1140) · [Core
-  initialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_core.c:2664)
-- **5.3 Record:** The expectation initializer sets `nf_ct_expect_max`
-  before creating the expectation cache and allocating its hash table.
-  `__nf_ct_expect_check()` later compares the network namespace’s
-  expectation count against that limit. [Limit
-  initialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_expect.c:806) · [Limit
-  enforcement](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_expect.c:521)
-- **5.4 Record:** The `nf_conntrack_expect_max` sysctl exposes
-  `nf_ct_expect_max` directly. A user can therefore observe the
-  discrepancy by comparing the guide with the initialized sysctl value.
-  No packet traffic or timing condition is required. [Sysctl
-  binding](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_standalone.c:681)
-- **5.5 Record:** The nearby `nf_conntrack_max` entry describes a
-  distinct limit for ordinary connection tracking entries. A search of
-  the networking guide found one `nf_conntrack_expect_max` entry to
-  correct. [Adjacent setting](/home/sasha/linux-
-  cve/Documentation/networking/nf_conntrack-sysctl.rst:94)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The sole hunk changes an ordinary reStructuredText
+paragraph. There are no modified or added functions. |
+| 5.2 Callers | No function has a changed call site. |
+| 5.3 Callees | `e2fsck -D` appears as reader-facing text. The document
+does not invoke it. |
+| 5.4 Reachability | Readers encounter the defect when reading the
+directory-index checksum section. There is no syscall, mount, or
+recovery execution path through the edit. |
+| 5.5 Similar patterns | A search of the local ext4 documentation found
+the exact malformed phrase once. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile agrees. Local commit `1a0388846138e` contains both the
-  incorrect `/256` documentation and the factor-of-four initializer.
-- **6.2 Record:** `git apply --check --index --verbose` passed for the
-  exact candidate diff. The local documentation blob is identical to the
-  candidate parent’s blob, `35f889259fcdd`. No backport adjustment is
-  needed.
-- **6.3 Record:** The local file still gives the old divisor. File
-  history and sysctl-specific history searches found no equivalent
-  correction.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, consistent with
+the Makefile. The typo is present at [directory.rst line
+432](/home/sasha/linux-
+cve/Documentation/filesystems/ext4/directory.rst:432). |
+| 6.2 Backport difficulty | Clean apply. `git apply --check` passed.
+Applying the patch to a temporary copy of the local file produced a
+byte-for-byte match with the candidate’s resulting file. |
+| 6.3 Equivalent fix | The old wording is still present, and the local
+file is identical to the candidate’s preimage. No equivalent correction
+is in this checkout. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** — Netfilter connection tracking. The
-  affected artifact is the networking sysctl reference used by readers
-  configuring or inspecting conntrack.
-- **7.2 Record:** The local `net/netfilter` history shows active
-  maintenance, including conntrack and flowtable fixes dated November
-  23, 2026. The documentation defect itself dates to v3.9.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem, ext4. The affected material
+is its on-disk directory-format documentation. |
+| 7.2 Activity | The latest 20 subsystem entries include active fixes to
+mapping, encryption, and directory handling. The local history of this
+documentation file shows five entries since its move to the current
+path. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is readers of conntrack
-  documentation, particularly administrators checking defaults on
-  systems with `CONFIG_NF_CONNTRACK` and sysctl support.
-- **8.2 Record:** The discrepancy arises when interpreting the
-  documented default. The sysctl’s read permissions allow an
-  unprivileged reader to observe it where the sysctl is exposed. The
-  number of users who acted on the incorrect guidance is unverified.
-- **8.3 Record:** **LOW severity.** The verified consequence is a
-  materially understated capacity figure. Neither the diff nor the
-  mailing-list thread establishes a crash, security failure, or data
-  loss.
-- **8.4 Record:** The benefit is accurate guidance for an observable
-  limit. Runtime regression risk is negligible because the patch changes
-  one documentation numeral. The clean applicability and verified
-  arithmetic favor inclusion.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers consulting the ext4 directory-index
+documentation. |
+| 8.2 Trigger | Reading the paragraph exposes the typo. No privilege,
+kernel configuration, or timing condition is required. The frequency of
+readership is unverified. |
+| 8.3 Severity | **LOW.** The sentence has malformed punctuation. The
+prescribed recovery command and its meaning are intact. |
+| 8.4 Trade-off | The readability benefit is small and verified by
+review. Regression risk is negligible given the identical preimage,
+clean application, and rendered-output comparison. |
 
 ### Phase 9 — Stable criteria and decision
 
-- **9.1 Record:** Evidence for backporting includes the local mismatch,
-  the arithmetic check, maintainer review, and exact applicability. The
-  limiting consideration is low operational severity. Separate stable
-  discussion and the number of affected readers remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local stable rules distinguish user-benefiting corrections from
-  trivial edits. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local initializer inspected and
-extracted arithmetic tested |
-| Fixes a real user-facing bug | PASS | The published default conflicts
-with the sysctl’s initialization |
-| Fixes a serious runtime issue | FAIL | Verified severity is low and
-confined to documentation |
-| Small and contained | PASS | One line replaced in one guide |
-| No new feature or API | PASS | Only the divisor changes |
-| Applies to this tree | PASS | Identical preimage and successful apply
-check |
-
-- **9.3 Record:** The requested **documentation correction** exception
-  applies. The edit corrects the meaning of an existing setting.
-- **9.4 Record:** Include the candidate in this tree. The factor-of-four
-  error is verifiable, and the exact patch corrects it without a
-  prerequisite.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | The defect exists locally, the reviewer-requested
+wording resolves it, and the patch applies and renders correctly. The
+case against backporting is its low severity. The in-tree rules exclude
+trivial edits without user benefit. Here the demonstrated benefit is
+readability, and your rubric expressly includes documentation fixes.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:30) |
+| 9.2 Criteria | **1 PASS** — reviewed and render-tested. **2 PASS** —
+corrects a visible defect for documentation readers. **3 FAIL** —
+cosmetic severity, with no operational failure established. **4 PASS** —
+one changed line in one file. **5 PASS** — no feature or API change. **6
+PASS** — applies exactly to v7.3.6. |
+| 9.3 Exception | Documentation fix. |
+| 9.4 Decision | Include the one-line correction in this tree under the
+stated exception. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate with a path-limited subject search and read
-the full Git message. The subject, body, and two sign-offs match the
-supplied candidate. |
-| 2 | Inspected `git show --numstat`, the full diff, the two
-initializers, and the sysctl bounds. `git diff --check` passed. Compiled
-the extracted sizing code and verified all 1,021 aligned cases,
-including 65,536 → 1,024. An explicit expectation hash size of 17
-produced 68. |
-| 3 | Ran targeted blame, inspected the introducing and relocation
-commits, and checked ancestry against v3.8, v3.9-rc1, v3.9, and `HEAD`.
-Searched file, function, and author history and checked `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read the two-
-message mailbox and compared the posted diff with the commit. The
-browser could not open the thread directly. The mailbox supplied the
-review evidence. Separate stable-list research was inconclusive. |
-| 5 | Used `git grep` and direct source reads to trace initialization,
-hash sizing, limit enforcement, sysctl registration and permissions, and
-the adjacent setting. Semcode was unavailable. |
-| 6 | Checked `HEAD`, `git describe`, Makefile version fields, local
-file contents, preimage blob IDs, path history, and the exact indexed
-apply check. The relevant working-tree files were clean. The matching
-project directory had no `memory/` subdirectory. |
-| 7 | Read the Netfilter maintainer entry and the 20 most recent local
-`net/netfilter` commits to assess ownership and activity. |
-| 8 | Checked Kconfig, Makefile selection, sysctl permissions, sizing
-arithmetic, and the retrieved thread. These establish observability and
-documentation impact. No live-kernel test or affected-user count is
-claimed. |
-| 9 | Read the checked-out stable rules and checked the candidate’s
-mainline ancestry. Applied the requested documentation exception to the
-verified local defect. |
+- **Phase 1.** A path-limited exact-subject search located
+  `addc6c34e5aec` on `origin/master`. I checked its subject, body, and
+  trailers against the supplied message.
+- **Phase 2.** `git show --numstat`, the full diff, and `git diff
+  --check` confirmed the single punctuation edit and clean whitespace.
+- **Phase 3.** Blame at local `HEAD` and at the candidate’s parent
+  identified the same origin. I inspected the introducing diff, checked
+  release and `HEAD` ancestry, and searched path-limited file, author,
+  and topic histories.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch ID
+  match, revisions, recipients, and v2 thread. `lei` retrieved the v1
+  discussion and queried the stable archive. Direct web fetches failed,
+  and the unrestricted body search timed out. The thread findings come
+  from the retrieved mail.
+- **Phase 5.** Manual hunk inspection and `git grep` verified the prose-
+  only scope and the single occurrence of the malformed phrase in the
+  ext4 documentation.
+- **Phase 6.** `git describe`, the Makefile, blob comparison, `git apply
+  --check`, and an application to a temporary copy verified the target
+  and exact backport. Full-page Docutils HTML comparison verified the
+  rendered result.
+- **Phase 7.** The local `MAINTAINERS` entry and path-limited subsystem
+  history verified ownership and activity.
+- **Phases 8–9.** I checked the impact assessment against the original
+  and rendered paragraphs, the review discussion, the in-tree stable
+  rules, and your documentation exception.
 
 **YES**
 
- Documentation/networking/nf_conntrack-sysctl.rst | 2 +-
+ Documentation/filesystems/ext4/directory.rst | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/networking/nf_conntrack-sysctl.rst b/Documentation/networking/nf_conntrack-sysctl.rst
-index 35f889259fcdd..4426cce2a73f3 100644
---- a/Documentation/networking/nf_conntrack-sysctl.rst
-+++ b/Documentation/networking/nf_conntrack-sysctl.rst
-@@ -44,7 +44,7 @@ nf_conntrack_events - BOOLEAN
+diff --git a/Documentation/filesystems/ext4/directory.rst b/Documentation/filesystems/ext4/directory.rst
+index 9b003a4d453fe..6d8021309ca45 100644
+--- a/Documentation/filesystems/ext4/directory.rst
++++ b/Documentation/filesystems/ext4/directory.rst
+@@ -429,7 +429,7 @@ block (precisely the length of one dx_entry) are used to store a
+ ``count`` entries in the dx_root/dx_node structures are adjusted as
+ necessary to fit the dx_tail into the block. If there is no space for
+ the dx_tail, the user is notified to run e2fsck -D to rebuild the
+-directory index (which will ensure that there's space for the checksum.
++directory index, which will ensure that there's space for the checksum.
+ The dx_tail structure is 8 bytes long and looks like this:
  
- nf_conntrack_expect_max - INTEGER
- 	Maximum size of expectation table.  Default value is
--	nf_conntrack_buckets / 256. Minimum is 1.
-+	nf_conntrack_buckets / 64. Minimum is 1.
- 
- nf_conntrack_frag6_high_thresh - INTEGER
- 	default 262144
+ .. list-table::
 -- 
 2.53.0
 
