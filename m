@@ -1,70 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844479;
-	b=OlCNZt5pnKC0P3yE3qzRUD+rWFfeH9RL8sayrcBzzj+enrSR2SZKIq6159m3TLSkd6TR
-	 epcOXQP3gcFFGZxkRAVr6Cdb5ZIqMMORrpmflfbI8OODCn96pMM0NCvc/b0QtEZo0dnBx
-	 3x0gQ288IX5/9i0bPcP+QQ4lqgnqeWc6M9dQCnHg52FdZSSGiWQzrKDrCg48zsM8KYBiz
-	 +zaRJ5QMRDJxhjv2mrygozxP8uwxWIZve8hGwJG7jWJ6X82VHfzjrjPrtToawcR3hMAgX
-	 fkWNet3R7FcPD9je2nRH2TLGXFzIK8gSTmOago2vZQpYEtHBDNRwgX95VlfSRIjddDg==
+	t=1797845310;
+	b=EKI6eP32rxatLQy65v7VAQ+MMUF6gKxp+WQNDRNzXopGSzX4obj5T82q45FFoB/mb4Oi
+	 bXyC0r4Ps8yXZreTYmln1+vRWN/un/v31fGA6BVoq4WJOgdmkm5DgndBg32s3EiPTHWw+
+	 zr3zz/BSvqg9OL6VBcsVN3c2dOzxziAMSYJ7clIGLebbFxdw09jqeXf2b8mV0mgCFGaHr
+	 cEGUlNRIdMwmEWh63hklk2JjSyNRZQVRiL11PIGxn9cZdFh3JblajY/uzZ5GBtYiPyEp5
+	 aGaeaYqSM2djHnTMHJVugG+xzyZj8/Qv/J5CGwtHN/W2Uz+/k8XbJZviSEFori0sWIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844479;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TQGYeVOaB87WcZYmpgH7e3clSzMfqf+VKnjJBMZ50mw=;
-	b=UskYfkBC4x8AcC/NDnluTOc4SrtxVDo5PQKFdMCHgCmtR2WfyyyT0aH0Y5bD0UnsPerK
-	 UPwnOfLJlVt5aOpc4Lm+VsiIBKJYNEF/x3rzLRC88es2so28T57pqHzN/410XUD+WCuqk
-	 9xxA6SDCozEgjoEY9MCo91oi3ka/9kuLJZ5gtV/RFPLI7XCCTBY2j/QxU5+GGMB9aU3AI
-	 4ra/aPp5oL9xpbPJr7jhVQl6IH5B630rKOW6zbIJ4lRUxhdb+bQmKFtk5oSvaVcWfYKIP
-	 1l/iSYHzAvTxNy37YpcKfck6pFnknCEJfgotCIwfLu0Q5DjCPyonI79ND1dXRZELouQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845310;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=K7KSJ3qHNl/z/mCmtfGyO2Mj92OF2tdds+tq3oIaCEA=;
+	b=KvKimhLzopP0Ij2W8EQxiA5h/ky4snkrmGavJ4EdRRB3cF8GNu/RF0xNMZCMcBhYuJ6I
+	 vvWt11UQtsFx5QGDu3642/QTCKznZ0VtmeyZe5HAKzNke3UrBJam2BokSGd5eRI6txj09
+	 BGbpaNTU7dvs9fWkhFAny5RB3wKUFysTRRJjHbitTpZi8J3Voz11K86uYTv3ObpNW7rZY
+	 UswrhmvAyPwYpuv99i1O03y53QD0Zu6RZd4X3jgKZk6Y7mKZve7kA+DWuQ6ieYGvnZSs7
+	 Aj85glrNOcwLRL0accwZZpd8h+Q4/kDGOUcx6mfuOs/fZvYC0BkgagVIEIUU7cXk99Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=osdev.it;
-	spf=pass smtp.mailfrom=osdev.it;
-	dkim=pass header.d=osdev.it header.i=@osdev.it header.a=rsa-sha256 header.s=purelymail3 header.b=JggwrDzh;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0UyNLiQ;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=AeWkWN+9;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC6F606A339
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 09:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC6F606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=osdev.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=osdev.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6DB606A31A;
+	Mon, 21 Dec 2026 09:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A6DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=osdev.it header.i=@osdev.it header.a=rsa-sha256 header.s=purelymail3 header.b=JggwrDzh;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0UyNLiQ
-DKIM-Signature: a=rsa-sha256; b=JggwrDzhtvFGfdngGFmPUnnw/cJtEFbItIDuQtK57jkvu7g7FWhwHZAG3zFHmGQtt3EnPPffsc4rmLIqu4onk3K5MSwc9MwR1phXVwX7zrH5HQURtcLt9xq9lrw/b7/Q9Mf7whoFlDxtjNmG1TJvpPsr0e0Zozof51Re10c8eHRkZP7L9jbcCRJVmRKRfuo/RBxfUb2jdnrSzrTcfjV8mmKwzZUfIurPIl4ob57HMG0YsgmdQ+OPlt/VPR/GQbMvCz2VIx1Y3xN0GNTswdhi8c7RUN/VecCCVNDzjBsaegGTz7hrBZ0KzLqikJfpm/ITIh9CBmU78m0DUy8EXXkgjg==; s=purelymail3; d=osdev.it; v=1; bh=pBrkeFD41ZUTFb+AQZwpCAkTC4jerYj9Ctz+hHutyS4=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=f0UyNLiQPaEPALVYoeC13vXYk9mga2ccXL31LDCLbbxtCApW8QCiU2xLJnWM045UE8cL+NLLf79nxjrNQtqE9drJ/wyeaEAI1zfU0dVHHseGnJPnnIaVNOvz7iksJJ8M7k6U9ZU4PMsOhDE/9FgDbVRWMPZpF6GiR/rX+m1ax+8va2rQ8I0eqK3bzW+ITHJAYKyJbqym6cCuB1VA5lhlRPzBUPlLFuHpB91Dgh6w1tCFmTH2W+AkwyT4M4R2E4YTsmgzlUQSRhTrxT6PG7y5lfwWtLdmYT8bxI/9RrV3ZyhMK3gb3f8M+l2g7BUnaK8qNN5u8gIlPhAl2dCvoR3VMg==; s=purelymail3; d=purelymail.com; v=1; bh=pBrkeFD41ZUTFb+AQZwpCAkTC4jerYj9Ctz+hHutyS4=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1915243:72369:null:purelymail
-X-Pm-Original-To: linux-doc@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1364916417;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 21 Dec 2026 09:13:52 +0000 (UTC)
-Date: Mon, 21 Dec 2026 10:13:47 +0100
-From: Stefano Garzarella <sgarzare@osdev.it>
-To: Bobby Eshleman <bobbyeshleman@gmail.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Donald Hunter <donald.hunter@gmail.com>, 
-	Eric Dumazet <edumazet@kernel.org>, George Zhang <georgezhang@vmware.com>, 
-	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>, 
-	Willem de Bruijn <willemb@google.com>, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com
-Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <ayjsifAxj3psIYX8@sgarzare-osdev>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
- <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
- <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
+	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=AeWkWN+9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1797845258;
+	bh=K7KSJ3qHNl/z/mCmtfGyO2Mj92OF2tdds+tq3oIaCEA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=AeWkWN+9pfqdGgUdi99HwP+pWOYWLMuwJfCZz0Lw5MBYFKTiBkRYBbcMyObiAlbg4
+	 Z7IjegKxSanQWA37g1KeBe+Ubmw7Z3mkLhqjLaoxVKwz2D21zGjcdULPVOQJK4V7P8
+	 LZZjx+PENNPNSmt1pmWDLPOmZLBMDR7MJ9VQGJQo=
+Received: from [10.43.16.23] ([10.43.16.23])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BL9RWHu017371
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 10:27:32 +0100 (CET)
+Message-ID: <f7efc333-4216-48ab-abcd-c5af0bac66fe@tu-dortmund.de>
+Date: Mon, 21 Dec 2026 10:27:31 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,85 +56,46 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v10 4/4] veth: implement Byte Queue Limits (BQL)
+ for latency reduction
+To: j.koeppeler@tu-berlin.de, hawk@kernel.org
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        willemb@google.com, horms@kernel.org, corbet@lwn.net,
+        skhan@linuxfoundation.org, rdunlap@infradead.org,
+        akpm@linux-foundation.org, ast@kernel.org, daniel@iogearbox.net,
+        john.fastabend@gmail.com, sdf@fomichev.me,
+        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
+        mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
+        kernel-team@cloudflare.com, netdev-bot+sashiko@kernel.org
+References: <20261214164113.34508-5-simon.schippers@tu-dortmund.de>
+ <179761815663.3147.15445759560157447104@kernel.org>
+Content-Language: en-US
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+In-Reply-To: <179761815663.3147.15445759560157447104@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 02:40:44PM -0800, Bobby Eshleman wrote:
->On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
->> On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
->> > vsock network namespaces let a host put each VM in a namespace of its
->> > own. A guest has no equivalent yet. It has a single G2H device that
->> > cannot be assigned to a network namespace.
->> >
->> > This series lets a guest move that device into a network namespace. A
->> > new generic netlink family, "vsock", supports the command
->> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
->> > by fd or PID, or else to the namespace the request was sent from. The
->> > namespace's existing ns_mode then decides who may use it: a "global"
->> > namespace shares the device with every other global namespace, and a
->> > "local" namespace keeps the host connection to itself. The device starts
->> > out in the initial namespace, so until the command is issued global
->> > namespaces see no change, and local namespaces still cannot use it.
->> > There is no explicit unassign as assigning the device back to the
->> > initial namespace is equivalent.
->> >
->> > The command requires CAP_NET_ADMIN in the initial user namespace, so
->> > that an unprivileged user namespace cannot claim the device.
->> >
->> > Connections that can no longer reach the device after a move are reset,
->> > so that a namespace which has lost access cannot keep using a socket it
->> > opened while it still had access. They are reset the same way as when
->> > the device is removed, so to the old namespace a move looks like an
->> > unplug. The assignment holds a reference on the namespace, so deleting
->> > that namespace does not move the device; only another assignment does.
->> >
->> > Because a move looks like an unplug, swept sockets share two known
->> > issues with unplug and replug: connect() can fail with ECONNRESET and
->> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
->> > still be sent once the device is reachable again. These will be
->> > addressed in a separate series.
->> >
->> > A socket swept while connect() sleeps hits the same connect() vs reset
->> > race as on unplug, which is fixed separately in net. This series builds
->> > and applies without it:
->> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
->> >
->> > Transports opt in through a new netns_assign_allow flag. Only
->> > virtio-vsock sets it here, because it is the only guest transport
->> > that I am able to test against.
->> >
->> > Based off of Stefano's original series:
->> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
->> >
->> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
->> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
->> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
->> > ---
->>
->> [...]
->>
->> @Stefano, @Michal: do you want to give this version a look or do you
->> want me to send out v10 with the Sashiko changes?
+On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> Does putting packet counts under byte_queue_limits risk making a
+> mixed-unit ABI permanent?
 
-Really up to you. I'm off this week, but I'll try to provide some 
-feedbacks if I can. That said, it's top priority for me next week to 
-review this or v10.
+...
 
->>
->> The only kernel change in v10 will be the tap device net (pick
->> sock_net() for tx, the device's net for rx).
->>
->> The rest is other odds and ends in vmtest.sh.
->>
->> Best,
->> Bobby
->
->CC'ing Stefano's new email.
+> Once merged, packet counts under byte_queue_limits become ABI for
+> veth. Has this been agreed with the netdev maintainers? Could veth
+> account skb->len instead and let the limit adapt? If packet units are
+> really needed, could the unit be exposed somewhere userspace can read
+> it, with the inflight, limit_max and limit_min entries updated too?
 
-Thanks for that :-) I still have access to the other for now, but this 
-new one is better.
+Jesper, Jonas: I am considering moving veth's BQL files to a new
+sysfs packet_queue_limits directory, documented in packets and selected
+by a net_device bit. It only needs a few lines of code changes and a
+bit of documentation. Are you fine with that?
 
-Thanks,
-Stefano
-
+Happy holidays!
+Simon
