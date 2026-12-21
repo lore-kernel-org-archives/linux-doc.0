@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874399;
-	b=UK9rP66viZGqHUAQ0CZ0XH7JxxFN3k+17GflCgcE7LmD880pQXxI0Qg126uEb4+x2i/W
-	 odEY8vD2w53nVKr/PGg2+IP64PJASWBvwkVueOy2Efe4axRobl2Ev4JxbtyeVUh+r+NcC
-	 t0vo4gLo+KkMXj75oYO64smXf48sXZfEFINYXkhEHV+zdAFo8u3CstD3oUTljQCbCTx/S
-	 Kx9SoXvkiCX7YALa8QEgUfdCGTBIkHEBGlGxGRVOeKKIJCHId/BwE6H6B4oMRw9+QU5fN
-	 V1ouMdqooW7Vb2lo/QylLN/ZTZF1OfoSV0cRdRi0HcF3bnid0aT/7WeznzBjvFEjQ5w==
+	t=1797874438;
+	b=BYne8WbgG62omfsjv8Cmviy0MqRLfIw9YhICbrRypecaJhyBpnh/TAu3zXX8ky5+KLzU
+	 U6JfDgmhApZ6BkUEu+fY9rbtRAG2bSe4/jQxLA7fcBGxHjU0erjqrTGmBdcPUQnXiszbe
+	 wq73PMX+M32DjjnxQHdk5XwF9d29r9OFiI4tjNWghcFh6Zf2XASlKaZ/DwaXVGIfvoDBf
+	 eARS0XXnrkbtraPjFkpEwPpOBWXOk4/DpDncf+9MMFKoqDI7N6nHFMWCvvb9Pw67ZGWG3
+	 mPO6WrbJ7lXucV5E873quR8NUP7DJUcnnHkE78/OMdL6lIqEMs7nbWlXDnsQiSRr5/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7I7SM3wKohZ0mMuSLDZcpBs3vTy7EZ0ptxpwvPZQDV4=;
-	b=0P9bpcPxSOOHKY0H5zaLhCUrRH0fcH//PcJtaGTc3eNXDWiRiHmskB8M98bLAqPH/+uw
-	 KBblc79ln/+wpp+OObnLUnAt+6QzfZjLkfiBZYd49kHWijvLa9BSLOsg7Vlivjr8zWDex
-	 a/rl09VR+O76uNiZc9WIJBYfteM83OTeYCAovlbRkAsJfD9w5bnc9M9Eb5DgYxEpA5PBg
-	 HPGZJ3NS4Ut9Z12glJj95HantI3LnDyQ27X9fUYeWHdEGi9dE6eIjlDko8kKSfZ7An+sC
-	 0CNv5o58Lp+gGujZk0wAyHBj1yzw5yi/RessYo7g7CeAthcmZJ+GfD1akx2xpRMKSTQ==
+	bh=ylq+92Blkc+pyPVlfJL/FMchqEqgRRz/1gmaZtRhi/0=;
+	b=yZ7XOjowXKJXmPyJgpOj7TcWwAFjAd6j31/VybuLo5X9PYifDOD+P/JR4WOlt8dTT2pf
+	 sxlpH9py5c1JU/ojxhp7a6kdwE4HKP9CNkA9XcCkuN+BDlFdz88xmF9yaCo5w7k2+XrK1
+	 tDk/s7wLBr1gyiCRSdA//QjxWEsu4kxnctKj3J0b7YGB6IYxsmCyh+6jzSRZYjVysSNG0
+	 T/AavjLBtXoG2UsLCPjufNMomZmbN84v33eZAhGqpysvMMNC5Dlif1klJ5ZZ4RC2L8lo0
+	 8aB0ZDsAjWaM/Zu0cKzg5YC2QmzOW2sI4BlHvxwPG3+LvVr6AbC9FjRdNzNWFruA4yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RExawEbL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ajf2YWlO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25F9607B8FE;
-	Mon, 21 Dec 2026 17:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7893160A6F57;
+	Mon, 21 Dec 2026 17:33:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RExawEbL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA291F000DD;
-	Mon, 21 Dec 2026 17:33:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ajf2YWlO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238F71F000DC;
+	Mon, 21 Dec 2026 17:33:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874399;
-	bh=7I7SM3wKohZ0mMuSLDZcpBs3vTy7EZ0ptxpwvPZQDV4=;
+	s=k20260515; t=1797874438;
+	bh=ylq+92Blkc+pyPVlfJL/FMchqEqgRRz/1gmaZtRhi/0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RExawEbLA+xm7ui7eHHkGzHSp1jxUzuxP85LlR4qBt/L6vADg1Ucg7yVNMRr4Dv2C
-	 fC9/nc+SMITXjZ38U18MpYh2Z/ckOZLnjDxN+mJnbsIuXxpya2UIZU/l2WnRHvoGoE
-	 e082u3gNeTefSBDckLP+W6Flo2GF6l/4hhSvmgVLUojoKa6/WgSf7B+881fYwUkzoT
-	 AKUsGdJsii+cY0pdmt86zusAw7KiDhrI/0ZpRipavdLVx5ZhPtIcm6+6xVW870/U2G
-	 2jxz79OFsib3JxlISf7Da7EuD+ljGPpR573QpZTDm8pbZh+yBhYmZq3+xyihYDrsqm
-	 gha4Pf7EJvTpQ==
+	b=Ajf2YWlOiyye9F2vLNAvZbx3KWUhlu6kKrTvQEkNRp5D4LErpEVQL7gIJO+e/UTit
+	 hkMsDF/30lukRYsC2yLVLmHAiCipqt7jZjXVB6X9Kpz/gz8Q5nyFpa5knz5702SLYS
+	 KE0jGdkhnbnWtO1wsa2y04AmSNYrKPkaWhkcyR+BAOl/H7BA/AOzLPy6W+BDgZWQbi
+	 KZhAA58WfxNRz4dhX9wTxSYREIgZuFT32W0L+oeDU1HHTmpjzoNviFTxri6HFuOmu5
+	 RLzhO8/nKA1wRXhuhv24psRrjIHry8bOOtk1GQOTPdkf5+gFqs//KNwJQkrJqgB8Gg
+	 6JneLwiX71ZJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: NeilBrown <neil@brown.name>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	rostedt@goodmis.org,
 	corbet@lwn.net,
-	viro@zeniv.linux.org.uk,
+	naveen.n.rao@linux.ibm.com,
+	anil.s.keshavamurthy@intel.com,
+	davem@davemloft.net,
 	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] VFS: fix various typos in documentation for start_creating start_removing etc
-Date: Mon, 21 Dec 2026 11:59:15 -0500
-Message-ID: <20261221171316.1184659-640-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: trace: Warn against using printk() in probe handlers
+Date: Mon, 21 Dec 2026 11:59:37 -0500
+Message-ID: <20261221171316.1184659-662-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,484 +73,357 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: NeilBrown <neil@brown.name>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-[ Upstream commit f8550827bf3df4c74040d5245d019908eceba4f7 ]
+[ Upstream commit 76a224e04a723af1e2afc185fa0a4b82101f62dd ]
 
-Various typos fixes.
-start_creating_dentry() now documented as *creating*, not *removing* the
-entry.
-Unwanted spaces in Documentation/filesystems/porting.rst removed.
+Probe handlers (kprobes, kretprobes, and fprobes) execute in atomic or
+non-preemptible contexts. Because handlers do not run in NMI context
+(especially when jump-optimized or ftrace-based), calling printk()
+directly can attempt to synchronously acquire console driver locks or
+scheduler locks (via console_unlock()), risking a deadlock if the probed
+or interrupted context already holds those locks.
 
-Signed-off-by: NeilBrown <neil@brown.name>
-Link: https://patch.msgid.link/20260904215142.1060510-2-neilb@ownmail.net
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Document this restriction in both kprobes.rst and fprobe.rst, and
+recommend using trace_printk() instead to safely log messages to the
+ftrace buffer.
+
+Link: https://lore.kernel.org/all/179360348516.115681.16358304979974648339.stgit@devnote2/
+
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `f8550827bf3d` to the checked-out **v7.3.6** tree. Its
-filesystem API documentation says `lookup_one_positive_killable()` can
-return a negative dentry, but the implementation drops that dentry and
-returns `ERR_PTR(-ENOENT)`. It also describes the arguments to
-`start_creating_dentry()` as removal targets. Both errors appear in the
-documentation generated from this checkout. The patch applies cleanly,
-and I verified that the C source is identical after stripping comments.
-[Lookup implementation](/home/sasha/linux-cve/fs/namei.c:3272) ·
-[Creation helper](/home/sasha/linux-cve/fs/namei.c:3552) · [Filesystem
-API documentation](/home/sasha/linux-cve/Documentation/filesystems/api-
-summary.rst:56)
+Backport `76a224e04a72` to the checked-out **v7.3.6** tree. Its kprobes
+guide uses `printk()` inside a handler as an example, and its fprobe
+guide omits the logging hazard. On this tree, a handler can
+synchronously enter a legacy console driver and attempt to reacquire a
+lock already held by the interrupted code. The patch gives probe authors
+a debugging alternative, applies exactly, and changes only
+documentation. [Local kprobes guide](/home/sasha/linux-
+cve/Documentation/trace/kprobes.rst:565) · [Local console flushing
+code](/home/sasha/linux-cve/kernel/printk/printk.c:2463) · [Printk
+maintainer’s confirmation](https://lore.kernel.org/all/871p9251ve.fsf@jo
+gness.linutronix.de/)
 
 ### Phase 1 — Commit message
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 1.1 | **Record:** Subsystem `VFS`. Action `fix`. The subject claims
-corrections to documentation for directory creation and removal helpers.
-|
-| 1.2 | **Record:** The complete trailers are `Signed-off-by: NeilBrown
-<neil@brown.name>`, the `Link:` to the original submission, and `Signed-
-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`. There are no
-reporter, tester, formal reviewer, acknowledgment, `Fixes:`, or stable
-trailers. [Original submission](https://patch.msgid.link/20260904215142.
-1060510-2-neilb@ownmail.net) |
-| 1.3 | **Record:** The body identifies the incorrect removal wording
-and unwanted spaces in the porting guide. It gives no affected version,
-runtime symptom, reproducer, or crash trace. |
-| 1.4 | **Record:** The subject understates one correction. The diff
-also fixes the documented success result of
-`lookup_one_positive_killable()`. This is an API documentation defect
-that can be verified directly against the return path. |
+| 1.1 Subject | Subsystem `docs: trace`. Verb `Warn`. The stated intent
+is to warn against console logging from probe handlers. |
+| 1.2 Tags | `Signed-off-by: Masami Hiramatsu (Google)
+<mhiramat@kernel.org>` and one `Link:` to the [original submission](http
+s://lore.kernel.org/all/179360348516.115681.16358304979974648339.stgit@d
+evnote2/). There are no other trailers, including `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`. |
+| 1.3 Body | The author describes a possible deadlock on console-driver
+or scheduler locks when a handler calls `printk()`. The proposed remedy
+is to use `trace_printk()` for debugging output. The message names no
+affected release and provides no crash trace or reproducer. |
+| 1.4 Hidden fix | The safety correction is explicit. The old kprobes
+example illustrates nested-probe suppression but omits the independent
+danger of re-entering console or scheduler locking. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 2.1 | **Record:** `Documentation/filesystems/porting.rst` changes by
-+5/−5 and `fs/namei.c` by +17/−17. All 22 replacements are in prose.
-Eleven functions have edited kernel-doc comments. |
-| 2.2 | **Record:** The porting guide repairs four `mandatory` labels
-and one spelling error. `end_dirop()` gains proper parameter markup and
-corrected grammar. `lookup_one_unlocked()` and
-`lookup_one_positive_killable()` gain a spelling correction, and the
-latter’s return description changes to a positive dentry on success.
-`start_creating()` gains an access-or-create summary. `start_removing()`
-and the four `_killable` and `_noperm` variants fix “lookup in
-performed.” `start_creating_dentry()` corrects its summary, both
-parameters and locking prose. `start_removing_dentry()` corrects its
-locking prose. |
-| 2.3 | **Record:** The substantive defects concern return values and
-operation direction. The positive lookup converts a negative result to
-`-ENOENT`. The dentry-based creation helper validates the child, rejects
-a positive child with `-EEXIST`, and returns a reference to a valid
-negative child. |
-| 2.4 | **Record:** Runtime regression risk is negligible. One wording
-limitation remains. The new “access or create” summary is accurate for
-`start_creating()`, which accepts an existing name. For
-`start_creating_dentry()`, the detailed negative-child requirement is
-more precise than the new summary. |
+| 2.1 Inventory | `Documentation/trace/fprobe.rst` gains 5 lines.
+`Documentation/trace/kprobes.rst` gains 9 and loses 2. Total **+14/−2**,
+three hunks, zero functions modified. |
+| 2.2 Hunk behavior | The fprobe hunk adds entry/exit callback logging
+guidance. The first kprobes hunk changes the nested-probe example from
+`printk()` to `trace_printk()`. The second adds the deadlock warning and
+points readers to the trace buffer. |
+| 2.3 Mechanism | The documentation addresses lock re-entry. Disabling
+preemption does not by itself defer legacy console output. An eligible
+`printk()` call can therefore reach a driver lock or a scheduler wakeup
+while the handler runs. [Flush selection](/home/sasha/linux-
+cve/kernel/printk/internal.h:195) · [Deferral
+conditions](/home/sasha/linux-cve/kernel/printk/printk_safe.c:59) |
+| 2.4 Quality | The debugging recommendation matches the local tracing
+guide. One qualification matters when reading the new paragraph: x86
+kernel-mode INT3 handling enters NMI context, which defers legacy
+printing. The warning is warranted because optimized and ftrace-based
+probes can run outside that protection. [x86 INT3
+entry](/home/sasha/linux-cve/arch/x86/kernel/traps.c:1028) · [Tracing
+guide](/home/sasha/linux-cve/Documentation/trace/debugging.rst:24) |
 
 ### Phase 3 — Git history
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 3.1 | **Record:** Line blame and release-tag ancestry date the lookup-
-interface and porting-guide typos to v6.16 (`5741909697a3`,
-`fa6fe07d1536`, `06c567403ae5`). The killable lookup’s parameter typo
-arrived with the helper in v6.18 (`17eb98d6b517`). The directory-
-operation comments arrived in v6.19 (`4037d966f034`, `7ab96df840e6`,
-`bd6ede8a06e8`, `ff7c4ea11a05`, `c9ba789dad15`, `f046fbb4d81d`,
-`7bb1eb45e43c`). The incorrect lookup return sentence and final
-malformed porting label arrived in v7.1 (`c025a5331412`,
-`4d94ce88c77e`). All are ancestors of this checkout. |
-| 3.2 | **Record:** There is no `Fixes:` target. Inspecting the
-originating diffs independently confirmed that `17eb98d6b517` introduced
-the negative-to-`-ENOENT` behavior and `c025a5331412` later introduced
-the contradictory return sentence. |
-| 3.3 | **Record:** Recent local history includes other namei kernel-doc
-edits and porting-guide spelling fixes. They address different passages.
-The candidate was the first patch in a larger upstream series. |
-| 3.4 | **Record:** NeilBrown is a regular contributor to this code. The
-scoped author history includes `536227b814bd`, adding
-`vfs_lookup_open()` for NFSD, as well as the original positive-lookup
-helper. The local VFS maintainer entry lists Alexander Viro and
-Christian Brauner. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:10061) |
-| 3.5 | **Record:** The candidate references no prerequisite commit and
-introduces no symbol. All documented helpers exist locally. Applying the
-patch alone confirmed its independence from the rest of the series. |
+| 3.1 Blame | `d27a4dddd96f4` introduced the kprobes `printk()` example
+in v2.6.13. The fprobe guide first appeared in v5.18 with
+`aba09b44a985f`, and `54b6b4a3d499b` supplied the adjacent callback
+wording in v6.14. These dates establish the history of the guidance. The
+first release capable of the underlying deadlock was not established. |
+| 3.2 Fixes target | No `Fixes:` trailer is present, so there is no
+nominated introducing commit to follow. |
+| 3.3 Related changes | Local file history includes a callback-
+documentation update, link repairs, and spelling fixes. Upstream, the
+candidate follows `07038c33e791e` and `df87101f81608`, which change the
+kprobe and fprobe samples respectively. |
+| 3.4 Author | `MAINTAINERS` lists Masami Hiramatsu for both KPROBES and
+TRACING. His local subsystem history includes `e0a6249190402`, which
+changes fprobe callback context handling. [KPROBES
+maintainers](/home/sasha/linux-cve/MAINTAINERS:14598) · [TRACING
+maintainers](/home/sasha/linux-cve/MAINTAINERS:27738) |
+| 3.5 Dependencies | The two sample patches touch sample code and
+Kconfig. Neither supplies an API, behavior, or documentation preimage
+required by this warning. The candidate applies independently. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing list and bug report
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 4.1 | **Record:** `b4 dig` matched v4 patch 1/7 by patch ID. The
-archive contains v1 through v4. On v1, Christian Brauner pointed out
-`filesysmtem` and a missed `qstr olding` typo. V2 incorporated both. V2,
-v3 and v4 have identical patch IDs. V4 was the latest matching
-submission found. [Brauner’s
-review](https://lore.kernel.org/all/20260722-bonzen-wohlmeinend-
-mitinhaber-dd3fc5948605@brauner/) · [V4 submission](https://patch.msgid.
-link/20260904215142.1060510-2-neilb@ownmail.net) |
-| 4.2 | **Record:** `b4 dig -w` identified Viro, Brauner, Jan Kara, Jeff
-Layton, Amir Goldstein, Miklos Szeredi, NeilBrown, `linux-fsdevel`, and
-`linux-kernel`. Brauner’s reply establishes actual review of this patch.
-The recipient list alone establishes who received it. |
-| 4.3 | **Record:** The commit’s link leads to the patch submission. The
-retrieved discussion documents the wording defects. It supplies no
-separate bug report, affected-user count, or runtime incident. |
-| 4.4 | **Record:** The other six v4 patches concern dcache and
-directory-locking work, including `d_splice_alias()`,
-`d_alloc_trylock()`, `d_duplicate()`, `LOOKUP_SHARED`, and lock
-tracking. None is needed to correct the existing text. [Series cover
-letter](https://lore.kernel.org/linux-
-fsdevel/20260904215142.1060510-1-neilb@ownmail.net/) |
-| 4.5 | **Record:** The targeted stable-list searches returned no
-matching discussion. I found no stable nomination or objection specific
-to this patch in the retrieved mail. Archive-wide absence remains
-unverified. |
+| 4.1 Submission and review | `b4 dig` matched patch **3/3** by patch ID
+and identified v1. Steven Rostedt questioned whether the hazard still
+existed. John Ogness confirmed it for registered legacy consoles. Petr
+Mladek questioned a blanket recommendation but explicitly declined to
+block the series. Rostedt explained the ring buffer’s recursion
+protection. No formal NAK or stable nomination appeared in the retrieved
+series thread. [Ogness](https://lore.kernel.org/all/871p9251ve.fsf@jogne
+ss.linutronix.de/) ·
+[Mladek](https://lore.kernel.org/all/aunBcxXXNhXDd-U5@pathway.suse.cz/)
+· [Rostedt](https://lore.kernel.org/all/20261103090901.0b5957e9@gandalf.
+local.home/) |
+| 4.2 Recipients | `b4 dig -w` listed Steven Rostedt, Jonathan Corbet,
+Naveen N Rao, David S. Miller, Mathieu Desnoyers, Shuah Khan, Randy
+Dunlap, Tiezhu Yang, and the kernel, tracing, and documentation lists,
+alongside the author. The commit carries no formal reviewer trailer. |
+| 4.3 Bug report | The cover letter cites Tiezhu Yang’s 2023 report of
+an x86 hang involving the kprobe sample. Hiramatsu distinguished the
+earlier mechanism from the legacy-console hazard. The report establishes
+a historical hang. It does not establish an incident count or reproduce
+this specific lock path on v7.3.6. [Original report](https://lore.kernel
+.org/all/d179086d-78d8-d0e3-e113-9072cffa55f4@loongson.cn/) · [Series
+cover letter](https://lore.kernel.org/all/179360345418.115681.1934557874
+80210412.stgit@devnote2/) |
+| 4.4 Series | Patches 1/3 and 2/3 change executable samples to follow
+the guidance. Patch 3/3 independently corrects the guides that authors
+of other handlers read. [Series cover letter](https://lore.kernel.org/al
+l/179360345418.115681.193455787480210412.stgit@devnote2/) |
+| 4.5 Stable discussion | No candidate-specific stable request or
+objection was verified. Separate stable-archive searches returned no
+usable result, and direct archive access returned HTTP 403. The older
+report discusses stable handling of a different issue. |
 
 ### Phase 5 — Code semantics
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 5.1 | **Record:** The eleven documented functions are `end_dirop()`,
-`lookup_one_unlocked()`, `lookup_one_positive_killable()`, and the
-`start_creating` / `start_removing` pairs in their base, `_killable`,
-`_noperm`, and `_dentry` forms. |
-| 5.2 | **Record:** Direct caller tracing found `end_dirop()` in VFS
-cleanup paths and the inline end helpers. `lookup_one_unlocked()` has
-callers in exportfs, NFSD, overlayfs, ksmbd, and the VFS positive-lookup
-wrapper. `ovl_check_whiteouts()` calls `lookup_one_positive_killable()`.
-The base create/remove helpers serve cachefiles, NFSD, and overlayfs.
-Btrfs subvolume operations call the killable pair. The noperm pair
-serves POSIX message queues and ksmbd, with XFS calling the creation
-form and NFSD the removal form. eCryptfs calls both dentry forms.
-AppArmor, cachefiles, overlayfs, and ksmbd also call the removal form. |
-| 5.3 | **Record:** The lookup helpers validate the name and consult the
-dcache before a slow lookup. The positive-only helper adds a negative-
-dentry check and `dput()`. The named directory-operation helpers use
-`start_dirop()` or `__start_dirop()` for parent locking and lookup. The
-dentry variants lock and validate the supplied child. `end_dirop()`
-unlocks and drops the reference on success. |
-| 5.4 | **Record:** A verified userspace path is `mkdirat()` →
-`filename_mkdirat()` → `vfs_mkdir()` → eCryptfs `->mkdir` →
-`ecryptfs_start_creating_dentry()` → `start_creating_dentry()`. The
-eCryptfs caller then uses the returned child for a lower-filesystem
-`vfs_mkdir()`. This confirms the creation contract. The documentation
-defect itself has no syscall trigger. [VFS dispatch](/home/sasha/linux-
-cve/fs/namei.c:5415) · [eCryptfs caller](/home/sasha/linux-
-cve/fs/ecryptfs/inode.c:506) |
-| 5.5 | **Record:** The sibling `lookup_one_positive_unlocked()` also
-drops a negative dentry, returns `-ENOENT`, and already documents a
-positive success result. The ordinary `lookup_one_unlocked()`
-legitimately documents a possible negative result. [Sibling
-implementations](/home/sasha/linux-cve/fs/namei.c:3311) |
+| 5.1 Functions changed | None. I traced the runtime functions
+supporting the documentation claim. |
+| 5.2 Callers | On x86, `kprobe_ftrace_handler()` dispatches registered
+pre/post callbacks, and `optimized_callback()` dispatches under disabled
+preemption. The kretprobe return path calls `rp->handler()`. Fprobe
+dispatches entry callbacks through `__fprobe_handler()` and exit
+callbacks through `fprobe_return()`. [Kprobe
+dispatch](/home/sasha/linux-cve/arch/x86/kernel/kprobes/ftrace.c:17) ·
+[Optimized dispatch](/home/sasha/linux-
+cve/arch/x86/kernel/kprobes/opt.c:173) · [Kretprobe
+return](/home/sasha/linux-cve/kernel/kprobes.c:2231) · [Fprobe
+dispatch](/home/sasha/linux-cve/kernel/trace/fprobe.c:236) |
+| 5.3 Callees | `pr_info()` reaches `printk()`. In the direct legacy
+path, `vprintk_emit()` can call `console_unlock()`, which can flush
+through `con->write()`. The local LPUART console writer takes its port
+lock. Releasing the console semaphore can also wake a waiter and enter
+scheduler locking. The recommended tracing path reserves and commits a
+ring-buffer record. [Console write](/home/sasha/linux-
+cve/kernel/printk/printk.c:3183) · [LPUART locking](/home/sasha/linux-
+cve/drivers/tty/serial/fsl_lpuart.c:2506) · [Semaphore
+wakeup](/home/sasha/linux-cve/kernel/locking/semaphore.c:239) · [Trace
+record commit](/home/sasha/linux-cve/kernel/trace/trace_printk.c:643) |
+| 5.4 Reachability | The sample modules register handlers for
+`kernel_clone()` by default. Ordinary process creation can invoke a
+handler once installed. Loading a sample module requires
+`CAP_SYS_MODULE`. This establishes callback reachability independently
+of whether a particular invocation encounters a conflicting lock.
+[Sample registration](/home/sasha/linux-
+cve/samples/kprobes/kprobe_example.c:108) · [Fork
+path](/home/sasha/linux-cve/kernel/fork.c:2852) · [Module permission
+check](/home/sasha/linux-cve/kernel/module/main.c:3223) |
+| 5.5 Similar patterns | The local kprobe pre/post handlers, kretprobe
+return handler, and fprobe sample all contain `pr_info()` calls. The
+fprobe sample defaults to that logging path. [Kprobe
+sample](/home/sasha/linux-cve/samples/kprobes/kprobe_example.c:28) ·
+[Kretprobe sample](/home/sasha/linux-
+cve/samples/kprobes/kretprobe_example.c:57) · [Fprobe
+sample](/home/sasha/linux-cve/samples/fprobe/fprobe_example.c:38) |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Every changed passage is present with its old wording,
-including both substantive errors. |
-| 6.2 | **Record:** `git apply --check --verbose` passed. The porting-
-guide hunks matched directly. Every `fs/namei.c` hunk matched with a
-six-line offset. I also applied the upstream diff to temporary copies of
-both files from `HEAD`. No adjustment was necessary. |
-| 6.3 | **Record:** The local history contains earlier documentation
-work, notably `c025a5331412` and `38b4ee06d15a`. Inspection of the
-current text confirms that neither supplied an equivalent correction. |
+| 6.1 Tree and defect | `git describe HEAD` returned `v7.3.6`, and the
+Makefile confirms `7.3.6`. HEAD is `1a0388846138`. Both guides contain
+the pre-patch text, and the direct legacy-console path exists. [Local
+version](/home/sasha/linux-cve/Makefile:2) |
+| 6.2 Backport difficulty | **Clean apply.** Both local documentation
+blobs are byte-identical to the candidate’s parent blobs. `git apply
+--check --verbose` accepted both files without adjustment. |
+| 6.3 Equivalent fix | Inspection of the guides and their path-limited
+history found no equivalent handler warning. The local tracing debugging
+guide already describes the trace-buffer alternative. |
 
-### Phase 7 — Subsystem and maintainers
+### Phase 7 — Subsystem
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 7.1 | **Record:** **CORE** subsystem, VFS pathname lookup and
-directory operations. The affected audience is narrower: readers of the
-exported filesystem API documentation and porting guide. |
-| 7.2 | **Record:** The local `fs/` and `fs/namei.c` histories show
-active maintenance. Recent namei work includes `49b4791b48c1` on stale
-RCU-walk inodes and `e02bbfd940f5` on `atomic_open()` documentation.
-Neither intersects the corrected contracts. |
+| 7.1 Criticality | **IMPORTANT** for users of kernel probes and
+tracing. The exposure depends on installed instrumentation and console
+configuration. |
+| 7.2 Activity | The last 20 local `kernel/trace` changes include fprobe
+dispatch, function-graph data, and ring-buffer fixes. The old kprobes
+example survived that development. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 8.1 | **Record:** Filesystem developers and maintainers who consult
-this tree’s API reference or porting guide receive the benefit. The
-filesystem API summary explicitly imports exported kernel-doc from
-`fs/namei.c`. |
-| 8.2 | **Record:** Reading or generating the documentation exposes the
-contradictions. No special configuration, privilege, timing condition,
-or filesystem operation is required to encounter the text. Reader
-frequency is unverified. |
-| 8.3 | **Record:** **LOW** severity. The demonstrated failure is
-incorrect API guidance. I found no evidence of a crash, security issue,
-data loss, or caller malfunction caused by it. |
-| 8.4 | **Record:** The benefit is modest and concrete: the published
-return and parameter descriptions agree with the implementation. Runtime
-risk is negligible. Focused rendering tests passed, and comment-stripped
-C compared byte-for-byte identical. |
+| 8.1 Population | Authors and operators of kprobe, kretprobe, or fprobe
+instrumentation. A system running an affected handler can hang. |
+| 8.2 Trigger | A handler logs through `printk()` or a `pr_*()` wrapper
+while direct legacy printing is eligible and a required lock is already
+held. An unprivileged process can hit an installed probe through
+ordinary activity. An unprivileged path to install these sample
+handlers, or a trigger frequency, was not established. |
+| 8.3 Severity | **CRITICAL if triggered** because lock re-entry can
+deadlock the kernel. The code and printk maintainer confirm the
+mechanism. No v7.3.6 runtime reproduction was verified. |
+| 8.4 Trade-off | **High benefit for affected probe authors, very low
+backport risk.** The warning helps authors avoid a serious failure in
+new or maintained handlers. Existing compiled handlers receive no
+runtime repair from these two RST edits. |
 
-### Phase 9 — Stable-rule assessment
+### Phase 9 — Synthesis
 
-**9.1 Record:** Evidence for backporting includes two verifiable API
-documentation errors, an affected local tree, maintainer feedback
-incorporated into the patch, successful rendering checks, and a clean
-standalone application. The limiting factors are low severity, the broad
-`_dentry` summary, and the size of the diff when printed with standard
-context. Independent runtime testing and downstream incidents remain
-unverified.
+**9.1 Record:** Evidence for backporting includes the local unsafe
+example, a verified synchronous console path, confirmation from printk
+review, exact preimage matches, and successful documentation builds. The
+limitations are the conditional exposure, the overly broad NMI wording,
+and the continued use of `pr_info()` by local samples. Incident
+frequency, independent runtime testing on v7.3.6, and exhaustive stable-
+list history remain unverified.
 
 **9.2 Record:**
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The substantive corrections
-match the helper bodies. Kernel-doc extraction passed with warnings
-treated as errors, and Docutils verified the four repaired labels. |
-| Fixes a real defect affecting users | PASS | The filesystem API
-reference generated from v7.3.6 advertises a return value the
-implementation rejects. The creation helper documents the opposite
-operation for its arguments. |
-| Fixes a serious operational issue | FAIL | The verified impact is
-documentation accuracy, with low severity. |
-| Small and contained | PASS | Twenty-two text lines replaced across two
-files. The local rules specify 100 lines including context. The default
-three-line-context diff has 142 hunk lines. The identical edit with one
-line of context has 79 and also passes `git apply --check`. |
-| No new feature or API | PASS | Function declarations, implementations,
-and exported interfaces are unchanged. |
-| Applies to the local tree | PASS | Both the dry run and application to
-temporary copies of the v7.3.6 files succeeded. |
+| Stable criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS** for the documentation
+correction. The recommendation was checked against callback and console
+code. Both patched guides passed a focused, warnings-as-errors Sphinx
+build and rendered the new warning. |
+| 2. Fixes a real user problem | **PASS**. It corrects guidance about a
+logging pattern present in the local samples. |
+| 3. Important issue | **PASS**. The documented failure mode is a kernel
+deadlock. |
+| 4. Small and contained | **PASS**. Two documentation files, +14/−2. |
+| 5. No new features or APIs | **PASS**. All three hunks change prose. |
+| 6. Applies to this tree | **PASS**. Exact preimages and a successful
+dry run. |
 
-**9.3 Record:** The requested **documentation-fix exception** applies.
-The local stable rules exclude trivial spelling or whitespace changes
-*without user benefit*. Correcting the published success result of an
-exported helper gives this patch a benefit independent of its spelling
-fixes. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:30)
+**9.3 Record:** Documentation correction with a concrete safety benefit.
+It meets the requested documentation exception and the local stable rule
+requiring user benefit. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.4 Record:** Backport this standalone documentation correction to
-v7.3.6. Its technical justification is the accuracy of the API reference
-shipped for this tree.
+**9.4 Record:** The warning is independently useful on v7.3.6 and can be
+taken as written.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact non-merge commit by a path-limited subject
-search on `origin/master`. Read the full message, author, and trailers
-with `git show` and `git log`. |
-| 2 | Inspected every hunk and the per-file `--numstat`. Read the local
-lookup, creation, removal, and cleanup bodies. `git diff --check`
-passed. |
-| 3 | Ran line-limited `git blame` on both files, inspected the
-originating commits, and checked ancestry against `HEAD` and the release
-boundaries. Ran path-limited recent-history, author, and helper-name
-searches. Matched the maintainer roles against local `MAINTAINERS`. |
-| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m`. Read the
-13-message v4 thread and Brauner’s v1 reply. Retrieved all four
-submissions with `lei` and compared patch IDs. The direct web fetch
-failed, raw HTTP returned 403, and some `b4` requests returned 503. The
-retrieved mail establishes the review findings above. Targeted stable-
-list queries returned no hits. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-inspection to map callers and callees, trace the eCryptfs `mkdirat()`
-path, inspect overlayfs’s positive-lookup caller, and compare sibling
-helpers. |
-| 6 | Checked `git describe HEAD`, the Makefile version, the affected
-passages, and recent history for both files. Ran a verbose apply check
-and applied the diff in a temporary directory. A final diff check
-confirmed the two checkout files remained untouched. |
-| 7 | Read the VFS maintainer entry and filesystem API-summary
-directive. Examined the latest 20 `fs/` commits and recent `fs/namei.c`
-history. |
-| 8 | Generated kernel-doc for all eleven helpers before and after with
-`-Werror`. Both runs passed, and the corrected contract appeared in the
-output. Docutils recognized zero of the four old labels as bold
-`mandatory` and all four after patching. GCC’s comment-stripped C output
-was identical, 114,123 bytes on each side. |
-| 9 | Read the checkout’s stable rules, counted diff hunk lines with
-context, and checked applicability at each context width. A full kernel
-build and full Sphinx build were not run. The decision rests on the
-verified contracts, targeted documentation tests, and local
-applicability. |
+- **Phase 1.** Located the subject with a path-limited `git log` on
+  `origin/master`, verified its ancestry there, and read the full commit
+  message and trailers with `git show`.
+- **Phase 2.** Inspected all three hunks and the `--numstat` output.
+  Built the two baseline guides and the two candidate guides as isolated
+  Sphinx HTML builds with `-W`. Both builds exited successfully. HTML
+  inspection found the warning in each patched guide.
+- **Phase 3.** Ran line-limited blame on both guides, checked the
+  introducing documentation commits against adjacent release tags with
+  `git merge-base --is-ancestor`, and inspected path-limited file and
+  author histories, `MAINTAINERS`, and the sibling commit diffs.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the recovered
+  11-message series thread and retrieved the older report with `lei`.
+  Some `b4` lookups returned HTTP 503, and direct web fetches failed.
+  Only v1 was found. A stable search timed out and follow-up searches
+  yielded no usable match, so the absence of other revisions or stable
+  discussion is unverified.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection covered probe dispatch, ftrace recursion guards, x86
+  INT3 entry, printk flush selection, the console writer, semaphore and
+  scheduler wakeups, trace-buffer commits, sample registration, and
+  module permissions.
+- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
+  both `git ls-tree` preimages, local file history, and `git apply
+  --check --verbose`. The checkout’s documentation files were
+  unmodified.
+- **Phase 7.** Read the KPROBES and TRACING maintainer entries and the
+  last 20 path-limited tracing changes.
+- **Phase 8.** Checked probe Kconfig entries, sample defaults,
+  `kernel_clone()` callers, and the legacy-console deferral conditions.
+  Severity is based on the verified locking path and maintainer review.
+  Frequency and a local runtime incident are unverified.
+- **Phase 9.** Compared the diff, applicability check, build results,
+  and locking evidence with the checked-out
+  `Documentation/process/stable-kernel-rules.rst`.
 
 **YES**
 
- Documentation/filesystems/porting.rst | 10 ++++----
- fs/namei.c                            | 34 +++++++++++++--------------
- 2 files changed, 22 insertions(+), 22 deletions(-)
+ Documentation/trace/fprobe.rst  |  5 +++++
+ Documentation/trace/kprobes.rst | 11 +++++++++--
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
-index de96b6745600b..cdb9a437cab23 100644
---- a/Documentation/filesystems/porting.rst
-+++ b/Documentation/filesystems/porting.rst
-@@ -1203,16 +1203,16 @@ will fail-safe.
+diff --git a/Documentation/trace/fprobe.rst b/Documentation/trace/fprobe.rst
+index 46dd46a97c1f9..72e0fd9e18089 100644
+--- a/Documentation/trace/fprobe.rst
++++ b/Documentation/trace/fprobe.rst
+@@ -101,6 +101,11 @@ handler.
+ If the entry callback function returns !0, the corresponding exit callback
+ will be cancelled.
  
- ---
++Since the callbacks run with preemption disabled under ftrace recursion
++protection, calling printk() or pr_*() from these callbacks is not safe
++and can cause deadlocks on console driver or scheduler locks. Use
++trace_printk() instead to log debugging output.
++
+ @fp
+         This is the address of `fprobe` data structure related to this handler.
+         You can embed the `fprobe` to your data structure and get it by
+diff --git a/Documentation/trace/kprobes.rst b/Documentation/trace/kprobes.rst
+index 0b19d82d7d4cb..91b76ed435b15 100644
+--- a/Documentation/trace/kprobes.rst
++++ b/Documentation/trace/kprobes.rst
+@@ -563,8 +563,8 @@ course, has no way to distinguish the deliberately injected faults
+ from the accidental ones.  Don't drink and probe.
  
--** mandatory**
-+**mandatory**
+ Kprobes makes no attempt to prevent probe handlers from stepping on
+-each other -- e.g., probing printk() and then calling printk() from a
+-probe handler.  If a probe handler hits a probe, that second probe's
++each other -- e.g., probing trace_printk() and then calling trace_printk()
++from a probe handler.  If a probe handler hits a probe, that second probe's
+ handlers won't be run in that instance, and the kprobe.nmissed member
+ of the second probe will be incremented.
  
- lookup_one(), lookup_one_unlocked(), lookup_one_positive_unlocked() now
- take a qstr instead of a name and len.  These, not the "one_len"
- versions, should be used whenever accessing a filesystem from outside
--that filesysmtem, through a mount point - which will have a mnt_idmap.
-+that filesystem, through a mount point - which will have a mnt_idmap.
+@@ -579,6 +579,13 @@ which depends on the architecture and optimization state.  (e.g.,
+ kretprobe handlers and optimized kprobe handlers run without interrupt
+ disabled on x86/x86-64).  In any case, your handler should not yield
+ the CPU (e.g., by attempting to acquire a semaphore, or waiting I/O).
++Furthermore, probe handlers should avoid calling printk() or pr_*().
++Because probe handlers execute in atomic/non-preemptible contexts without
++being in NMI context (especially when jump-optimized or ftrace-based),
++calling printk() may attempt to synchronously acquire console driver locks
++or scheduler locks via console_unlock(), risking a deadlock if the probed
++or interrupted context already holds those locks. Use trace_printk()
++instead to safely output messages to the trace buffer.
  
- ---
- 
--** mandatory**
-+**mandatory**
- 
- Functions try_lookup_one_len(), lookup_one_len(),
- lookup_one_len_unlocked() and lookup_positive_unlocked() have been
-@@ -1229,7 +1229,7 @@ already been performed such as after vfs_path_parent_lookup()
- 
- ---
- 
--** mandatory**
-+**mandatory**
- 
- d_hash_and_lookup() is no longer exported or available outside the VFS.
- Use try_lookup_noperm() instead.  This adds name validation and takes
-@@ -1370,7 +1370,7 @@ similar.
- 
- ---
- 
--** mandatory**
-+**mandatory**
- 
- lock_rename(), lock_rename_child(), unlock_rename() are no
- longer available.  Use start_renaming() or similar.
-diff --git a/fs/namei.c b/fs/namei.c
-index 2f877ed843dbd..9a0cb8775448f 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -2952,8 +2952,8 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,
-  * end_dirop - signal completion of a dirop
-  * @de: the dentry which was returned by start_dirop or similar.
-  *
-- * If the de is an error, nothing happens. Otherwise any lock taken to
-- * protect the dentry is dropped and the dentry itself is release (dput()).
-+ * If the @de is an error, nothing happens. Otherwise any lock taken to
-+ * protect the dentry is dropped and the dentry itself is released (dput()).
-  */
- void end_dirop(struct dentry *de)
- {
-@@ -3216,7 +3216,7 @@ EXPORT_SYMBOL(lookup_one);
- /**
-  * lookup_one_unlocked - lookup single pathname component
-  * @idmap:	idmap of the mount the lookup is performed from
-- * @name:	qstr olding pathname component to lookup
-+ * @name:	qstr holding pathname component to lookup
-  * @base:	base directory to lookup from
-  *
-  * This can be used for in-kernel filesystem clients such as file servers.
-@@ -3249,7 +3249,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);
- /**
-  * lookup_one_positive_killable - lookup single pathname component
-  * @idmap:	idmap of the mount the lookup is performed from
-- * @name:	qstr olding pathname component to lookup
-+ * @name:	qstr holding pathname component to lookup
-  * @base:	base directory to lookup from
-  *
-  * This helper will yield ERR_PTR(-ENOENT) on negatives. The helper returns
-@@ -3265,7 +3265,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);
-  * the i_rwsem itself if necessary.  If a fatal signal is pending or
-  * delivered, it will return %-EINTR if the lock is needed.
-  *
-- * Returns: A dentry, possibly negative, or
-+ * Returns: A positive dentry, or
-  *	   - same errors as lookup_one_unlocked() or
-  *	   - ERR_PTR(-EINTR) if a fatal signal is pending.
-  */
-@@ -3387,7 +3387,7 @@ struct dentry *lookup_noperm_positive_unlocked(struct qstr *name,
- EXPORT_SYMBOL(lookup_noperm_positive_unlocked);
- 
- /**
-- * start_creating - prepare to create a given name with permission checking
-+ * start_creating - prepare to access or create a given name with permission checking
-  * @idmap:  idmap of the mount
-  * @parent: directory in which to prepare to create the name
-  * @name:   the name to be created
-@@ -3419,8 +3419,8 @@ EXPORT_SYMBOL(start_creating);
-  * @parent: directory in which to find the name
-  * @name:   the name to be removed
-  *
-- * Locks are taken and a lookup in performed prior to removing
-- * an object from a directory.  Permission checking (MAY_EXEC) is performed
-+ * Locks are taken and a lookup is performed prior to removing an object
-+ * from a directory.  Permission checking (MAY_EXEC) is performed
-  * against @idmap.
-  *
-  * If the name doesn't exist, an error is returned.
-@@ -3446,7 +3446,7 @@ EXPORT_SYMBOL(start_removing);
-  * @parent: directory in which to prepare to create the name
-  * @name:   the name to be created
-  *
-- * Locks are taken and a lookup in performed prior to creating
-+ * Locks are taken and a lookup is performed prior to creating
-  * an object in a directory.  Permission checking (MAY_EXEC) is performed
-  * against @idmap.
-  *
-@@ -3475,7 +3475,7 @@ EXPORT_SYMBOL(start_creating_killable);
-  * @parent: directory in which to find the name
-  * @name:   the name to be removed
-  *
-- * Locks are taken and a lookup in performed prior to removing
-+ * Locks are taken and a lookup is performed prior to removing
-  * an object from a directory.  Permission checking (MAY_EXEC) is performed
-  * against @idmap.
-  *
-@@ -3505,7 +3505,7 @@ EXPORT_SYMBOL(start_removing_killable);
-  * @parent: directory in which to prepare to create the name
-  * @name:   the name to be created
-  *
-- * Locks are taken and a lookup in performed prior to creating
-+ * Locks are taken and a lookup is performed prior to creating
-  * an object in a directory.
-  *
-  * If the name already exists, a positive dentry is returned.
-@@ -3528,7 +3528,7 @@ EXPORT_SYMBOL(start_creating_noperm);
-  * @parent: directory in which to find the name
-  * @name:   the name to be removed
-  *
-- * Locks are taken and a lookup in performed prior to removing
-+ * Locks are taken and a lookup is performed prior to removing
-  * an object from a directory.
-  *
-  * If the name doesn't exist, an error is returned.
-@@ -3549,11 +3549,11 @@ struct dentry *start_removing_noperm(struct dentry *parent,
- EXPORT_SYMBOL(start_removing_noperm);
- 
- /**
-- * start_creating_dentry - prepare to create a given dentry
-- * @parent: directory from which dentry should be removed
-- * @child:  the dentry to be removed
-+ * start_creating_dentry - prepare to access or create a given dentry
-+ * @parent: directory of dentry
-+ * @child:  the dentry to be prepared
-  *
-- * A lock is taken to protect the dentry again other dirops and
-+ * A lock is taken to protect the dentry against other dirops and
-  * the validity of the dentry is checked: correct parent and still hashed.
-  *
-  * If the dentry is valid and negative a reference is taken and
-@@ -3586,7 +3586,7 @@ EXPORT_SYMBOL(start_creating_dentry);
-  * @parent: directory from which dentry should be removed
-  * @child:  the dentry to be removed
-  *
-- * A lock is taken to protect the dentry again other dirops and
-+ * A lock is taken to protect the dentry against other dirops and
-  * the validity of the dentry is checked: correct parent and still hashed.
-  *
-  * If the dentry is valid and positive, a reference is taken and
+ Since a return probe is implemented by replacing the return
+ address with the trampoline's address, stack backtraces and calls
 -- 
 2.53.0
 
