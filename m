@@ -1,47 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877556;
-	b=3i1zk1j5Yn71/8YRLhX0CbwZJFSyAKRmPzEvFSuR4EonNLHYBVfbO2qBJlp1nG/vLbcn
-	 NeeX9SrocCa04HYFCxoZxbNek1FBEhEai6O/kv0Wp3a/efwae6RPWH/Ike9XC4qH0R5xa
-	 PGlmp5ENQupJ7JFeyH8YvVgiJOsRpwdldpDaZoFlSm6aiHQKDMT0wHzZpXNGlWuF02QLk
-	 fsQTEJVxMhPThMVIImQTrBfKD8iYfUcRu+XMeXVszPbDj5urfv6D4jBl/0fykKEiKAf05
-	 a6lQh3UgodetX1heESVQ//teIe6vweSQgwxAKAJloVAFjYEdT3C20lBqcZ+Xfhjq+3Q==
+	t=1797880863;
+	b=O7vbcFdMzNaNARdj5SVUHhvEGPN0MJGqKmY0DJwkA7g9YrDkBMtza7IT342dCMTNgoPm
+	 tf8+KZrZpFmOr4qaRqGtgwoUUBpaWf1pT7uoRwaO+vbNZ4ocqi6PVb5evHd8WznuyPdHU
+	 6W7VW7OtQnmULyPa++8ZRczO5CdKQJKSBrerBay1VCkI95eyBjh/7lMRHwZu/hTfRu0Wm
+	 X0EAWfMMJAsNNN9j79UPgLs3ZdwurQ4P4jwaSKKarbD2DCr15gCdcw4anic9IMD3+MGdp
+	 ex7kUMOxDDhm1Gf8zThcUzMkOBNxHJjzopCOca72u2tjGkZQP02nX2ZOdRnl225Ij4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877556;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=I42nUXqW0P8bexVUH1o00j2Ma0H+TsQpd0FQT6Vg4Ao=;
-	b=oiM+ZuTK0zFvEGP0Gf83f7V+TQJseTYu0eh3APK/byrYRE397csk5ZKakTEt2OFzbfrj
-	 zT46DoWy4CB4tyMxUdy0pB0o7I6IVQ75AkHpKYkxb7BZMZkm2ji97obtXQzEgFOrOZSAk
-	 KqDLg1r7yJZf+zh7ygBXytdzzr/j91aCu2R9wXFuHfYzxIls7zBwuTC7vrBCp16/nDq9L
-	 gsQ3uFiXsQxSNgsrvZm55RCOkq8JIb0uNm3hKysF8n+6nxaePyWT8HjDs24K2sVRbvu3x
-	 zIQ0HEl0LUkG+X4soRLjuNPlQMTPUmxZtfv6wdpKhzNTAiw8FEZzoMWv91ZPhCtyJSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880863;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=taVlQ4CqSDOMz3heoZf8KxqD1bnJPIufDE6yC7z8/z4=;
+	b=3UwW1s/Pv/DanI+s08wZHyVr/0OOQjKE9YfumRCDjmxUN2mwKzknVMywnBI3w0iDEl2r
+	 Zy39WxDXTwFHxR2xiHTSr95Z88sgoOKEV6gXqnVhMxZK+IqF1gHMSOdzKtsPXUTj8KLdX
+	 QNBM34eM9/2YlNXrm9IawjVkvv6lQqQQ6xDuCVgtbvmICX37LRUzy1CVdzCfTdfmfV3ZG
+	 0j2COhvwKos9rZDvbhQS0irTV7AOF0kjHOOLlvQG8HN5K/Y9xKxP2cOnzykTosy9MFwfA
+	 5G6OQ+9M+NhHnThJ+FsOepgZqa3dgViOt9lJD3LDg7EkRhhYx8zPMTzx3jwn78eWeOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzsBiNIm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY0mCG39;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98822606A6BD;
-	Mon, 21 Dec 2026 18:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F0F606A330;
+	Mon, 21 Dec 2026 19:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzsBiNIm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F36D1F008B4;
-	Mon, 21 Dec 2026 18:25:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iY0mCG39
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 159721F000D9;
+	Mon, 21 Dec 2026 19:21:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797877556;
-	bh=I42nUXqW0P8bexVUH1o00j2Ma0H+TsQpd0FQT6Vg4Ao=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=fzsBiNImIN0wyVNkDgZ5G7B09jWnGwgsn2en8q5BIhRSSSAEgNQZ5EHhn7lQ8qyBV
-	 K5dNQVSBjE8MMwdNyewuhnw6XlIgbPKTmUleCPC7xzky7HIOWJFzh4hzf2G2zJPKvE
-	 7c1luqHw999vQiKVwkRJhgdFOsHwqb9FGsyBco+2EWsIhwG0HDh/TwguFJvu9BThIE
-	 /TUwwiFngu+yDKE6IxUns8ujQAPWF2zINdwKH8ayWaJTDTMie4ESCIDPIBGBsUyAxa
-	 L3zGCStv0Fp+Pji7N1x/d2yvX0TDQ2wErxNqDMnjKUhdi3byg+sEliaIBT2yuIbayf
-	 nFD6IHSAKaeIA==
-Message-ID: <e320f2c3-ae45-4b65-95c5-f2d44f5e82e6@kernel.org>
-Date: Mon, 21 Dec 2026 19:25:37 +0100
+	s=k20260515; t=1797880863;
+	bh=taVlQ4CqSDOMz3heoZf8KxqD1bnJPIufDE6yC7z8/z4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iY0mCG39rgFG3pALngBkqVrGeiaLEf/GHRs9x3//IPP8xfZvZbIdIIwYZnlAc/Wa9
+	 RlNKHYYToBCBkEpUmLCulcAeiNHXUqLwuWu/5q0E5j9Z/hKKV7w5aj/XMU8bRaWWs3
+	 bgkvQrgKKCgrj6UclBqNUnJmWJWgAGewjTfO32rX7wQLYbfYX41ed4O8GqBQFgCBt3
+	 VOeZm3NSs636bx2bu7brKum/FVodSxvUn9s0hHNpk9TVfLwTmZhUJkrVf51r/sEfgw
+	 hKT7BP4k5WabwNuFItaL/cMD4Tmh/5rz0dvYH0K5pA1tGdfjyrkyyecKFjk3IBerrY
+	 7Jl9tTh9HqFzg==
+Date: Mon, 21 Dec 2026 19:21:01 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: shao.mingyin@zte.com.cn
+Cc: dm-devel@lists.linux.dev, agk@redhat.com, snitzer@kernel.org,
+	mpatocka@redhat.com, bmarzins@redhat.com, sarthakkukreti@google.com,
+	bgeffon@google.com, stevensd@chromium.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v3] dm-verity: clarify try_verify_in_tasklet description
+Message-ID: <20261221192101.GB16085@google.com>
+References: <202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,111 +58,88 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/5] mseal sysmap: Choose system mapping sealing at
- boot
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>,
- "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
- Andrey Vagin <avagin@gmail.com>,
- Alexander Mikhalitsyn <alexander@mihalicyn.com>,
- Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
- Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra
- <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>,
- WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
- <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Vincenzo Frascino <vincenzo.frascino@arm.com>,
- Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
- "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
- Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
- Jiri Olsa <olsajiri@gmail.com>, Steven Rostedt <rostedt@goodmis.org>,
- Mark Brown <broonie@kernel.org>
-References: <cover.1797787473.git.chris@chrisdown.name>
- <804bdf23-8156-4d31-a32a-7ef1ef641ed8@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <804bdf23-8156-4d31-a32a-7ef1ef641ed8@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn>
 
-On 12/21/26 19:23, David Hildenbrand (Arm) wrote:
-> On 12/20/26 18:27, Chris Down wrote:
->> System mapping sealing is currently a build time choice. Hosts which
->> want it and hosts which need to move or unmap these mappings therefore
->> need separate kernels, which is not ideal. Let's allow the administrator
->> to choose at boot time.
+On Mon, Dec 21, 2026 at 10:07:01PM +0800, shao.mingyin@zte.com.cn wrote:
+> From: Shao Mingyin <shao.mingyin@zte.com.cn>
 > 
-> Let's continue this after the holiday season. Please resend then.
+> The description of try_verify_in_tasklet implies that small reads with
+> cached hashes are always verified in a bottom half. Verification can
+> also run inline at I/O completion or go directly to the target's
+> workqueue if the CPU needs to reschedule.
 > 
-> https://lore.kernel.org/linux-mm/20261220110132.7237-1-david@kernel.org/T/#u
+> Describe both ways dm-verity can verify data blocks without sleeping.
+> Explain why a cache miss or a hash mismatch can force a retry on the
+> target's workqueue.
 > 
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+> ---
+> Changes in v3:
+> - Drop the Workqueue tuning section.
+> - Explain why verification falls back to the target's workqueue on
+>   a hash cache miss or when error handling (including FEC) may sleep.
+> 
+> v2: https://lore.kernel.org/all/20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn/
+> v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
+> 
+> Documentation only. Checked the described fallback paths in
+> drivers/md/dm-verity-target.c on next-20261204 and rendered verity.rst
+> with rst2html --halt=warning.
+> 
+> OpenAI Codex helped check the review comments against the source,
+> revise the documentation and commit message, and run the checks.
+> 
+>  Documentation/admin-guide/device-mapper/verity.rst | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
+> index 9e9d4b8157c0..70e6efa9209b 100644
+> --- a/Documentation/admin-guide/device-mapper/verity.rst
+> +++ b/Documentation/admin-guide/device-mapper/verity.rst
+> @@ -169,9 +169,15 @@ root_hash_sig_key_desc <key_description>
+>      can no longer be turned off.
+>  
+>  try_verify_in_tasklet
+> -    If verity hashes are in cache and the IO size does not exceed the limit,
+> -    verify data blocks in bottom half instead of workqueue. This option can
+> -    reduce IO latency. The size limits can be configured via
+> +    For I/O within the size limit for its priority class, dm-verity may
+> +    verify data blocks inline at I/O completion or in softirq context.
+> +    This can reduce latency when the required hash blocks are cached.
+> +
+> +    If verification cannot complete without sleeping, dm-verity retries
+> +    it on the target's workqueue. For example, it may need to read an
+> +    uncached hash block or handle a hash mismatch, possibly using FEC.
+> +
 
-Ehm: https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
+Maybe "on a kworker" instead of "on the target's workqueue".  The latter
+conflates the concept of workqueues (which includes the BH workqueue)
+with the kworker execution context, and it commits to a one-to-one
+mapping between targets and workqueues (which could change in the
+future).
 
--- 
-Cheers,
+The new wording also isn't clear whether the described behavior is with
+the option or without the option.  The first sentence should either
+continue to use the imperative tense ("For I/O within the size limit for
+its priority class, try to verify ..."), or it should have the option as
+the subject of the sentence ("For I/O within the size limit for its
+priority class, this option causes dm-verity to try to verify ...").
 
-David
+Note that inline verification is also intentionally conditional
+!need_resched(), i.e. it isn't done if the scheduler wants to switch
+away from current.  The proposal still misleadingly implies that "If
+verification cannot complete without sleeping" is the only condition.
+
+There are likely to be some other conditions in the future too, as we
+work to find the optimal conditions for it.
+https://lore.kernel.org/linux-block/20261214022608.72385-5-ebiggers@kernel.org/
+for example adds inline verification for blk-crypto-fallback decryption
+with slightly different conditions.  The conditions it uses are likely a
+bit better than what dm-verity uses and should be adopted there too.
+
+So please try to avoid over-documenting implementation details, as they
+can and will change in the future.
+
+- Eric
