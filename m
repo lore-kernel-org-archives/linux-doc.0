@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873340;
-	b=4NW9WljLvHEGdN/k+BBC2P+cXjkd7fklVD4/p095cfT98Vu5Vrz7Jh4TohPg5c9pzCqs
-	 WzQ7Hz+qGC1eUg9TulURkyptMjV6U6Xqc/UmJLxbngJguwxOj8zHtanXqw6jUJQqru6gt
-	 DVT51NgudPo3fzKjcoGTxkmg6Oby21md8hlnzSeo8lZHwQ6XriSgqywDtUSYs1raPYRc3
-	 bTm3j18egqGlOEIjZFRHFO4jbHy16PX4waFz7kic+RV8S80l5DqjoHMlWCF4DWJhEQFX9
-	 j4vc2T+TiQGr2Fmhfuh+qVW8nDi2895LKyYSxr13diY9uGZEXWsSjgV12Kj4bp1dZoA==
+	t=1797873343;
+	b=g8TSzP86kG67REIED5EqFpVx5rfc5MTWJcGfDP9t5zeqWsH7f7Pq0Fsd88qK55wL0AXO
+	 VPix8tr/OuASfU0swDaQw6G3VB9/e4brbW+5CHdyKN9MEwv6Exd1QlpcxkDgSdRbePL0w
+	 2jyMv2AANEVwYvLXGPK3uKlPLYbf57Vur+q4bKW8tZ5TrOmOZ3cA92VcXz0wpoGjWksTP
+	 QK8hcTr/swTu1EVFlH/kJgQ8TGYj0HR8898+ljRyRpFUu2pWyXbW5QgSojZv1/4SJhI6R
+	 tfnNYOvz9eMVPJaS9H0VePWOjvt9WxqZ2nA0+qVXHMTKy0czKrDLBTdUorj6TjjmXxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873343;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1Yy4eWxgLuy6vfax+YGyvdZRxRIaoZKnNU7MDaye8xs=;
-	b=ox0KTBaECK1LA+6sHtsklIfoRxzGLGd2AHwkW76QQ6yGi9FTXHxrDGESfxpKo5LBshvL
-	 OPBB23TwLspvkReUdmJkpTuUaZnujZALMg043mq63Zefj43Atg9ks8NScJjQiboYBr/n1
-	 BaVK6rLr5+R7C9e4qxAG3idCGnXEgFBh/lVyk6y/RSvP4ZV/NThZQNY9xNSfyd3k/+rNW
-	 Zbw9LfHGozC0ZIo+8zngx7p3SdNsvbI+/waiEHCJkaj2RTXeYcOejlkpGh9YB9EUkegBv
-	 06W7KB6cizVHbuOBAh79eQpFnYL2yBu9C+/iwfDAuGdcDUDH0bnvhQzbZ4fyvfLEHfg==
+	bh=BcBsRf0o3TPF1xo0eBInWsydI7FQKvj7Bf3bX7wC40c=;
+	b=Zz4FtcroHRKfHelwQSDktCF1zr8h+Ah5JhqBJ6dY8uB4eSobBz8oVNMJ+Md5g7tNf9zj
+	 ZB8knzx7FC/yGGupsUIw8dUGJoUmWR9C+1+7zauBvwoqqeTC5JX/voXBeGuN+rT2qbozh
+	 SnRE1Bn7vfiGGXJu+PHVG7pCpjDzASXB4htJVYC5Nwh2qTZu8kxFG5kjbErZioZ0Mu/fG
+	 LcmFU7gbI7hbRgXwoGUQwimtiLqaFAQTKV98CckMTxshzE05rGln2NGOdqnlu2coswfhB
+	 Kxf2inO8YM+ITJEdwQHOnDM+/sgQweAPCo+wbOK1ls1EG/VgkQzsM2UPKi0sdVhb+tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWGCn9pl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0P4TSe5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3C9606B9AE;
-	Mon, 21 Dec 2026 17:15:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A594A60726D9;
+	Mon, 21 Dec 2026 17:15:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWGCn9pl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F13321F000E7;
-	Mon, 21 Dec 2026 17:15:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0P4TSe5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93D3E1F000DE;
+	Mon, 21 Dec 2026 17:15:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873340;
-	bh=1Yy4eWxgLuy6vfax+YGyvdZRxRIaoZKnNU7MDaye8xs=;
+	s=k20260515; t=1797873343;
+	bh=BcBsRf0o3TPF1xo0eBInWsydI7FQKvj7Bf3bX7wC40c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bWGCn9plhcSksVDnIhMBlOPXuNwLDpMRL/HyVJIB9SWyBQDxl3veZ2RiwRN8i75Fi
-	 gq+6NuawYZZIT9/P61/EkIXWAR3PEXtNhXaJdk+asf1w+iU96BskkJfOdf7tH8iv19
-	 S5Ver1xytvRO3WVu7EaMjBerYB7uX7ZEQ61QDFA1mgFfPRThtttV+FHSrHXje0S46L
-	 sarEH2OLrRKWTnxTG/eJ4PBt2deO23u8qPV+ysrB1j6RzWpzaM2JQIdxZO1HvyGBS9
-	 jHSRWH6u2YiT/kBs8j8mEUqy6CPctUjKE3u9fs5jSimTl6com/8C9/9FUAFzmRER+g
-	 SpfNfPDI7YTLA==
+	b=l0P4TSe5HlvqH2HTUekp2e66cEmLU1NkB1kTyRA6Ad/kpklRUKWz6FieRer9xtEeg
+	 k6aofaJd8QKUHdST4WvE1bs36skkCtapw1Q0JVONSOUvA2PDLPeGfnXICGvqafVvTL
+	 eohBqEPSCFSsHzrTK3qlApsHxTKpOiFUkeaXYEmie0PSKYmJov5286cHabbSQFxqaq
+	 Sqnuj36R25Kd7xPvRh3yTAg5insKHKlfCkDU9x/QhsBSefClvu1d+xPMXQTueTmAtg
+	 zV7ZNup6SbmAADe3QRzy2MKLQLXOgXpkkvOeU7yloK3JFwK4Fx6A0+q/xMODQ7B4tp
+	 Yfd7CwbVwVkXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Ray Lee <hburaylee@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	phillip@squashfs.org.uk,
 	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: devlink: populate multi-attr attrs for region read and line card
-Date: Mon, 21 Dec 2026 11:49:53 -0500
-Message-ID: <20261221171316.1184659-78-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] squashfs: fix inode number description in documentation
+Date: Mon, 21 Dec 2026 11:49:55 -0500
+Message-ID: <20261221171316.1184659-80-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,386 +71,287 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Ray Lee <hburaylee@gmail.com>
 
-[ Upstream commit b1380f907cb0e02f12114a2d94a7e20a59fda723 ]
+[ Upstream commit bfe240aab4a1be5270bb8560d6895fd9550b8719 ]
 
-Three attributes are emitted repeatedly inside their nest:
+The documentation incorrectly described the inode identifier as a
+48-bit number.  In reality it is a 64-bit integer where the upper 48
+bits hold the location of the compressed metadata block and the lower
+16 bits hold the byte offset into the uncompressed block.
 
- - devlink_nl_region_read_fill() calls
-   devlink_nl_cmd_region_read_chunk_fill() once per 256 byte unit
- - devlink_nl_region_snapshots_id_put() emits one
-   DEVLINK_ATTR_REGION_SNAPSHOT sub-nest per entry on the region's
-   snapshot list
- - devlink_nl_linecard_fill() emits one DEVLINK_ATTR_LINECARD_TYPE per
-   linecard->types_count entry
-
-In all three cases we're missing the multi-attr properties, and the
-attributes themselves are missing from the attr list used by C code gen.
-
-Link: https://patch.msgid.link/20260915161341.1053476-7-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Ray Lee <hburaylee@gmail.com>
+Link: https://patch.msgid.link/20260908130103.272230-1-hburaylee@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b1380f907cb0` to the checked-out v7.3.6 tree.** I reproduced
-the defect with the local YNL decoder. Given two 256-byte chunks in one
-reply, it returned only the chunk at offset 256. With the candidate
-applied, it returned both chunks at offsets 0 and 256. The same test
-confirmed that the fix preserves multiple snapshot IDs and supported
-line-card types. The patch applies cleanly, and the generated kernel C
-source and header are byte-identical before and after.
+**Backport `bfe240aab4a1` to the checked-out v7.3.6 tree.** Its Squashfs
+format guide calls a packed inode reference a 48-bit number, but the
+root inode reference and export lookup entries each occupy **eight
+bytes** on disk. The patch corrects that distinction in three lines and
+applies cleanly. [Local format guide](/home/sasha/linux-
+cve/Documentation/filesystems/squashfs.rst:178) · [Superblock
+field](/home/sasha/linux-cve/fs/squashfs/squashfs_fs.h:253) · [Export
+lookup entry](/home/sasha/linux-cve/fs/squashfs/export.c:45)
 
-### Phase 1 — Commit message forensics
+There is an implementation limit worth preserving in this assessment.
+The packed format assigns the high 48 bits to the block location and the
+low 16 to the offset within the decompressed block. In v7.3.6,
+`SQUASHFS_INODE_BLK()` narrows the shifted value to 32 bits, and
+directory entries supply a 32-bit block location. The patch accurately
+describes the **stored reference**. The local reader’s effective block-
+address width is narrower, and the inode number exposed through VFS
+comes from a separate 32-bit field. [Format
+description](https://github.com/AgentD/squashfs-tools-
+ng/blob/master/doc/format.adoc#22-packing-metadata) · [Local
+decoder](/home/sasha/linux-cve/fs/squashfs/squashfs_fs.h:130) ·
+[Directory lookup](/home/sasha/linux-cve/fs/squashfs/namei.c:193) · [VFS
+inode assignment](/home/sasha/linux-cve/fs/squashfs/inode.c:51)
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `netlink: specs: devlink`. Action `populate`.
-The intent is to describe repeated attributes in devlink replies and
-expose their enclosing attributes to C code generation. |
-| 1.2 Tags | `Link:
-https://patch.msgid.link/20260915161341.1053476-7-kuba@kernel.org` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>` are the complete
-trailers. |
-| 1.3 Body | The author identifies three kernel emission loops, one per
-region-read chunk, region snapshot, or supported line-card type. The
-spec omits their multiplicity and relevant reply attributes. The message
-gives no affected version, crash trace, or user report. |
-| 1.4 Hidden fix | The verb understates the effect. The local Python
-decoder overwrites earlier entries, and the generated C reply structures
-omit fields the kernel supplies. Both effects were verified locally. |
+## Verification
 
-### Phase 2 — Diff analysis
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `Documentation/netlink/specs/devlink.yaml`,
-with 24 insertions and 4 deletions. No function is modified. |
-| 2.2 Hunk behavior | The first three changes mark `region-snapshot`,
-`region-chunk`, and nested `linecard-type` as repeatable. For `region-
-get`, the patch removes the request-list anchor and explicitly adds
-`region-size`, `region-max-snapshots`, and `region-snapshots` to the
-reply. The `region-read` dump reply gains `region-chunks`. The
-`linecard-get` reply gains `linecard-state`, `linecard-type`, `linecard-
-supported-types`, and `nested-devlink`. Both GET dump replies inherit
-the corrected lists. Every request description compares equal after YAML
-expansion. |
-| 2.3 Mechanism | This is a reply-decoding correctness bug. Python YNL
-assigns a scalar for an attribute declared singular, overwriting its
-previous value. The C generator uses each operation’s reply list to
-determine which fields its parser exposes. |
-| 2.4 Quality and risk | The change matches the kernel emitters and
-scopes multiplicity to the correct nests. In particular, the current
-line-card type still decodes as one string, while the supported types
-decode as a list. The compatibility consideration is the corrected
-Python result shape and the changed layout of regenerated userspace C
-reply structures. |
+| 1.1 Subject | Subsystem `squashfs`, verb `fix`. The claimed purpose is
+to correct the inode reference width in the filesystem documentation. A
+path-limited subject search located the commit on `origin/master`, and
+`git show` confirmed its identity and message. |
+| 1.2 Tags | `Signed-off-by: Ray Lee <hburaylee@gmail.com>` · `Link:
+https://patch.msgid.link/20260908130103.272230-1-hburaylee@gmail.com` ·
+`Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`.
+These are the complete trailers. |
+| 1.3 Body | The author identifies the error as describing the entire
+reference as 48 bits and explains the 48/16 packing. The message gives
+no affected version, crash, reproducer, or observed tooling failure.
+[Original submission](https://patch.msgid.link/20260908130103.272230-1-
+hburaylee@gmail.com) |
+| 1.4 Hidden fix | The fix is explicit. The commit contains only a prose
+change. |
+
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --stat --numstat --patch` and `--name-
+status` found one file, `Documentation/filesystems/squashfs.rst`, with
+**3 additions and 3 deletions** in one hunk. No function changed. |
+| 2.2 Before and after | Section 3.2 previously gave one width, 48 bits,
+for the entire `<block, offset>` pair. The replacement gives the 64-bit
+storage width and the widths of its two components. |
+| 2.3 Mechanism | Documentation correctness. A reader determining the
+size of a serialized export entry needs eight bytes. The local lookup
+code reads `sizeof(__le64)`, and the table indexing macro uses
+`sizeof(u64)`. [Export reader](/home/sasha/linux-
+cve/fs/squashfs/export.c:39) · [Lookup indexing](/home/sasha/linux-
+cve/fs/squashfs/squashfs_fs.h:155) |
+| 2.4 Quality | The change is confined to the relevant paragraph. `git
+diff --check` passed. Docutils parsed both versions of section 3.2 as
+four paragraphs with zero diagnostics. The wording is accurate for the
+packed format, subject to the local decoder limit above. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `7199c86247e9` introduced the abbreviated region and line-
-card GET descriptions, first released in v6.6. `f2f9dd164db0` introduced
-the abbreviated region-read reply, first released in v6.7.
-`68c84289bcc0` introduced the three subset entries without multiplicity,
-first released in v6.8. All three are ancestors of this checkout. |
-| 3.2 Fixes target | No `Fixes:` trailer was supplied. The provenance
-above comes from line blame and release-tag ancestry. |
-| 3.3 Related changes | This is patch 6 of a nine-patch series. The
-relevant earlier change describes `nested-devlink`, which the candidate
-names in the line-card reply. The local tree contains that definition in
-`d9a8d1dc40a6`. |
-| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski for both YNL and
-general networking. His local spec history includes the `nested-devlink`
-definition and `496a3e469fe0`, which describes the parent-device
-namespace ID. |
-| 3.5 Prerequisites | The local generator supports subset overrides,
-repeated nests, and repeated strings. Applying only this candidate to
-the local spec was sufficient to generate, compile, and exercise the
-corrected userspace parsers. |
+| 3.1 Blame | `git blame` traced all three original lines to Phillip
+Lougher’s `9eb425c046f4`, “Squashfs: documentation,” dated January 5,
+2009. Ancestry checks placed it after v2.6.28, in v2.6.29-rc1 and
+v2.6.29, and in the checked-out `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. `git
+show 9eb425c046f4` independently confirmed that the blamed commit added
+the original documentation file. |
+| 3.3 Related changes | Path-limited history found the ReST conversion
+`31771f45c8e4`, mount-option documentation `48aa137e5a94`, and
+documentation update `f2cad9850ede`. Blame shows the sentence survived
+all three. |
+| 3.4 Author | Author searches by name and email found this candidate as
+Ray Lee’s only matching change in the Squashfs code and guide through
+the candidate. `MAINTAINERS` lists Phillip Lougher for Squashfs and
+Christian Brauner for VFS. [Squashfs maintainership](/home/sasha/linux-
+cve/MAINTAINERS:25869) · [VFS maintainership](/home/sasha/linux-
+cve/MAINTAINERS:10061) |
+| 3.5 Prerequisites | The diff requires only the existing paragraph.
+Comparing the candidate’s parent with `HEAD` found identical guide,
+inode, directory-lookup, export, and format-header files. Path-limited
+follow-up history found no subsequent change to the examined guide or
+decoding files through `origin/master`. |
 
-### Phase 4 — Mailing-list research
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
-found v1 on September 10 and v2 on September 15. Automated review of v1
-identified that `region-get` still omitted its snapshot list. V2 added
-it along with region size and maximum snapshot count. V2 is the revision
-matching the commit. No NAK appeared in the retrieved thread. [V1
-review](https://lists.openwall.net/netdev/2026/09/11/393) · [V2
-submission](https://lists.openwall.net/netdev/2026/09/15/554) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
-`netdev`, devlink maintainer Jiri Pirko, YNL maintainer Donald Hunter,
-and networking maintainers. The patch-specific v2 feedback I found was
-automated. [Original submission](https://patch.msgid.link/20260915161341
-.1053476-7-kuba@kernel.org) |
-| 4.3 Bug report | The commit link leads to the patch. The v2 review
-described last-value-wins decoding and suggested a `Fixes:` tag. I
-verified the decoding behavior independently. No separate field report
-or affected-user count was established. [V2
-review](https://lists.openwall.net/netdev/2026/09/16/554) |
-| 4.4 Series context | Patch 3 supplied the `nested-devlink` description
-already present locally. Patch 8, `826e2a736e33`, addresses a separate
-omission of alignment padding in several subsets, including `dl-region-
-chunk`. Its effect is distinguishable in testing below. |
-| 4.5 Stable discussion | The retrieved netdev thread contained no
-explicit stable nomination or objection. Direct stable-archive requests
-returned HTTP 403 or 503, and indexed searches found no separate
-request. The wider stable-list history remains unverified. |
-
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The patch changes YAML. The three kernel producers
-named in the message are `devlink_nl_region_read_fill()`,
-`devlink_nl_region_snapshots_id_put()`, and
-`devlink_nl_linecard_fill()`. |
-| 5.2 Callers | `devlink_nl_region_read_dumpit()` calls the read filler.
-The region GET do and dump paths reach the snapshot helper through
-`devlink_nl_region_fill()`. Line-card GET do, dump, and notification
-paths call the line-card filler. |
-| 5.3 Callees | The read filler obtains at most 256 bytes per iteration
-and calls `devlink_nl_cmd_region_read_chunk_fill()` to emit data and
-address. The snapshot helper calls `devlink_nl_region_snapshot_id_put()`
-once per list entry. The line-card filler calls `nla_put_string()` once
-per supported type and emits the current type separately. |
-| 5.4 Reachability | Generic Netlink dispatch registers all three
-operations. Region GET and line-card GET allow unprivileged queries for
-visible objects. Region READ sets `GENL_ADMIN_PERM`, which dispatch
-checks against `CAP_NET_ADMIN`. |
-| 5.5 Similar patterns | The same spec already marks repeated DPIPE
-table nests and device-info version nests with `multi-attr`. The line-
-card change uses the subset override so that only the supported-types
-nest changes multiplicity. |
+| 4.1 Discussion | `b4 dig -c bfe240aab4a1` matched the exact patch ID.
+`-a` found one revision, v1. `-m` retrieved three messages: Ray Lee’s
+submission, Christian Brauner’s upstream application notice, and Lee’s
+thanks. The thread contains no objection, technical revision request, or
+stable nomination. [Submission and thread](https://lore.kernel.org/all/2
+0260908130103.272230-1-hburaylee@gmail.com/) |
+| 4.2 Recipients and review | `b4 dig -w` and the mail headers confirmed
+that Phillip Lougher was addressed directly and that `squashfs-devel`
+and `linux-fsdevel` were copied. Brauner replied. The retrieved thread
+contains no review or test endorsement from Lougher. [Brauner’s
+reply](https://lore.kernel.org/all/20260910-bedrucken-wipfel-beraten-
+dca08f04b19c@brauner/) |
+| 4.3 Bug report | The `Link:` resolves to the patch submission. Neither
+it nor its replies identifies a broken tool, an affected deployment, or
+a separate bug report. The number of affected readers is unverified. |
+| 4.4 Series | Brauner identified the patch as `1/1`. The `b4` revision
+search and focused `lei` author and subject searches found no companion
+patch. |
+| 4.5 Stable discussion | Focused `lei` searches of the stable archive
+by subject and by the distinctive body terms returned no matches. Direct
+web access to lore and direct HTTP searches failed, and the first `lei`
+text-output attempt was rejected. The successful `b4` retrieval and JSON
+`lei` searches supplied the results above. |
 
-Sources for these paths are the local [region
-implementation](/home/sasha/linux-cve/net/devlink/region.c:94), [line-
-card implementation](/home/sasha/linux-cve/net/devlink/linecard.c:73),
-[operation registrations](/home/sasha/linux-
-cve/net/devlink/netlink_gen.c:1029), and [Python reply
-decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:999).
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No functions changed. Semcode was unavailable, so I
+used source searches and inspected the local definitions and call sites.
+|
+| 5.2 Callers | `squashfs_fill_super()` passes the root reference to
+`squashfs_read_inode()`. Directory lookup and export lookup reach that
+reader through `squashfs_iget()` when it instantiates a new inode.
+[Mount path](/home/sasha/linux-cve/fs/squashfs/super.c:453) · [Directory
+path](/home/sasha/linux-cve/fs/squashfs/namei.c:200) · [Export
+path](/home/sasha/linux-cve/fs/squashfs/export.c:74) · [Inode
+instantiation](/home/sasha/linux-cve/fs/squashfs/inode.c:79) |
+| 5.3 Callees | `squashfs_read_inode()` extracts the relative block
+location and low-16-bit offset, adds the inode-table base, and calls
+`squashfs_read_metadata()`. That function applies the offset to the
+decompressed metadata. A C compile-time check against the checkout
+confirmed the eight-byte root field, four-byte directory block field,
+two-byte directory offset, and 32-bit result of block extraction. [Inode
+reader](/home/sasha/linux-cve/fs/squashfs/inode.c:107) · [Metadata
+reader](/home/sasha/linux-cve/fs/squashfs/cache.c:431) |
+| 5.4 Reachability and test | The representation is used during mount
+and pathname lookup. I also built an ordinary 320-file image with
+`mksquashfs` and checked it with `unsquashfs -s`. Reading its eight-byte
+root reference yielded `0x00000000025b0800`. Relative block **603** and
+decompressed offset **2048** located the root directory inode, whose
+separate inode number was **321**. This was a format test, without
+mounting the image. |
+| 5.5 Similar descriptions | A nearby search found the old “48-bit
+inode” description in `inode.c`. Blame traced it to `6545b246a2c8`. It
+is consistent with the 32+16 bits used by directory lookup. The
+squashfs-tools writer also packs its reference with a 16-bit shift and
+uses a narrower block field when writing directories. [Local
+comment](/home/sasha/linux-cve/fs/squashfs/inode.c:14) · [Image
+writer](https://raw.githubusercontent.com/plougher/squashfs-
+tools/master/squashfs-tools/mksquashfs.c) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
-Its spec contains all three singular subset entries and all three
-incomplete reply descriptions. |
-| 6.2 Backport difficulty | Clean apply. `git apply --check --verbose`
-accepted all seven default-context hunks with line offsets only. The
-local schema validated the patched YAML. |
-| 6.3 Other fixes | The local `nested-devlink` and parent-device
-corrections do not fix these replies. The baseline decoder and generated
-headers independently demonstrate that the defect persists at `HEAD`. |
+| 6.1 Target and preimage | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile independently reported `7.3.6`. The local
+guide still contains the old sentence at line 180.
+[Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
+paragraph](/home/sasha/linux-
+cve/Documentation/filesystems/squashfs.rst:180) |
+| 6.2 Application | The local document and the candidate’s parent have
+the same blob, `45653b3228f9`. `git apply --check --verbose` succeeded
+against the checkout. No adjustment is needed. |
+| 6.3 Equivalent fixes | Local file history, a path-limited subject
+search, and direct inspection of the paragraph found no equivalent
+correction. A scoped worktree status check was clean. |
 
-### Phase 7 — Subsystem and maintainer context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** for devlink diagnostics and
-management. The affected consumers use the machine-readable networking
-spec to interpret device replies. |
-| 7.2 Activity | The local 20-commit histories show active maintenance
-in both `net/devlink/` and `Documentation/netlink/specs/`, including
-region snapshot lifetime fixes and devlink specification corrections. |
+| 7.1 Criticality | **IMPORTANT**, filesystem-specific. The affected
+artifact is the Squashfs on-disk design guide. The local Kconfig
+describes Squashfs as a compressed, read-only filesystem.
+[Kconfig](/home/sasha/linux-cve/fs/squashfs/Kconfig:1) |
+| 7.2 Activity | The last 20 commits under `fs/squashfs/` include
+metadata-offset validation (`fdb24a820a58`, `e300eb500292`) and cache
+wakeup changes (`f6f47a9ca82b`). The subsystem is maintained, while the
+particular documentation sentence dates to its original addition. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of spec-driven devlink clients querying devices
-with regions or line cards. Kernel support is gated by
-`CONFIG_NET_DEVLINK`. |
-| 8.2 Trigger | A reply containing two or more like-named entries in one
-nest deterministically loses earlier entries in the old Python decoder.
-Generated C clients lack the omitted reply fields even for one entry.
-The operation-specific privilege checks are recorded in step 5.4. |
-| 8.3 Severity | **MEDIUM.** A successful diagnostic read can silently
-return incomplete data to the application. In the two-chunk test, 256 of
-512 payload bytes were absent from the decoded result. The snapshot
-inventory and supported-type list were likewise truncated. |
-| 8.4 Trade-off | The benefit is complete diagnostic output on the
-affected paths. Kernel regression risk is very low: generated kernel
-source and header compared byte-for-byte equal. The practical risk is
-confined to consumers of the corrected userspace representations. |
+| 8.1 Population | Readers using the v7.3.6 guide to interpret Squashfs
+images, particularly the root and export-table references. |
+| 8.2 Trigger | Consulting section 3.2 for the serialized reference
+width exposes the discrepancy. Privilege, timing, and kernel runtime
+configuration are immaterial to this documentation issue. |
+| 8.3 Severity | **LOW.** The verified failure is an inaccurate format
+description. The reviewed material establishes no crash, corruption,
+security effect, or reported application failure. |
+| 8.4 Trade-off | The benefit is modest and concrete: the guide gives
+the right storage width and offset layout. The patch changes only prose.
+Its main limitation is that a reader still needs the implementation
+detail about the narrower block address supported by this kernel. |
 
 ### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The evidence for backporting is a reproduced loss of
-reply data, a clean standalone application, and successful Python and
-generated C parser tests. The considerations against are the userspace
-result-shape change and the separate padding limitation. A strict Python
-decoder rejected a chunk containing `DEVLINK_ATTR_PAD` both before and
-after this patch. That limitation does not diminish the demonstrated fix
-for repeated entries. Live-hardware behavior and deployment prevalence
-remain unverified.
+**9.1 Record:** The 64-bit on-disk fields, the format description, the
+sample image, and the clean application support backporting. The
+narrower local decoder and the absence of a reported operational failure
+limit the claim to documentation accuracy. The number of readers
+affected and any independent testing by the submitter are unverified and
+carry no weight in the decision.
 
-**9.2 Record:** Assessment against the [local stable
+**9.2 Record:** I checked the six requested criteria against the diff,
+the tests above, and the local stable rules. The local rules exclude
+trivial edits without user benefit. Correcting the size of a serialized
+field has a specific benefit for a format reader. [Stable kernel
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9).
+rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Local Python and generated C
-parsers preserved both entries in all three test cases. |
-| Fixes a real user-visible bug | PASS | The original Python decoder
-discarded data, and original C reply structures omitted it. |
-| Important issue | PASS | Silent loss of requested diagnostic data
-meets the rules’ user-visible correctness threshold. |
-| Small and contained | PASS | One YAML file, +24/−4. |
-| No new feature or kernel API | PASS | The kernel already emits these
-attributes. All parsed request descriptions and generated kernel code
-compare equal. |
-| Applies to this tree | PASS | The exact patch passed the apply check
-and worked against the v7.3.6 tools. |
+| Obviously correct and tested | **PASS** | On-disk types, writer
+packing, compile-time checks, sample-image decoding, and ReST parsing
+support the format correction. |
+| Fixes a real user-facing bug | **PASS** | Section 3.2 gives the wrong
+storage width for references that occupy eight bytes. |
+| Fixes a serious runtime issue | **FAIL** | Documentation severity is
+low. |
+| Small and contained | **PASS** | One paragraph, +3/−3, one file. |
+| No new feature or API | **PASS** | The complete diff is prose. |
+| Applies to this tree | **PASS** | Identical preimage and successful
+`git apply --check`. |
 
-**9.3 Record:** The documentation/specification correction exception
-applies. The executable decoder tests also establish a functional
-benefit.
+**9.3 Record:** The requested **documentation-fix exception** applies.
+The change corrects a format fact that readers can verify against an
+image.
 
-**9.4 Record:** The verified benefit to devlink users and the small
-regression surface justify backporting this commit to v7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile version, exact HEAD tag, and
-project-memory location. The matching project had no `memory/` index. A
-path-limited subject lookup and `git show` confirmed the upstream SHA,
-author, body, and both trailers. |
-| 2 | Inspected the full diff, blob IDs, and `--numstat`. Compared
-parsed YAML before and after. Only the indicated replies gained
-attributes, and all request descriptions compared equal. |
-| 3 | Ran line-range blame, path-limited file and author histories, `git
-show`, and `git merge-base --is-ancestor` checks against HEAD and
-release tags. Read the maintainer entries and generator type handling. A
-malformed initial maintainer-search expression was corrected and rerun
-successfully. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved thread, the
-netdev archive copies, and the series patches. Direct archive access was
-intermittent. The stable-list search limitation is recorded in step 4.5.
-|
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace registrations, callers, loops, attribute writes, sibling specs,
-and decoder assignment behavior. |
-| 6 | Ran `git apply --check`, applied the patch to a temporary copy of
-the local spec, validated it, and generated userspace and kernel C
-sources and headers before and after. Both userspace versions compiled.
-Both kernel outputs compared identical. The checkout’s reviewed files
-remained clean. |
-| 7 | Checked `MAINTAINERS`, `net/Kconfig`, `net/Makefile`, and path-
-limited subsystem histories for ownership, configuration, and activity.
-|
-| 8 | Ran local Python decoding against paired chunks, snapshot IDs, and
-type strings. Ran the three patched generated C reply parsers on in-
-memory Netlink messages and checked counts, values, chunk addresses, and
-payload bytes. Two initial test-harness compile errors in dump-list
-cleanup were corrected before the successful run. Separately confirmed
-the pre-existing strict-Python padding error. |
-| 9 | Checked the local stable rules, upstream ancestry, patch scope,
-apply result, and test results. No live-device test, field incidence
-estimate, or exhaustive stable-list result was used to decide the
-verdict. |
+**9.4 Record:** Backport the candidate as submitted to **v7.3.6**.
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml | 28 ++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ Documentation/filesystems/squashfs.rst | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 85b6fb5a78afb..584fa11591b15 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -1235,6 +1235,7 @@ attribute-sets:
-     attributes:
-       -
-         name: region-snapshot
-+        multi-attr: true
+diff --git a/Documentation/filesystems/squashfs.rst b/Documentation/filesystems/squashfs.rst
+index 45653b3228f97..d6397961d16ba 100644
+--- a/Documentation/filesystems/squashfs.rst
++++ b/Documentation/filesystems/squashfs.rst
+@@ -177,9 +177,9 @@ or if the compressed block was larger than the uncompressed block.
  
-   -
-     name: dl-region-snapshot
-@@ -1249,6 +1250,7 @@ attribute-sets:
-     attributes:
-       -
-         name: region-chunk
-+        multi-attr: true
+ Inodes are packed into the metadata blocks, and are not aligned to block
+ boundaries, therefore inodes overlap compressed blocks.  Inodes are identified
+-by a 48-bit number which encodes the location of the compressed metadata block
+-containing the inode, and the byte offset into that block where the inode is
+-placed (<block, offset>).
++by a 64-bit number: the upper 48 bits encode the location of the compressed
++metadata block containing the inode, and the lower 16 bits give the byte offset
++into that block where the inode is placed (<block, offset>).
  
-   -
-     name: dl-region-chunk
-@@ -1339,6 +1341,7 @@ attribute-sets:
-     attributes:
-       -
-         name: linecard-type
-+        multi-attr: true
- 
-   -
-     name: dl-selftest-id
-@@ -1985,7 +1988,7 @@ operations:
-         post: devlink-nl-post-doit
-         request:
-           value: 42
--          attributes: &region-id-attrs
-+          attributes:
-             - bus-name
-             - dev-name
-             - index
-@@ -1993,7 +1996,15 @@ operations:
-             - region-name
-         reply: &region-get-reply
-           value: 42
--          attributes: *region-id-attrs
-+          attributes:
-+            - bus-name
-+            - dev-name
-+            - index
-+            - port-index
-+            - region-name
-+            - region-size
-+            - region-max-snapshots
-+            - region-snapshots
-       dump:
-         request:
-           attributes: *dev-id-attrs
-@@ -2059,6 +2070,7 @@ operations:
-             - index
-             - port-index
-             - region-name
-+            - region-chunks
- 
-     -
-       name: port-param-get
-@@ -2458,14 +2470,22 @@ operations:
-         post: devlink-nl-post-doit
-         request:
-           value: 78
--          attributes: &linecard-id-attrs
-+          attributes:
-             - bus-name
-             - dev-name
-             - index
-             - linecard-index
-         reply: &linecard-get-reply
-           value: 80
--          attributes: *linecard-id-attrs
-+          attributes:
-+            - bus-name
-+            - dev-name
-+            - index
-+            - linecard-index
-+            - linecard-state
-+            - linecard-type
-+            - linecard-supported-types
-+            - nested-devlink
-       dump:
-         request:
-           attributes: *dev-id-attrs
+ To maximise compression there are different inodes for each file type
+ (regular file, directory, device, etc.), the inode contents and length
 -- 
 2.53.0
 
