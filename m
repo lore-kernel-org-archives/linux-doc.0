@@ -1,79 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868201;
-	b=dLaFLDq0OBPCDKfCk6Hq8GjDjKgytfITiWeh4phJgTQDf5gQVkGcvQYcUn/MbDDs5ckh
-	 t+ntSWs2SflApblazXlfG64JiCJecxX3zeohXmktB2IWTEHlGBA7JRcnrkm/BHIHpgTMh
-	 VP3ELESYa1trPznU2ChG7XuQsx7En/MHnq/1PrEFa1PdHRsWHDsni8qEtwswa5zDaDl+r
-	 x+Gc5Ho7BlEXg8CP7orql7mub4BhuDPMY4oXcavIS8Uh+D3J8jUa7qnPc+Ok8080xKF1K
-	 NHk2L0IXjcawAP25WAVyOPdBeNHED+PNIj4jKpRdtyiWr9ogSxIHjQGe85ALPamE/Jw==
+	t=1797869801;
+	b=Bo5q/3DV0wENd6mBnxsIQqO0/UIJ0pSBGTcHMd1MkoDE54z7l5TIdipuwuhOSi9/WM7U
+	 YsU2hLcXshYkoY7VPKW0wAQqQSB5mvOL3bQOOXMLFGTSHYa6YAXjliQ+f5RYwdBdtEWXr
+	 8ZuEyd/QVtLX6dMZMQAg8OjRyd9KLJa0preasdSnRUP91ChMPYWwKlXf26NFEe+KGaO00
+	 vtI21R0XP8YxY18VAkAVuF1CTWFr0rYkDmPIZF5Tg2beEkbpaqszd1tZpcvS6N7GSGuZA
+	 KUrYzVWMo01d0WYTABAn6Uy2keIlB/6Sb2jQV8t72y3aWc3QlVdtm1N8yXel7+uCGew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868201;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=TPgiw0fgH4C/vIdS4dnSUg+r4fdCg/adiTS2o6MrRcI=;
-	b=nw5arfho9/HnDL1zAsF7b61r1j9B+X5ULdBH4kaj+ERiDdqU+Lvgp52CIKmdH3p81AbS
-	 ZAs1FES4hFkhvFPob8Cnsvcl3AcH+iq9EF6ZAZLak2nxBIu3uuPsD5aKJXxWGS+CIXoeC
-	 4RdrAM5zUzozl68ROAlPWlaPVyjFRU/NtakeSL7+hXuC+a965M/ttde3X+h0ZgiKepz8q
-	 aOLVicE8uub+w81g165tkxJNhtTUKos+pZQLO2LSQKVJmhhk1X4IeFH2HRv1jdmfixdsq
-	 av42+vZq1j8LJPPVZ7DEgl/WkV3aA3+6m6flKVwLeCaJaslLXXh9Jg6hn9lvJsHTpcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869801;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=AGMf4M8TBZuWoakMEszJ5lbrC4PzvTAzI0ylKK3mTzM=;
+	b=oEWtJ7POR6HfOYe0XKdzaphPlP6/wh00ZGGd/g6D71WAuryX9r9KP/rQQDpnluvItRsx
+	 QfZLOqyfTnVqr0+Qpbb8nHGDaDXAlV1ePCI0EYeD5oBqKdJxE/x1pGjiDsOMEZBdgb5qL
+	 Z3q8Sv6+nc/59lNmKbt6i/5X11134hp6HP4r3j2Irjy6sk2TdJrqu+78crYYg+kUuB4Q/
+	 4agGv0b31q6dJhmYajNVL6SibkVqDcFOefDIGW7UEZnxPoN5K40fcbmJVNu8gSBpjeQlF
+	 SZwVLMARl0OEnvLyyaMYqtU9aGkvX60zQubXRFBvkCx6vQASifUtwcjgF42H8plk8eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SLoJZkrL;
-	arc=none smtp.remote-ip=113.46.200.220
-Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLiq4Ti+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFF0606A339;
-	Mon, 21 Dec 2026 15:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BFF0606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B4C606A31A;
+	Mon, 21 Dec 2026 16:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SLoJZkrL
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=TPgiw0fgH4C/vIdS4dnSUg+r4fdCg/adiTS2o6MrRcI=;
-	b=SLoJZkrL/ZtyR5iR7rrX4jnnTrhLWrwbMUvrKaADoROMtLPypXw4I4FzHifdz7D1gxzBibIX3
-	in9cEF8iMIhS+BC57OGuZ8GDY5y4EinOQ/RhGtQENl0v+zKJW3Z+PdADfpnsfGp7BCg2KFNGepK
-	2/jquYbH8WwA572dgKO9rWc=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jtN2c3SYzz12LFM;
-	Mon, 21 Dec 2026 23:48:24 +0800 (CST)
-Received: from dggpemr500004.china.huawei.com (unknown [7.185.36.175])
-	by mail.maildlp.com (Postfix) with ESMTPS id F242A40538;
-	Mon, 21 Dec 2026 23:49:58 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr500004.china.huawei.com (7.185.36.175) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 21 Dec 2026 23:49:58 +0800
-Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 21 Dec 2026 23:49:56 +0800
-From: Fan Gong <gongfan1@huawei.com>
-To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
-	<tengpeisen@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, Ioana Ciornei
-	<ioana.ciornei@nxp.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Mohsin Bashir <mohsin.bashr@gmail.com>, Dimitri Daskalakis
-	<dimitri.daskalakis1@gmail.com>, Harshitha Ramamurthy
-	<hramamurthy@google.com>, Larysa Zaremba <larysa.zaremba@intel.com>, "Vadim
- Fedorenko" <vadim.fedorenko@linux.dev>
-CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
-	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
-Subject: [PATCH net-next v01 3/3] hinic3: Fix txrxqs allocation failure message
-Date: Mon, 21 Dec 2026 23:49:41 +0800
-Message-ID: <9a9031bc4476e6d714afa3e64d080c16856e0bd2.1797868220.git.gongfan1@huawei.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <cover.1797868220.git.gongfan1@huawei.com>
-References: <cover.1797868220.git.gongfan1@huawei.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLiq4Ti+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E6E61F000DA;
+	Mon, 21 Dec 2026 16:16:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797869801;
+	bh=AGMf4M8TBZuWoakMEszJ5lbrC4PzvTAzI0ylKK3mTzM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nLiq4Ti+rXFrb1svA1Q1WQn2m9JUa52ueKGUioLgrpLtUgJfyD8OPCKYiP2SBEnN7
+	 1wWTLsQI5ZtRdoE/ftnRNj+OTpiq8V1mq4s7L3Ca5F2BR1oz5orV9z6XVnG4RlYnSN
+	 Uuv7sbI9dFSnU+fRfLXJxZhiskXqm/36SehE5M858ZkVN5ABrSWs0jEIQWrOkEPFLh
+	 SJ+5hAv7n6td8xI0p9yL8/NsY94eapDPdLsoIXO0VqUPO8W3+zu0qYP4C5dhFzhd5k
+	 veikB0Aq4kAYB4LmCYw7kTgN46JtgtNxE3tN1AJfxh841ZlFVOCqZnxPg6rt6kyVYX
+	 dLtukvWlHpOeQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	workflows@vger.kernel.org,
+	ksummit@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Mark Brown <broonie@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Dan Carpenter <error27@gmail.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Julia Lawall <julia.lawall@inria.fr>,
+	SJ Park <sj@kernel.org>,
+	Bradley Morgan <brads@mainlining.org>
+Subject: Re: [GIT PULL] Agent skills for v7.5
+Date: Mon, 21 Dec 2026 11:16:36 -0500
+Message-ID: <20261221161636.412642-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261220144952.7355ed03@kernel.org>
+References: <20261211042531.621264-1-sashal@kernel.org> <20261220144952.7355ed03@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,39 +88,35 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemq100015.china.huawei.com (7.152.185.230)
 
-hinic3_alloc_txrxqs() allocates the Tx/Rx queue structures, not the
-queue pair contexts.  The error message was copied from
-hinic3_alloc_qps() and reports the wrong resource when the allocation
-fails, so correct it to mention txrxqs.
+On Sun, Dec 20, 2026 at 02:49:52PM -0800, Jakub Kicinski wrote:
+>Is there any guidance on what should end up in the "skill" files
+>and what is the sensitivity to different models here?
 
-Co-developed-by: Wu Di <wudi234@huawei.com>
-Signed-off-by: Wu Di <wudi234@huawei.com>
-Co-developed-by: Teng Peisen <tengpeisen@huawei.com>
-Signed-off-by: Teng Peisen <tengpeisen@huawei.com>
-Co-developed-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Fan Gong <gongfan1@huawei.com>
----
- drivers/net/ethernet/huawei/hinic3/hinic3_main.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Let's try and follow the spec at https://agentskills.io/specification. I've
+been trying to make these pointers to our existing docs, and I'd prefer to
+stay away from per-model things.
 
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_main.c b/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-index a288957a9412..74de62d78e86 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-@@ -275,7 +275,7 @@ static int hinic3_sw_init(struct net_device *netdev)
- 
- 	err = hinic3_alloc_txrxqs(netdev);
- 	if (err) {
--		dev_err(hwdev->dev, "Failed to alloc qps\n");
-+		dev_err(hwdev->dev, "Failed to alloc txrxqs\n");
- 		goto err_del_mac;
- 	}
- 
--- 
-2.43.0
+>The first two things you're adding (fixes and stable) most models
+>get right (or should I say on a quick read on what you're adding
+>I don't think it will make much difference in cases they get wrong).
 
+I've actually been surprised at how terrible Fable 5.2 is at stable tagging
+just this week.
+
+>For code review (sashiko, review prompts) we seem to periodically
+>revisit the topic of models getting better and the written down
+>instructions becoming noise / waste of input tokens.
+
+Yup, I think this will keep evolving quickly.
+
+>Is it reasonable to have some benchmarks to check which content
+>matters and whether it still matters as training ingests
+>all our rants?
+
+I was thinking about setting up some sort of a benchmark for kernel work,
+similar to SWE-bench. I'm curious what other folks are thinking about it.
+
+--
+Thanks,
+Sasha
