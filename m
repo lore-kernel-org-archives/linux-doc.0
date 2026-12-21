@@ -1,64 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882679;
-	b=oaArBaGyFXlToJXJZ/8lJ/+H9Sb/JCvNioY6/eBK+R1kOKyYlD8ycKTzP6tz6PG2X0ir
-	 nfQmz7QdjSR2t9i/wD6JYqXnUJZB71i7hDoKOAS/bXGE4qYICJkFXgGJNuAmhtIR1/pHM
-	 5cX8fBVO4xmviAsTsU7ASxBJjWBbW0NQaMTUNMHr8p1wh29ZnjD4hg6cmyS5dn61sR/iA
-	 j6nay7X0ziJewZ4LfsOzyTJ9jXKG8sLBZ69+z5IVKnKyDM6AJHc1Ke+gEegzakleLkEd8
-	 d+M3pwzvAku3X32jEp6TpIQmjWgNAFiQFXHbcYx1gbiDkGUhSvf1CT6x0Vhu37/beyA==
+	t=1797883120;
+	b=l8sYQwgZEuyHMq9B+BNWlSCnHtlSqwuOS9wr4X/XzCXJMkBEUuVckLTVpHRxppt7o/Rx
+	 w4ssTBcE7b6TrmRI9N0oe8TJOtrO2zpI2UJjAhcOZw5WsdolKhhi/B0bjxS4FR4jhl2NB
+	 pCkGPQpA2OBN83uzeQxDboI6AnR581jq94JlnpD9xfinjsSlzRQYL/mT9E2fo3hrHCyIB
+	 23uiwqbaUvVcLbB8giwUy83ClPiLvGjJwAGIkoQ2mz6Ew+fPI4dygi/dPVX4BH+OqnMOU
+	 iaxG905uZBGoIVuZY2g2yvYM4aTiAMJdmKb2VqxzJSa6CtpsQidaLFdCyJS01PrGj9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882679;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SW+vn5ootvYNzwZm/Nq9BMXJkajVEQwuwQrE/fbIVm4=;
-	b=h098iJxqthGtY6C+hiWcrpLV3abfmznbJ1vWZhVMhxyOz05XkiowxuH5ywVJVAIGigCf
-	 nuCL7BqYSlCuu8SO4ws7womGMl9NuOzhOgYfvJxj/iuQ28ZE7u21LdiMfZxEby/H2Sy4i
-	 GviQdwWuWNtr9rrulZ2ykceX85FvgB5a23Ih8jVdkw6rTOk9VUZhAySRozH7zmA0jKUPN
-	 mPKrlZ4fehKNkeSyy996oDdGGK0MwZUTw78zy+PKyvvsZEzHkvsFjpOocQ90LbIJW7Jx+
-	 ym3uxEsYD6pyv9hsFWA5F2Ap3y2NpVmzvXiRQ9KnQpL6k7kl4Ys8ia507TapCKWVsUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883120;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=T4nEK/x1/jxSFObF6QvMENWhYvTrnDbZR58cTJdmFnw=;
+	b=qNPy1EJYp8AWr0WdJLpdY24iY8EVrmeoDdNIZhLqE/TL8sADweLyPdBZimrLJ5fKXIAR
+	 j2lk60Db/gs9QbS4sanBs1VnLMMAfyfL98vST/eEMz8D7vs9ZGzqj/R6AC4Dn29MK4ry9
+	 EqMZwVjKO6MmYxA+goucsr4W9hKaXw0kL9Aebg1vpN0dAezJORUTJiwue2Pfss2gPiPaH
+	 AHQPLJWCm3rTesgzr25QuXkKVLmyrgFzIfKeWuBxXbd1lHj3HZtxO6nRidJhqEmguZLP3
+	 atgk+Er0E363U6fL7cvIlqxG2neIBiiJVrfPyZjMC5Af/Mlf9PubQUu1P1TdptYrdpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1SsORIi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ltzHxrLI;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF4D606A31A;
-	Mon, 21 Dec 2026 19:51:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FAE606A334
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 19:58:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76FAE606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1SsORIi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 843FE1F000D9;
-	Mon, 21 Dec 2026 19:51:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797882678;
-	bh=SW+vn5ootvYNzwZm/Nq9BMXJkajVEQwuwQrE/fbIVm4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U1SsORIicUJLUUoJv8u3rjDpDqW4NtiNwzyYOe3Rltk4xXwvZFHsvL7RvOkkUJL7q
-	 nGkbUxOssRGQ0ATHZZuU3t8VvDHm6HfAd5heraSqCekW9fd0sOeQBGL+jLiYe/Qfp9
-	 l1HTb0M/gCuOBxgVnFqHm7RwH1XNugLg5BM4Vr/43caMZGMEV5sYKCRyi1WiVhzxge
-	 /drvM/K1q/XkAOxOgCXJjcUT03pQk/zP13d0zsQ7IYNVMlE9ihuWJi4UcaJwXoi5Vl
-	 Umg0QaEjnLcgGt8+1QtnoM4NWbRRwEWyrIX+8yilDL43K/e3BilTVDGsMLwIaWsWGJ
-	 Gd6MRyVQVWqgA==
-Date: Mon, 21 Dec 2026 19:51:13 +0000
-From: Conor Dooley <conor@kernel.org>
-To: rodrigo.alencar@analog.com
-Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH v2 01/11] dt-bindings: iio: frequency: add adi,admv1355
-Message-ID: <20261221-camper-starter-ea99c2928c2c@spud>
-References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
- <20261221-admv1355-driver-v2-1-c8e081967204@analog.com>
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ltzHxrLI
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-924892c0677so41376d6.2
+        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 11:58:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1797883118; x=1798487918; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=T4nEK/x1/jxSFObF6QvMENWhYvTrnDbZR58cTJdmFnw=;
+        b=ltzHxrLIHPY3O0/6NjZVYob6swThUguzOpRJyMixKv0DYEuvShOdnmfcALIBFuVlSC
+         ZB2jUZhO6zzGklmD23qNYq/LJwnnuj6+MQ9HvbAAhExUsGn1gYvDSGGT9ie9miFyzyU9
+         beGOBBk3kGdWsFjn8JHW4yfLnIRiHp2vRYcv7uaUJmGRDwOamNhSqWMvst/1cvEOA5lV
+         1gars4U8NZ2vrGB+q1VbuweOMCAgEpWk3/K54eTnv+Q4Y8ed1ZmOiqRggzJjziAfP3pb
+         yZ36eU1cgSAyEtNQXwmxHidC8R0PF0yIx0bR0a9HARZee4rCxU3siO08fBKuNo3eNgnI
+         x9wA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797883118; x=1798487918;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T4nEK/x1/jxSFObF6QvMENWhYvTrnDbZR58cTJdmFnw=;
+        b=IIQYb/yOHxpyPgb6Dvd1itFSDsvH4h/ukSF416I7yLBg/vQDHTFSvbF8eEFQ1nALb6
+         njsWSyUIAon6iqlOC73ETnId7UV3bSUqBTzP7A4HaBo3FEwjOkYkeVP2LOPt8dkd07nv
+         47OGX4Lg5jTBK5TSrU0YP+fO+Ro15mmUbyCAoFdE88P3Iuw59GPEjpdy8Ul2yCVwgd82
+         ZnyGLN7zsjKcMCPnRNVYvgociBUxxgkBEHwoy0id8aDn9yRNX8+V1/8k9D2f5Z9uZN/k
+         0snSfoiyMmJ6vtGsSrW6OFQUroeXygOpY+YCpR55xlzd3oyw6pgkAMaeDviL/7QIKg3H
+         JDoA==
+X-Forwarded-Encrypted: i=1; AL+hErGIZDSgfXVcZnpV87Ajg3p4ooERDwFd3c1Wbn0xNbEodPUl7RkqjeucAPy2eB/r2viOiTus2TdWKR8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENxQf/HsDQz1B1sG+lpF6rd5hD3fgBgtoR54Phm8gtMGKEdNvD
+	/vB02G+TvUKka1ADKHiu9BQ/jm3hV4pOdjJD6nhzBObqnZQpeV6smeweu/6HbBYyzag=
+X-Gm-Gg: AZFdTZcY1TCNhHrl/eF9aE+EcEw9due1E0QhDHUSMl37elGJjBggGo6R5Mrbc9O/KD0
+	KCB9XMtBlSezEQROPsNQWuxCC5bG7kGKLZH8c0+C/6JkcuHDlAgPm1pIpxc2NUsTu5EGCFLLxea
+	yQeH0+LKLRBAcYvU2MpV9CprtvBExxPnBvu9EteZJAfvs26JsTWd5zbE9TyJiNNstzex0xspixJ
+	i6+d2WxBBtM5CvQ4IfEKb1nT808GQ3pEkkN0RTh0nOTdfQXVX6n1lBvo/kxiVthNehlEN+Qkro2
+	SffWO/BHE3l1BalufE1bN9XiN9oETUMPztUWqJNM45ooYmIAReCPGafKSreFzmX0zE787LS59At
+	3BITRYLmHTFNM6XgodAg4EgTVXen16JAoydw3+cGIA0MfUZuvJg4ZgLPMixe2wErGftuXFtLNxb
+	hZUBVZ+flN+90r1Zfm5Bt4Sp+kcoqJFvb8C6T8bFuHQkb/lP9pj1VPHZVAwSocWvfvFrt+/tVyz
+	VIWqRNtzJmRilxEg43l/D1LaVhzq9etsFdnn9FF6TEP0BXNPEup1PMMNJHEjuBvW5CTXW6IWdj7
+	pS5AOJl2v56h8/WluoJYPyS6hU4oZG5hJGy+DW8P+QCZA5oSiKX2vGifcbcrpGazwhLja1CnHuB
+	7mQcQ9pThC878ZR4nzpS36LjXoykD78LG5MsqeNILczGMPNfoZhu8
+X-Received: by 2002:a05:6214:2507:b0:924:97ff:b26c with SMTP id 6a1803df08f44-92497ffb2e0mr46599386d6.50.1797883118414;
+        Mon, 21 Dec 2026 11:58:38 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92495da04ecsm19621256d6.26.2026.12.21.11.58.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 11:58:37 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xfjWn-00000001Ogz-1Pgd;
+	Mon, 21 Dec 2026 15:58:37 -0400
+Date: Mon, 21 Dec 2026 15:58:37 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com, linux-integrity@vger.kernel.org,
+	GONG Ruiqi <gongruiqi1@huawei.com>
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <20261221195837.GG134039@ziepe.ca>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <4a90aeaab09ff623384a55d81d9f156d9f9b25e2.camel@huaweicloud.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,137 +117,58 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="sRwNStaXuv0dlI3/"
-Content-Disposition: inline
-In-Reply-To: <20261221-admv1355-driver-v2-1-c8e081967204@analog.com>
-
---sRwNStaXuv0dlI3/
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <4a90aeaab09ff623384a55d81d9f156d9f9b25e2.camel@huaweicloud.com>
 
-On Mon, Dec 21, 2026 at 10:15:56AM +0000, Rodrigo Alencar via B4 Relay wrot=
-e:
-> From: Rodrigo Alencar <rodrigo.alencar@analog.com>
->=20
-> Add the devicetree binding for the Analog Devices ADMV1355, a 17.7 GHz
-> to 55 GHz wideband microwave upconverter. It integrates an LO chain with
-> a x2 multiplier (8.85 GHz to 27.5 GHz LO input), an I/Q mixer fed by
-> baseband, complex IF or IF hybrid inputs, and two switchable RF output
-> chains. It is configured over a 3-wire or 4-wire SPI.
->=20
-> The LO input can be described as a clock. The clock is optional, as the
-> LO source is not always a clock provider: it can be a synthesizer
-> modeled by another subsystem, an external instrument, or external
-> hardware that hops the LO frequency and selects the matching filter
-> settings through the ADD_F balls. The device needs six supplies, and has
-> optional reset and chip enable GPIOs. Up to four devices can share a
-> chip select, selected by the CHIP_ADD0 and CHIP_ADD1 balls, which is
-> described by the standard spi-device-addr property.
->=20
-> The mixer input in use depends on how the board is wired, so it is
-> selected by the required adi,input-mode property. The baseband
-> common-mode voltage property only applies to the baseband input.
->=20
-> Co-developed-by: George Mois <george.mois@analog.com>
-> Signed-off-by: George Mois <george.mois@analog.com>
-> Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
-> ---
->  .../bindings/iio/frequency/adi,admv1355.yaml       | 162 +++++++++++++++=
-++++++
->  MAINTAINERS                                        |   6 +
->  2 files changed, 168 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/iio/frequency/adi,admv1355=
-=2Eyaml b/Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
-> new file mode 100644
-> index 000000000000..f30f1ee6974a
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
-> @@ -0,0 +1,162 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +# Copyright 2026 Analog Devices Inc.
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/iio/frequency/adi,admv1355.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Analog Devices ADMV1355 Microwave Upconverter
-> +
-> +maintainers:
-> +  - George Mois <george.mois@analog.com>
-> +  - Rodrigo Alencar <rodrigo.alencar@analog.com>
-> +
-> +description: |
-> +  The ADMV1355 is a highly integrated microwave upconverter optimized for
-> +  wideband radio designs operating in the 17.7 GHz to 55 GHz RF range.
-> +
-> +  The integrated local oscillator (LO) signal chain accepts LO input
-> +  signals in the 8.85 GHz to 27.5 GHz range with an internal 2x frequency
-> +  multiplier, programmable harmonic-reject filter, and I/Q phase-adjust
-> +  circuitry.
-> +
-> +  Three frequency translation mixer modes are supported: baseband I/Q
-> +  differential input (DC to 12 GHz), complex IF input (1 GHz to 12 GHz),
-> +  and IF hybrid input (8 GHz to 12 GHz).
-> +
-> +  Datasheet:
-> +    https://www.analog.com/en/products/admv1355.html
-> +
-> +properties:
-> +  compatible:
-> +    const: adi,admv1355
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  spi-max-frequency:
-> +    maximum: 50000000
-> +
-> +  spi-3wire: true
-> +
-> +  spi-device-addr:
-> +    maxItems: 1
-> +    items:
-> +      enum: [0, 1, 2, 3]
-> +    default: 0
-> +    description:
-> +      Chip address selected by the CHIP_ADD0 and CHIP_ADD1 balls, allowi=
-ng up
-> +      to four devices to share a single SPI chip select. A ball left flo=
-ating
-> +      reads as 1 due to its internal pull-up.
-> +
-> +  clocks:
-> +    description:
-> +      LO input clock. When absent, the LO input is driven by a source th=
-at is
-> +      not described as a clock, such as a synthesizer controlled by anot=
-her
-> +      driver, or a test instrument.
+On Fri, Dec 18, 2026 at 03:05:09PM +0100, Roberto Sassu wrote:
 
-Why would the source being controlled by another driver affect the
-hardware description? Sounds like you're tying the linux driver model
-into your hardware description.
+> First, a RoT needs to be registered very early, before IMA starts or
+> in general before the first measurement arrives. Requiring the core
+> to be built-in is not enough: the providers must be guaranteed to be
+> registered before IMA initializes too (tdx-guest can still be a
+> module). Currently, if the selected RoT is not registered yet, IMA
+> initialization fails.
 
-Sounds like there needs to be, if there isn't one already, a way to link
-a device to the dds etc that is providing the clock signal.
+Sure, I think if anyone wants to use this configuration they are going
+to need to built-in alot of the attestation drivers. DRTM needs them
+too, and it will need them even earlier than IMA.
 
-> In frequency hopping systems, external
-> +      hardware, such as an FPGA, switches the LO frequency and selects t=
-he
-> +      matching filter settings through the ADD_F balls.
+I don't know if there is a need to further try to split them into
+smaller non-modular portions, but that is an optimization we can
+examine with data when we get an idea how much size we are talking
+about here.
 
---sRwNStaXuv0dlI3/
-Content-Type: application/pgp-signature; name=signature.asc
+Maybe there is some merit in trying to split the uapi into its own
+modules so less has to be built in but I don't know how complicated
+that would make things. We did some of that in rdma, but I don't think
+it was that useful in the end as we never split the drivers..
 
------BEGIN PGP SIGNATURE-----
+> Unmapped TPM algorithms (those without an enum hash_algo) must be
+> handled as well: currently, the core accepts only enum hash_algo
+> values, so such banks cannot be described.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymDMQAKCRB4tDGHoIJi
-0r1uAQCL40JaJiTVpAXbRHq0S0lyvcLjg13x3h8CbLSkLEYtPQEAhgPfgTwUH8xb
-qJt95eMPHiDUgxEuXPp2fTgsDUTP8wc=
-=7tf1
------END PGP SIGNATURE-----
+How do you propose to handle them?
 
---sRwNStaXuv0dlI3/--
+> The next step is the unified log. I understand the need to coordinate
+> PCR extends on shared PCRs, so that the log can be verified. But
+> coordination requires everyone to use the same interface, agree on the
+> log format, etc. That removes a lot of the current flexibility, and
+> every attestation solution probably already has its own mechanism to
+> achieve the same goal.
+
+I think we can push a shared log even further out, if at all. I think
+it will be hard to fit everything into 4 MRs like TDX has, but perhaps
+things will work out.
+
+> I think only maintaining the ordered list of RoT/PCR #/digests extended
+> should be in the kernel (along with an option to stage it to user
+> space, like IMA does now), and the rest should be moved to user space.
+
+This seems like it would work to me if need it.
+
+But this series has dropped all the IMA bits and we are working on the
+ROT framework, particularly the uapi side with an eye to having things
+in a shape that can get to the above.
+
+Jason
