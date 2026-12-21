@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874059;
-	b=fAvfIGQq3QkH4As8zkMe/dXWeyxUBz1nCy9Eo7/PyGpXE1WSv2uQ+9FqeyHgPS2l0bbu
-	 sOMPdgCMYha2D31Tur5rFwfEXkQdqdlEArA56+UlQozRgW0rG5NDv4zrPMKTNFuTaOUoG
-	 s0abekz7/6Nlxq6hPemlU70FckfEDhhrF5UsyleKQXodHJa9nrP0r1UxtR1RMFSRt0j3y
-	 619Uxg4IlBOJagTsPbvNJ6sVoEctRS7kmP6nVa484C1ejrnRaDYtjg/Bxmer0xVDKgkXi
-	 fUGGSig6x87vDIMpPXu7iQjRT1XkDB2YRZkW10XUTooagfxp39m1+rzmvpy+qMoTsQg==
+	t=1797874113;
+	b=U4aEC91PEEUAoMj+MdQJ2HY6l+LQx8MFIFe7Jj4xhz7gxbsgO/UDLcJ4XP30bogXWDy7
+	 YXGzwGtNGYHnBF/b5Yua+63qJLsux3UyQY2b5K4U88lrIXdoUnBTvG78eTRamvjWYr4kf
+	 /VTPNwVTeWH2eTLED1xkiq8U2DlLJecgKSYJXSAKWOzYwdjcZcvCTwoTw8V+f3x0uTo0E
+	 LBdugrXtNKT5i43kUBOLTJT9g7QGia2hz1zjZP3QVq+w31G4+78VUQYZ0qX//qzLFiAH3
+	 qBdfIyBCOtE+2kpzixAl5WaRlTOs4hC2knGlv1Sh7k//5Oeec1zNNlu7r+wAvO709sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874113;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SOJkJkM0w0H3T7AjfnzH5jn5rTHHGM10BPkOqggLGNc=;
-	b=PDLJn+dx+Lx/ewhzIt0jvnd29vRfoyktxFqr0Z3jiNvlAlH3hURpfES70xBYqBcqHRkk
-	 dhj7y3M3P2QPfULEe+yzGyIdjib3cVsqEFMtjFZLJ1WwmW+zdSo5mMACOzobBUNiZz274
-	 HQ9cqp2bhIfUoHiP9rj8Z7DgOUo9ynf1j/mrNpASNw7x6xCk5WmcSyU4mFCo0KtV9TCNS
-	 Io6OWU6IJNMY/VWHcYqbDtR6NFjsbiV81CTQtcnk8w5bnP6B+pSGFSgB1AYbkhsmxNc5P
-	 nsO2IMwS9706me/i+p+jPHwMUNs429MH70TPvcPfUNSJjE5XUqY8p6de6ildCD/0LVw==
+	bh=9jHRzuM7mwuoX7nsUPgwWmRWsHUmL1k9yIfN5kdaZyE=;
+	b=4oCPHZWUwzaymRJx+m+KXOCkXkrkHH5hf64aTFYWht6mLjvpHQhM/yjNEneB6of0Qzir
+	 t/+8dDDFWVzm5Micxm62WmdfBpv336jevPIN0VD9fYV9CFybpJR5HcM14mJh7sCFQtGcr
+	 oz0F//iwZASs8c06jCyEZe96jQH7RYDqzo3le4fXZg3VtlDyoONEHRyONP5A50JGmMths
+	 BEwzKLeUv/hs1pFNzzGwwQeIRxmSLOfZQQ8RzYdKplx7G/CNbifGHwZ5lyULa0hbl6AaR
+	 +DfEsKwnQUJ7FwDQFiGSFcEyI9hhDAHgoTfeo2N9xl1WCEP/SPONWIrCZAMdAnVQI2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxJ2rYqt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gikw5HpB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435B4608FD1B;
-	Mon, 21 Dec 2026 17:27:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1F9606CC66;
+	Mon, 21 Dec 2026 17:28:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxJ2rYqt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15E001F000D9;
-	Mon, 21 Dec 2026 17:27:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gikw5HpB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1CEF1F000DB;
+	Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874059;
-	bh=SOJkJkM0w0H3T7AjfnzH5jn5rTHHGM10BPkOqggLGNc=;
+	s=k20260515; t=1797874113;
+	bh=9jHRzuM7mwuoX7nsUPgwWmRWsHUmL1k9yIfN5kdaZyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VxJ2rYqtP9HeeWfluanRzDNTt5sr4+4gkcb2r7XmnievxY9QByfU4zr418L/G60N0
-	 nyp9UdM7vvj8Gwt9rpV/cky2WBIMnw4bEcF2M1JH394H8OcuVIFACwHp8JFlBErT0p
-	 xl573O+xWxRvxbjP7mNsg8pjA9FXe3uOOJq/PJgKFrajmVRiynxnIjFlF2f1WzVc97
-	 EdNDosOzIdptDCjx6b7epe3bQxlz0veEgmeTQIHz7k9buMJwKg0idRBHa0U91iNdc3
-	 lstfSNUXr9xvqWRtB3YiK59af8Fip0YprVhE40ROM3l+gEamWIGw8fXBVOpIpb/Q+f
-	 Go31PRD+aPGIQ==
+	b=gikw5HpBCf4ui9oOjq6hEpqTzS0jKfmiiFvy4v57ANnTpisvFFjVNDVJqpd+1zKN/
+	 2gLqK4WEYkYHbiRiu3V0Hj7JvxnsS4qGklb4nVBTrcs2AV2070I5viGDd3VGgQDEPJ
+	 d23ox2o5tUvlqQrECWvuXBVr4RIZPQQALnyWUyv+qUn1qktKsULKmYG88kDhN3lmCt
+	 ZhF2I621eOle45KzbNswSVYSfyvmnRdlTTR3f7I6QqDA1yuBKOnMxVTExf+NEUwTiE
+	 hBjkPdBjuGc79SQ6zYit6/zGaODEZiCtLtDx/r2Wua/+fYbbqdgOxccYCVu1wakrKQ
+	 8ui9zGB0zLjPQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Michael Schmitz <schmitzmic@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Willem de Bruijn <willemb@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	corbet@lwn.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	bpf@vger.kernel.org,
 	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: kernel-parameters: Drop the atarimouse= entry
-Date: Mon, 21 Dec 2026 11:56:12 -0500
-Message-ID: <20261221171316.1184659-457-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] docs: netdev: fix iproute2 process documentation
+Date: Mon, 21 Dec 2026 11:56:42 -0500
+Message-ID: <20261221171316.1184659-487-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,302 +78,401 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Willem de Bruijn <willemb@google.com>
 
-[ Upstream commit 11d447e9f26cd84f9a2478f4eb5bdfedb6b9722d ]
+[ Upstream commit c597eb68599eb8089df9fc473e7d2c142e56756f ]
 
-Nothing in the tree parses atarimouse=. drivers/input/mouse/atarimouse.c
-only takes a module parameter, and git log -S finds no __setup() for the
-boot parameter anywhere in the git history, so the entry has been stale
-since before it.
+The instructions on sending patches to iproute2 span both netdev and
+bpf docs, contain outdated references and miss some instructions.
+Address this:
 
-Drop the entry.
+- Move all info to maintainer-netdev
+- Add a link in bpf_devel_QA to this location
+- Update URLs to git repositories
+- Update URLs to patchwork instance and delegates
+- Update subject prefix rules
+- Add suggestion to Cc: maintainers
+- Add pointer to iproute2 MAINTAINERS
+- Add pointer to iproute2 README.devel
 
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Michael Schmitz <schmitzmic@gmail.com>
-Acked-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260910013245.8619-2-kmehltretter@gmail.com>
+Acked-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261105184510.3230744-1-willemdebruijn.kernel@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `11d447e9f26c` to the checked-out v7.3.6 tree.** Its
-administrator guide lists `atarimouse=`, but the kernel has no handler
-for that spelling. The Atari mouse driver exposes `mouse_threshold`
-instead. Removing the obsolete entry corrects advice a reader could act
-on, and the two-line deletion applies with standard Git context. [Local
-guide](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
-parameters.txt:590) · [Driver parameter](/home/sasha/linux-
-cve/drivers/input/mouse/atarimouse.c:54)
+I recommend backporting `c597eb68599e` to the checked-out **Linux
+v7.3.6** tree. Its BPF FAQ tells contributors to use `[PATCH iproute2
+net-next]`, while its netdev guide shows `[PATCH iproute2-next]`. The
+latter is the prefix iproute2 itself requests. Stephen Hemminger
+confirmed during review that patches often target the wrong tree and
+require manual correction. The patch resolves that contradiction,
+applies cleanly, and passes a focused documentation build. [Local BPF
+FAQ](/home/sasha/linux-cve/Documentation/bpf/bpf_devel_QA.rst:319) ·
+[Local netdev guide](/home/sasha/linux-
+cve/Documentation/process/maintainer-netdev.rst:329) · [iproute2
+submission instructions](https://raw.githubusercontent.com/iproute2/ipro
+ute2/main/README.devel) · [Hemminger’s
+review](https://lore.kernel.org/netdev/20261105143049.51af15a1@stephen-
+xps.local/)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 1.1 | Record: Subsystem `docs: kernel-parameters`. Action `Drop`. The
-subject proposes removing the `atarimouse=` entry. |
-| 1.2 | Record: `Assisted-by: LLM`; `Signed-off-by: Karl Mehltretter
-<kmehltretter@gmail.com>`; `Reviewed-by: Michael Schmitz
-<schmitzmic@gmail.com>`; `Acked-by: Arnd Bergmann <arnd@arndb.de>`;
-`Reviewed-by: Randy Dunlap <rdunlap@infradead.org>`; `Signed-off-by:
-Jonathan Corbet <corbet@lwn.net>`; `Message-ID:
-<20260910013245.8619-2-kmehltretter@gmail.com>`. No `Fixes`, `Reported-
-by`, `Tested-by`, `Link`, or stable `Cc` trailer. |
-| 1.3 | Record: The author says the guide retained a boot option after
-its parser disappeared. The practical symptom is that supplying the
-documented option cannot configure the mouse. The message gives no
-affected release, crash trace, or user incident. |
-| 1.4 | Record: This is a documentation correctness fix. The subject
-describes a deletion, and the body identifies the false claim that
-deletion corrects. |
-
-### Phase 2 — Diff
-
-| Step | Finding |
-|---|---|
-| 2.1 | Record: One file, `Documentation/admin-guide/kernel-
-parameters.txt`, +0/−2. One hunk, no functions. |
-| 2.2 | Record: Before the change, the guide lists `atarimouse=` between
-`ataflop=` and `atkbd.extra=`. The patch deletes the Atari mouse entry
-and its following blank line. |
-| 2.3 | Record: The defect is a documented parameter name with no
-registration. The patch corrects the list readers consult. |
-| 2.4 | Record: The candidate’s complete file postimage equals its
-parent with exactly those two lines removed. The same deletion preserves
-both neighboring entries locally. Runtime regression risk is negligible
-because the patch changes only guide text. |
-
-### Phase 3 — Git history
-
-| Step | Finding |
-|---|---|
-| 3.1 | Record: Blame traces the entry to the initial Git import,
-`1da177e4c3f41` (`Linux-2.6.12-rc2`). At that revision, the guide is the
-only tracked file containing `atarimouse=`. This is the earliest
-verified occurrence. The exact pre-Git introduction and removal dates
-are unverified. |
-| 3.2 | Record: There is no `Fixes` target. I checked the initial import
-directly and verified that it is an ancestor of local `HEAD`. |
-| 3.3 | Record: Local file history includes comparable corrections, such
-as `a19d4f9b8befd`, which removed documentation for obsolete
-`pata_legacy` parameters. The candidate belongs to a series of
-independent entry removals. |
-| 3.4 | Record: Karl Mehltretter has other documentation corrections in
-local history, including `00ceb9d0a16a3`, which removed obsolete AMD
-P-state documentation. Local `MAINTAINERS` lists Jonathan Corbet as
-documentation maintainer and Randy Dunlap as a reviewer. |
-| 3.5 | Record: No prerequisite surfaced. The Atari input driver was
-added by `c04cb856e20a8` with a `mouse_threshold` parameter. Blame
-attributes its current `module_param_array` declaration to
-`82547e9074a23`, an ancestor of local `HEAD`. The documentation deletion
-needs no driver change. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Finding |
-|---|---|
-| 4.1 | Record: `b4 dig` matched the patch by patch ID to v3 1/8. The
-retrieved threads establish v1, v2, and v3. The v3 cover letter confirms
-the Atari diff was unchanged from v2. On v1, driver author Michael
-Schmitz recalled that the parser disappeared during conversion to input
-drivers and gave his review. I found no objection or stable nomination
-for this entry in the retrieved threads. [Patch](https://lore.kernel.org
-/r/20260910013245.8619-2-kmehltretter@gmail.com/) · [Schmitz’s review](h
-ttps://lore.kernel.org/r/762382f0-87cd-2148-9846-
-40448c7b1702@gmail.com/) |
-| 4.2 | Record: `b4 dig -w` identified documentation maintainer Jonathan
-Corbet, m68k maintainer Geert Uytterhoeven, input maintainer Dmitry
-Torokhov, and their lists as recipients. Schmitz and Dunlap reviewed the
-change. Bergmann acknowledged the series. [Dunlap’s review](https://lore
-.kernel.org/r/f241beab-4c83-4f18-bb02-9d6e3fd5ecc3@infradead.org/) ·
-[Bergmann’s acknowledgement](https://lore.kernel.org/r/693303da-350b-
-4295-b008-6fee8bb4c591@app.fastmail.com/) |
-| 4.3 | Record: The author found the discrepancy by auditing parameter
-registrations. No separate bug report or affected-user count was
-identified. |
-| 4.4 | Record: V3 contains eight patches, one per obsolete entry. This
-is the first. Its hunk does not depend on any of the other seven.
-[Series cover letter](https://lore.kernel.org/r/20260910013245.8619-1-
-kmehltretter@gmail.com/) |
-| 4.5 | Record: A separate stable-list discussion remains
-**unverified**. Direct archive queries failed and the indexed search
-returned no result. The verdict does not rely on a prior nomination. |
-
-### Phase 5 — Code semantics
-
-| Step | Finding |
-|---|---|
-| 5.1 | Record: No function is added or modified. The guide includes the
-edited text through an RST `include` directive. [Guide
-source](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
-parameters.rst:134) |
-| 5.2 | Record: There are no callers of changed code. For the underlying
-configuration, `atamouse_init()` registers `atamouse_open()` as the
-input device’s open callback. [Driver registration](/home/sasha/linux-
-cve/drivers/input/mouse/atarimouse.c:135) |
-| 5.3 | Record: `atamouse_open()` passes `mouse_threshold[0]` and `[1]`
-to `ikbd_mouse_thresh()`. The module name and parameter registration
-give the built-in command-line spelling `atarimouse.mouse_threshold=`.
-[Open callback](/home/sasha/linux-
-cve/drivers/input/mouse/atarimouse.c:89) · [Module
-name](/home/sasha/linux-cve/drivers/input/mouse/Makefile:10) ·
-[Parameter prefix](/home/sasha/linux-cve/include/linux/moduleparam.h:27)
+| 1.1 Subject | Subsystem `docs: netdev`. Action `fix`. The stated
+intent is to correct the instructions for submitting iproute2 patches. |
+| 1.2 Tags | `Acked-by: Alexei Starovoitov <ast@kernel.org>` · `Signed-
+off-by: Willem de Bruijn <willemb@google.com>` · `Link: https://patch.ms
+gid.link/20261105184510.3230744-1-willemdebruijn.kernel@gmail.com` ·
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are all four
+trailers. |
+| 1.3 Body | The author identifies duplicated, outdated and incomplete
+contributor instructions. The proposed corrections cover repository
+URLs, subject prefixes, Patchwork delegates and review recipients. The
+message gives no affected kernel version, crash or separate bug report.
 |
-| 5.4 | Record: At boot, `start_kernel()` calls `parse_args()`. For an
-unrecognized, undotted `atarimouse=value`, the normal
-`unknown_bootoption()` path places the assignment in init’s environment.
-It does not set the driver threshold. This explains the consequence for
-someone following the guide. [Boot parser](/home/sasha/linux-
-cve/init/main.c:1026) · [Unknown-option handling](/home/sasha/linux-
-cve/init/main.c:513) |
-| 5.5 | Record: The obsolete spelling occurs once in local `HEAD`. The
-neighboring `atkbd.extra=` and `atkbd.reset=` entries have matching
-driver registrations. [Keyboard parameters](/home/sasha/linux-
-cve/drivers/input/keyboard/atkbd.c:38) |
+| 1.4 Hidden fix | This is an explicit documentation correctness fix.
+The substantive error is that following the FAQ produces a different
+submission prefix from the one the project requests. |
 
-### Phase 6 — Local applicability
+## Phase 2 — Diff
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 6.1 | Record: `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The stale entry is present at line 590. |
-| 6.2 | Record: The standard three-context-line patch passes `git apply
---check` with a four-line offset. The supplied 20-context-line form
-fails a strict check because v7.3.6 has an extra `arm64.nowfxt` entry
-nearby. That same hunk passes `git apply --check -C3`. No edit to the
-substance of the patch is needed. |
-| 6.3 | Record: The local guide still contains the entry, the literal
-search found no parser, and path-limited documentation history found no
-equivalent correction. |
+| 2.1 Inventory | `Documentation/bpf/bpf_devel_QA.rst` changes by +6/−24
+lines. `Documentation/process/maintainer-netdev.rst` changes by +35/−0.
+Total +41/−24 across two prose hunks. No functions change. |
+| 2.2 Before and after | **BPF FAQ:** replaces its repository, branch
+and delegate instructions with a pointer to the netdev guide. It keeps
+the netdev submission address and explicitly names the BPF list and
+maintainers for loader review. **Netdev guide:** adds a section giving
+both repositories, both prefixes, the corresponding delegates,
+recipients and links to iproute2’s own guidance. |
+| 2.3 Mechanism | The FAQ describes `master` and `net-next` in the
+subject and names one delegate. The replacement distinguishes `iproute2`
+and `iproute2-next` and identifies who handles each. This changes how a
+contributor addresses, labels and tracks a submission. |
+| 2.4 Quality | The prefixes, repositories and mailing list agree with
+iproute2’s own instructions. The maintainer assignments agree with the
+project’s `MAINTAINERS`, the review discussion and Patchwork’s API. Both
+hunks serve the same correction. Kernel runtime regression risk is
+negligible. [iproute2 development guide](https://raw.githubusercontent.c
+om/iproute2/iproute2/main/README.devel) · [iproute2 maintainers](https:/
+/raw.githubusercontent.com/iproute2/iproute2/main/MAINTAINERS) |
 
-### Phase 7 — Subsystem
+## Phase 3 — Git history
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 7.1 | Record: Administrator-guide documentation for the Atari mouse
-driver. **PERIPHERAL** impact for this entry. `CONFIG_MOUSE_ATARI`
-depends on `ATARI`. [Driver configuration](/home/sasha/linux-
-cve/drivers/input/mouse/Kconfig:303) |
-| 7.2 | Record: The latest 20 local admin-guide commits include
-parameter corrections for AMD P-state, libata, and `pata_legacy`. The
-guide is actively maintained, while blame establishes the age of this
-particular line. |
+| 3.1 Blame and origin | `34f15bf31e73` introduced the old wording in
+the BPF FAQ, first released in v4.16. `542228384888` reformatted it as
+RST. `6f7a1f9c1af3` added the `[PATCH iproute2-next]` example to the
+netdev FAQ by v5.10. This dates the contradiction in the kernel
+documentation. The exact date iproute2 changed its external process is
+unverified. |
+| 3.2 Fixes target | The commit has no `Fixes:` trailer. The attribution
+above comes from blame, original diffs and release ancestry. |
+| 3.3 Related history | Netdev guide reorganizations `f4ef681115f8` and
+`ff249be5cca9` explain the present location. `0ea09cbf8350` and
+`6e457732c8a4` concern the adjacent selftest section. None supplies a
+missing prerequisite. |
+| 3.4 Author | Willem de Bruijn is listed as a packet-sockets maintainer
+and has authored networking documentation changes, including
+`a9725e1d3962` and `254941f32370`. The author search through the
+candidate found no companion change by him in these two files. [Local
+MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:20616) |
+| 3.5 Dependencies | The candidate references no prerequisite commit.
+Both documents and the insertion point exist locally. Applying the
+unmodified diff independently confirmed it stands alone. |
 
-### Phase 8 — Impact and risk
+## Phase 4 — Submission and review
 
-| Step | Finding |
+| Step | Record: |
 |---|---|
-| 8.1 | Record: The affected readers are administrators consulting the
-guide to configure an Atari mouse. |
-| 8.2 | Record: The discrepancy matters when someone supplies the listed
-spelling on the boot command line. Reading the entry requires no driver
-operation. No unprivileged runtime trigger or frequency of occurrence
-was established. |
-| 8.3 | Record: **LOW severity.** The documented assignment cannot
-configure the driver. No crash, corruption, security issue, or hardware
-failure was reported for this discrepancy. |
-| 8.4 | Record: The benefit is modest and concrete: readers lose an
-ineffective configuration instruction. Risk is negligible because only
-the inaccurate entry and a blank line are deleted. |
+| 4.1 Thread and revisions | `b4 dig` matched the committed diff to
+**v2** by patch ID. It found v1 dated November 2 and v2 dated November
+5, 2026. Hemminger corrected the v1 delegate description and identified
+Ahern’s Patchwork username as `dsa`. V2 incorporated that correction and
+retained Starovoitov’s acknowledgment because the BPF portion was
+unchanged. No NAK or stable nomination appeared in the retrieved
+threads. [v1 discussion](https://lore.kernel.org/netdev/20261103033611.9
+49104-1-willemdebruijn.kernel@gmail.com/) · [v2 submission](https://patc
+h.msgid.link/20261105184510.3230744-1-willemdebruijn.kernel@gmail.com) |
+| 4.2 Recipients and review | `b4 dig -w` identified netdev, the BPF
+list, networking maintainers, Stephen Hemminger, David Ahern and Alexei
+Starovoitov. Hemminger gave substantive feedback, Starovoitov
+acknowledged the patch, and networking maintainer Jakub Kicinski signed
+it off. Receipt alone was not counted as review. |
+| 4.3 Bug report | The `Link:` points to the patch submission. The
+direct evidence of impact is Hemminger’s account that patches often
+target the wrong tree and maintainers correct them manually. He gave no
+count and did not attribute a specific misrouted patch to the FAQ.
+[Maintainer’s
+account](https://lore.kernel.org/netdev/20261105143049.51af15a1@stephen-
+xps.local/) |
+| 4.4 Series | Each revision is a single patch. V2 is the latest
+revision found and matches the commit. |
+| 4.5 Stable discussion | The cross-list exact-subject search returned
+the ten messages from the two review threads. Direct stable-archive
+searches returned access or server errors. A separate stable discussion
+remains **unverified** and carries no weight in the decision. |
 
-### Phase 9 — Synthesis
+## Phase 5 — Semantic impact
 
-**9.1 Record:** The local guide and parameter registration establish the
-error. The driver author confirmed the history, two reviewers endorsed
-the patch, and the deletion applies independently. The case for
-backporting is limited by low severity and the absence of a documented
-user incident. Historical user counts, exact pre-Git dates, and separate
-stable-list discussion remain unverified.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Neither hunk modifies a function, declaration or
+executable file. |
+| 5.2 Callers | Kernel callers are inapplicable. The BPF FAQ is included
+in the documentation index, and the networking `MAINTAINERS` entry
+identifies the netdev guide as its process document. |
+| 5.3 Callees | Kernel callees are inapplicable. The relevant references
+are the FAQ-to-guide link and the guide’s six external URLs. All seven
+rendered in the focused build. |
+| 5.4 Reachability | A contributor encounters the error by reading the
+BPF loader submission FAQ. There is no syscall, device operation or
+configuration prerequisite. |
+| 5.5 Similar patterns | A scoped documentation search found the
+conflicting netdev example and several existing FAQ references to the
+same netdev guide. The new pointer follows a convention already used by
+this tree. [Existing FAQ reference](/home/sasha/linux-
+cve/Documentation/bpf/bpf_devel_QA.rst:132) |
 
-**9.2 Record:** Against the six requested criteria and the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6):
+## Phase 6 — Local applicability
 
-| Criterion | Result | Evidence |
+| Step | Record: |
+|---|---|
+| 6.1 Present in this tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The checkout contains the old repository URL, old
+prefixes and single-delegate Patchwork URL in the FAQ, alongside the
+newer prefix in the netdev guide. |
+| 6.2 Application | `git apply --check --verbose --whitespace=error`
+passed. The FAQ hunk matched directly. The netdev hunk matched 36 lines
+earlier with intact context. Actual application to temporary copies of
+both `HEAD` files also passed without edits. |
+| 6.3 Equivalent fix | Direct inspection confirmed the contradictory
+text remains at `HEAD`. Path-limited history found no equivalent
+correction. The existing netdev example supplies the right prefix but
+leaves the FAQ’s explicit instructions in conflict. |
+
+## Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL for runtime impact.** The affected
+material is networking and BPF contributor documentation. The networking
+stack and iproute2 executable are outside the diff. |
+| 7.2 Activity | The local 20-entry history shows ongoing maintenance of
+these documents, including 2026 changes to netdev review guidance and
+BPF test-build advice. Blame establishes that the conflicting submission
+guidance predates that activity. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Contributors using this tree’s documentation to
+submit iproute2 changes, especially BPF loader changes, and maintainers
+handling those submissions. |
+| 8.2 Trigger | A reader follows the old branch-style subject
+instructions or uses the old delegate guidance. This requires no
+privilege or timing condition. Maintainer review establishes recurring
+wrong-tree submissions, although their frequency and cause were not
+quantified. |
+| 8.3 Severity | **LOW.** The observed consequence is manual routing
+work. The patch addresses a contributor-facing process error and has no
+kernel execution path. |
+| 8.4 Risk and benefit | The benefit is narrow and concrete.
+Contributors get consistent instructions that agree with the receiving
+project. Backport risk is very low because only prose changes, both
+hunks apply intact, and the changed sections render correctly. |
+
+## Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a demonstrable contradiction in v7.3.6,
+independent confirmation from iproute2, maintainer feedback, two
+contained hunks and successful applicability and rendering checks.
+**Against:** limited audience and low operational severity.
+**Unresolved:** the number of affected contributors, the exact external
+process-change date and any separate stable-list discussion. |
+| 9.2 Rules | The six requested criteria are scored below. The local
+rules exclude trivial changes *without user benefit*. Correcting
+actionable submission instructions has a documented benefit. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exception | **Documentation correction**, under the exception
+specified in the review criteria. |
+| 9.4 Decision basis | The documentation exception applies on technical
+merit. This checkout contains the error, the receiving project confirms
+the correction, and the patch requires no backport adjustment. |
+
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Registration, exact resulting
-text, and patch applicability were checked. Verification was textual; no
-kernel build or hardware test was performed. |
-| Fixes a real user-facing bug | PASS | The shipped administrator guide
-advertises a spelling that cannot configure the driver. |
-| Important runtime issue | FAIL | Severity is low. The verified
-consequence is incorrect configuration guidance. |
-| Small and contained | PASS | Two lines deleted from one guide. |
-| No new feature or API | PASS | The entire diff is a text deletion. |
-| Applies to this checkout | PASS | Standard-context dry run succeeded
-on v7.3.6. |
+| 1. Obviously correct and tested | **PASS** | Project instructions,
+maintainer review and Patchwork records corroborate the substantive
+changes. A focused Sphinx build passed with warnings treated as errors.
+|
+| 2. Fixes a real user-facing bug | **PASS** | The local FAQ prescribes
+the wrong prefix for contributors submitting to iproute2-next. |
+| 3. Important crash, security, corruption or comparable issue |
+**FAIL** | Low-severity submission-process error. The documentation
+exception supplies the basis for inclusion. |
+| 4. Small and contained | **PASS** | Two RST files, +41/−24 lines,
+88-line standard patch including headers and context. |
+| 5. No new feature or API | **PASS** | Both hunks change contributor
+instructions exclusively. |
+| 6. Applies to this tree | **PASS** | Strict dry-run and actual
+application to copies of v7.3.6 files both succeeded. |
 
-**9.3 Record:** The requested documentation-fix exception applies.
-Removing a nonexistent option gives readers a concrete benefit beyond
-spelling or formatting.
+## Verification
 
-**9.4 Record:** The verified documentation error, independent patch, and
-negligible regression risk justify the backport to v7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, `git describe HEAD`, and Makefile
-version fields. Located the candidate with a date- and path-limited
-subject search, then checked its Git message, author, and trailers.
-Initial sandbox commands failed because `/tmp` had exhausted its inodes.
-The read-only checks succeeded outside that sandbox. The matching
-project directory had no memory directory. |
-| 2 | Compared the supplied blob IDs, inspected the commit diff and
-`--numstat`, and checked the neighboring lines. An in-memory comparison
-reproduced the candidate postimage exactly and confirmed the intended
-two-line local result. |
-| 3 | Ran line-limited blame, inspected the initial import and driver
-history, checked ancestry, and ran path-limited file, author, and
-parameter-history searches. The current driver path did not exist in the
-initial import; searching that snapshot directly found the literal only
-in its guide. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`, then retrieved the three revision
-threads and Schmitz’s reply with `b4 mbox`. Some archive requests
-returned HTTP errors, but b4 recovered the review mail. The separate
-stable-list query remained unresolved after direct, indexed, and b4
-searches. |
-| 5 | Semcode was unavailable. Used Git and source searches to inspect
-the RST include, input callback, threshold setter, module prefix, boot
-parser, and neighboring keyboard registrations. An initial search
-included nonexistent paths; a corrected search located the Atari setter
-and declaration. |
-| 6 | Checked exact-string results at `HEAD`, local file history,
-working-file differences, and patch whitespace. Tested normal context,
-strict 20-line context, and reduced context. Only the strict long-
-context check failed. |
-| 7 | Read `MAINTAINERS`, Atari mouse Kconfig and Makefile entries, and
-the latest 20 local admin-guide commits. |
-| 8 | Traced the documented spelling through unknown-option handling and
-the actual threshold through the driver. These establish the
-configuration consequence. The retrieved reports establish no incident
-count. |
-| 9 | Compared the measured scope, local applicability, review evidence,
-and user benefit with the checkout’s stable rules and the requested
-documentation exception. |
+- **Phase 1:** Checked the repository root, project-memory location,
+  `Makefile`, `git describe` and `HEAD`. The matching project directory
+  had no memory index. Path-limited subject searches located the
+  candidate on `origin/master`. `git show` verified the full message,
+  trailers and authorship.
+- **Phase 2:** Inspected the parent text, complete diff, changed-file
+  list and `--numstat`. Verified two files, two hunks, +41/−24 and no
+  code changes.
+- **Phase 3:** Ran line-limited blame on both documents, inspected the
+  originating commits, traced the netdev example with a path-limited
+  `-S` search, and checked release ancestry with `merge-base --is-
+  ancestor`. Inspected recent file history, author history, related
+  subjects and local maintainer entries.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w` and `-m` and read both
+  mailboxes. An initial combined `-a -w` invocation was rejected, and
+  both checks succeeded separately. Direct lore web access failed, but
+  `b4` recovered both threads. The cross-list search succeeded after
+  initializing the archive client. Stable-specific searches remained
+  inconclusive. Read iproute2’s `README.devel` and `MAINTAINERS` through
+  its project mirror after the canonical file URLs returned HTTP 403.
+  Both Patchwork list URLs returned HTTP 200. The user-detail API
+  required authentication, but the public filtered patch API
+  independently confirmed `7961 → shemminger` and `123859 → dsa`.
+  [Stephen’s filtered API result](https://patchwork.kernel.org/api/1.2/p
+  atches/?project=netdevbpf&delegate=7961&per_page=1) · [David’s
+  filtered API result](https://patchwork.kernel.org/api/1.2/patches/?pro
+  ject=netdevbpf&delegate=123859&per_page=1)
+- **Phase 5:** Semcode was unavailable. Used the complete file
+  inventory, hunk inspection, scoped `git grep`, documentation index and
+  `MAINTAINERS` to verify the reader path and existing cross-reference
+  pattern.
+- **Phase 6:** Compared working files to `HEAD`, checked the candidate’s
+  ancestry, searched local history, ran the strict apply check and
+  applied the diff to temporary copies. Rendered the two changed
+  sections with Sphinx and this checkout’s `automarkup` extension.
+  Verified the FAQ hyperlink, target heading and all six external URL
+  strings in the HTML. This was a focused build. The working files
+  remained unchanged.
+- **Phase 7:** Inspected the last 20 path-scoped subsystem changes and
+  checked the networking and BPF ownership entries.
+- **Phase 8:** Compared the verified prose-only diff with the
+  maintainer’s report to distinguish observed manual work from
+  unquantified reader impact.
+- **Phase 9:** Read the checkout’s stable rules, verified mainline
+  ancestry, counted the standard patch and ran `checkpatch.pl`, which
+  reported no style problems. The verdict uses the verified local
+  contradiction, applicability and documentation benefit.
 
 **YES**
 
- Documentation/admin-guide/kernel-parameters.txt | 2 --
- 1 file changed, 2 deletions(-)
+ Documentation/bpf/bpf_devel_QA.rst          | 30 ++++--------------
+ Documentation/process/maintainer-netdev.rst | 35 +++++++++++++++++++++
+ 2 files changed, 41 insertions(+), 24 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 6a72d63f37819..1205d617acd74 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -587,8 +587,6 @@ Kernel parameters
+diff --git a/Documentation/bpf/bpf_devel_QA.rst b/Documentation/bpf/bpf_devel_QA.rst
+index edf8107a7beba..05adf4730d546 100644
+--- a/Documentation/bpf/bpf_devel_QA.rst
++++ b/Documentation/bpf/bpf_devel_QA.rst
+@@ -304,31 +304,13 @@ downstream distributions.
  
- 	ataflop=	[HW,M68k]
+ Q: Do you accept patches as well for iproute2's BPF loader?
+ -----------------------------------------------------------
+-A: Patches for the iproute2's BPF loader have to be sent to:
++A: Patches for iproute2, including its BPF loader, are sent to
++netdev@vger.kernel.org. For details on iproute2 patch submission, see
++"Co-posting iproute2 patches" in Documentation/process/maintainer-netdev.rst.
  
--	atarimouse=	[HW,MOUSE] Atari Mouse
+-  netdev@vger.kernel.org
 -
- 	atkbd.extra=	[HW] Enable extra LEDs and keys on IBM RapidAccess,
- 			EzKey and similar keyboards
+-While those patches are not processed by the BPF kernel maintainers,
+-please keep them in Cc as well, so they can be reviewed.
+-
+-The official git repository for iproute2 is run by Stephen Hemminger
+-and can be found at:
+-
+-  https://git.kernel.org/pub/scm/linux/kernel/git/shemminger/iproute2.git/
+-
+-The patches need to have a subject prefix of '``[PATCH iproute2
+-master]``' or '``[PATCH iproute2 net-next]``'. '``master``' or
+-'``net-next``' describes the target branch where the patch should be
+-applied to. Meaning, if kernel changes went into the net-next kernel
+-tree, then the related iproute2 changes need to go into the iproute2
+-net-next branch, otherwise they can be targeted at master branch. The
+-iproute2 net-next branch will get merged into the master branch after
+-the current iproute2 version from master has been released.
+-
+-Like BPF, the patches end up in patchwork under the netdev project and
+-are delegated to 'shemminger' for further processing:
+-
+-  http://patchwork.ozlabs.org/project/netdev/list/?delegate=389
++While iproute2 BPF loader patches are not processed by the BPF kernel
++maintainers, please Cc bpf@vger.kernel.org and the BPF maintainers for
++review.
+ 
+ Q: What is the minimum requirement before I submit my BPF patches?
+ ------------------------------------------------------------------
+diff --git a/Documentation/process/maintainer-netdev.rst b/Documentation/process/maintainer-netdev.rst
+index 1739d9f856c3b..7e2fbd250babc 100644
+--- a/Documentation/process/maintainer-netdev.rst
++++ b/Documentation/process/maintainer-netdev.rst
+@@ -331,6 +331,41 @@ to the mailing list, e.g.::
+ Posting as one thread is discouraged because it confuses patchwork
+ (as of patchwork 2.2.2).
+ 
++Co-posting iproute2 patches
++~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++The official git repositories for iproute2 are:
++
++- iproute2: https://git.kernel.org/pub/scm/network/iproute2/iproute2.git
++- iproute2-next: https://git.kernel.org/pub/scm/network/iproute2/iproute2-next.git
++
++Patches for iproute2 must have a subject prefix of ``[PATCH iproute2]``
++or ``[PATCH iproute2-next]`` to indicate the target repository where the
++patch should be applied. If kernel changes target net-next or bpf-next,
++then the related iproute2 changes need to target iproute2-next, else they
++must target iproute2. The iproute2-next tree will be merged into the
++iproute2 tree after the current iproute2 version has been released.
++
++Patches are tracked in patchwork under the netdevbpf project. iproute2
++patches are delegated to 'shemminger' (Stephen Hemminger), iproute2-next
++patches to 'dsa' (David Ahern):
++
++- iproute2: https://patchwork.kernel.org/project/netdevbpf/list/?delegate=7961&state=*
++- iproute2-next: https://patchwork.kernel.org/project/netdevbpf/list/?delegate=123859&state=*
++
++Send patches to netdev@vger.kernel.org and always include the iproute2
++maintainers in the email Cc: list. See the MAINTAINERS file in the
++repository for email addresses and other details:
++
++  https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/tree/MAINTAINERS
++
++For patches that target iproute2's BPF loader, also include
++bpf@vger.kernel.org and the BPF maintainers.
++
++For more information, see also README.devel in the repository:
++
++  https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/tree/README.devel
++
+ Co-posting selftests
+ ~~~~~~~~~~~~~~~~~~~~
  
 -- 
 2.53.0
