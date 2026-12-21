@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875237;
-	b=Zo3hF8ul0kFGnlgUVJLVOVXas1PojeDXcEmXE1LYYKvWkxTS3gdh08X3KOSJVexQsfw7
-	 l10OwgYJkVFTWAADve+2DorVWcag5jknf8kiTkKAMO4n7GBvAhC0jwvPnuT3pEocjDIga
-	 Z6p55n7Jvqu1aUpG+3/aaE0I39TJ9eRqaQ3XQJTcHiieTt7PgKRSOZVb4pwA5umJt1fv7
-	 kE5a9BusOGa+8L40QAC+o7lGaZ0XoDoca5E339/dfpwSw4GO2HdAfhOLUkPymlDWFdCAl
-	 hsPkahplcIvDVippzNvrtnwm4FGSj1PVaQEY+o0FvT2+aBhXevZQXMT3AGhOTgIMMPg==
+	t=1797875304;
+	b=JpaoxcOFptoMlb7YsZg+rrxriyJ5Wmi+q4y0boWdxnZhcXPuyZnPkRSkM7qu6kxr46OB
+	 rF7PLp/6HyglwmZqScjd3S/GVY1fhW7SrEYbg1Cj3bQGb4smK7HuO/wyAEjCEeGMpz/wa
+	 bqmkJRMYey3vKAG7WORxdSjw7xsxlaVl+RhVFi4jotF/Dul29MoIhSfvhyXCzF5sN4eFl
+	 E54NebnTyALQVMLNbX/mKVknhNlQks/7ZSV5zGpADbfZOSSyWG8Yu8aEIl9bAFdZXay5a
+	 MSiV/6IVUBXnL4pbiZxvd36yF2vR3UXonUAdlYzZ5F2Niibu3VItnROqaO7adDynZHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875304;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=8fNuU9oGGffzIQCLqtAQtsPouJkb7YBsw5gqcx2GWNI=;
-	b=yy/m9wQACbJIQ8KfPfhJlqiQr/al0PZMZ9tBwMCRyqYbSJiheu003AyydmbIQ9Kf7KU5
-	 UfxmM5jRXiaIGTrcybnHsVXFR0u3RZn2AH6vHgVsGoGpgeYLMIC7ZOTVTJ2UwQGTvtmMT
-	 1t09aGAIETpGkl9FdfVFGMnkhm6MxJboQ3+HQTgZLeumkBr38PT4OosaoVlIK+8Tb9sYx
-	 OHECC123UzrTHjKbNgaaxr/bhFIedknc4ck+d6lqtlS7mov7xtl1mxke/KLoDo6L7/vbz
-	 BXvbSopsxUtUd/uLwem3I4TC8ZyeKwFU892qdybESrf8GSoksNNubezjJLrU4YeWljg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=6+7eUPPr6X6bDINlH1Q1nbyyJd9rM7fENCGjSmv+WyQ=;
+	b=GD5DjubXi39Y9O00IczF4izHeHYz8YInwmxeCgyQpQPcyMy8KmuPlTnlxGjUE3F0sX4V
+	 aZbj+d1V4J61Kc3PUytOdobIxvDgBqZf2Mvtvze0skH7/4Y0m2ssV95D4Af3GLDOPVms2
+	 4YOmvCBSm77DDwFtsdPWYYUEaNmwF++MNQoh05WtzIN+3d7W62+00S5uuy7uu0pFGv/hA
+	 SQ8lFJ6Ro9Z2ZQhFbvIVOfawQuqBJfBA/biARlu74cYlQi6tYFV2s82M8sfIf0zP0+iSZ
+	 wPvn+PIoGzoy6znbQKRmTHByKkFcCyGyww+bdrL52pCchaP+P70wox8Sb+z/JEdX5/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKJOS1S5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1623aWW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 434FD6074D9B;
-	Mon, 21 Dec 2026 17:47:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5F06074FAE;
+	Mon, 21 Dec 2026 17:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKJOS1S5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D5601F000D9;
-	Mon, 21 Dec 2026 17:47:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1623aWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB771F000D9;
+	Mon, 21 Dec 2026 17:48:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875236;
-	bh=8fNuU9oGGffzIQCLqtAQtsPouJkb7YBsw5gqcx2GWNI=;
+	s=k20260515; t=1797875304;
+	bh=6+7eUPPr6X6bDINlH1Q1nbyyJd9rM7fENCGjSmv+WyQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GKJOS1S5MT/9hkuagyTUa7beORC5hEx2k66rZTiTD7B3aAId7kCPvIOx/d+ALUIXo
-	 OANC6UATm/AwKI2O+JVgVrgMJID00Rt+NERYvs6IbC0OpF6gOmD+O1rs0ZSwTnf4W6
-	 3x8Ti7si24MKz1nszFp59RlWXhhubf6SXT0GLe10/AZswEVwwbmzT5DG42sqJRAVQT
-	 AcXBD6gw0/7Tw9GeA+UTWFHL9RPNbDbomp9I3pvQoAqnHK6Oj4eKjTFubiSiXl3GE5
-	 xNPX2DY0YZ4XEtdp+NuUROM7gpAuiEM/J1oaFZzucAwZhNTgn1n3OERyZDrn1aVgC1
-	 gsuIg553VYDJQ==
+	b=Y1623aWWEftHJE1cMunyeZkg4p/yzhOr2M2rD1y7s/2euyY4T37V+mhvGovGXzF/5
+	 qJsiX9BaQn4N2hx8VNjmaQhVVmWYizt8Am/vDh/h2hlF96IjqpAZ8rWQoPer3HYAO3
+	 sZ9W2NLQVHyRYGBBRUum7jqcqvr+2XlYGpa1xlKCoxUKCstcpEGXtwASQIcqyq0mJi
+	 r+shWMg7IhT6ENLXTOghv+s9xY5kp5xyzSmij0QZ3WAkiwW5m56W3PdHcLjBca6zQi
+	 7XUdUQiF5eDCMSHbVJxmGaynLm/xVTZlUcXNsPE+1EdNVwQDXZmsdmApGTGCKM3DjL
+	 rGb+3W6wzgMPw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
 	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: ethtool: re-align c33-pse-ext-state
-Date: Mon, 21 Dec 2026 12:07:08 -0500
-Message-ID: <20261221171316.1184659-1113-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix the per-CPU stats reply
+Date: Mon, 21 Dec 2026 12:07:41 -0500
+Message-ID: <20261221171316.1184659-1146-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,202 +64,313 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Asbjørn Sloth Tønnesen <ast@fiberby.net>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit fe6a71dc0fbe2c7fea1757b187851737a6a3d118 ]
+[ Upstream commit f869aa4ceaa2daeb4320a0d83fa212dad3709785 ]
 
-enum ethtool_c33_pse_ext_state is misaligned with YNL:
+ctnetlink_ct_stat_cpu_fill_info() emits CTA_STATS_INVALID but
+does not emit CTA_STATS_SEARCHED. Update the attr list, and
+remove the false annotation of invalid as obsolete.
 
-- ETHTOOL_C33_PSE_EXT_STATE_OVLD_DETECTED is 6.
-- ETHTOOL_C33_PSE_EXT_STATE_PD_DLL_POWER_TYPE is 7 (not in YNL).
-- ETHTOOL_C33_PSE_EXT_STATE_POWER_NOT_AVAILABLE is 8, not 7.
-- ETHTOOL_C33_PSE_EXT_STATE_SHORT_DETECTED is 9, not 8.
-
-In commit c8149739af86 ("netlink: specs: Expand the PSE netlink command
-with C33 new features") the PD_DLL_POWER_TYPE enum member was skipped,
-leading incorrect values for power-not-available and short-detected.
-
-As PD_DLL_POWER_TYPE is not used, then skip it, but set the value for
-power-not-available to 8.
-
-CC: Andrew Lunn <andrew@lunn.ch>
-CC: Oleksij Rempel <o.rempel@pengutronix.de>
-Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
-Reviewed-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Asbjørn Sloth Tønnesen <ast@fiberby.net>
 Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260925213918.204767-6-ast@fiberby.net
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://patch.msgid.link/20260910003852.2184031-7-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. It's a one-line, zero-risk fix to
-the ethtool netlink spec, though the benefit is small: it only changes
-what the in-tree YNL tools print, not anything the kernel itself does.
+Backport `f869aa4ceaa2` to the checked-out **Linux v7.3.6** tree. Its
+generated `get-stats` documentation advertises `searched` and omits
+`invalid`. The local kernel emits `invalid` in every successful per-CPU
+stats record. I applied the candidate by itself to a copy of the v7.3.6
+specification and verified that the corrected reply lists all ten
+attributes emitted by the kernel, in order. [Local
+specification](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:638) · [Kernel reply
+encoder](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:2499)
 
-## What the bug is and who sees it
-The real enum in `include/uapi/linux/ethtool.h:778-788` has
-`PD_DLL_POWER_TYPE = 7`, `POWER_NOT_AVAILABLE = 8` and `SHORT_DETECTED =
-9`. The YAML spec left out `pd-dll-power-type`, so the spec numbers
-power-not-available as 7 and short-detected as 8. The fix pins power-
-not-available to 8, which also moves short-detected to 9.
+### Phase 1 — Commit message
 
-The kernel binary and the generated uAPI header don't change. The enum
-is marked `header: linux/ethtool.h`, so the generator never writes it
-out. The effect is on YNL tooling (`tools/net/ynl`, the C user library,
-and anything else built from the spec). `drivers/net/pse-pd/pd692x0.c`
-really does report values 8 and 9, so on that hardware the YNL tool:
-- prints "short-detected" when the port is actually in power-not-
-  available, which could send an admin looking for a short that isn't
-  there;
-- prints an unknown value for a real short.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `netlink: specs: conntrack`, verb `fix`. The
+stated intent is to correct the per-CPU statistics reply specification.
+|
+| 1.2 Tags | `Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The only other
+trailer is the [Link to the submission](https://patch.msgid.link/2026091
+0003852.2184031-7-kuba@kernel.org). |
+| 1.3 Body | The author identifies two errors. The reply list
+substitutes `searched` for `invalid`, and the attribute definition
+labels `invalid` obsolete. The message gives no affected version, crash
+trace, or user incident. |
+| 1.4 Hidden fix | The subject and body describe the bug directly. The
+observable symptom is an incorrect published description of the reply. |
 
-I loaded both versions of the spec with the in-tree YNL parser and
-confirmed the mapping: before the fix 7 and 8 map to power-not-available
-and short-detected; after it, 8 and 9 do. The regular `ethtool` program
-uses its own copy of the uAPI header and isn't affected.
+### Phase 2 — Diff
 
-## Phase-by-phase record
-**Phase 1 – commit message**
-- Record: subsystem `netlink: specs: ethtool`; verb "re-align". It's a
-  fix even though it isn't called one.
-- Record: tags are Reviewed-by Kory Maincent (PSE), Jakub Kicinski and
-  Hangbin Liu, Cc to Andrew Lunn and Oleksij Rempel, and a Link. There
-  is no Fixes: tag, but the body names c8149739af86 as where the bug
-  came from. No Reported-by.
-- Record: the body says the spec values for two states are wrong. No
-  crash or other symptom is described.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`Documentation/netlink/specs/conntrack.yaml`, with two insertions and
+two deletions in two hunks. No function changes. |
+| 2.2 Before and after | The first hunk replaces the `obsolete`
+description of `invalid` with “packets which could not be tracked.” The
+second removes `searched` from the `get-stats` dump reply and lists
+`invalid` immediately after `found`. |
+| 2.3 Mechanism | The machine-readable reply list disagrees with the
+encoder. The local UAPI header also marks `CTA_STATS_SEARCHED` as
+unused, and conntrack increments `invalid` when it cannot associate a
+packet with a connection. [UAPI enum](/home/sasha/linux-
+cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:246) · [Counter
+update](/home/sasha/linux-cve/net/netfilter/nf_conntrack_core.c:2050) |
+| 2.4 Quality | The corrected list matches every `nla_put_be32()` in the
+encoder. Local YNL parsing confirmed identical attribute IDs, types,
+byte orders, and operation IDs before and after. Regression risk is very
+low. |
 
-**Phase 2 – the diff**
-- Record: one added line (`value: 8`) in
-  `Documentation/netlink/specs/ethtool.yaml`.
-- Record: before the fix, values 7 and 8 map to power-not-available and
-  short-detected. After it, 8 and 9 do, matching the uAPI.
-- Record: the bug is wrong values in the machine-readable uAPI
-  description. The fix is obviously correct when read against the
-  header, and there is no runtime regression risk.
+### Phase 3 — Git history
 
-**Phase 3 – git history**
-- Record: c8149739af86 (in v6.11-rc1) introduced the bug and is in this
-  tree. Blame shows ec362192aa9e07, which only reformatted the YAML.
-- Record: upstream is fe6a71dc0fbe2, in v7.4-rc1. It's patch 5/9 of
-  "netlink: specs: enum alignment fixes", merged in 62d7b9186cad0.
-- Record: it doesn't depend on the other patches in the series. The spec
-  file here is byte-identical to the file just before the upstream
-  commit.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both errors originated in `23fc9311a526a`, Florian
+Westphal’s addition of the conntrack dump specification. Its first
+mainline release was v6.15, and it is an ancestor of local `HEAD`. The
+encoder history predates the specification. `392025f87a510` added the
+`invalid` output, and `8e8118f893138` later removed `searched` from the
+output. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the commit identified by blame independently confirmed
+that it introduced both incorrect YAML entries. |
+| 3.3 File history | Local commits `2a004bfb62bdb` and `8b348496cbec0`
+corrected the filter type and dump masks. Both incorrect stats entries
+survived those edits. The candidate belongs to a seven-patch series. |
+| 3.4 Author | Jakub Kicinski is listed as a YNL and networking
+maintainer. His adjacent conntrack changes cover timestamps, reply
+lists, SCTP names, NAT IDs, and helper information. [YNL
+maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) |
+| 3.5 Prerequisites | The patch uses attributes and an operation already
+defined in v7.3.6. Applying and validating patch 6 alone confirmed it
+has no prerequisite from the series. |
 
-**Phase 4 – mailing list**
-- Record: `b4 dig` found v1 (2026-09-11) and v2 (2026-09-25, the version
-  applied). Kory Maincent gave R-b on v1; Hangbin Liu on v2. Jakub gave
-  R-b to the whole series.
-- Record: the author wrote in every patch: "Targeting net-next, so no
-  'Fixes' tag." Nobody nominated it for stable and nobody objected.
-  Applied to net-next by Paolo Abeni.
+### Phase 4 — Mailing lists
 
-**Phase 5 – code impact**
-- Record: `net/ethtool` uses no generated code, and the generated uAPI
-  header I produced from the current spec is identical to the in-tree
-  `ethtool_netlink_generated.h`. It contains only
-  `ETHTOOL_A_C33_PSE_EXT_STATE`, not the enum values.
-- Record: YNL looks up enum names from the spec, so a wrong spec value
-  gives the wrong name. pd692x0 maps several firmware codes to values 8
-  and 9.
-- Record: sibling patch 6/9 fixes the same kind of mistake in module-fw-
-  flash-status.
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the exact patch ID to
+`[PATCH net-next 6/7]` and found one revision, v1. Hangbin Liu reviewed
+the series and confirmed that the changes matched the conntrack code.
+The retrieved thread contained no objection or stable nomination. [Submi
+ssion](https://lore.kernel.org/netdev/20260910003852.2184031-7-
+kuba@kernel.org/) ·
+[Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/) |
+| 4.2 Recipients | `b4 dig -w` confirmed the recipients included YNL
+maintainer Donald Hunter, Netfilter maintainers Pablo Neira Ayuso and
+Florian Westphal, and the `netdev` and `netfilter-devel` lists. Hangbin
+supplied the recorded review. [Cover thread](https://lore.kernel.org/net
+dev/20260910003852.2184031-1-kuba@kernel.org/T/) |
+| 4.3 Bug report | The commit link leads to the patch. The cover letter
+describes issues found during review. An archive search for both
+attribute names found the submission and historical patches. I found no
+separate incident report or affected-user count. |
+| 4.4 Series | Patches 1–5 cover other conntrack definitions. Patch 7
+adjusts other obsolete attributes. The isolated apply and validation
+establish that patch 6 can travel independently. [Series](https://lore.k
+ernel.org/netdev/20260910003852.2184031-1-kuba@kernel.org/T/) |
+| 4.5 Stable discussion | Two stable-list archive searches, one for the
+subject and one for both constants plus `conntrack`, returned “No
+results found.” The verdict rests on the local implementation and tests.
+|
 
-**Phase 6 – this tree**
-- Record: tree is v7.3.6. The bug is present and the patch passes `git
-  apply --check`.
+### Phase 5 — Code semantics
 
-**Phase 7 – subsystem**
-- Record: a netlink uAPI spec under Documentation/, used by YNL.
-  Peripheral: it matters to PSE (PoE) users running YNL.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch modifies YAML only. The corresponding kernel
+function is `ctnetlink_ct_stat_cpu_fill_info()`. |
+| 5.2 Callers | Its sole direct caller is
+`ctnetlink_ct_stat_cpu_dump()`, which iterates possible CPUs and obtains
+each CPU’s statistics for the network namespace. [Dump
+callback](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:2525) |
+| 5.3 Callees | The encoder builds the header with `nfnl_msg_put()`,
+emits ten big-endian counters with `nla_put_be32()`, and finishes with
+`nlmsg_end()`. It cancels an incomplete record on failure.
+[Encoder](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:2486) |
+| 5.4 Reachability | A userspace `IPCTNL_MSG_CT_GET_STATS_CPU` dump
+reaches `ctnetlink_stat_ct_cpu()`, which starts the dump callback.
+`nfnetlink_rcv()` requires `CAP_NET_ADMIN` in the user namespace
+governing the socket’s network namespace. [Dispatch](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_netlink.c:3791) · [Permission
+check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659) · [Namespace
+lookup](/home/sasha/linux-cve/net/netlink/af_netlink.c:899) |
+| 5.5 Similar patterns | A search of `include`, `net`, and `tools` found
+`CTA_STATS_SEARCHED` only in the UAPI enum. The separate proc statistics
+output also reads `st->invalid`, corroborating that the counter is
+active. [Proc statistics](/home/sasha/linux-
+cve/net/netfilter/nf_conntrack_standalone.c:456) |
 
-**Phase 8 – impact and risk**
-- Record: affects users of PD692x0 hardware who query PSE state with
-  YNL. Nothing crashes; the state name shown is wrong.
-- Record: severity LOW–MEDIUM (a misleading diagnostic). Risk is
-  essentially zero.
+### Phase 6 — Local applicability
 
-**Phase 9 – stable checklist**
-1. Obviously correct: PASS (checked against the uAPI header).
-2. Real bug: PASS (wrong decode, reproduced with the YNL parser).
-3. Important: borderline. No crash, corruption or security impact; it
-   falls under the "fix incorrect documentation" exception.
-4. Small: PASS (one line).
-5. No new feature: PASS.
-6. Applies: PASS.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agreed. The false `obsolete` annotation is
+at line 513 and the erroneous reply list starts at line 648.
+[Annotation](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:513) · [Reply
+list](/home/sasha/linux-
+cve/Documentation/netlink/specs/conntrack.yaml:648) |
+| 6.2 Apply check | `git apply --check --verbose` accepted both upstream
+hunks with line offsets only. Applying the exact patch to a temporary
+copy of the `HEAD` file also succeeded. No backport adjustment is
+needed. |
+| 6.3 Equivalent fix | Path-limited history and direct inspection
+confirmed that both errors remain at `HEAD`. Generating the reference
+documentation from the unpatched file reproduced both. |
 
-**Against backporting:** the kernel binary doesn't change, the author
-deliberately sent it to net-next without a Fixes: tag, and nobody
-reported it. The only similar no-Fixes spec patch I found in recent
-stable trees ("rt-link: missed broadcast-neigh") went in as a
-prerequisite for another fix, not on its own, so it isn't a precedent
-for picking this one alone.
+### Phase 7 — Subsystem
 
-## Verification
-- [Phase 1] Read the full commit and the v2 patch email. Tags are as
-  listed; no Fixes or Reported-by.
-- [Phase 2] Read the uAPI enum at
-  `include/uapi/linux/ethtool.h:778-788`: `ERROR_CONDITION = 1`, so
-  `PD_DLL_POWER_TYPE` = 7, `POWER_NOT_AVAILABLE` = 8, `SHORT_DETECTED` =
-  9.
-- [Phase 2] Loaded both versions of the spec with the in-tree YNL parser
-  (`lib.nlspec.SpecFamily`). Before: 7 = power-not-available, 8 = short-
-  detected. After: 8 = power-not-available, 9 = short-detected.
-- [Phase 3] `git merge-base --is-ancestor c8149739af86 HEAD`: in this
-  tree; `git describe --contains` puts it in v6.11-rc1. Blame shows only
-  the ec362192aa9e07 reformat.
-- [Phase 3] Upstream commit is fe6a71dc0fbe2, an ancestor of v7.4-rc1.
-  Series merge 62d7b9186cad0 lists all nine patches.
-- [Phase 4] `b4 dig -a`: v1 and v2, applied version is the latest.
-  Thread mbox: Hangbin R-b, patchwork-bot "applied to netdev/net-
-  next.git". v1 thread via lei: Kory R-b, Jakub R-b for the series. No
-  stable nominations or NAKs. The author's note "Targeting net-next, so
-  no 'Fixes' tag" is in each patch.
-- [Phase 5] Generated the uAPI header from the current spec: identical
-  to the in-tree `ethtool_netlink_generated.h`, enum not included.
-  `net/ethtool` has no generated sources. No selftests check ext-state
-  values.
-- [Phase 5] `git grep`: pd692x0.c uses `POWER_NOT_AVAILABLE` (lines 496,
-  514, 516, 518) and `SHORT_DETECTED` (line 506). pyynl `_decode_enum`
-  looks values up in the spec.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` succeeds.
-  Diff of the spec file between the upstream parent and HEAD is empty.
-- [Phase 6] `git log v7.3..HEAD -- Documentation/netlink/specs`: two
-  devlink spec backports, unrelated, both with Fixes: or Stable-dep-of:
-  tags.
-- UNVERIFIED: generating the header from the *fixed* spec timed out in
-  my scratch location. It doesn't matter: the enum isn't written out
-  either way because of `header: linux/ethtool.h`.
-- UNVERIFIED: whether any distributions ship the YNL tools or other
-  tools that read specs from stable kernels.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, scoped to the Netfilter conntrack
+statistics interface and its Netlink specification. |
+| 7.2 Activity | The last 20 commits touching
+`Documentation/netlink/specs` include active interface corrections,
+including the two local conntrack fixes identified in Phase 3. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Readers of the conntrack reference and consumers
+relying on its reply list receive the incorrect description. Access to
+the running kernel’s interface depends on `CONFIG_NF_CT_NETLINK`.
+[Kconfig](/home/sasha/linux-cve/net/netfilter/Kconfig:366) |
+| 8.2 Trigger | Generating the reference from the shipped YAML
+reproduces the error deterministically. On the wire, every successful
+per-CPU record includes `invalid`, even when its value is zero. Reading
+the specification requires no privilege. Issuing the dump requires the
+capability identified in Phase 5. |
+| 8.3 Severity | **LOW** for kernel runtime. The demonstrated failure is
+an incorrect interface reference. A deployed application failure, data
+loss, or security impact is unverified. |
+| 8.4 Trade-off | The benefit is concrete and narrowly scoped. Stable
+users get an accurate definition of a counter the kernel already
+exposes. The two YAML edits carry very low regression risk and require
+no runtime change. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The case for backporting is the reproduced documentation
+error, exact agreement with the local encoder after patching,
+independent review, and clean standalone application. The limiting
+factor is severity. The number of affected users and any deployed client
+failure remain unknown.
+
+**9.2 Record:** The stable criteria evaluate as follows. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Local schema validation, YNL
+parsing, before-and-after documentation generation, and exact comparison
+with the encoder. |
+| Fixes a real user-facing bug | PASS | The generated reference
+demonstrably lists the wrong field and mislabels a live counter. |
+| Important crash, security, corruption, or deadlock issue | FAIL | The
+verified impact is documentation accuracy, with low runtime severity. |
+| Small and contained | PASS | Two insertions and two deletions in one
+specification. |
+| No new feature or API | PASS | Existing counters, IDs, types, and
+message encoding are preserved. |
+| Applies to this tree | PASS | Both original hunks apply cleanly to
+v7.3.6. |
+
+**9.3 Record:** This qualifies under the requested documentation-fix
+exception. It corrects the meaning and contents of a machine-readable
+interface used to generate the reference.
+
+**9.4 Record:** Backport the candidate independently to this checkout.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`,
+and the Makefile. A path-limited subject search found the exact upstream
+commit on `origin/master`. `git show` confirmed the author, body, and
+three trailers. The optional `v7.4` final-tag lookup was unavailable and
+was unnecessary for identifying the candidate. |
+| 2 | `git show --numstat` and the two diff hunks established the scope.
+Read the local UAPI enum, the complete encoder, and the `invalid`
+increment paths. |
+| 3 | Ran line-limited blame on both YAML regions and the encoder.
+Inspected the introducing commits, checked ancestry against `HEAD` and
+the release boundaries, and examined path-limited file, author, and
+function-name history. Checked maintainer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the saved
+11-message thread. Direct archive HTML access returned HTTP 403. The
+archive’s mailbox endpoint supplied the thread and search results,
+including explicit empty results for both stable-list queries. |
+| 5 | Semcode was unavailable. Used source searches and function-body
+inspection to verify the caller, dispatch table, dump registration,
+encoder, capability check, namespace lookup, UAPI constants, and proc
+counter. |
+| 6 | Checked local file history and searched for an equivalent
+correction. Ran a clean-apply check and applied the exact diff to a
+temporary copy. Validated both YAML versions against `netlink-raw.yaml`.
+YNL parsed all 15 attribute definitions with the same IDs and types and
+retained `0x104` for the request and reply. The patched reply matched
+all ten encoder fields in order. |
+| 7 | Read the YNL, Netfilter, and networking maintainer entries and
+examined the last 20 path-limited specification commits. |
+| 8 | Checked the Kconfig and Makefile wiring. Ran the in-tree RST
+generator before and after patching. Its output changed in exactly the
+reply list and the `invalid` description. No live kernel dump was run,
+and no deployed client failure was verified. |
+| 9 | Compared those results with the checked-out stable rules and the
+requested documentation exception. Verified that the tracked
+specification was untouched by the tests. |
 
 **YES**
 
- Documentation/netlink/specs/ethtool.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/netlink/specs/conntrack.yaml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/netlink/specs/ethtool.yaml b/Documentation/netlink/specs/ethtool.yaml
-index ba34d853a5f5c..6868eb4734784 100644
---- a/Documentation/netlink/specs/ethtool.yaml
-+++ b/Documentation/netlink/specs/ethtool.yaml
-@@ -90,6 +90,7 @@ definitions:
+diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
+index df19026243852..1357a34b88831 100644
+--- a/Documentation/netlink/specs/conntrack.yaml
++++ b/Documentation/netlink/specs/conntrack.yaml
+@@ -530,7 +530,7 @@ attribute-sets:
+         name: invalid
+         type: u32
+         byte-order: big-endian
+-        doc: obsolete
++        doc: packets which could not be tracked
        -
-         name: power-not-available
-         doc: Group of power_not_available states
-+        value: 8
-       -
-         name: short-detected
-         doc: Group of short_detected states
+         name: ignore
+         type: u32
+@@ -665,8 +665,8 @@ operations:
+         reply:
+           value: 0x104
+           attributes:
+-            - searched
+             - found
++            - invalid
+             - insert
+             - insert-failed
+             - drop
 -- 
 2.53.0
 
