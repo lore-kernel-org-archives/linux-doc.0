@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863622;
-	b=5p6hIu+o5B92Z2K+Uf+tpiBlsOlJBZQMWRbEgaT3mrEdiEPoUd5TaAms1Mep3t0RMCfr
-	 FFgLNWXLhfhulqoSRa1pSNyqhIrw5ZcqqtV10SxlWQ7+3cy+ADOdyccanhkuV/SBSf6q0
-	 Stz0XIZmKMIEF+f8noVp3XrFYA/fX94LhrhHwJsvzn/MrqPeeP/8Dk0v+LnQReyBA5Liv
-	 y70zopAc8C8fSM+X8OXqQnJuEjB2zZF1GVvj/iGADe09syNn+zl6NBkk4k4hIJPr/u3ii
-	 LWVr2+x9WNXTzMBPccPac7PSw8qUEbiqKE8hm5BqO+Q7f6M8sbm1cnYiB0kJB7wj/yQ==
+	t=1797863639;
+	b=NqxDM3TjRrzjNQyhC/7Or2lr0C6rvhHynIpvFNkvLnA++lelTeYk4lctBn4IhLC0UVAG
+	 TU0dCUKzl4mQIWK3WMuoixlhUrAOwsN8KMjoR1AsGoR6uqTT5zBRh06thh4YaRNq6DIFj
+	 zLYQ2zuDF9gYPUa6+9EMriKc7YgbMP+jBb+wfp73y8gfYAUwSmHVYkfUdANRsSe04TYOs
+	 FNl2eHMNazRyYIQ6voBy1BreYMjRTWLX5Fc1uAz0CLUAqAarmwXXe6vt8ALbqvwmoX0P4
+	 798msPJq5gPyGOIzckI5hZnadzuTKuCjiacQQan580cAnsLirfNVEZpqRdhFZRHz33g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863639;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=80lOxT/DuaoL3fnWKu51UpFxNFvSJoYvxenx158j7Q8=;
-	b=C+GEvj8p1lIlfAbEkZE2OZaD5kz+ZAgcBm+virjJxPzhZ555PN0K6FsL8ve8reAgxHZi
-	 B7aWbnPv3PSrPPp8fWwREwPr5GFjh4iK1kmaFEe6taGkD50W30jSSY5R8Te35ohEGDZdN
-	 lO2z8wC72LHrNJJYrNtcdBhD2Tqb6gkLCUVB/Aw3VUlEEwhX/mBClu/d2wmFI6VyC/F59
-	 z1WssePv/aF4dVKljeZZyfSXbv/K76L1cFhLRlTCVESWI24sKdhhceYjyFvAF5GCYjMGz
-	 btSHvTkmnBbwd71T6C+fCR7jOH49wOoEl2ceecI8Y5DRCJYOO9INBFl+54b6n5TRPeQ==
+	bh=piw/pXN9sl9zkhdUVBJlPpJR6s32/MJlbsw5HfdkziU=;
+	b=YYNqf3MMSOMSRX3sT4LABAPsgwcO3RhTVTK/wOviUGymSD6G6sg57pKYCnz12Gkmzv4t
+	 vxRTC+Hq64ypnSwzzlg5ELaZzeRcgSpDc2nHtLaoE6s0x9NL7IGvKco0BdQS0joEaG3ts
+	 bFvH8muuEfYHXFCLYdWRFn5eDWqgv4TUB/WJ09MUXvAjXPWXXhUarHXLJlTUEaDU8Xl8F
+	 ynqO0jhocLAFyhJRhKa6mY1LD/7EUQy/9e2t96tVYXH62CFAeUKY3WSavGXmovrpo7yZh
+	 WtCfF1Uab5sQLIKGnWUTxD57LARjURgRBHNiL5JamOj/TrR1ZRScvagzWcLWXfEmzBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TdAc0HvD;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Y/KLW0DI";
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B29606A31A;
-	Mon, 21 Dec 2026 14:33:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49B29606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DF9606A333;
+	Mon, 21 Dec 2026 14:33:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94DF9606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TdAc0HvD
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUJqZ174214;
-	Mon, 21 Dec 2026 14:33:22 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y/KLW0DI
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUHYD1488840;
+	Mon, 21 Dec 2026 14:33:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=80lOxT/DuaoL3fnWK
-	u51UpFxNFvSJoYvxenx158j7Q8=; b=TdAc0HvDQ5jRDfEhakiP24y3p9/YUY5z6
-	bdJO13mA0zPOcMRu9yArgvFjc/ErT3zHbT2fV2fgCvczbHXiJ4yq3mzj4QAqWxcJ
-	BIrsTWm8/3wxbT86Pfug6TArXK4Z8FVgAVFnjpqw8yyXzLyMSBDxU5TU8rbAG9Vp
-	IKSaRkhr+L+tFU8s7vx7iiyR5ofsdJ9aONjeJsxKLpYyrtEpwaZf7NFz0PGM9JJA
-	TiZElcvPgtESnzCgU7S7VOZxA3yv9uRSXTtw8ZdhNATW9ukwZaxBzTj/BUpwx20/
-	EoeF168qHWsGleCPxERAaBoXtmIaJ11OZhrc+B5n4FV8sScGKm6YQ==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfpamw-1
+	:mime-version:references:subject:to; s=pp1; bh=piw/pXN9sl9zkhdUV
+	BJlPpJR6s32/MJlbsw5HfdkziU=; b=Y/KLW0DIqvlT2jhSNJ/tPrqbgcYjS9Rzf
+	Q0JcJzqCgNvtTdM2fZKlXkdZ3H/dEqfZRllyYbnbVH4VKbP3MHtqaa3Kn/HatOzU
+	/Mw8gt5O21UkAzAXD0bnTHfkBl1M83ZyvUs7D5R16qeAbG0jfbp7wQC+1fpCXno3
+	2hLLWyVV4VTZCNgPE4Ho8V5kboQMg9TNGsZbJLOG9D+8jkH0S308qBmkxRaxjVwr
+	D2OMF9MJKzDXYpVLREvRsCoaaxNF29rcMNmZwTzWeJ0HPjrOPzz1X+ZFnWxG7jUJ
+	PPdAH6fxULlwqUAhlpkoX+CrJuA5QmmVj8zpw5ojO0eFnNTj1DtHg==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uepant-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:33:21 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYHET264879;
-	Mon, 21 Dec 2026 14:33:20 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rgw3vx-1
+	Mon, 21 Dec 2026 14:33:39 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYHTO2224395;
+	Mon, 21 Dec 2026 14:33:38 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffw036-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:33:20 +0000 (GMT)
+	Mon, 21 Dec 2026 14:33:38 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEXJZf26804976
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEXbFZ21365490
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 14:33:19 GMT
+	Mon, 21 Dec 2026 14:33:37 GMT
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 315E75805E;
-	Mon, 21 Dec 2026 14:33:19 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 763C05805A;
+	Mon, 21 Dec 2026 14:33:37 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AD62258052;
-	Mon, 21 Dec 2026 14:33:10 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id F178C58052;
+	Mon, 21 Dec 2026 14:33:28 +0000 (GMT)
 Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
 	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 14:33:10 +0000 (GMT)
+	Mon, 21 Dec 2026 14:33:28 +0000 (GMT)
 From: Narayana Murty N <nnmlinux@linux.ibm.com>
 To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
 Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
@@ -91,9 +91,9 @@ Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
         linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
         linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 10/15] vfio: selftests: Support sPAPR DMA memory registration
-Date: Mon, 21 Dec 2026 20:01:04 +0530
-Message-ID: <20261221143109.90438-11-nnmlinux@linux.ibm.com>
+Subject: [PATCH 12/15] vfio: selftests: Handle limited IOVA space
+Date: Mon, 21 Dec 2026 20:01:06 +0530
+Message-ID: <20261221143109.90438-13-nnmlinux@linux.ibm.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
 References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
@@ -109,494 +109,331 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: -TOQvjBfSjiXyLAvklY3FgzFud07KpBC
-X-Proofpoint-GUID: mn04G8Uk9yXb8AxKTrUC1LlkTwW3nYig
-X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2938b2 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX+HWzDAMLeXGG
+ zfWHefbGF8dBZhxfFwU4rb3RbjILtW8NmJVRrKWMCSxf15fCg9REgfgNMmFGqQJPwPtfSYFznCr
+ tTOx/1Ui2lkcmq7g1SV8VmI/qozEFXyxR/uKycTaw+gg3psaIFntucKzTwf2sD0OzDjkXORHINQ
+ DsLBDY2cYOB2wkIj45Kons8jGwMw3D8Xj7NLl2F8dlvFWwhpoFi55cBjkj5RyqcmQPkuUswsZeA
+ hzq7z2aDRCO4RIudKsCEzlkGNt4cCWmelwX7eoDtlxbM0Uf+IkbVirxL0/4wbjJMAYOKaWVSxhu
+ Gb079Ua8VoDO5IGhWXfiQuEk4muZg/i5MpEblR5hLRAGRU4ibcVbHWUTRkVdrRcAbHhmrPb8OvC
+ tukZ0pK+IL+YvV2N4EhzGOP91kKW+achgTHjdZVZFnyVNdgpr53WausneFXGtc/PM3Gdnb51LV2
+ 9qzto5O/GkdQUnm/Yxg==
+X-Proofpoint-ORIG-GUID: 0ZyXAdkG6b-jhMkVvCXYeqJH9Dd46I7L
+X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2938c3 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=IlgKQ0ne6QIFjxEIP1cA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX1vAxrHA9Bwte
- tEexinjj0dBKyUAX5sUapwysP389APcNBQGX4mT8bY0mg2rhliJvQ32kMBF8kVpWf03M+n0hp+F
- uQJcd05O+ghLmB9K1jWU+IUJmGaouio=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX1PJGIFcFoW5Q
- 6njolfZPPp9AG0EWQH+Sx6D1jDboVq1oon/nw6XArXqplLCrJ+yg7XOdLfE0Nl0mfA0tW2MhWAe
- OJ4sNiFtnoZV+6EN3OVReEKAAo3jH41ghx5zSZcvGeWXfVKYxcXrTgiMwO8vEU+gB/rai3ts9Td
- PZC3OjQG5o9WvssJ54OPiggAd0VkkDSuonqqrOEVUOPFqZD2wxVxGOw0472jAag7Nd8lTvi+e4y
- v52HVRDWybr+TBjfrgwqjkoiIrZbnRX47xOo199+li3OGyz2IZJt0vlRqjNuM6yCR6DMhQH2IYY
- Sr7g4OJu3ZrxMj55stYAYwSofnbOS7ZA7nnc1oWG4yAPZ16pshW3urfGUWQWldrF2fnJZiV8Vii
- daGFIcPUcenEeyr0BFpbQxyBplpdWhhWRW4ZCyRO9jofuWYw5M5y1f1wjgxA/bZNEgTM1j2sp1H
- Xq10jqAaxsWr865svxg==
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=uVBEVuNriHI9sqBnhD4A:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX+p2Vb1Yb2TNU
+ RExKWohsjfX2MPt7tHs24Saalula8Da3jog+OVwEiJ4QxZcPfR+myuMWEC9xRWoxkbrPds39tlz
+ xxWqIh7AXh0iD0gJ/8z9zL6xx91mY0s=
+X-Proofpoint-GUID: 1bcrTbCBSrm8cb7r6t6GOrz8khi1YxHn
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
- impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210035
+ phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210035
 
-Register memory before DMA mapping and unregister it after unmapping,
-as required by the sPAPR TCE v2 IOMMU.
+The IOVA allocator terminates the test when an allocation cannot fit,
+preventing tests from skipping on IOMMUs with small DMA windows.
 
-Track mapping and registration state separately so failed cleanup
-can be retried. Preserve mapping errors, account for unmapped bytes
-before an error, and exclude unmapped regions from address translation.
+Add a fallible allocation helper that distinguishes invalid sizes
+from insufficient IOVA space. Check the actual allocation requirements
+of the affected fixtures and skip when they cannot be satisfied.
 
-Reject duplicate mapping of tracked regions and untracked sPAPR
-unmaps that overlap tracked mappings. Normalize positive VFIO ioctl
-error returns to -EINVAL.
-
-Enable sPAPR TCE v2 as the preferred default where supported.
+Add hardware-independent allocator tests.
 
 Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
 ---
- Documentation/driver-api/vfio-selftests.rst   |   4 +-
- .../vfio/lib/include/libvfio/iommu.h          |  36 +++++
- .../vfio/lib/include/libvfio/iommu_spapr.h    |  43 ++++++
- tools/testing/selftests/vfio/lib/iommu.c      |  81 ++++++++++--
- .../testing/selftests/vfio/lib/iommu_spapr.c  | 124 ++++++++++++++++++
- 5 files changed, 275 insertions(+), 13 deletions(-)
+ tools/testing/selftests/vfio/Makefile         |  1 +
+ .../vfio/lib/include/libvfio/iommu.h          |  7 ++
+ .../vfio/lib/include/libvfio/iova_allocator.h |  1 +
+ tools/testing/selftests/vfio/lib/iommu.c      | 15 ++++
+ .../selftests/vfio/lib/iova_allocator.c       | 28 +++++--
+ .../vfio/vfio_dma_mapping_mmio_test.c         |  7 ++
+ .../selftests/vfio/vfio_dma_mapping_test.c    |  4 +
+ .../selftests/vfio/vfio_iova_allocator_test.c | 79 +++++++++++++++++++
+ .../selftests/vfio/vfio_pci_driver_test.c     | 15 ++++
+ 9 files changed, 150 insertions(+), 7 deletions(-)
+ create mode 100644 tools/testing/selftests/vfio/vfio_iova_allocator_test.c
 
-diff --git a/Documentation/driver-api/vfio-selftests.rst b/Documentation/driver-api/vfio-selftests.rst
-index a834cc7e7110..d3d025debf8f 100644
---- a/Documentation/driver-api/vfio-selftests.rst
-+++ b/Documentation/driver-api/vfio-selftests.rst
-@@ -82,8 +82,8 @@ variant per mode. Variants whose mode is not supported by the running kernel
- are reported as skipped.
- 
- Tests that use a single IOMMU mode pick one with ``iommu_default_mode()``. By
--default this is the first supported mode out of ``iommufd``,
--``vfio_type1v2_iommu`` and ``vfio_type1_iommu``. A specific mode
-+default this is the first supported mode out of ``vfio_spapr_tce_v2_iommu``,
-+``iommufd``, ``vfio_type1v2_iommu`` and ``vfio_type1_iommu``. A specific mode
- can be requested with the ``VFIO_SELFTESTS_IOMMU_MODE`` environment variable:
- 
- .. code-block:: sh
+diff --git a/tools/testing/selftests/vfio/Makefile b/tools/testing/selftests/vfio/Makefile
+index 2eee87de1051..bc93aa60f2a4 100644
+--- a/tools/testing/selftests/vfio/Makefile
++++ b/tools/testing/selftests/vfio/Makefile
+@@ -48,6 +48,7 @@ CFLAGS = $(KHDR_INCLUDES)
+ TEST_GEN_PROGS += vfio_dma_mapping_test
+ TEST_GEN_PROGS += vfio_dma_mapping_mmio_test
+ TEST_GEN_PROGS += vfio_iommufd_setup_test
++TEST_GEN_PROGS += vfio_iova_allocator_test
+ TEST_GEN_PROGS += vfio_pci_device_test
+ TEST_GEN_PROGS += vfio_pci_device_init_perf_test
+ TEST_GEN_PROGS += vfio_pci_driver_test
 diff --git a/tools/testing/selftests/vfio/lib/include/libvfio/iommu.h b/tools/testing/selftests/vfio/lib/include/libvfio/iommu.h
-index bab63fe85397..3ac8528f25e3 100644
+index 3ac8528f25e3..61f0ce6b6f72 100644
 --- a/tools/testing/selftests/vfio/lib/include/libvfio/iommu.h
 +++ b/tools/testing/selftests/vfio/lib/include/libvfio/iommu.h
-@@ -22,6 +22,20 @@ struct dma_region {
- 	void *vaddr;
- 	iova_t iova;
- 	u64 size;
-+
-+	/*
-+	 * Set while the region is DMA mapped into the IOMMU.
-+	 */
-+	bool mapped;
-+
-+	/*
-+	 * Set while the memory of this region is registered with the IOMMU,
-+	 * which the sPAPR TCE v2 IOMMU requires before the memory can be
-+	 * mapped. Managed by __iommu_map() and __iommu_unmap(). A region that
-+	 * is no longer mapped but is still registered, because unregistering
-+	 * failed, can be passed to __iommu_unmap() again to retry.
-+	 */
-+	bool registered;
- };
- 
- struct iommu {
-@@ -58,6 +72,28 @@ const char *iommu_default_mode(void);
- struct iommu *iommu_init(const char *iommu_mode);
- void iommu_cleanup(struct iommu *iommu);
+@@ -81,6 +81,13 @@ int vfio_iommu_map(struct iommu *iommu, struct dma_region *region);
+ int vfio_iommu_unmap(struct iommu *iommu, struct dma_region *region,
+ 		     u64 *unmapped);
  
 +/*
-+ * Map and unmap with the VFIO_IOMMU_MAP_DMA/UNMAP_DMA ioctls of the legacy
-+ * container. Returns 0 or -errno. These do not track @region. Shared by the
-+ * Type1 and sPAPR TCE v2 backends, which use the same ioctl layout.
++ * Return true if one of the IOVA ranges of @iommu can hold @size bytes. Tests
++ * that allocate large IOVA regions can use this to skip on IOMMUs with a small
++ * IOVA space, e.g. the sPAPR default window.
 + */
-+int vfio_iommu_map(struct iommu *iommu, struct dma_region *region);
-+int vfio_iommu_unmap(struct iommu *iommu, struct dma_region *region,
-+		     u64 *unmapped);
++bool iommu_iova_range_fits(struct iommu *iommu, u64 size);
 +
-+/*
-+ * Return true if @region is on the list of regions that @iommu tracks. A region
-+ * is tracked from a successful map until it is unmapped and, for the sPAPR TCE
-+ * v2 IOMMU, unregistered. Only the address of @region is looked at.
-+ */
-+bool iommu_region_tracked(const struct iommu *iommu,
-+			  const struct dma_region *region);
-+
-+/*
-+ * Map @region. Returns -EEXIST, and leaves @region and the tracking state as
-+ * they are, if @region is already tracked. @iommu keeps a pointer to @region
-+ * while it is tracked, so @region must stay valid until it is unmapped.
-+ */
- int __iommu_map(struct iommu *iommu, struct dma_region *region);
+ /*
+  * Return true if @region is on the list of regions that @iommu tracks. A region
+  * is tracked from a successful map until it is unmapped and, for the sPAPR TCE
+diff --git a/tools/testing/selftests/vfio/lib/include/libvfio/iova_allocator.h b/tools/testing/selftests/vfio/lib/include/libvfio/iova_allocator.h
+index c7c0796a757f..ff9fab560a6d 100644
+--- a/tools/testing/selftests/vfio/lib/include/libvfio/iova_allocator.h
++++ b/tools/testing/selftests/vfio/lib/include/libvfio/iova_allocator.h
+@@ -17,6 +17,7 @@ struct iova_allocator {
  
- static inline void iommu_map(struct iommu *iommu, struct dma_region *region)
-diff --git a/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h b/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
-index ab704d44f779..5866c211d079 100644
---- a/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
-+++ b/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
-@@ -146,6 +146,33 @@ u32 iommu_spapr_ddw_max_page_shift(const struct iommu *iommu);
- struct iommu_iova_range *iommu_spapr_iova_ranges(struct iommu *iommu,
- 						 u32 *nranges);
+ struct iova_allocator *iova_allocator_init(struct iommu *iommu);
+ void iova_allocator_cleanup(struct iova_allocator *allocator);
++int __iova_allocator_alloc(struct iova_allocator *allocator, size_t size, iova_t *out_iova);
+ iova_t iova_allocator_alloc(struct iova_allocator *allocator, size_t size);
  
-+/*
-+ * Map @region into the active window. The memory of @region is registered
-+ * first, as required by the sPAPR TCE v2 IOMMU, and left unregistered again
-+ * if mapping fails. Returns 0 or -errno; the errno of the failing step is
-+ * returned.
-+ */
-+int iommu_spapr_map(struct iommu *iommu, struct dma_region *region);
-+
-+/*
-+ * Unmap @region and unregister its memory. Once the unmap succeeded the region
-+ * is not tracked as mapped any more, even if unregistering fails; the error of
-+ * unregistering is returned and region->registered stays set so that calling
-+ * this function again retries it.
-+ *
-+ * A region that is not tracked is an independent request, which is passed to
-+ * the kernel as is and does not touch memory registration. It must not overlap
-+ * a tracked mapping, which is refused with -EBUSY.
-+ */
-+int iommu_spapr_unmap(struct iommu *iommu, struct dma_region *region,
-+		      u64 *unmapped);
-+
-+/*
-+ * Unmap and unregister every tracked region. Stops at the first error, which
-+ * is returned together with the number of bytes unmapped so far.
-+ */
-+int iommu_spapr_unmap_all(struct iommu *iommu, u64 *unmapped);
-+
- #else /* !__powerpc64__ */
- 
- static inline int
-@@ -207,6 +234,22 @@ iommu_spapr_iova_ranges(struct iommu *iommu, u32 *nranges)
- 	return NULL;
- }
- 
-+static inline int iommu_spapr_map(struct iommu *iommu, struct dma_region *region)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline int iommu_spapr_unmap(struct iommu *iommu,
-+				    struct dma_region *region, u64 *unmapped)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline int iommu_spapr_unmap_all(struct iommu *iommu, u64 *unmapped)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
- #endif /* __powerpc64__ */
- 
- #endif /* SELFTESTS_VFIO_LIB_INCLUDE_LIBVFIO_IOMMU_SPAPR_H */
+ #endif /* SELFTESTS_VFIO_LIB_INCLUDE_LIBVFIO_IOVA_ALLOCATOR_H */
 diff --git a/tools/testing/selftests/vfio/lib/iommu.c b/tools/testing/selftests/vfio/lib/iommu.c
-index 5665be7db1e6..1f6183fcb693 100644
+index 1f6183fcb693..bd0d03fa594e 100644
 --- a/tools/testing/selftests/vfio/lib/iommu.c
 +++ b/tools/testing/selftests/vfio/lib/iommu.c
-@@ -24,9 +24,11 @@
- 
- /*
-  * Backends considered by iommu_default_mode(), in order of preference. The
-- * first one the running kernel supports wins.
-+ * first one the running kernel supports wins. The sPAPR TCE driver only exists
-+ * in PowerPC kernels, so it is only ever selected there.
-  */
- static const char * const default_iommu_modes[] = {
-+	MODE_VFIO_SPAPR_TCE_V2_IOMMU,
- 	MODE_IOMMUFD,
- 	MODE_VFIO_TYPE1V2_IOMMU,
- 	MODE_VFIO_TYPE1_IOMMU,
-@@ -86,6 +88,9 @@ int __iommu_hva2iova(struct iommu *iommu, void *vaddr, iova_t *iova)
- 	struct dma_region *region;
- 
- 	list_for_each_entry(region, &iommu->dma_regions, link) {
-+		if (!region->mapped)
-+			continue;
-+
- 		if (vaddr < region->vaddr)
- 			continue;
- 
-@@ -112,7 +117,22 @@ iova_t iommu_hva2iova(struct iommu *iommu, void *vaddr)
- 	return iova;
- }
- 
--static int vfio_iommu_map(struct iommu *iommu, struct dma_region *region)
-+/*
-+ * Convert the result of VFIO_IOMMU_MAP_DMA/UNMAP_DMA to 0 or -errno.
-+ *
-+ * The sPAPR TCE driver returns the result of its parameter checks as is, and
-+ * those are boolean expressions: a rejected IOVA or vaddr makes the ioctl
-+ * return 1 and leaves errno alone. Do not report that as success.
-+ */
-+static int vfio_iommu_ioctl_ret(int ret)
-+{
-+	if (ret < 0)
-+		return -errno;
-+
-+	return ret ? -EINVAL : 0;
-+}
-+
-+int vfio_iommu_map(struct iommu *iommu, struct dma_region *region)
- {
- 	struct vfio_iommu_type1_dma_map args = {
- 		.argsz = sizeof(args),
-@@ -122,10 +142,7 @@ static int vfio_iommu_map(struct iommu *iommu, struct dma_region *region)
- 		.size = region->size,
- 	};
- 
--	if (ioctl(iommu->container_fd, VFIO_IOMMU_MAP_DMA, &args))
--		return -errno;
--
--	return 0;
-+	return vfio_iommu_ioctl_ret(ioctl(iommu->container_fd, VFIO_IOMMU_MAP_DMA, &args));
- }
- 
- static int iommufd_map(struct iommu *iommu, struct dma_region *region)
-@@ -147,10 +164,40 @@ static int iommufd_map(struct iommu *iommu, struct dma_region *region)
- 	return 0;
- }
- 
-+bool iommu_region_tracked(const struct iommu *iommu,
-+			  const struct dma_region *region)
-+{
-+	const struct dma_region *curr;
-+
-+	/* Only compares addresses: @region need not be initialized. */
-+	list_for_each_entry(curr, &iommu->dma_regions, link) {
-+		if (curr == region)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- int __iommu_map(struct iommu *iommu, struct dma_region *region)
- {
- 	int ret;
- 
-+	/*
-+	 * A tracked region is mapped, or the sPAPR TCE v2 IOMMU still holds its
-+	 * registration after a failed cleanup. Initializing it again below
-+	 * would corrupt the list and lose that state.
-+	 */
-+	if (iommu_region_tracked(iommu, region))
-+		return -EEXIST;
-+
-+	/* The sPAPR backend has its own region state, see iommu_spapr_map(). */
-+	if (iommu_is_spapr(iommu))
-+		return iommu_spapr_map(iommu, region);
-+
-+	/* A region that fails to map must still be safe to pass to unmap. */
-+	INIT_LIST_HEAD(&region->link);
-+	region->mapped = false;
-+
- 	if (iommu->iommufd)
- 		ret = iommufd_map(iommu, region);
- 	else
-@@ -159,6 +206,7 @@ int __iommu_map(struct iommu *iommu, struct dma_region *region)
- 	if (ret)
- 		return ret;
- 
-+	region->mapped = true;
- 	list_add(&region->link, &iommu->dma_regions);
- 
- 	return 0;
-@@ -172,9 +220,11 @@ static int __vfio_iommu_unmap(int fd, u64 iova, u64 size, u32 flags, u64 *unmapp
- 		.size = size,
- 		.flags = flags,
- 	};
-+	int ret;
- 
--	if (ioctl(fd, VFIO_IOMMU_UNMAP_DMA, &args))
--		return -errno;
-+	ret = vfio_iommu_ioctl_ret(ioctl(fd, VFIO_IOMMU_UNMAP_DMA, &args));
-+	if (ret)
-+		return ret;
- 
- 	if (unmapped)
- 		*unmapped = args.size;
-@@ -182,8 +232,8 @@ static int __vfio_iommu_unmap(int fd, u64 iova, u64 size, u32 flags, u64 *unmapp
- 	return 0;
- }
- 
--static int vfio_iommu_unmap(struct iommu *iommu, struct dma_region *region,
--			    u64 *unmapped)
-+int vfio_iommu_unmap(struct iommu *iommu, struct dma_region *region,
-+		     u64 *unmapped)
- {
- 	return __vfio_iommu_unmap(iommu->container_fd, region->iova,
- 				  region->size, 0, unmapped);
-@@ -218,6 +268,9 @@ int __iommu_unmap(struct iommu *iommu, struct dma_region *region, u64 *unmapped)
- {
- 	int ret;
- 
-+	if (iommu_is_spapr(iommu))
-+		return iommu_spapr_unmap(iommu, region, unmapped);
-+
- 	if (iommu->iommufd)
- 		ret = iommufd_unmap(iommu, region, unmapped);
- 	else
-@@ -226,6 +279,7 @@ int __iommu_unmap(struct iommu *iommu, struct dma_region *region, u64 *unmapped)
- 	if (ret)
- 		return ret;
- 
-+	region->mapped = false;
- 	list_del_init(&region->link);
- 
- 	return 0;
-@@ -236,6 +290,9 @@ int __iommu_unmap_all(struct iommu *iommu, u64 *unmapped)
- 	int ret;
- 	struct dma_region *curr, *next;
- 
-+	if (iommu_is_spapr(iommu))
-+		return iommu_spapr_unmap_all(iommu, unmapped);
-+
- 	if (iommu->iommufd)
- 		ret = __iommufd_unmap(iommu->iommufd, 0, UINT64_MAX,
- 				      iommu->ioas_id, unmapped);
-@@ -246,8 +303,10 @@ int __iommu_unmap_all(struct iommu *iommu, u64 *unmapped)
- 	if (ret)
- 		return ret;
- 
--	list_for_each_entry_safe(curr, next, &iommu->dma_regions, link)
-+	list_for_each_entry_safe(curr, next, &iommu->dma_regions, link) {
-+		curr->mapped = false;
- 		list_del_init(&curr->link);
-+	}
- 
- 	return 0;
- }
-diff --git a/tools/testing/selftests/vfio/lib/iommu_spapr.c b/tools/testing/selftests/vfio/lib/iommu_spapr.c
-index 63a105b6c614..ea89bbcf3ada 100644
---- a/tools/testing/selftests/vfio/lib/iommu_spapr.c
-+++ b/tools/testing/selftests/vfio/lib/iommu_spapr.c
-@@ -268,3 +268,127 @@ struct iommu_iova_range *iommu_spapr_iova_ranges(struct iommu *iommu,
- 	*nranges = 1;
+@@ -481,6 +481,21 @@ struct iommu_iova_range *iommu_iova_ranges(struct iommu *iommu, u32 *nranges)
  	return ranges;
  }
+ 
++bool iommu_iova_range_fits(struct iommu *iommu, u64 size)
++{
++	struct iova_allocator *allocator = iova_allocator_init(iommu);
++	int ret;
++
++	/* Ask a fresh allocator, so that the size and alignment rules match. */
++	ret = __iova_allocator_alloc(allocator, size, NULL);
++	iova_allocator_cleanup(allocator);
++
++	VFIO_ASSERT_TRUE(!ret || ret == -ENOSPC,
++			 "Invalid IOVA size 0x%llx\n", (unsigned long long)size);
++
++	return !ret;
++}
++
+ static u32 iommufd_ioas_alloc(int iommufd)
+ {
+ 	struct iommu_ioas_alloc args = {
+diff --git a/tools/testing/selftests/vfio/lib/iova_allocator.c b/tools/testing/selftests/vfio/lib/iova_allocator.c
+index a8e5815a1b16..526956487bdf 100644
+--- a/tools/testing/selftests/vfio/lib/iova_allocator.c
++++ b/tools/testing/selftests/vfio/lib/iova_allocator.c
+@@ -49,20 +49,19 @@ void iova_allocator_cleanup(struct iova_allocator *allocator)
+ 	free(allocator);
+ }
+ 
+-iova_t iova_allocator_alloc(struct iova_allocator *allocator, size_t size)
++int __iova_allocator_alloc(struct iova_allocator *allocator, size_t size, iova_t *out_iova)
+ {
+-	VFIO_ASSERT_GT(size, 0, "Invalid size arg, zero\n");
++	if (!size || size > rounddown_pow_of_two(SIZE_MAX))
++		return -EINVAL;
+ 
+-	VFIO_ASSERT_LE(size, rounddown_pow_of_two(SIZE_MAX),
+-		       "Invalid size arg, too large (%zu)\n", size);
+ 	size = roundup_pow_of_two(size);
+ 
+ 	for (;;) {
+ 		struct iommu_iova_range *range;
+ 		iova_t iova, last;
+ 
+-		VFIO_ASSERT_LT(allocator->range_idx, allocator->nranges,
+-			       "IOVA allocator out of space\n");
++		if (allocator->range_idx >= allocator->nranges)
++			return -ENOSPC;
+ 
+ 		range = &allocator->ranges[allocator->range_idx];
+ 		iova = range->start + allocator->range_offset;
+@@ -87,10 +86,25 @@ iova_t iova_allocator_alloc(struct iova_allocator *allocator, size_t size)
+ 			allocator->range_offset = last - range->start + 1;
+ 		}
+ 
+-		return iova;
++		if (out_iova)
++			*out_iova = iova;
++
++		return 0;
+ 
+ next_range:
+ 		allocator->range_idx++;
+ 		allocator->range_offset = 0;
+ 	}
+ }
++
++iova_t iova_allocator_alloc(struct iova_allocator *allocator, size_t size)
++{
++	iova_t iova;
++	int ret;
++
++	ret = __iova_allocator_alloc(allocator, size, &iova);
++	VFIO_ASSERT_NE(ret, -EINVAL, "Invalid size arg (%zu)\n", size);
++	VFIO_ASSERT_EQ(ret, 0, "IOVA allocator out of space\n");
++
++	return iova;
++}
+diff --git a/tools/testing/selftests/vfio/vfio_dma_mapping_mmio_test.c b/tools/testing/selftests/vfio/vfio_dma_mapping_mmio_test.c
+index d7f25ef77671..0de7b6b300c3 100644
+--- a/tools/testing/selftests/vfio/vfio_dma_mapping_mmio_test.c
++++ b/tools/testing/selftests/vfio/vfio_dma_mapping_mmio_test.c
+@@ -105,6 +105,10 @@ static void do_mmio_map_test(struct iommu *iommu,
+ 
+ TEST_F(vfio_dma_mapping_mmio_test, map_full_bar)
+ {
++	if (!iommu_iova_range_fits(self->iommu, self->bar->info.size))
++		SKIP(return, "IOVA space too small for BAR (size=0x%llx)",
++		     self->bar->info.size);
++
+ 	do_mmio_map_test(self->iommu, self->iova_allocator,
+ 			 self->bar->vaddr, self->bar->info.size);
+ }
+@@ -125,6 +129,9 @@ TEST_F(vfio_dma_mapping_mmio_test, map_bar_misaligned)
+ 	size_t size = min_t(size_t, self->bar->info.size, SZ_1G);
+ 	void *vaddr;
+ 
++	if (!iommu_iova_range_fits(self->iommu, size))
++		SKIP(return, "IOVA space too small for BAR (size=0x%zx)", size);
++
+ 	vaddr = mmap_reserve(size, SZ_1G, getpagesize());
+ 	vaddr = mmap(vaddr, size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED,
+ 		     self->device->fd, self->bar->info.offset);
+diff --git a/tools/testing/selftests/vfio/vfio_dma_mapping_test.c b/tools/testing/selftests/vfio/vfio_dma_mapping_test.c
+index 23887123bf6c..2a86ce7762e9 100644
+--- a/tools/testing/selftests/vfio/vfio_dma_mapping_test.c
++++ b/tools/testing/selftests/vfio/vfio_dma_mapping_test.c
+@@ -141,6 +141,10 @@ TEST_F(vfio_dma_mapping_test, dma_map_unmap)
+ 	u64 unmapped;
+ 	int rc;
+ 
++	if (!iommu_iova_range_fits(self->iommu, size))
++		SKIP(return, "IOVA space too small for 0x%llx bytes\n",
++		     (unsigned long long)size);
++
+ 	region.vaddr = mmap(NULL, size, PROT_READ | PROT_WRITE, flags, -1, 0);
+ 
+ 	/* Skip the test if there aren't enough HugeTLB pages available. */
+diff --git a/tools/testing/selftests/vfio/vfio_iova_allocator_test.c b/tools/testing/selftests/vfio/vfio_iova_allocator_test.c
+new file mode 100644
+index 000000000000..ca340579ff07
+--- /dev/null
++++ b/tools/testing/selftests/vfio/vfio_iova_allocator_test.c
+@@ -0,0 +1,79 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Tests for the IOVA allocator that need no device or IOMMU.
++ */
++#include <errno.h>
++
++#include <linux/sizes.h>
++
++#include <libvfio.h>
++
++#include "../kselftest_harness.h"
++
++#define GIB	(1ULL << 30)
++
++static struct iova_allocator make_allocator(struct iommu_iova_range *range,
++					    iova_t start, iova_t last)
++{
++	*range = (struct iommu_iova_range){
++		.start = start,
++		.last = last,
++	};
++
++	return (struct iova_allocator){
++		.ranges = range,
++		.nranges = 1,
++	};
++}
 +
 +/*
-+ * Return true if [@iova, @last] overlaps a region that is mapped. The ranges of
-+ * tracked regions do not wrap around, which iommu_spapr_map() checked.
++ * A range that cannot hold one 4 GiB aligned block can still hold the three
++ * 1 GiB allocations of vfio_pci_driver_test.
 + */
-+static bool spapr_range_overlaps_mapping(const struct iommu *iommu, u64 iova,
-+					 u64 last)
++TEST(allocations_fit_where_aligned_block_does_not)
 +{
-+	const struct dma_region *curr;
++	struct iommu_iova_range range;
++	struct iova_allocator allocator = make_allocator(&range, GIB, 5 * GIB - 1);
++	struct iova_allocator copy = allocator;
++	iova_t iova;
 +
-+	list_for_each_entry(curr, &iommu->dma_regions, link) {
-+		if (!curr->mapped)
-+			continue;
++	ASSERT_EQ(-ENOSPC, __iova_allocator_alloc(&copy, 4 * GIB, NULL));
 +
-+		if (iova <= curr->iova + curr->size - 1 && curr->iova <= last)
-+			return true;
-+	}
++	/* Allocating from a copy does not move the original. */
++	copy = allocator;
++	ASSERT_EQ(0, __iova_allocator_alloc(&copy, GIB, &iova));
++	ASSERT_EQ(GIB, iova);
++	ASSERT_EQ(0, __iova_allocator_alloc(&copy, GIB, &iova));
++	ASSERT_EQ(2 * GIB, iova);
++	ASSERT_EQ(0, __iova_allocator_alloc(&copy, GIB, &iova));
++	ASSERT_EQ(3 * GIB, iova);
++	ASSERT_EQ(0, allocator.range_idx);
++	ASSERT_EQ(0, allocator.range_offset);
 +
-+	return false;
++	/* The same sequence on the original gets the same addresses. */
++	ASSERT_EQ(GIB, iova_allocator_alloc(&allocator, GIB));
++	ASSERT_EQ(2 * GIB, iova_allocator_alloc(&allocator, GIB));
++	ASSERT_EQ(3 * GIB, iova_allocator_alloc(&allocator, GIB));
 +}
 +
-+int iommu_spapr_map(struct iommu *iommu, struct dma_region *region)
++TEST(out_of_space_is_not_invalid_argument)
 +{
-+	int ret;
++	struct iommu_iova_range range;
++	struct iova_allocator allocator = make_allocator(&range, GIB, 2 * GIB - 1);
++	struct iova_allocator copy = allocator;
 +
-+	/* __iommu_map() has rejected a tracked region, so this one is new. */
-+	INIT_LIST_HEAD(&region->link);
-+	region->mapped = false;
-+	region->registered = false;
-+
-+	ret = vfio_iommu_spapr_register_memory(iommu, region->vaddr, region->size);
-+	if (ret)
-+		return ret;
-+
-+	region->registered = true;
-+
-+	/* vfio_iommu_map() returns the errno of the ioctl, which is kept in ret. */
-+	ret = vfio_iommu_map(iommu, region);
-+	if (!ret) {
-+		region->mapped = true;
-+		list_add(&region->link, &iommu->dma_regions);
-+		return 0;
-+	}
-+
-+	if (!vfio_iommu_spapr_unregister_memory(iommu, region->vaddr, region->size))
-+		region->registered = false;
-+	else
-+		list_add(&region->link, &iommu->dma_regions);
-+
-+	return ret;
-+}
-+
-+int iommu_spapr_unmap(struct iommu *iommu, struct dma_region *region,
-+		      u64 *unmapped)
-+{
-+	u64 last;
-+	int ret;
-+
-+	if (unmapped)
-+		*unmapped = 0;
-+
-+	if (!region->size)
-+		return -EINVAL;
-+
-+	if (check_add_overflow(region->iova, region->size - 1, &last))
-+		return -EOVERFLOW;
++	/* Invalid sizes are rejected without looking at the ranges. */
++	ASSERT_EQ(-EINVAL, __iova_allocator_alloc(&allocator, 0, NULL));
++	ASSERT_EQ(-EINVAL, __iova_allocator_alloc(&allocator, SIZE_MAX, NULL));
++	ASSERT_EQ(0, allocator.range_idx);
 +
 +	/*
-+	 * A region that is not tracked is an independent unmap request, e.g.
-+	 * for a range that was never mapped. Let the kernel judge it like the
-+	 * other backends do, and do not touch memory registration, which this
-+	 * request has not made. Unmapping part of a tracked mapping this way
-+	 * would leave the region marked as mapped, so it is refused: unmap
-+	 * the region that was mapped instead.
++	 * A request that does not fit gives up the range, which is why callers
++	 * that only want to know whether something fits ask a copy.
 +	 */
-+	if (!iommu_region_tracked(iommu, region)) {
-+		if (spapr_range_overlaps_mapping(iommu, region->iova, last))
-+			return -EBUSY;
-+
-+		return vfio_iommu_unmap(iommu, region, unmapped);
-+	}
-+
-+	/* If the region is currently mapped, unmap it first. */
-+	if (region->mapped) {
-+		ret = vfio_iommu_unmap(iommu, region, unmapped);
-+		if (ret)
-+			return ret;
-+
-+		region->mapped = false;
-+	}
-+
-+	if (!region->registered) {
-+		list_del_init(&region->link);
-+		return 0;
-+	}
-+
-+	ret = vfio_iommu_spapr_unregister_memory(iommu, region->vaddr, region->size);
-+	if (ret)
-+		return ret;
-+
-+	region->registered = false;
-+	list_del_init(&region->link);
-+	return 0;
++	ASSERT_EQ(-ENOSPC, __iova_allocator_alloc(&copy, 2 * GIB, NULL));
++	ASSERT_EQ(-ENOSPC, __iova_allocator_alloc(&copy, SZ_4K, NULL));
++	ASSERT_EQ(0, __iova_allocator_alloc(&allocator, GIB, NULL));
 +}
 +
-+int iommu_spapr_unmap_all(struct iommu *iommu, u64 *unmapped)
-+{
-+	struct dma_region *curr, *next;
-+	u64 total = 0, region_unmapped = 0;
-+	int ret = 0;
++TEST_HARNESS_MAIN
+diff --git a/tools/testing/selftests/vfio/vfio_pci_driver_test.c b/tools/testing/selftests/vfio/vfio_pci_driver_test.c
+index 0202c1212b05..c1f0fda3e8fa 100644
+--- a/tools/testing/selftests/vfio/vfio_pci_driver_test.c
++++ b/tools/testing/selftests/vfio/vfio_pci_driver_test.c
+@@ -86,6 +86,21 @@ FIXTURE_SETUP(vfio_pci_driver_test)
+ 
+ 	driver = &self->device->driver;
+ 
++	/*
++	 * Check that the allocator has enough space for the allocations made
++	 * below, in the same order and with the same sizes: the 1G memcpy
++	 * region, the driver's region and a 1G unmapped IOVA. Do that on a
++	 * copy so that the allocator itself is left as it is. The harness does
++	 * not run the teardown if the setup skips the test.
++	 */
++	struct iova_allocator test_alloc = *self->iova_allocator;
 +
-+	list_for_each_entry_safe(curr, next, &iommu->dma_regions, link) {
-+		region_unmapped = 0;
-+		ret = iommu_spapr_unmap(iommu, curr, &region_unmapped);
-+		total += region_unmapped;
-+		if (ret)
-+			break;
-+	}
++	if (__iova_allocator_alloc(&test_alloc, SZ_1G, NULL) ||
++	    (driver->region.size &&
++	     __iova_allocator_alloc(&test_alloc, driver->region.size, NULL)) ||
++	    __iova_allocator_alloc(&test_alloc, SZ_1G, NULL))
++		SKIP(return, "IOVA space too small\n");
 +
-+	if (unmapped)
-+		*unmapped = total;
-+
-+	return ret;
-+}
+ 	region_setup(self->iommu, self->iova_allocator, &self->memcpy_region, SZ_1G);
+ 	region_setup(self->iommu, self->iova_allocator, &driver->region,
+ 		     driver->region.size);
 -- 
 2.54.0
 
