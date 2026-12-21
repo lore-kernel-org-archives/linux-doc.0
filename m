@@ -1,69 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797891643;
-	b=vZy6TLfYdmtOp5EjSsFoxfCHeFpQ5Z77EUQYZNNLZh4sYrxoiB4GuvlywE0eothIPAOX
-	 kSuGK7UBh/ngtFa2/J3tEDk0U1I85tCQlkcP1yRzH9UzPL8KmFfyecqCF4FKY6Mgd56Pi
-	 Fc9/ypOUY/DRQCo6ooip/KjhnvcOD1nIkXboUVh/tohLLjQLYxHFVWFtQUWCcA7y3KFUs
-	 ds57HjVlOiWO8/VU5MJUdUwTOqSl9Q8usywhH0BvIFKxgLgj73eBOrow3T8eA30oUyyD+
-	 HI8VaS0kzx3jtixLwyNJhDot9c6C+XmuYfzQnFR8s1rarK73TWXDjwnmOgDcTiv0qHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891643;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=emcd/2gVAjICx8ZGmOIRpb+4QS8HN6Sf5j1SGDLs1zQ=;
-	b=vw5C58QycdvLwUcrLPGW6RVEV5ss6ho46krtmQtiRNtYtxGNlFZH4bqPm/qBGTNPlrA4
-	 ajqhpUsImfYKPmX5MlvvGY7peLsTK1jlVm66kOGH4DtzDXfkm3vGmEDJ7oskdDNKjlpKf
-	 j8QTzXnimKFf174DLp5UVGJbQbCjf4mJ8leV2dCopO1nlJCWlsrxb3TP+ci7Sd6Rb1ecC
-	 yFrs+SikmeqeFgA4Cn2meXDkbV8NxX7IcQgNuGLYvf17gSCeSC6CGBz1uGKqc+UM/iCah
-	 MIq6xyi9pcOxZSc1Kuf46WsBg/4Fi8gMTIt2hG56dm+w0tt2eX1nNtYp8a82z2RTndQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=b6UY5x+q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
-Received: from sender5-pp-e109.zoho.com (sender5-pp-e109.zoho.com [165.173.182.109])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797892536;
+	b=LcUM5NrCl37WFLjRs0Ntfser4eLLyFEMOhW3tegqlqBnz7/xpE0q3L43zPpnmG6zbRbC
+	 VqSwKhySXgRpsEnv8q2gdsHR12pJBfxeD1JiZiyJnp4Ydjk2kDXMjCdszUintBd1E5GyJ
+	 SscySm2umjvIOAe0a5u9/23Tve1L0F6cen2YVC1gB9DDmEDWUxgzw9MRS7eFombG/gHp3
+	 vrxK5wAT2d5IS64LVUfsPHui6hYA2zQBPFRWVE+IneB86ioTXyZcKETlojmHQ+bwLS2Xv
+	 X3chnJBaMR3BJTvJnHdYu3de4oKWOFfy46/o16CoC2I1Kc/f457LjMOI884JbCMMBUw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892536;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=drZEgSQK1Lk3ZyYC+DsKRLnJjHwaLloLnwmW4bR+YyI=;
+	b=rF+H3Pju5yVQOuBEedPNAS2LwNmhBV3sEEqm7/exbJX0nATWuWILSp8jsjNhF9a40viC
+	 HTY7IBWI9i7zs8V3dpdP/J/yCcuBtU2Bfq87JGEKHYivLHHzOM4TPF4fmPenidSLAH7tM
+	 C4lHf/6+B53a1ndiA8pdoTO7MR+SmuAh77IvHWTxV9h9LLSXuub6rP+zD3u5EM9xoOWGD
+	 e3TZUpnczn50YzMF3DtJKg71penPrLNzUhH08n8CEd7RRIeH/PlFzTaNg2Va+tql6s9lV
+	 1b4IA2ZrsK2K64yTdD0uLvQsaZC5dyzoYZIvocIAAjExejaA/SPjPJm6W/YU48AdUHA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0uJrVNc;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53437606A31A;
-	Mon, 21 Dec 2026 22:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53437606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F9E606A330
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 22:35:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6F9E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=b6UY5x+q
-ARC-Seal: i=1; a=rsa-sha256; t=1797891371; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Ey/9sThgxal9VIhv8RKM0Gz4r3aPiDV8DiFmMmSmDHH3xFelzL7YNMNVSjVO1EDOZCNiulyyI9swiTabv/cdp8hprLss/ZXctplY8We/1b8lysIbkaE+4pp9LdrEaXjf2Byab0Mw0TS9DPIU5Oq7BwiNmmg1LZoVZi/KqjmJkuc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797891371; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=emcd/2gVAjICx8ZGmOIRpb+4QS8HN6Sf5j1SGDLs1zQ=; 
-	b=g/wsLENKjcQ5YVYCgrqo+itJpEbf8EHtWmdc0s4CCRO510hV0tl8mcetA+tcKup9hh2rezH2G6dOQyCUBl4HIJL5aAGxH4w+lVHKdfb8rfW3ar1ypeAB7e0ErA0xojEPjMGEeITmjAt8uOshBHNNAzvfzVQZUF/7aRajufSd2gM=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=b6UY5x+q1Qd7KLO8PovYtFBkgRaLJ0SrVzVqSEyaQB51bXugV8EjLe3piQYw1Wr86Qjt/qXyB3miDHV8p/vwcyUqeT0HIBrsUY1Qu9j9dRvJ2yT9I9Kvye8dYJCt3DLqHF/csfndEZf2V16r0f52b/nVxTguFty6IClw0ic5HSc=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=emcd/2gVAjICx8ZGmOIRpb+4QS8HN6Sf5j1SGDLs1zQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797891368943303.40182037448994;
-	Mon, 21 Dec 2026 14:16:08 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Jean Delvare <jdelvare@suse.com>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0uJrVNc
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a2761c69fbso360131c88.0
+        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 14:35:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797892535; x=1798497335; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=drZEgSQK1Lk3ZyYC+DsKRLnJjHwaLloLnwmW4bR+YyI=;
+        b=X0uJrVNcGxRnRuw2pkG2EFNKoPcv38iBCtirCI3GHHa5ZmsvdAMEJcfcN9zbXXG8fv
+         oCORCXiiLJeC/m7Mejqmd+zCuUCqvxA2wSYas8kgwYFg3TDoTHdf4MjOXccdzSW9AHYE
+         NnbFIy8UIfE7rK7pL/QSvy2a67siP3Lh/tY+MKxgig25l93fKwk8S/bUW2sAfStmEmVj
+         THBlr+Gqmmkbax7QXWzegg7wyqDCCbAbPw4vxmHMHhJMhE+UAge5ojWyv+Yh1sP79ZyV
+         nkAUZb0QmaNi+A4t8G/MOs2Bru86wM15ph2yDJbt4qOfbA7mnfzagBmAe6E1LxoeuCAT
+         y/qQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797892535; x=1798497335;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=drZEgSQK1Lk3ZyYC+DsKRLnJjHwaLloLnwmW4bR+YyI=;
+        b=VFHCoSmepsoVJZfXiHVuUfQ7ptMjOdBtDUAeW0BrxbkJEp864WW6SnL7wrOeitU71Q
+         mkoEzPiQ1820NdwwwupXrYQOj1Xbr0hgV5ZytgxI2AUJjjQAysYna0ztvHDBaynXgfUl
+         lxzoX43xWwTI23QBFE5IB/DNfaiYOHaezze5Y7xCXg+cvkgewocWwitQHQGt4BTryN8R
+         n9ai079Rc/Q2b0Ay4fAZynGd9ifS8YUtxe49TqKmoiJ0amcxkp6tKZ1nrvENINPMuHjk
+         YBhCIwE0ygGcYABXjcHTr8bputf+WL7evapQhRT4qUdTDNuO4IEv1jTVQWDPg8Fh7HbL
+         HPxw==
+X-Forwarded-Encrypted: i=1; AL+hErErchRVHIP945N9D/eIN246DdidSXLldd9CG892o4lMu1sUGhOm8cgaa59X35D2vo+lZ7zRb9g3fBg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG23BsGoReFR2HaC26v0Fc39DhBH8xubRmTZeMG7NHxWD7UMjmQ
+	siX9SGnEVbziOx5zcTkmXF6BZSWTTqsaztQ1AuFVED8g/VLj3rW2sRUd
+X-Gm-Gg: AZFdTZeJVB/nP1jr2ISocXSiV3awRQDUD0enDsIxfcb9R2205iob2Juwd761LCI5cJR
+	Y7KCn7dBkAn5O8AFNxZFp94FmuclovN+JMqT+VQA96s2Ef9s3OVQ+YcEgz3EiyB0GGkGFP/G+1U
+	1Bdw1gCiav1wd/6TVZmf8KrHz3ochM+B01ObFw9KACy3/EY/3ujB3GOn764gTD+97bM9EW3oq7r
+	NuBADr2NuAtg4YJwnRjMs0R7ngufq31O3MJZy9LUPZA62IGiU3bE0r0LPL6awn7NHqp8JoeW/mK
+	cH07xy+HOJSGze/J2bKLZ2V0/GKqYBNh07N8XZfz+DAS+ez+Tbw6oijBwgFVk/Eb7yucJB0O+UF
+	NJ8YzRlWnbSuCppOKCSXMleY3xWHy/LDFIiIaVoCmhwvelvmZhlsADGQR6LyCo+5KU/+VBUDzbn
+	3f69+V9OzA1PwjMMVwFy43sQcAk//ebc9CWfXgbb90skKyk2PyFudGON2z9nquYanWb9qnxIsCV
+	y24B2nJ7tUHrPqH7Ynmme3tVKpcnxk3c/o0MfPiVtbW7GdGPvnGQi8Cjz3kEXTy9uC8FO8rxaOv
+	fKqZA871HRyvfs4VKcmMtSqhNSJNeNd9hSHt8+OW8RlxoF3Fwk6WJgLbL5WZTmwlgHDrjHpCSZ6
+	dfxzoDT5BIeqnXZ9vNt/kkJQ7wyMO/Asckr+Bmjgl5luz9tk9lH6MuQfubg==
+X-Received: by 2002:a05:7023:e61:20b0:1a7:78a3:bda8 with SMTP id a92af1059eb24-1c9b8752e66mr25641c88.27.1797892534645;
+        Mon, 21 Dec 2026 14:35:34 -0800 (PST)
+Received: from lenovo (r186-50-68-169.dialup.adsl.anteldata.net.uy. [186.50.68.169])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm27329155c88.6.2026.12.21.14.35.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 14:35:34 -0800 (PST)
+From: =?UTF-8?q?Luis=20Felipe=20Dom=C3=ADnguez=20Vega?= <ldominguezvega@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org
+Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Frank Crawford <frank@crawford.emu.id.au>,
-	Brian Mak <brian@bmak.me>
-Subject: [PATCH v2 8/9] hwmon: (it87) Enable low limits of temp1 to temp4 on IT8696E
-Date: Mon, 21 Dec 2026 14:15:41 -0800
-Message-ID: <20261221221542.12374-9-brian@bmak.me>
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6 0/2] Add Bitland EC driver for Lenovo ThinkBook 16p Gen 2
+Date: Mon, 21 Dec 2026 19:34:27 -0300
+Message-ID: <cover.1797892432.git.ldominguezvega@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221221542.12374-1-brian@bmak.me>
-References: <20261221221542.12374-1-brian@bmak.me>
+In-Reply-To: <cover.1797890969.git.ldominguezvega@gmail.com>
+References: <cover.1797890969.git.ldominguezvega@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,151 +107,89 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-Low temperature limits do not trigger alarms on the IT8696E unless they
-are enabled in register 0x0c. Bits 3, 6, and 7 enable the low limits of
-temp1, temp2, and temp3. The datasheets of older chips, such as the
-IT8728F, describe these bits as "Enhanced Interrupt Mode Enable". With
-these bits set, an alarm is triggered if a temperature is above its high
-limit or below its low limit. Bit 0 does the same for temp4.
+The Lenovo ThinkBook 16p Gen 2 (AMD) keeps its fan and battery charge
+control state in Bitland EC RAM that ACPI does not expose. This series
+adds a platform driver that sets the battery charge thresholds and
+creates an auxiliary device for the fans (patch 1), and a hwmon driver
+that binds to it to report fan speed and duty and to switch each fan
+between the EC fan curve and full speed (patch 2).
 
-There is no datasheet for the IT8696E. This was found by setting each bit
-on a Gigabyte Z890 AORUS ELITE WIFI7, where none of them is set by default.
-No such bit is known for temp5 and temp6.
+Both drivers bind only to the BIOS and EC firmware release whose EC
+firmware was analysed (GXCN50WW, the final release). They share inline
+EC RAM access helpers from <linux/platform_data/x86/bitland-ec.h> and no
+state: each fan access is a single ec_transaction(), and only the
+battery code uses the EC command mailbox, under its own lock.
 
-Add a feature flag for chips which need this, and set the bits when the
-driver is loaded and on resume. Only set the flag for the IT8696E, since
-this was not verified on other chips.
+Changes in v6:
+- Shared header: use sizeof(*val) for the read length, and a __be16
+  address with cpu_to_be16() (a packed struct for the write) instead of
+  open-coded byte splitting (Ilpo).
 
-The low limits default to 127 C, which would trigger constant alarms once
-the bits are set. Change such limits to -128 C first, so there is no alarm
-until the user sets a limit. Do not use 0 C, since disconnected sensors can
-report negative temperatures, such as -55 C, and would trigger constant
-alarms.
+Changes in v5:
+- hwmon: drop <linux/mod_devicetable.h>, <linux/auxiliary_bus.h> already
+  provides struct auxiliary_device_id (Uwe Kleine-König)
+- platform/x86: drop the duplicated module-name paragraph from the
+  BITLAND_EC Kconfig help (Sashiko review of v4)
+- Add Guenter's Acked-by to the hwmon patch
 
-Skip sensors which are not present, and limits which are already enabled.
-This keeps a low limit of 127 C set by the user when the driver is
-reloaded.
+Changes in v4:
+- Split the hwmon support out of the platform driver into an auxiliary
+  device driver in drivers/hwmon/ (Sashiko review of v1 to v3, hwmon
+  subsystem policy); the platform driver now only sets the charge
+  thresholds and creates the auxiliary device
+- Move the EC RAM access helpers to a shared header
+- Probe check now reads only the RPM high bytes, so a reading the EC is
+  updating cannot fail it
+- Add Documentation/hwmon/bitland-ec-hwmon.rst; linux-hwmon added to
+  MAINTAINERS for the new files
 
-Signed-off-by: Brian Mak <brian@bmak.me>
----
- Documentation/hwmon/it87.rst |  5 ++++-
- drivers/hwmon/it87.c         | 42 +++++++++++++++++++++++++++++++++++-
- 2 files changed, 45 insertions(+), 2 deletions(-)
+Changes in v3:
+- Reject an out-of-range end threshold read back from the EC before
+  deriving a new start threshold from it (Sashiko review of v2)
 
-diff --git a/Documentation/hwmon/it87.rst b/Documentation/hwmon/it87.rst
-index 144453359ae1..9c32c148f2b4 100644
---- a/Documentation/hwmon/it87.rst
-+++ b/Documentation/hwmon/it87.rst
-@@ -352,7 +352,10 @@ currently implemented by the driver.
- 
- Temperatures are measured in degrees Celsius. An alarm is triggered once
- when the Overtemperature Shutdown limit is crossed. On the IT8696E, negative
--values do not work for temp5_max.
-+values do not work for temp5_max. On this chip, an alarm is also triggered if
-+temp1, temp2, temp3, or temp4 is below its minimum limit. The driver changes
-+the default of these limits to -128 C, which effectively disables them. The
-+minimum limits of temp5 and temp6 have no effect.
- 
- Fan rotation speeds are reported in RPM (rotations per minute). An alarm is
- triggered if the rotation speed has dropped below a programmable limit. When
-diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index 6de653c4f837..972ddebccbe1 100644
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -260,6 +260,13 @@ static bool fix_pwm_polarity;
- #define IT87_REG_FAN_DIV       0x0b
- #define IT87_REG_FAN_16BIT     0x0c
- 
-+/*
-+ * IT87_REG_FAN_16BIT bits which enable the low limits of temp1 to temp4 on
-+ * IT8696E. Older chips do not use bit 0 for temp4. On them, bits 0 to 2 are
-+ * reserved, or select 16-bit mode for fan1 to fan3.
-+ */
-+static const u8 IT87_TEMP_LOW_ENABLE[] = { BIT(3), BIT(6), BIT(7), BIT(0) };
-+
- /*
-  * Monitors:
-  * - up to 13 voltage (0 to 7, battery, avcc, 10 to 12)
-@@ -375,6 +382,7 @@ struct it87_devices {
- #define FEAT_NEW_TEMPMAP	BIT(24)	/* PWM uses extended temp map */
- #define FEAT_11MV_ADC		BIT(25)
- #define FEAT_MMIO		BIT(26)	/* Chip supports MMIO */
-+#define FEAT_TEMP_LOW_ENABLE	BIT(27)	/* Low limits of temp1-4 need enable */
- 
- static const struct it87_devices it87_devices[] = {
- 	[it87] = {
-@@ -665,7 +673,7 @@ static const struct it87_devices it87_devices[] = {
- 		.features = FEAT_NEWER_AUTOPWM | FEAT_12MV_ADC | FEAT_16BIT_FANS
- 		  | FEAT_TEMP_OFFSET | FEAT_SIX_FANS | FEAT_IN7_INTERNAL
- 		  | FEAT_SIX_PWM | FEAT_PWM_FREQ2 | FEAT_SIX_TEMP | FEAT_AVCC3
--		  | FEAT_NEW_TEMPMAP | FEAT_MMIO,
-+		  | FEAT_NEW_TEMPMAP | FEAT_MMIO | FEAT_TEMP_LOW_ENABLE,
- 		.reg_pwm = IT87_REG_PWM,
- 		.num_temp_map = 7,
- 		.num_temp_limit = 6,
-@@ -725,6 +733,8 @@ static const struct it87_devices it87_devices[] = {
- #define has_fanctl_onoff(data)	((data)->features & FEAT_FANCTL_ONOFF)
- #define has_new_tempmap(data)	((data)->features & FEAT_NEW_TEMPMAP)
- #define has_mmio(data)		((data)->features & FEAT_MMIO)
-+#define has_temp_low_enable(data) \
-+				((data)->features & FEAT_TEMP_LOW_ENABLE)
- 
- struct it87_sio_data {
- 	int sioaddr;
-@@ -3826,6 +3836,34 @@ static void it87_check_limit_regs(struct it87_data *data)
- 	}
- }
- 
-+/*
-+ * On some chips, low temperature limits only trigger alarms if this is enabled.
-+ * The limits default to 127 C, which would then always trigger an alarm. Change
-+ * such limits to -128 C, which no reading can be below, before enabling them.
-+ * Limits which are already enabled are not changed.
-+ */
-+static void it87_enable_temp_low_limits(struct it87_data *data)
-+{
-+	int i, reg;
-+	u8 enable = 0;
-+
-+	if (!has_temp_low_enable(data))
-+		return;
-+
-+	reg = it87_read_value(data, IT87_REG_FAN_16BIT);
-+	for (i = 0; i < ARRAY_SIZE(IT87_TEMP_LOW_ENABLE); i++) {
-+		if (!(data->has_temp & BIT(i)) ||
-+		    (reg & IT87_TEMP_LOW_ENABLE[i]))
-+			continue;
-+		if (it87_read_value(data, IT87_REG_TEMP_LOW[i]) == 0x7f)
-+			it87_write_value(data, IT87_REG_TEMP_LOW[i], 0x80);
-+		enable |= IT87_TEMP_LOW_ENABLE[i];
-+	}
-+
-+	if (enable)
-+		it87_write_value(data, IT87_REG_FAN_16BIT, reg | enable);
-+}
-+
- /* Check if voltage monitors are reset manually or by some reason */
- static void it87_check_voltage_monitors_reset(struct it87_data *data)
- {
-@@ -3910,6 +3948,7 @@ static void it87_init_device(struct platform_device *pdev)
- 	}
- 
- 	it87_check_limit_regs(data);
-+	it87_enable_temp_low_limits(data);
- 
- 	/*
- 	 * Temperature channels are not forcibly enabled, as they can be
-@@ -4246,6 +4285,7 @@ static int it87_resume(struct device *dev)
- 
- 	it87_check_pwm(dev);
- 	it87_check_limit_regs(data);
-+	it87_enable_temp_low_limits(data);
- 	it87_check_voltage_monitors_reset(data);
- 	it87_check_tachometers_reset(pdev);
- 	it87_check_tachometers_16bit_mode(pdev);
+Changes in v2:
+- Clear the mailbox status byte before each command and verify the limit
+  flags as well as the thresholds after setting a limit (Sashiko)
+- Only clear a user limit, and verify the clear; writing only the start
+  threshold without an active limit no longer touches the EC (Sashiko)
+- Clamp the end threshold to 50 before deriving the start threshold, so
+  end=49 gives 45/50 instead of 44/50 (Sashiko)
+- Block pwm_enable writes from shutdown onwards under the hwmon lock, so
+  a racing write cannot leave a fan at full speed across a reboot (Sashiko)
+- Move the Makefile entry out of the WMI drivers section (Sashiko)
+
+v5: https://lore.kernel.org/all/cover.1797890969.git.ldominguezvega@gmail.com/
+v4: https://lore.kernel.org/all/cover.1797215076.git.ldominguezvega@gmail.com/
+v3: https://lore.kernel.org/all/20261213145730.1770845-1-ldominguezvega@gmail.com/
+v2: https://lore.kernel.org/all/20261213142924.1736593-1-ldominguezvega@gmail.com/
+v1: https://lore.kernel.org/all/20261213014233.901273-1-ldominguezvega@gmail.com/
+
+Luis Felipe Domínguez Vega (2):
+  platform/x86: bitland-ec: Add driver for Lenovo ThinkBook 16p Gen 2
+  hwmon: Add Bitland EC fan driver for Lenovo ThinkBook 16p Gen 2
+
+ .../admin-guide/laptops/bitland-ec.rst        |  54 +++
+ Documentation/admin-guide/laptops/index.rst   |   1 +
+ Documentation/hwmon/bitland-ec-hwmon.rst      |  45 ++
+ Documentation/hwmon/index.rst                 |   1 +
+ MAINTAINERS                                   |  11 +
+ drivers/hwmon/Kconfig                         |  12 +
+ drivers/hwmon/Makefile                        |   1 +
+ drivers/hwmon/bitland-ec-hwmon.c              | 280 ++++++++++++
+ drivers/platform/x86/Kconfig                  |  15 +
+ drivers/platform/x86/Makefile                 |   3 +
+ drivers/platform/x86/bitland-ec.c             | 427 ++++++++++++++++++
+ include/linux/platform_data/x86/bitland-ec.h  |  55 +++
+ 12 files changed, 905 insertions(+)
+ create mode 100644 Documentation/admin-guide/laptops/bitland-ec.rst
+ create mode 100644 Documentation/hwmon/bitland-ec-hwmon.rst
+ create mode 100644 drivers/hwmon/bitland-ec-hwmon.c
+ create mode 100644 drivers/platform/x86/bitland-ec.c
+ create mode 100644 include/linux/platform_data/x86/bitland-ec.h
+
 -- 
 2.56.1
 
