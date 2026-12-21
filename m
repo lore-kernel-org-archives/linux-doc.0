@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874778;
-	b=utKSFcHL/oHXQcEsUfYNOmIhNZqFUAmYlrgnrdbeeSITPoPrhn+JQflPAkgN+2V/50Kw
-	 weD4Qz5mYUf02yD08qutv2Uk7YOzuz72Is0730U25HbEjHxeFaySl2MW6yZbYaBXwbRCa
-	 R0TtmvZFyCPIq198jMyxwuvr5Ri5IBt8mDwf4yvPnYmn8rTdvdOFY9BU0DeYtmqSU5y4b
-	 5soneiKeoeYbkrqd8IM1AWpNl6W+r/n6EDiWaNiympBM3frbS8kS/rGZhFKrx9bLFWKaK
-	 7TmlGBU4cwjuoI3q4VyK5v3wrM1bitbKjaI7cX4FrA8p1tmKLspIiK5xfZv/17kqqdw==
+	t=1797874849;
+	b=r5Rse8ccnN+xfflsWAtIUSMafFxeTzihjJrDD/hKrXXHu2SSdp/SI3wp1UwTl1StI3SI
+	 zyqqe4MR+PpykOQ2ETU7Z/LmPLOA8gJGcm8ygTms2DXCvcfQyp7DKx0XkI0DRHw5dLXbX
+	 hP5vK3MRSN8kHrtUlhFUlSfDHUijQb58ja/mDqQNtsNtccmv9z4avVlWRdscakwqRQebk
+	 kHduRVTTYL99BkQI7RUrw3yfFXaaspppVxcPoy4Ps99grR4pDE+DRcr45naNk4N1HB7yp
+	 00K0y01MLpbezAfV8Vo2j5H77+ttfsb6581ejl5ppU8zUVP1MnHzpUEAeSGe6S77O+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874849;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=xQR2t0ST5aTVcLkya44NRA3x/IzEkLp+fmFJptPfNfU=;
-	b=XDrRRWkET8SjYGKFTftFBkZrM9N5On0LnzGH6DdImwbDaod2dduJ2omhQCySZ8LWDWUB
-	 /1VN+Qdbn0reIV88XW9WJzwRjt5jZjKvNlZH/kPmoHrc4g6h5b0frnANgakVRQ9wrzf30
-	 Np0U4SE/H8Eza++3DOLd908xkEYoXJavPb2Pk+QwD3d2rzrCKbWLQqw/mcuWUJjLJaO+Q
-	 XVdjo/M5k1q/nZKTGRSGToebtbQ7PS6e20OEZAHCtx62ERM8TQuyih01eq5bwJfCnOrTa
-	 9F5hz74LdjZMS7EgtfNmT6jo5ZWdpmSLf1lbnOyp/vGWJ8zbfBPkSE8CkvMsJXCAcVA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=VEjpl4GrNUypgJxUtnvp2azZD5fsg6nSOI4rDUKg0EA=;
+	b=jufdlRD4FxGa8N3RuQ8ttS3broLIrRoe6rZ+4XIQxKByLDHytjRjQQvvZP6Z69Zum3tO
+	 cc4Yj2nfI+qQy5v9faqspkPgO4qvPoVoJqiNjjKtWTbZeYk83bMSknTggTuN52GqyPSfb
+	 pcCXYUsF/NMy+RzBrUylDLJ64CBx9K8WpyoMpJe3xG7g5ug4Ee15AeVEBBOwL2b2pU5Z6
+	 1WTkgSSjoZ9X1TEt7tAaS0GjHI8zSrozCAcZ2w7y3NI4hap6ZSJVcjyBYApwcmP2PbJP/
+	 nB6vPVwP4bx6uJ2XfnlkNOWbmfGwJSTYv5fqkVDaI0jOfXRGm+lRrrWcJ8SG18xgjNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0IYt+gv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gE7Fwntn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E5136148078;
-	Mon, 21 Dec 2026 17:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F86C615466F;
+	Mon, 21 Dec 2026 17:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0IYt+gv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D39A1F008B4;
-	Mon, 21 Dec 2026 17:39:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gE7Fwntn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A4C41F000E7;
+	Mon, 21 Dec 2026 17:40:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874777;
-	bh=xQR2t0ST5aTVcLkya44NRA3x/IzEkLp+fmFJptPfNfU=;
+	s=k20260515; t=1797874849;
+	bh=VEjpl4GrNUypgJxUtnvp2azZD5fsg6nSOI4rDUKg0EA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a0IYt+gv29p4wzkUv/sWlT+EjQ4FABQVr4zEFoXkIbm0pcSHH0MJHt0eMQDCoqe+k
-	 bZemVZOhT9h3Vvi7EDQVHbaJKTAwq4BQ10eOS8W1DNaOc97VF+fDLOThSPf/uo9YHk
-	 OIz13WqmKG8ILVGcgVIksUcXdtKz6TIGXnejfKsw0Een5s7eAKL+tK9C3WyjKsCPSb
-	 W48S5gvf4wHaifaoAB4blAJOphpp9KWNG+wTYCEASNyntotKGYEp3mfwyj8lnMd6vZ
-	 4vJ6NMtt+2i+FjJWDx6sA5slNt0kJlyFR3lpNQMJ3QDfaRJ8/97dl6yuwGNRgOk9zO
-	 Z6qottGabT/CA==
+	b=gE7Fwntna7QY51V57AG43xAgeGWvY95QCb/mYqDRyodLPXGEGJGD23rDr9k6OLLXc
+	 ckqxKs81hgX7wY77+LxZqs0LdbNeQrYYxYl+fh8lJ7N/DMWuSj/RK5fVrKKUY2tqsK
+	 AZ0kYKmxmJMAlWjPgAYKftdDf5P2dj2tYprYKTSaZwamrwUzSC5yPcKlXt2s2DaQg9
+	 H5yV042EMNLsXvvunD4NbZCi43Xs4R1SoPXxJmCjItCW9KSqFf/I1XHrWewBp3Flv1
+	 DaNTwicSsDkavcB09wrNgM1ko0ZTLQLUMkVHDTLmRta7UU4IeDShls+Mw2W03f5rGg
+	 a74TFjnHANyQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix the nat-attrs attribute IDs
-Date: Mon, 21 Dec 2026 12:02:51 -0500
-Message-ID: <20261221171316.1184659-856-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] docs: dma-buf-heaps: fix CMA heap name typo
+Date: Mon, 21 Dec 2026 12:03:31 -0500
+Message-ID: <20261221171316.1184659-896-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,318 +63,277 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-[ Upstream commit 58c7df883ada6d97107cffc07e3b3bb965a761a8 ]
+[ Upstream commit a3d89b0eaae5ec25981776e3e4a90efc059b3c48 ]
 
-The enum for attr IDs says:
+Line 39 used default-cma-region with hyphens; the registered heap name
+is default_cma_region, already named correctly at line 26.
 
-     CTA_NAT_V4_MINIP,
-  #define CTA_NAT_MINIP CTA_NAT_V4_MINIP
-     CTA_NAT_V4_MAXIP,
-  #define CTA_NAT_MAXIP CTA_NAT_V4_MAXIP
-     CTA_NAT_PROTO,
-     CTA_NAT_V6_MINIP,
-     CTA_NAT_V6_MAXIP,
-
-Move nat-proto to the right place in the YAML spec to make sure
-the attr IDs match.
-
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260910003852.2184031-5-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260831143125.151360-5-ivanrwcm25@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `58c7df883ada6` to the checked-out **v7.3.6** tree. Its
-conntrack specification assigns the wrong wire IDs to three NAT
-attributes. I verified that the local YNL encoder produces all three
-incorrect IDs and that applying this patch alone makes all five NAT IDs
-match the local UAPI. The patch applies cleanly.
+Backport `a3d89b0eaae5` to the checked-out **Linux v7.3.6** tree. Line
+39 of the userspace guide gives the wrong name for a real device. The
+local driver registers `default_cma_region`, which yields
+`/dev/dma_heap/default_cma_region`. The one-line correction applies
+cleanly, and both references in the corrected document match the driver.
+[Local guide](/home/sasha/linux-cve/Documentation/userspace-api/dma-buf-
+heaps.rst:39) · [Driver constant](/home/sasha/linux-cve/drivers/dma-
+buf/heaps/cma_heap.c:30)
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 | The subsystem is `netlink: specs: conntrack`. The verb is `fix`.
-The stated intent is to align the YAML attribute IDs with `enum
-ctattr_nat`. |
-| 1.2 | The complete trailers are `Reviewed-by: Hangbin Liu
-<liuhangbin@kylinos.cn>`, `Link:
-https://patch.msgid.link/20260910003852.2184031-5-kuba@kernel.org`, and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There is no reporter,
-tester, `Fixes`, `Acked-by`, or stable trailer. |
-| 1.3 | The author identifies the root cause directly. The UAPI places
-`CTA_NAT_PROTO` between the IPv4 and IPv6 bounds, while the YAML places
-it last. The message gives no affected version, crash trace, or user
-incident. |
-| 1.4 | This is an explicit correctness fix. Its significance comes from
-the numbering rule: declaration order determines the serialized ID when
-`value` is omitted. [Netlink specification rules](/home/sasha/linux-
-cve/Documentation/userspace-api/netlink/specs.rst:202) |
+| 1.1 Subject | Subsystem `docs: dma-buf-heaps`. Action `fix`. The
+author intends to correct the spelling of the default CMA heap name. |
+| 1.2 Tags | `Signed-off-by: Iván Ezequiel Rodriguez
+<ivanrwcm25@gmail.com>`; `Signed-off-by: Jonathan Corbet
+<corbet@lwn.net>`; `Message-ID:
+<20260831143125.151360-5-ivanrwcm25@gmail.com>`. The commit has no other
+trailers. |
+| 1.3 Body | The author identifies the contradiction precisely. Line 39
+uses hyphens, while line 26 gives the registered name with underscores.
+The body identifies no affected version, observed application failure,
+or crash. |
+| 1.4 Hidden fix | The subject accurately describes the edit. Its
+practical significance is that the misspelled text is a literal
+userspace identifier. |
 
-## Phase 2 — Diff and wire IDs
+### Phase 2 — Diff
 
-| Attribute | v7.3.6 YNL encoder | Patched YNL encoder | v7.3.6 UAPI |
-|---|---:|---:|---:|
-| `nat-v4-minip` | 1 | 1 | 1 |
-| `nat-v4-maxip` | 2 | 2 | 2 |
-| `nat-proto` | 5 | 3 | 3 |
-| `nat-v6-minip` | 3 | 4 | 4 |
-| `nat-v6-maxip` | 4 | 5 | 5 |
-
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 | One file, one hunk, four lines added and four removed in
-`Documentation/netlink/specs/conntrack.yaml`. No function changes. |
-| 2.2 | The hunk moves the existing `nat-proto` nest immediately after
-`nat-v4-maxip`. Its type and nested port definition stay intact. |
-| 2.3 | This is a wire-format description bug. For example, the old
-encoder labels a protocol nest with ID 5, which the kernel defines as
-the IPv6 maximum address. [Local specification](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:307) · [UAPI
-enum](/home/sasha/linux-
-cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:158) |
-| 2.4 | The fix is surgical. Both YAML versions pass schema validation,
-but only the patched version passes the numeric UAPI comparison.
-Regression risk is low because the edit is confined to the incorrect
-ordering. |
+| 2.1 Inventory | One file, `Documentation/userspace-api/dma-buf-
+heaps.rst`, with one line removed and one added. No function changes. |
+| 2.2 Hunk | The paragraph about reusable device-tree pools compares
+their buffer semantics with `default-cma-region`. The patch changes that
+reference to `default_cma_region`. It preserves the explanation of how
+each pool gets its own name. |
+| 2.3 Mechanism | Incorrect documentation of a device name. The default
+heap’s registration and allocation behavior are unaffected. |
+| 2.4 Quality | The replacement matches the driver constant exactly. The
+corrected RST parses successfully, with the correct name appearing twice
+as an inline literal. |
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 | Blame attributes the entire misordered block to Florian
-Westphal’s `23fc9311a526a`, which introduced the conntrack
-specification. It first shipped in v6.15. Ancestry checks place it after
-v6.14, in v6.15-rc1, and in this checkout. The UAPI ordering predates
-the YAML. |
-| 3.2 | There is no `Fixes` target. I inspected the introducing commit
-identified by blame and confirmed its presence in `HEAD`. |
-| 3.3 | Recent local changes `2a004bfb62bdb` and `8b348496cbec0` correct
-the conntrack filter type and dump masks. Neither corrects the NAT IDs.
-The candidate was submitted in a series. |
-| 3.4 | Jakub Kicinski is listed as a YNL and networking maintainer. His
-adjacent conntrack commits corrected the timestamp type, reply attribute
-lists, and SCTP state names. [YNL maintainers](/home/sasha/linux-
-cve/MAINTAINERS:30079) |
-| 3.5 | The sibling commits change separate definitions. Applying and
-testing this hunk by itself on v7.3.6 established that it has no series
-prerequisite here. |
+| 3.1 Blame | `4f5f8baf73411` introduced the paragraph and its
+hyphenated spelling. The commit is absent from `v6.18`, present in
+`v6.19-rc1`, and an ancestor of local `HEAD`. The document at
+`v6.19-rc1` contains the typo. |
+| 3.2 Introducing change | There is no `Fixes:` trailer. Inspection of
+the blamed commit confirms that it added per-region CMA heaps and the
+corresponding documentation. The earlier `854acbe75ff40` established the
+fixed default heap name. |
+| 3.3 File history | The later `15818b2cd42df` documented
+`system_cc_shared`. The erroneous CMA reference survived that edit. The
+candidate stands alone within its submission series. |
+| 3.4 Author | Rodriguez also contributed userspace documentation
+corrections for futex2 and ntsync. `MAINTAINERS` lists Jonathan Corbet
+for documentation and Sumit Semwal for DMA-BUF heaps. |
+| 3.5 Prerequisites | The paragraph and the fixed driver name both exist
+locally. The candidate uses no function or structure introduced by
+another patch in its series. |
 
-## Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the exact patch ID to patch 4/7. Its revision
-search returned v1 only. Hangbin Liu reviewed the series against the
-conntrack code. The retrieved thread contains no NAK, requested change
-to this hunk, or stable nomination. [Original patch](https://patch.msgid
-.link/20260910003852.2184031-5-kuba@kernel.org) ·
-[Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/) |
-| 4.2 | Original recipients included YNL maintainer Donald Hunter,
-Netfilter maintainers Florian Westphal and Pablo Neira Ayuso, and the
-`netdev` and `netfilter-devel` lists. Hangbin supplied the review
-trailer. |
-| 4.3 | The cover letter credits Clashiko with raising pre-existing
-issues. The thread and targeted searches yielded no separate user
-report, affected-user count, or production failure specific to these NAT
-IDs. [Cover letter](https://lore.kernel.org/netdev/20260910003852.218403
-1-1-kuba@kernel.org/) |
-| 4.4 | The other six patches address timestamps, reply attribute lists,
-SCTP names, helper info, per-CPU stats, and obsolete attributes. Patch 2
-supplies relevant context: `CTA_NAT_SRC` and `CTA_NAT_DST` are input-
-only. I verified that against the local kernel. [Patch 2](https://lore.k
-ernel.org/netdev/20260910003852.2184031-3-kuba@kernel.org/) |
-| 4.5 | Independent stable-list discussion is **unverified**. Direct
-archive searches returned HTTP 403, and stable-specific b4 queries
-returned server errors. |
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
+patch **4/7**. Its revision search found v1 only. In the 12-message
+thread, Corbet accepted the documentation patches and raised a wording
+concern about patch 5. There was no objection or stable nomination for
+patch 4 in that thread. [Original patch](https://lore.kernel.org/all/202
+60831143125.151360-5-ivanrwcm25@gmail.com/) · [Corbet’s
+reply](https://lore.kernel.org/all/87mrti70vy.fsf@trenco.lwn.net/) |
+| 4.2 Recipients | `b4 dig -w` identified Corbet, Semwal, `linux-doc`,
+and `linux-kernel` among the recipients. Corbet signed off. The thread
+contains no patch-specific review from Semwal. |
+| 4.3 Bug report | The cover letter says the author found the
+discrepancy by comparing documentation with the implementation on
+`v7.3-rc1`. No affected-user count or application incident was reported.
+[Cover letter](https://lore.kernel.org/all/20260831143125.151360-1-
+ivanrwcm25@gmail.com/) |
+| 4.4 Series context | The other six patches concern futex2, Landlock,
+GPIO, VDUSE, or the ioctl registry. None supplies a prerequisite for
+this edit. |
+| 4.5 Stable discussion | **Unverified outside the original thread.**
+Direct stable-archive queries returned HTTP 403, and list-filtered
+queries through b4 returned HTTP 404. |
 
-## Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 | No functions are modified. The relevant consumers are
-`SpecAttrSet.__init__()`, `YnlFamily._add_attr()`, and
-`YnlFamily._decode()`. |
-| 5.2 | The YNL CLI loads the family specification. The request encoder
-calls `_add_attr()`, which processes nested sets recursively. Both `nat-
-src` and `nat-dst` reference this same `nat-attrs` set. [YNL
-encoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:821) |
-| 5.3 | `SpecAttrSet` assigns consecutive values starting at 1 and
-builds lookup tables by name and ID. The encoder writes `attr.value` to
-the attribute header. The decoder looks up the received type by ID. [ID
-assignment](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/nlspec.py:218)
-· [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1045) |
-| 5.4 | The kernel consumes these nests on conntrack creation through
-`ctnetlink_new_conntrack()`, `ctnetlink_create_conntrack()`,
-`ctnetlink_setup_nat()`, and the NAT parser. The local YAML exposes only
-`get` and `get-stats`, and the kernel does not emit these nests in
-ordinary dumps. The verified user-space effect is incorrect
-serialization by a consumer of the specification. [Local
-operations](/home/sasha/linux-
-cve/Documentation/netlink/specs/conntrack.yaml:562) · [Kernel NAT
-setup](/home/sasha/linux-cve/net/netfilter/nf_conntrack_netlink.c:1906)
-|
-| 5.5 | The adjacent `nat-proto-attrs` port minimum and maximum already
-match UAPI IDs 1 and 2. Within `nat-attrs`, the comparison found exactly
-the three mismatches shown above. |
+| 5.1 Functions | The patch modifies no functions. The relevant
+implementation is the local CMA heap registration path. |
+| 5.2 Callers | `module_init(add_cma_heaps)` registers the
+initialization function. When a default CMA area exists,
+`add_cma_heaps()` calls `__add_cma_heap(default_cma, DEFAULT_CMA_NAME)`.
+[CMA initialization](/home/sasha/linux-cve/drivers/dma-
+buf/heaps/cma_heap.c:397) |
+| 5.3 Callees | `__add_cma_heap()` passes the name to `dma_heap_add()`.
+That function uses it in `device_create()`, and `dma_heap_devnode()`
+formats the node as `dma_heap/%s`. [Heap
+registration](/home/sasha/linux-cve/drivers/dma-
+buf/heaps/cma_heap.c:372) · [Device creation](/home/sasha/linux-
+cve/drivers/dma-buf/dma-heap.c:277) · [Node naming](/home/sasha/linux-
+cve/drivers/dma-buf/dma-heap.c:318) |
+| 5.4 Userspace relevance | The in-tree selftest constructs
+`/dev/dma_heap/<name>` and passes it to `open()`. This verifies why the
+exact spelling matters. An application failure attributable to this typo
+remains unverified. [Selftest](/home/sasha/linux-
+cve/tools/testing/selftests/dmabuf-heaps/dmabuf-heap.c:90) |
+| 5.5 Similar patterns | A search of userspace documentation, DMA-BUF
+sources, and DMA-BUF heap selftests found one hyphenated occurrence, at
+line 39. The driver and line 26 both use underscores. |
 
-## Phase 6 — Local applicability
+### Phase 6 — Local applicability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
-checked-out YAML contains the original faulty order at lines 307–326. |
-| 6.2 | `git apply --check --index` passed. The exact diff also applied
-with zero fuzz to a temporary copy of the local file, which I used for
-the encoder test. No backport adjustment is needed. |
-| 6.3 | The path-limited history and the encoder output agree that this
-checkout has no equivalent correction. |
+| 6.1 Local defect | `HEAD` is `1a0388846138e`, tagged exactly `v7.3.6`.
+Its Makefile agrees. The typo is present at line 39. |
+| 6.2 Backport difficulty | **Clean apply.** The local document blob is
+`f56b743cdb365`, the candidate’s exact preimage. `git apply --check
+--verbose` passed without adjustment. |
+| 6.3 Equivalent fix | The checked-out document still has the
+contradictory spellings. The path-limited history and subject search
+found no local correction. |
 
-## Phase 7 — Subsystem context
+### Phase 7 — Subsystem context
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 | **IMPORTANT** — Netlink specifications for the Netfilter
-conntrack userspace interface. The change is confined to its machine-
-readable description. |
-| 7.2 | The local history shows active specification maintenance,
-including the two conntrack filter and mask corrections and recent
-changes to other Netlink family descriptions. |
+| 7.1 Criticality | **IMPORTANT** subsystem, DMA-BUF heaps. The affected
+material is its userspace guide. |
+| 7.2 Activity | The latest 20 path-limited DMA-BUF history entries
+include fixes to heap file-descriptor publication, scatter-gather
+handling, and DMA fences. Blame establishes the age of this typo
+independently of that activity. |
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 | The affected population is users and tools deriving conntrack
-NAT attribute IDs from this YAML. |
-| 8.2 | The mismatch is deterministic whenever a consumer uses one of
-the three affected names. Offline encoding requires no privileges.
-Actual kernel NAT setup uses conntrack Netlink and NAT support, and
-nfnetlink checks `CAP_NET_ADMIN` for the socket’s network namespace.
-Production frequency is unverified. [Capability
-check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659) |
-| 8.3 | **MEDIUM for interface correctness.** The encoder test
-demonstrated wrong wire IDs for both source and destination NAT nests.
-No live request failure, crash, data loss, or security impact was
-established. |
-| 8.4 | The benefit is a verified correction for schema consumers. Risk
-is low: one declaration moves, the kernel ABI is established, and all
-five resulting IDs match it. |
+| 8.1 Population | Readers identifying the default CMA heap are affected
+by the misleading reference. The device itself requires
+`CONFIG_DMABUF_HEAPS_CMA` and a default CMA area.
+[Kconfig](/home/sasha/linux-cve/drivers/dma-buf/heaps/Kconfig) |
+| 8.2 Trigger | A reader can copy the hyphenated spelling when
+identifying the device. Reading the guide requires no kernel privilege
+or timing condition. The frequency of this mistake is unknown. |
+| 8.3 Severity | **LOW.** The verified defect is an incorrect device
+identifier in the guide. No crash, corruption, security impact, or
+actual failed lookup was reported. |
+| 8.4 Balance | Modest, concrete benefit for readers using the device
+name. Regression risk is very low: the entire edit replaces two hyphens
+inside one RST literal. |
 
-## Phase 9 — Stable decision
+### Phase 9 — Decision
 
-| Step | Record: finding |
-|---|---|
-| 9.1 | **For inclusion:** the defect exists locally, the encoder test
-measures its effect, the patch has independent review, and it applies
-alone. **Limiting factors:** the local specification has no create
-operation, and no production incident was verified. Independent stable-
-list discussion remains unknown. |
-| 9.2 | The six criteria are recorded below. |
-| 9.3 | The **incorrect-documentation exception** applies. The benefit
-is measurable because tooling consumes this document as a wire-format
-specification. |
-| 9.4 | The demonstrated interface correction and clean standalone
-application justify inclusion in v7.3.6. |
+**9.1 Record:** The case for backporting rests on the local driver, the
+contradictory local documentation, the exact preimage match, and the
+successful content test. The limiting factor is low severity. User
+incident frequency and separate stable-list discussion remain
+unverified. Neither is needed to establish the documentation error.
+
+**9.2 Record:**
 
 | Stable criterion | Result |
 |---|---|
-| Obviously correct and tested | **PASS** — the patched encoder matched
-the compiled local UAPI for all five attributes under both NAT parents.
-|
-| Fixes a real user-facing bug | **PASS** — the local encoder emitted
-three incorrect IDs before the change. |
-| Fixes an important issue | **PASS** — three fields in a published
-binary interface description identify the wrong data. Severity is
-limited to interface correctness. |
-| Small and contained | **PASS** — one four-line block moves within one
-YAML file. |
-| Introduces no new feature or API | **PASS** — the existing fields
-acquire their established UAPI numbers. |
-| Applies to the local tree | **PASS** — the exact patch passed the
-index check and the temporary-copy test. |
+| 1. Obviously correct and tested | **PASS** — parsed the corrected RST
+and checked both literals against the local driver constant. |
+| 2. Fixes a real user-facing bug | **PASS** — the guide gives an
+incorrect spelling for the registered device name. |
+| 3. Important runtime issue | **FAIL** — low-severity documentation
+defect. |
+| 4. Small and contained | **PASS** — one replacement line in one
+document. |
+| 5. No new features or APIs | **PASS** — only RST text changes. |
+| 6. Applies to this tree | **PASS** — exact preimage and successful
+apply check. |
 
-## Verification
+**9.3 Record:** The documentation-fix exception applies. The local
+stable rules exclude spelling cleanups *without user benefit*. Here the
+two characters distinguish the actual device name from the one printed
+in the guide. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:14)
 
-- **Phase 1.** Identified the tree from `git describe HEAD`, `git rev-
-  parse`, and the Makefile. A path-limited subject search found the
-  upstream object. `git show --format=fuller` verified the body and
-  trailers.
-- **Phase 2.** Inspected the full patch and numstat, the local YAML,
-  `enum ctattr_nat`, and the documented implicit-ID rule. Compiled a
-  probe against the checkout’s UAPI header. The first compile treated
-  the raw-header warning as an error. The exported-header-mode retry
-  succeeded and printed `1 2 3 4 5`.
-- **Phase 3.** Ran line-limited blame on the YAML and UAPI, inspected
-  `23fc9311a526a`, checked release and `HEAD` ancestry, and examined
-  file-, author-, and subject-limited histories. Compared the preceding
-  series hunks and checked the author’s `MAINTAINERS` entries.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the
-  11-message thread. The installed b4 required separate `-w` and `-m`
-  calls. Web fetches failed, but b4 recovered the original discussion.
-  Subject and attribute-name searches returned the series. Stable-
-  specific archive queries remained unavailable after retry.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function reads to trace YNL serialization, kernel dispatch, NAT
-  parsing, and uses of both NAT parent IDs and the compatibility alias.
-  Compared the neighboring port enum with the YAML.
-- **Phase 6.** Checked local history and ancestry, ran `git apply
-  --check --index`, and applied the patch to a temporary copy. Both
-  specifications validated. The local YNL encoder produced `1 2 5 3 4`
-  before and `1 2 3 4 5` after for both `nat-src` and `nat-dst`, in the
-  field order shown above. The tracked checkout remained clean.
-- **Phase 7.** Read the YNL, networking, and Netfilter maintainer
-  entries and the last 20 path-limited commits under
-  `Documentation/netlink/specs`.
-- **Phase 8.** Checked the operation list, Kconfig, kernel NAT policy,
-  and namespace capability check. Testing was offline. Live request
-  outcomes, production frequency, and affected-user counts remain
-  unverified.
-- **Phase 9.** Compared the verified scope, user-visible encoding
-  defect, and standalone test with the [local stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9).
+**9.4 Record:** The correction merits inclusion in v7.3.6 on its own,
+without the other series patches.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Verified repository root, Makefile version, `HEAD`, and exact tag.
+The matching project directory had no `memory/` index. Initial sandbox
+reads failed because `/tmp` was full, then read-only checks succeeded
+outside it. Path-limited subject searches on `master` and `HEAD`
+returned no match. The `docs-next` search located the commit, and `git
+show` verified its author, message, and trailers. |
+| 2 | `git show --numstat`, the one-hunk diff, and `git show --check`
+confirmed the scope and clean formatting. |
+| 3 | Used line-limited blame, `git show` on the introducing and naming
+commits, release ancestry checks, tagged-file searches, path-limited
+file and author logs, and `MAINTAINERS` to verify provenance, release
+boundary, related changes, and roles. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. The initial temporary-cache
+attempt failed for lack of space, then the normal cache worked. Browser
+fetches failed, but a direct fetch of lore’s thread mbox succeeded and
+all 12 messages were inspected. The stable archive returned 403. After
+correcting a b4 initialization error, list-filtered searches returned
+404 and the unrestricted subject search returned the original thread. |
+| 5 | Semcode was unavailable. Inspected local Kconfig, both
+registration functions, the device-node callback, the selftest’s
+`open()` path, and scoped spelling-search results. |
+| 6 | Compared the `HEAD` blob with the patch preimage, ran the apply
+check, searched local file history, and confirmed the inspected working-
+tree files matched `HEAD`. |
+| 7 | Checked the DMA-BUF heaps and documentation maintainer entries and
+the latest 20 path-limited subsystem history entries. |
+| 8 | Parsed the original and corrected RST with Docutils. The original
+produced one literal of each spelling. The correction produced two
+matching driver-name literals and zero hyphenated literals. No runtime
+incident or user count was verified. |
+| 9 | Read the checkout’s stable rules and verified that the candidate
+is an ancestor of the upstream `v7.4-rc4` tag. The verdict concerns only
+the checked-out v7.3.6 tree. |
 
 **YES**
 
- Documentation/netlink/specs/conntrack.yaml | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ Documentation/userspace-api/dma-buf-heaps.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
-index 81da2c02a43fb..81079793fc961 100644
---- a/Documentation/netlink/specs/conntrack.yaml
-+++ b/Documentation/netlink/specs/conntrack.yaml
-@@ -320,16 +320,16 @@ attribute-sets:
-         name: nat-v4-maxip
-         type: u32
-         byte-order: big-endian
-+      -
-+        name: nat-proto
-+        type: nest
-+        nested-attributes: nat-proto-attrs
-       -
-         name: nat-v6-minip
-         type: binary
-       -
-         name: nat-v6-maxip
-         type: binary
--      -
--        name: nat-proto
--        type: nest
--        nested-attributes: nat-proto-attrs
-   -
-     name: seqadj-attrs
-     attributes:
+diff --git a/Documentation/userspace-api/dma-buf-heaps.rst b/Documentation/userspace-api/dma-buf-heaps.rst
+index f56b743cdb365..92099188893e5 100644
+--- a/Documentation/userspace-api/dma-buf-heaps.rst
++++ b/Documentation/userspace-api/dma-buf-heaps.rst
+@@ -36,7 +36,7 @@ following heaps:
+  - A heap will be created for each reusable region in the device tree
+    with the ``shared-dma-pool`` compatible, using the full device tree
+    node name as its name. The buffer semantics are identical to
+-   ``default-cma-region``.
++   ``default_cma_region``.
+ 
+ Naming Convention
+ =================
 -- 
 2.53.0
 
