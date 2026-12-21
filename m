@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818851;
-	b=0YGUXCI1SPW6Lygo0T/LInByVwM6aZSa/LofSutnP3pz68WNfFic7Rz09h1weLcbNjqg
-	 BQYm6ZsEgKDzivo70MUc43bNLLuuabp4GF5+m0Ha+GcnDYnuNRpt+h9ZA4vRb1DaGHhCH
-	 xeLp+qmCv6XoqObSxN4hAaS/PmqqTRwrhflYrh8OXEKlTz0D1Ql9I0UZTRlOW2SpvcUD7
-	 qQG0h8v2/w+AXOw+/b1jbXcFCaZzz09yaRkVT0jC/ldBzkOUEY1d95RbFbh+8vxmLMj9t
-	 Gj2F1n1XKqcW3YfqVoxYD+eL+RY/t1eEWK9WnC0v37UaAGS+slD0n4CVZFm9zhjaBUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818851;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=qwjrbffKkj2qyqJTArIJ7K9DOELRc417PS7U2P7a+qM=;
-	b=wPiHGQg7gxPXx/S+iI41nGaWWlOgHjh5MDOou4Mg3wGM49anCujdLqR9G4OYPQVI0gEh
-	 +8jyj7/cvVeiAonpj3N8LJksm6y5aSWAOCs/X8rGaBygY3K/p5MsEhjI2OqZcLawvlZVU
-	 YaDXJ1n1200MlvAiXQ548Ve7z9OyV5sLtFw/cf7t5hCor+kt8PEN79ucHc2PMwiDnVCzn
-	 PZczCGpmJvtFuMx+z8gEFmZx0D/ZTgmJzDeKJGJq8a+ZF244XpqkI1f8tTzPyuf2VI0z2
-	 zMA2CfbtzZoLx8gSnLEfi+xXHKTZr7cwQ39F/V/rua40N4mYTtYJ+dZxS2SSqnCjlrg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=pass smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797825547;
+	b=jh4MXzHHIny0Du7LLrEfkwG+vnzMuFRofEwKF0OPQZWttXQUoixui6q2ylDWTUj3+1IR
+	 NmFt51cevZJuRujR+oKuUU5hGBv2asAqZ25LHlqgM6wFHgG8v4rMrvyL2JIOVCvtUaqdl
+	 v/6cJBIsQ7OfrmwxpJ9tceXQlQ3a4+Cl7TzghH7+AbQJzkicosHE2s9gPjEcGc1j+gdOh
+	 EdzP8uO6wrOGrLBWGwHcDBkKrW54bpQlyiv18bzIdxVou/Y9+4la1Bn2nKhnRdp/Ok4q3
+	 m1526S24Qyy3y1phmXiN9ByAfUjk8deK4b2TnAt1cun93lc8QrGKnE7SebqiSZoAbIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797825547;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=obP6kjMDxsqNY+8iivtwHDdp3OpnFlp3bKThghyvT0M=;
+	b=DUkRmtYqRFjU9efOI0di5DBRogAXuIyljnXbXg2OT4CYpdI1sHXZX1mei5DFkRlylaDo
+	 k7NtfQjNVZ3VudxJxRJdAIXjJELRck9r8/PYF29wlWBwvM5OhcL77X+Kt8fkYgHfypFZO
+	 JiQm/iqd4pa6GRunCJKChzXGBmLywgB6hjYCR/pS6v4A6FtK1/BspB4DIgRpEYB++StTX
+	 Q23/WMYOIVX+pGtlSgE+OoAP6/i1a9t1Y2p8oaFdsy/J5wU0N/ivVVcnOTWs394GGNEqF
+	 nBIb+CwzJRk51Z/f3ftG/nlCsBFkHEPRYcnKOd7gGpUHie7ZbAYWSbinHO3guEs3eSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W3008BLh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26188606A31A;
-	Mon, 21 Dec 2026 02:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26188606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338A2606A332
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 03:59:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338A2606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797818841; bh=gJaSLBTNGDp4xps86Lc4jni7TeAWXlujMDunZAu8Np8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=TQOq8wSmUTBIuStygr6PDCMkah7vKgfZ2C0AGVCkFJGPj38be3gcgT1QN+LYdrtSV
-	 aTqtkwhN8iPH7ZqK21QMIT306p2VBsIE+PDWzbOPvB4qXnAfEhEEyJmHPpGf+dyGS6
-	 IhJKDRWietGIopV4Npfw6O4OSrAxHP4jt1nnXwDul2o+xVMhsdy592WBWEfwMpUgl/
-	 6lJDmlL7oAW66whOVh0BNuhPJ6xVU45sO243tZI/n16DZJLHAY4oBZXIXjws0gQjmk
-	 dPSYJzvQgokcmToxbgw+UzAppFBEVUnS1nUvhRsHxgjIBkQ2ka1fTUM+bhgy4ZjC0T
-	 fhRIsM188QZyQ==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id E8C489C4; Sun, 20 Dec 2026 20:07:21 -0600 (CST)
-Date: Sun, 20 Dec 2026 20:07:21 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	"Hallgrimur H. Gunnarsson" <halg@google.com>,
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Singh KP <kpsingh@kernel.org>,
-	Casey Schaufler <casey@schaufler-ca.com>,
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
-	LSM List <linux-security-module@vger.kernel.org>,
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
-	keyrings@vger.kernel.org,
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <ayiJ2TSMqSwcV6EK@hallyn.com>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
- <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
- <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
- <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org>
- <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W3008BLh
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so4108596a12.0
+        for <linux-doc@vger.kernel.org>; Sun, 20 Dec 2026 19:59:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797825544; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f8IFNyBbWQsFRFkSJc7ReZBVfbOHwvCov+vldH+ZGXUsqilCKVcV3xnfyy9Gt8CN9b
+         kllw38Wi6TZJqTu0y3/xzqDsiuSJhVJQ3SNb0VBuo0xbcVEFrLbugzMRRhliSQbSqq9t
+         cAwTBQTpMy6FQc1rlNjv5EQlPQOgc6mk27OikHpfWg2Mv1BJgXTpcj852frzhylFQfxC
+         hE8gNBXlllzd3HVljMLTvLu4RJHIY1aCIDQdEArIFWoWknlPvmjv0RwS5gWwk7Tjlsay
+         nkx6D6IN39iWHsNMHEN/XJEdHm21DmJmBceO3udsWZ3hbdjSGC+QVaWFfio7UaUBdgmO
+         +27A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=obP6kjMDxsqNY+8iivtwHDdp3OpnFlp3bKThghyvT0M=;
+        fh=nGXD6va7OtlyxAVjzSEFKffWjZiZbVqeLNkzIAdhH7g=;
+        b=rEMz5yE8Cl5egVpcKe0XNP25Lcos7O47uIZ60GMp4To2h8/eDHWDUw/DTtEzND9y6n
+         MKS/blW7e03HWDm/5ndSHxpfbHFbY/ay0qpZlVFj65HylfCz6lspVgkjOsvWvhpcwYOa
+         YnRGvGSCQdF0AQa39inZWf7woc+gXGVG2jz2EW4yB4mQsje19H/gBwkJ5DWRIbePd0oz
+         Hui1vJG1RKEMrTYUjLMEBr+O5igrcumPDC1/zMPzXcVPJH1q/6UQedcuJQ19fx/KXOUI
+         T47snoQZL6nyvMFzXhNTcamPkpjdB0+lRMRqWY3PdX94/LFwLLMq8SqnpJTSe9TH33aa
+         IM4Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797825544; x=1798430344; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=obP6kjMDxsqNY+8iivtwHDdp3OpnFlp3bKThghyvT0M=;
+        b=W3008BLh8XfFdt/zdI7yVb/wJid5Bma1bmUY94ogAvhEqXXwRduseMuZsCU5dZJk+y
+         BOhYG6OGA/Y6hqvYCo0zzC5thrgge8L8Ajdllp6ymJR5jJrbrz0l+EAOShsJvo7vqz9u
+         J2Fzd7zPG1AI00uKBwYODu22BenyoPe6xr3zo4SxFgk5GNn4dPoWFlOvsmmkm7n0WCwo
+         cak3T4ATdx9y52QWXSwshVtueYRAQyA0eZ6VoUq5Pw7U3z8qrlfcojHVGOxCpmXbYAep
+         yTy3TkK+pocoIz1r8fWFRwrLqWH+viTI3WtmN1fFdwSfj3EnGMIjv9oE5Kg1RYl2p4o4
+         WEhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797825544; x=1798430344;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=obP6kjMDxsqNY+8iivtwHDdp3OpnFlp3bKThghyvT0M=;
+        b=S2gPS5ALSEjoXGdXGgRJ4gh+4sOiZycPi1/g4J0HV1bNw0D0G4aqbhZM78RCabQU5u
+         LTxk4Vi4SJrvccLrmrZydxH/FoOOW018mqWui5O9YP3FA8zoJN/JclJdO38kpLZYYQ+Y
+         MhUi4iUemXJi5N0ez7Rakjztj2wiriyJGd8eDPmuFwYPDSqp3FpuAVyYL+4gDrl68kdd
+         98r9xTS8yznuurI7VN8iDqj3W+dVdYhn+I9UDNgWnJCS3CjQXCQ7z4TBNikyRU+EHSa8
+         jBTqSKnFhamfqwvMcrjwQmByxJckrqnLgASEJ2r+2IKIc+nXs+Tl2IoVueg252ohNo22
+         EaIw==
+X-Forwarded-Encrypted: i=1; AL+hErGZCH57OGu3xGf+4NChm7+sZYW4fbVy9LCUbkHfDD5XaVU6iHSY8v3ZpRhiQmdhY0pXqxQIGXAgOF0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBD8FJDycCIhkK/O40AvngkvGu1cc9Auk/0GxRGeVFogbJMa7X
+	G//jKyp0O+4i84wONwN4aGSzsBoHqOAJssjL31An/0hmruSckATkuHc4rhukmZL1QR8+NI7L6zr
+	TbZoVf7k3WLWOH4S+A/jPsSmfzCjStx86MI6fM/Ux
+X-Gm-Gg: AZFdTZeaaYJn4F96AJ/p5rbbBfxWu9GJ/9W16gS7wuumKF0sl7X6U97QljQ9q3FfSnH
+	zROGABm4S9naLwjm/vfoNmrwEMMuaGuaQ7+YJ9KthBkXomcLT3WeBXtYNCWsBchWwP5UxC5YyKS
+	wKSZKdIYwbP0+16fI0oX0M6gULBlVbwG7/IhXtczB0BWLgAoSh0o9HOWt8u+P90qaOl65t09j1G
+	HUnIQuFi14tqacjCL8Dh2+ArAL9kHZIfVVYYKIRACPM0JCPHCpx4iz7d3QVSSGDOooM18D1wu2x
+	wCKRqD5H4v9mQG1mS953vXlE8Xl4GR7UwgwF+Q8sxCWeMMD/y8RsJ9UpvYtAn3ru2S250kHBM3r
+	nZNJU8GteRqqGeY3DjvwZ6MtQyuvhVSW3D7jdzYsSBqZExoyIChGei0eBX4iWywEB6Z/J2V43ah
+	GWMmMyjT689Y0zequosnYitx21ciYZCUT+vVDRFmgg6YpVomHg451AJ8khBkyRROdC7omiEBJB+
+	3l0LOAW78sYPsfsIytemSmRYNhYr9lHOM/RiDI9EviRuRsttw1g/ANqVik=
+X-Received: by 2002:a05:6402:c70a:10b0:6c9:11c2:3baa with SMTP id
+ 4fb4d7f45d1cf-6ce6498a7b1mr1779163a12.23.1797825544205; Sun, 20 Dec 2026
+ 19:59:04 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -91,56 +105,112 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+References: <20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn>
+In-Reply-To: <20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn>
+From: Sarthak Kukreti <sarthakkukreti@google.com>
+Date: Sun, 20 Dec 2026 19:58:51 -0800
+X-Gm-Features: Aa3M54p1taP7QiYUmb9HVmPR_Lpyf7mlRwfOB35rkln_Mo2_UK-JLInpTY5LkT4
+Message-ID: <CADR0QSKOZEKXGyd0VWOctEB3C4odEMuZH1HVRp3pT630hB6HDQ@mail.gmail.com>
+Subject: Re: [PATCH v2] dm-verity: document the scope of max_active
+To: shao.mingyin@zte.com.cn
+Cc: dm-devel@lists.linux.dev, agk@redhat.com, snitzer@kernel.org, 
+	mpatocka@redhat.com, bmarzins@redhat.com, ebiggers@kernel.org, 
+	bgeffon@google.com, stevensd@chromium.org, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
-> On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
-> >
-> > I think you're right about the hooks. NNP needs them because an LSM policy
-> > may rely on it, but nobody can rely on a new flag that's documented to
-> > go away with the next user namespace.
-> >
-> > I'd want two things from it:
-> >
-> > - A name and a prctl() of its own, so that nobody takes it for NNP by
-> >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
-> >   would keep reporting only NNP.
-> > - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
-> >   and io_uring.
-> 
-> I think this latter one may almost completely defeat the purpose.
-> 
-> I thought about all this yesterday and overnight, and here's a sort of
-> philosophical answer in the form of a counterfactual scenario:
-> 
-> Suppose we we back in time (or had enormous staffing or, um, enormous
-> LLM resources) and we designed a spiritually Linux-like system from
-> scratch.  And we wanted to get the security model right, remembering
-> all the lessons from the last few decades.  I bet we would settle on
-> something where exec (or spawn) just starts a process and does nothing
-> that that a process couldn't do itself.  The evolution of a task's
+On Sun, Dec 20, 2026 at 9:47 AM <shao.mingyin@zte.com.cn> wrote:
+>
+> From: Shao Mingyin <shao.mingyin@zte.com.cn>
+>
+> Administrators can tune max_active through sysfs, but the mapped
+> device's disk name does not appear in the workqueue name. Show how
+> to find the current limit using the device's major and minor numbers.
+>
+> Explain which work shares this per-CPU limit and when verification
+> can bypass it. Clarify the try_verify_in_tasklet description so that
+> it also covers inline verification and fallback on a cache miss.
+>
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+> ---
+> Changes in v2:
+> - Show how to look up the workqueue by major:minor and account for
+>   changing IDs across table reloads.
+> - Describe the per-CPU limit on active work items, including data
+>   block verification and hash tree prefetch.
+> - Clarify when try_verify_in_tasklet can bypass the limit and when
+>   verification falls back to the target's workqueue.
+>
+> v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
+>
+> Tested on next-20261204 in QEMU with and without try_verify_in_tasklet.
+> Checked the sysfs lookup across a table reload, changed max_active and
+> restored it, and read from the mapped device before and after the switch.
+> Rendered verity.rst with rst2html --halt=warning.
+>
+> OpenAI Codex helped check the review comments against the source,
+> revise the documentation and commit message, and run the tests.
+>
+>  .../admin-guide/device-mapper/verity.rst      | 29 +++++++++++++++++--
+>  1 file changed, 26 insertions(+), 3 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
+> index 9e9d4b8157c0..8669d8671795 100644
+> --- a/Documentation/admin-guide/device-mapper/verity.rst
+> +++ b/Documentation/admin-guide/device-mapper/verity.rst
+> @@ -169,9 +169,12 @@ root_hash_sig_key_desc <key_description>
+>      can no longer be turned off.
+>
+>  try_verify_in_tasklet
+> -    If verity hashes are in cache and the IO size does not exceed the limit,
+> -    verify data blocks in bottom half instead of workqueue. This option can
+> -    reduce IO latency. The size limits can be configured via
+> +    For I/O within the size limit, dm-verity may verify data blocks
+> +    inline at I/O completion or in softirq context. This can reduce latency
+> +    when the required hash blocks are cached. On a cache miss, verification
+> +    falls back to the target's workqueue.
+> +
 
-I haven't read this thread in enough detail, but felt I should point out
-that this idea flies in the face of "type enforcement" in systems like
-selinux, a well thought out and studied system where the new execution
-domain very much is dependant on what is being executed.  Exec is in
-fact the main place where auto transitions happen.
+Thanks for the documentation fix. Slight correction here: verification
+also falls back to verify_wq when it cannot complete without sleeping
+(e.g., error handling/FEC), not only on a hash cache miss.
 
-Can you be a bit more precise about what you do propose as the
-credential or privilege switching mechanism?  It sounds like you are
-suggesting that new privilege only comes in a VM or a container?  So
-once init launches something, it can never change privilege again?
+> +    The size limits can be configured via
+>      /sys/module/dm_verity/parameters/use_bh_bytes. The four parameters
+>      correspond to limits for IOPRIO_CLASS_NONE, IOPRIO_CLASS_RT,
+>      IOPRIO_CLASS_BE and IOPRIO_CLASS_IDLE in turn.
+> @@ -321,6 +324,26 @@ is available at the cryptsetup project's wiki page
+>
+>    https://gitlab.com/cryptsetup/cryptsetup/wikis/DMVerity
+>
+> +Workqueue tuning
+> +================
+> +
+> +For each dm-verity target, ``max_active`` limits how many work items can
+> +be active per CPU on its workqueue. Data block verification and hash
+> +tree prefetch queued there share this limit. Verification that completes
+> +inline or in softirq context with ``try_verify_in_tasklet`` is outside
+> +this limit.
+> +
+> +With sysfs enabled, use the mapped device's major and minor numbers to
+> +find its workqueues. For example, to check the limits for ``dm-0``::
+> +
+> +  # dev=$(cat /sys/block/dm-0/dev)
+> +  # grep -H . /sys/bus/workqueue/devices/kverityd-"$dev"-*/max_active
+> +
+> +The numeric suffix can change when the target is recreated. During a
+> +table reload, both old and new workqueues may appear. Check the paths
+> +again after switching tables. To adjust the limit, write a positive
+> +integer to the selected ``max_active`` file.
+> +
 
-There's a strong push right now to use large centralized network
-services to hand out credentials and resources (like user namespace
-ranges) and ban setuid (or filecap) executables entirely.  I've also
-previously submitted p9auth patches, but centralized services have
-their downsides (for instance challenge in providing separation that
-TE provides) and completely lose their advantage when they become
-large, complicated, consolidated, and frequently updated.  So I'm
-curious what you're envisioning.
+I agree with Eric: the workqueue tuning specifics should already be
+covered in the workqueue documentation and internal workqueue
+naming/lookup details should not be in the verity documentation
+either. Adding it here just adds more scope for drift if/when
+dm-verity's workqueue usage or WQ_SYSFS tunables change. The same is
+true for dm-verity using dm-bufio and dm-crypt also using WQ_SYSFS.
+Please drop this section and keep just the try_verify_in_tasklet
+update.
 
--serge
+- Sarthak
