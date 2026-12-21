@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873854;
-	b=Z9Cp4feIhMd+DvXufI0ZWIMdqXUMRpgmTwypAtOdFpZukhOBDPBcIQ9Qo4wgwluWfcWC
-	 NDLE6XQz4j0kVw6/h1VdsZSJnFNW67QZB2aHdnCJAYl7WC0yLq5y9fTm3g9Ed7Lt9CN+g
-	 LeXirOYU8R47s9kvbDST/4qJVaFbrtZfXqU1nEALVG/NNUjZynAP9cwR43vmz7ZKBHuru
-	 F2rS1bONc7IXSmiwzpzuh/CcdD9ppDSVWEqh/LpwXmltd9XG1UID0TIMB7UfipW6IvrBu
-	 mgCEJCOXXNhtwOkjB4vVw4hnNOl1Bbr+ZZPvhndFvozo2ruMoGjcZbm+RwzDPB69U/Q==
+	t=1797873927;
+	b=dt/0+C5qw1nTkbAhCv9oU2uAvIaaAkQ7frhu+hXnPPyXq87huZKxcQpHHk1+VnWZ2lYm
+	 EenrvHoSQB8sCgxZbCZmWr2k9sBvUMujD9Iy/9PQLxOsHhwLLWrgM728Dgauom7L5EYdU
+	 QtdQpZ0E16pz5PJ/ay8L6l6IGHtlkx8LkFm6fEM9itEE3Du5dyggCHbtEO2HhUm2hvxNs
+	 BhotWv7WN1sqXBt54aNtAzPAPLJrFNsnrGnqsE+3h566MCT3gO3b01LtzHb/cAAph+9Gm
+	 XBaLPrQceiVqDXJOesxbM/abSDnEdD52/hpvZ+JLNo4xyi+dsfTfSVu/FBMPu1IAMsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sHq0wNqSmCd6+qBIrtEzUppelaF4AzBdCAz87G+8Rzg=;
-	b=UsAPvDzjMSN5RGGvtv/NAMlvMqu+7DPiuK6WjItQf1Yq3FqeDFs8tNV2hTqQmKiLT4Mj
-	 qp1P8+wLAahhWmQ/7kiCuD6KdQH3YdCPYYTdXsGorVqXGPLhykO2VRM+j/hIZslJftrkv
-	 lys4ITBjqomHHQFDrENEJRXE8EmNzG+senSkbwiSNVblAELs+Rhm4jqYj4xRde73Kumqp
-	 CbGBBWJE1Zscp9+ThpFfB+QEaBjtyQ9B5NUHABYH4I/FN8oH/xASwYNI4AK3nBNi57TBQ
-	 zGPvwqo4jAMMgVRXvbsP7oMkcv2FiTjWcuYd4WmZXORKFEK0aMOYXyeyrr3snGDM7HA==
+	bh=yzXRoW3hEZTZ2VFn5f5DxfWpP36ml4fW02y8wTTW0sk=;
+	b=GhKSXA54PmjolPqdnyqCaJhX7X8j5vmODpR89X6PiTqTBNOkVambh6eD/Orz4xhn6TvK
+	 j3+70NfIWxkTm19c3bkuAmR0S1dB7ZKV77F/2kbF1zeDHoYbS3yKZ/G0G23XuqSBv8HVo
+	 QX6f9ImX4OYqVvzYc5HJHsGUMPbQ+Ua7UqjexMCT5U2g+Erjm0ogybXlmI9FPtqa62tDW
+	 MplQQ6d+Wx2pxtXZDl0PkpJSJltmr24CxwFdZPZQO1cHAN1bMp5dfW0c7n6YAf6z7XGjK
+	 S7AZTcWnq/DaEXZv53FM1Zha7OIia7/NbfIiQejgEKgWBsh9KqUo0DsTAjS8fQHSA2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlmuFFyC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOFvUpyf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1B760730C5;
-	Mon, 21 Dec 2026 17:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5810606AB00;
+	Mon, 21 Dec 2026 17:25:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlmuFFyC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44BEA1F000DA;
-	Mon, 21 Dec 2026 17:24:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOFvUpyf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 592FC1F000DE;
+	Mon, 21 Dec 2026 17:25:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873854;
-	bh=sHq0wNqSmCd6+qBIrtEzUppelaF4AzBdCAz87G+8Rzg=;
+	s=k20260515; t=1797873927;
+	bh=yzXRoW3hEZTZ2VFn5f5DxfWpP36ml4fW02y8wTTW0sk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LlmuFFyCaJt4RlMuM2Gyy69NNfDQw2eW/vF3jJEfewCAeA091JFD5N7sgrMwujWQh
-	 aBpPVD2tUM5q8vXT2n9FqpoBNWvOq5Wf2SkMh6TDNo1rPThELnBsfHXwMFXO9EyLzL
-	 KgdFj7tAjcYEqc0l3WnvtdB+epuirmtrkfjUfWjflQo1o0nTOyQcGwcM1Xq3RdbE4E
-	 zbo7GVgj7dYHbZaXxCq7eXrc1XjmbT3l6uZXgGal5/Xe2ftxgkKe6n91PCpsy8RoFm
-	 1A/O3IvrZz8D1CWuGZPVrqyYK0k0Ahhkyw6hGZEBB8vtndjDPJ0VggWAUuIvmd/g4o
-	 BIxpJ12qkMSNw==
+	b=aOFvUpyfuZdAV2Mi4d4DtYU9wtIppVlC51uXdIlJWN9HMkWC7ztTo7yrcli9qhzlo
+	 iupHaxj1VWV3ZIT411pn7oi+7xaDG8gVfuBp/urn4BiKT+TqAe4bpkbQtmpdvF6ekb
+	 IJwCuSD6Oi7ThnDYnMKFuFMViGqzZz9BXxpX3jkp81T4VLVRHl3A7Bu9MvgcZZs/i0
+	 tuB4dLffCJvSi/rj/H/aVfAdV9sQmlxaTfctGjWwFm+0rZgUp2P7gerfJoJ+ciOhV0
+	 lvBUvZNAkT2CB2JlH0JWbWJfgiSTNb0Y/tQACnQ4FNFOmrNE1m8WnWj9g8hPUom2wc
+	 Vc/LxTY/8K2AQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Josef Bacik <josef@toxicpanda.com>,
+	Ming Lei <tom.leiming@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	dmitry.torokhov@gmail.com,
-	usbb2k-api-dev@nongnu.org,
-	linux-input@vger.kernel.org,
+	ming.lei@redhat.com,
+	corbet@lwn.net,
+	linux-block@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Input: yealink.rst: Fix wording, quotation and typo
-Date: Mon, 21 Dec 2026 11:54:34 -0500
-Message-ID: <20261221171316.1184659-359-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ublk: refuse to go live after an io command was canceled
+Date: Mon, 21 Dec 2026 11:55:08 -0500
+Message-ID: <20261221171316.1184659-393-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,303 +73,424 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Manuel Ebner <manuelebnerli@mailbox.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit e0e7f6cc8d81ef39293fbe0d19141680ec414599 ]
+[ Upstream commit 7bf71ecab1c225d4f7d0717ec482638a03527be2 ]
 
-Improve readability.
+Since commit "ublk: keep a canceled FETCH round canceling until the
+server is gone", a device whose FETCH round saw a cancel keeps its
+queues canceling until the server goes away, but START_DEV and
+END_USER_RECOVERY still bring it up. Without UBLK_F_USER_RECOVERY, or
+with UBLK_F_USER_RECOVERY_FAIL_IO, every request of the new disk fails.
+With UBLK_F_USER_RECOVERY, requests are requeued and never kicked: after
+START_DEV the partition scan hangs under disk->open_mutex, and after
+END_USER_RECOVERY every read parks while the command returned 0. The
+server cannot fetch the canceled commands again, so the device can't
+serve I/O until it restarts anyway.
 
-Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
-Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260908115551.1345764-2-manuelebnerli@mailbox.org>
+Return -EBUSY from START_DEV and END_USER_RECOVERY while ub->canceling
+is set. In ublk_ctrl_start_dev() check it and publish ub->ub_disk in one
+cancel_mutex section, and have ublk_start_cancel() read the disk in its
+cancel_mutex section. Today ublk_start_cancel() samples the disk before
+taking the mutex, so a server dying during its own START_DEV can mark
+the queues without quiescing a disk START_DEV published in between, with
+its first I/O past the canceling check. Now either START_DEV sees the
+cancel, or the cancel sees the disk and quiesces it before marking. The
+END_USER_RECOVERY check is best effort: the disk exists there, and a
+cancel after it is the ordinary death of the new server, which
+ublk_start_cancel() handles by quiescing and marking.
+
+Assisted-by: LLM
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://patch.msgid.link/20261011063555.1142277-9-tom.leiming@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `e0e7f6cc8d81` to the checked-out **Linux
-v7.3.6** tree. Its rendered Yealink manual shows `‘t’and ‘n’` where it
-should identify the tab (`\t`) and newline (`\n`) characters. I
-reproduced the error in an HTML build and verified that the patch
-corrects it. The distinction matters because the driver preserves an LCD
-position for tab or newline, while ordinary `t` and `n` take the
-character-update path. The patch applies cleanly and changes one
-documentation file. [Yealink manual](/home/sasha/linux-
-cve/Documentation/input/devices/yealink.rst:125) · [Driver
-implementation](/home/sasha/linux-cve/drivers/input/misc/yealink.c:129)
-· [Reviewer’s HTML finding](https://lore.kernel.org/all/06cc9fc4-28ba-
-4076-917e-5ac30336806a@infradead.org/)
+# Backport review: "ublk: refuse to go live after an io command was
+canceled" for v7.3.6
 
-### Phase 1 — Commit message
+**Recommendation: backport.** It is the missing patch from a series
+whose other driver fixes are already in this tree. The tree is v7.3.6
+(Makefile 7.3.6, HEAD `1a0388846138e`). The commit is upstream as
+`7bf71ecab1c22`, merged through `for-7.4/block-20261021`.
 
-| Step | Record: |
+## Phase 1: Commit message
+
+**1.1 Subject.**
+- Subsystem: `ublk:` (drivers/block/ublk_drv.c and
+  Documentation/block/ublk.rst).
+- Verb: "refuse".
+- Claimed intent: don't let START_DEV or END_USER_RECOVERY bring a
+  device up after one of its io commands was canceled.
+
+**1.2 Tags.**
+- `Assisted-by: LLM`
+- `Reviewed-by: Ming Lei` (the ublk maintainer, per MAINTAINERS)
+- `Signed-off-by`: Josef Bacik, Ming Lei, Jens Axboe
+- `Link:` msgid `...-9-tom.leiming@gmail.com`
+- No Fixes:, Cc: stable, Reported-by or Tested-by on this commit. The
+  series cover letter records Josef's Tested-by in v2.
+
+**1.3 Body.**
+- Since "keep a canceled FETCH round canceling until the server is
+  gone", a device whose FETCH round saw a cancel keeps its queues
+  canceling. START_DEV and END_USER_RECOVERY still bring it up anyway.
+- Without USER_RECOVERY, or with RECOVERY_FAIL_IO, every request fails.
+- With USER_RECOVERY, requests are requeued and never kicked:
+  - after START_DEV, the partition scan hangs under `disk->open_mutex`;
+  - after END_USER_RECOVERY, every read parks while the command returned
+    0.
+- It also fixes a race: `ublk_start_cancel()` samples the disk before
+  taking `cancel_mutex`. A server dying during START_DEV can then mark
+  the queues without quiescing, and the first I/O slips past the
+  canceling check.
+
+**1.4 Hidden fix?** No, it is an explicit fix. It finishes the job of
+the earlier series patch, which on its own turned an oops into a hang or
+a dead device.
+
+## Phase 2: Diff
+
+**2.1 Scope.** In ublk_drv.c, about 34 lines added and 2 removed. The
+rest is 8 lines of documentation. Three functions change:
+`ublk_start_cancel()`, `ublk_ctrl_start_dev()` and
+`ublk_ctrl_end_recovery()`. It is a single-driver, surgical change.
+
+**2.2 Hunk by hunk.**
+- **`ublk_start_cancel()`:** `ublk_get_disk()` moves inside
+  `cancel_mutex`.
+- **`ublk_ctrl_start_dev()`:** under `cancel_mutex` it reads
+  `ub->canceling`.
+  - If it is set: `put_disk()` and return -EBUSY.
+  - If not: publish `ub->ub_disk` atomically with that check.
+- **`ublk_ctrl_end_recovery()`:** returns -EBUSY if `ub->canceling` is
+  set.
+
+**2.3 Bug mechanism.**
+- Primary: a logic/state error that produces a hang (requeue forever,
+  partition scan stuck under `open_mutex`) or a dead device.
+- Secondary: a race where `ublk_queue_rq` passes the canceling check
+  (`ublk_prep_req`) while `ublk_cancel_cmd` sees the request not yet
+  started and takes `io->cmd`.
+  - `ublk_queue_cmd()` (local line 2096) then calls
+    `ublk_get_uring_cmd_pdu(NULL)` and writes `pdu->req`, which is a
+    NULL-based oops.
+
+**2.4 Quality.**
+- The lock order `ub->mutex` → `cancel_mutex` already exists in this
+  tree:
+  - `ublk_ctrl_quiesce_dev()` (local ~5389/5403);
+  - `ublk_queue_reset_io_flags()` under `__must_hold(ub->mutex)`.
+- `ublk_get_disk()` only takes the `ub->lock` spinlock, so calling it
+  under `cancel_mutex` is safe.
+- The error path frees the not-yet-published disk correctly: no
+  `get_device`, state not LIVE.
+- False -EBUSY is not possible: `ub->canceling` is cleared only in
+  `ublk_reset_ch_dev()`, when the server releases. The flag can only be
+  set by the current server's own cancel. QUIESCE_DEV is not a concern,
+  because it requires the LIVE state.
+- Regression risk is low.
+
+## Phase 3: Git history
+
+**3.1 Blame.**
+- The disk sampled before the mutex comes from `82a8a30c581bb` (v6.15)
+  and `2fa9c93035e17` (v6.17, cancel_mutex).
+- The END_USER_RECOVERY path dates from 2022.
+
+**3.2 Fixes:** not present. The logical predecessor is upstream
+`4c454b5b2634d`, which is in this tree as `1f866a06b65ec`. It shipped in
+7.3.4 (and 6.18.64).
+
+**3.3 Series state in this tree.** Every other driver patch of the
+series is already in 7.3.6:
+
+| Series patch | Local commit |
 |---|---|
-| 1.1 Subject | Subsystem `Input`, document `yealink.rst`, verb `Fix`.
-The stated intent is to improve wording, quotation, and a typo. |
-| 1.2 Tags | `Signed-off-by` Manuel Ebner `<manuelebnerli@mailbox.org>`
-and Jonathan Corbet `<corbet@lwn.net>`. `Reviewed-by` and `Tested-by`
-Randy Dunlap `<rdunlap@infradead.org>`. `Message-ID`
-`<20260908115551.1345764-2-manuelebnerli@mailbox.org>`. These are all
-the trailers. |
-| 1.3 Body | The entire description is “Improve readability.” It
-provides no affected version, failure mechanism, or crash report. |
-| 1.4 Hidden fix | The quotation change fixes a reader-visible error.
-Ordinary reStructuredText consumes the backslashes. Inline literals
-preserve them. Both the reviewer and the local HTML build confirmed the
-difference. |
+| 01/12 | `1f866a06b65ec` |
+| 02/12 | `9a735ee97f7f3` |
+| 03/12 | `de0967c9aa6bb` |
+| 04/12 | `30638a05c1639` |
+| 05/12 | `f6dca20655bf1` |
+| 06/12 | `dc13a3396e505` |
+| 07/12 | `301e34ccf9a63` |
+| 12/12 | `829563900c2f7` |
 
-### Phase 2 — Diff
+Only 08/12 (this patch) and the selftests (09–11) are missing.
 
-| Step | Record: |
+**3.4 Authors.** Josef Bacik is an established block/btrfs developer and
+reported the original bugs. Ming Lei is the ublk maintainer; he reviewed
+this patch and carried it in his series.
+
+**3.5 Dependencies.** All of them are present. `git apply --check`
+succeeds on 7.3.6, with line offsets of +3 and -2 only. The
+documentation hunk's STOP_DEV context from patch 07 is already in the
+tree.
+
+## Phase 4: Mailing list
+
+**4.1 Thread.** b4 dig finds "[PATCH v3 00/12] ublk: don't dispatch to
+canceled io commands". Revisions: Josef's standalone v1 and v2 on
+2026-10-05, then Ming's series v2 and v3. The applied version is the
+latest.
+
+The cover letter says:
+- Josef reported three paths that oops on NULL `io->cmd` in
+  `ublk_queue_cmd()`.
+- Patch 8 makes routes 2 (partial FETCH) and 3 (user recovery) return
+  -EBUSY "instead of a live device failing every request".
+- Patch 8 is also why Josef's "point 4" (release work deciding "no disk"
+  before `ub->mutex`) gets no separate fix. The series relies on this
+  patch to close that hole.
+- The series was tested with all ublk selftests under lockdep; v1 was
+  also tested under KASAN.
+
+**4.2 Review.** Recipients were linux-block, Jens, Caleb Sander Mateos,
+Josef and Li RongQing. Jens replied "Applied, thanks!" to all 12. There
+were no NAKs or objections.
+
+**4.3 Bug report.** Josef's report is referenced in the cover letter
+(oopses). I did not fetch it separately.
+
+**4.4 Siblings.** Patches 01–07 carry Fixes: tags and most carry Cc:
+stable. 06/12 has a Fixes: tag but no Cc: stable. This patch has
+neither.
+
+**4.5 Stable list.** `~/stable-queue` has only patch 01 in
+releases/7.3.4 and 6.18.64. lore.kernel.org returned 403 and `lei` timed
+out, so I could not check the stable list itself.
+
+## Phase 5: Semantics
+
+- **Changed functions:** `ublk_start_cancel()` is reached from
+  `ublk_uring_cmd_cancel_fn()` and `ublk_batch_cancel_fn()`, which are
+  io_uring cancel callbacks on server ring teardown or exit. The other
+  two functions are control commands issued via `/dev/ublk-control`.
+- **Reachability:** userspace can trigger this with a ublk server whose
+  task exits partway through a FETCH round, or a recovery where one
+  queue's task dies before all queues are ready. With
+  `UBLK_F_UNPRIVILEGED_DEV`, an unprivileged server can do it.
+- **Related pattern:** the same check-and-mark-under-`cancel_mutex`
+  pattern already exists in `ublk_queue_reset_io_flags()` (from series
+  patch 01).
+
+## Phase 6: Local tree
+
+- **6.1** All the affected code is present. The local
+  `ublk_start_cancel()` still samples the disk outside the mutex (local
+  line 2765). START_DEV publishes `ub_disk` without any canceling check
+  (local 4671–4672). END_USER_RECOVERY kicks the requeue list
+  unconditionally.
+- **6.2** The patch applies cleanly.
+- **6.3** No other fix for this problem is in the tree.
+
+## Phase 7: Subsystem
+
+- ublk is block-driver infrastructure used by userspace block servers.
+  It is under active development.
+- Importance: IMPORTANT, a commonly deployed driver rather than core.
+
+## Phase 8: Impact
+
+- **Who:** ublk users, especially those with USER_RECOVERY enabled.
+- **Trigger:** a server task exits during a FETCH round or before all
+  queues are ready. That is a crash or restart scenario, exactly what
+  recovery mode exists for.
+- **Severity:**
+  - On 7.3.6 without this patch: a hung partition scan holding
+    `disk->open_mutex`, reads parked forever after a "successful"
+    END_USER_RECOVERY, or a disk that fails every I/O. That is HIGH.
+  - The narrow START_DEV/death race can oops on NULL `io->cmd`. That is
+    CRITICAL but rare.
+- **Benefit:** high, because it completes a fix series that is already
+  partly in the tree.
+- **Risk:** low. The change is small, uses an existing lock order, and
+  returns -EBUSY only in states that are already broken.
+
+## Phase 9: Synthesis
+
+**For:**
+- It completes the in-tree series. Patch 01, shipped in 7.3.4, is what
+  causes the hang described here.
+- It closes a NULL-deref race.
+- The upstream series' design relies on it (Josef's point 4).
+- Reviewed by the maintainer, tested with selftests under lockdep,
+  applies cleanly, small.
+
+**Against:**
+- It adds an -EBUSY return from two control commands, which is a
+  userspace-visible change. Those states never produced a working device
+  anyway, so this is a corrected error, not a new API.
+
+**Stable rules:**
+
+| Rule | Result |
 |---|---|
-| 2.1 Inventory | `Documentation/input/devices/yealink.rst`, **4
-insertions, 3 deletions**, two hunks. No functions changed. |
-| 2.2 Before and after | The `lineX` hunk changes “less” to “fewer,”
-names newline explicitly, and renders both character escapes literally.
-The troubleshooting hunk closes the bracket after the HID device name. |
-| 2.3 Mechanism | The first hunk corrects how the manual represents
-sysfs input. The second makes the example agree with the HID log format
-`[%s]`. [HID log statement](/home/sasha/linux-cve/drivers/hid/hid-
-core.c:2395) |
-| 2.4 Quality | Both versions built successfully in an isolated Sphinx
-HTML build. Inspection of the output confirmed the correction. The
-grammar edit is incidental, and the patch has no kernel runtime
-regression surface. |
+| 1. Obviously correct and tested | PASS (maintainer review, selftests,
+lockdep) |
+| 2. Fixes a real bug | PASS |
+| 3. Important issue | PASS (hang or dead device, plus a NULL-deref
+race) |
+| 4. Small and contained | PASS (~34 code lines) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS |
 
-### Phase 3 — Git history
+No exception category applies.
 
-| Step | Record: |
-|---|---|
-| 3.1 Origins | `git blame` traced the LCD wording to `aca951a22a1d9`,
-first released in v2.6.14. The later ReST conversion, `1ad1473f65da8`,
-first appeared in v4.12. Blame attributed the current troubleshooting
-line to the 2017 documentation move, but its predecessor shows that
-`af64a5ebb8175` introduced the missing bracket, first released in
-v2.6.15. |
-| 3.2 `Fixes` target | No `Fixes` trailer. The origins above were
-verified from the historical files, diffs, and release-tag ancestry. |
-| 3.3 File history | Rename-following history shows the text-to-ReST
-conversion and subsequent documentation move. Local history at the
-current path contains only the move, `b08c118cde9df`. |
-| 3.4 Author | Upstream history shows other documentation corrections by
-Manuel Ebner, including `2bed2f6564752` in
-`Documentation/input/notifier.rst`. The local `MAINTAINERS` names Henk
-Vergonet for Yealink, Jonathan Corbet for documentation, and Randy
-Dunlap as a documentation reviewer. [Yealink entry](/home/sasha/linux-
-cve/MAINTAINERS:30087) · [Documentation entry](/home/sasha/linux-
-cve/MAINTAINERS:7793) |
-| 3.5 Prerequisites | The final patch needs no companion change. Its
-parent’s Yealink file and the local file are byte-identical, and the
-patch passes an application check. |
+## Verification
 
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched v4 by patch ID. Its `-a` output
-listed v4 alone, but the posting linked v1–v3 and all three threads were
-retrieved. Dunlap checked the HID bracket against source, questioned
-unrelated whitespace, then reported the missing backslashes in HTML and
-recommended inline literals. V4 incorporated that feedback. Corbet
-acknowledged applying it. The reviewed threads contained no outstanding
-objection or stable nomination. [V1 bracket review](https://lore.kernel.
-org/all/1969e90f-1286-4ad7-9bbc-8f3800a44353@infradead.org/) · [V3
-literal-markup review](https://lore.kernel.org/all/a488363b-d60e-4570-
-a4cd-e6df82252909@infradead.org/) · [V4 thread](https://lore.kernel.org/
-all/20260908115551.1345764-2-manuelebnerli@mailbox.org/) |
-| 4.2 Recipients | `b4 dig -w` identified Ebner, Vergonet, Dmitry
-Torokhov, Corbet, Shuah Khan, Dunlap, and the `linux-input`, `linux-
-doc`, and `linux-kernel` lists. Dunlap supplied the review and testing
-trailers. |
-| 4.3 Bug report | Dunlap directly observed the rendering error during
-review. The number of affected readers and any incident involving a
-physical phone are unverified. [Rendering report](https://lore.kernel.or
-g/all/06cc9fc4-28ba-4076-917e-5ac30336806a@infradead.org/) |
-| 4.4 Series | V1 was patch 20/32. V4 was posted individually. Its two
-hunks apply independently of the original series. [V1 posting](https://l
-ore.kernel.org/all/20260904121026.759218-3-manuelebnerli@mailbox.org/) |
-| 4.5 Stable history | I found no stable-specific discussion in the
-retrieved results. The narrow archive queries returned HTTP 404. A
-broader stable-list Yealink search succeeded, and screening its 1,195
-returned messages found no matching discussion. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No function is added or modified. `store_line()` and
-`setChar()` establish what the documentation should say. |
-| 5.2 Callers | The `line1`, `line2`, and `line3` sysfs attributes use
-`store_line1()`, `store_line2()`, and `store_line3()`. Each wrapper
-calls `store_line()`. [Attribute definitions](/home/sasha/linux-
-cve/drivers/input/misc/yealink.c:728) |
-| 5.3 Callees | `store_line()` limits the loop to the smaller of the
-write count and line length, then calls `setChar()` for each supplied
-position. `setChar()` returns before updating the LCD map for `'\t'` and
-`'\n'`. This verifies both statements in the revised `lineX` paragraph.
-[Write loop](/home/sasha/linux-cve/drivers/input/misc/yealink.c:615) ·
-[Character handling](/home/sasha/linux-
-cve/drivers/input/misc/yealink.c:122) |
-| 5.4 Reachability | A userspace write to one of those attributes
-reaches the documented behavior. Reading the rendered manual is
-sufficient to encounter the defect. |
-| 5.5 Similar patterns | A search of nearby input documentation found
-the malformed quotation on this page. The driver’s own `store_line()`
-comment also identifies tab and newline as placeholders. [Driver
-comment](/home/sasha/linux-cve/drivers/input/misc/yealink.c:608) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `HEAD` is `1a0388846138`, tagged `v7.3.6`, consistent
-with the Makefile. Both affected passages are present at lines 123–125
-and 208. [LCD instructions](/home/sasha/linux-
-cve/Documentation/input/devices/yealink.rst:123) · [Troubleshooting
-example](/home/sasha/linux-
-cve/Documentation/input/devices/yealink.rst:208) |
-| 6.2 Application | Local `HEAD` and the candidate parent both use blob
-`bb5a1aafeca2a` for the page. `git apply --check --verbose` succeeded.
-No backport adjustment is needed. |
-| 6.3 Equivalent fix | The local HTML build still exhibits the error.
-Path-limited history shows no intervening correction. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** — the user manual for the Yealink
-USB-P1K input driver. Its Kconfig help directs users to this page for
-the keyboard and LCD features. [Kconfig](/home/sasha/linux-
-cve/drivers/input/misc/Kconfig:472) |
-| 7.2 Activity | The latest 20 local `Documentation/input` commits
-include interface and documentation work. The Yealink page itself has
-had no local commit at its current path since the documentation move. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers using the Yealink USB-P1K manual,
-particularly those writing to the LCD through sysfs. |
-| 8.2 Trigger | Rendering the local page reproduced the error
-deterministically. Any reader can encounter it without device access or
-privileges. |
-| 8.3 Severity | **LOW.** The manual misidentifies the characters that
-preserve an LCD position. The evidence establishes a documentation
-defect only. |
-| 8.4 Trade-off | The benefit is narrow and verified. Regression risk is
-very low because both hunks affect prose, the corrected description
-matches the implementation, and the page builds cleanly. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The strongest evidence for backporting is the reproduced
-HTML error, confirmed independently in review and checked against the
-driver. Clean application and the absence of executable changes keep the
-cost low. The case against is limited severity and readership. How often
-readers acted on the erroneous text is unknown.
-
-**9.2 Record:** The six requested criteria give the following results.
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Reviewer testing, independent
-before-and-after HTML builds, and agreement with driver source. |
-| Fixes a real user-facing bug | PASS | The published form loses both
-backslashes and displays the wrong character notation. |
-| Important crash, security, corruption, or comparable issue | FAIL |
-Severity is low and confined to documentation. |
-| Small and contained | PASS | One `.rst` file, +4/−3. |
-| No new feature or API | PASS | The edit describes existing behavior. |
-| Applies to the local tree | PASS | Exact preimage and successful `git
-apply --check`. |
-
-**9.3 Record:** The supplied **documentation-fix exception** applies.
-The local stable rules exclude trivial edits without user benefit.
-Restoring the characters that identify sysfs input gives this change a
-demonstrable benefit beyond the grammar correction. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
-
-**9.4 Record:** The verified correction and clean application justify
-the backport to v7.3.6 under that exception.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | The initial sandbox failed before execution because `/tmp` had
-exhausted its inodes. Read-only checks were rerun successfully. Checked
-project-memory guidance, identified the checkout, located the candidate
-by a path-limited subject search on `origin/master`, and read its full
-message and trailers. |
-| 2 | `git show --numstat`, the full diff, and `git show --check`
-confirmed one file, two hunks, +4/−3, and no whitespace warning.
-Docutils parsed both pages without diagnostics. Isolated Sphinx HTML
-builds with warnings treated as errors succeeded and displayed the
-before-and-after text reported above. |
-| 3 | Ran line-limited blame, path-limited file and author history,
-rename-following history, historical blob and diff inspection, and `git
-merge-base --is-ancestor` checks against release tags. These
-distinguished the original text, the added troubleshooting example, and
-the ReST conversion. Checked maintainer roles against local
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Direct web fetches failed, raw HTTP
-returned 403, and `lei` could not create temporary files. An initial b4
-library call lacked configuration. After initialization, b4 retrieved
-the four revision threads. Archive title searches, a broader stable-list
-search, and screening of its results produced the findings above. |
-| 5 | Semcode was unavailable. Source searches and direct reads verified
-the sysfs registrations, all three write wrappers, the bounded loop, the
-early return for tab and newline, and the bracketed HID log format. |
-| 6 | Checked the exact HEAD tag and Makefile version, compared the
-local and parent blob IDs, inspected file history, and ran the patch
-application check. The documentation file’s working-copy status was
-clean. |
-| 7 | Read the Yealink Kconfig entry, Makefile entry, documentation
-index, maintainer entries, and the latest 20 commits under
-`Documentation/input`. |
-| 8 | Compared the actual rendered text with the driver’s handling of
-control characters. This verifies exposure and bounds severity. Reader
-counts and physical-device incidents remain unverified and carry no
-weight in the verdict. |
-| 9 | Compared the verified effect and patch scope with the checkout’s
-stable rules and the requested documentation exception. |
+- [Phase 1] Read the commit message of `7bf71ecab1c22` in linux-
+  next/master. It has no Fixes:, Cc: stable or Reported-by tags.
+- [Phase 2] Read the local `ublk_start_cancel` (2763),
+  `ublk_ctrl_start_dev` (4583–4723) and `ublk_ctrl_end_recovery`
+  (~5243–5276) to confirm the pre-patch behavior.
+- [Phase 2] Read `__ublk_abort_rq` (1661): it requeues with RECOVERY and
+  no FAIL_IO, otherwise it fails the request.
+- [Phase 2] Read `ublk_queue_cmd` (2096): it dereferences `io->cmd`
+  without a NULL check.
+- [Phase 2] Read `ublk_cancel_cmd` (2792): it skips tags whose requests
+  are started, otherwise it takes `io->cmd`.
+- [Phase 2] Lock order `ub->mutex` → `cancel_mutex` confirmed in
+  `ublk_ctrl_quiesce_dev` and `ublk_queue_reset_io_flags`.
+- [Phase 3] Series patches 01–07 and 12 are present in 7.3.6, confirmed
+  by searching for their subjects.
+- [Phase 3] `~/stable-queue/releases/7.3.4/` contains patch 01.
+- [Phase 3] Blame: `82a8a30c581bb` (block-6.15) and `2fa9c93035e17`
+  (for-6.17).
+- [Phase 3] `git apply --check` on 7.3.6 succeeds with offsets only.
+- [Phase 4] `b4 dig -a` and `-m`: v3 00/12 thread, cover-letter
+  rationale, Jens applied all 12, no objections in the thread.
+- [Phase 5] Callers of `ublk_start_cancel`: `ublk_uring_cmd_cancel_fn`
+  and `ublk_batch_cancel_fn`.
+- [Phase 6] `ublk_reset_ch_dev` clears `ub->canceling`; QUIESCE_DEV
+  requires LIVE.
+- **UNVERIFIED:** stable-list discussion (lore returned 403, lei timed
+  out).
+- **UNVERIFIED:** I did not compile the patched tree. Every symbol it
+  uses was confirmed to exist locally.
+- **UNVERIFIED:** I did not reproduce the hang or the race. The NULL-
+  deref claim comes from reading the code plus the cover letter's
+  report.
 
 **YES**
 
- Documentation/input/devices/yealink.rst | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ Documentation/block/ublk.rst | 10 ++++++++--
+ drivers/block/ublk_drv.c     | 38 ++++++++++++++++++++++++++++++++++--
+ 2 files changed, 44 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/input/devices/yealink.rst b/Documentation/input/devices/yealink.rst
-index bb5a1aafeca2a..53191a3c83caf 100644
---- a/Documentation/input/devices/yealink.rst
-+++ b/Documentation/input/devices/yealink.rst
-@@ -120,9 +120,10 @@ Reading /sys/../lineX will return the format string with its current value.
- Writing to /sys/../lineX will set the corresponding LCD line.
+diff --git a/Documentation/block/ublk.rst b/Documentation/block/ublk.rst
+index ed3285e361ad5..f07611b0d4895 100644
+--- a/Documentation/block/ublk.rst
++++ b/Documentation/block/ublk.rst
+@@ -118,7 +118,11 @@ managing and controlling ublk devices with help of several control commands:
+   After the server prepares userspace resources (such as creating I/O handler
+   threads & io_uring for handling ublk IO), this command is sent to the
+   driver for allocating & exposing ``/dev/ublkb*``. Parameters set via
+-  ``UBLK_CMD_SET_PARAMS`` are applied for creating the device.
++  ``UBLK_CMD_SET_PARAMS`` are applied for creating the device. The command
++  fails with ``-EBUSY`` if an I/O command fetched by the current server
++  was canceled, because its io_uring is gone. The server can't fetch it
++  again, and the device can be started again once the server has closed
++  ``/dev/ublkc*``.
  
-  - Excess characters are ignored.
-- - If less characters are written than allowed, the remaining digits are
-+ - If fewer characters than allowed are written, the remaining digits are
-    unchanged.
-- - The tab '\t'and '\n' char does not overwrite the original content.
-+ - The tab ``\t`` and newline ``\n`` characters do not overwrite the original
-+   content.
-  - Writing a space to an icon will always hide its content.
+ - ``UBLK_CMD_STOP_DEV``
  
-   Example::
-@@ -205,7 +206,7 @@ Troubleshooting
- :Q: Module yealink compiled and installed without any problem but phone
-     is not initialized and does not react to any actions.
- :A: If you see something like:
--    hiddev0: USB HID v1.00 Device [Yealink Network Technology Ltd. VOIP USB Phone
-+    hiddev0: USB HID v1.00 Device [Yealink Network Technology Ltd. VOIP USB Phone]
-     in dmesg, it means that the hid driver has grabbed the device first. Try to
-     load module yealink before any other usb hid driver. Please see the
-     instructions provided by your distribution on module configuration.
+@@ -202,7 +206,9 @@ managing and controlling ublk devices with help of several control commands:
+   command is accepted after ublk device is quiesced and a new process has
+   opened ``/dev/ublkc*`` and get all ublk queues be ready. When this command
+   returns, ublk device is unquiesced and new I/O requests are passed to the
+-  new process.
++  new process. It fails with ``-EBUSY`` if an I/O command of the new
++  process was canceled already. The recovery can be started over once the
++  new process has closed ``/dev/ublkc*``.
+ 
+ - user recovery feature description
+ 
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 9a9b701e32ccb..b2a79735bd310 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -2773,9 +2773,11 @@ static void ublk_abort_queue(struct ublk_device *ub, struct ublk_queue *ubq)
+ 
+ static void ublk_start_cancel(struct ublk_device *ub)
+ {
+-	struct gendisk *disk = ublk_get_disk(ub);
++	struct gendisk *disk;
+ 
++	/* sync with ublk_ctrl_start_dev() publishing the disk */
+ 	mutex_lock(&ub->cancel_mutex);
++	disk = ublk_get_disk(ub);
+ 	if (ub->canceling)
+ 		goto out;
+ 
+@@ -4606,6 +4608,7 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub,
+ 		.dma_alignment		= 3,
+ 	};
+ 	struct gendisk *disk;
++	bool canceled;
+ 	int ret = -EINVAL;
+ 
+ 	if (ublksrv_pid <= 0)
+@@ -4696,8 +4699,24 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub,
+ 	disk->fops = &ub_fops;
+ 	disk->private_data = ub;
+ 
++	/*
++	 * A command of this FETCH round was canceled and can't be fetched
++	 * again, don't bring up a disk over it.  Check and publish the disk
++	 * in one cancel_mutex section: either this sees ub->canceling, or
++	 * ublk_start_cancel() sees the disk and quiesces it before marking
++	 * the queues.
++	 */
++	mutex_lock(&ub->cancel_mutex);
++	canceled = ub->canceling;
++	if (!canceled)
++		ub->ub_disk = disk;
++	mutex_unlock(&ub->cancel_mutex);
++	if (canceled) {
++		put_disk(disk);
++		ret = -EBUSY;
++		goto out_unlock;
++	}
+ 	ub->dev_info.ublksrv_pid = ub->ublksrv_tgid;
+-	ub->ub_disk = disk;
+ 
+ 	ublk_apply_params(ub);
+ 
+@@ -5271,6 +5290,7 @@ static int ublk_ctrl_end_recovery(struct ublk_device *ub,
+ 		const struct ublksrv_ctrl_cmd *header)
+ {
+ 	int ublksrv_pid = (int)header->data[0];
++	bool canceled;
+ 	int ret = -EINVAL;
+ 
+ 	pr_devel("%s: Waiting for all FETCH_REQs, dev id %d...\n", __func__,
+@@ -5294,6 +5314,20 @@ static int ublk_ctrl_end_recovery(struct ublk_device *ub,
+ 		ret = -EBUSY;
+ 		goto out_unlock;
+ 	}
++
++	/*
++	 * As in ublk_ctrl_start_dev(), a canceled command can't be fetched
++	 * again.  Best effort: the disk exists here, and a cancel after this
++	 * check is the ordinary death of the new server, which
++	 * ublk_start_cancel() handles by quiescing and marking.
++	 */
++	mutex_lock(&ub->cancel_mutex);
++	canceled = ub->canceling;
++	mutex_unlock(&ub->cancel_mutex);
++	if (canceled) {
++		ret = -EBUSY;
++		goto out_unlock;
++	}
+ 	ub->dev_info.ublksrv_pid = ub->ublksrv_tgid;
+ 	ub->dev_info.state = UBLK_S_DEV_LIVE;
+ 	pr_devel("%s: new ublksrv_pid %d, dev id %d\n",
 -- 
 2.53.0
 
