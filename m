@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874714;
-	b=s7ogX3s3hi5KJXBZsNxAqM2DzYw5fyHaB7LtDBhvxH4YjHNhRHd8ACEahRKy0zmMShbO
-	 CuRtWluWGvPVO736/RL3LgqtVscJVQp2W/aevwq9/GA9mSl27XK0Q13hV+yXp1/KmPLdw
-	 WQMrQZKwhWF4Cg3I/MUnGHT9+sSOhbct/eisdoCWbilVitw8XRhKXMccg/mo1/Hgq+zd7
-	 VyF2nnJxRnubCXyxDYQs3YuK3CgREb0dGWokwvSfkp3HYTqcaW5Jh9dNCvqQzZ+mZXlIs
-	 LLsQRB3ipt3ErC3LWxdteIyvKX3IoKtzdwZ3LLGqhX07ZaTLieck2iR7GZNXAErUCcQ==
+	t=1797874741;
+	b=f62mC9IySLibJ9QUkw0ZK92t0HhmoNWkBk0e/gSyIEdDzfRe9ZPwXPChS1wog0hBnLNJ
+	 XH0OAdhPXNC7IX4Z21kOwzBpjJGWi83xHk9VFy4iZ/kFIOaZegYSB2wfDi1STa1bWQGS0
+	 arEPbdYoT9PflCQ1urWbYVBkqUcZW0/VAdiqGLYCprIuECsS+jp/rBXWjY5NaNSZBwLbB
+	 Fhbt/4l6RjHfIAP3N+4j+TVKF61uZvIuq9EM/7VEWtneU8k5JEgjHgX9Lk0RgGnyhLruH
+	 vBaRyffXVXXrqmN2QlfXdM90Qofh/MIc+gPLYUG/iL2dj/Yb19VyuN1Xanmpp9jWKog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874741;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GcNwAZz5MToEKrhJi3cHrc3SYLBWj4NBVm0Lbq8V1Sw=;
-	b=KghiHoV/E3kIrzGriCtvX/SLn2qJNQJqMUF2gVP+hFb4lzQrXRFewQyHxD+M3cP6/AH1
-	 ZzFbb5kz25US30C3x8gFBoHDDL4Y1QydP3MS+vNFhsgaAf+mY+3hI2u4iwAQnAQUxPgfT
-	 JJbT1oWI8ynsIQMmA4sGkisj005QFzZ5hVfK2ssvCPM/GkCeeKLQgVdpXz07T5yQqeb2U
-	 BiCbhuOIQPvVuF48F9Q7UZJwmVwdlvw+wWeCpSHVndUk6x6KRv9h45Ghwuv30qB65nPB1
-	 3JN0IIk9HlhLM7vJmcCehqNAZ7ZAkp02vq7ZtatvXrWNXyciQgM0CVSqWM5sjStPwjQ==
+	bh=cVdrxPQHxVGdhJu9oV4KQhRBwFUE/1hB8LzcwNREngc=;
+	b=IMMO5Lts0MKlQsJ1BJypIZnTLeMMJkUYt/tjqkkhd0/y/fgwKVNQc3P9pDYRfRl4rI1z
+	 oAARWgzq2bi3lzktMfFgoUvaZc4QhqWC6R937ecgBta6mYiC4xhXIX83dML9wKSruHatI
+	 7u4kOGhT+sp8yXbtPiGM5nTS8Po76YUQf+aQN3zJXRY51HQ2MCAz4Vj03+Q/yyA353efG
+	 dEu6vqx6ziABAnVJGmL74P6Rm0XswwcD/teH0vfjDMkayeXXeQE3020VzxIBJ8gb6mC23
+	 w0nFlftr/W/cxMVJQaz2tmKxvKtkDjQJKNYjAR/12TMG4StMvHDY3cEozxla0ieqhYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vx8QSZwV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmlj5FXW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82119606B9A4;
-	Mon, 21 Dec 2026 17:38:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F03606B9B5;
+	Mon, 21 Dec 2026 17:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vx8QSZwV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881FC1F00AEC;
-	Mon, 21 Dec 2026 17:38:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmlj5FXW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0441F000E7;
+	Mon, 21 Dec 2026 17:39:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874714;
-	bh=GcNwAZz5MToEKrhJi3cHrc3SYLBWj4NBVm0Lbq8V1Sw=;
+	s=k20260515; t=1797874741;
+	bh=cVdrxPQHxVGdhJu9oV4KQhRBwFUE/1hB8LzcwNREngc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vx8QSZwVq3m47BCmMK0y9kHdNbrH8HhUSQooBagh2UW4I8Fmgnwom4WbmqLUdUYWA
-	 4sRlC9n+cWRCXsNHqEsMmX+unKlwffNl5SV9q84purhctlPsJ/5bb256ERcESKCzP/
-	 VWSrUcSWAGayMd+0P0Pl1MauoQkIkGkzPFUT4zl4AZ9fX4aT2CwXW755185e8lU1By
-	 83lJgx4im5A5VM1PL++drUjgAvtPkk6Y3bCv01vfr8E1OpDQ38WJR3truYItMkUfh8
-	 dbzRUmZcxgKsbiuD8BnDeineYQpVra/1wO3sh6c4wfaglcLAUo34MqiVmmI6SQFoC9
-	 PcjM8og5o2eeA==
+	b=Qmlj5FXWhTL4FxoL7T+Rkr7qNK/J6Fgu32v57AdAuJablepHOIEJ9JMorPUy4yRhg
+	 yQ1/ZtEjmbx6X7MRLrE3oFd8S7wAJ+o6I1ZXA2ugJMA0g6+rrlxHCFAlykO7HC14ZP
+	 FBW+KRPlwWDh1W9QgPdn2UAnHEgttOLOIPBwkcSe/dis2efB2/p5kHpieXrLHkeg7c
+	 6ItBCWmwFp+zjKTnk9ANb3y3HWG+S6oFfhkHkd6iBN2takC5EI7RtJEJahM+qKV3wR
+	 g2wVlLiVptDPbBqaiFG9RV3hO9KTuvwjrvQJd6QX+1VTviBn6WkVl1m/VItErkHYZ7
+	 GgXaRCRbtZNkg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Lincoln Wallace <locnnil0@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
 	Sasha Levin <sashal@kernel.org>,
 	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: devlink: add pad to the subsets carrying padded u64s
-Date: Mon, 21 Dec 2026 12:02:15 -0500
-Message-ID: <20261221171316.1184659-820-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] doc: fix LSM ordering description for /sys/kernel/security/lsm
+Date: Mon, 21 Dec 2026 12:02:30 -0500
+Message-ID: <20261221171316.1184659-835-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,359 +70,308 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Lincoln Wallace <locnnil0@gmail.com>
 
-[ Upstream commit 826e2a736e333cb5a13461fa5098d692e84ccea8 ]
+[ Upstream commit 7dfacee94c9cac9e62149791f91ce7777d6d870e ]
 
-We are missing the pad attribute in a number of subsets.
-Worse, dl-attr-stats which is a separate attr space doesn't
-define pad, but reuses the value from the root attr set
-(DEVLINK_ATTR_PAD). This would break parsing stats on
-an arch without CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS.
+The LSM usage document states that the capability module will always
+be first in /sys/kernel/security/lsm, followed by any "minor" modules
+and then the one "major" module.
 
-Link: https://patch.msgid.link/20260915161341.1053476-9-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+This does not match the current LSM infrastructure:
+
+ - When CONFIG_SECURITY_LOCKDOWN_LSM_EARLY is enabled, lockdown is
+   initialized as an early LSM, before all other modules including
+   capability, and appears first in the list.
+
+ - The integrity modules (e.g. IMA and EVM) register with
+   LSM_ORDER_LAST and are always placed at the end of the list,
+   regardless of the position of the major module.
+
+ - The relative order of the remaining modules is not fixed by the
+   framework; it follows CONFIG_LSM or the "lsm=" kernel command
+   line parameter.
+
+Rewrite the paragraph to describe the actual ordering: lockdown
+first when early lockdown is enabled, capability otherwise,
+integrity modules at the end, and the remaining modules in the
+configured order.
+
+Signed-off-by: Lincoln Wallace <locnnil0@gmail.com>
+[PM: subject tweak]
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `826e2a736e33` to the checked-out v7.3.6 tree.** Its strict
-Python YNL decoder rejects valid devlink replies containing padding
-attribute 61. I verified the failure in all six affected attribute sets.
-With only this patch applied to a temporary copy of the local
-specification, the same messages decoded correctly, unpadded messages
-still passed, and the generated kernel source and header were byte-for-
-byte identical.
+**Backport the ordering correction to the checked-out v7.3.6 tree.** Its
+administrator guide says capability always comes first and a major LSM
+comes last. Both claims are demonstrably wrong here. Early lockdown
+precedes capability, and built-in IMA and EVM occupy the final group.
+The commit applies independently and changes one documentation
+paragraph. I would tighten its last sentence to cover two cases verified
+in this checkout.
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-- **1.1 Record:** The subsystem is `netlink: specs: devlink`. The action
-  is `add`. The stated intent is to describe padding already emitted
-  alongside 64-bit values.
-- **1.2 Record:** The complete trailers are `Link:
-  https://patch.msgid.link/20260915161341.1053476-9-kuba@kernel.org` and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit carries
-  no reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
-  trailer. [Original submission](https://patch.msgid.link/20260915161341
-  .1053476-9-kuba@kernel.org)
-- **1.3 Record:** The author identifies missing padding declarations in
-  several subsets. The statistics nest has its own numbering but the
-  kernel emits the root `DEVLINK_ATTR_PAD` inside it. The stated symptom
-  is a statistics parsing failure on architectures without
-  `CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS`. The message gives no
-  affected release, user report, or crash trace.
-- **1.4 Record:** This is a functional fix despite the subject’s use of
-  “add.” The YAML controls attribute lookup in the in-tree decoder. The
-  missing entry causes an exception on a valid message. [Decoder
-  lookup](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1045)
+- **1.1 Record:** `doc` is the prefix and `fix` is the verb. Commit
+  `7dfacee94c9c` corrects the description of `/sys/kernel/security/lsm`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Lincoln
+  Wallace <locnnil0@gmail.com>` and `Signed-off-by: Paul Moore
+  <paul@paul-moore.com>`. `[PM: subject tweak]` is an editorial note.
+  There are no other trailers.
+- **1.3 Record:** The author identifies three discrepancies involving
+  early lockdown, the final integrity modules, and the configured order
+  of the intervening modules. The symptom is an observable list that
+  contradicts the guide. The message gives no affected version, crash,
+  or user incident.
+- **1.4 Record:** This is an explicit documentation fix. The diff
+  contains no hidden change to enforcement or initialization.
 
-### Phase 2 — Diff
+### Phase 2 · Diff
 
-- **2.1 Record:** One file changes,
-  `Documentation/netlink/specs/devlink.yaml`, with 14 insertions and
-  zero deletions across six upstream hunks. No function is modified.
-  [Local specification](/home/sasha/linux-
-  cve/Documentation/netlink/specs/devlink.yaml:991)
-- **2.2 Record:** Five subsets gain a reference to the root `pad`. They
-  are `dl-dpipe-table`, `dl-dpipe-entry`, `dl-resource`, `dl-region-
-  chunk`, and `dl-health-reporter`. The sixth hunk gives `dl-attr-stats`
-  its own `pad` entry with type `pad` and explicit value 61. All six
-  changes affect normal reply decoding.
-- **2.3 Record:** This is a protocol-description error. Subsets inherit
-  the numeric ID of a listed root attribute. The independent stats set
-  numbers its counters 0, 1, and 2, so an implicit next entry would get
-  3. The explicit 61 matches the kernel UAPI. YNL looks up the numeric
-  ID before it can recognize and skip padding. [Attribute
-  numbering](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/nlspec.py:213) · [Kernel
-  UAPI](/home/sasha/linux-cve/include/uapi/linux/devlink.h:486)
-- **2.4 Record:** The fix is surgical. Both schema versions validated.
-  The patched decoder preserved the tested counter values, and
-  regenerating the kernel devlink source and header produced identical
-  files. Regression risk is very low.
+- **2.1 Record:** One file, `Documentation/admin-guide/LSM/index.rst`,
+  one hunk, nine lines added and three removed. No function changes.
+- **2.2 Record:** The old paragraph promises capability → minor modules
+  → major module. The replacement describes early lockdown when
+  configured, capability, modules in configured order, and the final
+  integrity group.
+- **2.3 Record:** The bug is incorrect documentation of an existing
+  userspace-readable interface. The correction matters when someone
+  compares a running system’s list with the guide.
+- **2.4 Record:** The first and last groups match the local
+  registrations. The final sentence has two qualifications. With
+  `security=` and no `lsm=`, the parser can append an otherwise unlisted
+  legacy module just before the integrity group. Also, TOMOYO carries
+  `LSM_FLAG_LEGACY_MAJOR` without `LSM_FLAG_EXCLUSIVE`, so it can appear
+  alongside SELinux. I would describe “the remaining active modules” and
+  mention the legacy append case. [Local ordering
+  code](/home/sasha/linux-cve/security/lsm_init.c:198) · [TOMOYO
+  registration](/home/sasha/linux-cve/security/tomoyo/tomoyo.c:614)
 
-### Phase 3 — Git history
+### Phase 3 · Git history
 
-- **3.1 Record:** Blame and the introducing diffs identify
-  `f2f9dd164db0` for the dpipe table, dpipe entry, and resource subsets,
-  first present in v6.7. Commit `68c84289bcc0` introduced the region
-  chunk, health reporter, and stats sets, first present in v6.8. Both
-  commits are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. I checked the
-  introducing commits directly. The earlier partial devlink
-  specification, `74bf6477c18b`, contained none of these six sets.
-- **3.3 Record:** Recent local changes `496a3e469fe0` and `d9a8d1dc40a6`
-  describe nested devlink handles. Neither supplies the missing padding.
-  Upstream, the candidate was one member of a larger devlink
-  specification series.
-- **3.4 Record:** Jakub Kicinski is listed as a general networking
-  maintainer. His nearby commits cover devlink nested handles and region
-  attributes. Jiri Pirko is the listed devlink maintainer. [Networking
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014) · [Devlink
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:7539)
-- **3.5 Record:** The patch references no prerequisite commit. The root
-  padding definition, all six sets, and YNL’s padding handling already
-  exist locally. Applying and testing this patch alone established that
-  no companion patch is required for this fix.
+- **3.1 Record:** Blame traces the old ordering claim to `d69dece5f5b6`,
+  which introduced the interface and its documentation in v4.11. The
+  prose went stale as the implementation evolved. `c91d8106b370` brought
+  major LSMs into configured ordering in v5.1, `000d388ed3bb` added
+  early lockdown in v5.4, and `cd3cec0a02c7` and `923831117611`
+  registered IMA and EVM individually in v6.9. All are ancestors of this
+  checkout.
+- **3.2 Record:** There is no `Fixes:` target. Blame, path-limited
+  history, and release-tag ancestry establish the chronology above.
+- **3.3 Record:** The immediately preceding upstream change to the file,
+  `5a06263597a8`, corrects the selection-mechanism paragraph near the
+  top. The local file history contains neither paragraph correction.
+- **3.4 Record:** Wallace also authored the companion documentation
+  patch and an IMA fix, `5ff232d31106`. The local `MAINTAINERS` file
+  lists Moore as a security subsystem maintainer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:24772)
+- **3.5 Record:** The companion changes surrounding context only. The
+  candidate’s normal Git diff applies directly to the local file without
+  it.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 · Mailing-list review
 
-- **4.1 Record:** `b4 dig` matched the upstream commit to v2 patch 8/9.
-  The first submission was patch 8/8. Both revisions have the same patch
-  ID, and the author marked v2 unchanged. Sashiko’s automated review
-  suggested a `Fixes:` trailer for backport tracking. I found no patch-
-  specific NAK or requested code change in the retrieved discussion. [V1
-  review](https://lists.openwall.net/netdev/2026/09/11/390) · [V2
-  submission](https://lists.openwall.net/netdev/2026/09/15/564) · [V2
-  review](https://lists.openwall.net/netdev/2026/09/16/517)
-- **4.2 Record:** `b4 dig -w` and the message headers confirm that the
-  patch went to David Miller and copied `netdev`, Jiri Pirko, and other
-  networking maintainers. The retrieved patch has no independent human
-  review or test trailer.
-- **4.3 Record:** The commit link leads to the patch submission. I found
-  no separate reporter, affected-user count, or hardware test report
-  there.
-- **4.4 Record:** The series also covered port-function policy, nested
-  handles, region multiplicity, and rate validation. The v2 cover letter
-  identifies changes to other patches. The local standalone test
-  establishes this patch’s independence. [Series cover
-  letter](https://lists.openwall.net/netdev/2026/09/15/548)
-- **4.5 Record:** The retrieved netdev discussion contains the automated
-  backport-tracking suggestion. Direct stable-list searches returned
-  HTTP 403, and indexed searches did not establish a separate stable
-  nomination or objection. Stable-list history is **unverified** and
+- **4.1 Record:** `b4 dig` matched the exact patch ID to Wallace’s July
+  2026 submission, patch 2 of 2. The revision search found v1, and the
+  newer-revision check found no successor. Casey Schaufler raised a
+  possible Kconfig simplification on the cover letter. Wallace explained
+  why the documentation correction stood independently. Moore
+  subsequently confirmed the upstream merge. The seven-message thread
+  contains no objection to patch 2 or stable nomination. [Original patch
+  and discussion](https://lore.kernel.org/linux-security-
+  module/20260714013832.977443-3-locnnil0@gmail.com/) · [Moore’s reply](
+  https://lore.kernel.org/r/7af3da1c32e9b388771aa7406dd42098@paul-
+  moore.com)
+- **4.2 Record:** `b4 dig -w` confirmed that Moore, Jonathan Corbet, and
+  the LSM, documentation, and kernel mailing lists were included.
+  Moore’s reply establishes maintainer involvement. The commit carries
+  no formal `Reviewed-by` or `Tested-by`.
+- **4.3 Record:** The candidate has no `Reported-by` or bug-report link.
+  The thread documents the discrepancy directly. The number of affected
+  readers is unknown.
+- **4.4 Record:** Patch 1 concerns `CONFIG_LSM`, `lsm=`, and deprecated
+  `security=` selection. Its reference to a previously rejected wording
+  change concerns patch 1. [Series cover letter](https://lore.kernel.org
+  /r/20260714013832.977443-1-locnnil0@gmail.com)
+- **4.5 Record:** I could not verify the wider stable-list history.
+  Direct requests returned HTTP 403, alternate archive queries returned
+  HTTP 404, and a web search returned no matches. This uncertainty
   carries no weight in the verdict.
 
-### Phase 5 — Code semantics
+### Phase 5 · Code semantics
 
-- **5.1 Record:** The patch changes six schema definitions. The relevant
-  existing functions are the devlink reply builders,
-  `devlink_nl_put_u64()`, the netlink alignment helpers, and
-  `YnlFamily._decode()`.
-- **5.2 Record:** The kernel emits the affected values while
-  constructing dpipe table and entry replies, resource descriptions,
-  region-read chunks, health-reporter replies, and trap, trap-group, or
-  policer statistics. YNL’s normal `do()` and `dump()` reply path calls
-  `_decode()` with the operation’s attribute set.
-  [Dpipe](/home/sasha/linux-cve/net/devlink/dpipe.c:156) ·
-  [Resources](/home/sasha/linux-cve/net/devlink/resource.c:174) ·
-  [Regions](/home/sasha/linux-cve/net/devlink/region.c:764) ·
-  [Health](/home/sasha/linux-cve/net/devlink/health.c:259) · [YNL reply
-  path](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1427)
-- **5.3 Record:** `devlink_nl_put_u64()` passes `DEVLINK_ATTR_PAD` to
-  `nla_put_u64_64bit()`. When alignment requires it, `nla_align_64bit()`
-  emits a zero-payload attribute before the u64. On receipt, strict YNL
-  raises on an unknown ID and skips an attribute whose declared type is
-  `pad`. [Devlink emitter](/home/sasha/linux-
-  cve/net/devlink/devl_internal.h:227) · [Alignment test and
-  emission](/home/sasha/linux-cve/include/net/netlink.h:2364) ·
-  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1054)
-- **5.4 Record:** One verified path is `DEVLINK_CMD_TRAP_GET` →
-  `devlink_nl_trap_get_doit()` → `devlink_nl_trap_fill()` →
-  `devlink_trap_stats_put()` → `devlink_nl_put_u64()`. The handler
-  returns the message through `genlmsg_reply()`. This is reachable
-  through an ordinary userspace query against a device exposing the
-  trap. [Operation registration](/home/sasha/linux-
-  cve/net/devlink/netlink_gen.c:1191) · [Stats
-  serialization](/home/sasha/linux-cve/net/devlink/trap.c:209) · [Reply
-  handler](/home/sasha/linux-cve/net/devlink/trap.c:304)
-- **5.5 Record:** The devlink root already declares `pad`, and the
-  ethtool specification also uses typed padding. Upstream commit
-  `398f802dba01` applies the same subset-padding correction to DPLL.
-  [Devlink root padding](/home/sasha/linux-
-  cve/Documentation/netlink/specs/devlink.yaml:466) · [Ethtool
-  padding](/home/sasha/linux-
-  cve/Documentation/netlink/specs/ethtool.yaml:462)
+- **5.1 Record:** No functions are modified. The relevant implementation
+  is `early_security_init()`, `security_init()`, `lsm_order_parse()`,
+  `lsm_order_append()`, and `lsm_read()`.
+- **5.2 Record:** `start_kernel()` calls early security initialization
+  before regular security initialization. `security_init()` chooses the
+  boot-supplied or built-in ordering string. On the read side,
+  securityfs registers `lsm_read()` as the file’s `.read` callback.
+  [Boot sequence](/home/sasha/linux-cve/init/main.c:1014) · [Securityfs
+  file operations](/home/sasha/linux-cve/security/inode.c:356)
+- **5.3 Record:** The early path appends lockdown when built as an early
+  LSM. The regular parser appends `FIRST`, configured `MUTABLE` entries,
+  any outstanding legacy selection, then `LAST`. `lsm_order_append()`
+  records the IDs in that order. `lsm_read()` walks the same array from
+  index zero and emits comma-separated names. [Append
+  operation](/home/sasha/linux-cve/security/lsm_init.c:186) · [Read
+  implementation](/home/sasha/linux-cve/security/inode.c:315)
+- **5.4 Record:** An ordinary userspace read reaches this code when
+  securityfs is accessible. The file is created with mode `0444`. The
+  in-tree LSM selftest provides a concrete consumer that compares the
+  file’s sequence with `lsm_list_modules()`. [File
+  creation](/home/sasha/linux-cve/security/inode.c:375) · [Selftest
+  comparison](/home/sasha/linux-
+  cve/tools/testing/selftests/lsm/lsm_list_modules_test.c:85)
+- **5.5 Record:** Capability uses `LSM_ORDER_FIRST`. IMA and EVM both
+  use `LSM_ORDER_LAST`. Lockdown’s Kconfig help independently specifies
+  that early lockdown precedes every other LSM.
+  [Capability](/home/sasha/linux-cve/security/commoncap.c:1517) ·
+  [IMA](/home/sasha/linux-cve/security/integrity/ima/ima_main.c:1395) ·
+  [EVM](/home/sasha/linux-cve/security/integrity/evm/evm_main.c:1230) ·
+  [Lockdown](/home/sasha/linux-cve/security/lockdown/Kconfig:9)
 
-### Phase 6 — Local applicability
+### Phase 6 · Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile confirms 7.3.6. All six incomplete
-  definitions are present in the checked-out file. [Kernel
-  version](/home/sasha/linux-cve/Makefile:2) · [Local stats
-  definition](/home/sasha/linux-
-  cve/Documentation/netlink/specs/devlink.yaml:1276)
-- **6.2 Record:** `git apply --check --verbose` accepted all six
-  upstream hunks with line offsets only. Applying the same diff to a
-  temporary copy succeeded without edits.
-- **6.3 Record:** The scoped file history and current schema showed no
-  equivalent local repair. The unpatched decoder failed on attribute 61
-  in every affected set.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The checked-out guide contains the erroneous
+  paragraph, and the implementation contains all the ordering mechanisms
+  relevant to the correction. [Affected paragraph](/home/sasha/linux-
+  cve/Documentation/admin-guide/LSM/index.rst:25)
+- **6.2 Record:** `git apply --check --verbose` accepted the commit’s
+  normal diff at line 25, with a two-line offset. The pasted 20-line-
+  context form fails because its leading context includes patch 1’s
+  rewritten introduction. Using the commit’s normal diff resolves that
+  mismatch without a prerequisite.
+- **6.3 Record:** The local file, blame, and path-limited history show
+  no equivalent correction. The existing Kconfig help accurately
+  describes initialization order, but the administrator guide still
+  gives the conflicting account. [Kconfig help](/home/sasha/linux-
+  cve/security/Kconfig:276)
 
-### Phase 7 — Subsystem
+### Phase 7 · Subsystem
 
-- **7.1 Record:** **IMPORTANT** — devlink is a networking device-
-  management interface. The affected users are those reading the
-  relevant device information through a consumer of this specification.
-  [Devlink operations](/home/sasha/linux-
-  cve/net/devlink/netlink_gen.c:1191)
-- **7.2 Record:** The subsystem is active. The recent path-limited
-  history includes resource-dump support, health-reporter configuration,
-  nested-handle descriptions, and region fixes. Blame dates these
-  particular schema omissions to 2023.
+- **7.1 Record:** **CORE** for the LSM framework being described. The
+  patch scope is its administrator guide.
+- **7.2 Record:** The latest 20 local `security/` commits include LSM
+  core, AppArmor, IMA, and IPE work. The guide’s own history shows that
+  the ordering paragraph survived those implementation changes.
 
-### Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-- **8.1 Record:** The verified impact is configuration- and client-
-  specific. It affects strict schema-driven clients reading padded
-  replies from a devlink device that exposes the requested information.
-- **8.2 Record:** The kernel emits the pad when
-  `CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS` is unset and the message
-  position requires alignment. This is deterministic for a given layout.
-  Trap GET and dump have no generic-netlink admin-permission flag, so an
-  unprivileged reader can encounter the issue on a visible device. Field
-  frequency is unverified. [Alignment condition](/home/sasha/linux-
-  cve/include/net/netlink.h:2364) · [Trap operation
-  flags](/home/sasha/linux-cve/net/devlink/netlink_gen.c:1191) ·
-  [Permission checks](/home/sasha/linux-
-  cve/net/netlink/genetlink.c:1182)
-- **8.3 Record:** **MEDIUM** — userspace loses the requested reply. In
-  the nested-stats test, the local decoder raised `Space 'dl-attr-stats'
-  has no attribute with value '61'`. With the patch, the same bytes
-  returned 12 packets and 345 bytes.
-- **8.4 Record:** The benefit is restoring affected device queries. The
-  risk is very low given the existing UAPI value, successful padded and
-  unpadded controls, and identical generated kernel code. The benefit
-  outweighs the risk.
+- **8.1 Record:** The affected population is readers interpreting active
+  LSMs on systems with the securityfs interface. The output they see
+  depends on the build and boot configuration.
+- **8.2 Record:** The discrepancy is deterministic. An early-lockdown
+  build puts `lockdown` before `capability`. With SELinux and Yama
+  active, the configured list can put `selinux` before `yama`. An
+  unprivileged reader can observe the result where mount and access
+  policy permit.
+- **8.3 Record:** **LOW severity.** The guide can make a valid security
+  configuration look incorrectly ordered. The evidence establishes a
+  documentation defect and no enforcement failure.
+- **8.4 Record:** The benefit is accurate interpretation of a security
+  interface. Runtime regression risk is negligible because the patch
+  changes only prose. The residual risk is the wording about legacy
+  selection and the number of major modules.
 
-### Phase 9 — Synthesis
+### Phase 9 · Decision
 
-- **9.1 Record:** Evidence for backporting is the reproduced parser
-  failure, verified kernel encoding, clean standalone application, and
-  successful regression controls. The limiting factors are the
-  architecture- and client-specific exposure. Live affected-hardware
-  behavior, deployment prevalence, and separate stable-list discussion
-  remain unverified.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
+- **9.1 Record:** The local mismatch, verified ordering logic,
+  independent applicability, and narrow scope favor backporting. The two
+  wording qualifications count against copying the last sentence
+  verbatim. Wider stable-list discussion, independent boot testing, and
+  incident counts remain unverified.
+- **9.2 Record:** The six requested checks give the following results.
   [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | UAPI value checked at compile
-  time. Padded and unpadded decoder tests passed with the patch. |
-  | Fixes a real user-facing bug | PASS | The local strict decoder
-  rejected valid input in all six sets. |
-  | Important issue | PASS | A valid management query can lose its
-  entire reply. Severity is medium. |
-  | Small and contained | PASS | One YAML file, 14 additions, six hunks.
-  |
-  | No new feature or API | PASS | The patch describes an attribute the
-  kernel already emits. |
-  | Applies to this checkout | PASS | All upstream hunks applied without
-  adjustment. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **FAIL as an exhaustive description** |
+The central ordering correction passed focused checks. Two verified edge
+cases qualify the final sentence. |
+| Fixes a real user-facing bug | **PASS** | The guide contradicts the
+list produced by this checkout. |
+| Important runtime or security failure | **FAIL** | The demonstrated
+impact is documentation accuracy. |
+| Small and contained | **PASS** | One paragraph, +9/−3. |
+| No new feature or API | **PASS** | Only an `.rst` file changes. |
+| Applies to this tree | **PASS** | The normal commit diff applied to a
+temporary copy of the local file. |
 
-- **9.3 Record:** The applicable exception is a
-  documentation/specification correction. Its demonstrated effect on the
-  decoder also qualifies it as a functional fix.
-- **9.4 Record:** Recommend backporting the upstream change as written
-  to this checkout.
+- **9.3 Record:** The documentation-correction exception applies. The
+  edit corrects a factual claim about observable behavior.
+- **9.4 Record:** The correction merits backporting to v7.3.6. The local
+  implementation supports the substantive change, and the two
+  qualifications require only a prose adjustment.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` verified the author, message, two trailers, and supplied blob IDs.
-|
-| 2 | Compared both Git blobs, inspected every hunk, and ran `git diff
---check`. Confirmed 14 additions, zero deletions, and a clean whitespace
-check. |
-| 3 | Ran line-limited blame, inspected both introducing diffs and the
-initial partial spec, and checked release and `HEAD` ancestry with `git
-merge-base --is-ancestor`. Read path-limited file and author histories
-and the relevant `MAINTAINERS` entries. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. The mbox helper
-encountered HTTP 503. Direct download of the compressed v2 thread
-succeeded and yielded 21 messages. Patchwork confirmed identical v1/v2
-patch IDs, and the thread verified recipients and feedback. Direct
-stable archive queries returned 403. |
-| 5 | Traced operation registration, reply builders, padding helpers,
-numeric lookup, and recursive userspace decoding in local source.
-Compiled assertions against the local UAPI confirming pad ID 61 and
-stats IDs 0, 1, and 2. Inspected the sibling DPLL diff. |
-| 6 | Checked the tag, Makefile, exact `HEAD`, current YAML, and scoped
-history. Dry-ran the patch, then applied it only to a temporary copy.
-Verified the reviewed checkout files still matched `HEAD`. |
-| 7 | Read the devlink maintainer entry, Kconfig/build wiring, and
-recent history under `net/devlink` and `Documentation/netlink/specs`. |
-| 8 | Validated both schemas and exercised the checkout’s actual Python
-decoder offline. All six padded fixtures failed before and passed after.
-All six unpadded controls passed both times. A nested stats reply
-preserved both counters. Read the generic-netlink permission checks and
-trap operation flags. The test host has efficient unaligned access, so
-live strict-alignment hardware was not exercised. |
-| 9 | Regenerated `netlink_gen.c` and `netlink_gen.h` from both
-specifications. Both outputs matched each other and the tracked files
-byte for byte. Compared the demonstrated functional impact and patch
-scope with the local stable rules. |
+| 1 | Located `7dfacee94c9c` by path-limited subject search. `git show
+-s --format=fuller` verified the message, author, committer, trailers,
+and editorial note. |
+| 2 | `git show --numstat --patch` verified the single hunk and +9/−3
+scope. `git show --check` passed. A temporary copy of the patched
+paragraph rendered to HTML with zero Docutils warnings. |
+| 3 | Used targeted `git blame`, path-limited file and author histories,
+historical diffs, and `git merge-base --is-ancestor` against release
+tags and `HEAD`. These verified the prose origin, implementation
+chronology, companion change, and author history. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, read the seven-
+message mbox, and checked for newer revisions. These recovered the exact
+series, recipients, and review. The separate stable-archive searches
+were inconclusive. |
+| 5 | Traced callers, registrations, parser branches, list construction,
+file operations, and the selftest in the checkout. A temporary userspace
+harness compiled the local parser and append functions and passed four
+cases covering ordinary ordering, early lockdown, an unlisted legacy
+selection, and SELinux alongside TOMOYO. This was a parser test; no
+v7.3.6 boot test was performed. |
+| 6 | Checked the release tag, Makefile, local paragraph, file history,
+and candidate-parent diff. Tested both normal and 20-line patch context,
+then applied the normal diff to a temporary copy. |
+| 7 | Read the local security maintainer entry and the latest 20 path-
+limited `security/` commits. |
+| 8 | Checked securityfs build selection, file mode, read callback, and
+the userspace test consumer. The one-file diff establishes the runtime-
+risk assessment. |
+| 9 | Compared the verified findings with the checkout’s stable rules
+and the requested documentation exception. |
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ Documentation/admin-guide/LSM/index.rst | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index d61b6bf14a9c5..85b6fb5a78afb 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -1030,6 +1030,8 @@ attribute-sets:
-         name: dpipe-table-resource-id
-       -
-         name: dpipe-table-resource-units
-+      -
-+        name: pad
+diff --git a/Documentation/admin-guide/LSM/index.rst b/Documentation/admin-guide/LSM/index.rst
+index c24310c709dcd..9518495edfbc3 100644
+--- a/Documentation/admin-guide/LSM/index.rst
++++ b/Documentation/admin-guide/LSM/index.rst
+@@ -27,9 +27,15 @@ man-pages project.
+ A list of the active security modules can be found by reading
+ ``/sys/kernel/security/lsm``. This is a comma separated list, and
+ will always include the capability module. The list reflects the
+-order in which checks are made. The capability module will always
+-be first, followed by any "minor" modules (e.g. Yama) and then
+-the one "major" module (e.g. SELinux) if there is one configured.
++order in which checks are made. The capability module will be
++first, unless CONFIG_SECURITY_LOCKDOWN_LSM_EARLY is enabled, in
++which case the lockdown module will precede it. The integrity
++modules (e.g. IMA and EVM), if enabled in the kernel
++configuration, are always placed at the end of the list. Any
++other "minor" modules (e.g. Yama) and the one "major" module
++(e.g. SELinux), if there is one configured, appear in between,
++in the order given by CONFIG_LSM or the ``"lsm=..."`` kernel
++command line parameter.
  
-   -
-     name: dl-dpipe-table-matches
-@@ -1064,6 +1066,8 @@ attribute-sets:
-         name: dpipe-entry-action-values
-       -
-         name: dpipe-entry-counter
-+      -
-+        name: pad
- 
-   -
-     name: dl-dpipe-entry-match-values
-@@ -1202,6 +1206,8 @@ attribute-sets:
-         name: resource-unit
-       -
-         name: resource-occ
-+      -
-+        name: pad
- 
-   -
-     name: dl-resource-list
-@@ -1252,6 +1258,8 @@ attribute-sets:
-         name: region-chunk-data
-       -
-         name: region-chunk-addr
-+      -
-+        name: pad
- 
-   -
-     name: dl-fmsg
-@@ -1292,6 +1300,8 @@ attribute-sets:
-         name: health-reporter-auto-dump
-       -
-         name: health-reporter-burst-period
-+      -
-+        name: pad
- 
-   -
-     name: dl-attr-stats
-@@ -1306,6 +1316,10 @@ attribute-sets:
-       -
-         name: stats-rx-dropped
-         type: u64
-+      -
-+        name: pad
-+        type: pad
-+        value: 61
- 
-   -
-     name: dl-trap-metadata
+ Process attributes associated with "major" security modules should
+ be accessed and maintained using the special files in ``/proc/.../attr``.
 -- 
 2.53.0
 
