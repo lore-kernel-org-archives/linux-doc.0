@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874269;
-	b=gAllFc+3KAxCMEUbgcWAzy8htmnD5Ml2fRTk94abpJ8LXHqL1HgOeT8vJp1A3C72Xvt1
-	 Iu6JeguemxP0gGBSHwlYu5ZX+0NODaCi6J4Z4nv+Mai9RfkQ4eiz8zu4ZPpaSVz2boDHy
-	 mKv4hUx+cJPEitT/ZqziUJxhdg0o7XxJ7pMCn7+rwD73h1SF5e/4AFJF5fby4yWeda9T+
-	 iCiBO/0EipS4rIJ9dBuzn/1X/Hlk6TZRUlxqoP2CEseuqZgPyLJ3fQ/cVj7Y936ZmPaGk
-	 9BB4HrzEsIc/EMq29cRew7O/yhvGKveXQ64FIg0nT4Gqtj2ObUOCQYwONbly8tC3X9Q==
+	t=1797874306;
+	b=fULRLbcYXx4MzycxlbtyXfPvQzUqrBogd2tNpzVDtsUnGHV8eDLzigqNi125Kj/g4Ce/
+	 cEYyuUbIoh743ZArzM8Ad96DzOHBAP9w1Zu/94iIq6gJVJlfVKvjp7DZ1raXvzolh4uOG
+	 nns6/Ghb5WDXy5Lpb/diHlh8Fp8/j6jOctSAaeALroWEeuRtaCHgGn0QW/ML3pWy4qDTP
+	 9pUGZxeUmnhI46E/CtRJuYmp91a2X/BCv3pcm7Nbd6tkY/AQm8DmYM4tUiw4vPRrl+lTW
+	 70uEWSBSac/63jYNRrAXOQQBb5vK9t2iBo4TuKhw9NLt6Y3/aU9eAGc5X9uNvKwi8YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874306;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=9rhZGdkLv0zFeJdRzu3OwCkUBTfxbNU4dgDVeO636LE=;
-	b=4uKUK6FetNVnBhn6mIlGebjZjl2E2HVS8QwvgiDj+L7PUhmsW+FWGGjFJlsS4i+qQJZn
-	 4lSCdSkqCgY6q8WhdpCYRswAqBVUlkhXm7YJaWjFBxpyPnRyTyS8VHX0aF84eSWyHkgRC
-	 M2yAV9AGuqGTJFuPPbgRefCX4odpK2sWtBbuilJhkxamrwjXg7CxYio7G4EbX8QBJVmwI
-	 x/8diIvrTYzDxNY1C3gZi9DyvxdEFaMs3mow6VuhjpAryYXoGREQNiHdl+7BnGpqsJf1w
-	 TAtXYoqNcNE2kM/lKESknKSQxZUb5wfsKEBYGh3e44tB6JDVcz4BsnZLsCKxHZM9EHg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
+	b=OW5AfAYM6UaVm1dayXIbvfKwfVlLW4lQMFZh7v7xuqz9jvFjI4kvBqzwjR7lgyY6K9xr
+	 9cL0HSlPAvEmUvQoxuhTvXB06VWpAvb4W2X4hJjPWy/OQwqrWj6TJcl0IvB93I+sjl1cr
+	 DxBjjhuXKAwNoDd17qeYE1JAclgK/iSgbCztN0UBi+VzQBk4Ltxb1UpO8jilofHwpOTtF
+	 pcnNTBfADNhOYH3nHr4MkOeBrOT1cyeRUy0FBs67aJi+xxYBn2elSRPIohsE1SJEEqSHS
+	 +f13IUxNix8cQKs/Xg0bs1mXh0WcDIRka8AxdNr8lcx2sDJmJ97bPu0/6Ma34LrKwZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRnLOCrH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D39C8606AF5C;
-	Mon, 21 Dec 2026 17:31:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A25609B08D;
+	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRnLOCrH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AEE41F00ACA;
-	Mon, 21 Dec 2026 17:31:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB901F00AEB;
+	Mon, 21 Dec 2026 17:31:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874269;
-	bh=9rhZGdkLv0zFeJdRzu3OwCkUBTfxbNU4dgDVeO636LE=;
+	s=k20260515; t=1797874306;
+	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FRnLOCrH5EcmuJUMGjTmR7J7RMqqyBgHJM6aZAipVGAVMV73tkLoLFCh1xyWd1tiM
-	 OAWcvaegl9gN9cyEm6FHiRTY6U9YsndDgwNl6LbQxKZ4+bLhB+O8yeGxfXSUMmkcRh
-	 n6D4dXuEBWr2lwLjsMjT50tBW7VEiTlSWD1LbQ23JrIB6kl84e6XlxN/8H+2bKvu0k
-	 l7D6yKDHGPMCcaHcCvZai7zaPvcBI3mQhajqPfFJ4wW292QrvHR84xXInlZXL5k6EO
-	 9SMK+F+YsOI0h5nHOtvi211n6tm29FAfxMu8BbTWX7QPbBAROSTe6E6mxJHstTLNS/
-	 78uI0z4O57luA==
+	b=MnlqQywrq8nMFiQNzZNudo5o72wTXg6BEZ44OK0pKjtTQ/JRd9E1Q/cltBTMcauTX
+	 BtBny7edi9aZEqiqX+W6Io8f4tPJsHeBwbYMY7d9qpuX3uopFZ2ECgzBHrTG7xnKte
+	 chNStBFYWwMtrURmze+dbWOwZk4geBYutQ33bOwJBU9Bh3xGEysA7sywyUCjr3DXdI
+	 F9hY5STaIXnTDhbpxuxNIUhgT7aTS4GDlZ/FUL/itLQRwFar5FjxSfLns5UROBS4oz
+	 Knfs1ewOZhVCEqSvkJ1QRYrJdmHdX91ag1GbAT9QhU1vZsExRpGnNXDJD98XXBioP6
+	 JE+LTbeDyfMSw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chen-Yu Yeh <chenyou910331@gmail.com>,
-	Dongliang Mu <dzm91@hust.edu.cn>,
-	Weijie Yuan <wy@wyuan.org>,
-	Alex Shi <alexs@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	src.res@email.cn,
 	corbet@lwn.net,
-	linux-doc-tw-discuss@lists.sourceforge.net,
+	jiri@nvidia.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
 	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] docs/zh_TW: process: localize terminology in 8.Conclusion.rst
-Date: Mon, 21 Dec 2026 11:58:07 -0500
-Message-ID: <20261221171316.1184659-572-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] netlink: specs: devlink: complete the port function nest
+Date: Mon, 21 Dec 2026 11:58:26 -0500
+Message-ID: <20261221171316.1184659-591-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,359 +68,401 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chen-Yu Yeh <chenyou910331@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit d1bd27cb3af20cdd9e99f7b81303f96d0531c6b8 ]
+[ Upstream commit 4ced66fc97bf7f979f76256ee04a180f65261b7e ]
 
-Localize mainland terms to Taiwanese Mandarin (內核→核心, 代碼→程式碼,
-軟件→軟體, ...), normalize character conventions (爲→為, 裏→裡, 啓→啟,
-發佈→發布) to match the zh_TW glossary, fix the zh_CN cross-references
-to zh_TW, and rephrase a few sentences for fluency.
+dl-port-function stops at caps, but the nest also carries
+DEVLINK_PORT_FN_ATTR_DEVLINK (5) and DEVLINK_PORT_FN_ATTR_MAX_IO_EQS (6)
+both put by devlink_nl_port_function_attrs_put() on every port-get
+do and dump. YNL raises
 
-Reviewed-by: Dongliang Mu <dzm91@hust.edu.cn>
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
-Signed-off-by: Alex Shi <alexs@kernel.org>
+  Space 'dl-port-function' has no attribute with value '6'
+
+for any port reporting max_io_eqs or a nested devlink handle,
+i.e. for mlx5 SFs and VFs.
+
+Commit 5af3e3876d56 ("devlink: Support setting max_io_eqs") added the
+uAPI value and the hand written policy but never touched the spec.
+
+Add the missing attributes, subsequent commit reworks the code
+to use the YNL-generated policy.
+
+Link: https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d1bd27cb3af2` to the checked-out Linux v7.3.6 tree.** Both
-LWN links in the local Taiwanese developer guide return HTTP 404. Both
-replacements return HTTP 200 and lead to the resources named in the
-chapter. The patch also corrects two misleading internal link captions.
-It applies cleanly, and a focused Sphinx build verified the rendered
-result. [Local chapter](/home/sasha/linux-
-cve/Documentation/translations/zh_TW/process/8.Conclusion.rst:22) · [LWN
-kernel index](https://lwn.net/Kernel/Index/) · [Linux Device Drivers,
-Third Edition](https://lwn.net/Kernel/LDD3/)
+**Backport `4ced66fc97bf` to the checked-out Linux v7.3.6 tree.** I
+reproduced both decoding failures with this checkout’s Python YNL
+decoder. Before the patch, a port reply containing attribute 5 or 6
+raised an exception. After applying the candidate to a temporary copy,
+the same replies decoded as a peer devlink handle and `max-io-eqs: 32`.
+All three files applied cleanly, both generated files matched the local
+generator’s output byte for byte, and the generated C object compiled.
 
-### Phase 1 — Commit message
+### Phase 1 — Commit message forensics
 
-- **1.1 Record:** Subsystem `docs/zh_TW: process`. The verb is
-  `localize`. The stated intent is to bring the conclusion into line
-  with Taiwanese Mandarin usage.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Dongliang Mu
-  <dzm91@hust.edu.cn>`, `Reviewed-by: Weijie Yuan <wy@wyuan.org>`,
-  `Assisted-by: Claude:claude-opus-5`, `Signed-off-by: Chen-Yu Yeh
-  <chenyou910331@gmail.com>`, and `Signed-off-by: Alex Shi
-  <alexs@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, `Link`, or stable `Cc` trailer.
-- **1.3 Record:** The body describes mainland terminology, inconsistent
-  character forms, and `zh_CN` references in the Taiwanese translation.
-  It gives no affected version or runtime symptom.
-- **1.4 Record:** The diff contains a fix the body omits. It repairs the
-  URLs for the LWN kernel index and the online driver book. A reviewer
-  independently reported the book link returning 404. [Review discussion
-  ](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/00864.html)
+| Step | Record: |
+|---|---|
+| 1.1 | **Subsystem** `netlink: specs: devlink:`. **Verb** `complete`.
+The stated intent is to describe two existing attributes missing from
+the port-function nest. |
+| 1.2 | The complete trailers are `Link:
+https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
+reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable Cc
+trailers. |
+| 1.3 | The author reports that YNL fails to decode port-get replies
+carrying a peer handle or maximum I/O event-queue count. The body
+identifies `5af3e3876d56` as the origin of the queue-count omission and
+gives the exception for attribute 6. It names mlx5 subfunctions and
+virtual functions, gives no affected release number, and describes the
+policy rewrite as subsequent work. |
+| 1.4 | This is a functional fix under a descriptive subject. An unknown
+attribute aborts strict YNL decoding of the reply. I reproduced that
+behavior separately for each attribute. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file,
-  `Documentation/translations/zh_TW/process/8.Conclusion.rst`, with 30
-  insertions and 28 deletions. No functions or build files change.
-- **2.2 Record:** The first Git hunk adds a proofreader credit, updates
-  terminology, corrects two displayed paths, replaces the two LWN URLs,
-  and corrects Greg Kroah-Hartman’s surname. The second revises the
-  conclusion’s wording and line wrapping.
-- **2.3 Record:** The external links used lowercase URL paths. Following
-  either old HTTP link redirected to HTTPS and ended at 404. The two
-  internal references had a different defect. Their visible captions
-  said `zh_CN`, while their Sphinx targets already resolved to the
-  Taiwanese documents.
-- **2.4 Record:** The replacements match the local English original.
-  Both versions of the translated chapter passed a focused Sphinx HTML
-  build with warnings treated as errors. The rendered links confirm the
-  intended changes. Regression risk is confined to the translated page.
-  [English original](/home/sasha/linux-
-  cve/Documentation/process/8.Conclusion.rst:21)
+| Step | Record: |
+|---|---|
+| 2.1 | `Documentation/netlink/specs/devlink.yaml` **+8/−0**,
+`net/devlink/netlink_gen.c` **+10/−1**, `net/devlink/netlink_gen.h`
+**+2/−1**. Total **+20/−2**. One spec and its two generated artifacts
+change. No function body changes. |
+| 2.2 | **YAML:** the list ending at `caps` gains `devlink` as a `dl-
+nested-devlink` nest and `max-io-eqs` as `u32`. **C:** a peer-handle
+policy is generated and the port-function policy gains entries for IDs 5
+and 6. **Header:** the new policy is declared and the port-function
+array bound grows to `DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1`. |
+| 2.3 | **Protocol-description mismatch.** The kernel’s UAPI and reply
+formatter already support both fields. The old spec gives YNL no mapping
+for either ID. The new entries supply the existing wire types at the
+correct positions. |
+| 2.4 | The fix is narrow and its correctness is directly testable. The
+generated policy also participates in `port-set` request validation, so
+there is a kernel-side effect. The local setter still performs its own
+strict nested parse, omits the output-only peer field from its input
+policy, and checks support before setting the queue count. Regression
+risk is low. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the lowercase URLs to `390f915a12a6`,
-  which introduced the translation in v5.15. Commit `f949cb759051`,
-  first present in v6.7, changed the two displayed paths from `zh_TW` to
-  `zh_CN`. Both commits are ancestors of local `HEAD`. The URL history
-  establishes when the text appeared, not when LWN began returning 404.
-- **3.2 Record:** There is no `Fixes` trailer. Direct inspection of both
-  historical commits establishes the origins above.
-- **3.3 Record:** The latest local change to this chapter,
-  `335bbdf01d25`, updated an email address. The candidate belongs to a
-  broader localization series. Its edits are confined to this chapter.
-- **3.4 Record:** Chen-Yu Yeh and both reviewers are listed as
-  Traditional Chinese documentation maintainers. The author’s nearby
-  commits include corresponding edits to `howto.rst` and `submitting-
-  patches.rst`. [Local MAINTAINERS entry](/home/sasha/linux-
-  cve/MAINTAINERS:27795)
-- **3.5 Record:** No prerequisite was found. Both Sphinx targets exist
-  locally, and the chapter has no reference to the glossary added
-  elsewhere in the series.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame identifies `0b7a2721e36c` as introducing the peer-handle
+UAPI and `f2f9dd164db0` as introducing the spec and generated policy
+ending at `caps`. Both first appeared in v6.7, so the peer handle was
+missing from the spec at its introduction. `5af3e3876d56` added the
+queue-count field in v6.10. All three commits are ancestors of this
+checkout. |
+| 3.2 | There is no formal `Fixes:` trailer. I followed the body
+reference anyway. `5af3e3876d56` added the UAPI enum entry, reply
+emission, handwritten input policy, and setter support. Its diff did not
+update `devlink.yaml`. The current local spec confirms the omission
+persisted. |
+| 3.3 | This was patch 4 in a series. The relevant preceding change
+defined `dl-nested-devlink`, which is present locally through
+`d9a8d1dc40a6`. The following change, `3ec610a6bb12`, converts the
+setter to generated policy. The decoder test passed without that
+conversion. |
+| 3.4 | `MAINTAINERS` lists Jakub Kicinski as a general networking
+maintainer and Jiri Pirko as the devlink maintainer. Path-limited author
+history shows Kicinski also authored the initial partial devlink spec,
+`74bf6477c18b`, and related spec corrections. |
+| 3.5 | The reusable nested-handle type, both UAPI constants, and the
+generated index-range validator exist in v7.3.6. Applying, regenerating,
+and compiling the candidate independently confirmed that no additional
+patch is needed here. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** After initial HTTP 503 responses, `b4 dig -a` located
-  v1, v2, and v3. The committed file matches v3, the latest revision
-  found. Dongliang Mu reviewed the earlier terminology work. Weijie Yuan
-  flagged the LWN URLs, and v2 incorporated the corrections. No
-  objection to this chapter appeared in the recovered v3 thread.
-  [Review](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/00864.html)
-  · [v2 submission](https://lists.openwall.net/linux-
-  kernel/2026/07/28/972) · [v3 submission](https://patch.msgid.link/2026
-  0806181949.65648-15-chenyou910331@gmail.com)
-- **4.2 Record:** `b4 dig -w` confirmed Jonathan Corbet and Alex Shi as
-  direct recipients. Cc included Dongliang Mu, Weijie Yuan, Yanteng Si,
-  Hu Haowen, Chen-Yu Yeh, `linux-doc`, and `linux-kernel`. [Archived
-  headers](https://lists.openwall.net/linux-kernel/2026/08/06/2018)
-- **4.3 Record:** Yuan reported the LDD3 404 during review. Direct HTTP
-  checks reproduced it and also found the index link broken. The number
-  of affected readers is unknown. [Reviewer’s
-  report](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/00864.html)
-- **4.4 Record:** This was patch 14 of 16. The series updates individual
-  chapters and adds a glossary in patch 16. The author reported an HTML
-  documentation build without new warnings. The local applicability and
-  rendering checks succeeded independently for patch 14. [Series cover l
-  etter](https://patchew.org/linux/20260806181949.65648-1-
-  chenyou910331%40gmail.com/)
-- **4.5 Record:** No stable nomination or objection surfaced in the
-  recovered discussion or indexed search. The direct stable archive
-  query returned 403, and two mirror queries returned 404. Stable-list
-  history remains unverified and carries no weight in the decision.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the patch ID. It found v1 **4/8** on September
+10 and v2 **4/9** on September 15, 2026. The v2 submission records no
+change to this patch. The automated review suggested origin tags for
+stable tracking, a description for `max-io-eqs`, and noted the inherited
+`netns-id` signedness issue. I found no NAK in either retrieved patch
+discussion. [v1 submission](https://lore.kernel.org/netdev/2026091020031
+2.2665792-5-kuba@kernel.org/) · [v2 submission](https://lore.kernel.org/
+netdev/20260915161341.1053476-5-kuba@kernel.org/) · [v2 review](https://
+lore.kernel.org/netdev/178958612108.22033.8567015919160539222@kernel.org
+/) |
+| 4.2 | `b4 dig -w` confirmed that netdev, Jiri Pirko, the networking
+maintainers, Donald Hunter, and NVIDIA recipients were included. The
+retrieved patch replies were automated. I found no independent human
+review or test endorsement for this patch. |
+| 4.3 | The commit link leads to the submission. An archive search for
+the decoder error returned the patch discussions. I found no separate
+user report or affected-user count. Local decoder testing independently
+confirmed the symptom. |
+| 4.4 | The cover letter and patches 3–5 establish the dependency
+direction. Patch 3 supplies the nested-handle description. Patch 4 fixes
+decoding. Patch 5 separates writable attributes and replaces the
+handwritten setter policy. [Series cover letter](https://lore.kernel.org
+/netdev/20260915161341.1053476-1-kuba@kernel.org/) · [Setter conversion]
+(https://lore.kernel.org/netdev/20260915161341.1053476-6-
+kuba@kernel.org/) |
+| 4.5 | The v1 automated reviewer explicitly suggested tags so affected
+stable trees would pick up the fix. Searches of the stable archive by
+subject and by attribute names returned no matches. I found no separate
+maintainer nomination or objection there. [v1 review](https://lore.kerne
+l.org/netdev/178915747642.219967.2565421837062696358@kernel.org/) |
 
-### Phase 5 — Semantic analysis
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** No function was added or modified.
-- **5.2 Record:** The relevant incoming reference is the Taiwanese
-  development guide’s table of contents, which includes `8.Conclusion`.
-  [Guide contents](/home/sasha/linux-
-  cve/Documentation/translations/zh_TW/process/development-
-  process.rst:28)
-- **5.3 Record:** The two internal targets are `tw_process_howto` and
-  `tw_submittingpatches`. The rendered destinations were identical
-  before and after the change. [HOWTO target](/home/sasha/linux-
-  cve/Documentation/translations/zh_TW/process/howto.rst:3) · [Patch
-  submission target](/home/sasha/linux-
-  cve/Documentation/translations/zh_TW/process/submitting-patches.rst:5)
-- **5.4 Record:** A reader reaches the chapter through the guide and
-  encounters the failure by following either LWN link. There is no
-  kernel execution path or privilege requirement.
-- **5.5 Record:** The same `zh_CN` caption paired with a `tw_` target
-  appears in the local `4.Coding.rst` and `5.Posting.rst`. The English
-  conclusion already uses both working LWN URLs. [Coding
-  chapter](/home/sasha/linux-
-  cve/Documentation/translations/zh_TW/process/4.Coding.rst:35) ·
-  [Posting chapter](/home/sasha/linux-
-  cve/Documentation/translations/zh_TW/process/5.Posting.rst:25)
+| Step | Record: |
+|---|---|
+| 5.1 | The changed C objects are `devlink_dl_port_function_nl_policy`
+and the new `devlink_dl_nested_devlink_nl_policy`. The validation
+function visible in the diff context is untouched. |
+| 5.2 | On input, `devlink_port_set_nl_policy` references the generated
+port-function policy. On output, both `devlink_nl_port_get_doit()` and
+the dump callback `devlink_nl_port_get_dump_one()` use
+`devlink_nl_port_fill()`. The notification and port-creation reply paths
+also reuse that formatter. |
+| 5.3 | `devlink_nl_port_function_attrs_put()` calls
+`devlink_port_fn_max_io_eqs_fill()`, which writes a `u32` when the
+driver getter succeeds. It also calls
+`devlink_rel_devlink_handle_put()`, which emits a nested handle when the
+peer relation resolves. The formatter checks both on each fill. Their
+presence in the reply is conditional. |
+| 5.4 | A userspace `DEVLINK_CMD_PORT_GET` request reaches the single-
+port or dump handler, then the common formatter. Neither GET operation
+has an admin-permission flag. YNL decodes the returned attributes using
+the operation’s attribute set and recursively enters `dl-port-function`.
+An unprivileged reader with visibility of an affected port can encounter
+the error. |
+| 5.5 | The local spec already uses `dl-nested-devlink` for device-level
+`nested-devlink` and for `parent-dev` replies. The candidate reuses that
+representation. Its inherited `netns-id` is `u32`, while the kernel
+emits it with `nla_put_s32()`. The author addressed the negative-
+sentinel display issue separately in the series discussion. [Author’s re
+sponse](https://lore.kernel.org/netdev/20260917182146.228f838f@kernel.or
+g/) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the local tree
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The incorrect captions are on lines 22 and 24. The
-  broken URLs are on lines 32 and 43. [Local chapter](/home/sasha/linux-
-  cve/Documentation/translations/zh_TW/process/8.Conclusion.rst:22)
-- **6.2 Record:** `HEAD`, the working-tree file, and the candidate’s
-  parent all have the same chapter blob, `d1634421b62c`. `git apply
-  --check --verbose` succeeded. No adjustment is needed.
-- **6.3 Record:** The local chapter history and file contents show no
-  equivalent correction.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The local UAPI defines IDs 5 and 6, the formatter emits them, and the
+local spec stops at ID 4. [UAPI enum](/home/sasha/linux-
+cve/include/uapi/linux/devlink.h:738) · [Port-function
+spec](/home/sasha/linux-
+cve/Documentation/netlink/specs/devlink.yaml:960) · [Reply
+formatter](/home/sasha/linux-cve/net/devlink/port.c:453) |
+| 6.2 | `git apply --check --verbose` passed for all three files. Only
+the YAML hunk moved, by 13 lines. I applied the exact diff to a
+temporary copy, regenerated the C and header with this checkout’s
+generator, compared both byte for byte, and compiled `netlink_gen.o`. No
+backport adjustments were necessary. |
+| 6.3 | Related local fixes describe other nests. None adds either field
+to `dl-port-function`. The unmodified local decoder raised the expected
+exceptions for both IDs, ruling out an equivalent fix for this path. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** Traditional Chinese process documentation.
-  **PERIPHERAL** for kernel runtime criticality. The affected audience
-  is readers of this guide.
-- **7.2 Record:** The translation tree is maintained. Its recent local
-  history includes terminology, reference, and table fixes. This
-  particular chapter’s last local edit was in 2023.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** — devlink is a networking device-management
+interface. The affected operation reads port information. The failure
+affects clients decoding that information. |
+| 7.2 | The last 20 path-limited `net/devlink/` commits include active
+work on port attributes, resource reporting, rate management, and
+reference leaks. Blame and the release ancestry checks establish the age
+of this particular mismatch. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is readers of the Taiwanese
-  developer guide, independent of hardware and kernel configuration.
-- **8.2 Record:** Ordinary navigation reproduced both failures. Reading
-  the chapter also exposes the incorrect captions. Reader frequency is
-  unknown.
-- **8.3 Record:** **LOW severity.** Two named development resources are
-  inaccessible through the published URLs. The internal links work but
-  display the wrong locale. The patch changes no executable code.
-- **8.4 Record:** The benefit is narrow and verified. Risk is very low
-  because the change touches one translated chapter, applies against
-  identical source, and renders successfully.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users run spec-driven YNL against devlink ports
+exposing one of these fields. The mlx5 PF/VF and SF operation tables
+both register the queue-count getter, and the mlx5 SF code establishes
+peer devlink relations. The devlink subsystem is gated by
+`CONFIG_NET_DEVLINK`. [mlx5 port operations](/home/sasha/linux-
+cve/drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.c:132) ·
+[SF peer registration](/home/sasha/linux-
+cve/drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.c:474) |
+| 8.2 | The trigger is an ordinary GET or dump containing either field,
+decoded with unknown attributes treated as errors. It is deterministic
+for that payload. Device capabilities and peer registration determine
+which fields appear. YNL’s permissive mode can instead return an
+`UnknownAttr` entry. [YNL decoder](/home/sasha/linux-
+cve/tools/net/ynl/pyynl/lib/ynl.py:1045) |
+| 8.3 | **MEDIUM** — one valid field can abort the port query or dump in
+userspace. The observed failure was a decoder exception. The
+investigation found no kernel crash, corruption, or security impact. |
+| 8.4 | **Benefit is high for affected tooling; regression risk is
+low.** The change restores a routine management operation, matches the
+existing wire format, and passes focused before-and-after tests. The
+principal risk is the enlarged request-validation policy. The
+handwritten setter continues to enforce the writable subset. [Generated
+request policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:93) ·
+[Setter validation](/home/sasha/linux-cve/net/devlink/port.c:781) |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes two reproduced 404s,
-  two verified replacements, a reviewer’s report, and a clean standalone
-  application. The limitations are low severity and the inclusion of
-  wording edits beyond the link repairs. Reader count and complete
-  stable-list history are unknown.
-- **9.2 Record:** The requested stable checklist gives the following
-  results. The local rules exclude trivial changes without user benefit.
-  Restoring access to two documented resources provides that benefit.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
+**9.1 Record:** The evidence for backporting is the reproduced user-
+visible failure, matching on-wire types, available prerequisite, clean
+application, exact regeneration, and successful object build. The
+limiting factors are the hardware-dependent reach, the change to
+generated input validation, and the inherited namespace-ID signedness
+issue. I tested representative encoded replies offline. Live mlx5
+behavior and the number of affected installations remain unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | HTTP checks, English-source
-  comparison, and focused HTML builds |
-  | Fixes a real user-facing bug | PASS | Both published LWN URLs ended
-  at 404 |
-  | Important runtime issue | FAIL | Low-severity documentation
-  navigation failure |
-  | Small and contained | PASS | One RST file, 97 diff lines including
-  headers and context |
-  | No new feature or API | PASS | Only documentation text and links
-  change |
-  | Applies to this tree | PASS | Identical source blob and successful
-  apply check |
+**9.2 Record:**
 
-- **9.3 Record:** The requested **documentation-fix exception** applies.
-  The decisive edits repair incorrect references in the local guide.
-- **9.4 Record:** The verified reader benefit and very low regression
-  risk justify taking the complete commit for v7.3.6.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The local decoder failed before
+and returned the expected values after. Generated artifacts matched and
+the C object compiled. |
+| Fixes a real user-visible bug | PASS | A valid peer handle or queue
+count independently caused a strict YNL read to fail. |
+| Important issue | PASS | Loss of a normal port-management query or
+dump qualifies as a functional failure under the local stable rules.
+Severity is medium. |
+| Small and contained | PASS | 20 additions and 2 deletions across one
+spec and its generated C and header. |
+| No new feature or API | PASS | Both UAPI values, their wire types, and
+the kernel emitters predate the candidate. |
+| Applies to this tree | PASS | Exact patch applied to v7.3.6 with a
+YAML line offset only. |
+
+**9.3 Record:** The documentation/specification correction category
+applies. The machine-readable spec also drives executable decoding and
+kernel policy generation, so the functional tests matter.
+
+**9.4 Record:** The candidate fixes the demonstrated failure on this
+checkout as a standalone backport.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the candidate by path-limited subject search. Read its
-complete Git message and trailers. |
-| 2 | Inspected `git show --numstat --patch`, counted 97 diff lines, and
-compared the English chapter. HTTP GETs confirmed both `301 → 404`
-failures and both replacement `200` responses. |
-| 3 | Ran line-limited blame, inspected the introducing diffs, checked
-release boundaries and local ancestry with `git merge-base --is-
-ancestor`, and examined path-limited file and author histories. Checked
-all three maintainer names locally. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Recovered three revisions,
-recipient headers, and a 25-message v3 thread. Cross-checked the v1
-review and v2 changes in public archives. The separate stable-list
-lookup remained inconclusive. |
-| 5 | Searched local RST files for incoming references, target
-declarations, and sibling caption errors. Compared generated HTML and
-confirmed both internal destinations and all four external URL values. |
-| 6 | Checked `git describe HEAD`, Makefile version fields, file hashes,
-local file history, and `git apply --check --verbose`. The target is
-v7.3.6 and the patch applies directly. |
-| 7 | Read the Traditional Chinese `MAINTAINERS` entry and inspected the
-latest 20 path-limited translation-tree commits. |
-| 8 | Built the complete chapter before and after with Sphinx 9.2.0,
-using the local disclaimer and target-document excerpts. Both focused
-builds passed with warnings treated as errors. A full local
-documentation build was not run. |
-| 9 | Compared the verified impact, diff size, and applicability with
-the checked-out stable rules and the requested documentation exception.
-|
+| 1 | Identified HEAD with `git describe`, `git rev-parse`, and the
+Makefile version fields. Located the candidate by path-limited subject
+search and read its complete commit object and trailers. The matching
+project directory had no memory index. |
+| 2 | Read the full candidate diff and `--numstat`, then checked each
+schema field, array bound, and policy entry against the local UAPI and
+handwritten setter. |
+| 3 | Ran line-limited blame on the YAML, generated C/header, and UAPI
+enum. Inspected `0b7a2721e36c`, `f2f9dd164db0`, `5af3e3876d56`, the
+local nested-handle prerequisite, and the subsequent setter conversion.
+Used `merge-base --is-ancestor` for release boundaries and local
+presence. Checked file and author history and `MAINTAINERS`. |
+| 4 | The initial `b4` lookup received HTTP 503; the retry matched the
+patch ID. Ran `b4 dig -a`, `-w`, and `-m` separately after the tool
+rejected combining them. Read both revisions’ replies and the v2 series
+mailbox. Direct web requests failed, including HTTP 403 on the stable
+archive. Public-inbox mailbox searches retrieved the netdev discussions
+and returned no matches for the two stable queries. |
+| 5 | Semcode was unavailable. Used symbol searches and direct source
+reads to trace GET, dump, notifications, port creation, setters, mlx5
+callbacks, peer-handle encoding, Generic Netlink permissions, and YNL
+reply decoding. Checked sibling nests and the signed namespace-ID
+emitter. |
+| 6 | Checked relevant tracked files against HEAD. Ran a dry
+application, applied the candidate under `/tmp`, validated the spec,
+regenerated and compared both generated artifacts, and built the patched
+x86-64 object. The reviewed checkout files remained clean. |
+| 7 | Checked subsystem ownership, Kbuild gating, and the 20 most recent
+devlink commits. |
+| 8 | Fed the local decoder two encoded port-function replies
+independently. Before the patch, IDs 5 and 6 each raised the unknown-
+attribute exception. Afterward, ID 5 yielded the expected bus/device
+handle and ID 6 yielded `32`. Checked strict and permissive handling in
+source. No live hardware or full-kernel runtime test was performed. |
+| 9 | Checked the findings against the checkout’s stable rules and
+confirmed upstream ancestry. The decision rests on the local failure,
+fix, and applicability tests. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
 
 **YES**
 
- .../zh_TW/process/8.Conclusion.rst            | 58 ++++++++++---------
- 1 file changed, 30 insertions(+), 28 deletions(-)
+ Documentation/netlink/specs/devlink.yaml |  8 ++++++++
+ net/devlink/netlink_gen.c                | 11 ++++++++++-
+ net/devlink/netlink_gen.h                |  3 ++-
+ 3 files changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/translations/zh_TW/process/8.Conclusion.rst b/Documentation/translations/zh_TW/process/8.Conclusion.rst
-index d1634421b62cc..8f9b4ec6845f6 100644
---- a/Documentation/translations/zh_TW/process/8.Conclusion.rst
-+++ b/Documentation/translations/zh_TW/process/8.Conclusion.rst
-@@ -11,45 +11,46 @@
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 5a01304ef9715..7a7b6208c78ff 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -992,6 +992,14 @@ attribute-sets:
+         type: bitfield32
+         enum: port-fn-attr-cap
+         enum-as-flags: true
++      -
++        name: devlink
++        type: nest
++        nested-attributes: dl-nested-devlink
++        doc: Handle of the peer devlink instance instantiated for this function.
++      -
++        name: max-io-eqs
++        type: u32
  
-  吳想成 Wu XiangCheng <bobwxc@email.cn>
-  胡皓文 Hu Haowen <2023002089@link.tyut.edu.cn>
-+ 葉宸佑 Chen-Yu Yeh <chenyou910331@gmail.com>
+   -
+     name: dl-dpipe-tables
+diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
+index 30f01901b5877..17d1edcdb935e 100644
+--- a/net/devlink/netlink_gen.c
++++ b/net/devlink/netlink_gen.c
+@@ -46,17 +46,26 @@ devlink_attr_param_type_validate(const struct nlattr *attr,
+ }
  
- .. _tw_development_conclusion:
+ /* Common nested types */
++const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
++	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
++	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
++	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
++	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
++};
++
+ const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
+ 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
+ 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
+ 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
+ };
  
--更多信息
-+更多資訊
- ========
+-const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1] = {
++const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1] = {
+ 	[DEVLINK_PORT_FUNCTION_ATTR_HW_ADDR] = { .type = NLA_BINARY, },
+ 	[DEVLINK_PORT_FN_ATTR_STATE] = NLA_POLICY_MAX(NLA_U8, 1),
+ 	[DEVLINK_PORT_FN_ATTR_OPSTATE] = NLA_POLICY_MAX(NLA_U8, 1),
+ 	[DEVLINK_PORT_FN_ATTR_CAPS] = NLA_POLICY_BITFIELD32(15),
++	[DEVLINK_PORT_FN_ATTR_DEVLINK] = NLA_POLICY_NESTED(devlink_dl_nested_devlink_nl_policy),
++	[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS] = { .type = NLA_U32, },
+ };
  
--關於Linux內核開發和相關主題的信息來源很多。首先是在內核源代碼分發中找到的
--文檔目錄。頂級
--:ref:`Documentation/translations/zh_CN/process/howto.rst <tw_process_howto>`
-+關於Linux核心開發和相關主題的資訊來源很多。首先是在核心原始碼分發中找到的
-+文件目錄。頂級
-+:ref:`Documentation/translations/zh_TW/process/howto.rst <tw_process_howto>`
- 文件是一個重要的起點；
--:ref:`Documentation/translations/zh_CN/process/submitting-patches.rst <tw_submittingpatches>`
--也是所有內核開發人員都應該閱讀的內容。許多內部內核API都是使用kerneldoc機制
--記錄的；“make htmldocs”或“make pdfdocs”可用於以HTML或PDF格式生成這些文檔
--（儘管某些發行版提供的tex版本會遇到內部限制，無法正確處理文檔）。
-+:ref:`Documentation/translations/zh_TW/process/submitting-patches.rst <tw_submittingpatches>`
-+也是所有核心開發人員都應該閱讀的內容。許多內部核心API都是使用kerneldoc機制
-+記錄的；“make htmldocs”或“make pdfdocs”可用於以HTML或PDF格式產生這些文件
-+（儘管某些發行版提供的tex版本會遇到內部限制，無法正確處理文件）。
+ const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1] = {
+diff --git a/net/devlink/netlink_gen.h b/net/devlink/netlink_gen.h
+index a70e0e4769aa5..75572a9a23f6f 100644
+--- a/net/devlink/netlink_gen.h
++++ b/net/devlink/netlink_gen.h
+@@ -13,8 +13,9 @@
+ #include <uapi/linux/devlink.h>
  
--不同的網站在各個細節層次上討論內核開發。本文作者想謙虛地建議用 https://lwn.net/
--作爲來源；有關許多特定內核主題的信息可以通過以下網址的 LWN 內核索引找到：
-+不同的網站在各個細節層次上討論核心開發。本文作者想謙虛地建議用 https://lwn.net/
-+作為來源；有關許多特定核心主題的資訊可以透過以下網址的 LWN 核心索引找到：
- 
--  http://lwn.net/kernel/index/
-+  https://lwn.net/Kernel/Index/
- 
--除此之外，內核開發人員的一個寶貴資源是：
-+除此之外，核心開發人員的一個寶貴資源是：
- 
-   https://kernelnewbies.org/
- 
--當然，也不應該忘記 https://kernel.org/ ，這是內核發佈信息的最終位置。
-+當然，也不應該忘記 https://kernel.org/ ，這是核心發布資訊的最終位置。
- 
--關於內核開發有很多書：
-+關於核心開發有很多書：
- 
--  《Linux設備驅動程序》第三版（Jonathan Corbet、Alessandro Rubini和Greg Kroah Hartman）
--  線上版本在 http://lwn.net/kernel/ldd3/
-+  《Linux設備驅動程序》第三版（Jonathan Corbet、Alessandro Rubini和Greg Kroah-Hartman）
-+  線上版本在 https://lwn.net/Kernel/LDD3/
- 
--  《Linux內核設計與實現》（Robert Love）
-+  《Linux核心設計與實現》（Robert Love）
- 
--  《深入理解Linux內核》(Daniel Bovet和Marco Cesati）
-+  《深入理解Linux核心》(Daniel Bovet和Marco Cesati）
- 
- 然而，所有這些書都有一個共同的缺點：它們上架時就往往有些過時，而且已經上架
--一段時間了。不過，在那裏還是可以找到相當多的好信息。
-+一段時間了。不過，在那裡還是可以找到相當多的好資訊。
- 
--有關git的文檔，請訪問：
-+有關git的文件，請造訪：
- 
-   https://www.kernel.org/pub/software/scm/git/docs/
- 
-@@ -58,16 +59,17 @@
- 結論
- ====
- 
--祝賀所有通過這篇冗長的文檔的人。希望它能夠幫助您理解Linux內核是如何開發的，
-+祝賀所有通過這篇冗長的文件的人。希望它能夠幫助您理解Linux核心是如何開發的，
- 以及您如何參與這個過程。
- 
--最後，重要的是參與。任何開源軟件項目都不會超過其貢獻者投入其中的總和。Linux
--內核的發展速度和以前一樣快，因爲它得到了大量開發人員的幫助，他們都在努力使它
--變得更好。內核是一個最成功的例子，說明了當成千上萬的人爲了一個共同的目標一起
-+最後，重要的是參與。任何開源軟體專案都不會超過其貢獻者投入其中的總和。Linux
-+核心的發展速度和以前一樣快，因為它得到了大量開發人員的幫助，他們都在努力使它
-+變得更好。核心是一個最成功的例子，說明了當成千上萬的人為了一個共同的目標一起
- 工作時，可以做出什麼。
- 
--不過，內核總是可以從更大的開發人員基礎中獲益。總有更多的工作要做。但是同樣
--重要的是，Linux生態系統中的大多數其他參與者可以通過爲內核做出貢獻而受益。使
--代碼進入主線是提高代碼質量、降低維護和分發成本、提高對內核開發方向的影響程度
--等的關鍵。這是一種共贏的局面。啓動你的編輯器，來加入我們吧；你會非常受歡迎的。
-+不過，核心總是可以從更大的開發人員基礎中獲益。總有更多的工作要做。但是同樣
-+重要的是，Linux生態系統中的大多數其他參與者可以透過為核心做出貢獻而受益。
-+使程式碼進入主線是提高程式碼品質、降低維護和分發成本、提高對核心開發方向的
-+影響程度等的關鍵。這是一種共贏的局面。啟動你的編輯器，來加入我們吧；你會非
-+常受歡迎的。
+ /* Common nested types */
++extern const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1];
+ extern const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1];
+-extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1];
++extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1];
+ extern const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1];
+ extern const struct nla_policy devlink_dl_selftest_id_nl_policy[DEVLINK_ATTR_SELFTEST_ID_FLASH + 1];
  
 -- 
 2.53.0
