@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874575;
-	b=NaRuPYyUV7FMpBUxDTk1/1R2aFkxseEunar3ioTaTpTKTxX9tDNojepdVqM4T52JHkMD
-	 ydEt0dZqzsyNQb0n9S9/lNz4hz8muVfx4317t/fY1lsMmYhLBwxx6F8+7oZxd1GTgaulj
-	 BboRUWtFaLsAI3ftA4pbiVp6J5n/c+l3wAJgNYimRie1CmNNzVoFbPqpNtSooW1WFdeTc
-	 szVnenMrcOWXEZtRiG8oRMSupnBlCHulAdZYHuD7TALMblrQm4Sc9bVSWLFwx1o+T9rve
-	 qIfJLrRY0mOojDa5ow6eLBobKTzbKaIA5P4fkPwe/RQEomZiPAywTP2Rje3gxOTvd3A==
+	t=1797874664;
+	b=QcXzZJBpP3qxMYaDD6IovUSPIxgQ9URvszJB7YIxcGnqsiRPYc1oLovftomEwL7GiXjv
+	 ubsJz0OcXiqRvBSR3hnZRs2a536ia+fky2/HB+EKGfK0VkfFLMJ+g9Y3mhgqC2xOhhe3t
+	 K7YOOeec3kCc/cc92gsvtey8YsDrXAFIbdjpbK+GiuTljzUGrLhf7vhUKcMmC8T5swNa8
+	 T7D1dKnlcwlJ/q1WzBwQ6eT06dnXV8i6T3sEJhiX82bAmLo+I6yb7Fm3vMoZ+pkb9OEH2
+	 wNY/AQd1wIjc7T8inTIXUb7zap7UMiv8u1m9PEoEyO3wK8p+pj3kS8CS2O0wDFGTCew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874664;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XqfiwrXkDilkhv1uAtA7O0hSP/ZYAkh3TCKihg2x0js=;
-	b=IzkLcW75p6eWlND9kbNPSR7toLft1I/I0CcOXWRS7wLNBDv2YK4VTKt1SVbEXluv4HD3
-	 V0J0IVA155feEHqaJSA9T+6jARViLi8VSUlAifYtRuVOL14Xg9DSDeVrodL5BO0d5JT4Y
-	 PlhmvlG67Bfd9oemWF1W5oydTncM3/jhuEK9q5V+8k/1RPSEWOsmtTZw7OLYu3Am2Wlca
-	 Dfr/+caWpt5HgZH4P5u8AF78wC1ViGgkVafQ2Q06dh+cUS6tVJGslV66fko/90hknrlw7
-	 AxnhNjp3fNMqVTIKVrUim0k644Jpca6AezXpX30fGHHod+X/fdXcEHnqygsg4ldBULQ==
+	bh=f0eJxAZmdKvAF/oglinS5e7xpj08D2ff/VVrm66K0ds=;
+	b=n0e9+o08k+8+Wb4Cm6SXo9bc0ecIJqFXePnjw997hErquT8Ji3yeMDrV2fL7+O8taGCa
+	 dkiTt7RmsEeFeLp9LbEQUdml3FdP7OFCShnd/k4dp/8ozjov95bQSgc06mtO/nDHK5IyR
+	 WCW530FAT83Xzq+IfONISls6ycvCLNLzP5WTxP+TVFhuNaJ7pXEVDZCJdBFZ3Ho6cbbkY
+	 PtV6Ut76/DZjImxiv+OYVrx5DSK6dlQ0d/ZCtpLupDBrAebSa2drYqXNMRYXmrTgB85EZ
+	 4mMd8WXH0BKyFCbRLW7uM4XZpTRJQwgw7UlJW+nR/g6+y+zCAHrMNeffZPRrIeTuAVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j52UjkH9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I8cLg/Mz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FB660AE6E0;
-	Mon, 21 Dec 2026 17:36:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1CE661395E1;
+	Mon, 21 Dec 2026 17:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j52UjkH9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119331F000DD;
-	Mon, 21 Dec 2026 17:36:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8cLg/Mz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8041F000D9;
+	Mon, 21 Dec 2026 17:37:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874574;
-	bh=XqfiwrXkDilkhv1uAtA7O0hSP/ZYAkh3TCKihg2x0js=;
+	s=k20260515; t=1797874663;
+	bh=f0eJxAZmdKvAF/oglinS5e7xpj08D2ff/VVrm66K0ds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j52UjkH9r6gxNRwL60ODmDjsO6Nt1haD8eNmTqjjOXM6hlpwKYH6zZB59Og/iG1zN
-	 HaTevNrFjmxNd2yipqqhCPQuM3DBg4rhBjHCo0jCUdfcUzy1rE+x39VZtFBCm1e4yE
-	 u+vDqhz47URSEIm5yVoZanMdKtXzQwOjOBWtvGavrYTVoEW0aUBWlM9jb5UyiktpnU
-	 Hcmnc4KI21UPB1HBMT9+Ot5lXYB/vpzbBjzmL+xlhgrGlfxphYEPiSbyzcszKFjOpJ
-	 kZQ8gYVZZ/1n29biaQ49rFFW5WaXUKuTEH+JEYJ1UWdI2nlJBKE5alGQ1Qgd4bqzpO
-	 D7aaMjvoQDpAQ==
+	b=I8cLg/MzwDxwvxOd5YaRoBqXoY8s87ufSLyDdMAQa8R1qtWdxHiZ84vlx8M83rEFw
+	 2R9BmzgOiTo9wdYkKKpAqiitfmyn6XLJkyZRhwvK/+ERPCXZWLKrLrmLSpNxlU2jLX
+	 kQAKGcE+RozffMVuEAQcyvNc8E2Xv6qoHVU/BNDeYKWUEB1YdyrTG+UE7ygOfVVT8x
+	 1c3RoAURxt8fT8tjBR/r0h4pekfel74j52UXmbto7fsbVtVktOZThYdQNK159eXn/4
+	 8qwKPNp6xpeFgFVKbmhDiavhSqrcV/EmK1yqjYGKaLDWMCv5alMZc2M/0mrgrf2F2E
+	 tGeZ72TzBLrTw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
 Cc: Jakub Kicinski <kuba@kernel.org>,
-	Ivan Vecera <ivecera@redhat.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Sasha Levin <sashal@kernel.org>,
 	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: dpll: declare pad in the nests which carry 64-bit values
-Date: Mon, 21 Dec 2026 12:00:59 -0500
-Message-ID: <20261221171316.1184659-744-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix SCTP conntrack state names
+Date: Mon, 21 Dec 2026 12:01:48 -0500
+Message-ID: <20261221171316.1184659-793-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,294 +72,293 @@ Content-Transfer-Encoding: 8bit
 
 From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 398f802dba0108e37c4070096a7a223f11d0babb ]
+[ Upstream commit 924c8a610d3acb186248dd7256e8787cf6a0e422 ]
 
-Pads need to be propagated to subsets if they are used.
-Otherwise Python YNL can fail with:
+Correct the names of constants:
 
-  YnlException: Space 'frequency-range' has no attribute with value '4'
+Value 1 is SCTP_CONNTRACK_CLOSED, not "cloned".
+Value 6 is SCTP_CONNTRACK_SHUTDOWN_RECD, not "shutdown-received".
+Value 8 is SCTP_CONNTRACK_HEARTBEAT_SENT, there is no "shutdown-heartbeat"
+state.
 
-This affects only platforms which care about alignment
-so not much real impact.
+Note that there's also a value of 9 (HEARTBEAT_ACKED) but sctp_nla_policy
+caps the attribute at HEARTBEAT_SENT and HEARTBEAT_ACKED is marked no
+longer used in the header.
 
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
-Link: https://patch.msgid.link/20260924231211.568213-3-kuba@kernel.org
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260910003852.2184031-4-kuba@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `398f802dba01` to the checked-out **v7.3.6** tree. Its DPLL
-encoder can emit padding that the local Python YNL decoder rejects. I
-reproduced the failure in both affected attribute sets. With only the
-four-line patch applied, the same padded messages decoded correctly, and
-the unpadded controls returned the same values.
+Backport `924c8a610d3a` to the checked-out **v7.3.6** tree. Its YNL
+decoder displays a closed SCTP connection as `cloned` and a heartbeat as
+`shutdown-heartbeat-sent`. I tested identical Netlink attributes against
+the original and patched specifications. The patch corrected exactly
+three labels, preserved all nine supported numeric values, and applied
+cleanly on its own.
+
+## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `netlink: specs: dpll` is the subsystem prefix. The
-  action is *declare*. The patch declares an existing padding attribute
-  in two nested DPLL attribute sets.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Ivan Vecera
-  <ivecera@redhat.com>`, `Signed-off-by: Jakub Kicinski
+- **1.1 Record:** `git show -s` identified the subsystem as `netlink:
+  specs: conntrack` and the action as `fix`. The stated intent is to
+  correct SCTP conntrack state names.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Hangbin Liu
+  <liuhangbin@kylinos.cn>`, `Signed-off-by: Jakub Kicinski
   <kuba@kernel.org>`, and the `Link:` to the [original submission](https
-  ://patch.msgid.link/20260924231211.568213-3-kuba@kernel.org).
-- **1.3 Record:** The author reports `YnlException: Space 'frequency-
-  range' has no attribute with value '4'` on platforms that need
-  alignment padding. The message identifies the missing subset
-  declaration and gives no affected release, hardware model, or user
-  count.
-- **1.4 Record:** This is a functional fix. Python YNL uses the
-  specification at runtime to decide whether it can decode a reply.
+  ://patch.msgid.link/20260910003852.2184031-4-kuba@kernel.org). There
+  is no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or `Cc:`
+  trailer.
+- **1.3 Record:** The author identifies incorrect names at values 1, 6,
+  and 8. The explanation for excluding value 9 matches the checkout. The
+  UAPI marks `HEARTBEAT_ACKED` as no longer used, and `sctp_nla_policy`
+  caps the attribute at `HEARTBEAT_SENT`, value 8. The message gives no
+  affected version, crash trace, or field report. [SCTP UAPI
+  enum](/home/sasha/linux-
+  cve/include/uapi/linux/netfilter/nf_conntrack_sctp.h:8) · [Netlink
+  policy](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_proto_sctp.c:592)
+- **1.4 Record:** This is an explicit correctness fix. Its less obvious
+  effect is on software that reads the specification. The wrong names
+  appear in decoded replies as well as generated documentation, both
+  verified below.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Record:** One file changes,
-  `Documentation/netlink/specs/dpll.yaml`, with four additions and zero
-  deletions. No function changes.
-- **2.2 Record:** The first hunk adds `pad` to `pin-parent-device`,
-  which can carry a signed 64-bit phase offset. The second adds `pad` to
-  `frequency-range`, which carries unsigned 64-bit minimum and maximum
-  frequencies. Both affect ordinary reply decoding.
-- **2.3 Record:** The parent `pin` set already defines attribute 4 as
-  `pad`. YNL builds each subset’s numeric lookup table from its
-  explicitly listed members. A strict decoder therefore raises an
-  exception at lookup, before it reaches the existing code that skips
-  known padding. [Subset construction](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/nlspec.py:228) ·
-  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1052)
-- **2.4 Record:** The fix reuses the parent attribute’s number and type.
-  Regenerating the kernel source, kernel header, and UAPI header
-  produced byte-identical files. The generated userspace C header also
-  matched, and its source gained exactly two `YNL_PT_IGNORE` entries.
+- **2.1 Record:** `git show --numstat` and the full diff show one file,
+  one hunk, three additions, and three deletions. The hunk changes `nf-
+  ct-sctp-state` in `Documentation/netlink/specs/conntrack.yaml`. It
+  modifies no function. [Local enum](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:71)
+- **2.2 Record:** The single hunk makes these substitutions on the
+  normal state-decoding path.
+
+  | Value | v7.3.6 label | Patched label | Local UAPI constant |
+  |---:|---|---|---|
+  | 1 | `cloned` | `closed` | `SCTP_CONNTRACK_CLOSED` |
+  | 6 | `shutdown-received` | `shutdown-recd` |
+  `SCTP_CONNTRACK_SHUTDOWN_RECD` |
+  | 8 | `shutdown-heartbeat-sent` | `heartbeat-sent` |
+  `SCTP_CONNTRACK_HEARTBEAT_SENT` |
+
+- **2.3 Record:** The bug is a value-to-name mapping error. YNL assigns
+  these enum values by position and looks up each received value by
+  number. The patch changes the names at the existing positions. [Enum
+  construction](/home/sasha/linux-
+  cve/tools/net/ynl/pyynl/lib/nlspec.py:109) ·
+  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:918)
+- **2.4 Record:** All three replacements match the local UAPI and the
+  kernel’s own state-name table. The compatibility risk is confined to
+  symbolic consumers. I verified that YNL’s symbolic lookup rejects all
+  three old spellings with the patched spec. A script matching one of
+  those output strings would need adjustment. [Kernel state
+  names](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_proto_sctp.c:30)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the original subsets to `3badff3a25d8`
-  and the padded frequency-range encoder to `9d71b54b65b1`. The parent-
-  device phase-offset declaration and encoder came from `c3c6ab95c397`
-  and `d7fbc0b7e846`. Release-tag ancestry places all four in v6.7 for
-  the first time, and all four are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. The
-  introducing commits above were identified from the affected lines and
-  their history.
-- **3.3 Record:** Subsequent changes added `operstate` and fractional
-  frequency offsets to `pin-parent-device`. An earlier correction,
-  `520ad9e96937`, added missing fields to the `pin-get` reply
-  description. The local file history and current source still show both
-  padding omissions.
-- **3.4 Record:** `MAINTAINERS` lists Jakub Kicinski as a YNL and
-  general networking maintainer, and Ivan Vecera as a DPLL reviewer.
-  Kicinski’s nearby DPLL specification work includes `f4ac7c7a846d` on
-  `pin-get` and `28f363015aea` on `pin-set`. [YNL
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:30079) · [DPLL
-  maintainers and reviewer](/home/sasha/linux-cve/MAINTAINERS:7914)
-- **3.5 Record:** The local parser already supports inherited attribute
-  numbers and the `pad` type. The candidate applied and passed the
-  decoder test on its own.
+- **3.1 Record:** `git blame -L 70,83` attributes all three names to
+  Florian Westphal’s `23fc9311a526`, which added the conntrack dump and
+  stats specification. `git merge-base --is-ancestor` found it absent
+  from `v6.14` and present in `v6.15-rc1`, `v6.15`, and local `HEAD`.
+  Its first mainline release was v6.15.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the
+  introducing commit identified by blame and verified its ancestry
+  directly.
+- **3.3 Record:** Path-limited history showed later local corrections to
+  conntrack filter types and dump masks. The upstream candidate follows
+  `68fd293d99e4` and `19be13c9c1e9`, which change timestamp attributes
+  and GET reply lists, respectively. Their diffs touch separate
+  sections.
+- **3.4 Record:** The author-filtered Netlink history shows Jakub
+  Kicinski authored both neighboring corrections. The local
+  `MAINTAINERS` file lists him as a maintainer of YAML Netlink and
+  general networking. [YNL maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:30079)
+- **3.5 Record:** Neither preceding series commit is an ancestor of
+  `HEAD`. The candidate applied and passed the decoder test without
+  either one. No prerequisite backport is needed.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Submission and review
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search returned v1 only. The saved thread contains Vecera’s review,
-  with no objection, requested change, or stable nomination for this
-  patch. [Original patch](https://patch.msgid.link/20260924231211.568213
-  -3-kuba@kernel.org) · [Review reply](https://lore.kernel.org/netdev/d7
-  c2c701-cfca-4d97-bee7-757b6f31f0d8@redhat.com/)
-- **4.2 Record:** The original recipients included `netdev`, all three
-  listed DPLL maintainers, Vecera, and fellow YNL maintainer Donald
-  Hunter. Vecera supplied the review.
-- **4.3 Record:** The cover letter attributes discovery to a
-  specification scan. The patch gives the exact exception. The archive
-  search returned the series and its replies, without an independent
-  hardware report or affected-user count. [Cover letter](https://patch.m
-  sgid.link/20260924231211.568213-1-kuba@kernel.org)
-- **4.4 Record:** This was patch 2/3. Patch 1 changes frequency
-  validation on the *set* path. Patch 3 corrects text about
-  `DPLL_MODE_DETACHED`. Neither is required to decode padded replies. [S
-  eries](https://patch.msgid.link/20260924231211.568213-1-
-  kuba@kernel.org)
-- **4.5 Record:** The cross-list searches returned only `netdev`
-  messages. Direct stable-archive searches failed, so separate stable-
-  specific discussion remains unverified.
+- **4.1 Record:** `b4 dig -c 924c8a610d3a` matched patch 3/7 by exact
+  patch ID. `b4 dig -a` found one revision, v1. Direct web access
+  failed, and the first `b4` lookup encountered transient HTTP 503
+  responses. A subsequent `b4 dig -m` retrieved the 11-message thread.
+  Hangbin Liu reviewed the series against the conntrack code. The
+  retrieved discussion contained no objection or stable nomination. [Sub
+  mission](https://patch.msgid.link/20260910003852.2184031-4-
+  kuba@kernel.org) ·
+  [Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/)
+- **4.2 Record:** `b4 dig -w` confirmed that the recipients included
+  `netdev`, `netfilter-devel`, YNL maintainer Donald Hunter, and
+  Netfilter maintainers Florian Westphal and Pablo Neira Ayuso. Hangbin
+  Liu supplied the recorded review.
+- **4.3 Record:** The commit’s link leads to the patch submission. The
+  cover letter describes issues found during review. I found no separate
+  user report establishing an incident or affected-user count. [Series
+  cover letter](https://lore.kernel.org/netdev/20260910003852.2184031-1-
+  kuba@kernel.org/)
+- **4.4 Record:** The other six patches cover timestamps, GET reply
+  lists, NAT attribute IDs, helper information, per-CPU stats, and
+  obsolete attributes. The series listing and standalone application
+  test establish that the SCTP correction can be taken independently.
+- **4.5 Record:** Direct stable-archive web access returned HTTP 403.
+  Archive queries through `liblore` found the netdev thread and returned
+  no matches for the stable-list subject and old-label searches. I found
+  no stable-specific rationale in either direction.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The modified objects are the `pin-parent-device` and
-  `frequency-range` attribute sets. The relevant consumer is
-  `YnlFamily._decode()`.
-- **5.2 Record:** `dpll_nl_pin_get_doit()`, `dpll_nl_pin_get_dumpit()`,
-  and `dpll_pin_event_send()` all call `dpll_cmd_pin_get_one()`. Thus
-  single-pin reads, dumps, and pin notifications can carry these nests.
-  [Reply builder](/home/sasha/linux-cve/drivers/dpll/dpll_netlink.c:713)
-  · [Notification sender](/home/sasha/linux-
-  cve/drivers/dpll/dpll_netlink.c:910)
-- **5.3 Record:** `dpll_msg_add_pin_freq()` and
-  `dpll_msg_add_pin_esync()` pass `DPLL_A_PIN_PAD` when writing
-  frequency bounds. `dpll_msg_add_pin_dplls()` calls
-  `dpll_msg_add_phase_offset()`, which passes the same pad ID. Netlink
-  emits the empty attribute when the next 64-bit payload needs
-  alignment. [Frequency bounds](/home/sasha/linux-
-  cve/drivers/dpll/dpll_netlink.c:505) · [Embedded-sync
-  bounds](/home/sasha/linux-cve/drivers/dpll/dpll_netlink.c:550) ·
-  [Phase offset](/home/sasha/linux-cve/drivers/dpll/dpll_netlink.c:416)
-  · [Alignment condition](/home/sasha/linux-
-  cve/include/net/netlink.h:2364)
-- **5.4 Record:** A userspace `pin-get` request reaches the reply
-  builder through Generic Netlink. On receipt, YNL’s `_ops()` calls
-  `_decode()`, which recursively selects the nested attribute set.
-  Notification handling uses the same decoder. [Request
-  registration](/home/sasha/linux-cve/drivers/dpll/dpll_nl.c:135) ·
-  [Python reply handling](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/ynl.py:1365)
-- **5.5 Record:** Both regular and embedded-sync frequency ranges use
-  `frequency-range`, so one declaration fixes both. The sibling `pin-
-  parent-pin` and `reference-sync` nests carry 32-bit ID/state fields
-  and do not use the 64-bit padding helper.
+- **5.1 Record:** No function is added or modified. Semcode was
+  unavailable, so I traced the enum reference and its consumers using
+  local source searches.
+- **5.2 Record:** The `sctp-state` attribute references `nf-ct-sctp-
+  state` and has type `u8`. The Python YNL CLI passes dump replies
+  through `YnlFamily`, whose `_decode()` follows the nested attributes
+  and calls `_decode_enum()`. [Attribute definition](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:255) · [CLI dump
+  path](/home/sasha/linux-cve/tools/net/ynl/pyynl/cli.py:313)
+- **5.3 Record:** `_decode_enum()` obtains the label through
+  `entries_by_val[raw].name`. On the kernel side, `sctp_to_nlattr()`
+  writes `ct->proto.sctp.state` with `nla_put_u8()`. This explains how
+  the kernel can emit the correct byte while the tool displays the wrong
+  state. [YNL lookup](/home/sasha/linux-
+  cve/tools/net/ynl/pyynl/lib/ynl.py:918) · [Kernel
+  serialization](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_proto_sctp.c:559)
+- **5.4 Record:** I traced a userspace GET dump through
+  `ctnetlink_get_conntrack()`, `ctnetlink_dump_table()`,
+  `ctnetlink_fill_info()`, and `ctnetlink_dump_info()` to
+  `ctnetlink_dump_protoinfo()` and the SCTP serializer. The CLI prints
+  the decoded reply. [GET handler](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_netlink.c:3773) · [Protocol
+  dispatch](/home/sasha/linux-
+  cve/net/netfilter/nf_conntrack_netlink.c:197)
+- **5.5 Record:** A scoped `git grep` over Netlink documentation, YNL,
+  Netfilter, and its UAPI headers found the three old enum entries only
+  in `conntrack.yaml`. The sibling TCP state attribute uses the same
+  enum-reference mechanism.
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The local specification defines top-level pin padding
-  but omits it from both affected subsets. [Local
-  specification](/home/sasha/linux-
-  cve/Documentation/netlink/specs/dpll.yaml:548)
-- **6.2 Record:** `git apply --check --index` passed. The exact
-  candidate also applied cleanly to a temporary copy of the local file.
-  Differences from the candidate’s parent are in the operations section,
-  outside both hunks.
-- **6.3 Record:** The path-limited history search found no equivalent
-  padding correction. Running the local decoder against the original
-  specification confirmed the bug is present.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The Makefile
+  independently reported `7.3.6`. The checked-out specification matches
+  `HEAD` and contains all three incorrect entries at lines 75, 80, and
+  82. [Local specification](/home/sasha/linux-
+  cve/Documentation/netlink/specs/conntrack.yaml:75)
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  diff. I separately applied it with zero fuzz to a temporary copy of
+  the `HEAD` file. Both original and patched specifications passed
+  validation against the checkout’s `netlink-raw.yaml` schema.
+- **6.3 Record:** Path-limited history searches for the SCTP names found
+  the original definition and no intervening correction. Decoding with
+  the unmodified local file independently confirmed that the defect is
+  still present.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in impact scope. The change affects
-  consumers of DPLL pin information through the DPLL Generic Netlink
-  specification.
-- **7.2 Record:** The last 20 commits under `drivers/dpll` show active
-  maintenance, including frequency, embedded-sync, and reference-pin
-  fixes. Blame independently establishes that this particular mismatch
-  is longstanding.
+- **7.1 Record:** **IMPORTANT**, scoped to the Netfilter conntrack
+  Netlink specification and its consumers. The affected file falls under
+  the local YNL maintainers. Live SCTP conntrack reporting uses the
+  objects selected by `CONFIG_NF_CT_PROTO_SCTP` and
+  `CONFIG_NF_CT_NETLINK`. [Netfilter build rules](/home/sasha/linux-
+  cve/net/netfilter/Makefile:16)
+- **7.2 Record:** The latest 20 non-merge commits under
+  `Documentation/netlink/specs` show active maintenance, including
+  conntrack filter and mask fixes. Blame shows that the three SCTP
+  labels survived those edits.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is DPLL users whose kernel
-  emits alignment pads and whose Python YNL client rejects unknown
-  attributes. Strict handling is the local default when an explicit
-  specification path is supplied.
-- **8.2 Record:** The trigger requires an applicable pin attribute and a
-  message layout that needs padding on a kernel built without
-  `CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS`. It is deterministic for that
-  layout. Direct pin gets and dumps require `CAP_NET_ADMIN`. An
-  unprivileged listener can receive an affected event through the DPLL
-  `monitor` group, which has no capability flag. [Operation and group
-  flags](/home/sasha/linux-cve/drivers/dpll/dpll_nl.c:135) · [Generic
-  Netlink permission check](/home/sasha/linux-
-  cve/net/netlink/genetlink.c:1182) · [Multicast
-  permissions](/home/sasha/linux-cve/net/netlink/genetlink.c:1844)
-- **8.3 Record:** **MEDIUM** severity. The client loses a valid reply or
-  notification during decoding. The demonstrated failure is a userspace
-  exception.
-- **8.4 Record:** The benefit is narrow but concrete, and regression
-  risk is very low. All three tested padded cases recovered their
-  expected values. All three unpadded controls also passed.
+- **8.1 Record:** The affected population is readers of the conntrack
+  specification and users of tools that consume it. Running the
+  checkout’s RST generator before and after produced exactly the three
+  documented label changes.
+- **8.2 Record:** The display error occurs every time a spec-based
+  decoder encounters 1, 6, or 8 in an SCTP state attribute. A live
+  conntrack dump requires `CAP_NET_ADMIN` in the relevant network
+  namespace. Reading the documentation or decoding saved attributes
+  needs no live dump. Field frequency is unverified. [Netfilter
+  permission check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:650)
+- **8.3 Record:** **LOW severity.** I compiled the enum and attribute
+  constants from local UAPI headers, constructed nested Netlink
+  attributes, and ran the checkout’s YNL decoder against identical bytes
+  before and after the patch. All nine supported values round-tripped
+  under both specifications. Only 1, 6, and 8 changed their displayed
+  names, and all nine patched names matched the UAPI. This was an
+  offline decoder test.
+- **8.4 Record:** **Modest benefit, low risk, favorable trade-off.** The
+  fix removes a demonstrably misleading diagnostic, particularly the
+  implication that a heartbeat signifies shutdown. The wire values and
+  kernel state machine are unaffected. Dependence on old output strings
+  is the specific compatibility concern. No deployed dependency on them
+  was verified.
 
 ### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting includes a demonstrated local
-failure, independent DPLL review, a clean standalone application, and
-unchanged generated kernel and UAPI files. The limiting factors are the
-alignment-dependent trigger and the limited user population. Live-
-hardware incidence and separate stable-list discussion remain
-unverified.
+- **9.1 Record:** In favor are the reproduced decoder error, incorrect
+  generated documentation, independent review, three-line scope, and
+  clean standalone application. Against are the low severity and the
+  change to three observable strings. The number of affected deployments
+  and any scripts relying on the old labels remain unverified.
+- **9.2 Record:** I checked the requested criteria against the patch,
+  the local tests, and the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8).
 
-**9.2 Record:**
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | All nine patched labels
+  matched the compiled UAPI constants in the decoder test. |
+  | Fixes a real user-visible bug | PASS | The local decoder and
+  generated documentation both produced the incorrect names. |
+  | Serious failure such as crash, corruption, or deadlock | FAIL | The
+  verified consequence is incorrect state reporting, rated LOW. |
+  | Small and contained | PASS | One YAML hunk, three lines replaced. |
+  | No new feature or API | PASS | The existing attribute, numeric
+  values, and supported state set are preserved. |
+  | Applies to this tree | PASS | Clean apply to v7.3.6 without
+  prerequisites or adjustments. |
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local before/after decoder test
-covered both subsets and unpadded controls. |
-| Fixes a real user-visible bug | PASS | A valid padded message caused
-the reported exception. |
-| Important issue | PASS | Affected clients lose an entire management
-reply or notification. |
-| Small and contained | PASS | Four additions in one specification file.
-|
-| No new feature or API | PASS | The kernel already emits attribute 4,
-and the regenerated UAPI header matched byte for byte. |
-| Applies to this tree | PASS | Index applicability check and standalone
-application both succeeded. |
-
-**9.3 Record:** This qualifies as a correction to a machine-readable
-interface specification. It also has a directly tested runtime benefit
-for its userspace consumer.
-
-**9.4 Record:** Backport the candidate by itself to the checked-out
-tree.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact commit with a path-limited subject search. Read
-its body and all trailers with `git show`. |
-| 2 | Inspected both diff hunks, the parent pin enum, subset
-construction, and decoder. Regenerated and compared the kernel, UAPI,
-and userspace C outputs. |
-| 3 | Blamed both YAML subsets and both kernel emission sites. Inspected
-the introducing commits, checked release and `HEAD` ancestry, and
-searched path-limited file and author history. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read the
-eight-message thread and searched by subject and exception. Direct web
-access failed, and stable-specific searches returned HTTP 403 or 404.
-The working cross-list search returned only the `netdev` thread. |
-| 5 | Semcode was unavailable. Traced the kernel callers, emitters,
-alignment helpers, notification path, and Python decoder in local
-source. Checked sibling nests and their field widths. |
-| 6 | Verified the tag, Makefile version, source, and index. Compared
-the candidate parent with local `HEAD`, ran the applicability check, and
-applied the exact diff only to a temporary copy. |
-| 7 | Checked DPLL, networking, and YNL ownership in `MAINTAINERS`, and
-read the last 20 DPLL subsystem commits. |
-| 8 | Checked configuration and permission gates. Validated both
-specifications against the local schema and ran 12 offline decode cases:
-three message shapes, padded and unpadded, before and after. Only the
-three original padded cases failed. Live hardware and field frequency
-were not tested. |
-| 9 | Read the checkout’s stable rules and confirmed the candidate is in
-mainline ancestry. The decision rests on the local decoder test, patch
-scope, and clean applicability. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
+- **9.3 Record:** The requested exception is a **documentation
+  correction**. The local stable rules exclude trivial spelling changes
+  *without user benefit*. The before-and-after decoder test establishes
+  that benefit here.
+- **9.4 Record:** Backport the candidate independently to v7.3.6. It
+  corrects what users see for existing kernel states with a tested,
+  narrowly scoped change.
 
 **YES**
 
- Documentation/netlink/specs/dpll.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+ Documentation/netlink/specs/conntrack.yaml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/netlink/specs/dpll.yaml b/Documentation/netlink/specs/dpll.yaml
-index 16cf8a7561cf7..7a8ae714c0448 100644
---- a/Documentation/netlink/specs/dpll.yaml
-+++ b/Documentation/netlink/specs/dpll.yaml
-@@ -549,6 +549,8 @@ attribute-sets:
-     attributes:
-       -
-         name: parent-id
-+      -
-+        name: pad
-       -
-         name: direction
-       -
-@@ -575,6 +577,8 @@ attribute-sets:
-     name: frequency-range
-     subset-of: pin
-     attributes:
-+      -
-+        name: pad
-       -
-         name: frequency-min
-       -
+diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
+index 1357a34b88831..81da2c02a43fb 100644
+--- a/Documentation/netlink/specs/conntrack.yaml
++++ b/Documentation/netlink/specs/conntrack.yaml
+@@ -72,14 +72,14 @@ definitions:
+     type: enum
+     entries:
+       - none
+-      - cloned
++      - closed
+       - cookie-wait
+       - cookie-echoed
+       - established
+       - shutdown-sent
+-      - shutdown-received
++      - shutdown-recd
+       - shutdown-ack-sent
+-      - shutdown-heartbeat-sent
++      - heartbeat-sent
+   -
+     name: nf-ct-status
+     type: flags
 -- 
 2.53.0
 
