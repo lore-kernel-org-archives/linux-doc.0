@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818395;
-	b=bDdFfb/851UDUH1Uj50pSZZIS7/HfRb00n2d+5Ibe1ZwKItnrFR/cQwrpnn7jzWTd3oC
-	 WRElcg2kByCxB5TbCopvTnVfFASkmmDEgesqLMdAlja4u6hbk6JV7JXkNKwK/TBRLBMaR
-	 RO8NfTC/6jWuYNSvRExJMWDg8vz9M3u9wLLPb8upc9L9eIztYb3aFKobkyTezFls4JmuX
-	 3QLlNbPEjKH6Lt18NgVZUTEGBm1KnLj8xXw64CmU2OpVHMrj5DoZuREtGuNGP1F7nJs7f
-	 bjLYpw/dTgbGFQv+Lrn8brl/7bZ1jjtTlN7LX7eeSpszGP8+slGBLslmxzm3VbR44wA==
+	t=1797818851;
+	b=0YGUXCI1SPW6Lygo0T/LInByVwM6aZSa/LofSutnP3pz68WNfFic7Rz09h1weLcbNjqg
+	 BQYm6ZsEgKDzivo70MUc43bNLLuuabp4GF5+m0Ha+GcnDYnuNRpt+h9ZA4vRb1DaGHhCH
+	 xeLp+qmCv6XoqObSxN4hAaS/PmqqTRwrhflYrh8OXEKlTz0D1Ql9I0UZTRlOW2SpvcUD7
+	 qQG0h8v2/w+AXOw+/b1jbXcFCaZzz09yaRkVT0jC/ldBzkOUEY1d95RbFbh+8vxmLMj9t
+	 Gj2F1n1XKqcW3YfqVoxYD+eL+RY/t1eEWK9WnC0v37UaAGS+slD0n4CVZFm9zhjaBUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818395;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nbi1FpPE/ybUgdE6eDPb2tRuHyCch+XZQV4e8164dCM=;
-	b=DOdGLCA951/zEEsCOCuR9LJ4V6lxiT/puCMqZO5MTFPiAm3EMWFm7Fcr/14yOhtlqgwI
-	 6Zf3GD9+RzAkBtnO8av8IpU3qI5RUWgF7MKByxPYGuylRzcTlukB2g429Qk4bipEG1r7H
-	 AjJ51VA/jZOkHj9E2e7UUekAxG5DDdky4y5qQvcl/tyD8tmZ3r+6EDKCGRHEU5c8nlo+5
-	 kpqqVebr3jUUde8S0C2t7LNYYENncVzbLNX63VnFRtN09iQi7jXYPAfJRAPdN0LlnQb36
-	 gasqTlR/Oth2qjxmY3G3+rSFL5kz6AWdIFDbdmo5s2RrH5zfaL8SY2J1udtHuXHC+SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797818851;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qwjrbffKkj2qyqJTArIJ7K9DOELRc417PS7U2P7a+qM=;
+	b=wPiHGQg7gxPXx/S+iI41nGaWWlOgHjh5MDOou4Mg3wGM49anCujdLqR9G4OYPQVI0gEh
+	 +8jyj7/cvVeiAonpj3N8LJksm6y5aSWAOCs/X8rGaBygY3K/p5MsEhjI2OqZcLawvlZVU
+	 YaDXJ1n1200MlvAiXQ548Ve7z9OyV5sLtFw/cf7t5hCor+kt8PEN79ucHc2PMwiDnVCzn
+	 PZczCGpmJvtFuMx+z8gEFmZx0D/ZTgmJzDeKJGJq8a+ZF244XpqkI1f8tTzPyuf2VI0z2
+	 zMA2CfbtzZoLx8gSnLEfi+xXHKTZr7cwQ39F/V/rua40N4mYTtYJ+dZxS2SSqnCjlrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIe4zOJz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hallyn.com;
+	spf=pass smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D460606A335
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 01:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26188606A31A;
+	Mon, 21 Dec 2026 02:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26188606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIe4zOJz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11C571F008B5
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 01:59:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797818395;
-	bh=Nbi1FpPE/ybUgdE6eDPb2tRuHyCch+XZQV4e8164dCM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=cIe4zOJzmugzLza08sBpz6Qv85ejWPKHnV974KQOq7AWNSRdPcGpqRo7iCDLhEtWF
-	 Ie5JVbZ2k+7MaqJ2ZKlzH+i4vbj7cvd/pENcuB3RRoNbeytREANCMqK3huAXvIKQpB
-	 mBfyIrXL7ubZMMYcFo/lArXSrKdA2C1uI7ZdiJay6kEm0GenxhF/f+75+/f8dmKYeD
-	 i5TMf+/gy6f9CWxA16ZsWq4oiJ4ugQpvdCrusUcWb6T+WrTvCT8bUKEqqU+i9/1LV8
-	 /Uc4CjcSk6ZkvyQQyuOzHz1leYLb2z7515U3lwWj83lFH3Kp8I728c1sR1F9wcNbbR
-	 LSkEkr9/EM1Uw==
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-95275a6db79so135436185a.0
-        for <linux-doc@vger.kernel.org>; Sun, 20 Dec 2026 17:59:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGRycbbYz1CCzmQJlQS8LnvLiXLRuu7VWEdS2icd0CXOhCJ6tXm+J8q9rOQYE6cx3uCwOGByH7VMCE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcLS8Hocofgr0jM0ZaCGjKeCv4UYXyjPEOTNmCbZ+MIZv3dyF7
-	aakuln+OOmSLiOAKNGc4ZIoz1mAK10u3mfc6X1gBlRDGmKSzPVXrca7+zK0VPbH7SwY+2S7RE4i
-	D9wvcBbLmKgUHqNdWpeQY4jsZtOzUz5U=
-X-Received: by 2002:a05:620a:a408:10b0:949:7b15:95c9 with SMTP id
- af79cd13be357-951dd1d6861mr721685085a.39.1797818394419; Sun, 20 Dec 2026
- 17:59:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1797818841; bh=gJaSLBTNGDp4xps86Lc4jni7TeAWXlujMDunZAu8Np8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=TQOq8wSmUTBIuStygr6PDCMkah7vKgfZ2C0AGVCkFJGPj38be3gcgT1QN+LYdrtSV
+	 aTqtkwhN8iPH7ZqK21QMIT306p2VBsIE+PDWzbOPvB4qXnAfEhEEyJmHPpGf+dyGS6
+	 IhJKDRWietGIopV4Npfw6O4OSrAxHP4jt1nnXwDul2o+xVMhsdy592WBWEfwMpUgl/
+	 6lJDmlL7oAW66whOVh0BNuhPJ6xVU45sO243tZI/n16DZJLHAY4oBZXIXjws0gQjmk
+	 dPSYJzvQgokcmToxbgw+UzAppFBEVUnS1nUvhRsHxgjIBkQ2ka1fTUM+bhgy4ZjC0T
+	 fhRIsM188QZyQ==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id E8C489C4; Sun, 20 Dec 2026 20:07:21 -0600 (CST)
+Date: Sun, 20 Dec 2026 20:07:21 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <ayiJ2TSMqSwcV6EK@hallyn.com>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+ <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
+ <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org>
+ <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+ <1797617882.e1a12170592c97ac@kernel.org>
+ <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,50 +91,56 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220231616.2142382-1-dakr@kernel.org> <20261220231616.2142382-9-dakr@kernel.org>
-In-Reply-To: <20261220231616.2142382-9-dakr@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Mon, 21 Dec 2026 09:59:42 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4zByD5ETZU1efHUcMkQqBmRa27_CQPunRjuk6dDrgp_ig@mail.gmail.com>
-X-Gm-Features: Aa3M54qXDeb29lX1EWWgeJOUVfQ4uqJ9KT5dmbMaUKfDngqo7l8rSDizDne4rec
-Message-ID: <CAGsJ_4zByD5ETZU1efHUcMkQqBmRa27_CQPunRjuk6dDrgp_ig@mail.gmail.com>
-Subject: Re: [PATCH 08/10] dma-mapping: benchmark: Allow untainted use of driver_override
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org, 
-	brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, iweiny@kernel.org, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com, 
-	jgross@suse.com, sstabellini@kernel.org, oleksandr_tyshchenko@epam.com, 
-	xiaqinxin@huawei.com, m.szyprowski@samsung.com, robin.murphy@arm.com, 
-	u.kleine-koenig@baylibre.com, driver-core@lists.linux.dev, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-spi@vger.kernel.org, linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, 
-	kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	xen-devel@lists.xenproject.org, iommu@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
 
-On Mon, Dec 21, 2026 at 7:17=E2=80=AFAM Danilo Krummrich <dakr@kernel.org> =
-wrote:
->
-> Commit 65789daa8087 ("dma-mapping: add benchmark support for streaming
-> DMA APIs") documents how to use driver_override to bind
-> dma_map_benchmark to a specific platform or PCI device. This lets
-> userspace benchmark the DMA mapping implementation used by that device.
->
-> Neither benchmark driver opted in, so the driver core now rejects
-> matches via driver_override for both drivers by default.
->
-> Set .support_driver_override for both drivers to restore this binding
-> path.
->
-> Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
-> ---
+On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+> On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
+> >
+> > I think you're right about the hooks. NNP needs them because an LSM policy
+> > may rely on it, but nobody can rely on a new flag that's documented to
+> > go away with the next user namespace.
+> >
+> > I'd want two things from it:
+> >
+> > - A name and a prctl() of its own, so that nobody takes it for NNP by
+> >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+> >   would keep reporting only NNP.
+> > - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
+> >   and io_uring.
+> 
+> I think this latter one may almost completely defeat the purpose.
+> 
+> I thought about all this yesterday and overnight, and here's a sort of
+> philosophical answer in the form of a counterfactual scenario:
+> 
+> Suppose we we back in time (or had enormous staffing or, um, enormous
+> LLM resources) and we designed a spiritually Linux-like system from
+> scratch.  And we wanted to get the security model right, remembering
+> all the lessons from the last few decades.  I bet we would settle on
+> something where exec (or spawn) just starts a process and does nothing
+> that that a process couldn't do itself.  The evolution of a task's
 
-We rely on driver_override, as this is how the DMA benchmark is
-designed to work.
+I haven't read this thread in enough detail, but felt I should point out
+that this idea flies in the face of "type enforcement" in systems like
+selinux, a well thought out and studied system where the new execution
+domain very much is dependant on what is being executed.  Exec is in
+fact the main place where auto transitions happen.
 
-Acked-by: Barry Song <baohua@kernel.org>
+Can you be a bit more precise about what you do propose as the
+credential or privilege switching mechanism?  It sounds like you are
+suggesting that new privilege only comes in a VM or a container?  So
+once init launches something, it can never change privilege again?
+
+There's a strong push right now to use large centralized network
+services to hand out credentials and resources (like user namespace
+ranges) and ban setuid (or filecap) executables entirely.  I've also
+previously submitted p9auth patches, but centralized services have
+their downsides (for instance challenge in providing separation that
+TE provides) and completely lose their advantage when they become
+large, complicated, consolidated, and frequently updated.  So I'm
+curious what you're envisioning.
+
+-serge
