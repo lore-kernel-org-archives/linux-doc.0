@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863608;
-	b=492yN2xdGa+ooWwplX7GesGyEo2XOfAWGRe+UmDgRiJYzn+MU1qcZwnE4gewMpJoGJAZ
-	 3GM7PNPxA+154WH0xcpd6rFEEKtyDxkXk9XIVaEETSnKX00Llp24rYZ3vUD+PcZfG+Sv0
-	 TtPuHo86eSM6az42Y8JLVryGFiLORq04WiBhRnkBMToQ8BF+D7YfPeBqE04U+8WeRDjgM
-	 +am2l5bVGSgY/TE9qYWhTNfjB3peXELwquCGBPtCl9V8fxDx8rMasZ1qi/VYb1dC1x+wy
-	 7DFW94Oxmaq/1XPda9GaYsh9V7G9UssAwo9zjKT5S9P8E6SC8hrSeILV7cgjZiRuRVw==
+	t=1797863627;
+	b=4DJKEptVlDB4jKN5XVbavLt7+Yl44j/oodm7fzfjKk90UMIYLN2ce6pFYOeODZ/Sw2ci
+	 jya9+RzzZbqJhYeZnUwLlwX1JfGviRJ+35zh2A2i58emb2cJ9fV1/098umIa5L8nZsqhe
+	 GSzPeU2FQkUxqsMfEsexmPJC7/co0TktME5HQZqv4kPbKBNqYDHcfHO3jD2nnZVUvaaTx
+	 qG1XAhbLZ7+PiVblrwN71GL+gErfJ6QJb4GzEOb6DOvMaA/CSANBYOvtmxOonxrZu+NL+
+	 zFBoTLzN2sFSFnFll3LgUact/hsboNcjRAZTkQP69fVfWLMLxsie58vg6tkrt2knm9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863627;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=mxZvt1l5yM031ewjoFEM0eI1fbniYtPN6gjfgsxkiJg=;
-	b=2+ErLo9xboDMiqAEs6tLSDE6eM+vnomdBJouW8aXRc/sQa+nKB2Z45mjP93k7hN1/xRH
-	 81JquUUBlUUaUYtava3m8rdsIBkSlI/87s8XKp67t2a4HHlZlPxMyIXkiYtWA6d5YpA9S
-	 4Uyy8TrV4G5s/KUVGVe+vUajDw3P8ZcQGJyZaUab4yKM224oLEX947acGZR4H98cY9e1U
-	 GL/IGP/OWfufn8Y1AyLwlFAI3sm6cYqo0mqMREGKQeOuSxyQwyxZzW9JtCtlLscvqDD1W
-	 1bBwdOlDfC5qq3sJmuHYetr3yYe7uvfKqNeHAUOrY35pFJ80C9s7my1igcXfga8rV4w==
+	bh=B7IwOu+oy+qO7LQIuWiv7NP4+c1WlBgZ/8XDpCT4ENM=;
+	b=L8/f+r9uNAk1AEE9sZroomSxmLzJ6lvjEyQugvBMpWJcYio+U9PwDaoTfqt7aX0d4wjc
+	 4V4jicnp6Foc5gOsmpvTKGIJmfFXXIe8eRrhFM3QTY7EDghJQn1AqNGQX94/9Keo5JOTs
+	 q/rZ9VuVDDMJ20MTzDwFNvb5qc5rkCHkUItMPMvKbY47wUzAWqZY4Z+VpXabF5LS+dWDz
+	 YQ1n4xOeWOOydFzd+EEcyBE47MQ4ZFcP7MCSDvct4fS04qiwTvovhGsVvTcKqGzCzjHwo
+	 SLJIwf1IY73tt8cBC6DW1qhHMp/zsnF9IK6jxf79CXnJp30ByIvcxtbLUkr/8f6AYNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LKf38AMP;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UJpm6D8A;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5245606A334;
-	Mon, 21 Dec 2026 14:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5245606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AADA606A333;
+	Mon, 21 Dec 2026 14:33:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AADA606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LKf38AMP
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUJ2O1488861;
-	Mon, 21 Dec 2026 14:33:13 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UJpm6D8A
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUKTZ1561457;
+	Mon, 21 Dec 2026 14:33:32 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=mxZvt1l5yM031ewjo
-	FEM0eI1fbniYtPN6gjfgsxkiJg=; b=LKf38AMPDVbqLvymdNJwRQerhDLQuNBDc
-	+qDKRTuh6i1lG3qCiVn7rss0fAc1eWKGbkRRUXzH+MkrHtZN/JEaFTfFxLeczDwv
-	uprf/yjW9lIBorGwJfwfx5xcBOdsGzQP0eIfdtsPIiWhsTxl5Vl8/pay3xHp04nI
-	iFrQ8ujdv1LyAGiJN9Bsh+8xbcIU+mvYFB1hB1/0CYJGd+WdVbB/gfO6/tHwtjrz
-	83XNcnlYBoB8gMm3hREdT/WUHN+bPLbgkBwEu+xHXz2ia/aBzBxQ2kcfgUzS1JZp
-	ct/dEBbsZMVyp9ifnlTvFNpihlKHDQhZsusHkd4uJlUPvd5ocPViQ==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uepaks-1
+	:mime-version:references:subject:to; s=pp1; bh=B7IwOu+oy+qO7LQIu
+	Wiv7NP4+c1WlBgZ/8XDpCT4ENM=; b=UJpm6D8Ax61EeXNp+si+ALgMXHTTSE3xQ
+	R3NbIQVIbhQLLlmCKryc42vc/KG41V3kBQcTsLsmJO3sWAsCKNINYAo1+vuh96VG
+	+hFOIf/G3TayUWsfQz0JjMWdAXFxXWq9TpSm5p/OFXL4HeWMAEM62Uww1tGvA1Av
+	CnMz7HSC4Tkl0xT3ByH7i82KtFdRZcH1Igq0F9wP+tzoChCNVHUnHQDxkraiR/us
+	/J6FoV6Un8jcFHF1u7nMixBn3AQgon6sRlYzsk0mHuNYv+pAUTUJ3gT5xchSF3XX
+	Omp/7Cwt8GnDAuAm4Du4fA0gXf3wTswL5jpZAhHY709KbQU1oGuPg==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp51581-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:33:12 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYGSn639046;
-	Mon, 21 Dec 2026 14:33:11 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jw6b1-1
+	Mon, 21 Dec 2026 14:33:31 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYDxD3214306;
+	Mon, 21 Dec 2026 14:33:30 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pwa19-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 14:33:11 +0000 (GMT)
+	Mon, 21 Dec 2026 14:33:30 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEXAGL3605090
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLEWXUq20120240
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 14:33:10 GMT
+	Mon, 21 Dec 2026 14:32:34 GMT
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0B59058052;
-	Mon, 21 Dec 2026 14:33:10 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 5184E58052;
+	Mon, 21 Dec 2026 14:33:28 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8A72A5805A;
-	Mon, 21 Dec 2026 14:33:01 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id D00335805E;
+	Mon, 21 Dec 2026 14:33:19 +0000 (GMT)
 Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.39.20.4])
 	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 14:33:01 +0000 (GMT)
+	Mon, 21 Dec 2026 14:33:19 +0000 (GMT)
 From: Narayana Murty N <nnmlinux@linux.ibm.com>
 To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
 Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
@@ -91,9 +91,9 @@ Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
         linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-kselftest@vger.kernel.org, llvm@lists.linux.dev,
         linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH 09/15] vfio: selftests: Test DMA mappings in sPAPR windows
-Date: Mon, 21 Dec 2026 20:01:03 +0530
-Message-ID: <20261221143109.90438-10-nnmlinux@linux.ibm.com>
+Subject: [PATCH 11/15] vfio: selftests: Validate sPAPR DMA mapping ranges
+Date: Mon, 21 Dec 2026 20:01:05 +0530
+Message-ID: <20261221143109.90438-12-nnmlinux@linux.ibm.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
 References: <20261221143109.90438-1-nnmlinux@linux.ibm.com>
@@ -109,302 +109,119 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX/UY/3fI6nvxb
- WN3muZ7sNJUMlRha4Jh/fQRnLXJfv8moh8a1bJ3RAnzLB3ea4NvFlkOoWHu9kL1jm+YbH9NrTDi
- 5RCrur7dDZ/+x5dKaOxjFoqGGS8C5hUi+q1sPZxrvu+uKKt6F+VuQM0dLaJnIEbnC1D+h1rvS0I
- P/FChtTUWE8AzAkjX+RAPzKbS+/SrFDIYR6/K8MDF3twSaLC04EemVQTPWIsyO91iRtmCXvRiNU
- EmF4H5e1oGqwxKZgWDi3Wjdk6p1y/J0SrlrP27rDYeAeDNNbfXo0mfadS7hXjG1ZzBGHcF88kFO
- mashGFM3ZUwV6tjjDBr5w6CCbXOSDX0rkvqGf6pWWQEqchJthThF3npu05cRnDjgT23mav/kbsO
- u8GHq530tA4ETqozzE2r0Uxr0yK/CzxXZ0y95I2InatEbboNUpFT0fyHAXzBpm/i5pxHxEeBR2o
- B+Ybgi0zyKdjDpfrMrA==
-X-Proofpoint-ORIG-GUID: LGx5OdPXVG-szk6Hhd1AxKTZLrmoFLBP
-X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2938a8 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX/WxKK3w2/T5S
+ 2sF8BtgvMmJFC2bBUTMbprrGbDAXi/zzEnyP5tYoKs4+2gmY03MUfcS72Uuv8ajiB0FS5M7ZLCa
+ dDTb0g6YYNo7lkiuPoqWgEzmGuf2C74=
+X-Proofpoint-GUID: L6nZK10LoR2RJejFPPIh3SUrt5CNvQH_
+X-Proofpoint-ORIG-GUID: pT3hJeDRe8frRTKSYtegLEpkR3yCvSa1
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2938bb cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=8zEYbpxYt_pGhCyutqoA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX2RnBTGwqMDKr
- BS2Vi1FCnLU2ebEYUroFmwUmQKhnPlUQ9isaBTfG29CtdEcdzPo6Oggb1HnZxyLESZHko/gHjkR
- Ve8El9SqPelrazaGgVVzcpx4uuyRC4E=
-X-Proofpoint-GUID: D092Qv5cMHugHzgDeHnBpuKScjkZvW2T
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=DJ_IEryd1dyMAdeESsYA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX/NfbPLdYHQl1
+ RhSPy0ZfNTla6uGrLXpTJQn7riLRD+EOhFiVtz5DX/16LOxZ0MhHZ/VOWGO8WAg5AsGN7Jp+mVi
+ W4YiXwKK84xWND9lNII0YidhgtW5KzaqapeV6DMZZpDlEC2vIR22EyuCKWIS2hRVcJ93eJHXtFD
+ hhf3ksY3qGGl01GIQo2ra7eK6EBh2I56ZD1ZzbO+xAK5ejk1cec6s7EqmbBSq/t6WQvXng8g0/5
+ 1d691b/IIIzZZmBAIYYKMlWBZ6KHb7S+4DRJgeF5cxPpW/PNJyyyryH0ZhY1/iarNwWvWbJazsH
+ IVD7a4ZHX0qXQL28XC07ejruO8sgDMn8pwC6CZ5gpKBPxM8GJehsF98JU9fSn87dmDLeeXO0Ela
+ WsPLQ/9cBMIfSb/oLtoWorr/G/Fv3X/4rdds5nha3ZxeeK5w+LvARtVKWYix11pch74RNJbUW+1
+ f4nmA06NVdkC7XZOZEg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
- suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210035
 
-Exercise dynamic window mappings using raw VFIO ioctls, independently
-of the library mapping helpers.
+Validate DMA ranges against the active sPAPR window before registering
+memory.
 
-Test IOVA boundaries, memory registration requirements and mapping
-cleanup when a window is removed.
+Reject empty ranges with -EINVAL, wrapping ranges with -EOVERFLOW
+and out-of-window ranges with -ENXIO.
 
-Skip anonymous mappings when the window requires a TCE page size
-larger than the host base page size.
+This preserves the generic overflow test expectation without
+architecture-specific error handling.
 
 Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
 ---
- .../selftests/vfio/vfio_spapr_ddw_test.c      | 210 +++++++++++++++++-
- 1 file changed, 207 insertions(+), 3 deletions(-)
+ .../vfio/lib/include/libvfio/iommu_spapr.h    |  6 +++--
+ .../testing/selftests/vfio/lib/iommu_spapr.c  | 23 +++++++++++++++++++
+ .../selftests/vfio/vfio_dma_mapping_test.c    |  5 ++++
+ 3 files changed, 32 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-index ac0a3927be22..d8c4c4f81a34 100644
---- a/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-+++ b/tools/testing/selftests/vfio/vfio_spapr_ddw_test.c
-@@ -1,9 +1,10 @@
- // SPDX-License-Identifier: GPL-2.0-only
+diff --git a/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h b/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
+index 5866c211d079..3170c392cdc8 100644
+--- a/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
++++ b/tools/testing/selftests/vfio/lib/include/libvfio/iommu_spapr.h
+@@ -149,8 +149,10 @@ struct iommu_iova_range *iommu_spapr_iova_ranges(struct iommu *iommu,
  /*
-  * Tests for the dynamic DMA window (DDW) interface of the sPAPR TCE v2 IOMMU:
-- * window discovery, creation and removal. The tests do not depend on each
-- * other: every test that needs a dynamic window creates one and removes it
-- * again before returning. The platform's default window is never removed.
-+ * window discovery, creation and removal, and mapping into the windows with raw
-+ * ioctls. The tests do not depend on each other: every test that needs a
-+ * dynamic window creates one and removes it again before returning. The
-+ * platform's default window is never removed.
-  *
-  * The tests need a PCI device in an IOMMU group of a PowerPC host that
-  * provides the sPAPR TCE v2 IOMMU. They are skipped everywhere else, and the
-@@ -12,6 +13,15 @@
+  * Map @region into the active window. The memory of @region is registered
+  * first, as required by the sPAPR TCE v2 IOMMU, and left unregistered again
+- * if mapping fails. Returns 0 or -errno; the errno of the failing step is
+- * returned.
++ * if mapping fails. A region that does not lie inside the active window is
++ * rejected before anything is registered: -EOVERFLOW if the range wraps around
++ * the address space, -ENXIO if it is outside the window and -EINVAL if it is
++ * empty. Returns 0 or -errno; the errno of the failing step is returned.
   */
- #include <errno.h>
- #include <string.h>
-+#include <unistd.h>
-+
-+#include <sys/ioctl.h>
-+#include <sys/mman.h>
-+
-+#include <linux/mman.h>
-+#include <linux/overflow.h>
-+#include <linux/sizes.h>
-+#include <linux/vfio.h>
+ int iommu_spapr_map(struct iommu *iommu, struct dma_region *region);
  
- #include <libvfio.h>
- 
-@@ -86,6 +96,48 @@ static const char *ddw_unavailable(const struct iommu_spapr *spapr)
- 			SKIP(return, "%s\n", _why);			\
- 	} while (0)
- 
-+/*
-+ * Map and unmap with the raw VFIO ioctls. These tests are about the kernel's
-+ * window handling, so they use the ioctls instead of the library's mapping
-+ * helpers.
-+ *
-+ * The sPAPR TCE driver returns the result of its parameter checks as is, which
-+ * can be 1 for a rejected IOVA or vaddr, with errno left alone.
-+ */
-+static int raw_ioctl(struct iommu *iommu, unsigned long cmd, void *args)
-+{
-+	int ret = ioctl(iommu->container_fd, cmd, args);
-+
-+	if (ret < 0)
-+		return -errno;
-+
-+	return ret ? -EINVAL : 0;
-+}
-+
-+static int raw_map(struct iommu *iommu, void *vaddr, u64 iova, u64 size)
-+{
-+	struct vfio_iommu_type1_dma_map args = {
-+		.argsz = sizeof(args),
-+		.flags = VFIO_DMA_MAP_FLAG_READ | VFIO_DMA_MAP_FLAG_WRITE,
-+		.vaddr = (u64)vaddr,
-+		.iova = iova,
-+		.size = size,
-+	};
-+
-+	return raw_ioctl(iommu, VFIO_IOMMU_MAP_DMA, &args);
-+}
-+
-+static int raw_unmap(struct iommu *iommu, u64 iova, u64 size)
-+{
-+	struct vfio_iommu_type1_dma_unmap args = {
-+		.argsz = sizeof(args),
-+		.iova = iova,
-+		.size = size,
-+	};
-+
-+	return raw_ioctl(iommu, VFIO_IOMMU_UNMAP_DMA, &args);
-+}
-+
- /* Pick a page shift for a new window, preferring the smallest supported. */
- static u32 ddw_page_shift(const struct iommu_spapr *spapr)
- {
-@@ -104,6 +156,22 @@ static u64 ddw_size(u32 page_shift)
- 	return 1ULL << min_t(u32, max_t(u32, page_shift + 8, 28), 62);
+diff --git a/tools/testing/selftests/vfio/lib/iommu_spapr.c b/tools/testing/selftests/vfio/lib/iommu_spapr.c
+index ea89bbcf3ada..668ba2ca6f71 100644
+--- a/tools/testing/selftests/vfio/lib/iommu_spapr.c
++++ b/tools/testing/selftests/vfio/lib/iommu_spapr.c
+@@ -289,10 +289,33 @@ static bool spapr_range_overlaps_mapping(const struct iommu *iommu, u64 iova,
+ 	return false;
  }
  
-+/*
-+ * The kernel only maps memory that is backed by pages at least as large as the
-+ * TCE page size. Anonymous memory is backed by base pages, so it can only be
-+ * mapped into windows with a TCE page size up to the base page size.
-+ */
-+static bool ddw_anon_mappable(u32 page_shift)
++/* Check @region against the active window, see iommu_spapr_map(). */
++static int spapr_region_check(const struct iommu *iommu,
++			      const struct dma_region *region)
 +{
-+	return (1UL << page_shift) <= (unsigned long)getpagesize();
++	u64 last;
++
++	if (!region->size)
++		return -EINVAL;
++
++	if (check_add_overflow(region->iova, region->size - 1, &last))
++		return -EOVERFLOW;
++
++	if (!iommu_spapr_iova_inside_window(iommu->spapr.active, region->iova,
++					    region->size))
++		return -ENXIO;
++
++	return 0;
 +}
 +
-+/* The mapping size: aligned to the TCE and the base page size. */
-+static u64 ddw_map_size(u32 page_shift)
-+{
-+	return max_t(u64, max_t(u64, SZ_64K, getpagesize()), 1ULL << page_shift);
-+}
-+
- TEST_F(vfio_spapr_ddw_test, default_window)
+ int iommu_spapr_map(struct iommu *iommu, struct dma_region *region)
  {
- 	struct iommu_spapr_window window;
-@@ -377,6 +445,61 @@ TEST(iova_bounds)
- 	ASSERT_FALSE(iommu_spapr_iova_inside_window(&window, 0x110000, 0x10000));
- }
+ 	int ret;
  
-+TEST_F(vfio_spapr_ddw_test, iova_bounds_ioctl)
-+{
-+	struct iommu_spapr *spapr = self->spapr;
-+	u32 page_shift;
-+	u64 size, map_size, iova;
-+	void *vaddr;
++	ret = spapr_region_check(iommu, region);
++	if (ret)
++		return ret;
 +
-+	SKIP_IF_NO_DDW(self);
-+
-+	page_shift = ddw_page_shift(spapr);
-+	if (!ddw_anon_mappable(page_shift))
-+		SKIP(return, "No base pages for TCE page size 2^%u\n", page_shift);
-+	size = ddw_size(page_shift);
-+	map_size = ddw_map_size(page_shift);
-+
-+	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift, size,
-+					    spapr->levels ?: 1));
-+
-+	vaddr = mmap(NULL, map_size, PROT_READ | PROT_WRITE,
-+		     MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
-+	ASSERT_NE(MAP_FAILED, vaddr);
-+	ASSERT_EQ(0, vfio_iommu_spapr_register_memory(self->iommu, vaddr, map_size));
-+
-+	/*
-+	 * Outside of the new window. The container picks the window from the
-+	 * start IOVA of a request, so such a request is only refused if its
-+	 * start is not inside the default window either. Leave out an address
-+	 * that the platform put there, and one whose calculation would wrap
-+	 * around.
-+	 */
-+	if (spapr->ddw.start >= map_size) {
-+		iova = spapr->ddw.start - map_size;
-+		if (!iommu_spapr_iova_inside_window(&spapr->default_window,
-+						    iova, 1))
-+			ASSERT_EQ(-ENXIO, raw_map(self->iommu, vaddr, iova, map_size));
-+	}
-+
-+	if (!check_add_overflow(spapr->ddw.start, size, &iova) &&
-+	    !iommu_spapr_iova_inside_window(&spapr->default_window, iova, 1))
-+		ASSERT_EQ(-ENXIO, raw_map(self->iommu, vaddr, iova, map_size));
-+
-+	/* At the window start and ending at its last valid address. */
-+	iova = spapr->ddw.start;
-+	ASSERT_EQ(0, raw_map(self->iommu, vaddr, iova, map_size));
-+	ASSERT_EQ(0, raw_unmap(self->iommu, iova, map_size));
-+
-+	iova = spapr->ddw.start + size - map_size;
-+	ASSERT_EQ(0, raw_map(self->iommu, vaddr, iova, map_size));
-+	ASSERT_EQ(0, raw_unmap(self->iommu, iova, map_size));
-+
-+	ASSERT_EQ(0, vfio_iommu_spapr_unregister_memory(self->iommu, vaddr, map_size));
-+	ASSERT_EQ(0, munmap(vaddr, map_size));
-+	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
-+}
-+
- TEST_F(vfio_spapr_ddw_test, repeated_create_remove)
- {
- 	struct iommu_spapr *spapr = self->spapr;
-@@ -401,6 +524,87 @@ TEST_F(vfio_spapr_ddw_test, repeated_create_remove)
- 	}
- }
+ 	/* __iommu_map() has rejected a tracked region, so this one is new. */
+ 	INIT_LIST_HEAD(&region->link);
+ 	region->mapped = false;
+diff --git a/tools/testing/selftests/vfio/vfio_dma_mapping_test.c b/tools/testing/selftests/vfio/vfio_dma_mapping_test.c
+index 7d0de8c79de1..23887123bf6c 100644
+--- a/tools/testing/selftests/vfio/vfio_dma_mapping_test.c
++++ b/tools/testing/selftests/vfio/vfio_dma_mapping_test.c
+@@ -290,6 +290,11 @@ TEST_F(vfio_dma_map_limit_test, overflow)
+ 	struct dma_region *region = &self->region;
+ 	int rc;
  
-+TEST_F(vfio_spapr_ddw_test, map_in_window)
-+{
-+	struct iommu_spapr *spapr = self->spapr;
-+	u32 page_shift;
-+	u64 size, map_size, iova;
-+	void *vaddr;
-+
-+	SKIP_IF_NO_DDW(self);
-+
-+	page_shift = ddw_page_shift(spapr);
-+	if (!ddw_anon_mappable(page_shift))
-+		SKIP(return, "No base pages for TCE page size 2^%u\n", page_shift);
-+	size = ddw_size(page_shift);
-+	map_size = ddw_map_size(page_shift);
-+
-+	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift, size,
-+					    spapr->levels ?: 1));
-+
-+	vaddr = mmap(NULL, map_size, PROT_READ | PROT_WRITE,
-+		     MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
-+	ASSERT_NE(MAP_FAILED, vaddr);
-+
-+	iova = spapr->ddw.start;
-+
 +	/*
-+	 * Memory must be registered before it can be mapped. A v2 container is
-+	 * only enabled by the first memory registration, so with nothing
-+	 * registered yet the kernel refuses MAP_DMA with -EPERM. Once other
-+	 * memory is registered, it is -EINVAL for memory that is not.
++	 * A range that wraps around the IOVA space is rejected with -EOVERFLOW
++	 * by every IOMMU mode. The sPAPR TCE v2 kernel driver cannot tell it
++	 * apart from an unmapped range, so the library validates it first.
 +	 */
-+	ASSERT_EQ(-EPERM, raw_map(self->iommu, vaddr, iova, map_size));
-+
-+	ASSERT_EQ(0, vfio_iommu_spapr_register_memory(self->iommu, vaddr, map_size));
-+	ASSERT_EQ(0, raw_map(self->iommu, vaddr, iova, map_size));
-+	ASSERT_EQ(0, raw_unmap(self->iommu, iova, map_size));
-+
-+	ASSERT_EQ(0, vfio_iommu_spapr_unregister_memory(self->iommu, vaddr, map_size));
-+	ASSERT_EQ(0, munmap(vaddr, map_size));
-+
-+	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
-+	ASSERT_EQ(spapr->active, &spapr->default_window);
-+}
-+
-+TEST_F(vfio_spapr_ddw_test, cleanup_order)
-+{
-+	struct iommu_spapr *spapr = self->spapr;
-+	u32 page_shift;
-+	u64 size, map_size;
-+	void *vaddr;
-+
-+	SKIP_IF_NO_DDW(self);
-+
-+	page_shift = ddw_page_shift(spapr);
-+	if (!ddw_anon_mappable(page_shift))
-+		SKIP(return, "No base pages for TCE page size 2^%u\n", page_shift);
-+	size = ddw_size(page_shift);
-+	map_size = ddw_map_size(page_shift);
-+
-+	ASSERT_EQ(0, iommu_spapr_ddw_create(self->iommu, page_shift, size,
-+					    spapr->levels ?: 1));
-+
-+	vaddr = mmap(NULL, map_size, PROT_READ | PROT_WRITE,
-+		     MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
-+	ASSERT_NE(MAP_FAILED, vaddr);
-+	ASSERT_EQ(0, vfio_iommu_spapr_register_memory(self->iommu, vaddr, map_size));
-+	ASSERT_EQ(0, raw_map(self->iommu, vaddr, spapr->ddw.start, map_size));
-+
-+	/*
-+	 * Removing the window clears the mappings in it, so the memory can be
-+	 * unregistered afterwards. Unregistering it while it is still mapped is
-+	 * not tested: tce_iommu_unregister_pages() ignores the -EBUSY of its
-+	 * second mm_iommu_put() and the ioctl succeeds.
-+	 */
-+	ASSERT_EQ(0, iommu_spapr_ddw_remove(self->iommu));
-+	ASSERT_FALSE(spapr->ddw.valid);
-+	ASSERT_EQ(spapr->active, &spapr->default_window);
-+
-+	ASSERT_EQ(0, vfio_iommu_spapr_unregister_memory(self->iommu, vaddr, map_size));
-+	ASSERT_EQ(0, munmap(vaddr, map_size));
-+}
-+
- static bool is_bdf_str(const char *str)
- {
- 	unsigned int s, b, d, f;
+ 	region->iova = ~(iova_t)0 & ~(region->size - 1);
+ 	region->size = self->mmap_size;
+ 
 -- 
 2.54.0
 
