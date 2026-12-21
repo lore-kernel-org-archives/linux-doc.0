@@ -1,73 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797835138;
-	b=hIl8sFJzN6MZwej5ZM6d3rDvB6541CiMVtOqnfZmkRnkLoEJhtYkTUNDziv5H2uhwIQP
-	 ura+abP65aJOywHgGVoiIqDn4vzBCZDQ2Yr5DyuEvKBUq0K0b0NW1ZQH5G52IU/rav8C/
-	 U+WfhdioGpaxbqPIOYIkbd3FLOO/DMKEq/mByYjahh2Mn/+vkqRg693nZrvAXpQJseOk7
-	 L1hVNuB5WCwVjEE4AD1tTUJ3za2VltwJs5g6qRMYwsDri2owzFaDiDvfnv1IMUIV/yu6Y
-	 TxrB3nYRmhXovvwpxWJeHvHNgwk+YSmhoLmW97kpf+5nFj5OPnUt8KXPuBL1jZ623Bg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835138;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=3TbEP/WIOwt4BrmxwK5+5H5X1OdpfCpzpzodq/TsCv8=;
-	b=1HgeXsmLHCzBi8FeTibmoXwguhyM+eXZ80BzMbWJaVqKNJCWpcdqBgD+jhA8ocivjBAY
-	 1DPDdFy84lNRhMm9I2oV5xeniDPSow/6nJ9e76NjykatUA/N7EphFs26HmbrDeXhFWP9i
-	 CRpDzQg+TmXM+KA/cFp372048PEzVYBOKTHU2kjociucaAENK8jzOrbvzu4L6w1dh+t7j
-	 AEU88TARIcxXfw0c0tx+OlW9vfYgdtzp8e+WikOEFDOtOINIewMRDSDahhAREDqBagCZT
-	 bSq/by3dvv7CYQp4kdeHOLFxnto+6E7cDBls5EEyYbLTa6bgKZxXPe8rktuftnpwz1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=MmJQ2rLn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7058A606A33D;
-	Mon, 21 Dec 2026 06:38:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=MmJQ2rLn
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797835138;
-	b=TUSE0H7oP5Dd/N4kBTtQG1lOsJMVYgHrIc+hUYKIsZoPhrybv3yKbcCk6TCFyOkLLAaG
-	 HeBewVqyq5ybMFUyTgCq6D5QRV8xR4/TqVLNom9PFwnOg+ETbB986EdstA8gKDnrohfa1
-	 Arwcb7TcM+3j5Y0ap9KG5vPrOmupSILPFgtLbNjNMIUxbPOd53YujPq9xZqc+DF01EVbb
-	 jLAxGiNjspDQJjOfYfeuEZKfDHohp3JIIjQjdnAhvQJ9NgROcYLRI18U6LNO4ofh9TM3m
-	 3HKZxcPRJ8AmtBAOSKoLEqA5qDD44NLB4J4IpaSncU606rcciB4+CJ/Q8Nyp8vbPsVw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797835138;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=3TbEP/WIOwt4BrmxwK5+5H5X1OdpfCpzpzodq/TsCv8=;
-	b=tbJuji21xQFLo1zy1Zbp1idOzgjqx17kRhekFhzd/OoukPvM3gQmrqdBTTjp+QxiJaI4
-	 b/xA4F9cTGojK3U+Y/zzoeI3GB7ZyJH6GuEF132Uur/9zY+U8Hd5vZsd6+EN44yRkUs26
-	 OA9kGaII8lqAT8IELV6sxOWVIgP/bBTzotqtW5unUABURgphx+uzwAmXElAF4vyE7qzLi
-	 6AizFv+wI7TtEcVRhUJeqoHs4rXNKzSKdaWC/dBde0xLHCTqxpTu+eGdhBjPyCRND4GmX
-	 yS7JiosT6gmR0/XGEJCTSXZmyoHBbaMEF7Kb/0P1ehG7EQr8hF5swIMJg3mOvXxS4qw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797836798;
+	b=L/bzItWnHNlXRllhmhfGbuOXk78TK0oRohZAHuAE9TTjQ07JeV6tLOAwEYINjZyTUalX
+	 RIMzDQqPh1nRCaaMf1sVwWOZugtyKiO3/WE/R59qh6eMsK4YGobJEhSopZ8CPLxN2DEEE
+	 Ck5OEamTMVoO6zZJqtzTP9MIoXEPkOyTlzBiHDW0S5Fpq27+3OX9Hl06em9swB9nHQYui
+	 BGHtR4fVwh32t35IR/QyZOnibk098GCnIrDjoXd2A79uqotBwtId0LqHifTD689xfaLjh
+	 RXvyQNTEXNjAF9UtjzEIpvUNzKkYdVqN84V2HOKrgehBDe2w/Hi54gmNtkLHgHesdVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797836798;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:X-CID-P-RULE:
+	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
+	 X-UUID:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
+	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
+	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
+	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=tNCxd6g7jG2e+P4zqFBTT18knwsAp0hB+e4xfVX9XeM=;
+	b=NV7Ynu4VXOGdF8s5SLn166QT892WGjZACcgfoB8R8CZNCassj2RuiIWfubXCQKXzdSsD
+	 0gkKhaB/IUtHMeAIwlmsxAQAXyiEOSV/O4WtbOpTbUAeNy+F9FCua3vD0rc3H4k86Whk2
+	 hXGDUZgCeINcLLj6LOsGDlYGlcpCw6dxY9YaWCneWjz6YKy7k98v1V9uKhyRoRxDVStc0
+	 LNb6UI66aA4fFN9BcS5TbpX5v9KgRr8lQcpHv136Di7kOV0pJyqFv9K0U7qvCxKC1JEqL
+	 PXOj90ghE+BqHyqUdw0Rbr5k/K7CMf04aqCcR5ydsHX29dW3ao3GRJvhg7U0XD1Og9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=compal.com;
+	spf=pass smtp.mailfrom=compal.com;
+	arc=none smtp.remote-ip=59.120.207.196
+Received: from tpecef21.compal.com (exmail3.compal.com [59.120.207.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2CCF41F000DD;
-	Mon, 21 Dec 2026 06:38:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1797835138; bh=3TbEP/WIOwt4BrmxwK5+5H5X1OdpfCpzpzodq/TsCv8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MmJQ2rLnwATPM+xa+358pS4x0On5jwHI6MJlGq2nQt8GEkQiZoZgfR4oRyG2e2cu0
-	 SkSxJaRkoiz/ePRDC3VPgG6aLjGMuGqgr3W1njkz2vcJ4qTY4G1DEb9scATpBX+fr8
-	 bqaDHeCue4TsIxTgeLeVARRKQRLIGBAd0UIy4aaY=
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B2D9655F4F;
-	Mon, 21 Dec 2026 06:38:56 +0000 (UTC)
-From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-Date: Mon, 21 Dec 2026 14:38:46 +0800
-Subject: [PATCH v2 2/2] HID: report key events from the Unicode usage page
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E771F606A336;
+	Mon, 21 Dec 2026 07:06:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E771F606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
+X-UUID: 09a4baeefd0d11f1b2470fb4f881575f-20261221
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:2d23d894-96ba-43db-afa8-088f2058cae5,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:291e20b,CLOUDID:df4dc987-fe37-4cb0-bcf3-52c49f795be0,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|83|102|110|111|160|836|865|888|898,TC:-5
+	,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:
+	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
+	C:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 09a4baeefd0d11f1b2470fb4f881575f-20261221
+Received: from sdmg12.sdbg.compal.com [(10.113.168.10)] by tpecef21.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 341837255; Mon, 21 Dec 2026 15:06:26 +0800
+X-UUID: 05f6e9b2fd0d11f1ac5ad32317dbfffb-20261221
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:c41f4843-4953-4075-bae1-1df35951821b,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:e276073,CLOUDID:a52da51f-1352-46f9-81ca-163eabc89a46,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:81|82|83|102|110|111|160|836|865|888
+	|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bu
+	lk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:
+	0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 05f6e9b2fd0d11f1ac5ad32317dbfffb-20261221
+Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg12.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
+	with ESMTP id 199444034; Mon, 21 Dec 2026 15:06:20 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.58;
+ Mon, 21 Dec 2026 15:06:17 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
+ 15.02.2562.058; Mon, 21 Dec 2026 15:06:17 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
+	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
+	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: RE: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
+Thread-Topic: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
+Thread-Index: AQHdj1fXMRbGeR8rZEKFIg45kUcvwLdnEyVH
+Date: Mon, 21 Dec 2026 07:06:17 +0000
+Message-ID: <3c149736a33c4167a79f7075c0fdbac1@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+ <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>,<CAFEp6-0n2EZFjyZEqiZgXGNARJYdyNHKto0-y5aPRDPFsawG7A@mail.gmail.com>,<4e54025ee70546f39babd5004ef03f1c@compal.com>
+In-Reply-To: <4e54025ee70546f39babd5004ef03f1c@compal.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30394.003
+x-tm-as-result: No-10--13.234200-8.000000
+x-tmase-matchedrid: 8HRzLDxxDPAuv++HU7VXryRFbfQbCufdN0X64jGy2dbsEpKlvft9qq89
+	5HEdohSr6lROzfyovSMbbM6ONf13oP727BwjV4sgVkHd5sq6oNkLIdoQ6AS33WFHYdhaPYOmDPL
+	1VHsk9hVdU9cAoEitf6IXAKUUaKgeDJ6ugM/hXwufjg/zHzMGiePTw1BlnpaBy8NzRUdZOSjSew
+	qGDw3WYs3GzY8QjNix6XnLFbJ/PHTgjBvUBRDXdYWEan0Y08Ot7dPAJIBRcp2YPMW8thPISwvqx
+	MYbk0eHSbjsR81bIFuzIXJaYEOGYFD34UJ1p+WwfRH3rxZcvd9krVIXZHd52KhyOgJZ8qjDCklw
+	nVOPOZ4ZnN6pCtYeaSD9evC/Zw6xbsT0kBZNrmUMfiba6PAK2zoK7X1W2DKDIJ0acngMLQa+ta5
+	wRAKZOQObIzLs3GAWEgg3cwDHl/0/UxrOAvMRBXGDuy8y1qku3W6IHoa8uBASPBCwN1yGzYsAMg
+	/4cQi8il/Tr8kJxaVPCooUxW5iZcBpJIEXYOYheekVHv/u3nR6AbB6HD8Qeg==
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--13.234200-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30394.003
+x-tm-snts-smtp: 21EEE0375C641863B920B23CF02F09FE38A081198835D4053B82358C3250CAB12000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,157 +138,39 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-input-v2-2-bf0391d6103d@linux.dev>
-References: <20261221-input-v2-0-bf0391d6103d@linux.dev>
-In-Reply-To: <20261221-input-v2-0-bf0391d6103d@linux.dev>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Dexuan Cui <decui@microsoft.com>, 
- Harry Cutts <hcutts@chromium.org>, 
- Peter Hutterer <peter.hutterer@who-t.net>, 
- Qingyan Li <soragoto@soragoto.io>, linux-input@vger.kernel.org, 
- linux-doc@vger.kernel.org, zhanjun@uniontech.com, kernel@uniontech.com, 
- Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797835132; l=4506;
- i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
- bh=BhKrjT+ZSt7RuDCozBM09FVO2s2aULtM1NlDop9mZ54=;
- b=AqjN9yOlDEtGCZcrNheRxWio/dPRgmlO98j+AEC5GqgRYUz9ykZXYzqxsJ/aU4cI1cYCUhAod
- 6o0mEUNa51+C1xBLLqheUMsI/rY30lAdrKu6VQR09/ZK5KocP4rMTGp
-X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
- pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
-X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
- with auth_id=712
 
-The HID Unicode usage page maps usage IDs to UCS-2 values. Report
-Unicode array selection changes as MSC_UNICODE presses and releases
-instead of translating them to keycodes.
-
-Start with single-selector absolute input arrays in Keyboard or Keypad
-application collections. Require the logical range to fit the existing
-parsed usage table, including single-entry ranges. Ignore reserved
-usage ID zero and surrogate code points.
-
-This avoids changes to the HID parser or assumptions about how to
-interpret a stream of Unicode reports. Variable fields and larger
-arrays can be considered separately.
-
-Suggested-by: Qingyan Li <soragoto@soragoto.io>
-Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
----
- drivers/hid/hid-debug.c |  1 +
- drivers/hid/hid-input.c | 53 +++++++++++++++++++++++++++++++++++++++++++++++++
- include/linux/hid.h     |  1 +
- 3 files changed, 55 insertions(+)
-
-diff --git a/drivers/hid/hid-debug.c b/drivers/hid/hid-debug.c
-index f44e6e708404..a350ca3daa45 100644
---- a/drivers/hid/hid-debug.c
-+++ b/drivers/hid/hid-debug.c
-@@ -3542,6 +3542,7 @@ static const char *misc[MSC_MAX + 1] = {
- 	[MSC_SERIAL] = "Serial",	[MSC_PULSELED] = "Pulseled",
- 	[MSC_GESTURE] = "Gesture",	[MSC_RAW] = "RawData",
- 	[MSC_SCAN] = "Scan",		[MSC_TIMESTAMP] = "TimeStamp",
-+	[MSC_UNICODE] = "Unicode",
- };
- 
- static const char *leds[LED_MAX + 1] = {
-diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
-index a4d3536c7af2..12c0fe98283c 100644
---- a/drivers/hid/hid-input.c
-+++ b/drivers/hid/hid-input.c
-@@ -781,6 +781,45 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
- 	case HID_UP_UNDEFINED:
- 		goto ignore;
- 
-+	case HID_UP_UNICODE:
-+		if (field->application != HID_GD_KEYBOARD &&
-+		    field->application != HID_GD_KEYPAD)
-+			goto ignore;
-+
-+		/* Only single-selector absolute input arrays for now. */
-+		if (field->report_type != HID_INPUT_REPORT ||
-+		    field->report_count != 1 ||
-+		    field->flags & (HID_MAIN_ITEM_VARIABLE |
-+				    HID_MAIN_ITEM_RELATIVE |
-+				    HID_MAIN_ITEM_BUFFERED_BYTE))
-+			goto ignore;
-+
-+		/*
-+		 * The logical range must fit the parsed usage table. In
-+		 * particular, do not map a range truncated by the parser.
-+		 */
-+		if (field->logical_minimum < 0 ||
-+		    field->logical_maximum < field->logical_minimum ||
-+		    field->logical_maximum - field->logical_minimum >=
-+		    field->maxusage ||
-+		    usage_index > field->logical_maximum - field->logical_minimum)
-+			goto ignore;
-+
-+		/* Usage zero is reserved; surrogates are not scalar values. */
-+		code = usage->hid & HID_USAGE;
-+		if (!code || (code >= 0xd800 && code <= 0xdfff))
-+			goto ignore;
-+
-+		/*
-+		 * Selector zero may select a nonzero usage. Start with an
-+		 * invalid selector in this case so the first report is seen.
-+		 */
-+		if (!usage_index && !field->logical_minimum)
-+			field->value[0] = -1;
-+
-+		map_msc(MSC_UNICODE);
-+		break;
-+
- 	case HID_UP_KEYBOARD:
- 		set_bit(EV_REP, input->evbit);
- 
-@@ -1438,6 +1477,12 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
- 
- 	set_bit(usage->type, input->evbit);
- 
-+	/* Unicode usages intentionally share one input event code. */
-+	if (usage->type == EV_MSC && usage->code == MSC_UNICODE) {
-+		set_bit(usage->code, bit);
-+		return;
-+	}
-+
- 	/*
- 	 * This part is *really* controversial:
- 	 * - HID aims at being generic so we should do our best to export
-@@ -1601,6 +1646,14 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct
- 
- 	input = field->hidinput->input;
- 
-+	if (usage->type == EV_MSC && usage->code == MSC_UNICODE) {
-+		/* hid-core reports array selection changes as key events. */
-+		if (value == 0 || value == 1)
-+			input_event(input, EV_MSC, MSC_UNICODE,
-+				    ((usage->hid & HID_USAGE) << 1) | value);
-+		return;
-+	}
-+
- 	if (usage->hat_min < usage->hat_max || usage->hat_dir) {
- 		int hat_dir = usage->hat_dir;
- 		if (!hat_dir)
-diff --git a/include/linux/hid.h b/include/linux/hid.h
-index 8d17b741638c..04202bd0980b 100644
---- a/include/linux/hid.h
-+++ b/include/linux/hid.h
-@@ -158,6 +158,7 @@ struct hid_item {
- #define HID_UP_DIGITIZER	0x000d0000
- #define HID_UP_HAPTIC		0x000e0000
- #define HID_UP_PID		0x000f0000
-+#define HID_UP_UNICODE		0x00100000
- #define HID_UP_BATTERY		0x00850000
- #define HID_UP_CAMERA		0x00900000
- #define HID_UP_HPVENDOR         0xff7f0000
-
--- 
-2.56.1
-
-
+T24gU2F0LCBEZWMgMTksIDIwMjYgYXQgOToyNSBBTSBXdS4gSmFja0JCIChHU00pIDxKYWNrQkJf
+V3VAY29tcGFsLmNvbT4gd3JvdGU6DQo+IEkgYXNzdW1lIEkgc2hvdWxkIGFkZHJlc3MgdGhpcyBp
+biBWMTYgYnkgbW92aW5nIGFsbCB0aGUgaW5mb3JtYXRpb24NCj4gaW50ZW5kZWQgZm9yIFNhc2hp
+a28gaW50byB0aGF0IHNlY3Rpb24gYW5kIGtlZXBpbmcgdGhlIGNvbW1pdCBtZXNzYWdlDQo+IGNv
+bmNpc2UuIElzIHRoYXQgY29ycmVjdD8NCg0KSGkgTG9pYywNCg0KVG8gbWFrZSB0aGlzIGNvbmNy
+ZXRlLCBoZXJlIGlzIHRoZSBzaG9ydGVuZWQgY29tbWl0IG1lc3NhZ2UgZm9yIHYxNjoNCg0KICBu
+ZXQ6IHd3YW46IHQ5eHg6IEFkZCBGU00gdGhyZWFkDQoNCiAgVGhlIEZTTSAoRmluaXRlLXN0YXRl
+IE1hY2hpbmUpIHRocmVhZCBzeW5jaHJvbml6ZXMgdGhlIGFjdGlvbnMgb2YgdGhlDQogIG90aGVy
+IG1vZHVsZXMuIEV2ZW50cyBmcm9tIHRoZSBkZXZpY2Ugb3IgdGhlIE9TIGFyZSBhcHBlbmRlZCB0
+byBhbg0KICBldmVudCBxdWV1ZSBhbmQgaGFuZGxlZCBvbmUgYXQgYSB0aW1lOyBhZnRlciBlYWNo
+IHN0YXRlIHRyYW5zaXRpb24gdGhlDQogIEZTTSBub3RpZmllcyB0aGUgbW9kdWxlcyB0aGF0IHJl
+Z2lzdGVyZWQgZm9yIGl0LiBUaGUgc3RhdGVzIGFyZSBPRkYsDQogIE9OLCBCT09UVVAgYW5kIFJF
+QURZLg0KDQogIFRoZSBGU00gYWxzbyBydW5zIHRoZSBIUzEvSFMyL0hTMyBydW50aW1lIGZlYXR1
+cmUgaGFuZHNoYWtlOiB3aGVuIHRoZQ0KICBkZXZpY2UgcmVwb3J0cyB0aGF0IGl0IGlzIHJlYWR5
+LCB0aGUgaG9zdCBvcGVucyB0aGUgY29udHJvbCBwb3J0LCBzZW5kcw0KICBIUzEgd2l0aCB0aGUg
+ZmVhdHVyZXMgaXQgc3VwcG9ydHMsIHBhcnNlcyB0aGUgSFMyIHJlcGx5IGFuZCBjb25maXJtcw0K
+ICB3aXRoIEhTMy4gTUQgYW5kIFNBUCBlYWNoIHJ1biB0aGlzIHNlcXVlbmNlLCBhbmQgdGhlIEZT
+TSBlbnRlcnMgUkVBRFkNCiAgb25jZSBib3RoIGFyZSBkb25lIChNRCBhbG9uZSBvbiBhbiBNRC1v
+bmx5IGRldmljZSkuDQoNCiAgVGhlIG90aGVyIG1vZHVsZXMgZm9sbG93IHRoZSBzdGF0ZSB0cmFu
+c2l0aW9uczoNCiAgIC0gdGhlIHRyYW5zcG9ydCBsYXllciBpcyBpbml0aWFsaXplZCBvbiBPTjsN
+CiAgIC0gQ0xETUEgaXMgYnJvdWdodCB1cCBvbiBCT09UVVAsIHdoaWNoIGFsbG9jYXRlcyBpdHMg
+RE1BIHBvb2xzIGFuZA0KICAgICB3b3JrcXVldWUgYW5kIHJlZ2lzdGVycyBpdHMgTVNJLVggaW50
+ZXJydXB0LCBhbmQgdG9ybiBkb3duIG9uIE9GRjsNCiAgIC0gdGhlIHBvcnQgbWFuYWdlciBlbmFi
+bGVzIHRoZSBjb250cm9sIHBvcnQgb2YgdGhlIHNpZGUgdGhhdCBpcw0KICAgICBoYW5kc2hha2lu
+ZyBvbiBCT09UVVAgYW5kIGRpc2FibGVzIGV2ZXJ5IHBvcnQgb24gT0ZGLg0KDQogIFJlZ2lzdGVy
+aW5nIHRoZSBDTERNQSBpbnRlcnJ1cHQgaXMgd2hhdCBtYWtlcyB0aGUgVFggYW5kIFJYIGNvbXBs
+ZXRpb24NCiAgcGF0aHMgb2YgdGhlIGVhcmxpZXIgcGF0Y2hlcyBydW4sIHNvIHRoaXMgcGF0Y2gg
+YWxzbyBhZGRzIHRoZSBpbnRlcnJ1cHQNCiAgaGFuZGxlciwgdGhlIHJlY292ZXJ5IGZyb20gYSBx
+dWV1ZSBlcnJvciBhbmQgdGhlIHF1aWVzY2Ugc3RlcCB0aGF0DQogIHRlYXJkb3duIG5lZWRzIGJl
+Zm9yZSB0aGUgcXVldWVzIGFyZSBmcmVlZC4NCg0KICBBIG1vZGVtIHRoYXQgcmVzZXRzIGJ5IGl0
+c2VsZiB3aGlsZSB0aGUgZHJpdmVyIGlzIGJvdW5kIGlzIG5vdCBoYW5kbGVkDQogIGJ5IHRoaXMg
+c2VyaWVzOiB0aGUgZGV2aWNlIGhhcyB0byBiZSByZWJvdW5kLg0KDQpUaGUgcmVtb3ZlZCBkZXRh
+aWxzIGFyZSBjb3ZlcmVkIGJ5IGNvZGUgY29tbWVudHMgb3IgbW92ZSBiZWxvdyB0aGUNCiItLS0i
+IGxpbmUuIElmIHRoaXMgaXMgT0ssIEkgd2lsbCBkbyB0aGUgc2FtZSBmb3IgdGhlIG90aGVyIHBh
+dGNoZXMuDQoNClRoYW5rcywNCkphY2s=
