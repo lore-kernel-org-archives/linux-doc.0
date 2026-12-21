@@ -1,61 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874306;
-	b=fULRLbcYXx4MzycxlbtyXfPvQzUqrBogd2tNpzVDtsUnGHV8eDLzigqNi125Kj/g4Ce/
-	 cEYyuUbIoh743ZArzM8Ad96DzOHBAP9w1Zu/94iIq6gJVJlfVKvjp7DZ1raXvzolh4uOG
-	 nns6/Ghb5WDXy5Lpb/diHlh8Fp8/j6jOctSAaeALroWEeuRtaCHgGn0QW/ML3pWy4qDTP
-	 9pUGZxeUmnhI46E/CtRJuYmp91a2X/BCv3pcm7Nbd6tkY/AQm8DmYM4tUiw4vPRrl+lTW
-	 70uEWSBSac/63jYNRrAXOQQBb5vK9t2iBo4TuKhw9NLt6Y3/aU9eAGc5X9uNvKwi8YQ==
+	t=1797874378;
+	b=f5W9uDi9NsxDipu1kGTlAdbVymrO9Pg87qVdcs7HndbebU6jzL4UNpg+VAfJrFfdx8SY
+	 xlyUVE1oQIPg6oV3ATj+g2uc5KQ8SM4w/5ataAvBa/3HRiO2JiQ8QMvAQL6mlIWMQoxMJ
+	 c6Zkm/iLKsDciqvvtODM5UQGv1h40WiZo1h9Cytq7lgJ0pCF79fEbyu4Iorr8JyE55iEG
+	 jy/2R4RpmQHDtpuIgJ9tJNBm5iwGMQveGrzWvu61uJ1VGyPCGf7dKLtYHnP2hz3dDtmPs
+	 VgMWsLY0GpztRNZMhnri/uUqFCFmIBnBoUILRc3L7cRK1OcTfvO2I1EoVUYf6Ew4bHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874378;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
-	b=OW5AfAYM6UaVm1dayXIbvfKwfVlLW4lQMFZh7v7xuqz9jvFjI4kvBqzwjR7lgyY6K9xr
-	 9cL0HSlPAvEmUvQoxuhTvXB06VWpAvb4W2X4hJjPWy/OQwqrWj6TJcl0IvB93I+sjl1cr
-	 DxBjjhuXKAwNoDd17qeYE1JAclgK/iSgbCztN0UBi+VzQBk4Ltxb1UpO8jilofHwpOTtF
-	 pcnNTBfADNhOYH3nHr4MkOeBrOT1cyeRUy0FBs67aJi+xxYBn2elSRPIohsE1SJEEqSHS
-	 +f13IUxNix8cQKs/Xg0bs1mXh0WcDIRka8AxdNr8lcx2sDJmJ97bPu0/6Ma34LrKwZw==
+	bh=Z3Vvzh82mCucDFciNF1hH++vHsYeoNKYCudsQfZdw5c=;
+	b=nwvZgUHdrcKtfO9yXd3B7UEKE20/EJOL7pVhWgIbNuTb9+4Wig/JalJ5A8wIjFC/1t3Q
+	 zV6EuoSI3nUVBFCPdl97ZdfEEvp7vr6kPioRwkzlDNfiF4PaYRDGThgTR0MGkyUvykbiu
+	 SvLyPhQ1bWxq2AWBPPZHRZPTCfleXC8Yl30ly0c67SJQjtR7Jaz3eyt2jOdUaFn4NGELE
+	 1iAh3sKD1BFGRi7gi5ohk7ooCXuR6XoS8gOVS0Zo7DH7DsWfN+VSmq2rTnyFGI3T5xWtE
+	 cYuR2N+o8OqyHmBnNQ1YXyMQkd5oMgxz4lHK8BaAwRDu6wNB1CKAXkSvGOQDnd1wHSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtFFzTIz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A25609B08D;
-	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37079606E131;
+	Mon, 21 Dec 2026 17:32:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB901F00AEB;
-	Mon, 21 Dec 2026 17:31:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtFFzTIz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53B851F000DA;
+	Mon, 21 Dec 2026 17:32:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874306;
-	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
+	s=k20260515; t=1797874378;
+	bh=Z3Vvzh82mCucDFciNF1hH++vHsYeoNKYCudsQfZdw5c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MnlqQywrq8nMFiQNzZNudo5o72wTXg6BEZ44OK0pKjtTQ/JRd9E1Q/cltBTMcauTX
-	 BtBny7edi9aZEqiqX+W6Io8f4tPJsHeBwbYMY7d9qpuX3uopFZ2ECgzBHrTG7xnKte
-	 chNStBFYWwMtrURmze+dbWOwZk4geBYutQ33bOwJBU9Bh3xGEysA7sywyUCjr3DXdI
-	 F9hY5STaIXnTDhbpxuxNIUhgT7aTS4GDlZ/FUL/itLQRwFar5FjxSfLns5UROBS4oz
-	 Knfs1ewOZhVCEqSvkJ1QRYrJdmHdX91ag1GbAT9QhU1vZsExRpGnNXDJD98XXBioP6
-	 JE+LTbeDyfMSw==
+	b=mtFFzTIz8Z6ln2MAIaEEJlpVHo5OSihm9+dyoahzAGp7DM22x960irIqwC9kKj6TU
+	 LtH6ZOeE1WLoMQNF+0oaLFMddk/2mnaj7NOVJti0tddKs3yeZbRZJyADNP1cnPkAo4
+	 7z719OO5PvoB63er5NH7CltKCGYvcgvNOJrP6k7v7zOuGswdTZxTyUFDJPuuseT15e
+	 TnPCHrKIpm7jipv2+YUZwCWos2FlRzauDmEY+/6Jvu4/uuOKPjXo0K7kflP9YGvWic
+	 HGXC9hRhPVfYqBivZafWpE5HX2o/rK/cnPlIFo8nDGTeR3ychevye3XnIl3bZtnO+B
+	 pCc9j8stvCklw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: John Hubbard <jhubbard@nvidia.com>,
+	Timur Tabi <ttabi@nvidia.com>,
+	Zhi Wang <zhiw@nvidia.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
 	corbet@lwn.net,
-	jiri@nvidia.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
+	dri-devel@lists.freedesktop.org,
 	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] netlink: specs: devlink: complete the port function nest
-Date: Mon, 21 Dec 2026 11:58:26 -0500
-Message-ID: <20261221171316.1184659-591-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] gpu: nova-core: set MCTP transport header version to 1
+Date: Mon, 21 Dec 2026 11:59:04 -0500
+Message-ID: <20261221171316.1184659-629-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,396 +78,351 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: John Hubbard <jhubbard@nvidia.com>
 
-[ Upstream commit 4ced66fc97bf7f979f76256ee04a180f65261b7e ]
+[ Upstream commit 6f0bdccfff6c84bd33f0385517c6f1f331a5ea04 ]
 
-dl-port-function stops at caps, but the nest also carries
-DEVLINK_PORT_FN_ATTR_DEVLINK (5) and DEVLINK_PORT_FN_ATTR_MAX_IO_EQS (6)
-both put by devlink_nl_port_function_attrs_put() on every port-get
-do and dump. YNL raises
+FSP, the GPU's Foundation Security Processor, receives the driver's
+messages as packets of MCTP, the Management Component Transport
+Protocol. It requires header version 1 in bits 3:0 of the MCTP transport
+header.
 
-  Space 'dl-port-function' has no attribute with value '6'
+Nova-core left those bits at zero, so every Chain of Trust request and
+every Product Reconfiguration Control request that it sent carried an
+invalid transport header.
 
-for any port reporting max_io_eqs or a nested devlink handle,
-i.e. for mlx5 SFs and VFs.
+Declare the version field and set it. Declare the destination endpoint
+ID field as well. The driver leaves that field at zero.
 
-Commit 5af3e3876d56 ("devlink: Support setting max_io_eqs") added the
-uAPI value and the hand written policy but never touched the spec.
-
-Add the missing attributes, subsequent commit reworks the code
-to use the YNL-generated policy.
-
-Link: https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: LLM
+Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+Reviewed-by: Timur Tabi <ttabi@nvidia.com>
+Reviewed-by: Zhi Wang <zhiw@nvidia.com>
+Link: https://patch.msgid.link/20260918010719.1176945-3-jhubbard@nvidia.com
+[acourbot: explicitly set deid field]
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4ced66fc97bf` to the checked-out Linux v7.3.6 tree.** I
-reproduced both decoding failures with this checkout’s Python YNL
-decoder. Before the patch, a port reply containing attribute 5 or 6
-raised an exception. After applying the candidate to a temporary copy,
-the same replies decoded as a peer devlink handle and `max-io-eqs: 32`.
-All three files applied cleanly, both generated files matched the local
-generator’s output byte for byte, and the generated C object compiled.
+**Backport `6f0bdccfff6c` to the checked-out v7.3.6 tree.** Nova-core
+sends `0xc0000000` as the MCTP transport header on its Chain of Trust
+and Product Reconfiguration Control requests. The required value is
+`0xc0000001`. Both request paths are live in this checkout, and the
+patch applies cleanly. The malformed packet is verified. How often
+deployed firmware rejects it is unknown. [Local header
+constructor](/home/sasha/linux-cve/drivers/gpu/nova-core/mctp.rs:50) ·
+[DMTF MCTP Base Specification](https://www.dmtf.org/sites/default/files/
+standards/documents/DSP0236_1.3.pdf)
 
-### Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem** `netlink: specs: devlink:`. **Verb** `complete`.
-The stated intent is to describe two existing attributes missing from
-the port-function nest. |
-| 1.2 | The complete trailers are `Link:
-https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
-reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable Cc
-trailers. |
-| 1.3 | The author reports that YNL fails to decode port-get replies
-carrying a peer handle or maximum I/O event-queue count. The body
-identifies `5af3e3876d56` as the origin of the queue-count omission and
-gives the exception for attribute 6. It names mlx5 subfunctions and
-virtual functions, gives no affected release number, and describes the
-policy rewrite as subsequent work. |
-| 1.4 | This is a functional fix under a descriptive subject. An unknown
-attribute aborts strict YNL decoding of the reply. I reproduced that
-behavior separately for each attribute. |
+- **1.1 Record:** Subsystem `gpu: nova-core`. Action `set`. The subject
+  specifies the required MCTP transport-header version.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: John Hubbard <jhubbard@nvidia.com>`, `Reviewed-by: Timur Tabi
+  <ttabi@nvidia.com>`, `Reviewed-by: Zhi Wang <zhiw@nvidia.com>`, the
+  `Link` below, and `Signed-off-by: Alexandre Courbot
+  <acourbot@nvidia.com>`. Courbot also records that he explicitly set
+  `deid`. There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
+  or stable `Cc` trailers. [Submission link from the commit](https://pat
+  ch.msgid.link/20260918010719.1176945-3-jhubbard@nvidia.com)
+- **1.3 Record:** The author identifies the failure at the firmware
+  interface. The constructor leaves bits 3:0 at zero on every outgoing
+  COT and PRC request. The message gives no affected kernel version,
+  observed boot failure, error log, or reproducer.
+- **1.4 Record:** This is an explicit protocol correctness fix. The
+  subject says “set,” and the body identifies both the invalid value and
+  the requests carrying it.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | `Documentation/netlink/specs/devlink.yaml` **+8/−0**,
-`net/devlink/netlink_gen.c` **+10/−1**, `net/devlink/netlink_gen.h`
-**+2/−1**. Total **+20/−2**. One spec and its two generated artifacts
-change. No function body changes. |
-| 2.2 | **YAML:** the list ending at `caps` gains `devlink` as a `dl-
-nested-devlink` nest and `max-io-eqs` as `u32`. **C:** a peer-handle
-policy is generated and the port-function policy gains entries for IDs 5
-and 6. **Header:** the new policy is declared and the port-function
-array bound grows to `DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1`. |
-| 2.3 | **Protocol-description mismatch.** The kernel’s UAPI and reply
-formatter already support both fields. The old spec gives YNL no mapping
-for either ID. The new entries supply the existing wire types at the
-correct positions. |
-| 2.4 | The fix is narrow and its correctness is directly testable. The
-generated policy also participates in `port-set` request validation, so
-there is a kernel-side effect. The local setter still performs its own
-strict nested parse, omits the output-only peer field from its input
-policy, and checks support before setting the queue count. Regression
-risk is low. |
+- **2.1 Record:** `drivers/gpu/nova-core/mctp.rs` changes by **+14/−2**.
+  `Documentation/gpu/nova/core/fsp.rst` changes by **+2/−0**. The only
+  hand-written function changed is `MctpHeader::single_packet()`. Total
+  scope is **+16/−2** within one driver and its documentation.
+- **2.2 Record:** The Rust hunk declares destination endpoint ID at bits
+  15:8 and version at bits 3:0. The constructor starts from zero, writes
+  version 1 and destination 0, and sets SOM and EOM. The documentation
+  hunk adds those two fields to the packet layout. [Local layout
+  documentation](/home/sasha/linux-
+  cve/Documentation/gpu/nova/core/fsp.rst:99)
+- **2.3 Record:** The bug is an omitted wire-format field on the normal
+  transmit path. Evaluating the old and new constructors gives an XOR of
+  `0x00000001`. Explicitly assigning destination zero contributes no
+  change to the transmitted value.
+- **2.4 Record:** Regression risk is low. The existing `u32` storage
+  accommodates both fields, the local bitfield macro checks constant
+  values against field width, and the diff leaves packet size and
+  receive validation intact. [Bitfield setter](/home/sasha/linux-
+  cve/rust/kernel/bitfield.rs:498)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame identifies `0b7a2721e36c` as introducing the peer-handle
-UAPI and `f2f9dd164db0` as introducing the spec and generated policy
-ending at `caps`. Both first appeared in v6.7, so the peer handle was
-missing from the spec at its introduction. `5af3e3876d56` added the
-queue-count field in v6.10. All three commits are ancestors of this
-checkout. |
-| 3.2 | There is no formal `Fixes:` trailer. I followed the body
-reference anyway. `5af3e3876d56` added the UAPI enum entry, reply
-emission, handwritten input policy, and setter support. Its diff did not
-update `devlink.yaml`. The current local spec confirms the omission
-persisted. |
-| 3.3 | This was patch 4 in a series. The relevant preceding change
-defined `dl-nested-devlink`, which is present locally through
-`d9a8d1dc40a6`. The following change, `3ec610a6bb12`, converts the
-setter to generated policy. The decoder test passed without that
-conversion. |
-| 3.4 | `MAINTAINERS` lists Jakub Kicinski as a general networking
-maintainer and Jiri Pirko as the devlink maintainer. Path-limited author
-history shows Kicinski also authored the initial partial devlink spec,
-`74bf6477c18b`, and related spec corrections. |
-| 3.5 | The reusable nested-handle type, both UAPI constants, and the
-generated index-range validator exist in v7.3.6. Applying, regenerating,
-and compiling the candidate independently confirmed that no additional
-patch is needed here. |
+- **3.1 Record:** `944a0fedca7ed` introduced the constructor with the
+  version omitted. `d317e4585fa39` put it on the COT boot path. Both
+  first appeared in the v7.2 development cycle. Blame attributes the
+  current `Self::zeroed()` expression to `064375c89bd10`, a bitfield
+  conversion that preserved the original encoding. The adjacent
+  documentation came from `9b81ca3c96d21`.
+- **3.2 Record:** There is no `Fixes` target. I checked the original
+  constructor, its default implementation, the conversion diff, and
+  ancestry directly.
+- **3.3 Record:** `56006044df9c6` factored out the common FSP message
+  header. `29073113cf004` added the PRC vGPU-mode read. Both are
+  ancestors of local `HEAD`. The candidate was posted in a series but
+  has standalone value for these existing callers.
+- **3.4 Record:** John Hubbard is a regular contributor to this code.
+  His local history includes the MCTP types, FSP messaging, and
+  Hopper/Blackwell COT boot. The listed Nova-core maintainers are Danilo
+  Krummrich and Alexandre Courbot. [MAINTAINERS](/home/sasha/linux-
+  cve/MAINTAINERS:8373)
+- **3.5 Record:** The candidate needs the local bitfield macro and
+  existing constructor. Both are present. The neighboring NVDM
+  constructor already uses a generated `with_const_*` setter. No
+  additional commit is needed. [NVDM constructor](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/mctp.rs:75)
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing list and external evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch ID. It found v1 **4/8** on September
-10 and v2 **4/9** on September 15, 2026. The v2 submission records no
-change to this patch. The automated review suggested origin tags for
-stable tracking, a description for `max-io-eqs`, and noted the inherited
-`netns-id` signedness issue. I found no NAK in either retrieved patch
-discussion. [v1 submission](https://lore.kernel.org/netdev/2026091020031
-2.2665792-5-kuba@kernel.org/) · [v2 submission](https://lore.kernel.org/
-netdev/20260915161341.1053476-5-kuba@kernel.org/) · [v2 review](https://
-lore.kernel.org/netdev/178958612108.22033.8567015919160539222@kernel.org
-/) |
-| 4.2 | `b4 dig -w` confirmed that netdev, Jiri Pirko, the networking
-maintainers, Donald Hunter, and NVIDIA recipients were included. The
-retrieved patch replies were automated. I found no independent human
-review or test endorsement for this patch. |
-| 4.3 | The commit link leads to the submission. An archive search for
-the decoder error returned the patch discussions. I found no separate
-user report or affected-user count. Local decoder testing independently
-confirmed the symptom. |
-| 4.4 | The cover letter and patches 3–5 establish the dependency
-direction. Patch 3 supplies the nested-handle description. Patch 4 fixes
-decoding. Patch 5 separates writable attributes and replaces the
-handwritten setter policy. [Series cover letter](https://lore.kernel.org
-/netdev/20260915161341.1053476-1-kuba@kernel.org/) · [Setter conversion]
-(https://lore.kernel.org/netdev/20260915161341.1053476-6-
-kuba@kernel.org/) |
-| 4.5 | The v1 automated reviewer explicitly suggested tags so affected
-stable trees would pick up the fix. Searches of the stable archive by
-subject and by attribute names returned no matches. I found no separate
-maintainer nomination or objection there. [v1 review](https://lore.kerne
-l.org/netdev/178915747642.219967.2565421837062696358@kernel.org/) |
+- **4.1 Record:** The patch progressed from v1 **03/27**, through v2
+  **04/31**, to v3 **02/33**. Zhi Wang requested the documentation
+  update in v1. Courbot requested the explicit destination-zero
+  assignment in v3 and incorporated it. V3 was the latest revision
+  found. The patch-specific replies contain neither a NAK nor a stable
+  nomination. [v1
+  review](https://lore.kernel.org/all/20260820123819.20bc6289@inno-
+  dell/) · [v2 submission](https://lore.kernel.org/all/20260822015448.23
+  8214-5-jhubbard@nvidia.com/) · [v3 maintainer reply](https://lore.kern
+  el.org/all/DLLVM3MU2HNN.1XWJYDUX8954I@nvidia.com/)
+- **4.2 Record:** `b4 dig -w` and the original mail headers confirm that
+  both listed maintainers received the patch, along with the `nova-gpu`
+  and `linux-kernel` lists. Tabi and Wang supplied the review trailers.
+  [Original submission](https://lore.kernel.org/all/20260918010719.11769
+  45-3-jhubbard@nvidia.com/)
+- **4.3 Record:** The commit link leads to the submission. I found no
+  separate incident report or affected-user count. Hubbard reported
+  series testing on Turing, Ampere, and Blackwell, including an RTX PRO
+  6000 Blackwell. Blackwell exercises the relevant FSP boot
+  architecture. The report gives no isolated before-and-after test of
+  this patch. [Author’s test report](https://lore.kernel.org/all/2026091
+  8010719.1176945-1-jhubbard@nvidia.com/)
+- **4.4 Record:** The series moves Nova-core to the r000 firmware ABI at
+  patch 27. The author states that the earlier patches still boot r570.
+  Patch 2 corrects an existing packet constructor and uses none of the
+  later firmware interfaces. [Series cover letter](https://lore.kernel.o
+  rg/all/20260918010719.1176945-1-jhubbard@nvidia.com/)
+- **4.5 Record:** No stable-specific discussion surfaced in the
+  searches. Direct stable-list queries returned HTTP 403 or a server
+  error, so the archive-wide result is **unverified**. It carries no
+  weight in the decision.
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 | The changed C objects are `devlink_dl_port_function_nl_policy`
-and the new `devlink_dl_nested_devlink_nl_policy`. The validation
-function visible in the diff context is untouched. |
-| 5.2 | On input, `devlink_port_set_nl_policy` references the generated
-port-function policy. On output, both `devlink_nl_port_get_doit()` and
-the dump callback `devlink_nl_port_get_dump_one()` use
-`devlink_nl_port_fill()`. The notification and port-creation reply paths
-also reuse that formatter. |
-| 5.3 | `devlink_nl_port_function_attrs_put()` calls
-`devlink_port_fn_max_io_eqs_fill()`, which writes a `u32` when the
-driver getter succeeds. It also calls
-`devlink_rel_devlink_handle_put()`, which emits a nested handle when the
-peer relation resolves. The formatter checks both on each fill. Their
-presence in the reply is conditional. |
-| 5.4 | A userspace `DEVLINK_CMD_PORT_GET` request reaches the single-
-port or dump handler, then the common formatter. Neither GET operation
-has an admin-permission flag. YNL decodes the returned attributes using
-the operation’s attribute set and recursively enters `dl-port-function`.
-An unprivileged reader with visibility of an affected port can encounter
-the error. |
-| 5.5 | The local spec already uses `dl-nested-devlink` for device-level
-`nested-devlink` and for `parent-dev` replies. The candidate reuses that
-representation. Its inherited `netns-id` is `u32`, while the kernel
-emits it with `nla_put_s32()`. The author addressed the negative-
-sentinel display issue separately in the series discussion. [Author’s re
-sponse](https://lore.kernel.org/netdev/20260917182146.228f838f@kernel.or
-g/) |
+- **5.1 Record:** The modified function is
+  `MctpHeader::single_packet()`. `MctpHeader::is_single_packet()` is a
+  separate receive-side predicate.
+- **5.2 Record:** The constructor has one direct caller,
+  `FspMessageHeader::new()`. Both `FspCotMessage::new()` and
+  `FspPrcMessage::new()` call it. [Common
+  constructor](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:185) ·
+  [COT caller](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:291) ·
+  [PRC caller](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:328)
+- **5.3 Record:** The constructor calls only zero-initialization and
+  field setters. Downstream, `send_sync_fsp()` passes the message bytes
+  to `falcon.send_msg()`, which writes them to FSP memory and updates
+  the queue pointers. No later step supplies the missing version. [FSP
+  send path](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:442) ·
+  [Falcon queue writer](/home/sasha/linux-cve/drivers/gpu/nova-
+  core/falcon/fsp.rs:135)
+- **5.4 Record:** PCI probe calls `Gpu::new()`. For COT, GPU
+  initialization calls `Gsp::boot()`, the chipset boot method, then
+  `Fsp::boot_fmc()`. For PRC, `VgpuManager::new()` calls
+  `detect_state()`, which calls `Fsp::read_vgpu_mode()` on eligible
+  hardware. This is device-probe context. I found no direct unprivileged
+  syscall caller. [PCI probe](/home/sasha/linux-cve/drivers/gpu/nova-
+  core/driver.rs:70) · [GPU initialization](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/gpu.rs:369) · [COT boot](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/gsp/hal/gh100.rs:175) · [PRC
+  detection](/home/sasha/linux-cve/drivers/gpu/nova-core/vgpu.rs:57)
+- **5.5 Record:** The generic kernel MCTP transmitter sets version 1.
+  Nouveau’s GH100 COT sender also omits the version when constructing
+  its header. That is a separate implementation outside this candidate’s
+  scope. [Generic MCTP transmitter](/home/sasha/linux-
+  cve/net/mctp/route.c:1200) · [Nouveau COT sender](/home/sasha/linux-
+  cve/drivers/gpu/drm/nouveau/nvkm/subdev/fsp/gh100.c:214)
 
-### Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The local UAPI defines IDs 5 and 6, the formatter emits them, and the
-local spec stops at ID 4. [UAPI enum](/home/sasha/linux-
-cve/include/uapi/linux/devlink.h:738) · [Port-function
-spec](/home/sasha/linux-
-cve/Documentation/netlink/specs/devlink.yaml:960) · [Reply
-formatter](/home/sasha/linux-cve/net/devlink/port.c:453) |
-| 6.2 | `git apply --check --verbose` passed for all three files. Only
-the YAML hunk moved, by 13 lines. I applied the exact diff to a
-temporary copy, regenerated the C and header with this checkout’s
-generator, compared both byte for byte, and compiled `netlink_gen.o`. No
-backport adjustments were necessary. |
-| 6.3 | Related local fixes describe other nests. None adds either field
-to `dl-port-function`. The unmodified local decoder raised the expected
-exceptions for both IDs, ruling out an equivalent fix for this path. |
+- **6.1 Record:** `git describe HEAD` reports **v7.3.6** at
+  `1a0388846138`. The Makefile agrees. The checked-out constructor still
+  sets only SOM and EOM. [Local constructor](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/mctp.rs:50)
+- **6.2 Record:** Both affected files are byte-identical to the
+  candidate parent’s versions. `git apply --check --verbose` succeeded
+  for both. Backport difficulty is **clean apply**, with no adjustment.
+- **6.3 Record:** Local path history, the constructor, and the send path
+  show no equivalent correction. The earlier bitfield conversion and
+  shared-header refactor still produce version zero.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT** — devlink is a networking device-management
-interface. The affected operation reads port information. The failure
-affects clients decoding that information. |
-| 7.2 | The last 20 path-limited `net/devlink/` commits include active
-work on port attributes, resource reporting, rate management, and
-reference leaks. Blame and the release ancestry checks establish the age
-of this particular mismatch. |
+- **7.1 Record:** **IMPORTANT** for affected NVIDIA GPUs. This code
+  participates in GPU firmware boot. `CONFIG_NOVA_CORE` defaults off,
+  requires Rust and little-endian 64-bit PCI, and its Kconfig describes
+  the driver as work in progress. [Nova-core Kconfig](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/Kconfig:1)
+- **7.2 Record:** The subsystem is active. The latest 20 local path-
+  history entries include firmware loading, FSP changes, and
+  `6eaaa743e3cc8`, which corrected initial RPC ordering during GSP boot.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users run spec-driven YNL against devlink ports
-exposing one of these fields. The mlx5 PF/VF and SF operation tables
-both register the queue-count getter, and the mlx5 SF code establishes
-peer devlink relations. The devlink subsystem is gated by
-`CONFIG_NET_DEVLINK`. [mlx5 port operations](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.c:132) ·
-[SF peer registration](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.c:474) |
-| 8.2 | The trigger is an ordinary GET or dump containing either field,
-decoded with unknown attributes treated as errors. It is deterministic
-for that payload. Device capabilities and peer registration determine
-which fields appear. YNL’s permissive mode can instead return an
-`UnknownAttr` entry. [YNL decoder](/home/sasha/linux-
-cve/tools/net/ynl/pyynl/lib/ynl.py:1045) |
-| 8.3 | **MEDIUM** — one valid field can abort the port query or dump in
-userspace. The observed failure was a decoder exception. The
-investigation found no kernel crash, corruption, or security impact. |
-| 8.4 | **Benefit is high for affected tooling; regression risk is
-low.** The change restores a routine management operation, matches the
-existing wire format, and passes focused before-and-after tests. The
-principal risk is the enlarged request-validation policy. The
-handwritten setter continues to enforce the writable subset. [Generated
-request policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:93) ·
-[Setter validation](/home/sasha/linux-cve/net/devlink/port.c:781) |
+- **8.1 Record:** COT affects Nova-core on Hopper and Blackwell FSP
+  paths. The local PRC query is narrower: vGPU capability is enabled for
+  Blackwell GB20x, and detection requires SR-IOV with at least two total
+  VFs. [FSP chipset selection](/home/sasha/linux-cve/drivers/gpu/nova-
+  core/fsp/hal.rs:29) · [vGPU chipset selection](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/vgpu/hal.rs:16)
+- **8.2 Record:** Every request that reaches either constructor gets the
+  wrong version. There is no timing window. Frequency of firmware
+  rejection is unverified.
+- **8.3 Record:** **HIGH device-level impact if firmware rejects COT:**
+  the boot error propagates through GPU construction and fails probe. A
+  PRC read error instead causes a warning and disables vGPU in the
+  driver’s detected state. The verified defect is the malformed
+  transmission. I found no report establishing a host crash, data loss,
+  or security impact. [COT error propagation](/home/sasha/linux-
+  cve/drivers/gpu/nova-core/fsp.rs:535) · [PRC error
+  handling](/home/sasha/linux-cve/drivers/gpu/nova-core/vgpu.rs:44)
+- **8.4 Record:** The benefit is correcting every affected request at
+  its shared source. The regression risk is low because exactly one
+  transmitted bit changes to its specified value. That trade-off favors
+  backporting even without a measured rejection rate.
 
-### Phase 9 — Stable decision
+### Phase 9 — Stable rules and decision
 
-**9.1 Record:** The evidence for backporting is the reproduced user-
-visible failure, matching on-wire types, available prerequisite, clean
-application, exact regeneration, and successful object build. The
-limiting factors are the hardware-dependent reach, the change to
-generated input validation, and the inherited namespace-ID signedness
-issue. I tested representative encoded replies offline. Live mlx5
-behavior and the number of affected installations remain unverified.
+**9.1 Record:** The protocol requirement, incorrect local encoding, live
+callers, hardware-tested series, maintainer review, and clean
+application support inclusion. The limiting evidence is the driver’s
+opt-in status and the absence of a reported failure tied specifically to
+version zero. The decision rests on the verified protocol defect.
 
-**9.2 Record:**
+**9.2 Record:** I applied the six requested criteria against the local
+rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
 
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The local decoder failed before
-and returned the expected values after. Generated artifacts matched and
-the C object compiled. |
-| Fixes a real user-visible bug | PASS | A valid peer handle or queue
-count independently caused a strict YNL read to fail. |
-| Important issue | PASS | Loss of a normal port-management query or
-dump qualifies as a functional failure under the local stable rules.
-Severity is medium. |
-| Small and contained | PASS | 20 additions and 2 deletions across one
-spec and its generated C and header. |
-| No new feature or API | PASS | Both UAPI values, their wire types, and
-the kernel emitters predate the candidate. |
-| Applies to this tree | PASS | Exact patch applied to v7.3.6 with a
-YAML line offset only. |
+| Obviously correct and tested | PASS | Specified encoding, one-bit
+numerical difference, reviewed patch, author-reported Blackwell series
+test |
+| Real bug affecting users | PASS | Existing device initialization sends
+malformed COT and eligible PRC requests |
+| Important issue | PASS | The incorrect field is on the required GPU
+firmware boot exchange |
+| Small and contained | PASS | +16/−2 across one driver source and its
+documentation |
+| No new feature or public API | PASS | Corrects serialization in an
+existing private constructor |
+| Applies to this tree | PASS | Exact preimages and successful `git
+apply --check` |
 
-**9.3 Record:** The documentation/specification correction category
-applies. The machine-readable spec also drives executable decoding and
-kernel policy generation, so the functional tests matter.
+**9.3 Record:** No exception is needed. The documentation accompanies a
+runtime protocol fix.
 
-**9.4 Record:** The candidate fixes the demonstrated failure on this
-checkout as a standalone backport.
+**9.4 Record:** The individual commit is suitable for v7.3.6. It
+corrects the existing FSP exchange independently of the wider firmware
+series.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified HEAD with `git describe`, `git rev-parse`, and the
-Makefile version fields. Located the candidate by path-limited subject
-search and read its complete commit object and trailers. The matching
-project directory had no memory index. |
-| 2 | Read the full candidate diff and `--numstat`, then checked each
-schema field, array bound, and policy entry against the local UAPI and
-handwritten setter. |
-| 3 | Ran line-limited blame on the YAML, generated C/header, and UAPI
-enum. Inspected `0b7a2721e36c`, `f2f9dd164db0`, `5af3e3876d56`, the
-local nested-handle prerequisite, and the subsequent setter conversion.
-Used `merge-base --is-ancestor` for release boundaries and local
-presence. Checked file and author history and `MAINTAINERS`. |
-| 4 | The initial `b4` lookup received HTTP 503; the retry matched the
-patch ID. Ran `b4 dig -a`, `-w`, and `-m` separately after the tool
-rejected combining them. Read both revisions’ replies and the v2 series
-mailbox. Direct web requests failed, including HTTP 403 on the stable
-archive. Public-inbox mailbox searches retrieved the netdev discussions
-and returned no matches for the two stable queries. |
-| 5 | Semcode was unavailable. Used symbol searches and direct source
-reads to trace GET, dump, notifications, port creation, setters, mlx5
-callbacks, peer-handle encoding, Generic Netlink permissions, and YNL
-reply decoding. Checked sibling nests and the signed namespace-ID
-emitter. |
-| 6 | Checked relevant tracked files against HEAD. Ran a dry
-application, applied the candidate under `/tmp`, validated the spec,
-regenerated and compared both generated artifacts, and built the patched
-x86-64 object. The reviewed checkout files remained clean. |
-| 7 | Checked subsystem ownership, Kbuild gating, and the 20 most recent
-devlink commits. |
-| 8 | Fed the local decoder two encoded port-function replies
-independently. Before the patch, IDs 5 and 6 each raised the unknown-
-attribute exception. Afterward, ID 5 yielded the expected bus/device
-handle and ID 6 yielded `32`. Checked strict and permissive handling in
-source. No live hardware or full-kernel runtime test was performed. |
-| 9 | Checked the findings against the checkout’s stable rules and
-confirmed upstream ancestry. The decision rests on the local failure,
-fix, and applicability tests. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 1 | Identified `HEAD` with `git describe`, `rev-parse`, and the
+Makefile. Located the upstream candidate by path-limited subject search
+and read its full message and trailers. |
+| 2 | Inspected the patch, `--numstat`, both original files, and the
+setter implementation. A source-based encoding check produced
+`0xc0000000 → 0xc0000001`, XOR `1`. |
+| 3 | Blamed both changed regions, read the original constructor and
+macro conversion, checked release and `HEAD` ancestry, and searched file
+and author history. These established introduction, later consumers, and
+local prerequisites. |
+| 4 | Plain `b4 dig` timed out. The revision lookup succeeded on retry,
+and `-w` returned the v3 link and recipients. Read all three Lore thread
+mboxes, verified the reviews and cover-letter testing, and checked the
+DMTF specification. Direct web and stable-archive lookups had access
+errors. Separate indexed searches yielded no stable-specific discussion.
+|
+| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
+traced both request constructors through PCI probe and the firmware
+queue. Checked chipset dispatch, receive handling, generic MCTP, and
+Nouveau. |
+| 6 | Compared both candidate-parent blobs to `HEAD`, checked the
+working copies, searched local history for an equivalent fix, and ran
+the application and whitespace checks successfully. |
+| 7 | Read `MAINTAINERS`, Kconfig, and the latest 20 path-limited driver
+history entries to verify ownership, configuration, and activity. |
+| 8 | Traced COT error propagation and PRC fallback separately.
+**Unverified:** rejection frequency, affected-user count, and a direct
+unprivileged trigger. |
+| 9 | Read the checkout’s stable rules and confirmed candidate ancestry
+in the Torvalds remote. I did not build or hardware-test the patch
+locally. The hardware evidence comes from the author’s series report. |
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml |  8 ++++++++
- net/devlink/netlink_gen.c                | 11 ++++++++++-
- net/devlink/netlink_gen.h                |  3 ++-
- 3 files changed, 20 insertions(+), 2 deletions(-)
+ Documentation/gpu/nova/core/fsp.rst |  2 ++
+ drivers/gpu/nova-core/mctp.rs       | 16 ++++++++++++++--
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 5a01304ef9715..7a7b6208c78ff 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -992,6 +992,14 @@ attribute-sets:
-         type: bitfield32
-         enum: port-fn-attr-cap
-         enum-as-flags: true
-+      -
-+        name: devlink
-+        type: nest
-+        nested-attributes: dl-nested-devlink
-+        doc: Handle of the peer devlink instance instantiated for this function.
-+      -
-+        name: max-io-eqs
-+        type: u32
+diff --git a/Documentation/gpu/nova/core/fsp.rst b/Documentation/gpu/nova/core/fsp.rst
+index 52d618d22bb89..60c647181da03 100644
+--- a/Documentation/gpu/nova/core/fsp.rst
++++ b/Documentation/gpu/nova/core/fsp.rst
+@@ -106,6 +106,8 @@ All FSP messages share a common header format consisting of two 32-bit words:
+ - Bit 30: EOM (End of Message)
+ - Bits 29:28: Packet sequence number
+ - Bits 23:16: Source Endpoint ID
++- Bits 15:8: Destination Endpoint ID
++- Bits 3:0: MCTP header version (1)
  
-   -
-     name: dl-dpipe-tables
-diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
-index 30f01901b5877..17d1edcdb935e 100644
---- a/net/devlink/netlink_gen.c
-+++ b/net/devlink/netlink_gen.c
-@@ -46,17 +46,26 @@ devlink_attr_param_type_validate(const struct nlattr *attr,
+ **NVDM header** (NVIDIA Vendor Defined Message):
+ 
+diff --git a/drivers/gpu/nova-core/mctp.rs b/drivers/gpu/nova-core/mctp.rs
+index 90c642c91a724..f62e79f56b05a 100644
+--- a/drivers/gpu/nova-core/mctp.rs
++++ b/drivers/gpu/nova-core/mctp.rs
+@@ -42,13 +42,25 @@ bitfield! {
+         29:28 seq;
+         /// Source endpoint ID.
+         23:16 seid;
++        /// Destination endpoint ID.
++        15:8 deid;
++        /// MCTP header version.
++        3:0 version;
+     }
  }
  
- /* Common nested types */
-+const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
-+	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-+	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
-+	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
-+	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
-+};
+ impl MctpHeader {
+-    /// Builds a single-packet MCTP header (`SOM=1`, `EOM=1`, `SEQ=0`, `SEID=0`).
++    /// The MCTP header version that this driver uses.
++    const VERSION: u32 = 1;
 +
- const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
- };
++    /// Builds the MCTP header of a message that fits in one packet: `SOM` and `EOM` set, the
++    /// version set, and every other field zero.
+     pub(crate) fn single_packet() -> Self {
+-        Self::zeroed().with_som(true).with_eom(true)
++        Self::zeroed()
++            .with_const_version::<{ Self::VERSION }>()
++            .with_const_deid::<0>()
++            .with_som(true)
++            .with_eom(true)
+     }
  
--const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1] = {
-+const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1] = {
- 	[DEVLINK_PORT_FUNCTION_ATTR_HW_ADDR] = { .type = NLA_BINARY, },
- 	[DEVLINK_PORT_FN_ATTR_STATE] = NLA_POLICY_MAX(NLA_U8, 1),
- 	[DEVLINK_PORT_FN_ATTR_OPSTATE] = NLA_POLICY_MAX(NLA_U8, 1),
- 	[DEVLINK_PORT_FN_ATTR_CAPS] = NLA_POLICY_BITFIELD32(15),
-+	[DEVLINK_PORT_FN_ATTR_DEVLINK] = NLA_POLICY_NESTED(devlink_dl_nested_devlink_nl_policy),
-+	[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS] = { .type = NLA_U32, },
- };
- 
- const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1] = {
-diff --git a/net/devlink/netlink_gen.h b/net/devlink/netlink_gen.h
-index a70e0e4769aa5..75572a9a23f6f 100644
---- a/net/devlink/netlink_gen.h
-+++ b/net/devlink/netlink_gen.h
-@@ -13,8 +13,9 @@
- #include <uapi/linux/devlink.h>
- 
- /* Common nested types */
-+extern const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1];
- extern const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1];
--extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1];
-+extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1];
- extern const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1];
- extern const struct nla_policy devlink_dl_selftest_id_nl_policy[DEVLINK_ATTR_SELFTEST_ID_FLASH + 1];
- 
+     /// Returns whether this is a complete single-packet message (`SOM=1` and `EOM=1`).
 -- 
 2.53.0
 
