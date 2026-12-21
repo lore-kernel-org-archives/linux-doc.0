@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874378;
-	b=f5W9uDi9NsxDipu1kGTlAdbVymrO9Pg87qVdcs7HndbebU6jzL4UNpg+VAfJrFfdx8SY
-	 xlyUVE1oQIPg6oV3ATj+g2uc5KQ8SM4w/5ataAvBa/3HRiO2JiQ8QMvAQL6mlIWMQoxMJ
-	 c6Zkm/iLKsDciqvvtODM5UQGv1h40WiZo1h9Cytq7lgJ0pCF79fEbyu4Iorr8JyE55iEG
-	 jy/2R4RpmQHDtpuIgJ9tJNBm5iwGMQveGrzWvu61uJ1VGyPCGf7dKLtYHnP2hz3dDtmPs
-	 VgMWsLY0GpztRNZMhnri/uUqFCFmIBnBoUILRc3L7cRK1OcTfvO2I1EoVUYf6Ew4bHA==
+	t=1797874399;
+	b=UK9rP66viZGqHUAQ0CZ0XH7JxxFN3k+17GflCgcE7LmD880pQXxI0Qg126uEb4+x2i/W
+	 odEY8vD2w53nVKr/PGg2+IP64PJASWBvwkVueOy2Efe4axRobl2Ev4JxbtyeVUh+r+NcC
+	 t0vo4gLo+KkMXj75oYO64smXf48sXZfEFINYXkhEHV+zdAFo8u3CstD3oUTljQCbCTx/S
+	 Kx9SoXvkiCX7YALa8QEgUfdCGTBIkHEBGlGxGRVOeKKIJCHId/BwE6H6B4oMRw9+QU5fN
+	 V1ouMdqooW7Vb2lo/QylLN/ZTZF1OfoSV0cRdRi0HcF3bnid0aT/7WeznzBjvFEjQ5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874399;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Z3Vvzh82mCucDFciNF1hH++vHsYeoNKYCudsQfZdw5c=;
-	b=nwvZgUHdrcKtfO9yXd3B7UEKE20/EJOL7pVhWgIbNuTb9+4Wig/JalJ5A8wIjFC/1t3Q
-	 zV6EuoSI3nUVBFCPdl97ZdfEEvp7vr6kPioRwkzlDNfiF4PaYRDGThgTR0MGkyUvykbiu
-	 SvLyPhQ1bWxq2AWBPPZHRZPTCfleXC8Yl30ly0c67SJQjtR7Jaz3eyt2jOdUaFn4NGELE
-	 1iAh3sKD1BFGRi7gi5ohk7ooCXuR6XoS8gOVS0Zo7DH7DsWfN+VSmq2rTnyFGI3T5xWtE
-	 cYuR2N+o8OqyHmBnNQ1YXyMQkd5oMgxz4lHK8BaAwRDu6wNB1CKAXkSvGOQDnd1wHSg==
+	bh=7I7SM3wKohZ0mMuSLDZcpBs3vTy7EZ0ptxpwvPZQDV4=;
+	b=0P9bpcPxSOOHKY0H5zaLhCUrRH0fcH//PcJtaGTc3eNXDWiRiHmskB8M98bLAqPH/+uw
+	 KBblc79ln/+wpp+OObnLUnAt+6QzfZjLkfiBZYd49kHWijvLa9BSLOsg7Vlivjr8zWDex
+	 a/rl09VR+O76uNiZc9WIJBYfteM83OTeYCAovlbRkAsJfD9w5bnc9M9Eb5DgYxEpA5PBg
+	 HPGZJ3NS4Ut9Z12glJj95HantI3LnDyQ27X9fUYeWHdEGi9dE6eIjlDko8kKSfZ7An+sC
+	 0CNv5o58Lp+gGujZk0wAyHBj1yzw5yi/RessYo7g7CeAthcmZJ+GfD1akx2xpRMKSTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtFFzTIz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RExawEbL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37079606E131;
-	Mon, 21 Dec 2026 17:32:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25F9607B8FE;
+	Mon, 21 Dec 2026 17:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtFFzTIz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53B851F000DA;
-	Mon, 21 Dec 2026 17:32:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RExawEbL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA291F000DD;
+	Mon, 21 Dec 2026 17:33:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874378;
-	bh=Z3Vvzh82mCucDFciNF1hH++vHsYeoNKYCudsQfZdw5c=;
+	s=k20260515; t=1797874399;
+	bh=7I7SM3wKohZ0mMuSLDZcpBs3vTy7EZ0ptxpwvPZQDV4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mtFFzTIz8Z6ln2MAIaEEJlpVHo5OSihm9+dyoahzAGp7DM22x960irIqwC9kKj6TU
-	 LtH6ZOeE1WLoMQNF+0oaLFMddk/2mnaj7NOVJti0tddKs3yeZbRZJyADNP1cnPkAo4
-	 7z719OO5PvoB63er5NH7CltKCGYvcgvNOJrP6k7v7zOuGswdTZxTyUFDJPuuseT15e
-	 TnPCHrKIpm7jipv2+YUZwCWos2FlRzauDmEY+/6Jvu4/uuOKPjXo0K7kflP9YGvWic
-	 HGXC9hRhPVfYqBivZafWpE5HX2o/rK/cnPlIFo8nDGTeR3ychevye3XnIl3bZtnO+B
-	 pCc9j8stvCklw==
+	b=RExawEbLA+xm7ui7eHHkGzHSp1jxUzuxP85LlR4qBt/L6vADg1Ucg7yVNMRr4Dv2C
+	 fC9/nc+SMITXjZ38U18MpYh2Z/ckOZLnjDxN+mJnbsIuXxpya2UIZU/l2WnRHvoGoE
+	 e082u3gNeTefSBDckLP+W6Flo2GF6l/4hhSvmgVLUojoKa6/WgSf7B+881fYwUkzoT
+	 AKUsGdJsii+cY0pdmt86zusAw7KiDhrI/0ZpRipavdLVx5ZhPtIcm6+6xVW870/U2G
+	 2jxz79OFsib3JxlISf7Da7EuD+ljGPpR573QpZTDm8pbZh+yBhYmZq3+xyihYDrsqm
+	 gha4Pf7EJvTpQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: John Hubbard <jhubbard@nvidia.com>,
-	Timur Tabi <ttabi@nvidia.com>,
-	Zhi Wang <zhiw@nvidia.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
+Cc: NeilBrown <neil@brown.name>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
 	corbet@lwn.net,
-	dri-devel@lists.freedesktop.org,
+	viro@zeniv.linux.org.uk,
 	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] gpu: nova-core: set MCTP transport header version to 1
-Date: Mon, 21 Dec 2026 11:59:04 -0500
-Message-ID: <20261221171316.1184659-629-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] VFS: fix various typos in documentation for start_creating start_removing etc
+Date: Mon, 21 Dec 2026 11:59:15 -0500
+Message-ID: <20261221171316.1184659-640-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,351 +72,484 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: John Hubbard <jhubbard@nvidia.com>
+From: NeilBrown <neil@brown.name>
 
-[ Upstream commit 6f0bdccfff6c84bd33f0385517c6f1f331a5ea04 ]
+[ Upstream commit f8550827bf3df4c74040d5245d019908eceba4f7 ]
 
-FSP, the GPU's Foundation Security Processor, receives the driver's
-messages as packets of MCTP, the Management Component Transport
-Protocol. It requires header version 1 in bits 3:0 of the MCTP transport
-header.
+Various typos fixes.
+start_creating_dentry() now documented as *creating*, not *removing* the
+entry.
+Unwanted spaces in Documentation/filesystems/porting.rst removed.
 
-Nova-core left those bits at zero, so every Chain of Trust request and
-every Product Reconfiguration Control request that it sent carried an
-invalid transport header.
-
-Declare the version field and set it. Declare the destination endpoint
-ID field as well. The driver leaves that field at zero.
-
-Assisted-by: LLM
-Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-Reviewed-by: Timur Tabi <ttabi@nvidia.com>
-Reviewed-by: Zhi Wang <zhiw@nvidia.com>
-Link: https://patch.msgid.link/20260918010719.1176945-3-jhubbard@nvidia.com
-[acourbot: explicitly set deid field]
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20260904215142.1060510-2-neilb@ownmail.net
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6f0bdccfff6c` to the checked-out v7.3.6 tree.** Nova-core
-sends `0xc0000000` as the MCTP transport header on its Chain of Trust
-and Product Reconfiguration Control requests. The required value is
-`0xc0000001`. Both request paths are live in this checkout, and the
-patch applies cleanly. The malformed packet is verified. How often
-deployed firmware rejects it is unknown. [Local header
-constructor](/home/sasha/linux-cve/drivers/gpu/nova-core/mctp.rs:50) ·
-[DMTF MCTP Base Specification](https://www.dmtf.org/sites/default/files/
-standards/documents/DSP0236_1.3.pdf)
+Backport `f8550827bf3d` to the checked-out **v7.3.6** tree. Its
+filesystem API documentation says `lookup_one_positive_killable()` can
+return a negative dentry, but the implementation drops that dentry and
+returns `ERR_PTR(-ENOENT)`. It also describes the arguments to
+`start_creating_dentry()` as removal targets. Both errors appear in the
+documentation generated from this checkout. The patch applies cleanly,
+and I verified that the C source is identical after stripping comments.
+[Lookup implementation](/home/sasha/linux-cve/fs/namei.c:3272) ·
+[Creation helper](/home/sasha/linux-cve/fs/namei.c:3552) · [Filesystem
+API documentation](/home/sasha/linux-cve/Documentation/filesystems/api-
+summary.rst:56)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `gpu: nova-core`. Action `set`. The subject
-  specifies the required MCTP transport-header version.
-- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
-  off-by: John Hubbard <jhubbard@nvidia.com>`, `Reviewed-by: Timur Tabi
-  <ttabi@nvidia.com>`, `Reviewed-by: Zhi Wang <zhiw@nvidia.com>`, the
-  `Link` below, and `Signed-off-by: Alexandre Courbot
-  <acourbot@nvidia.com>`. Courbot also records that he explicitly set
-  `deid`. There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
-  or stable `Cc` trailers. [Submission link from the commit](https://pat
-  ch.msgid.link/20260918010719.1176945-3-jhubbard@nvidia.com)
-- **1.3 Record:** The author identifies the failure at the firmware
-  interface. The constructor leaves bits 3:0 at zero on every outgoing
-  COT and PRC request. The message gives no affected kernel version,
-  observed boot failure, error log, or reproducer.
-- **1.4 Record:** This is an explicit protocol correctness fix. The
-  subject says “set,” and the body identifies both the invalid value and
-  the requests carrying it.
+| Step | Record |
+|---|---|
+| 1.1 | **Record:** Subsystem `VFS`. Action `fix`. The subject claims
+corrections to documentation for directory creation and removal helpers.
+|
+| 1.2 | **Record:** The complete trailers are `Signed-off-by: NeilBrown
+<neil@brown.name>`, the `Link:` to the original submission, and `Signed-
+off-by: Christian Brauner (Amutable) <brauner@kernel.org>`. There are no
+reporter, tester, formal reviewer, acknowledgment, `Fixes:`, or stable
+trailers. [Original submission](https://patch.msgid.link/20260904215142.
+1060510-2-neilb@ownmail.net) |
+| 1.3 | **Record:** The body identifies the incorrect removal wording
+and unwanted spaces in the porting guide. It gives no affected version,
+runtime symptom, reproducer, or crash trace. |
+| 1.4 | **Record:** The subject understates one correction. The diff
+also fixes the documented success result of
+`lookup_one_positive_killable()`. This is an API documentation defect
+that can be verified directly against the return path. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** `drivers/gpu/nova-core/mctp.rs` changes by **+14/−2**.
-  `Documentation/gpu/nova/core/fsp.rst` changes by **+2/−0**. The only
-  hand-written function changed is `MctpHeader::single_packet()`. Total
-  scope is **+16/−2** within one driver and its documentation.
-- **2.2 Record:** The Rust hunk declares destination endpoint ID at bits
-  15:8 and version at bits 3:0. The constructor starts from zero, writes
-  version 1 and destination 0, and sets SOM and EOM. The documentation
-  hunk adds those two fields to the packet layout. [Local layout
-  documentation](/home/sasha/linux-
-  cve/Documentation/gpu/nova/core/fsp.rst:99)
-- **2.3 Record:** The bug is an omitted wire-format field on the normal
-  transmit path. Evaluating the old and new constructors gives an XOR of
-  `0x00000001`. Explicitly assigning destination zero contributes no
-  change to the transmitted value.
-- **2.4 Record:** Regression risk is low. The existing `u32` storage
-  accommodates both fields, the local bitfield macro checks constant
-  values against field width, and the diff leaves packet size and
-  receive validation intact. [Bitfield setter](/home/sasha/linux-
-  cve/rust/kernel/bitfield.rs:498)
+| Step | Record |
+|---|---|
+| 2.1 | **Record:** `Documentation/filesystems/porting.rst` changes by
++5/−5 and `fs/namei.c` by +17/−17. All 22 replacements are in prose.
+Eleven functions have edited kernel-doc comments. |
+| 2.2 | **Record:** The porting guide repairs four `mandatory` labels
+and one spelling error. `end_dirop()` gains proper parameter markup and
+corrected grammar. `lookup_one_unlocked()` and
+`lookup_one_positive_killable()` gain a spelling correction, and the
+latter’s return description changes to a positive dentry on success.
+`start_creating()` gains an access-or-create summary. `start_removing()`
+and the four `_killable` and `_noperm` variants fix “lookup in
+performed.” `start_creating_dentry()` corrects its summary, both
+parameters and locking prose. `start_removing_dentry()` corrects its
+locking prose. |
+| 2.3 | **Record:** The substantive defects concern return values and
+operation direction. The positive lookup converts a negative result to
+`-ENOENT`. The dentry-based creation helper validates the child, rejects
+a positive child with `-EEXIST`, and returns a reference to a valid
+negative child. |
+| 2.4 | **Record:** Runtime regression risk is negligible. One wording
+limitation remains. The new “access or create” summary is accurate for
+`start_creating()`, which accepts an existing name. For
+`start_creating_dentry()`, the detailed negative-child requirement is
+more precise than the new summary. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `944a0fedca7ed` introduced the constructor with the
-  version omitted. `d317e4585fa39` put it on the COT boot path. Both
-  first appeared in the v7.2 development cycle. Blame attributes the
-  current `Self::zeroed()` expression to `064375c89bd10`, a bitfield
-  conversion that preserved the original encoding. The adjacent
-  documentation came from `9b81ca3c96d21`.
-- **3.2 Record:** There is no `Fixes` target. I checked the original
-  constructor, its default implementation, the conversion diff, and
-  ancestry directly.
-- **3.3 Record:** `56006044df9c6` factored out the common FSP message
-  header. `29073113cf004` added the PRC vGPU-mode read. Both are
-  ancestors of local `HEAD`. The candidate was posted in a series but
-  has standalone value for these existing callers.
-- **3.4 Record:** John Hubbard is a regular contributor to this code.
-  His local history includes the MCTP types, FSP messaging, and
-  Hopper/Blackwell COT boot. The listed Nova-core maintainers are Danilo
-  Krummrich and Alexandre Courbot. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:8373)
-- **3.5 Record:** The candidate needs the local bitfield macro and
-  existing constructor. Both are present. The neighboring NVDM
-  constructor already uses a generated `with_const_*` setter. No
-  additional commit is needed. [NVDM constructor](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/mctp.rs:75)
+| Step | Record |
+|---|---|
+| 3.1 | **Record:** Line blame and release-tag ancestry date the lookup-
+interface and porting-guide typos to v6.16 (`5741909697a3`,
+`fa6fe07d1536`, `06c567403ae5`). The killable lookup’s parameter typo
+arrived with the helper in v6.18 (`17eb98d6b517`). The directory-
+operation comments arrived in v6.19 (`4037d966f034`, `7ab96df840e6`,
+`bd6ede8a06e8`, `ff7c4ea11a05`, `c9ba789dad15`, `f046fbb4d81d`,
+`7bb1eb45e43c`). The incorrect lookup return sentence and final
+malformed porting label arrived in v7.1 (`c025a5331412`,
+`4d94ce88c77e`). All are ancestors of this checkout. |
+| 3.2 | **Record:** There is no `Fixes:` target. Inspecting the
+originating diffs independently confirmed that `17eb98d6b517` introduced
+the negative-to-`-ENOENT` behavior and `c025a5331412` later introduced
+the contradictory return sentence. |
+| 3.3 | **Record:** Recent local history includes other namei kernel-doc
+edits and porting-guide spelling fixes. They address different passages.
+The candidate was the first patch in a larger upstream series. |
+| 3.4 | **Record:** NeilBrown is a regular contributor to this code. The
+scoped author history includes `536227b814bd`, adding
+`vfs_lookup_open()` for NFSD, as well as the original positive-lookup
+helper. The local VFS maintainer entry lists Alexander Viro and
+Christian Brauner. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:10061) |
+| 3.5 | **Record:** The candidate references no prerequisite commit and
+introduces no symbol. All documented helpers exist locally. Applying the
+patch alone confirmed its independence from the rest of the series. |
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** The patch progressed from v1 **03/27**, through v2
-  **04/31**, to v3 **02/33**. Zhi Wang requested the documentation
-  update in v1. Courbot requested the explicit destination-zero
-  assignment in v3 and incorporated it. V3 was the latest revision
-  found. The patch-specific replies contain neither a NAK nor a stable
-  nomination. [v1
-  review](https://lore.kernel.org/all/20260820123819.20bc6289@inno-
-  dell/) · [v2 submission](https://lore.kernel.org/all/20260822015448.23
-  8214-5-jhubbard@nvidia.com/) · [v3 maintainer reply](https://lore.kern
-  el.org/all/DLLVM3MU2HNN.1XWJYDUX8954I@nvidia.com/)
-- **4.2 Record:** `b4 dig -w` and the original mail headers confirm that
-  both listed maintainers received the patch, along with the `nova-gpu`
-  and `linux-kernel` lists. Tabi and Wang supplied the review trailers.
-  [Original submission](https://lore.kernel.org/all/20260918010719.11769
-  45-3-jhubbard@nvidia.com/)
-- **4.3 Record:** The commit link leads to the submission. I found no
-  separate incident report or affected-user count. Hubbard reported
-  series testing on Turing, Ampere, and Blackwell, including an RTX PRO
-  6000 Blackwell. Blackwell exercises the relevant FSP boot
-  architecture. The report gives no isolated before-and-after test of
-  this patch. [Author’s test report](https://lore.kernel.org/all/2026091
-  8010719.1176945-1-jhubbard@nvidia.com/)
-- **4.4 Record:** The series moves Nova-core to the r000 firmware ABI at
-  patch 27. The author states that the earlier patches still boot r570.
-  Patch 2 corrects an existing packet constructor and uses none of the
-  later firmware interfaces. [Series cover letter](https://lore.kernel.o
-  rg/all/20260918010719.1176945-1-jhubbard@nvidia.com/)
-- **4.5 Record:** No stable-specific discussion surfaced in the
-  searches. Direct stable-list queries returned HTTP 403 or a server
-  error, so the archive-wide result is **unverified**. It carries no
-  weight in the decision.
+| Step | Record |
+|---|---|
+| 4.1 | **Record:** `b4 dig` matched v4 patch 1/7 by patch ID. The
+archive contains v1 through v4. On v1, Christian Brauner pointed out
+`filesysmtem` and a missed `qstr olding` typo. V2 incorporated both. V2,
+v3 and v4 have identical patch IDs. V4 was the latest matching
+submission found. [Brauner’s
+review](https://lore.kernel.org/all/20260722-bonzen-wohlmeinend-
+mitinhaber-dd3fc5948605@brauner/) · [V4 submission](https://patch.msgid.
+link/20260904215142.1060510-2-neilb@ownmail.net) |
+| 4.2 | **Record:** `b4 dig -w` identified Viro, Brauner, Jan Kara, Jeff
+Layton, Amir Goldstein, Miklos Szeredi, NeilBrown, `linux-fsdevel`, and
+`linux-kernel`. Brauner’s reply establishes actual review of this patch.
+The recipient list alone establishes who received it. |
+| 4.3 | **Record:** The commit’s link leads to the patch submission. The
+retrieved discussion documents the wording defects. It supplies no
+separate bug report, affected-user count, or runtime incident. |
+| 4.4 | **Record:** The other six v4 patches concern dcache and
+directory-locking work, including `d_splice_alias()`,
+`d_alloc_trylock()`, `d_duplicate()`, `LOOKUP_SHARED`, and lock
+tracking. None is needed to correct the existing text. [Series cover
+letter](https://lore.kernel.org/linux-
+fsdevel/20260904215142.1060510-1-neilb@ownmail.net/) |
+| 4.5 | **Record:** The targeted stable-list searches returned no
+matching discussion. I found no stable nomination or objection specific
+to this patch in the retrieved mail. Archive-wide absence remains
+unverified. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The modified function is
-  `MctpHeader::single_packet()`. `MctpHeader::is_single_packet()` is a
-  separate receive-side predicate.
-- **5.2 Record:** The constructor has one direct caller,
-  `FspMessageHeader::new()`. Both `FspCotMessage::new()` and
-  `FspPrcMessage::new()` call it. [Common
-  constructor](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:185) ·
-  [COT caller](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:291) ·
-  [PRC caller](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:328)
-- **5.3 Record:** The constructor calls only zero-initialization and
-  field setters. Downstream, `send_sync_fsp()` passes the message bytes
-  to `falcon.send_msg()`, which writes them to FSP memory and updates
-  the queue pointers. No later step supplies the missing version. [FSP
-  send path](/home/sasha/linux-cve/drivers/gpu/nova-core/fsp.rs:442) ·
-  [Falcon queue writer](/home/sasha/linux-cve/drivers/gpu/nova-
-  core/falcon/fsp.rs:135)
-- **5.4 Record:** PCI probe calls `Gpu::new()`. For COT, GPU
-  initialization calls `Gsp::boot()`, the chipset boot method, then
-  `Fsp::boot_fmc()`. For PRC, `VgpuManager::new()` calls
-  `detect_state()`, which calls `Fsp::read_vgpu_mode()` on eligible
-  hardware. This is device-probe context. I found no direct unprivileged
-  syscall caller. [PCI probe](/home/sasha/linux-cve/drivers/gpu/nova-
-  core/driver.rs:70) · [GPU initialization](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/gpu.rs:369) · [COT boot](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/gsp/hal/gh100.rs:175) · [PRC
-  detection](/home/sasha/linux-cve/drivers/gpu/nova-core/vgpu.rs:57)
-- **5.5 Record:** The generic kernel MCTP transmitter sets version 1.
-  Nouveau’s GH100 COT sender also omits the version when constructing
-  its header. That is a separate implementation outside this candidate’s
-  scope. [Generic MCTP transmitter](/home/sasha/linux-
-  cve/net/mctp/route.c:1200) · [Nouveau COT sender](/home/sasha/linux-
-  cve/drivers/gpu/drm/nouveau/nvkm/subdev/fsp/gh100.c:214)
+| Step | Record |
+|---|---|
+| 5.1 | **Record:** The eleven documented functions are `end_dirop()`,
+`lookup_one_unlocked()`, `lookup_one_positive_killable()`, and the
+`start_creating` / `start_removing` pairs in their base, `_killable`,
+`_noperm`, and `_dentry` forms. |
+| 5.2 | **Record:** Direct caller tracing found `end_dirop()` in VFS
+cleanup paths and the inline end helpers. `lookup_one_unlocked()` has
+callers in exportfs, NFSD, overlayfs, ksmbd, and the VFS positive-lookup
+wrapper. `ovl_check_whiteouts()` calls `lookup_one_positive_killable()`.
+The base create/remove helpers serve cachefiles, NFSD, and overlayfs.
+Btrfs subvolume operations call the killable pair. The noperm pair
+serves POSIX message queues and ksmbd, with XFS calling the creation
+form and NFSD the removal form. eCryptfs calls both dentry forms.
+AppArmor, cachefiles, overlayfs, and ksmbd also call the removal form. |
+| 5.3 | **Record:** The lookup helpers validate the name and consult the
+dcache before a slow lookup. The positive-only helper adds a negative-
+dentry check and `dput()`. The named directory-operation helpers use
+`start_dirop()` or `__start_dirop()` for parent locking and lookup. The
+dentry variants lock and validate the supplied child. `end_dirop()`
+unlocks and drops the reference on success. |
+| 5.4 | **Record:** A verified userspace path is `mkdirat()` →
+`filename_mkdirat()` → `vfs_mkdir()` → eCryptfs `->mkdir` →
+`ecryptfs_start_creating_dentry()` → `start_creating_dentry()`. The
+eCryptfs caller then uses the returned child for a lower-filesystem
+`vfs_mkdir()`. This confirms the creation contract. The documentation
+defect itself has no syscall trigger. [VFS dispatch](/home/sasha/linux-
+cve/fs/namei.c:5415) · [eCryptfs caller](/home/sasha/linux-
+cve/fs/ecryptfs/inode.c:506) |
+| 5.5 | **Record:** The sibling `lookup_one_positive_unlocked()` also
+drops a negative dentry, returns `-ENOENT`, and already documents a
+positive success result. The ordinary `lookup_one_unlocked()`
+legitimately documents a possible negative result. [Sibling
+implementations](/home/sasha/linux-cve/fs/namei.c:3311) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` reports **v7.3.6** at
-  `1a0388846138`. The Makefile agrees. The checked-out constructor still
-  sets only SOM and EOM. [Local constructor](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/mctp.rs:50)
-- **6.2 Record:** Both affected files are byte-identical to the
-  candidate parent’s versions. `git apply --check --verbose` succeeded
-  for both. Backport difficulty is **clean apply**, with no adjustment.
-- **6.3 Record:** Local path history, the constructor, and the send path
-  show no equivalent correction. The earlier bitfield conversion and
-  shared-header refactor still produce version zero.
+| Step | Record |
+|---|---|
+| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Every changed passage is present with its old wording,
+including both substantive errors. |
+| 6.2 | **Record:** `git apply --check --verbose` passed. The porting-
+guide hunks matched directly. Every `fs/namei.c` hunk matched with a
+six-line offset. I also applied the upstream diff to temporary copies of
+both files from `HEAD`. No adjustment was necessary. |
+| 6.3 | **Record:** The local history contains earlier documentation
+work, notably `c025a5331412` and `38b4ee06d15a`. Inspection of the
+current text confirms that neither supplied an equivalent correction. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem and maintainers
 
-- **7.1 Record:** **IMPORTANT** for affected NVIDIA GPUs. This code
-  participates in GPU firmware boot. `CONFIG_NOVA_CORE` defaults off,
-  requires Rust and little-endian 64-bit PCI, and its Kconfig describes
-  the driver as work in progress. [Nova-core Kconfig](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/Kconfig:1)
-- **7.2 Record:** The subsystem is active. The latest 20 local path-
-  history entries include firmware loading, FSP changes, and
-  `6eaaa743e3cc8`, which corrected initial RPC ordering during GSP boot.
+| Step | Record |
+|---|---|
+| 7.1 | **Record:** **CORE** subsystem, VFS pathname lookup and
+directory operations. The affected audience is narrower: readers of the
+exported filesystem API documentation and porting guide. |
+| 7.2 | **Record:** The local `fs/` and `fs/namei.c` histories show
+active maintenance. Recent namei work includes `49b4791b48c1` on stale
+RCU-walk inodes and `e02bbfd940f5` on `atomic_open()` documentation.
+Neither intersects the corrected contracts. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** COT affects Nova-core on Hopper and Blackwell FSP
-  paths. The local PRC query is narrower: vGPU capability is enabled for
-  Blackwell GB20x, and detection requires SR-IOV with at least two total
-  VFs. [FSP chipset selection](/home/sasha/linux-cve/drivers/gpu/nova-
-  core/fsp/hal.rs:29) · [vGPU chipset selection](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/vgpu/hal.rs:16)
-- **8.2 Record:** Every request that reaches either constructor gets the
-  wrong version. There is no timing window. Frequency of firmware
-  rejection is unverified.
-- **8.3 Record:** **HIGH device-level impact if firmware rejects COT:**
-  the boot error propagates through GPU construction and fails probe. A
-  PRC read error instead causes a warning and disables vGPU in the
-  driver’s detected state. The verified defect is the malformed
-  transmission. I found no report establishing a host crash, data loss,
-  or security impact. [COT error propagation](/home/sasha/linux-
-  cve/drivers/gpu/nova-core/fsp.rs:535) · [PRC error
-  handling](/home/sasha/linux-cve/drivers/gpu/nova-core/vgpu.rs:44)
-- **8.4 Record:** The benefit is correcting every affected request at
-  its shared source. The regression risk is low because exactly one
-  transmitted bit changes to its specified value. That trade-off favors
-  backporting even without a measured rejection rate.
+| Step | Record |
+|---|---|
+| 8.1 | **Record:** Filesystem developers and maintainers who consult
+this tree’s API reference or porting guide receive the benefit. The
+filesystem API summary explicitly imports exported kernel-doc from
+`fs/namei.c`. |
+| 8.2 | **Record:** Reading or generating the documentation exposes the
+contradictions. No special configuration, privilege, timing condition,
+or filesystem operation is required to encounter the text. Reader
+frequency is unverified. |
+| 8.3 | **Record:** **LOW** severity. The demonstrated failure is
+incorrect API guidance. I found no evidence of a crash, security issue,
+data loss, or caller malfunction caused by it. |
+| 8.4 | **Record:** The benefit is modest and concrete: the published
+return and parameter descriptions agree with the implementation. Runtime
+risk is negligible. Focused rendering tests passed, and comment-stripped
+C compared byte-for-byte identical. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Stable-rule assessment
 
-**9.1 Record:** The protocol requirement, incorrect local encoding, live
-callers, hardware-tested series, maintainer review, and clean
-application support inclusion. The limiting evidence is the driver’s
-opt-in status and the absence of a reported failure tied specifically to
-version zero. The decision rests on the verified protocol defect.
+**9.1 Record:** Evidence for backporting includes two verifiable API
+documentation errors, an affected local tree, maintainer feedback
+incorporated into the patch, successful rendering checks, and a clean
+standalone application. The limiting factors are low severity, the broad
+`_dentry` summary, and the size of the diff when printed with standard
+context. Independent runtime testing and downstream incidents remain
+unverified.
 
-**9.2 Record:** I applied the six requested criteria against the local
-rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:7)
+**9.2 Record:**
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Specified encoding, one-bit
-numerical difference, reviewed patch, author-reported Blackwell series
-test |
-| Real bug affecting users | PASS | Existing device initialization sends
-malformed COT and eligible PRC requests |
-| Important issue | PASS | The incorrect field is on the required GPU
-firmware boot exchange |
-| Small and contained | PASS | +16/−2 across one driver source and its
-documentation |
-| No new feature or public API | PASS | Corrects serialization in an
-existing private constructor |
-| Applies to this tree | PASS | Exact preimages and successful `git
-apply --check` |
+| Obviously correct and tested | PASS | The substantive corrections
+match the helper bodies. Kernel-doc extraction passed with warnings
+treated as errors, and Docutils verified the four repaired labels. |
+| Fixes a real defect affecting users | PASS | The filesystem API
+reference generated from v7.3.6 advertises a return value the
+implementation rejects. The creation helper documents the opposite
+operation for its arguments. |
+| Fixes a serious operational issue | FAIL | The verified impact is
+documentation accuracy, with low severity. |
+| Small and contained | PASS | Twenty-two text lines replaced across two
+files. The local rules specify 100 lines including context. The default
+three-line-context diff has 142 hunk lines. The identical edit with one
+line of context has 79 and also passes `git apply --check`. |
+| No new feature or API | PASS | Function declarations, implementations,
+and exported interfaces are unchanged. |
+| Applies to the local tree | PASS | Both the dry run and application to
+temporary copies of the v7.3.6 files succeeded. |
 
-**9.3 Record:** No exception is needed. The documentation accompanies a
-runtime protocol fix.
+**9.3 Record:** The requested **documentation-fix exception** applies.
+The local stable rules exclude trivial spelling or whitespace changes
+*without user benefit*. Correcting the published success result of an
+exported helper gives this patch a benefit independent of its spelling
+fixes. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:30)
 
-**9.4 Record:** The individual commit is suitable for v7.3.6. It
-corrects the existing FSP exchange independently of the wider firmware
-series.
+**9.4 Record:** Backport this standalone documentation correction to
+v7.3.6. Its technical justification is the accuracy of the API reference
+shipped for this tree.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified `HEAD` with `git describe`, `rev-parse`, and the
-Makefile. Located the upstream candidate by path-limited subject search
-and read its full message and trailers. |
-| 2 | Inspected the patch, `--numstat`, both original files, and the
-setter implementation. A source-based encoding check produced
-`0xc0000000 → 0xc0000001`, XOR `1`. |
-| 3 | Blamed both changed regions, read the original constructor and
-macro conversion, checked release and `HEAD` ancestry, and searched file
-and author history. These established introduction, later consumers, and
-local prerequisites. |
-| 4 | Plain `b4 dig` timed out. The revision lookup succeeded on retry,
-and `-w` returned the v3 link and recipients. Read all three Lore thread
-mboxes, verified the reviews and cover-letter testing, and checked the
-DMTF specification. Direct web and stable-archive lookups had access
-errors. Separate indexed searches yielded no stable-specific discussion.
-|
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
-traced both request constructors through PCI probe and the firmware
-queue. Checked chipset dispatch, receive handling, generic MCTP, and
-Nouveau. |
-| 6 | Compared both candidate-parent blobs to `HEAD`, checked the
-working copies, searched local history for an equivalent fix, and ran
-the application and whitespace checks successfully. |
-| 7 | Read `MAINTAINERS`, Kconfig, and the latest 20 path-limited driver
-history entries to verify ownership, configuration, and activity. |
-| 8 | Traced COT error propagation and PRC fallback separately.
-**Unverified:** rejection frequency, affected-user count, and a direct
-unprivileged trigger. |
-| 9 | Read the checkout’s stable rules and confirmed candidate ancestry
-in the Torvalds remote. I did not build or hardware-test the patch
-locally. The hardware evidence comes from the author’s series report. |
+| 1 | Located the exact non-merge commit by a path-limited subject
+search on `origin/master`. Read the full message, author, and trailers
+with `git show` and `git log`. |
+| 2 | Inspected every hunk and the per-file `--numstat`. Read the local
+lookup, creation, removal, and cleanup bodies. `git diff --check`
+passed. |
+| 3 | Ran line-limited `git blame` on both files, inspected the
+originating commits, and checked ancestry against `HEAD` and the release
+boundaries. Ran path-limited recent-history, author, and helper-name
+searches. Matched the maintainer roles against local `MAINTAINERS`. |
+| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m`. Read the
+13-message v4 thread and Brauner’s v1 reply. Retrieved all four
+submissions with `lei` and compared patch IDs. The direct web fetch
+failed, raw HTTP returned 403, and some `b4` requests returned 503. The
+retrieved mail establishes the review findings above. Targeted stable-
+list queries returned no hits. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+inspection to map callers and callees, trace the eCryptfs `mkdirat()`
+path, inspect overlayfs’s positive-lookup caller, and compare sibling
+helpers. |
+| 6 | Checked `git describe HEAD`, the Makefile version, the affected
+passages, and recent history for both files. Ran a verbose apply check
+and applied the diff in a temporary directory. A final diff check
+confirmed the two checkout files remained untouched. |
+| 7 | Read the VFS maintainer entry and filesystem API-summary
+directive. Examined the latest 20 `fs/` commits and recent `fs/namei.c`
+history. |
+| 8 | Generated kernel-doc for all eleven helpers before and after with
+`-Werror`. Both runs passed, and the corrected contract appeared in the
+output. Docutils recognized zero of the four old labels as bold
+`mandatory` and all four after patching. GCC’s comment-stripped C output
+was identical, 114,123 bytes on each side. |
+| 9 | Read the checkout’s stable rules, counted diff hunk lines with
+context, and checked applicability at each context width. A full kernel
+build and full Sphinx build were not run. The decision rests on the
+verified contracts, targeted documentation tests, and local
+applicability. |
 
 **YES**
 
- Documentation/gpu/nova/core/fsp.rst |  2 ++
- drivers/gpu/nova-core/mctp.rs       | 16 ++++++++++++++--
- 2 files changed, 16 insertions(+), 2 deletions(-)
+ Documentation/filesystems/porting.rst | 10 ++++----
+ fs/namei.c                            | 34 +++++++++++++--------------
+ 2 files changed, 22 insertions(+), 22 deletions(-)
 
-diff --git a/Documentation/gpu/nova/core/fsp.rst b/Documentation/gpu/nova/core/fsp.rst
-index 52d618d22bb89..60c647181da03 100644
---- a/Documentation/gpu/nova/core/fsp.rst
-+++ b/Documentation/gpu/nova/core/fsp.rst
-@@ -106,6 +106,8 @@ All FSP messages share a common header format consisting of two 32-bit words:
- - Bit 30: EOM (End of Message)
- - Bits 29:28: Packet sequence number
- - Bits 23:16: Source Endpoint ID
-+- Bits 15:8: Destination Endpoint ID
-+- Bits 3:0: MCTP header version (1)
+diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
+index de96b6745600b..cdb9a437cab23 100644
+--- a/Documentation/filesystems/porting.rst
++++ b/Documentation/filesystems/porting.rst
+@@ -1203,16 +1203,16 @@ will fail-safe.
  
- **NVDM header** (NVIDIA Vendor Defined Message):
+ ---
  
-diff --git a/drivers/gpu/nova-core/mctp.rs b/drivers/gpu/nova-core/mctp.rs
-index 90c642c91a724..f62e79f56b05a 100644
---- a/drivers/gpu/nova-core/mctp.rs
-+++ b/drivers/gpu/nova-core/mctp.rs
-@@ -42,13 +42,25 @@ bitfield! {
-         29:28 seq;
-         /// Source endpoint ID.
-         23:16 seid;
-+        /// Destination endpoint ID.
-+        15:8 deid;
-+        /// MCTP header version.
-+        3:0 version;
-     }
- }
+-** mandatory**
++**mandatory**
  
- impl MctpHeader {
--    /// Builds a single-packet MCTP header (`SOM=1`, `EOM=1`, `SEQ=0`, `SEID=0`).
-+    /// The MCTP header version that this driver uses.
-+    const VERSION: u32 = 1;
-+
-+    /// Builds the MCTP header of a message that fits in one packet: `SOM` and `EOM` set, the
-+    /// version set, and every other field zero.
-     pub(crate) fn single_packet() -> Self {
--        Self::zeroed().with_som(true).with_eom(true)
-+        Self::zeroed()
-+            .with_const_version::<{ Self::VERSION }>()
-+            .with_const_deid::<0>()
-+            .with_som(true)
-+            .with_eom(true)
-     }
+ lookup_one(), lookup_one_unlocked(), lookup_one_positive_unlocked() now
+ take a qstr instead of a name and len.  These, not the "one_len"
+ versions, should be used whenever accessing a filesystem from outside
+-that filesysmtem, through a mount point - which will have a mnt_idmap.
++that filesystem, through a mount point - which will have a mnt_idmap.
  
-     /// Returns whether this is a complete single-packet message (`SOM=1` and `EOM=1`).
+ ---
+ 
+-** mandatory**
++**mandatory**
+ 
+ Functions try_lookup_one_len(), lookup_one_len(),
+ lookup_one_len_unlocked() and lookup_positive_unlocked() have been
+@@ -1229,7 +1229,7 @@ already been performed such as after vfs_path_parent_lookup()
+ 
+ ---
+ 
+-** mandatory**
++**mandatory**
+ 
+ d_hash_and_lookup() is no longer exported or available outside the VFS.
+ Use try_lookup_noperm() instead.  This adds name validation and takes
+@@ -1370,7 +1370,7 @@ similar.
+ 
+ ---
+ 
+-** mandatory**
++**mandatory**
+ 
+ lock_rename(), lock_rename_child(), unlock_rename() are no
+ longer available.  Use start_renaming() or similar.
+diff --git a/fs/namei.c b/fs/namei.c
+index 2f877ed843dbd..9a0cb8775448f 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -2952,8 +2952,8 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,
+  * end_dirop - signal completion of a dirop
+  * @de: the dentry which was returned by start_dirop or similar.
+  *
+- * If the de is an error, nothing happens. Otherwise any lock taken to
+- * protect the dentry is dropped and the dentry itself is release (dput()).
++ * If the @de is an error, nothing happens. Otherwise any lock taken to
++ * protect the dentry is dropped and the dentry itself is released (dput()).
+  */
+ void end_dirop(struct dentry *de)
+ {
+@@ -3216,7 +3216,7 @@ EXPORT_SYMBOL(lookup_one);
+ /**
+  * lookup_one_unlocked - lookup single pathname component
+  * @idmap:	idmap of the mount the lookup is performed from
+- * @name:	qstr olding pathname component to lookup
++ * @name:	qstr holding pathname component to lookup
+  * @base:	base directory to lookup from
+  *
+  * This can be used for in-kernel filesystem clients such as file servers.
+@@ -3249,7 +3249,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);
+ /**
+  * lookup_one_positive_killable - lookup single pathname component
+  * @idmap:	idmap of the mount the lookup is performed from
+- * @name:	qstr olding pathname component to lookup
++ * @name:	qstr holding pathname component to lookup
+  * @base:	base directory to lookup from
+  *
+  * This helper will yield ERR_PTR(-ENOENT) on negatives. The helper returns
+@@ -3265,7 +3265,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);
+  * the i_rwsem itself if necessary.  If a fatal signal is pending or
+  * delivered, it will return %-EINTR if the lock is needed.
+  *
+- * Returns: A dentry, possibly negative, or
++ * Returns: A positive dentry, or
+  *	   - same errors as lookup_one_unlocked() or
+  *	   - ERR_PTR(-EINTR) if a fatal signal is pending.
+  */
+@@ -3387,7 +3387,7 @@ struct dentry *lookup_noperm_positive_unlocked(struct qstr *name,
+ EXPORT_SYMBOL(lookup_noperm_positive_unlocked);
+ 
+ /**
+- * start_creating - prepare to create a given name with permission checking
++ * start_creating - prepare to access or create a given name with permission checking
+  * @idmap:  idmap of the mount
+  * @parent: directory in which to prepare to create the name
+  * @name:   the name to be created
+@@ -3419,8 +3419,8 @@ EXPORT_SYMBOL(start_creating);
+  * @parent: directory in which to find the name
+  * @name:   the name to be removed
+  *
+- * Locks are taken and a lookup in performed prior to removing
+- * an object from a directory.  Permission checking (MAY_EXEC) is performed
++ * Locks are taken and a lookup is performed prior to removing an object
++ * from a directory.  Permission checking (MAY_EXEC) is performed
+  * against @idmap.
+  *
+  * If the name doesn't exist, an error is returned.
+@@ -3446,7 +3446,7 @@ EXPORT_SYMBOL(start_removing);
+  * @parent: directory in which to prepare to create the name
+  * @name:   the name to be created
+  *
+- * Locks are taken and a lookup in performed prior to creating
++ * Locks are taken and a lookup is performed prior to creating
+  * an object in a directory.  Permission checking (MAY_EXEC) is performed
+  * against @idmap.
+  *
+@@ -3475,7 +3475,7 @@ EXPORT_SYMBOL(start_creating_killable);
+  * @parent: directory in which to find the name
+  * @name:   the name to be removed
+  *
+- * Locks are taken and a lookup in performed prior to removing
++ * Locks are taken and a lookup is performed prior to removing
+  * an object from a directory.  Permission checking (MAY_EXEC) is performed
+  * against @idmap.
+  *
+@@ -3505,7 +3505,7 @@ EXPORT_SYMBOL(start_removing_killable);
+  * @parent: directory in which to prepare to create the name
+  * @name:   the name to be created
+  *
+- * Locks are taken and a lookup in performed prior to creating
++ * Locks are taken and a lookup is performed prior to creating
+  * an object in a directory.
+  *
+  * If the name already exists, a positive dentry is returned.
+@@ -3528,7 +3528,7 @@ EXPORT_SYMBOL(start_creating_noperm);
+  * @parent: directory in which to find the name
+  * @name:   the name to be removed
+  *
+- * Locks are taken and a lookup in performed prior to removing
++ * Locks are taken and a lookup is performed prior to removing
+  * an object from a directory.
+  *
+  * If the name doesn't exist, an error is returned.
+@@ -3549,11 +3549,11 @@ struct dentry *start_removing_noperm(struct dentry *parent,
+ EXPORT_SYMBOL(start_removing_noperm);
+ 
+ /**
+- * start_creating_dentry - prepare to create a given dentry
+- * @parent: directory from which dentry should be removed
+- * @child:  the dentry to be removed
++ * start_creating_dentry - prepare to access or create a given dentry
++ * @parent: directory of dentry
++ * @child:  the dentry to be prepared
+  *
+- * A lock is taken to protect the dentry again other dirops and
++ * A lock is taken to protect the dentry against other dirops and
+  * the validity of the dentry is checked: correct parent and still hashed.
+  *
+  * If the dentry is valid and negative a reference is taken and
+@@ -3586,7 +3586,7 @@ EXPORT_SYMBOL(start_creating_dentry);
+  * @parent: directory from which dentry should be removed
+  * @child:  the dentry to be removed
+  *
+- * A lock is taken to protect the dentry again other dirops and
++ * A lock is taken to protect the dentry against other dirops and
+  * the validity of the dentry is checked: correct parent and still hashed.
+  *
+  * If the dentry is valid and positive, a reference is taken and
 -- 
 2.53.0
 
