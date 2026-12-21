@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875356;
-	b=Al5cRx1oF9M36zBCxk+aMGb44g/IAzGZmQ0umlwbuE5kfBq5V9XSu6RaeeQng6sp98L9
-	 0sAtRNM4SimnWRrbPjCg8sW5ZcaED+/b0qXNVfwsMgfR9zlSSlO0ikcF5jX3kNqZ4hub0
-	 sD2v0+cU7vwMlcdG1fZXtq327cKtNlg2PoRmMIf5fsjjdFyEjZ3BKIhBl9DS90jQsd73B
-	 eQdt0HhW7LkOckXA3t2CXVQFhwwaCZVXDK0SwInzQZB48AfmUyknh2CijG5C/WwZPceSq
-	 Uy/ijXFw6Vuf3xxEFjKdY4bSalVohxycDiZS4L2EOiG59N8hzFWCpb9Ju0mh+CbYNZQ==
+	t=1797875358;
+	b=R6NATCaduR4lPjuiI8bKT7VsDTTXsfJmji/LOZZWJU1XhQT+8h1sjs3UT0GGFSPum7x2
+	 DxwyLQipdvo0oGirYH2OjjWOQMkFPjzUjMFM+g2rtab/t+h3oWzRMlXCd+GfAkcCE7/5j
+	 CwKqcdXcDBLyGWotQb19JuFzyLhuL9Hl54BLa06+jt1+uz4a7bR2rVrqqgIKjOOZw9Ouq
+	 M7ccgABfL9saT6+Xsze5p6yjrWdTP2Fjotm3clRykXOvk5WCFunKJv2Kit9JiNDSL8Wxo
+	 addK1rsnmcrGqFeXyK9Ub5mm/ytz+zahUxmbIQC9SsS1XaHKPo45VJeWL95aB+WVv6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SOLzZ/KlNM9J2QUPTBrM4odkRzOpkufAaPRwWeJsvJo=;
-	b=rUG2AABkGpUZFwPQw+PXM3gNS6IIHbweNTZSRlLlhVPq4KLisYaH6m+C/zFhlhTkF/II
-	 s2r2TH4/uOLOccT23//9rVvXWCvvX0op3RB8rfFomxJhogaXK5qE13cZmS4EC/gOaB1VA
-	 HZm4V7DBrcdkbDUvVgyzQtQtzbtN5+QWDtdlWmXbu9rv8wf7aPa6fqUcgAmbPtNhg3VRE
-	 BhNUlJf+JseDFpuVGkw3vlhePWfQt1nNoXMSMX40TC5gyVIvqgf/CMlFWMckyCZF8GmVs
-	 stq8SOBUph0nCTB+OM7eN4lmFBnnad67qUn6gr0FHZg27LC5+5xHHAmSCvjiOZ7olmw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=DmNyZSNta4UKWzKEeHFVfcUbXcVw2G+rBaOrZaElJfs=;
+	b=v+GQSuk2i0tRKisPMp8CGDPDfZMz11adfbfCnqvGdFklMXGyGlki1ukuUMg7n3Ab9jc6
+	 kQ4xZCgYLLB1F8Ra/iNERI7Bup9BzYnvdBqvjRdlODo0ZSMeOsmzZgxhmE6B3r2uciPJB
+	 2/d72ZkI1XM+BK6iW6DnqgEQVQ9yHJV0Af3pp+3LzjcfsKvrw7TE6Bf71ty5iqjOrz6Pf
+	 uQswBjVETAAVhkOgd39hu38+IeWfVTaOe1Apsq3VIFPVb2uKlxAF4raFxr6eVJ6toDwI5
+	 USXGwVzdon/paAyTWNZG0U8mg9//b+3RG52SMkyLZb1o8PADTGmQPhWTHYWn5JOPNjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7QhZlSE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y13Csni/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C93A61A8100;
-	Mon, 21 Dec 2026 17:49:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2225F61A8113;
+	Mon, 21 Dec 2026 17:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F7QhZlSE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4426F1F000DB;
-	Mon, 21 Dec 2026 17:49:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y13Csni/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC43E1F000DA;
+	Mon, 21 Dec 2026 17:49:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875356;
-	bh=SOLzZ/KlNM9J2QUPTBrM4odkRzOpkufAaPRwWeJsvJo=;
+	s=k20260515; t=1797875358;
+	bh=DmNyZSNta4UKWzKEeHFVfcUbXcVw2G+rBaOrZaElJfs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F7QhZlSEAwdAZVch8qcvUkd6CgHmHOaiIOYo7G+HFeVK8Vq8VLXE3g/xwiLEagE+y
-	 5dSDZUeJCor2COC08+6jb60HwE+JhZW5X5qTIwdIu5Ab5z42q4xpSe1OOxFBq27JkK
-	 YCOe2cgPDR4Ohs06x2rSQZ8TmBwu2IRqWLSbHJCrY8IzFjKQX3+kNt6sQb7+oqJK9a
-	 qOy7+/3ftuXjcwXaaGjRwSusP1xoN9Qud1tLhhlWoUN/bYupOSWkhUHYcip7+yZGrg
-	 7LLg9AFLPMQQTn0VKFVJwKQaZWCO7nX34/bKYgKXpWJQJfexVNzMN4qSE5/gkMprqD
-	 cBqKroHqapy+g==
+	b=Y13Csni/nGkM/aMqDrhOYnlhdJS4Tvvx30Yz8BmxE3U9vYt3aGGNIIyvr33CnyvOO
+	 bUHBnAOUQspOsraYPXwwpf34mSjdTVQJly8oxTGBYdKmEjd5DgBLuQaUXs1jG6dpqu
+	 IMPhakXBlWEsdbmxeUZLCnJNqfLn2oTzRPUFV74zHfJAfQWaZmtLxvGbeKvACHxqvq
+	 ouOVuuUhR5nf+REmOBIesd1xfppXcWhxd/71aRftPYyWpOr9vLJxecOXLWrzp5hRK/
+	 GkL2EuZpEcnsOriDC0E3QvuCFgqgIssCoH3uz7NUl8SqsD76LGZYWHidXWGz6IpaOD
+	 UxtXBDWJ0QKFQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Moshe Shemesh <moshe@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
 	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: tcp_metrics: fix the attribute length checks
-Date: Mon, 21 Dec 2026 12:08:11 -0500
-Message-ID: <20261221171316.1184659-1176-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] netlink: specs: devlink: fix resource-scope type
+Date: Mon, 21 Dec 2026 12:08:12 -0500
+Message-ID: <20261221171316.1184659-1177-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,320 +69,229 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Asbjørn Sloth Tønnesen <ast@fiberby.net>
 
-[ Upstream commit 4358a3e8e7cc986f3a589bc0251b7d6d73090faf ]
+[ Upstream commit bef8442f5ffab8b6b846199850247fe5e2d383f0 ]
 
-TCP_FASTOPEN_COOKIE_MAX is the longest cookie we accept, not the shortest
-one. Cookies are even sized, from 4 bytes up, and the ones Linux itself
-generates are 8 bytes, so a 16 byte minimum declares all but the longest
-cookie invalid. The reference policy kept under #if 0 in tcp_metrics.c
-spells it as a maximum, which is what .len means for NLA_BINARY.
+The correct type for resource-scope is flags, not enum:
 
-The IPv6 addresses err the other way. The policy uses
-NLA_POLICY_EXACT_LEN() for both, so a request carrying a longer address is
-rejected with -ERANGE, even though the spec advertises 16 bytes as a mere
-minimum. Were the policy generated from this spec, as kernel-policy: global
-promises, the check would turn into NLA_POLICY_MIN_LEN() and start
-accepting over-long addresses, of which nla_get_in6_addr() would take the
-first 16 bytes.
+- DEVLINK_RESOURCE_SCOPE_DEV is _BITUL(0) aka. 1, not 0.
+- DEVLINK_RESOURCE_SCOPE_PORT is _BITUL(1) aka. 2, not 1.
 
-Nothing generated changes. fopen-cookie is reply-only so it never gets a
-policy entry, and exact-len only feeds the policy (and the fixed size array
-form, which needs a sub-type).
+This patch also removes "enum-as-flags", as it is now redundant,
+these changes does not change the generated policy.
 
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Before this patch, this generated devlink-user.c function call:
+devlink_resource_scope_str(DEVLINK_RESOURCE_SCOPE_DEV) returned "port",
+not "dev", as it didn't use ffs() to convert the value.
+
+CC: Jiri Pirko <jiri@resnulli.us>
+CC: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Moshe Shemesh <moshe@nvidia.com>
+Reviewed-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Asbjørn Sloth Tønnesen <ast@fiberby.net>
 Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260912234337.308298-1-kuba@kernel.org
+Link: https://patch.msgid.link/20260925213918.204767-5-ast@fiberby.net
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4358a3e8e7cc` to the checked-out Linux v7.3.6 tree.** Its
-published TCP metrics specification describes Linux’s own 8-byte Fast
-Open cookie as invalid and a 17-byte IPv6 address as valid. Both
-descriptions contradict the implementation. The patch corrects three
-YAML lines, applies cleanly, and leaves the running kernel and generated
-userspace code unchanged. It qualifies under the documentation-fix
-exception.
+## Analysis: "netlink: specs: devlink: fix resource-scope type"
+(upstream bef8442f5ffab) for the v7.3.6 tree
 
-### Phase 1 — Commit message
+### Phase 1: Commit message
+- **1.1** Subsystem `netlink: specs: devlink`. The verb is "fix": the
+  `resource-scope` definition is declared as `enum` but should be
+  `flags`.
+- **1.2** Tags:
+  - Reviewed-by: Moshe Shemesh, Jakub Kicinski (YNL/netdev maintainer),
+    Hangbin Liu.
+  - CC: Jiri Pirko, Tariq Toukan.
+  - Link: patch.msgid.link/20260925213918.204767-5-ast@fiberby.net.
+    Applied by Paolo Abeni.
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3** The uapi values are `DEVLINK_RESOURCE_SCOPE_DEV = _BITUL(0) =
+  1` and `PORT = _BITUL(1) = 2`. The spec declares them as enum values 0
+  and 1. As a result, the generated libynl helper
+  `devlink_resource_scope_str(DEVLINK_RESOURCE_SCOPE_DEV)` returns
+  "port" instead of "dev". The message says the kernel policy does not
+  change.
+- **1.4** Nothing hidden: this is an explicit spec/documentation fix
+  with a described userspace-visible symptom.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `netlink: specs: tcp_metrics` · `fix` · Correct the
-length checks for two IPv6 address attributes and the Fast Open cookie.
-|
-| 1.2 Tags | `Signed-off-by: Jakub Kicinski <kuba@kernel.org>` ·
-`Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>` · `Signed-off-by:
-Paolo Abeni <pabeni@redhat.com>`. The fourth trailer is the `Link` to
-the [original submission](https://patch.msgid.link/20260912234337.308298
--1-kuba@kernel.org). |
-| 1.3 Body | The author identifies two mistakes in the YAML. It treats
-the maximum cookie length as a minimum and the exact IPv6 address length
-as a minimum. The message gives the ordinary 8-byte Linux cookie as a
-counterexample and `-ERANGE` as the kernel response to an oversized IPv6
-request attribute. It names no affected release or reported client
-failure. |
-| 1.4 Hidden fix | The subject states the fix directly. The defect is in
-the machine-readable description of the interface. |
+### Phase 2: Diff
+- **2.1** One file, `Documentation/netlink/specs/devlink.yaml`, +1/-2:
+  `type: enum` becomes `type: flags`, and the now-redundant `enum-as-
+  flags: true` on `resource-scope-mask` is removed.
+- **2.2** I regenerated code from the local spec and from the patched
+  spec with `tools/net/ynl/pyynl/ynl_gen_c.py`:
+  - **Kernel source and header:** identical before and after. The
+    regenerated output also matches the committed
+    `net/devlink/netlink_gen.c`, apart from the include filename, and
+    the policy stays `NLA_POLICY_MASK(NLA_U32, 0x3)`.
+  - **User header:** identical.
+  - **User source:** the only difference is one added line, `value =
+    ffs(value) - 1;`, in `devlink_resource_scope_str()`.
+- **2.3** Category: logic/type fix in generated userspace code, plus a
+  documentation correction. Before the fix, value 1 maps to "port" and
+  value 2 runs past the 2-entry strmap and returns NULL.
+- **2.4** The fix is obviously correct. Regression risk to the kernel is
+  zero because generated kernel code is byte-identical.
 
-### Phase 2 — Diff
+### Phase 3: Git history
+- **3.1** Blame shows that both the `resource-scope` definition and
+  `resource-scope-mask` come from 1bc45341a6ea4 ("devlink: Add resource
+  scope filtering to resource dump"), in next-20260410, i.e. v7.1. That
+  commit is in this tree.
+- **3.2** There is no Fixes: tag. The effective culprit is
+  1bc45341a6ea4, which is present here.
+- **3.3** This is patch 4/9 of the "netlink: specs: enum alignment
+  fixes" series. The other patches touch rt-link, ethtool, nl80211 and
+  tc specs and are independent of this one.
+- **3.4** The author (Asbjørn Sloth Tønnesen) is a regular YNL spec
+  contributor. Jakub, the YNL maintainer, reviewed it.
+- **3.5** No prerequisites. `git apply --check` of the upstream patch on
+  v7.3.6 succeeds cleanly.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`Documentation/netlink/specs/tcp_metrics.yaml`, with 3 additions and 3
-deletions. No function changes. |
-| 2.2 Hunks | `addr-ipv6` changes from minimum 16 to exactly 16 bytes.
-`fopen-cookie` changes from minimum 16 to maximum 16 bytes. `saddr-ipv6`
-changes from minimum 16 to exactly 16 bytes. The addresses are request
-selectors and reply fields. The cookie is a reply field. |
-| 2.3 Mechanism | Both live IPv6 policy entries use
-`NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr))`. Binary range validation
-returns `-ERANGE` outside that range. The Fast Open parser accepts
-nonempty cookies of even length from 4 through 16 bytes, Linux generates
-8-byte cookies, and the metrics reply emits the stored cookie length.
-The disabled reference policy also gives the cookie a 16-byte maximum. |
-| 2.4 Quality | Each edit corrects a demonstrated mismatch. The cookie
-edit describes the upper bound without purporting to encode every TCP
-option constraint. Both YAML versions pass schema validation. The
-generated userspace C source and header were byte-identical before and
-after. |
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` shows v1 (2026-09-11) and v2 (2026-09-25). The
+  applied version is v2, where Moshe asked for the redundant `enum-as-
+  flags` to be dropped.
+- **4.2** netdev, Jakub, Donald Hunter, Moshe and Paolo were on Cc.
+- **4.3** No bug report; the author found it by code inspection.
+- **4.4** The series patches are independent spec edits. It was applied
+  to net-next on 2026-09-29.
+- **4.5** The thread has no stable nominations, objections or NAKs.
+  Hangbin Liu replied with a Reviewed-by.
 
-### Phase 3 — Git history
+### Phase 5: Code semantics
+- **5.1–5.3** The only affected generated function is
+  `devlink_resource_scope_str()` in the user-space libynl `devlink-
+  user.c`, which is built from the spec under `tools/net/ynl`.
+- **5.4** I found no in-tree caller of `devlink_resource_scope_str` in
+  `tools/` or the selftests. The Python YNL already decoded the
+  attribute correctly, because `ynl.py` honours `enum-as-flags`. Other
+  spec consumers (the rendered netlink docs and third-party generators)
+  currently see dev=0 / port=1, which is wrong.
+- **5.5** Sibling spec problems are fixed in the same series.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | All three incorrect lines came from `85674625e0bc2`, which
-introduced the YAML specification. The file is absent at v6.10 and
-present at v6.11-rc1 and v6.11. The introducing commit is an ancestor of
-local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes` trailer to follow. Blame
-and the introducing diff independently identify the origin. |
-| 3.3 File history | The only subsequent local changes to the file added
-a YAML document marker and adjusted bracket spacing. The candidate was
-submitted as patch 1 of 2. |
-| 3.4 Author | Jakub Kicinski authored the original TCP metrics spec and
-is listed as a YNL and networking maintainer. His path-limited history
-also includes corrections to conntrack and devlink specifications. |
-| 3.5 Prerequisites | The checkout’s legacy Generic Netlink schema and
-generator already understand both replacement keys. The candidate
-applies independently of patch 2. |
+### Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The buggy spec lines are present (lines
+  161 and 893), and the uapi defines `_BITUL` masks.
+- **6.2** Applies cleanly.
+- **6.3** No other fix for this is present.
 
-### Phase 4 — Mailing-list research
+### Phase 7: Subsystem
+- Devlink netlink spec, i.e. documentation plus the source for codegen.
+  Peripheral. YNL specs are actively developed.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID and found
-one revision, v1. Hangbin Liu reviewed patch 1. The five-message thread
-contains no objection, change request, or stable nomination. [Review thr
-ead](https://lore.kernel.org/netdev/20260912234337.308298-1-
-kuba@kernel.org/T/) |
-| 4.2 Recipients | `b4 dig -w` identified Jakub Kicinski, David Miller,
-Eric Dumazet, Paolo Abeni, Andrew Lunn, Simon Horman, Donald Hunter, and
-`netdev@vger.kernel.org`. The recipients included both listed YNL
-maintainers. |
-| 4.3 Bug report | The commit links to the patch submission. Neither the
-commit nor the retrieved thread identifies a failing application, a
-reporter, or an affected-user count. |
-| 4.4 Series | Patch 2, `1a523f29fe4f`, corrects the RTT shift and unit
-descriptions. It changes separate fields and supplies no prerequisite.
-[Companion
-patch](https://patch.msgid.link/20260912234337.308298-2-kuba@kernel.org)
-|
-| 4.5 Stable discussion | **Unverified beyond the original thread.** The
-stable archive returned HTTP 403, b4’s stable-list searches returned
-server errors, and the mirror requests failed. The web index returned no
-matches. This did not affect the decision. |
+### Phase 8: Impact and risk
+- **8.1** Affected: users of the in-tree C libynl devlink helper and
+  anyone reading or consuming the devlink spec. Kernel runtime is
+  unaffected.
+- **8.2** Triggered whenever the helper is called with a scope value. No
+  security relevance.
+- **8.3** Wrong or NULL string from a helper, and incorrect documented
+  values. Severity is LOW.
+- **8.4** Benefit is low but real: it corrects the spec and docs for a
+  uapi present in this tree. Risk is essentially zero: I verified that
+  generated kernel code is identical, and the user-side change is one
+  correct line.
 
-### Phase 5 — Code semantics
+### Phase 9: Synthesis
+**For backporting:**
+- It is a real, verified error in a spec that ships with this tree.
+- It is a documentation/spec correction with zero kernel risk.
+- It was reviewed by the YNL maintainer and applies cleanly.
+- The feature has been present since v7.1.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff modifies no functions. The relevant
-implementation is the family policy, the GET and DEL handlers, and the
-metrics reply formatter. |
-| 5.2 Callers | `tcp_metrics_nl_cmd_get()` and
-`tcp_metrics_nl_cmd_del()` call the address parsers. GET calls
-`tcp_metrics_fill_info()` for a matching entry. Dumps reach the same
-formatter through `tcp_metrics_nl_dump()` and `tcp_metrics_dump_info()`.
-|
-| 5.3 Callees | `__parse_nl_addr()` reads IPv6 attributes with
-`nla_get_in6_addr()`. `tcp_metrics_fill_info()` emits IPv6 addresses
-with `nla_put_in6_addr()` and positive-length cookies with `nla_put()`
-using `tfom->cookie.len`. [TCP metrics
-implementation](/home/sasha/linux-cve/net/ipv4/tcp_metrics.c:628) |
-| 5.4 Reachability | Userspace reaches these handlers through the
-registered Generic Netlink family. GET and dump carry no administrative
-permission flag. DEL requires `CAP_NET_ADMIN`. For a single GET or DEL,
-Generic Netlink parses the attributes against the policy before calling
-the handler. |
-| 5.5 Similar pattern | The local MPTCP path-manager spec already uses
-`exact-len: 16` for its binary IPv6 address. [MPTCP
-specification](/home/sasha/linux-
-cve/Documentation/netlink/specs/mptcp_pm.yaml:108) |
+**Against backporting:**
+- Low severity.
+- No in-tree caller of the affected helper.
+- It went through net-next with no Fixes: tag.
 
-### Phase 6 — Local applicability
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS.
+2. Fixes a real bug: PASS. The wrong spec type and wrong helper output
+   are verified.
+3. Important issue: FAIL on severity alone. It is covered by the
+   documentation/spec-fix exception.
+4. Small and contained: PASS (3 lines, one YAML file).
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. All three incorrect bounds are present in the [local TCP
-metrics spec](/home/sasha/linux-
-cve/Documentation/netlink/specs/tcp_metrics.yaml:32). |
-| 6.2 Apply check | The local spec and the candidate’s parent have the
-identical Git blob `13144aeed31a5`. `git apply --check --verbose`
-passed. No backport adjustment is needed. |
-| 6.3 Equivalent fix | The file history and current contents confirm
-that no local change corrected these fields. The handwritten kernel
-policy already implements the intended address bounds. |
+**Exception category:** documentation fix. The spec documents uapi
+values that are wrong for this tree.
 
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — TCP metrics is a userspace
-networking interface. The change is confined to its published YNL
-specification. |
-| 7.2 Activity | The latest 20 non-merge changes under
-`Documentation/netlink/specs` include active corrections to several
-families. The TCP metrics file itself has only three commits in local
-history. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | The direct beneficiaries are developers and tools
-reading the TCP metrics YAML. The YNL installation rules distribute this
-file. |
-| 8.2 Trigger | Evaluating the published bounds is sufficient to expose
-the defect. Before the patch, an 8-byte cookie fails its declared
-minimum and a 17-byte IPv6 address satisfies its declared minimum.
-Afterward, both are classified correctly. No timing condition is
-involved. How often an application enforces these checks is unverified.
-|
-| 8.3 Severity | **LOW** — the shipped specification gives incorrect
-guidance. No runtime crash, corruption, or security failure was
-established. |
-| 8.4 Trade-off | The benefit is an accurate, installable description of
-an existing interface. Regression risk is very low. Generated userspace
-source, userspace header, UAPI header, and rendered RST were identical.
-Explicitly requesting *kernel-policy* generation changed exactly the two
-IPv6 entries from minimum to exact length. The running family uses its
-handwritten policy. |
-
-### Phase 9 — Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** concrete counterexamples in both directions,
-agreement with the implementation, independent review, clean
-application, and identical generated userspace artifacts. **Against:**
-low severity and no demonstrated application failure. **Unresolved:**
-downstream incidence and any separate stable-list discussion. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Source
-inspection, schema validation, boundary checks, and generation
-comparisons agree. **2. Real user-facing bug — PASS.** The installable
-spec misdescribes values the interface actually produces and accepts.
-**3. Serious runtime issue — FAIL.** The verified impact is
-documentation correctness. **4. Small and contained — PASS.** Three
-replacements in one file. **5. No new feature or API — PASS.** Existing
-attributes retain their meaning. **6. Applies locally — PASS.** The
-preimage matches and the apply check succeeds. |
-| 9.3 Exception | The requested **documentation-fix exception** applies.
-Correcting which byte lengths the published interface declares valid
-gives users a concrete benefit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 Decision | Take the standalone specification correction for
-v7.3.6. |
+The fix corrects how the devlink netlink spec describes a uapi bitmask
+that exists in 7.3. It has zero effect on generated kernel code and
+fixes the generated userspace string helper. With no risk and a small
+real benefit, it fits the documentation-fix exception.
 
 ### Verification
-
-- **Phase 1:** Read the Git commit object, author, committer, full
-  message, and trailers. Matched the supplied subject and patch to
-  `4358a3e8e7cc986f3a589bc0251b7d6d73090faf`.
-- **Phase 2:** Inspected the three Git hunks, `--numstat`, the YAML
-  operation lists, `tcp_metrics_nl_policy`, Netlink range validation,
-  the Fast Open constants, parser, and cookie generator. [Fast Open
-  constants](/home/sasha/linux-cve/include/linux/tcp.h:85) · [Binary
-  range validation](/home/sasha/linux-cve/lib/nlattr.c:197)
-- **Phase 3:** Ran line-limited blame, inspected the introducing commit,
-  compared release-tag trees, checked ancestry, and searched file- and
-  author-scoped history. Checked the YNL and networking entries in
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:30079).
-- **Phase 4:** Ran `b4 dig` in match, revision, recipient, and mbox
-  modes. Read both submissions, both review replies, and the patchwork
-  reply. The direct web viewer could not open the thread, but the b4
-  mbox supplied it. Separate stable-list searches through HTTP, b4,
-  public mirrors, and the web index yielded no verifiable discussion.
-- **Phase 5:** Semcode was unavailable. Used Git and source searches to
-  trace family registration, permissions, policy parsing, GET, DEL,
-  dump, and reply emission. Checked the sibling MPTCP declaration.
-  [Generic Netlink dispatch](/home/sasha/linux-
-  cve/net/netlink/genetlink.c:1182)
-- **Phase 6:** Verified the tag, Makefile version, `HEAD`, matching
-  preimage blobs, clean apply, unchanged working copy of the spec, and
-  absence of a local equivalent. Initial sandbox commands failed during
-  mount setup. The checkout checks succeeded on retry.
-- **Phase 7:** Inspected the last 20 non-merge subsystem changes, the
-  target file’s local history, and the YNL build and install rules. [YNL
-  build rules](/home/sasha/linux-
-  cve/tools/net/ynl/generated/Makefile:25)
-- **Phase 8:** Validated both specs against `genetlink-legacy.yaml`.
-  Evaluated 16- and 17-byte addresses and 4-, 8-, 16-, and 18-byte
-  cookies. Ran the checkout’s generators on both inputs and compared the
-  outputs byte for byte. These were specification and generator tests.
-  No live client failure was reproduced.
-- **Phase 9:** Checked upstream ancestry and read the checkout’s stable
-  rules. The decision rests on the verified documentation defect, the
-  clean local application, and the requested documentation exception.
+- [Phase 1] Parsed the tags: three Reviewed-by (including Jakub
+  Kicinski). No Fixes:, Reported-by or stable Cc.
+- [Phase 2] Diff is in `devlink.yaml` only, +1/-2.
+- [Phase 2] Regenerated kernel source/header and user source/header from
+  the local spec and the patched spec. Only diff: `value = ffs(value) -
+  1;` in the user `devlink_resource_scope_str()`. Patched kernel output
+  matches the committed `net/devlink/netlink_gen.c`, with policy
+  `NLA_POLICY_MASK(NLA_U32, 0x3)`.
+- [Phase 2] The generated strmap has 2 entries indexed 0 and 1, so
+  without `ffs()`, DEV (1) gives "port" and PORT (2) gives NULL.
+  Verified from the generated output and `_put_enum_to_str_helper()`.
+- [Phase 3] `git blame`: lines from 1bc45341a6ea4, contained in
+  next-20260410 (v7.1 cycle) and present in this tree.
+- [Phase 3] Upstream commit bef8442f5ffab is in origin/master (`git
+  describe --contains`: next-20260929).
+- [Phase 4] `b4 dig -a`: v1 on 2026-09-11, v2 0/9 on 2026-09-25; the
+  applied version is v2 patch 4/9.
+- [Phase 4] Thread mbox: Hangbin Liu Reviewed-by; patchwork bot says
+  applied to net-next by Paolo; no stable discussion or NAKs.
+- [Phase 5] grep of `tools/net/ynl` and the selftests found no callers
+  of `devlink_resource_scope_str` or users of `resource_scope`.
+- [Phase 5] `pyynl/lib/ynl.py` lines 801 and 930 honour `enum-as-flags`,
+  so Python decoding was already correct.
+- [Phase 6] `git describe`: v7.3.6. The uapi header defines
+  `DEVLINK_RESOURCE_SCOPE_DEV`/`PORT` as `_BITUL` masks. `git apply
+  --check` of the upstream patch succeeds.
+- UNVERIFIED: whether any out-of-tree consumer of libynl or the spec
+  actually calls this helper or relies on these values.
 
 **YES**
 
- Documentation/netlink/specs/tcp_metrics.yaml | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ Documentation/netlink/specs/devlink.yaml | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/Documentation/netlink/specs/tcp_metrics.yaml b/Documentation/netlink/specs/tcp_metrics.yaml
-index d42e8571efe00..779e8a22b765e 100644
---- a/Documentation/netlink/specs/tcp_metrics.yaml
-+++ b/Documentation/netlink/specs/tcp_metrics.yaml
-@@ -32,7 +32,7 @@ attribute-sets:
-         name: addr-ipv6
-         type: binary
-         checks:
--          min-len: 16
-+          exact-len: 16
-         byte-order: big-endian
-         display-hint: ipv6
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 584fa11591b15..292ecd8dc648f 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -158,7 +158,7 @@ definitions:
        -
-@@ -63,7 +63,7 @@ attribute-sets:
-         name: fopen-cookie
-         type: binary
-         checks:
--          min-len: tcp-fastopen-cookie-max
-+          max-len: tcp-fastopen-cookie-max
+         name: entry
+   -
+-    type: enum
++    type: flags
+     name: resource-scope
+     entries:
        -
-         name: saddr-ipv4
+@@ -903,7 +903,6 @@ attribute-sets:
+         name: resource-scope-mask
          type: u32
-@@ -73,7 +73,7 @@ attribute-sets:
-         name: saddr-ipv6
-         type: binary
-         checks:
--          min-len: 16
-+          exact-len: 16
-         byte-order: big-endian
-         display-hint: ipv6
-       -
+         enum: resource-scope
+-        enum-as-flags: true
+         doc: |
+           Bitmask selecting which resource classes to include in a
+           resource-dump response. Bit 0 (dev) selects device-level
 -- 
 2.53.0
 
