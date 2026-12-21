@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873202;
-	b=LKRyoj5KmfLRGlTdRMW0Od1n1BWTg6+CynwLKIK6TplafXKkWFTD4krxLtCffRnYrsVf
-	 6DPiHkzNJ0lYVsVmBYHVLJCdnYaK9g8/O9RKJFidh6rPbJPrA8fsLqUmEW3F9dRpzED3b
-	 caqMnBNGa323UXlFvCXeF4K3jxE0sa/SuERs6Go4sETHjdYI0GOaWsplGVZoNrpr7sME4
-	 mE7FBkF4XH8eON0OGnqKKkUgKtbHiWDBnuiGROfO5eer8Nx/jkPWAW6lvFMCzfRMX+EhJ
-	 vNujlsMIvKJB+8NQRZV+sWTRBc+1awt28rDacZ5qqft+tc9KCVQNg6GFGkeeGRYspZA==
+	t=1797873213;
+	b=wjNV0ZVnT5Kgpx3LbRPgwLWSdLMH9fZ4QyabyD8qp7ll9QoObiGEFrjSDLSrgAGy+mki
+	 wKTTIgFmym9gjW1sEdq91sPZ+WPAK6OH0q8Jm0UFXT1UzzggT8Ou46MWdmGDZp8QO87qd
+	 70qI63y0u46haCc2uY0GcFgiJL9RmtGsbrN2FjzNgM1z588348QFWHEvbVymcrJyQh85m
+	 8GwlbLHKsZ86zudaKSBbBx3K2rhUoNX1dtmDpeLXsEXbNcdjMfKuYppjh6I3VzWiLKrL3
+	 ZyvdFOVkcsiX42hsUNG+C2WvRGI3bh59ZmPZr/7dVcflyiiI9/tIlgbza9EikrX99Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873213;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=xwpEngxidCjxbHmJfqRhvUjf3lr30rYrWerozBdkEKA=;
-	b=DATEX0OyxFqRbii6Y60p0mThzA2R/MPkfKXZ7dePkHUdjOh+dCf9NEYsLyZHZffwXbE/
-	 CUxHeBDdiBL8xcR3cD7vbDPt5BlRr/PryLyLJzv6rZxEEN6iEdroZ5UsKqiFjLv/c/EW1
-	 Mi8jvu3MSOsHlDWl4Ftfk6OXlpjD3aKYSJ26kNf/bXl1SpBX7YkG0bJzs00MnUTIIW1AE
-	 dA7ofprfYFhAa1mUjpVpfLE4o4kEc5nDv/38E9o5TA5GgIITSV5hToJfqABJfubpvOSNm
-	 2MgvmOznzD8728g/3+MJeLqogGBMQEv0BlioQpiPXKutp31BApjS/gLuEJbxrsMkcnA==
+	bh=zt8kIcyhHuKAq9rgrJ1qqc0mK+Gr1C+2EqQXyMb4pG0=;
+	b=A0hq6V+5lJkyX4PYzldUxiOZWpm2vmgrNHC4UhekYUSSzc3x9APwmLnpOmqnprzkSbfM
+	 KfjjVP4OvYTyfqYYKjd78Xovr4SRlu5z/XuAL3bAHHPnyyyco/d45b5JaCuyieEtOw1GR
+	 mM1iLki6wuoWJc7/xAZhIY8IPblE4AxzNbVmY2yNgdhN3wHXmUKJ+9YypPqsFVBglNHwb
+	 1C+TBg59iPcklZ3laLn8pqbKgQ5tWfXJll7N6g7gv7M26M9sszdfuLzzBrm8ZxfV8EfWu
+	 qcn0WOXUCF/BP5yiYIj7IbtpQvn2WVapFYp+olZLeUwXIi3rOWBTt6Tg1rJI6E8Hm4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZaEhXqf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+IR27Rp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B90606A688;
-	Mon, 21 Dec 2026 17:13:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1C1606A339;
+	Mon, 21 Dec 2026 17:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZaEhXqf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3521F000DA;
-	Mon, 21 Dec 2026 17:13:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+IR27Rp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF361F00AE7;
+	Mon, 21 Dec 2026 17:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873201;
-	bh=xwpEngxidCjxbHmJfqRhvUjf3lr30rYrWerozBdkEKA=;
+	s=k20260515; t=1797873212;
+	bh=zt8kIcyhHuKAq9rgrJ1qqc0mK+Gr1C+2EqQXyMb4pG0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OZaEhXqfmeDIxq5bT4ghNGMfjrYIAkWHIkXyo8eFoEMFycTMp5rGZWLAGr6xJjZnZ
-	 PxTlYJJqBJB5Io79NRsN8TJEBeN5KrGicVKow8qD0l1SaBYvWW9v1om5I6QJJDDz/J
-	 g3XabqR3kqF3b3U/OLAglVKcg88Nlk23dPBMwIHt1Xa9XX0wR8U6rv3SrU4GVq1iP3
-	 hZxzEfBFlD2bnEJY+RTPueR4OgGPY9HEBBCi7YVDGnBGoIWruKIknC3c4z/+GlA+g0
-	 gAo9q0ryyWa9RAcL0AA60Qp3EgboUb5rKNtG8Dt1j7t6+YpLMRW009FNrQNSMKxb/o
-	 Veml9e/8uCGvg==
+	b=i+IR27RpWGfxiL/v15j9Nu2IBCeIqzXhGVIpNJdY3h4PjxIVFPq4rCHk4yskiIPoG
+	 nGlNG2sAN7Ueo4WxUp+vUsOpDLdNrmH8WzrsxVLOaR9eTPaf0k4z42uJrZUsXdbdI9
+	 VwDlngh/Yy/qZMXi2eYMI9ltmtdN1VVUwXVDy3uw65/VQQUbOJ4JrZOgLmgNxQr529
+	 HrYCl7dwmJpYmjMQEZSM8v5rrq3YCEIa7ICDCcBmvPiIMz9lREsLutA+YlacDKVMYW
+	 j+90qcLD3xfuuxXhVG51ePj5mwH08cw2C9JzqknIcwhh0LELDfDxwWJHDcUnOrJeGI
+	 DkbINLORpJhqg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ksmbd: doc: update RDMA feature support status
-Date: Mon, 21 Dec 2026 11:48:38 -0500
-Message-ID: <20261221171316.1184659-3-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: kernel-doc: inform that '@' applies to other fields
+Date: Mon, 21 Dec 2026 11:48:45 -0500
+Message-ID: <20261221171316.1184659-10-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,174 +69,265 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 9d390dca544f0d40066b7dd8f859198ea3cd1299 ]
+[ Upstream commit 5fccf2b932d6bfbf5340d9087b533f6821d6d9bc ]
 
-ksmbd supports SMB3 encryption over RDMA, while signing over RDMA is
-still under development. Update the feature status table accordingly.
+The '@' sign applies to struct members, union members, and enum
+values as well as function parameters. Document that.
 
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260911184213.4143776-1-rdunlap@infradead.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting it (**YES**). It's a two-line doc change, and in
-v7.3.6 the current table line is wrong. RDMA encryption support landed
-in v7.3 itself, but the doc still says "Signing/Encryption over RDMA:
-Planned for future". The patch corrects that, and it applies cleanly to
-this tree.
+The documentation correction in `5fccf2b932d6` should be backported to
+the checked-out **Linux v7.3.6** tree. Its guide says `@name` denotes a
+function parameter. I ran this tree’s kernel-doc on four examples and
+verified that it also formats struct members, union members, and enum
+values exactly as the patch describes. The patch applies cleanly and
+changes one sentence.
 
-## Phase 1: Commit message
-- **1.1** Record: subsystem `ksmbd: doc:`; verb "update"; it makes the
-  RDMA feature-status table match what the code does.
-- **1.2** Record: the only tag is `Signed-off-by: Namjae Jeon` (ksmbd
-  maintainer). There is no Fixes:, Reported-by:, Reviewed-by:, Tested-
-  by:, Link: or Cc: stable.
-- **1.3** Record: the message says ksmbd supports SMB3 encryption over
-  RDMA, while signing over RDMA is still under development. The table
-  currently says both are "Planned for future", so the doc understates
-  what the code does. There is no runtime bug.
-- **1.4** Record: this is not a hidden code fix. It only corrects
-  documentation.
+### Phase 1 · Commit message
 
-## Phase 2: Diff
-- **2.1** Record: `Documentation/filesystems/smb/ksmbd.rst`, +2/−1, one
-  table row in the feature-status table. No code is touched.
-- **2.2** Record: the row "Signing/Encryption over RDMA — Planned for
-  future" becomes "Signing over RDMA — Under development" plus
-  "Encryption over RDMA — Supported".
-- **2.3** Record: documentation correction (exception category 5).
-- **2.4** Record: there is no runtime regression risk. The RST table
-  column widths are kept: the new labels are padded to the same
-  30-character column as the old one.
+- **1.1 Record:** Subsystem `docs: kernel-doc`. The action verb is
+  “inform.” The stated intent is to document the other meanings of `@`
+  in kernel-doc descriptive text.
+- **1.2 Record:** The complete trailer list is `Signed-off-by: Randy
+  Dunlap <rdunlap@infradead.org>`, `Signed-off-by: Jonathan Corbet
+  <corbet@lwn.net>`, and `Message-ID:
+  <20260911184213.4143776-1-rdunlap@infradead.org>`. There are no other
+  trailers.
+- **1.3 Record:** The author identifies an omission in the guide and
+  names the three missing cases. The message reports no crash, build
+  failure, affected release, or user incident.
+- **1.4 Record:** This is an explicit documentation correction. The diff
+  contains no hidden implementation fix.
 
-## Phase 3: Git history
-- **3.1** Record: the stale row came in with earlier feature-status doc
-  commits (fdfd6dde43286, 23aa1873ce0a3). Encryption over RDMA was added
-  by 05c978948ea55 "ksmbd: add SMB Direct RDMA encryption transform",
-  and `git merge-base --is-ancestor 05c978948ea55 v7.3` confirms that
-  commit is in v7.3. So the doc has been wrong from v7.3 on.
-- **3.2** Record: no Fixes: tag. The matching code commit is
-  05c978948ea55, and it is in this tree.
-- **3.3** Record: the upstream commit is 9d390dca544f0. Patch 1/2 of the
-  same series (6d24754c9154a, "update SMB3 multichannel support status")
-  is a separate hunk, and this patch does not depend on it. A later doc
-  commit, 6376f62089fc2, only builds on top of this one.
-- **3.4** Record: the author, Namjae Jeon, is the ksmbd maintainer and
-  also wrote the RDMA encryption code.
-- **3.5** Record: there are no prerequisites. `git apply --check`
-  succeeds on v7.3.6 with a one-line offset, because patch 1/2 is absent
-  here.
+### Phase 2 · Diff
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig` found the posting as `[PATCH 2/2] ksmbd: doc:
-  update RDMA feature support status` (https://patch.msgid.link/20260824
-  114405.8108-2-linkinjeon@kernel.org). The thread contains only the two
-  patches and no replies.
-- **4.2–4.5** Record: there was no review discussion, no NAK and no
-  stable discussion. This is expected for a maintainer's own doc patch.
-  I did not search for a separate bug report because none exists.
+- **2.1 Record:** One file, `Documentation/doc-guide/kernel-doc.rst`,
+  with two lines added and one removed. One prose hunk changes. No
+  function is modified.
+- **2.2 Record:** The `@parameter` entry formerly named only function
+  parameters. The replacement also names struct members, union members,
+  and enum values. It preserves the explanation that `@` provides
+  formatting without creating a cross-reference. [Local
+  guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
+  doc.rst:424)
+- **2.3 Record:** The defect is incomplete reference documentation. A
+  reader looking up inline markup receives an incomplete list of
+  supported uses.
+- **2.4 Record:** The change is minimal and matches the tested formatter
+  output. It edits no parser, build rule, API, or running-kernel path.
 
-## Phase 5: Code check
-- **5.1–5.4** Record: no functions are changed, so there are no callers
-  to trace. I checked that the doc claim holds in this tree:
-  - `decode_rdma_ctx()` (`fs/smb/server/smb2pdu.c:1818`) accepts only
-    `SMB2_RDMA_TRANSFORM_ENCRYPTION`.
-  - `build_rdma_ctx()` advertises encryption or NONE.
-  - `SMB2_RDMA_TRANSFORM_SIGNING` is defined in
-    `fs/smb/common/smb2pdu.h`, but no `fs/smb/server/*.c` file
-    references it.
+### Phase 3 · Git history
 
-  So for v7.3.6, "Encryption: Supported, Signing: Under development" is
-accurate.
-- **5.5** Record: not applicable.
+- **3.1 Record:** Blame attributes the sentence to Jani Nikula’s
+  `17defc282fe6`, “Documentation: add meta-documentation for Sphinx and
+  kernel-doc.” Ancestry checks place it after v4.7 and in v4.8-rc1,
+  v4.8, and local `HEAD`. The wording dates to v4.8.
+- **3.2 Record:** There is no `Fixes:` target to follow. The origin
+  above was established independently through blame.
+- **3.3 Record:** File history includes `dd3e817e879c8`, which added
+  nearby `%CONST` examples, and `213a1765719d4`, which documented
+  `define` elsewhere in the guide. Neither is a prerequisite. The latter
+  accounts for the **only** file difference between local `HEAD` and the
+  candidate’s parent.
+- **3.4 Record:** Randy Dunlap is a listed documentation reviewer and
+  authored earlier guide corrections, including the `%CONST` examples.
+  Jonathan Corbet, who signed off and committed the change, is the
+  listed documentation maintainer. [MAINTAINERS](/home/sasha/linux-
+  cve/MAINTAINERS:7793)
+- **3.5 Record:** The commit cites no prerequisite. It uses existing
+  markup, and its diff applies independently to the local file.
 
-## Phase 6: This tree
-- **6.1** Record: `git describe HEAD` gives v7.3.6. Line 116 of the doc
-  still reads "Signing/Encryption over RDMA   Planned for future.",
-  which is wrong here.
-- **6.2** Record: the patch applies cleanly (one-line offset).
-- **6.3** Record: there are no ksmbd server RDMA commits between v7.3
-  and v7.4-rc5 (`git log -i --grep=rdma v7.3..origin/master --
-  fs/smb/server` is empty). Mainline and 7.3.y have the same RDMA
-  feature set, so the mainline doc text fits this tree exactly.
+### Phase 4 · Mailing lists
 
-## Phase 7: Subsystem
-- **7.1** Record: ksmbd documentation (fs/smb). Peripheral, since it is
-  doc-only.
-- **7.2** Record: ksmbd is under active development, and the doc has
-  lagged behind the code.
+- **4.1 Record:** `b4 dig` matched the submission by author and subject
+  after its patch-ID query returned a server error. `b4 dig -a` found
+  one revision, v1. The retrieved thread contains the patch and Corbet’s
+  reply, “Applied, thanks.” Neither message raises an objection,
+  requests changes, or nominates it for stable.
+  [Submission](https://lore.kernel.org/linux-
+  doc/20260911184213.4143776-1-rdunlap@infradead.org/) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  doc/87a4pi9w30.fsf@trenco.lwn.net/)
+- **4.2 Record:** `b4 dig -w` identified Randy Dunlap, Jonathan Corbet,
+  Shuah Khan, Mauro Carvalho Chehab, `linux-doc`, and `linux-kernel`.
+  Corbet’s reply confirms his involvement. The thread contains no
+  independent test report.
+- **4.3 Record:** There is no `Reported-by:` or bug-report link, and the
+  retrieved thread identifies no affected-user count.
+- **4.4 Record:** The submission was a single unnumbered `[PATCH]`. `b4`
+  found no companion patch or later revision.
+- **4.5 Record:** A web search restricted to the stable archive returned
+  no results. Direct archive queries were inaccessible, so separate
+  stable-list discussion remains **unverified** and carries no weight in
+  the decision.
 
-## Phase 8: Impact and risk
-- **8.1–8.3** Record: this affects ksmbd admins deciding whether to rely
-  on SMB Direct with encryption. As things stand, the 7.3.y docs wrongly
-  say the feature does not exist. Severity is LOW, since nothing breaks
-  at runtime.
-- **8.4** Record: the benefit is small but real: accurate docs for a
-  feature that ships in 7.3.y. The risk is zero, as nothing outside
-  Documentation/ changes.
+### Phase 5 · Code semantics
 
-## Phase 9: Synthesis
-- **For:** it is a documentation fix (an explicitly allowed category);
-  the doc is factually wrong in this tree; the code it describes is in
-  v7.3 and unchanged since; it applies cleanly; there is no runtime
-  risk.
-- **Against:** no functional bug is fixed; it is a status update rather
-  than a crash fix.
-- **Unresolved:** none that affects the verdict.
+- **5.1 Record:** No function changes. The relevant existing
+  implementation is `RestFormat`, whose `type_param_ref` rule converts
+  `@name` to reStructuredText strong emphasis. [Formatter
+  rule](/home/sasha/linux-cve/tools/lib/python/kdoc/kdoc_output.py:291)
+- **5.2 Record:** The kernel-doc command selects `RestFormat` for
+  reStructuredText output. The Sphinx `kernel-doc` directive also
+  invokes the documentation libraries to parse and render source
+  comments. [Command](/home/sasha/linux-cve/tools/docs/kernel-doc:325) ·
+  [Sphinx directive](/home/sasha/linux-
+  cve/Documentation/sphinx/kerneldoc.py:223)
+- **5.3 Record:** `output_highlight()` passes descriptive text to
+  `highlight_block()`, which applies the substitutions. The `@name` rule
+  emits `**name**` without a cross-reference target. [Highlighting
+  implementation](/home/sasha/linux-
+  cve/tools/lib/python/kdoc/kdoc_output.py:117)
+- **5.4 Record:** I exercised the userspace command on a function,
+  struct, union, and enum, each with an inline `@name` in its
+  description. All four produced the expected emphasis. The command
+  exited successfully with empty stderr.
+- **5.5 Record:** The same guide already documents `@member:`
+  declaration entries for structs, unions, and enums. It also shows
+  inline member references such as `@bar2` and `@foo.bar2`. The
+  correction makes the highlighting reference consistent with those
+  examples. [Declaration syntax](/home/sasha/linux-
+  cve/Documentation/doc-guide/kernel-doc.rst:178) · [Inline
+  examples](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
+  doc.rst:318)
 
-Stable rules checklist:
-1. Obviously correct and tested: PASS. The claim matches the v7.3.6
-   code.
-2. Fixes a real issue: PASS. Inaccurate docs in this tree.
-3. Important: FAIL in the strict sense, but doc fixes are an allowed
-   exception.
-4. Small: PASS (+2/−1).
-5. No new features or APIs: PASS.
-6. Applies here: PASS.
+### Phase 6 · Local applicability
 
-**9.3** Exception category: documentation fix. **9.4** The decision is
-YES: it fixes documentation that is wrong in 7.3.y at no risk.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile independently reports `7.3.6`. The
+  incomplete sentence is present at line 425. [Local
+  passage](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
+  doc.rst:425)
+- **6.2 Record:** `git apply --check` passed on the exact commit diff.
+  No backport adjustment is needed.
+- **6.3 Record:** The local file still contains the original wording,
+  and the path-limited local history search found no equivalent subject.
+  The other examples in the guide leave this specific reference entry
+  incomplete.
 
-## Verification
-- [Phase 1] Read the commit message: only Namjae Jeon's SoB is present.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor 05c978948ea55 v7.3` succeeds,
-  so the RDMA encryption transform is in the base release.
-- [Phase 3] `git log --grep` on origin/master found the upstream commit
-  9d390dca544f0 (2026-08-23), plus sibling 6d24754c9154a and follow-up
-  6376f62089fc2.
-- [Phase 4] `b4 dig -c 9d390dca544f0` found the posting as patch 2/2;
-  the downloaded mbox has two messages and no replies.
-- [Phase 5] Grepped `smb2pdu.c` and `common/smb2pdu.h`: only the
-  ENCRYPTION transform is negotiated; nothing in `fs/smb/server`
-  references SIGNING.
-- [Phase 6] `sed` of the doc shows line 116 still says "Planned for
-  future"; `git apply --check` succeeds with a one-line offset.
-- [Phase 6] No ksmbd server RDMA commits exist between v7.3 and
-  origin/master (v7.4-rc5).
+### Phase 7 · Subsystem
+
+- **7.1 Record:** **PERIPHERAL for runtime criticality.** The affected
+  file is the documentation authoring guide. Its audience is people
+  writing or reviewing kernel-doc comments.
+- **7.2 Record:** The latest 20 local commits under `Documentation/doc-
+  guide/` show ongoing maintenance, including updates to markup, tooling
+  locations, and build guidance. Blame establishes the age of this
+  particular sentence independently of that activity.
+
+### Phase 8 · Impact and risk
+
+- **8.1 Record:** The affected population is readers of the v7.3.6
+  kernel-doc guide, independent of hardware or kernel configuration.
+- **8.2 Record:** The issue arises when a reader consults the inline
+  highlighting entry for a member or enum value. The formatter test ran
+  as UID 1000. No timing, privilege, or kernel runtime condition is
+  involved. How frequently readers encounter the omission is unverified.
+- **8.3 Record:** **LOW severity.** The demonstrated failure is
+  inaccurate guidance. The existing formatter produces the correct
+  output in all four cases.
+- **8.4 Record:** The benefit is modest and concrete. Readers get an
+  accurate reference for the tool shipped with this tree. Regression
+  risk is very low because the tested change is confined to prose and
+  applies without modification.
+
+### Phase 9 · Stable decision
+
+- **9.1 Record:** Evidence for backporting includes the verified local
+  omission, four passing formatter examples, maintainer acceptance, and
+  a clean standalone patch. The limiting consideration is low severity.
+  Separate stable-list discussion and the number of affected readers
+  remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. The
+  local stable rules exclude trivial edits without user benefit. This
+  correction supplies missing technical information. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:10)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | All four documented cases
+  produced the claimed markup locally. |
+  | Fixes a real user-facing bug | PASS | The local reference omits
+  three supported uses. |
+  | Important crash, security, corruption, or comparable issue | FAIL |
+  The impact is limited to documentation accuracy. |
+  | Small and contained | PASS | One guide, one hunk, +2/−1. |
+  | No new feature or API | PASS | The formatter already implements the
+  behavior. |
+  | Applies to this tree | PASS | The exact patch passed `git apply
+  --check`. |
+
+- **9.3 Record:** The **documentation-fix exception** specified in the
+  review criteria applies.
+- **9.4 Record:** The verified documentation benefit and very low
+  backport risk justify inclusion in v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | `git rev-parse`, `git describe HEAD`, and the Makefile established
+the target. The matching project directory had no memory index. The
+local `master` predates submission, so a path-limited search through
+`v7.4-rc4` located the exact commit. `git show` verified its author,
+body, and trailers. Initial sandbox commands failed at startup because
+`/tmp` was full. The read-only checks succeeded outside it. |
+| 2 | `git show --numstat --patch` verified the sole file, +2/−1 count,
+and complete hunk. `rg` located the original wording in the checkout. |
+| 3 | `git blame -L 424,426`, `git show`, and `git merge-base --is-
+ancestor` established provenance and release boundaries. Path-limited
+file, author, and `@parameter` history searches checked related work.
+`MAINTAINERS` verified the reviewer and maintainer roles. |
+| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` recovered the submission,
+revision, recipients, and two-message thread. Direct web retrieval
+failed, direct HTTP and Atom requests returned 403, and the stable-
+specific web search returned no results. `b4 --help` confirmed the mbox
+option after an unsupported configuration-display option failed. |
+| 5 | Inspected the local CLI, Sphinx directive, formatter, and guide
+examples. Ran `tools/docs/kernel-doc -rst` against four in-memory
+declarations and checked each descriptive output line. All assertions
+passed. |
+| 6 | Compared the relevant working files with `HEAD`, compared the
+guide with the candidate’s parent, searched local file history, and ran
+`git diff --check` and `git apply --check`. The sole parent-file
+divergence is unrelated, and the patch passed both checks. |
+| 7 | Read the `DOCUMENTATION` entry in `MAINTAINERS` and the latest 20
+path-limited `Documentation/doc-guide/` commits. |
+| 8 | Checked the test UID, actual output, and patch scope. These
+establish unprivileged tool use, correct existing rendering, and
+documentation-only impact. Reader frequency remains unverified. |
+| 9 | Compared the evidence with the checked-out stable rules and the
+requested documentation exception. The focused formatter test passed. A
+full Sphinx build was not run. |
 
 **YES**
 
- Documentation/filesystems/smb/ksmbd.rst | 3 ++-
+ Documentation/doc-guide/kernel-doc.rst | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/filesystems/smb/ksmbd.rst b/Documentation/filesystems/smb/ksmbd.rst
-index 050af25d5339b..2425f321f5b7c 100644
---- a/Documentation/filesystems/smb/ksmbd.rst
-+++ b/Documentation/filesystems/smb/ksmbd.rst
-@@ -112,7 +112,8 @@ ksmbd/nfsd interoperability    Planned for future. The features that ksmbd
-                                support are Leases, Notify, ACLs and Share modes.
- SMB3.1.1 Compression           Supported.
- SMB3.1.1 over QUIC             Planned for future.
--Signing/Encryption over RDMA   Planned for future.
-+Signing over RDMA              Under development.
-+Encryption over RDMA           Supported.
- SMB3.1.1 GMAC signing support  Planned for future.
- ============================== =================================================
+diff --git a/Documentation/doc-guide/kernel-doc.rst b/Documentation/doc-guide/kernel-doc.rst
+index 8f4042be23104..48f62e59c455f 100644
+--- a/Documentation/doc-guide/kernel-doc.rst
++++ b/Documentation/doc-guide/kernel-doc.rst
+@@ -422,7 +422,8 @@ Domain`_ references.
+   Function reference.
  
+ ``@parameter``
+-  Name of a function parameter. (No cross-referencing, just formatting.)
++  Name of a function parameter, struct member, union member, or
++  enum value. (No cross-referencing, just formatting.)
+ 
+ ``%CONST``
+   Name of a constant. (No cross-referencing, just formatting.)
 -- 
 2.53.0
 
