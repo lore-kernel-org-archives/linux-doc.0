@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891135;
-	b=n/D3aTL4yTdP2GrWf9nmjX4x6NmllINCEeXpVr0/zAzi4eRHdrmMQeW6+4EcsF/DPe6q
-	 g4tRadkYwXf357sSDFiKCKLAEE9JK1oO35JBw21G3xW0c9aKGRj6SrxrgSGTrUXs4HFS1
-	 0wgXceHYubZ03zoQcSf0z6mrVTfHk61sjKQd7fxGxqIyOc2Pj8DDOr2iOiq3eag8sVjdf
-	 D/GRVuJe7z/qjTOm+XIfIbEYxnB2GyG1II4SNyPg/7Eo1WrXh2kEryfo/02PQvEEFnsXv
-	 NKbs143Qv+I6Mn6w9hCz/5RY9dCZmvkYEiQ1z7PzzOrqegvp7iqgMwtmrGd95CWYfRg==
+	t=1797891141;
+	b=p0HAdhWO/vaUZkPDKIeD0hB+B3khTkyrGcMLNSY2JImucnch5Z/XN25x22ooeDlgL7I/
+	 czgk0gFC5vaGr6Xd3G/QDXLsyG3LzwPrS6TqfYB2emiYjtxTWYvZzMtzFZTOR1xA3dZU4
+	 D77uF/TTtmoApcXiTLPPeR1YBDPyI01nDktvK0cpbvx7/Mo17azmOB6dlhBKHNDetetn1
+	 /Bjzf0DkNn99kuqSVAbB2jkn8y16Bxh5LbYHeecMBJSPQ950hH9qRAGA5x8A10z/ieYgP
+	 Ht6onCwz5EwS4Sa27tttDUK+RwW70N4+6MfXIHYRzR2AgjJUK7OKJxq9+ZSeKb8F+Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891141;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=K2cIZu8L99MXK6ElWorYfxX/QdNhMphhap0Je5Wdz1I=;
-	b=wdpJzpAAF2uWMLE0Lo5z32FyOJtle3q/iSp/Ny3j0JDvcWvN/akftEK4Cit1vFV2mX3u
-	 rPndjaOlnnU+QlSH/6FncYDq/SI8arb+6moDl28qiskBmGTNvxmls5E0PBvyyXrbpHu62
-	 eBnmcDPKWGzuCCW5EgJOTKUIceqKB//gfmZ8y0DZfwYtjUxTz7oZ1gQt8uB8zRXxciw7W
-	 YUxLtGz3qLoGtfK48Vi7y59OnPastHtXmSoTAwdnaG4eNJvtw10azW+RLLlNHiJeWeOFu
-	 fxmsxE3S9eJNqcy/vYEYKwWjHhkJJesD96FbghUx2KCjt/Hf6uYtjFo+h4JLKQUCvsA==
+	bh=Lw5FGh1v5GZMB3ywXzbxkwfsdfLa1hQGrKPI4AnoFY0=;
+	b=fJ/QsveHMHoxjTeYztVwGTAIlIf+gLWMDYP736701ef5PZbKTWWE/H5dxpFTyrwUSVPf
+	 ffz4E1K82E1x+iW/v5tKDlqdCqpdQ4QLfRMh1c2XPRH42Zl7YE5x8FupA00cGbcMRaJse
+	 XDYvH7hcEPFogxHlIZZMHVNi6RCItTeVS4Zc9y4JVr41peEXRPfnnqVFzi09UWuYyuv/m
+	 IKbMcB0NlEXo4lHQE+fJER8r8eMPhiSpyF0BwMeyUcSKqbGeHQB7zDrKSWwkxcXAROS0q
+	 oi6UtrJExnqCDr2P6WSd3JGOiDbaxtOk+Kjbqqk59j53QpNKjvEhD9rjlPW12fD8vcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PJbF/Yux";
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A5USSlqb;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39519606A330
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 22:12:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39519606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECCC1606A690
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 22:12:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECCC1606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJbF/Yux
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1aefd1bf74aso159198c88.1
-        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 14:12:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A5USSlqb
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ffcf1681so179190c88.1
+        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 14:12:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797891134; x=1798495934; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797891140; x=1798495940; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=K2cIZu8L99MXK6ElWorYfxX/QdNhMphhap0Je5Wdz1I=;
-        b=PJbF/YuxErJVDkQXu0KQni3Fb6mK0HvbnIQXT3Q509gUYG55DigKkvFsxQIzt4jm8g
-         L5Q9rSpmnHKy1s8aNayO4JAXdr+PSjZJgfd7aGyVwiNG5mcHjXHLY8pCCWrmO/HU3HSv
-         JV4BDBFeLXDFggru2UGL8vh1DGFWmQfmFpQD2MLHdlgXvPo3c1bFL/lqWyZ8B4fDEcyU
-         NxT9jauP8QmaESR9Uo8PHlw2ESKoJ3yNsiYdWPafmHca+AaBjcshpLTsI9kzztHXvn6h
-         Pi/S7Br9WQ05cF9RRRshfQxrjZtc7F03m+C+WnCKc2P6uYb2zYCMu1JeaFkb1/HpxQv5
-         8a6A==
+        bh=Lw5FGh1v5GZMB3ywXzbxkwfsdfLa1hQGrKPI4AnoFY0=;
+        b=A5USSlqbx3kmwWWcQq0YDI7SQPTS38hL4nLyrSBpNJrQeZiKGG0KVdzFwWHWyRWKxF
+         VRqYavZDZfmKcqcxEZSaXfHYPQ2ViEUR96D7L+QTdQKznmwfRyT4Db1aH1cayL7wcyan
+         K7HzmooHF0x+i3oipjHx68whh6mAKKy5sHvcGF5P9iiBPGykDfNp/uuu6ZFmOW5U618K
+         Je0fZmI4rua2y/e7YY9DnuGvuYzHDM0/2IBthLg5D0ZddrtNE/2cdqZBFP3FpZOURx9O
+         2IBV9isOSnPUphP4bH15Ygr2YVaGp7DMmVUH6zVYGdyvaza0twL4OgSKDW6srniXcGkc
+         RCag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797891134; x=1798495934;
+        d=1e100.net; s=20260707; t=1797891140; x=1798495940;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=K2cIZu8L99MXK6ElWorYfxX/QdNhMphhap0Je5Wdz1I=;
-        b=NitNxbkdeaDjzJHF9HSJDeWjh49VJPwQXWVwChJ2SWp/FbshlzIqlJWwrpTRrLS7rj
-         /Iiwz7k1zbxVOnVxKUkGEE6Jdr5hqYH52ppGPkXRWgggMXY3ys4oQup6vdS7SpSYEhk/
-         Iv8DIsrTlmP2MNG4oupAF4rjWtXXcF2LVLxxXWcMLRXOpZZTxEW4ZwcRavUP9d/+LN+T
-         0yeaiVBQhCxVvYfrqgrWyQAb1M/01LgfjNT2ihCbOcGSIDbBHTELylh/1xgzcuWz9Gk/
-         HnLcWhAgrUIO0HbVJYpJvIQ2IlRp0dyf1T1LgZFIwj/3q1/NJS/alTXnuh8dfb7e9pKM
-         Y+gw==
-X-Forwarded-Encrypted: i=1; AL+hErGytuOjWi8Ix+MiM2H3qbQVTPzZauimzM0ESjiywp2yXb9jSi9+teUo7kWkvY4XBWJCIMq+XwWXT7U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDI3SW8gxpWGbREJaNs2W5n23cRubvvHP2HIbOWT3558TspY7z
-	pX/mOt7/dmEvF2Ab8qpoWwUBhz31UoOt8KhNiILtCZA6688ahO666701
-X-Gm-Gg: AZFdTZfxxm3s9uXTkV53SqFI/VUzQGRtKSP4Rkltt4zcXK1W5Y6k8tEBjjc7K07t9sY
-	CyTG1lRISa2thwELiG1kMGqiRW4Seu5MrGugul24pZFcINXcCXz5cNHz36KgXAObrunLNWRKnZq
-	LMEb+upGsDI+/+XRFRZho5n91DdbFlF8hWg+t3FVeaWbyf/nBYl1/DEfCmsiuKCHm4K4B8BRtXb
-	JV4kzpp6aXiafthAOh/kuNj9lvXn0XTGI95mnlqtKfdqE9n+bcDeMiGTZDYHtcosXg+E9jyMtje
-	+QIlYRPvOpdjj6Cz35uDJrxnAdwVyL/OEL8Xv7K9dBLsE/ikgsw6hF/J9T3q8eTNwr5qbt2iPcA
-	KqpFdzeu2Indr3g8cdZEnOKBesc0m46EVXVpy9aTQH90cgmtnY/H3SeRRt0nGaFF5vjkHak+Gpo
-	jEsgDzAFGpk7NsrC1wTNa3NjI1Fk6LdThV4PJ+Q06JD2THoYVHHni0rAwLueWRP7mbzP7dug97i
-	CghvfqpERObyoji8VVQelSZrkN1dUzDPBZ7RXrcDzIxjqM4qXlPpi2plX+GMUg361/e0nmxZ0sf
-	6+2Al/u1/JcVwIixn5P9I095y9WU/ro8c6wWQShwZK0qEFEeL8ulBqm1Y77tYA2vwZuCjKWL3jc
-	ySOqLG1gq7gdqRWUm2vsg1BGP5ynuw6quP7CNR89D8Fg3g9+ycTBP+oGOXG4GWgVmqMpMbM36Lc
-	3Fou0=
-X-Received: by 2002:a05:7022:b14e:20b0:1c5:8625:9f81 with SMTP id a92af1059eb24-1c8ae99b3f1mr1266395c88.1.1797891134160;
-        Mon, 21 Dec 2026 14:12:14 -0800 (PST)
+        bh=Lw5FGh1v5GZMB3ywXzbxkwfsdfLa1hQGrKPI4AnoFY0=;
+        b=TnlSWsRK8QE+zGMHJd5N8LDgb6TxWDHGfTe4j/1J/wX/j1J0Q8mvcKk/35pzxZiBFl
+         oiMqRvQx7JXRHCHu/59vCXCCSy/Hg6yQjZho8lsxc2j/sJ5pohpffUgLGKQ2rCKfsUSB
+         a/LeMywY/QHSdLnSF0JjrBFk9rSVPS71omSrTd5zDisjbaN8k173QrLWKbQKLNFoLXxQ
+         kMx0DQd55wbbAtv/uzshNxv89LlnwWwZZ3Htl2pRtxG780+36y4K5ipgU5wxkxWlljY9
+         WZKuhHwoHw8nLcID0omnKyEBlZfOry8tNq14kJGTz7V4J6rxbzYTmS9r9qtVtBt51kkh
+         d0Hg==
+X-Forwarded-Encrypted: i=1; AL+hErG2UbvNdCUcCC/2MtlAyCGOUWZ3mEWCMD+b1tFINWZIa/Gy+8kICskKqk3y8O7fJf2C8Qgwrf4UH3k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyUXSaPKWtwGA2+mk+k5ZLW6GuACZ70dmaRUDeWQd6Zu3a9swf
+	muGKCvTl0F8lWbNCNNlIq9cufipdoLx31kv9yFUkSloGFO4O+nm8/Uwb
+X-Gm-Gg: AZFdTZf6xbLSWUMtG1TENijP+coLED1VRxmutPmXcXXC0yjhuZLjKFXW37I6aGE6+fC
+	ss6eRVR8oJPwcANrwld8s7kmh9Lu0Nc5RCQIj4WaO8qtBOtzs7R/dT4Zhhd4+hVguUx43zMft/F
+	be0bwN58ywjzbT87oka1083c1aBhdTcfQ4I/tNtr6JBgZu5onh2Jj4QIOcuhJEkn7k0w5DYnlcs
+	06a3l07dc32bdZLszC/W7dvlnPUq0T5rX/ijGHCe3jfxW3tz0kN8ELKVqn/UzuDvD8/+Om0Xl60
+	eunLOdJe9aEoWH9YIp+NtLZ+fyyQojTd9Ti8zxVOF+1BtQlOfolJPLe8k89bWqTp/mrJFaZDqKb
+	2JQlwQS4NCcvqwMEKTgK6clGVk4+4ZwjK9S/b5oxc4ylSUWFGALpSVyZjwGClByBRHS2nHUEgXW
+	s378q6j/BANTLG+cItR7LuJ4YnyL3QJ67zOOjfaSMaSS5WdaPWrPXFIuMMp6Z6ZEzbWTh5tRFQ2
+	b+ZqulPorgMyAtVHpVcNznFLuIVlUUFRNYw45QGcA0KvRZL4WQFlPTWuGTPD4X4Quq2J6lQlfRd
+	dXizUXPMYNsev6Rxpi8wXK+i/wuF2byMul19Lw+jeHj9OKvfxg3OKVdf9CUVaFPEb7X8ex/tXc3
+	1cm/kFt5IUCVzQSue0QSoqRzRritHD0zDlGmF320Zto8H5u9G69NodtZf5A==
+X-Received: by 2002:a05:701a:cbd9:20b0:1b5:43d8:b82a with SMTP id a92af1059eb24-1c14e409e40mr8334924c88.9.1797891139779;
+        Mon, 21 Dec 2026 14:12:19 -0800 (PST)
 Received: from lenovo (r186-50-68-169.dialup.adsl.anteldata.net.uy. [186.50.68.169])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm26351677c88.12.2026.12.21.14.12.11
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm26351677c88.12.2026.12.21.14.12.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 14:12:13 -0800 (PST)
+        Mon, 21 Dec 2026 14:12:19 -0800 (PST)
 From: =?UTF-8?q?Luis=20Felipe=20Dom=C3=ADnguez=20Vega?= <ldominguezvega@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
@@ -93,12 +92,12 @@ Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 0/2] Add Bitland EC driver for Lenovo ThinkBook 16p Gen 2
-Date: Mon, 21 Dec 2026 19:10:37 -0300
-Message-ID: <cover.1797890969.git.ldominguezvega@gmail.com>
+Subject: [PATCH v5 2/2] hwmon: Add Bitland EC fan driver for Lenovo ThinkBook 16p Gen 2
+Date: Mon, 21 Dec 2026 19:10:39 -0300
+Message-ID: <7bc26d4b15636f618d273a0e50b1b52b216af8cd.1797890969.git.ldominguezvega@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797215076.git.ldominguezvega@gmail.com>
-References: <cover.1797215076.git.ldominguezvega@gmail.com>
+In-Reply-To: <cover.1797890969.git.ldominguezvega@gmail.com>
+References: <cover.1797215076.git.ldominguezvega@gmail.com> <cover.1797890969.git.ldominguezvega@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -111,80 +110,457 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Lenovo ThinkBook 16p Gen 2 (AMD) keeps its fan and battery charge
-control state in Bitland EC RAM that ACPI does not expose. This series
-adds a platform driver that sets the battery charge thresholds and
-creates an auxiliary device for the fans (patch 1), and a hwmon driver
-that binds to it to report fan speed and duty and to switch each fan
-between the EC fan curve and full speed (patch 2).
+Add a hwmon driver for the two fans of the Bitland embedded controller
+on the Lenovo ThinkBook 16p Gen 2 (AMD). It binds to the bitland_ec.fan
+auxiliary device that the bitland-ec platform driver creates only on the
+BIOS and EC firmware release whose EC firmware was analysed, and uses
+the EC RAM helpers from <linux/platform_data/x86/bitland-ec.h>:
 
-Both drivers bind only to the BIOS and EC firmware release whose EC
-firmware was analysed (GXCN50WW, the final release). They share inline
-EC RAM access helpers from <linux/platform_data/x86/bitland-ec.h> and no
-state: each fan access is a single ec_transaction(), and only the
-battery code uses the EC command mailbox, under its own lock.
+ - fan[1-2]_input reports the fan speed in RPM (EC RAM 0x8830/0x8832,
+   big-endian, clamped at 4000 by the firmware). The EC updates the two
+   bytes separately, so the reading is retried until the high byte is
+   stable.
+ - pwm[1-2] reports the current duty (0x1805/0x1804) scaled by the PWM
+   cycle (0x1841) to 0-255.
+ - pwm[1-2]_enable switches each fan between the EC fan curve (2) and
+   full speed (0) through the duty overrides at 0x883E/0x883F. A lower
+   manual duty is deliberately not offered: once an override is set,
+   the EC firmware has no thermal fallback and only sleep or power-off
+   clears it. Suspend, shutdown and unbinding return both fans to the
+   EC curve; from shutdown onwards further writes are refused under the
+   hwmon lock, so a racing write cannot leave a fan at full speed across
+   a reboot.
 
-Changes in v5:
-- hwmon: drop <linux/mod_devicetable.h>, <linux/auxiliary_bus.h> already
-  provides struct auxiliary_device_id (Uwe Kleine-König)
-- platform/x86: drop the duplicated module-name paragraph from the
-  BITLAND_EC Kconfig help (Sashiko review of v4)
-- Add Guenter's Acked-by to the hwmon patch
+Tested on a ThinkBook 16p G2 ACH (20YM) with BIOS GXCN50WW: switching a
+fan to full speed raises its duty to 255 and its reading to the
+firmware's 4000 RPM cap, and switching back returns it to the EC curve;
+values other than 0 and 2 are rejected; unloading this driver, or the
+platform driver while this one is bound, returns a fan at full speed to
+the EC curve, and the driver rebinds when the platform driver is loaded
+again. The suspend and shutdown fan reset was not tested on hardware.
+Built with W=1 and checked with sparse and checkpatch --strict.
 
-Changes in v4:
-- Split the hwmon support out of the platform driver into an auxiliary
-  device driver in drivers/hwmon/ (Sashiko review of v1 to v3, hwmon
-  subsystem policy); the platform driver now only sets the charge
-  thresholds and creates the auxiliary device
-- Move the EC RAM access helpers to a shared header
-- Probe check now reads only the RPM high bytes, so a reading the EC is
-  updating cannot fail it
-- Add Documentation/hwmon/bitland-ec-hwmon.rst; linux-hwmon added to
-  MAINTAINERS for the new files
+Tool use: this driver and changelog were produced by an AI coding
+assistant, Claude Opus 5.5 through Claude Code, working interactively
+with the submitter, who directed the work, ran every hardware test
+above, reviewed the code and is responsible for it. Its code was moved
+out of the platform driver of earlier versions, which Claude Fable 5.2
+reviewed for correctness and security (its findings on suspend and
+shutdown handling are addressed here).
 
-Changes in v3:
-- Reject an out-of-range end threshold read back from the EC before
-  deriving a new start threshold from it (Sashiko review of v2)
-
-Changes in v2:
-- Clear the mailbox status byte before each command and verify the limit
-  flags as well as the thresholds after setting a limit (Sashiko)
-- Only clear a user limit, and verify the clear; writing only the start
-  threshold without an active limit no longer touches the EC (Sashiko)
-- Clamp the end threshold to 50 before deriving the start threshold, so
-  end=49 gives 45/50 instead of 44/50 (Sashiko)
-- Block pwm_enable writes from shutdown onwards under the hwmon lock, so
-  a racing write cannot leave a fan at full speed across a reboot (Sashiko)
-- Move the Makefile entry out of the WMI drivers section (Sashiko)
-
-v4: https://lore.kernel.org/all/cover.1797215076.git.ldominguezvega@gmail.com/
-v3: https://lore.kernel.org/all/20261213145730.1770845-1-ldominguezvega@gmail.com/
-v2: https://lore.kernel.org/all/20261213142924.1736593-1-ldominguezvega@gmail.com/
-v1: https://lore.kernel.org/all/20261213014233.901273-1-ldominguezvega@gmail.com/
-
-Luis Felipe Domínguez Vega (2):
-  platform/x86: bitland-ec: Add driver for Lenovo ThinkBook 16p Gen 2
-  hwmon: Add Bitland EC fan driver for Lenovo ThinkBook 16p Gen 2
-
- .../admin-guide/laptops/bitland-ec.rst        |  54 +++
- Documentation/admin-guide/laptops/index.rst   |   1 +
- Documentation/hwmon/bitland-ec-hwmon.rst      |  45 ++
- Documentation/hwmon/index.rst                 |   1 +
- MAINTAINERS                                   |  11 +
- drivers/hwmon/Kconfig                         |  12 +
- drivers/hwmon/Makefile                        |   1 +
- drivers/hwmon/bitland-ec-hwmon.c              | 280 ++++++++++++
- drivers/platform/x86/Kconfig                  |  15 +
- drivers/platform/x86/Makefile                 |   3 +
- drivers/platform/x86/bitland-ec.c             | 427 ++++++++++++++++++
- include/linux/platform_data/x86/bitland-ec.h  |  42 ++
- 12 files changed, 892 insertions(+)
- create mode 100644 Documentation/admin-guide/laptops/bitland-ec.rst
+Acked-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
+---
+ Documentation/hwmon/bitland-ec-hwmon.rst |  45 ++++
+ Documentation/hwmon/index.rst            |   1 +
+ MAINTAINERS                              |   3 +
+ drivers/hwmon/Kconfig                    |  12 +
+ drivers/hwmon/Makefile                   |   1 +
+ drivers/hwmon/bitland-ec-hwmon.c         | 280 +++++++++++++++++++++++
+ 6 files changed, 342 insertions(+)
  create mode 100644 Documentation/hwmon/bitland-ec-hwmon.rst
  create mode 100644 drivers/hwmon/bitland-ec-hwmon.c
- create mode 100644 drivers/platform/x86/bitland-ec.c
- create mode 100644 include/linux/platform_data/x86/bitland-ec.h
 
+diff --git a/Documentation/hwmon/bitland-ec-hwmon.rst b/Documentation/hwmon/bitland-ec-hwmon.rst
+new file mode 100644
+index 0000000000..0088702335
+--- /dev/null
++++ b/Documentation/hwmon/bitland-ec-hwmon.rst
+@@ -0,0 +1,45 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++Kernel driver bitland-ec-hwmon
++==============================
++
++Supported systems:
++
++  * Lenovo ThinkBook 16p Gen 2 (AMD, "ThinkBook 16p G2 ACH") with BIOS
++    GXCN50WW (EC firmware release 1.50)
++
++Author: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
++
++Description
++-----------
++
++This driver reports the two fans of the Bitland embedded controller found
++on the Lenovo ThinkBook 16p Gen 2, and can switch each fan between the EC
++fan curve and full speed. It binds to the auxiliary device created by the
++``bitland-ec`` platform driver, which only creates it on the BIOS and EC
++firmware release listed above; see
++Documentation/admin-guide/laptops/bitland-ec.rst.
++
++The fan state lives in EC RAM outside the ACPI EC address space and is read
++and written through vendor EC commands. The EC firmware has no thermal
++fallback once a manual duty override is set, so the driver only offers full
++speed or the EC curve, never a lower manual duty.
++
++Sysfs entries
++-------------
++
++The hwmon device is named ``bitland_ec``.
++
++======================= ==== ================================================
++fan[1-2]_input          RO   Fan speed in RPM. The EC firmware clamps the
++                             reading at 4000 RPM, so any higher speed reads
++                             as 4000.
++pwm[1-2]                RO   Current PWM duty, 0-255.
++pwm[1-2]_enable         RW   ``2``: the EC fan curve drives the fan
++                             (default). ``0``: full speed. No other value is
++                             accepted.
++======================= ==== ================================================
++
++After switching back to ``2`` the EC lowers the duty one step at a time,
++which takes about 40 seconds. Suspend, shutdown and unloading the driver
++return both fans to the EC curve; set ``0`` again after resume if needed.
+diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+index 199ca79621..11fe0ee8d8 100644
+--- a/Documentation/hwmon/index.rst
++++ b/Documentation/hwmon/index.rst
+@@ -55,6 +55,7 @@ Hardware Monitoring Kernel Drivers
+    axiado-tsadc
+    bcm54140
+    bel-pfe
++   bitland-ec-hwmon
+    bpa-rs600
+    cgbc-hwmon
+    chipcap2
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b0692b9214..92d718bc93 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4784,8 +4784,11 @@ F:	block/bfq-*
+ BITLAND EC DRIVER
+ M:	Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
+ L:	platform-driver-x86@vger.kernel.org
++L:	linux-hwmon@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/admin-guide/laptops/bitland-ec.rst
++F:	Documentation/hwmon/bitland-ec-hwmon.rst
++F:	drivers/hwmon/bitland-ec-hwmon.c
+ F:	drivers/platform/x86/bitland-ec.c
+ F:	include/linux/platform_data/x86/bitland-ec.h
+ 
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 18c682e1a4..def84ea4ae 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -2866,6 +2866,18 @@ config SENSORS_ASUS_EC
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called asus_ec_sensors.
+ 
++config SENSORS_BITLAND_EC
++	tristate "Bitland EC fans on the Lenovo ThinkBook 16p Gen 2"
++	depends on BITLAND_EC
++	help
++	  If you say yes here you get fan speed and PWM duty monitoring,
++	  and switching each fan between full speed and the EC fan curve,
++	  for the Bitland embedded controller of the Lenovo ThinkBook 16p
++	  Gen 2 (AMD).
++
++	  This driver can also be built as a module. If so, the module
++	  will be called bitland-ec-hwmon.
++
+ config SENSORS_HONOR_FMI
+ 	tristate "HONOR FMI-XX fan monitor"
+ 	depends on X86 && ACPI
+diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
+index d4c345ed72..6fb8ea28c0 100644
+--- a/drivers/hwmon/Makefile
++++ b/drivers/hwmon/Makefile
+@@ -11,6 +11,7 @@ obj-$(CONFIG_SENSORS_ACPI_POWER) += acpi_power_meter.o
+ obj-$(CONFIG_SENSORS_ATK0110)	+= asus_atk0110.o
+ obj-$(CONFIG_SENSORS_ASUS_EC)	+= asus-ec-sensors.o
+ obj-$(CONFIG_SENSORS_ASUS_WMI)	+= asus_wmi_sensors.o
++obj-$(CONFIG_SENSORS_BITLAND_EC)	+= bitland-ec-hwmon.o
+ obj-$(CONFIG_SENSORS_HONOR_FMI)	+= honor-fmi.o
+ obj-$(CONFIG_SENSORS_HP_WMI)	+= hp-wmi-sensors.o
+ 
+diff --git a/drivers/hwmon/bitland-ec-hwmon.c b/drivers/hwmon/bitland-ec-hwmon.c
+new file mode 100644
+index 0000000000..6fb0e35d4c
+--- /dev/null
++++ b/drivers/hwmon/bitland-ec-hwmon.c
+@@ -0,0 +1,280 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Fan monitoring and full-speed control for the Bitland embedded controller
++ * of the Lenovo ThinkBook 16p Gen 2
++ *
++ * Binds to the auxiliary device created by the bitland-ec platform driver,
++ * which only creates it on the machine and EC firmware analysed.
++ *
++ * EC RAM:
++ *   0x8830-31 / 0x8832-33  fan 1 / fan 2 speed in RPM, big-endian. The
++ *                          firmware clamps the reading at 4000.
++ *   0x883E / 0x883F        fan 1 / fan 2 duty override. 0 selects the EC
++ *                          fan curve; any other value makes the EC drive
++ *                          the PWM at min(value, cycle).
++ *   0x1805 / 0x1804        fan 1 / fan 2 PWM duty, 0x1841 PWM cycle.
++ *
++ * Only full speed (0xFF) or the EC curve (0x00) is ever written to the
++ * overrides. A lower manual duty is deliberately not supported: once an
++ * override is set the EC firmware has no thermal fallback, and only sleep
++ * or power-off clears it.
++ */
++
++#include <linux/array_size.h>
++#include <linux/auxiliary_bus.h>
++#include <linux/cleanup.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/hwmon.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/platform_data/x86/bitland-ec.h>
++#include <linux/pm.h>
++#include <linux/types.h>
++
++#define BITLAND_EC_FAN_OVERRIDE_FULL	0xFF
++#define BITLAND_EC_FAN_OVERRIDE_AUTO	0x00
++#define BITLAND_EC_PWM_ENABLE_FULL	0
++#define BITLAND_EC_PWM_ENABLE_AUTO	2
++#define BITLAND_EC_PWM_CYCLE		0x1841
++
++static const u16 bitland_ec_fan_rpm[] = { 0x8830, 0x8832 };
++static const u16 bitland_ec_fan_override[] = { 0x883E, 0x883F };
++static const u16 bitland_ec_fan_duty[] = { 0x1805, 0x1804 };
++
++struct bitland_ec_hwmon {
++	struct device *hwmon;
++	bool shutdown;		/* set under the hwmon lock; no more fan writes */
++};
++
++static int bitland_ec_set_fan_override(int channel, u8 val)
++{
++	u16 addr = bitland_ec_fan_override[channel];
++	u8 back;
++	int ret;
++
++	ret = bitland_ec_write(addr, val);
++	if (ret)
++		return ret;
++
++	ret = bitland_ec_read(addr, &back);
++	if (ret)
++		return ret;
++
++	return back == val ? 0 : -EIO;
++}
++
++/* The EC updates the two bytes separately; re-read until the high byte is stable. */
++static int bitland_ec_read_rpm(int channel, long *val)
++{
++	u16 addr = bitland_ec_fan_rpm[channel];
++	unsigned int tries = 3;
++	u8 hi, lo, hi2;
++	int ret;
++
++	do {
++		ret = bitland_ec_read(addr, &hi);
++		if (ret)
++			return ret;
++		ret = bitland_ec_read(addr + 1, &lo);
++		if (ret)
++			return ret;
++		ret = bitland_ec_read(addr, &hi2);
++		if (ret)
++			return ret;
++	} while (hi != hi2 && --tries);
++
++	if (hi != hi2)
++		return -EIO;
++
++	*val = (hi2 << 8) | lo;
++	return 0;
++}
++
++/* Current PWM duty scaled to the hwmon 0-255 range. */
++static int bitland_ec_read_pwm(int channel, long *val)
++{
++	u8 duty, cycle;
++	int ret;
++
++	ret = bitland_ec_read(bitland_ec_fan_duty[channel], &duty);
++	if (ret)
++		return ret;
++	ret = bitland_ec_read(BITLAND_EC_PWM_CYCLE, &cycle);
++	if (ret)
++		return ret;
++
++	*val = cycle ? min(255, duty * 255 / cycle) : 0;
++	return 0;
++}
++
++static umode_t bitland_ec_hwmon_is_visible(const void *drvdata,
++					   enum hwmon_sensor_types type,
++					   u32 attr, int channel)
++{
++	switch (type) {
++	case hwmon_fan:
++		return attr == hwmon_fan_input ? 0444 : 0;
++	case hwmon_pwm:
++		if (attr == hwmon_pwm_input)
++			return 0444;
++		if (attr == hwmon_pwm_enable)
++			return 0644;
++		return 0;
++	default:
++		return 0;
++	}
++}
++
++static int bitland_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
++				 u32 attr, int channel, long *val)
++{
++	u8 override;
++	int ret;
++
++	switch (type) {
++	case hwmon_fan:
++		if (attr == hwmon_fan_input)
++			return bitland_ec_read_rpm(channel, val);
++		break;
++	case hwmon_pwm:
++		switch (attr) {
++		case hwmon_pwm_input:
++			return bitland_ec_read_pwm(channel, val);
++		case hwmon_pwm_enable:
++			/* Report the EC state: resume clears the override. */
++			ret = bitland_ec_read(bitland_ec_fan_override[channel], &override);
++			if (ret)
++				return ret;
++			*val = override ? BITLAND_EC_PWM_ENABLE_FULL : BITLAND_EC_PWM_ENABLE_AUTO;
++			return 0;
++		default:
++			break;
++		}
++		break;
++	default:
++		break;
++	}
++
++	return -EOPNOTSUPP;
++}
++
++static int bitland_ec_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
++				  u32 attr, int channel, long val)
++{
++	struct bitland_ec_hwmon *data = dev_get_drvdata(dev);
++
++	if (type != hwmon_pwm || attr != hwmon_pwm_enable)
++		return -EOPNOTSUPP;
++
++	/* The hwmon core holds the hwmon lock, which shutdown also takes. */
++	if (data->shutdown)
++		return -ESHUTDOWN;
++
++	switch (val) {
++	case BITLAND_EC_PWM_ENABLE_FULL:
++		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_FULL);
++	case BITLAND_EC_PWM_ENABLE_AUTO:
++		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_AUTO);
++	default:
++		return -EINVAL;
++	}
++}
++
++static const struct hwmon_ops bitland_ec_hwmon_ops = {
++	.is_visible = bitland_ec_hwmon_is_visible,
++	.read = bitland_ec_hwmon_read,
++	.write = bitland_ec_hwmon_write,
++};
++
++static const struct hwmon_channel_info *const bitland_ec_hwmon_info[] = {
++	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT, HWMON_F_INPUT),
++	HWMON_CHANNEL_INFO(pwm,
++			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
++	NULL
++};
++
++static const struct hwmon_chip_info bitland_ec_chip_info = {
++	.ops = &bitland_ec_hwmon_ops,
++	.info = bitland_ec_hwmon_info,
++};
++
++static void bitland_ec_fans_auto(struct device *dev)
++{
++	unsigned int ch;
++
++	for (ch = 0; ch < ARRAY_SIZE(bitland_ec_fan_override); ch++)
++		if (bitland_ec_set_fan_override(ch, BITLAND_EC_FAN_OVERRIDE_AUTO))
++			dev_warn(dev, "fan %u left at full speed\n", ch + 1);
++}
++
++static void bitland_ec_fans_auto_action(void *dev)
++{
++	bitland_ec_fans_auto(dev);
++}
++
++static int bitland_ec_hwmon_probe(struct auxiliary_device *auxdev,
++				  const struct auxiliary_device_id *id)
++{
++	struct device *dev = &auxdev->dev;
++	struct bitland_ec_hwmon *data;
++	int ret;
++
++	data = devm_kzalloc_obj(dev, *data);
++	if (!data)
++		return -ENOMEM;
++
++	/* Registered first so it runs after the hwmon device is gone. */
++	ret = devm_add_action_or_reset(dev, bitland_ec_fans_auto_action, dev);
++	if (ret)
++		return ret;
++
++	data->hwmon = devm_hwmon_device_register_with_info(dev, "bitland_ec", data,
++							   &bitland_ec_chip_info, NULL);
++	if (IS_ERR(data->hwmon))
++		return PTR_ERR(data->hwmon);
++
++	auxiliary_set_drvdata(auxdev, data);
++	return 0;
++}
++
++/* The firmware clears the overrides on S3; do it for every sleep state. */
++static int bitland_ec_hwmon_suspend(struct device *dev)
++{
++	bitland_ec_fans_auto(dev);
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(bitland_ec_hwmon_pm_ops, bitland_ec_hwmon_suspend, NULL);
++
++/* Block further fan writes, then restore the EC curve, under the hwmon lock. */
++static void bitland_ec_hwmon_shutdown(struct auxiliary_device *auxdev)
++{
++	struct bitland_ec_hwmon *data = auxiliary_get_drvdata(auxdev);
++
++	guard(hwmon_lock)(data->hwmon);
++	data->shutdown = true;
++	bitland_ec_fans_auto(&auxdev->dev);
++}
++
++static const struct auxiliary_device_id bitland_ec_hwmon_id_table[] = {
++	{ .name = "bitland_ec." BITLAND_EC_AUX_FAN },
++	{ }
++};
++MODULE_DEVICE_TABLE(auxiliary, bitland_ec_hwmon_id_table);
++
++static struct auxiliary_driver bitland_ec_hwmon_driver = {
++	.driver = {
++		.pm = pm_sleep_ptr(&bitland_ec_hwmon_pm_ops),
++	},
++	.probe = bitland_ec_hwmon_probe,
++	.shutdown = bitland_ec_hwmon_shutdown,
++	.id_table = bitland_ec_hwmon_id_table,
++};
++module_auxiliary_driver(bitland_ec_hwmon_driver);
++
++MODULE_AUTHOR("Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>");
++MODULE_DESCRIPTION("Bitland EC fan driver for the Lenovo ThinkBook 16p Gen 2");
++MODULE_LICENSE("GPL");
 -- 
 2.56.1
 
