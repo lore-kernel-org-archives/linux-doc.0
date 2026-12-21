@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874209;
-	b=SpLu5O5NJGV8s/hJ/NBB+ymdAmE9XjEeFtpK/fExda8Yw2sb1NfIbaVjdaHp6bm/HkSw
-	 Efs1c0zSvafwLtq3MBaEMheK66M/gbQX6TaWx7ruTKBhc6ANrVCY9JhAl1E/P73ocDPSq
-	 tTlpR9QCpj8j+yXztKbakoOAoRnh5FgUb2PEmAxNO6pcyj3R5Wf6li6lLZiN2ssjBhPDm
-	 prAfke62VPdsVotpRZlSTn+Ev/6MS+QR4i9W5KX0bQ89jiPaJzBnlLrGssttdlrZsEIdU
-	 WppT8vUqL4Q8JlIs36l5r+EpCXHWMTjBK+zq25nFEr8tFfslYxesdFH63+FL5PB7FVw==
+	t=1797874212;
+	b=3eWoXfs3GNsNQyFLDMAN3t27jKbABymcjnPbFTLcwPusJXSEcIFJ6WFKQulDOLoxBeXu
+	 WgL3qcc0GQY74LZXQ68W6kffAoijFWcUQhBy87Qu5qDzqkcAMR93tX2wzh5X9M98MVt6o
+	 VPsDTYNs4R/0TzqDwnK/BlmA5hbMfZLJMFjzHSrQvyLxfAsgLL55sjvIha5fqKLZBopDy
+	 VgA80ZkDJ2SHpC0n1x06avIKd/d9fA6wbHLnaGAPsgtfl10Gw0Yd0TeOG4yu50toyaHFc
+	 GiI8c1zHNEjcyHI+Vz5LVq7iPBhgz/ttDwRbpBK5JrUKyaPicM/MEAuo/ESRceq/AIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874212;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=S3t67pTvf7PnVo3RW6561PoIKgVx7MEHGNBTaQ/J4h8=;
-	b=kPERWxG/mEm64oKjYIHGUxtLWqhCIi5WnrDM5446Lgwu2adKVGcM5AKbj5jqEjEtmRVR
-	 ksCmdGyG8rk6ZAxQmm4GpQvGdug7JeWR8hjQLDqH6jSa4jQIm5D6/i0AW4X4ys7lhy+iT
-	 aY9rz6xUvSxfPuF+mDAh4GbWN69gKMftscBJe36gQuv6ZCGD30KA2B/8VclV6RlVoX4lK
-	 ZwiI55wB/Anrb+w4LvyBnTt+KhVBEg5pRc4Hvpqz6gmzabk2lPrMFBlVW4fUSMKtGpghS
-	 CZ/oJ6pZqJsNDmwQ9wDL3WxRXkc5VWmPx3yxBjrbQzPJC7NmDpkMAP5oQGt6Gg6XC2w==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=FoAbTQPlbpbZjOxoMOGn75LT1zmaYJ0ErloFKnmTFXQ=;
+	b=22GzIhh88EuUw+wQ/pzWLywiBSy9E+4UnmJKtyDZmqLUGuQM58EBwaA9GrmWD0dxlsJB
+	 QYpmbT4IbO9BI5sxLQ5PNnjcNSVj15RAxFJKoe1FpaDyiNsoJmVQgz5Vwz8WI0TLNpdSj
+	 62O6K+4yjaLn94MtQdB+HoR7+YJU+pPSovPX60hfZ7MRcXiuCoMrfqUywdu3xMVqhfvkc
+	 0tXYQw9StIh6zjll02Mdb3Eh4SqrKSCEizGfYO6seCq/eSFo4zdlvDzHMNaxeQBQd+VrL
+	 gzQcKbyvmrtblMD9dauIRMOm3p/DJl4lGPzccayqwwbfmYrzOZqvoVzsWUNdnSDaO2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FW5Fc/5o";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRvJSayM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4336096479;
-	Mon, 21 Dec 2026 17:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41952607958E;
+	Mon, 21 Dec 2026 17:30:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW5Fc/5o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2C61F000E7;
-	Mon, 21 Dec 2026 17:30:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRvJSayM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B2451F000E7;
+	Mon, 21 Dec 2026 17:30:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874209;
-	bh=S3t67pTvf7PnVo3RW6561PoIKgVx7MEHGNBTaQ/J4h8=;
+	s=k20260515; t=1797874212;
+	bh=FoAbTQPlbpbZjOxoMOGn75LT1zmaYJ0ErloFKnmTFXQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FW5Fc/5oCnsXQE0amcEIy8JuU6Fy8vYWXjdh2pfNlW5fwCXWpGipzvn84XpEZaGdk
-	 gtyLXnP14rJIv10SzB36pV5mzTHa7O9ELWXyfw+LOVj71+WK7CIACWOYHT27oIG5qU
-	 7ZUH8JB37K1X6O1PRjYiMMFcLzMe4acImbXkXIXLrq/VsqgVV5vg+fpNFIm4db4X3M
-	 GST5IA63hBYeIvdyhWqOMT/iZeEJuWWsYV5/l2koO0qT9yUHMO0+HYyVaPRKhPtzY9
-	 nxMV/MicNWeX3DGH3YdMUcZ9cqHqO3LtKPAvBJ7WIOYmt/qIPhJoaKHu6hTE1alCiB
-	 k5A+PP7Pvvwcw==
+	b=CRvJSayMNxZ8PiGjnZFYWwAC3vz4P97yWyAd3Vxesn8UmhUelIYTbuWq5SLZXyp5y
+	 TEpWGxTGY4LIy7yaShZbJQuhdMDFNXTJg2yhCFfuPPAzzxQwRnaKqWvBaI7pB3foBE
+	 mX5zO/4Aa7d+XRYtsSgBZfQQV3WzvpFc/ZtJGJWS1KFuMtDqsh1AhTSINUyXw7RzeD
+	 VLLlS1hd0itLcuJJvnrJWw4O0uaIBvvYIo3OuL1NEqBqmbP5+WEQjD0HC/oamhxLbl
+	 A9qsLMX3NJEFg5bQBA1MSHpa9mzvbWwpXYI+L4vApyzSGNOm5Fp2KZViQVTN4cfWZ0
+	 qOITpUnhr+pkw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
+Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] docs: kernel-parameters: don't mix cmdline options & build options
-Date: Mon, 21 Dec 2026 11:57:34 -0500
-Message-ID: <20261221171316.1184659-539-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: futex2: fix documented errno names for futex_waitv
+Date: Mon, 21 Dec 2026 11:57:36 -0500
+Message-ID: <20261221171316.1184659-541-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,220 +63,296 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-[ Upstream commit b4f053ce51ee4b9490923dfffc80e9d5d124a01d ]
+[ Upstream commit baab8aa73d69ef80ea13a205c16d8cb0bfe4d6e2 ]
 
-Some kernel command line descriptions mix, mingle, or conflate an
-optional part of the command line with the build options that are
-applicable to those command line options.
+The documentation cited -EAGAIN and -ETIMEOUT, but futex_waitv()
+returns -EWOULDBLOCK on value mismatch and -ETIMEDOUT when the
+timeout expires, per kernel/futex/waitwake.c.
 
-Specifically, a few command line options that use "KMG" to specify
-a memory size mix that string with build options like "X86,EARLY".
-These should be separate fields although they are both enclosed in
-square brackets, so separate the conflated fields.
-
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20261003213508.96424-1-rdunlap@infradead.org>
+Message-ID: <20260831143125.151360-2-ivanrwcm25@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend YES, with low priority. This is a 4-line fix that corrects
-wrong documentation in v7.3.6, applies cleanly, and carries no runtime
-risk.
+**Backport commit `baab8aa73d69e` to the checked-out v7.3.6 tree.** Its
+`futex_waitv()` guide names `ETIMEOUT`, which is undefined in the local
+Linux errno headers. I verified that a C expression using the documented
+name fails to compile and that the corrected `ETIMEDOUT` compiles. The
+other edit is narrower: `EWOULDBLOCK` matches the implementation’s
+spelling and has the same value as `EAGAIN`. The two-line documentation
+change applies cleanly. [Local guide](/home/sasha/linux-
+cve/Documentation/userspace-api/futex2.rst:54) · [Errno
+definitions](/home/sasha/linux-cve/include/uapi/asm-generic/errno.h:22)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Subsystem is `docs: kernel-parameters:`. The verb is
-  "don't mix", meaning correct a formatting/semantic mistake. Record:
-  docs, correct, separate the size-suffix field from the build-option
-  field for three boot parameters.
-- **1.2 Tags.** Signed-off-by Randy Dunlap (author) and Jonathan Corbet
-  (docs maintainer); Message-ID
-  `20261003213508.96424-1-rdunlap@infradead.org`. There are no Reported-
-  by, Tested-by, Reviewed-by, Fixes or Cc: stable tags.
-- **1.3 Body.** The problem: for three options, the build/arch tag list
-  (`X86,EARLY`) was placed inside the optional `[KMG]` size-suffix
-  bracket. Record: the docs give the wrong format for three options. A
-  reader can take `EARLY`/`X86` to be valid size suffixes. For
-  `memmap=nn[KMG]!ss`, the real flag field shows `[KNL,X86]` and is
-  missing `EARLY`. No version is mentioned.
-- **1.4 Hidden bug fix?** No hidden code fix. It is an honest correction
-  of wrong documentation.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `docs: futex2`; action `fix`; intent is to
+correct the two errno names documented for `futex_waitv()`. |
+| 1.2 Tags | `Signed-off-by: Iván Ezequiel Rodriguez
+<ivanrwcm25@gmail.com>`; `Signed-off-by: Jonathan Corbet
+<corbet@lwn.net>`; `Message-ID:
+<20260831143125.151360-2-ivanrwcm25@gmail.com>`. These are the complete
+trailers. |
+| 1.3 Body | The author identifies the value-mismatch and timeout
+returns in `kernel/futex/waitwake.c`. The commit describes a discrepancy
+in the guide and gives no crash trace, affected release, or user
+incident. |
+| 1.4 Hidden fix | The subject describes the change directly. The
+meaningful distinction is that `ETIMEOUT` is an invalid identifier,
+whereas `EAGAIN` is a valid alias for the mismatch result. |
 
-## Phase 2: Diff
+### Phase 2 — Diff
 
-- **2.1** One file, `Documentation/admin-guide/kernel-parameters.txt`,
-  +4/−4. It touches the entries `memmap=nn[KMG]!ss`, `mtrr_chunk_size=`
-  and `mtrr_gran_size=`. Scope: single file, documentation only.
-- **2.2**
-  - `memmap=nn[KMG]!ss[KMG,EARLY]` plus `[KNL,X86]` becomes
-    `memmap=nn[KMG]!ss[KMG]` plus `[KNL,X86,EARLY]`.
-  - `mtrr_chunk_size=nn[KMG,X86,EARLY]` becomes `mtrr_chunk_size=nn[KMG]
-    [X86,EARLY]`.
-  - `mtrr_gran_size` gets the same change.
-- **2.3** Category: incorrect documentation, so a docs fix. The
-  corrected flags are accurate. All three are real early params in this
-  tree: `early_param("memmap")` at `arch/x86/kernel/e820.c:1012`, and
-  `mtrr_chunk_size` / `mtrr_gran_size` at
-  `arch/x86/kernel/cpu/mtrr/cleanup.c:421,433`.
-- **2.4** Obviously correct, with zero runtime regression risk. Nothing
-  parses these bracket fields: `scripts/checkpatch.pl` only uses the
-  file to check that a parameter name is documented.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `Documentation/userspace-api/futex2.rst`,
+with two insertions and two deletions in one hunk. No function changes.
+|
+| 2.2 Before and after | For a value mismatch, `-EAGAIN` becomes
+`-EWOULDBLOCK`. For timeout expiry, `-ETIMEOUT` becomes `-ETIMEDOUT`.
+Both edits describe existing return paths. |
+| 2.3 Mechanism | A reader using the documented timeout identifier in C
+gets an undeclared-identifier error with this tree’s headers. The
+mismatch edit makes the guide agree literally with the source. |
+| 2.4 Quality | Both replacement names match the relevant return
+statements. The corrected page parses as reStructuredText, and both
+names render as inline literals. The patch changes no executable code or
+UAPI definition. |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** The broken lines come from 600716592a3a6 ("doc: Add
-  EARLY flag to early-parsed kernel boot parameters", Paul McKenney).
-  That commit is absent from v6.8 and present in v6.9. Its diff turned
-  `memmap=nn[KMG]!ss[KMG]` into `...[KMG,EARLY]`, and
-  `mtrr_chunk_size=nn[KMG] [X86]` into `nn[KMG,X86,EARLY]`. The mistake
-  has been in every tree since v6.9, including this one.
-- **3.2** There is no Fixes: tag. In effect it fixes 600716592a3a6,
-  which is in this tree.
-- **3.3** Recent churn in the file is unrelated (memblock, amd-pstate,
-  nvme-tcp doc updates). The commit is standalone, not part of a series.
-- **3.4** Randy Dunlap is a long-time kernel-parameters/docs contributor
-  (a41ac48a164a2, b4047e53adef9, eb38cc80b988a, …). The commit went in
-  through the docs maintainer, Corbet.
-- **3.5** No prerequisites.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both lines originate in `dd0aa2cd2e9e3`, “futex2:
+Documentation: Document sys_futex_waitv() uAPI.” Ancestry checks place
+it after v5.15 and in v5.16-rc1, as well as in local `HEAD`. The wording
+dates to the v5.16 release cycle. |
+| 3.2 `Fixes:` target | The commit has no `Fixes:` trailer. Blame
+independently identifies the original documentation commit. |
+| 3.3 File history | The original addition is the sole entry in this
+file’s local history. At the candidate commit, the file history contains
+the original addition and this correction. |
+| 3.4 Author | Rodriguez also authored `2fded3140d606`, an `ntsync`
+documentation correction. `MAINTAINERS` lists Corbet as documentation
+maintainer. |
+| 3.5 Prerequisites | The candidate references no prerequisite commit.
+Its parent’s documentation blob is byte-for-byte identical to the one at
+local `HEAD`, and the patch passes an independent applicability check. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1** `b4 dig -a` finds a single v1,
-  https://patch.msgid.link/20261003213508.96424-1-rdunlap@infradead.org.
-  The only reply is Jonathan Corbet's "Applied, thanks." (2026-10-14).
-  No objections.
-- **4.2** Cc list: Corbet, Shuah Khan, linux-doc, linux-mm, x86. The
-  right people saw it.
-- **4.3** There is no bug report.
-- **4.4** It is a standalone single patch.
-- **4.5** I did not find any stable-specific discussion, and nobody
-  nominated it for stable.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
+`[PATCH 1/7]` dated August 31, 2026. Its revision search returned v1
+only. Corbet’s cover-letter reply confirms he took the documentation
+patches. The retrieved thread contains no objection or stable nomination
+specific to the futex edit. [Original submission](https://lore.kernel.or
+g/all/20260831143125.151360-2-ivanrwcm25@gmail.com/) · [Maintainer
+reply](https://lore.kernel.org/all/87mrti70vy.fsf@trenco.lwn.net/) |
+| 4.2 Recipients | `b4 dig -w` lists Corbet, `linux-doc`, and `linux-
+kernel` among the recipients. Corbet signed the commit. The thread’s
+explicit `Reviewed-by` from Bartosz Golaszewski concerns the GPIO patch.
+|
+| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
+The cover letter says the author found the discrepancies by comparing
+documentation with the implementation on v7.3-rc1. The number of
+affected users is unknown. [Cover letter](https://lore.kernel.org/all/20
+260831143125.151360-1-ivanrwcm25@gmail.com/) |
+| 4.4 Series | The six sibling patches concern Landlock, GPIO, DMA-BUF
+heaps, VDUSE, and the ioctl registry. The futex correction applies
+independently. |
+| 4.5 Stable discussion | I found no stable-specific discussion. Subject
+and errno searches of the stable archive returned HTTP 404, although a
+release control query succeeded. An exhaustive negative remains
+unverified. |
 
-## Phase 5: Semantic analysis
+### Phase 5 — Code semantics
 
-- **5.1–5.4** Not applicable, since no code changes. The documented
-  parameters are reachable on the x86 boot command line:
-  `parse_memmap_opt`, `parse_mtrr_chunk_size_opt` and
-  `parse_mtrr_gran_size_opt` exist here.
-- **5.5** The same mistake may exist in other entries, but this commit
-  only fixes these three.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function is modified. The two relevant functions
+are `futex_wait_multiple_setup()` and `futex_wait_multiple()`. |
+| 5.2 Callers | The `futex_waitv` syscall calls `futex_wait_multiple()`,
+which calls `futex_wait_multiple_setup()`. `io_uring` also calls the
+setup helper. [Syscall](/home/sasha/linux-
+cve/kernel/futex/syscalls.c:348) · [io_uring caller](/home/sasha/linux-
+cve/io_uring/futex.c:272) |
+| 5.3 Callees and outcomes | Setup reads the futex value and unqueues
+earlier entries on mismatch. If no wakeup has already won, it returns
+`-EWOULDBLOCK`. After sleeping, the outer function checks for a woken
+entry before returning `-ETIMEDOUT` for an expired timer. [Mismatch
+return](/home/sasha/linux-cve/kernel/futex/waitwake.c:524) · [Timeout
+return](/home/sasha/linux-cve/kernel/futex/waitwake.c:594) |
+| 5.4 Reachability | Both outcomes are reachable through the ordinary
+userspace syscall. The local `futex_waitv` selftests explicitly expect
+`errno == EWOULDBLOCK` on mismatch and `ETIMEDOUT` on timeout with
+either supported clock. [Mismatch selftest](/home/sasha/linux-
+cve/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c:74)
+· [Timeout selftest](/home/sasha/linux-
+cve/tools/testing/selftests/futex/functional/futex_wait_timeout.c:168) |
+| 5.5 Similar patterns | The single-futex wait path uses the same errno
+pair. The affected line was the only `ETIMEOUT` occurrence found under
+`Documentation/userspace-api`. [Single-futex
+mismatch](/home/sasha/linux-cve/kernel/futex/waitwake.c:678) · [Single-
+futex timeout](/home/sasha/linux-cve/kernel/futex/waitwake.c:729) |
 
-## Phase 6: This tree
+### Phase 6 — Local applicability
 
-- **6.1** The tree is v7.3.6. The three wrong lines are present at 3965,
-  4277 and 4281, and the upstream commit b4f053ce51ee is not an ancestor
-  of HEAD.
-- **6.2** `git apply --check` passes cleanly, with only line offsets
-  (+17 and +38).
-- **6.3** No other fix for this is already here.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe` identifies `HEAD` as **v7.3.6**, commit
+`1a0388846138e`. Its guide still contains `-EAGAIN` at line 54 and
+`-ETIMEOUT` at line 57. [Local guide](/home/sasha/linux-
+cve/Documentation/userspace-api/futex2.rst:54) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` succeeded on the exact candidate diff. No adjustment is
+needed. |
+| 6.3 Equivalent local fix | The current text, file history, and
+matching preimage blob establish that this tree still has the original
+wording. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem
 
-Documentation for the admin guide, which every admin who sets x86 boot
-parameters reads. Code criticality is not applicable. The file changes
-often.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **CORE** synchronization interface. The changed
+artifact is its userspace reference guide. |
+| 7.2 Activity | The last 20 commits under `Documentation/userspace-api`
+show ongoing work, including `mseal`, Landlock, and `ntsync`
+documentation. This particular futex guide retains its original wording
+in local `HEAD`. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1** Users who read the docs for `memmap=...!`, `mtrr_chunk_size`
-  or `mtrr_gran_size`.
-- **8.2** No runtime trigger. The impact is someone misreading the
-  documented parameter format.
-- **8.3** Severity LOW: the docs are wrong, but no system misbehaves.
-- **8.4** Small benefit (correct docs), essentially zero risk.
+| Step | Record: |
+|---|---|
+| 8.1 Population | The direct beneficiaries are developers consulting
+this tree’s `futex_waitv()` documentation. Runtime use of the syscall
+requires `CONFIG_FUTEX`. [Build rule](/home/sasha/linux-
+cve/kernel/Makefile:68) |
+| 8.2 Trigger | Using `ETIMEOUT` as a C identifier is sufficient to
+encounter the documentation defect. The documented syscall outcomes
+require a mismatching value or an expired wait, respectively. The
+syscall path has no capability check for these ordinary waits. Frequency
+in deployed applications is unverified. |
+| 8.3 Severity | **LOW.** The compiler rejected the erroneous timeout
+name. No kernel failure or deployed application incident was
+established. |
+| 8.4 Trade-off | Modest, concrete benefit for developers implementing
+timeout handling. Regression risk is negligible because the patch
+changes two inline literals and both were checked against the local
+source and headers. |
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis
 
-- **For:** it fixes documentation that has been wrong in this tree since
-  v6.9; the change is trivial and obviously correct; it applies cleanly;
-  the docs maintainer applied it; it matches the "documentation fixes"
-  exception with zero runtime risk.
-- **Against:** the value is low and purely cosmetic for the reader. It
-  fixes no runtime bug.
-- **Stable rules checklist:**
-  1. Correct: PASS.
-  2. Real bug: PASS, but only as a documentation correctness bug.
-  3. Important: FAIL on its own merits. It is admitted under the
-     documentation exception.
-  4. Small: PASS (4 lines).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS.
-- **Exception category:** documentation fix (correcting wrong
-  documentation).
+**9.1 Record:** The strongest evidence for backporting is the compiler
+diagnostic for `ETIMEOUT`, the matching implementation and selftests,
+and the clean apply. The case against is limited severity: the mismatch
+spelling already has the correct numeric value, and no deployed failure
+was reported. User incidence and any separate stable-list discussion
+remain unverified.
 
-The commit fixes a real documentation error that exists in this v7.3.6
-tree, the change is trivial, and it falls under the documentation-fix
-exception.
+**9.2 Record:** The local stable rules exclude trivial spelling changes
+*without user benefit*. Correcting an undefined identifier in syscall
+reference documentation has a demonstrable benefit. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
-## Verification
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Checked both return
+statements, compiled both corrected names against local headers, and
+parsed the corrected page. |
+| 2. Fixes a real user-facing bug | PASS | The guide supplies an invalid
+identifier for timeout handling. |
+| 3. Serious runtime issue | FAIL | Low-severity documentation defect. |
+| 4. Small and contained | PASS | Two replacements in one documentation
+hunk. |
+| 5. No new feature or API | PASS | The diff changes prose only. |
+| 6. Applies to the local tree | PASS | Identical preimage and
+successful `git apply --check`. |
 
-- [Phase 1] Read the commit message: only the two SoBs and a Message-ID;
-  no Fixes, Reported-by or Cc: stable.
-- [Phase 2] `git show b4f053ce51ee`: 1 file, +4/−4, doc-only.
-- [Phase 2] `git grep early_param`: memmap (`e820.c:1012`),
-  mtrr_chunk_size (`cleanup.c:421`) and mtrr_gran_size (`cleanup.c:433`)
-  are all early params here, so the EARLY flag is correct.
-- [Phase 2] `git grep kernel-parameters` in scripts/tools: checkpatch
-  only checks parameter names, so the bracket format has no tooling
-  effect.
-- [Phase 3] `git blame`: the broken lines come from 600716592a3a6. Its
-  diff shows it introduced the mix-up. It is absent from v6.8 and
-  present in v6.9.
-- [Phase 3] `git log --author="Randy Dunlap"`: regular contributor to
-  kernel-parameters.txt.
-- [Phase 4] `b4 dig -a`: single v1 submission. `lei q` on the thread:
-  Corbet's "Applied, thanks.", no other replies or objections.
-- [Phase 6] `git describe HEAD`: v7.3.6. `git merge-base --is-ancestor`
-  shows the upstream commit is not in the tree. The wrong lines are
-  present. `git apply --check` succeeds with offsets.
-- Not verified: I did not search the stable list for earlier discussion
-  of this specific patch.
+**9.3 Record:** The requested documentation-fix exception applies. The
+compiler check demonstrates why this correction matters to readers.
+
+**9.4 Record:** Take the standalone documentation correction for v7.3.6
+as written.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master`, read the full commit
+and trailers with `git show`, and verified upstream ancestry. Initial
+sandbox commands failed before execution because `/tmp` had exhausted
+its inodes. The read-only checks were rerun successfully. The checkout-
+specific project directory had no `memory/` directory. |
+| 2 | Inspected `git show --numstat` and the full hunk. Compared both
+replacements against `waitwake.c` and generic and architecture-specific
+errno headers. |
+| 3 | Ran line-range blame, inspected the introducing commit, tested
+release and `HEAD` ancestry, and searched file- and author-scoped
+histories. Checked the documentation and futex entries in `MAINTAINERS`.
+|
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the cover letter,
+original submission, sibling subjects, and replies. The web reader could
+not open the archive and direct requests returned 403. `b4` recovered
+the thread. After initializing the archive client, stable-scoped
+searches returned 404; the original-submission and stable-release
+control searches succeeded. |
+| 5 | Semcode was unavailable. Searched local call sites and read the
+syscall, wait helpers, sibling paths, syscall table, and selftest
+assertions. Runtime selftests were inspected but not executed on a
+booted v7.3.6 kernel. |
+| 6 | Checked `git describe`, the Makefile, local line contents, blob
+IDs, and file history. Dry-ran the exact patch successfully and verified
+the tracked worktree was clean. |
+| 7 | Inspected the last 20 commits scoped to `Documentation/userspace-
+api` and compared them with the history of `futex2.rst`. |
+| 8 | Compiled syntax-only C assertions using the names extracted from
+the original and corrected pages. The original failed on undeclared
+`ETIMEOUT`; the corrected pair passed and matched the implementation.
+Parsed the corrected reStructuredText and verified both literals. |
+| 9 | Read this checkout’s stable rules and assessed the documentation
+exception against the demonstrated compiler error, diff scope, and local
+applicability. |
 
 **YES**
 
- Documentation/admin-guide/kernel-parameters.txt | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ Documentation/userspace-api/futex2.rst | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 1205d617acd74..cae4e678bcff1 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -3960,8 +3960,8 @@ Kernel parameters
- 			like Grub2, otherwise '$' and the following number
- 			will be eaten.
+diff --git a/Documentation/userspace-api/futex2.rst b/Documentation/userspace-api/futex2.rst
+index 9693f47a7e628..615616305c57c 100644
+--- a/Documentation/userspace-api/futex2.rst
++++ b/Documentation/userspace-api/futex2.rst
+@@ -51,10 +51,10 @@ future extension.
  
--	memmap=nn[KMG]!ss[KMG,EARLY]
--			[KNL,X86] Mark specific memory as protected.
-+	memmap=nn[KMG]!ss[KMG]
-+			[KNL,X86,EARLY] Mark specific memory as protected.
- 			Region of memory to be used, from ss to ss+nn.
- 			The memory region may be marked as e820 type 12 (0xc)
- 			and is NVDIMM or ADR memory.
-@@ -4272,11 +4272,11 @@ Kernel parameters
- 			Enable printing debug information related to MTRR
- 			registers at boot time.
+ For each entry in ``waiters`` array, the current value at ``uaddr`` is compared
+ to ``val``. If it's different, the syscall undo all the work done so far and
+-return ``-EAGAIN``. If all tests and verifications succeeds, syscall waits until
++return ``-EWOULDBLOCK``. If all tests and verifications succeeds, syscall waits until
+ one of the following happens:
  
--	mtrr_chunk_size=nn[KMG,X86,EARLY]
-+	mtrr_chunk_size=nn[KMG]		[X86,EARLY]
- 			used for mtrr cleanup. It is largest continuous chunk
- 			that could hold holes aka. UC entries.
+-- The timeout expires, returning ``-ETIMEOUT``.
++- The timeout expires, returning ``-ETIMEDOUT``.
+ - A signal was sent to the sleeping task, returning ``-ERESTARTSYS``.
+ - Some futex at the list was woken, returning the index of some waked futex.
  
--	mtrr_gran_size=nn[KMG,X86,EARLY]
-+	mtrr_gran_size=nn[KMG]		[X86,EARLY]
- 			Used for mtrr cleanup. It is granularity of mtrr block.
- 			Default is 1.
- 			Large value could prevent small alignment from
 -- 
 2.53.0
 
