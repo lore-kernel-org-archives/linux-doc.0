@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874113;
-	b=U4aEC91PEEUAoMj+MdQJ2HY6l+LQx8MFIFe7Jj4xhz7gxbsgO/UDLcJ4XP30bogXWDy7
-	 YXGzwGtNGYHnBF/b5Yua+63qJLsux3UyQY2b5K4U88lrIXdoUnBTvG78eTRamvjWYr4kf
-	 /VTPNwVTeWH2eTLED1xkiq8U2DlLJecgKSYJXSAKWOzYwdjcZcvCTwoTw8V+f3x0uTo0E
-	 LBdugrXtNKT5i43kUBOLTJT9g7QGia2hz1zjZP3QVq+w31G4+78VUQYZ0qX//qzLFiAH3
-	 qBdfIyBCOtE+2kpzixAl5WaRlTOs4hC2knGlv1Sh7k//5Oeec1zNNlu7r+wAvO709sA==
+	t=1797874189;
+	b=VgayfVOvlSH4p69x4IrFxMdfMxmBCpnU9WR4a50oLLUcfrNVdqY7WAFW9BJo/9AtrNQv
+	 xUvdXGJdGucJ5bmKcszyH9Od8+0JiFrI+ctcKZ3kD89zDsYXoGcgyY+rrIdpTuZ4A0Qyj
+	 Umr+kEjhcecwaVaCzHgrLdgN0NwWjqrfM5KdwTqlYoQSjpM+vVh8tJm+CoZhrK+Z1/qPu
+	 RLQn4KuSWc4dqe9BK5S/RpNcmz9KmSJFdU/ALQOKVNTG5IqpGBU7VpQcc0rqDwx4pJXhQ
+	 bI7qG/E697tAIoeo5OcBVpFmANjBbuo9XrN1eKFfj0Uu6N9WXuPIuaY82/C/hHBkb0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874189;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9jHRzuM7mwuoX7nsUPgwWmRWsHUmL1k9yIfN5kdaZyE=;
-	b=4oCPHZWUwzaymRJx+m+KXOCkXkrkHH5hf64aTFYWht6mLjvpHQhM/yjNEneB6of0Qzir
-	 t/+8dDDFWVzm5Micxm62WmdfBpv336jevPIN0VD9fYV9CFybpJR5HcM14mJh7sCFQtGcr
-	 oz0F//iwZASs8c06jCyEZe96jQH7RYDqzo3le4fXZg3VtlDyoONEHRyONP5A50JGmMths
-	 BEwzKLeUv/hs1pFNzzGwwQeIRxmSLOfZQQ8RzYdKplx7G/CNbifGHwZ5lyULa0hbl6AaR
-	 +DfEsKwnQUJ7FwDQFiGSFcEyI9hhDAHgoTfeo2N9xl1WCEP/SPONWIrCZAMdAnVQI2A==
+	bh=6pa0C2NN7EIzdh7yHTvqc85zDT9dQ8AYuekOcU04DCc=;
+	b=Vfl5avaf6sYREa6P3qu4npdu54hRaGWammi+8Fdp1NVE++dbiSHmp1eO5qMV0aXqvkY3
+	 FTwD30sPawG8u2NkY6R5EKHlDjzFiyjsiXlwJm9V+WpbjvEkVQTOlT17bykl9JflHriW4
+	 cTgQtOJomNJTySziyfLTGQ4OlkSSsbHkgX6U2Ux8ZEiwEOziQ+fFcKeu8SZkcQQEQUN+X
+	 VW60kTCoT6cIApOh79lXssAaKamVPR3h/iiBMLa+G/8nPWI+OM7oDlGZyB5vBq0jrk4VM
+	 ybT76Q8gGa3HeAqOqbe73j/Xd72A3BEwJwYfWfUL6OsYkdEHUlSjZVUx2+i7x47zV3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gikw5HpB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTxXuMKh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1F9606CC66;
-	Mon, 21 Dec 2026 17:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA705609511C;
+	Mon, 21 Dec 2026 17:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gikw5HpB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1CEF1F000DB;
-	Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTxXuMKh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251191F000DA;
+	Mon, 21 Dec 2026 17:29:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874113;
-	bh=9jHRzuM7mwuoX7nsUPgwWmRWsHUmL1k9yIfN5kdaZyE=;
+	s=k20260515; t=1797874189;
+	bh=6pa0C2NN7EIzdh7yHTvqc85zDT9dQ8AYuekOcU04DCc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gikw5HpBCf4ui9oOjq6hEpqTzS0jKfmiiFvy4v57ANnTpisvFFjVNDVJqpd+1zKN/
-	 2gLqK4WEYkYHbiRiu3V0Hj7JvxnsS4qGklb4nVBTrcs2AV2070I5viGDd3VGgQDEPJ
-	 d23ox2o5tUvlqQrECWvuXBVr4RIZPQQALnyWUyv+qUn1qktKsULKmYG88kDhN3lmCt
-	 ZhF2I621eOle45KzbNswSVYSfyvmnRdlTTR3f7I6QqDA1yuBKOnMxVTExf+NEUwTiE
-	 hBjkPdBjuGc79SQ6zYit6/zGaODEZiCtLtDx/r2Wua/+fYbbqdgOxccYCVu1wakrKQ
-	 8ui9zGB0zLjPQ==
+	b=fTxXuMKh+c5CVHwnJfhitO78CVFxLDCl79riy07XrqjYLgqeWJHdvIRUyAmQEYwsj
+	 EONGmWRKZt5BxeFEx8FnF0wFvozesmsu1h0xSe/ARJdhNREulMaYBndgkUYR308VZC
+	 AnOj2iZyc6riM3zKUxo+/FejA/0fENgCpn3NXfE9Z2lE8RHgzmlcH0pjMWesTyRU4w
+	 8ERqWXWhRT27VhcKThrz/u3dT6NJuaDyTbUSEN/MLpxFn4eHjCPNQAVD9HtO9n7Owm
+	 sz1XKhXntF62xdmVaqAFrFIZRhILxuPqB/ni5GbIaobVPArBdp1Ekp2yVeaTLsmcOv
+	 FbqdK27kgZeow==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: "Paul E. McKenney" <paulmck@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
+	frederic@kernel.org,
+	quic_neeraju@quicinc.com,
+	josh@joshtriplett.org,
 	corbet@lwn.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	bpf@vger.kernel.org,
+	rcu@vger.kernel.org,
 	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] docs: netdev: fix iproute2 process documentation
-Date: Mon, 21 Dec 2026 11:56:42 -0500
-Message-ID: <20261221171316.1184659-487-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.6] doc: Update stallwarn.rst based on RCU Tasks Trace as SRCU
+Date: Mon, 21 Dec 2026 11:57:22 -0500
+Message-ID: <20261221171316.1184659-527-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,402 +73,300 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Willem de Bruijn <willemb@google.com>
+From: "Paul E. McKenney" <paulmck@kernel.org>
 
-[ Upstream commit c597eb68599eb8089df9fc473e7d2c142e56756f ]
+[ Upstream commit b3eb16109ae108c3464b0f5f8850ca4b6085561a ]
 
-The instructions on sending patches to iproute2 span both netdev and
-bpf docs, contain outdated references and miss some instructions.
-Address this:
+Now that RCU Tasks Trace has been re-implemented in terms of SRCU,
+update stallwarn.rst to remove obsolete verbiage about RCU Tasks Trace
+stall warnings.
 
-- Move all info to maintainer-netdev
-- Add a link in bpf_devel_QA to this location
-- Update URLs to git repositories
-- Update URLs to patchwork instance and delegates
-- Update subject prefix rules
-- Add suggestion to Cc: maintainers
-- Add pointer to iproute2 MAINTAINERS
-- Add pointer to iproute2 README.devel
-
-Acked-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261105184510.3230744-1-willemdebruijn.kernel@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `c597eb68599e` to the checked-out **Linux
-v7.3.6** tree. Its BPF FAQ tells contributors to use `[PATCH iproute2
-net-next]`, while its netdev guide shows `[PATCH iproute2-next]`. The
-latter is the prefix iproute2 itself requests. Stephen Hemminger
-confirmed during review that patches often target the wrong tree and
-require manual correction. The patch resolves that contradiction,
-applies cleanly, and passes a focused documentation build. [Local BPF
-FAQ](/home/sasha/linux-cve/Documentation/bpf/bpf_devel_QA.rst:319) ·
-[Local netdev guide](/home/sasha/linux-
-cve/Documentation/process/maintainer-netdev.rst:329) · [iproute2
-submission instructions](https://raw.githubusercontent.com/iproute2/ipro
-ute2/main/README.devel) · [Hemminger’s
-review](https://lore.kernel.org/netdev/20261105143049.51af15a1@stephen-
-xps.local/)
+Backport `b3eb16109ae1` to the checked-out **Linux v7.3.6** tree. Its
+RCU Tasks Trace implementation uses SRCU, but its stall guide still
+tells readers to expect `INFO: rcu_tasks_trace detected stalls on tasks`
+and to tune that warning with `rcupdate.rcu_task_stall_timeout`. The
+conversion removed the code that printed that message. The documentation
+patch applies cleanly and preserves the example for classic Tasks RCU,
+which still emits its warning.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
+- **1.1 Record:** Subsystem `doc` (RCU documentation). Action `Update`.
+  The stated intent is to bring the stall guide into line with the Tasks
+  Trace implementation.
+- **1.2 Record:** The sole trailer is `Signed-off-by: Paul E. McKenney
+  <paulmck@kernel.org>`. There are no reporter, tester, reviewer,
+  acknowledgment, link, `Fixes`, or stable trailers.
+- **1.3 Record:** The body identifies the SRCU conversion as the reason
+  the warning description became obsolete. It cites no affected release,
+  incident, crash, or reproducer.
+- **1.4 Record:** This is an explicit documentation fix. The diff
+  contains no hidden runtime change.
+
+### Phase 2 — Diff
+
+- **2.1 Record:** One file, `Documentation/RCU/stallwarn.rst`, with 9
+  insertions and 13 deletions in two hunks. No function changes.
+- **2.2 Record:** The first hunk explains why Tasks Trace has no CPU
+  stall warning of its own and drops the separate RCU-sched listing. The
+  second narrows the timeout description to classic Tasks RCU and
+  removes the obsolete Tasks Trace example. The local RCU design guide
+  also describes RCU-sched as a historical flavor consolidated into RCU.
+  [Stall guide](/home/sasha/linux-
+  cve/Documentation/RCU/stallwarn.rst:125) · [RCU design
+  guide](/home/sasha/linux-
+  cve/Documentation/RCU/Design/Requirements/Requirements.rst:2543)
+- **2.3 Record:** The bug is incorrect diagnostic guidance. A reader
+  investigating a Tasks Trace grace period is directed to a message its
+  implementation cannot emit.
+- **2.4 Record:** The correction is narrow and introduces no runtime
+  regression risk. One pre-existing error survives in the edited
+  paragraph. It says the timeout is in **seconds**, while the code
+  compares it directly against **jiffies**. The parameter reference
+  gives the correct unit. [Timeout comparison](/home/sasha/linux-
+  cve/kernel/rcu/tasks.h:875) · [Parameter reference](/home/sasha/linux-
+  cve/Documentation/admin-guide/kernel-parameters.txt:6424)
+
+### Phase 3 — Git history
+
+- **3.1 Record:** Blame attributes the Tasks Trace wording and example
+  to `3abf176d64ac3`, first released in v6.3. The wording became stale
+  with `c27cea4416a39`, first released in v7.0. Its diff removes the
+  exact warning string and the Tasks Trace registration that used the
+  old grace-period wait path.
+- **3.2 Record:** No `Fixes` trailer exists. I independently verified
+  that the conversion is an ancestor of local `HEAD`.
+- **3.3 Record:** Recent local history includes `aa7acf34c50b9` (RCU
+  typos) and `bea1d19f03644` (another stall cause). The local file still
+  contains both obsolete passages. The candidate is standalone despite
+  being posted in a series.
+- **3.4 Record:** McKenney is a listed RCU maintainer. He authored the
+  conversion and related Tasks Trace documentation, including
+  `ad6ef775cbeff` on grace-period semantics.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22933)
+- **3.5 Record:** The SRCU conversion is the semantic prerequisite. It
+  is present, and no additional patch is needed to apply the
+  documentation change.
+
+### Phase 4 — Mailing lists
+
+- **4.1 Record:** `b4 dig` returned server errors. The mirrored RCU
+  archive yielded v1, posted September 19 UTC, and v2, posted October 7
+  UTC. Both have the same patch ID as the candidate. The archive
+  returned exactly those two revisions and showed no direct reply,
+  objection, or stable nomination on either patch. [Original
+  posting]‌(https://lists.openwall.net/linux-kernel/2026/09/19/97) ·
+  [Revision 2](https://lists.openwall.net/linux-kernel/2026/10/07/1803)
+- **4.2 Record:** Both messages went to `rcu@vger.kernel.org`, copying
+  LKML, Meta’s kernel team, Steven Rostedt, and McKenney. The postings
+  record no independent review or test endorsement. [Patch
+  headers](https://lists.openwall.net/linux-kernel/2026/10/07/1803)
+- **4.3 Record:** There is no linked bug report or named reporter. An
+  affected-user count is unverified.
+- **4.4 Record:** This was patch 1 of 9 in v1 and patch 1 of 10 in v2.
+  The v2 cover letter identifies an added tenth patch and additional
+  tags. The documentation diff itself is identical across revisions.
+  [Series cover letter](https://lists.openwall.net/linux-
+  kernel/2026/10/07/1786)
+- **4.5 Record:** The stable-list mirror returned no results for the
+  exact subject or for a search combining `stallwarn.rst` and `Tasks
+  Trace` over the review period. Direct stable-lore access returned HTTP
+  403. No stable-specific discussion was verified.
+
+### Phase 5 — Code semantics
+
+- **5.1 Record:** No functions are modified. The relevant existing
+  functions are the Tasks Trace wrappers and the classic Tasks RCU
+  holdout scanner.
+- **5.2 Record:** Classic Tasks RCU registers `rcu_tasks_wait_gp()` as
+  its grace-period function and `check_all_holdout_tasks()` as its
+  holdout scanner. That scanner calls `check_holdout_task()`. [Grace-
+  period registration](/home/sasha/linux-cve/kernel/rcu/tasks.h:1026) ·
+  [Scanner registration](/home/sasha/linux-cve/kernel/rcu/tasks.h:1248)
+- **5.3 Record:** `call_rcu_tasks_trace()` calls `call_srcu()`, and
+  `synchronize_rcu_tasks_trace()` calls `synchronize_srcu()`, both on
+  `rcu_tasks_trace_srcu_struct`. Classic `check_holdout_task()` prints
+  the retained warning and calls `sched_show_task()`. [Tasks Trace
+  wrappers](/home/sasha/linux-cve/include/linux/rcupdate_trace.h:157) ·
+  [Classic warning](/home/sasha/linux-cve/kernel/rcu/tasks.h:1112)
+- **5.4 Record:** On the classic path, the timeout check in
+  `rcu_tasks_wait_gp()` passes a report flag to the holdout scanner.
+  Tasks Trace delegates its grace period to SRCU. The documentation
+  error is reachable by reading the guide and requires no syscall or
+  privilege.
+- **5.5 Record:** A scoped search found the obsolete Tasks Trace message
+  in the guide and no emitter in the local RCU implementation. Tree RCU
+  has its own CPU/task stall message. [Tree RCU
+  warning](/home/sasha/linux-cve/kernel/rcu/tree_stall.h:657)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138e`. Both the SRCU implementation and the stale
+  documentation are present. [Local SRCU definition](/home/sasha/linux-
+  cve/kernel/rcu/tasks.h:1616) · [Obsolete example](/home/sasha/linux-
+  cve/Documentation/RCU/stallwarn.rst:227)
+- **6.2 Record:** The local document blob is `d7c8eff633174`, exactly
+  the candidate’s preimage. `git apply --check --verbose` succeeded
+  without adjustments.
+- **6.3 Record:** The file history, matching preimage, and current text
+  establish that no equivalent correction has resolved either passage in
+  this checkout.
+
+### Phase 7 — Subsystem
+
+- **7.1 Record:** **CORE**, RCU. The affected artifact is its diagnostic
+  guide.
+- **7.2 Record:** The last 20 path-limited RCU commits show active work,
+  including SRCU fixes and Tasks Trace torture-test changes. The
+  document’s own history still leads back to the older wording.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is readers diagnosing RCU
+  stalls, particularly on kernels with `CONFIG_TASKS_TRACE_RCU`.
+  [Configuration guard](/home/sasha/linux-
+  cve/include/linux/rcupdate_trace.h:35)
+- **8.2 Record:** The misleading guidance matters when a reader looks
+  for a Tasks Trace stall message or tries to tune its interval. How
+  often readers encounter it is unverified.
+- **8.3 Record:** **LOW severity.** The demonstrated failure is
+  inaccurate troubleshooting guidance. No crash, corruption, or security
+  impact is attributed to the documentation.
+- **8.4 Record:** The benefit is concrete and narrowly scoped. It
+  removes a nonexistent diagnostic from the guide. Backport risk is very
+  low given the matching preimage, clean application, and successful
+  rendering.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** The local implementation, removed warning emitter,
+  exact document preimage, and clean render favor backporting. The
+  limitations are the low severity, absence of a documented user
+  incident, and the pre-existing timeout-unit error. None undermines the
+  Tasks Trace correction.
+- **9.2 Record:**
+
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Verified the changed
+  diagnostic claims against both code paths and rendered both document
+  versions. |
+  | Fixes a real user-facing bug | PASS | The local guide names a
+  warning whose emitter was removed. |
+  | Fixes a serious runtime issue | FAIL | Impact is limited to
+  troubleshooting guidance. |
+  | Small and contained | PASS | Two hunks, one documentation file,
+  +9/−13. |
+  | No new feature or API | PASS | Only prose and example output change.
+  |
+  | Applies to the local tree | PASS | Exact preimage and successful
+  `git apply --check`. |
+
+- **9.3 Record:** The requested documentation-fix exception applies. The
+  correction has a practical diagnostic benefit beyond spelling or
+  style. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.4 Record:** Recommend the backport to v7.3.6 on the verified
+  documentation mismatch and clean applicability.
+
+### Verification
+
+| Phase | Actions and results |
 |---|---|
-| 1.1 Subject | Subsystem `docs: netdev`. Action `fix`. The stated
-intent is to correct the instructions for submitting iproute2 patches. |
-| 1.2 Tags | `Acked-by: Alexei Starovoitov <ast@kernel.org>` · `Signed-
-off-by: Willem de Bruijn <willemb@google.com>` · `Link: https://patch.ms
-gid.link/20261105184510.3230744-1-willemdebruijn.kernel@gmail.com` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are all four
-trailers. |
-| 1.3 Body | The author identifies duplicated, outdated and incomplete
-contributor instructions. The proposed corrections cover repository
-URLs, subject prefixes, Patchwork delegates and review recipients. The
-message gives no affected kernel version, crash or separate bug report.
-|
-| 1.4 Hidden fix | This is an explicit documentation correctness fix.
-The substantive error is that following the FAQ produces a different
-submission prefix from the one the project requests. |
-
-## Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `Documentation/bpf/bpf_devel_QA.rst` changes by +6/−24
-lines. `Documentation/process/maintainer-netdev.rst` changes by +35/−0.
-Total +41/−24 across two prose hunks. No functions change. |
-| 2.2 Before and after | **BPF FAQ:** replaces its repository, branch
-and delegate instructions with a pointer to the netdev guide. It keeps
-the netdev submission address and explicitly names the BPF list and
-maintainers for loader review. **Netdev guide:** adds a section giving
-both repositories, both prefixes, the corresponding delegates,
-recipients and links to iproute2’s own guidance. |
-| 2.3 Mechanism | The FAQ describes `master` and `net-next` in the
-subject and names one delegate. The replacement distinguishes `iproute2`
-and `iproute2-next` and identifies who handles each. This changes how a
-contributor addresses, labels and tracks a submission. |
-| 2.4 Quality | The prefixes, repositories and mailing list agree with
-iproute2’s own instructions. The maintainer assignments agree with the
-project’s `MAINTAINERS`, the review discussion and Patchwork’s API. Both
-hunks serve the same correction. Kernel runtime regression risk is
-negligible. [iproute2 development guide](https://raw.githubusercontent.c
-om/iproute2/iproute2/main/README.devel) · [iproute2 maintainers](https:/
-/raw.githubusercontent.com/iproute2/iproute2/main/MAINTAINERS) |
-
-## Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `34f15bf31e73` introduced the old wording in
-the BPF FAQ, first released in v4.16. `542228384888` reformatted it as
-RST. `6f7a1f9c1af3` added the `[PATCH iproute2-next]` example to the
-netdev FAQ by v5.10. This dates the contradiction in the kernel
-documentation. The exact date iproute2 changed its external process is
-unverified. |
-| 3.2 Fixes target | The commit has no `Fixes:` trailer. The attribution
-above comes from blame, original diffs and release ancestry. |
-| 3.3 Related history | Netdev guide reorganizations `f4ef681115f8` and
-`ff249be5cca9` explain the present location. `0ea09cbf8350` and
-`6e457732c8a4` concern the adjacent selftest section. None supplies a
-missing prerequisite. |
-| 3.4 Author | Willem de Bruijn is listed as a packet-sockets maintainer
-and has authored networking documentation changes, including
-`a9725e1d3962` and `254941f32370`. The author search through the
-candidate found no companion change by him in these two files. [Local
-MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:20616) |
-| 3.5 Dependencies | The candidate references no prerequisite commit.
-Both documents and the insertion point exist locally. Applying the
-unmodified diff independently confirmed it stands alone. |
-
-## Phase 4 — Submission and review
-
-| Step | Record: |
-|---|---|
-| 4.1 Thread and revisions | `b4 dig` matched the committed diff to
-**v2** by patch ID. It found v1 dated November 2 and v2 dated November
-5, 2026. Hemminger corrected the v1 delegate description and identified
-Ahern’s Patchwork username as `dsa`. V2 incorporated that correction and
-retained Starovoitov’s acknowledgment because the BPF portion was
-unchanged. No NAK or stable nomination appeared in the retrieved
-threads. [v1 discussion](https://lore.kernel.org/netdev/20261103033611.9
-49104-1-willemdebruijn.kernel@gmail.com/) · [v2 submission](https://patc
-h.msgid.link/20261105184510.3230744-1-willemdebruijn.kernel@gmail.com) |
-| 4.2 Recipients and review | `b4 dig -w` identified netdev, the BPF
-list, networking maintainers, Stephen Hemminger, David Ahern and Alexei
-Starovoitov. Hemminger gave substantive feedback, Starovoitov
-acknowledged the patch, and networking maintainer Jakub Kicinski signed
-it off. Receipt alone was not counted as review. |
-| 4.3 Bug report | The `Link:` points to the patch submission. The
-direct evidence of impact is Hemminger’s account that patches often
-target the wrong tree and maintainers correct them manually. He gave no
-count and did not attribute a specific misrouted patch to the FAQ.
-[Maintainer’s
-account](https://lore.kernel.org/netdev/20261105143049.51af15a1@stephen-
-xps.local/) |
-| 4.4 Series | Each revision is a single patch. V2 is the latest
-revision found and matches the commit. |
-| 4.5 Stable discussion | The cross-list exact-subject search returned
-the ten messages from the two review threads. Direct stable-archive
-searches returned access or server errors. A separate stable discussion
-remains **unverified** and carries no weight in the decision. |
-
-## Phase 5 — Semantic impact
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Neither hunk modifies a function, declaration or
-executable file. |
-| 5.2 Callers | Kernel callers are inapplicable. The BPF FAQ is included
-in the documentation index, and the networking `MAINTAINERS` entry
-identifies the netdev guide as its process document. |
-| 5.3 Callees | Kernel callees are inapplicable. The relevant references
-are the FAQ-to-guide link and the guide’s six external URLs. All seven
-rendered in the focused build. |
-| 5.4 Reachability | A contributor encounters the error by reading the
-BPF loader submission FAQ. There is no syscall, device operation or
-configuration prerequisite. |
-| 5.5 Similar patterns | A scoped documentation search found the
-conflicting netdev example and several existing FAQ references to the
-same netdev guide. The new pointer follows a convention already used by
-this tree. [Existing FAQ reference](/home/sasha/linux-
-cve/Documentation/bpf/bpf_devel_QA.rst:132) |
-
-## Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Present in this tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The checkout contains the old repository URL, old
-prefixes and single-delegate Patchwork URL in the FAQ, alongside the
-newer prefix in the netdev guide. |
-| 6.2 Application | `git apply --check --verbose --whitespace=error`
-passed. The FAQ hunk matched directly. The netdev hunk matched 36 lines
-earlier with intact context. Actual application to temporary copies of
-both `HEAD` files also passed without edits. |
-| 6.3 Equivalent fix | Direct inspection confirmed the contradictory
-text remains at `HEAD`. Path-limited history found no equivalent
-correction. The existing netdev example supplies the right prefix but
-leaves the FAQ’s explicit instructions in conflict. |
-
-## Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL for runtime impact.** The affected
-material is networking and BPF contributor documentation. The networking
-stack and iproute2 executable are outside the diff. |
-| 7.2 Activity | The local 20-entry history shows ongoing maintenance of
-these documents, including 2026 changes to netdev review guidance and
-BPF test-build advice. Blame establishes that the conflicting submission
-guidance predates that activity. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Contributors using this tree’s documentation to
-submit iproute2 changes, especially BPF loader changes, and maintainers
-handling those submissions. |
-| 8.2 Trigger | A reader follows the old branch-style subject
-instructions or uses the old delegate guidance. This requires no
-privilege or timing condition. Maintainer review establishes recurring
-wrong-tree submissions, although their frequency and cause were not
-quantified. |
-| 8.3 Severity | **LOW.** The observed consequence is manual routing
-work. The patch addresses a contributor-facing process error and has no
-kernel execution path. |
-| 8.4 Risk and benefit | The benefit is narrow and concrete.
-Contributors get consistent instructions that agree with the receiving
-project. Backport risk is very low because only prose changes, both
-hunks apply intact, and the changed sections render correctly. |
-
-## Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a demonstrable contradiction in v7.3.6,
-independent confirmation from iproute2, maintainer feedback, two
-contained hunks and successful applicability and rendering checks.
-**Against:** limited audience and low operational severity.
-**Unresolved:** the number of affected contributors, the exact external
-process-change date and any separate stable-list discussion. |
-| 9.2 Rules | The six requested criteria are scored below. The local
-rules exclude trivial changes *without user benefit*. Correcting
-actionable submission instructions has a documented benefit. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exception | **Documentation correction**, under the exception
-specified in the review criteria. |
-| 9.4 Decision basis | The documentation exception applies on technical
-merit. This checkout contains the error, the receiving project confirms
-the correction, and the patch requires no backport adjustment. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Project instructions,
-maintainer review and Patchwork records corroborate the substantive
-changes. A focused Sphinx build passed with warnings treated as errors.
-|
-| 2. Fixes a real user-facing bug | **PASS** | The local FAQ prescribes
-the wrong prefix for contributors submitting to iproute2-next. |
-| 3. Important crash, security, corruption or comparable issue |
-**FAIL** | Low-severity submission-process error. The documentation
-exception supplies the basis for inclusion. |
-| 4. Small and contained | **PASS** | Two RST files, +41/−24 lines,
-88-line standard patch including headers and context. |
-| 5. No new feature or API | **PASS** | Both hunks change contributor
-instructions exclusively. |
-| 6. Applies to this tree | **PASS** | Strict dry-run and actual
-application to copies of v7.3.6 files both succeeded. |
-
-## Verification
-
-- **Phase 1:** Checked the repository root, project-memory location,
-  `Makefile`, `git describe` and `HEAD`. The matching project directory
-  had no memory index. Path-limited subject searches located the
-  candidate on `origin/master`. `git show` verified the full message,
-  trailers and authorship.
-- **Phase 2:** Inspected the parent text, complete diff, changed-file
-  list and `--numstat`. Verified two files, two hunks, +41/−24 and no
-  code changes.
-- **Phase 3:** Ran line-limited blame on both documents, inspected the
-  originating commits, traced the netdev example with a path-limited
-  `-S` search, and checked release ancestry with `merge-base --is-
-  ancestor`. Inspected recent file history, author history, related
-  subjects and local maintainer entries.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w` and `-m` and read both
-  mailboxes. An initial combined `-a -w` invocation was rejected, and
-  both checks succeeded separately. Direct lore web access failed, but
-  `b4` recovered both threads. The cross-list search succeeded after
-  initializing the archive client. Stable-specific searches remained
-  inconclusive. Read iproute2’s `README.devel` and `MAINTAINERS` through
-  its project mirror after the canonical file URLs returned HTTP 403.
-  Both Patchwork list URLs returned HTTP 200. The user-detail API
-  required authentication, but the public filtered patch API
-  independently confirmed `7961 → shemminger` and `123859 → dsa`.
-  [Stephen’s filtered API result](https://patchwork.kernel.org/api/1.2/p
-  atches/?project=netdevbpf&delegate=7961&per_page=1) · [David’s
-  filtered API result](https://patchwork.kernel.org/api/1.2/patches/?pro
-  ject=netdevbpf&delegate=123859&per_page=1)
-- **Phase 5:** Semcode was unavailable. Used the complete file
-  inventory, hunk inspection, scoped `git grep`, documentation index and
-  `MAINTAINERS` to verify the reader path and existing cross-reference
-  pattern.
-- **Phase 6:** Compared working files to `HEAD`, checked the candidate’s
-  ancestry, searched local history, ran the strict apply check and
-  applied the diff to temporary copies. Rendered the two changed
-  sections with Sphinx and this checkout’s `automarkup` extension.
-  Verified the FAQ hyperlink, target heading and all six external URL
-  strings in the HTML. This was a focused build. The working files
-  remained unchanged.
-- **Phase 7:** Inspected the last 20 path-scoped subsystem changes and
-  checked the networking and BPF ownership entries.
-- **Phase 8:** Compared the verified prose-only diff with the
-  maintainer’s report to distinguish observed manual work from
-  unquantified reader impact.
-- **Phase 9:** Read the checkout’s stable rules, verified mainline
-  ancestry, counted the standard patch and ran `checkpatch.pl`, which
-  reported no style problems. The verdict uses the verified local
-  contradiction, applicability and documentation benefit.
+| 1 | Identified the repository, checked for its project-memory index,
+and read the candidate’s full Git message. No matching memory index was
+present. The subject, body, author, and sole trailer match the supplied
+candidate. |
+| 2 | Read the full patch and `--numstat`, inspected both local
+passages, and compared the RCU design guide and parameter reference with
+the implementation. Confirmed the scope, RCU-sched consolidation, and
+pre-existing units discrepancy. |
+| 3 | Ran line-limited blame, path-limited file and author histories,
+`git show` on the wording and conversion commits, and `git merge-base
+--is-ancestor` against release tags and `HEAD`. Verified both release
+boundaries and local ancestry. |
+| 4 | Ran `b4 dig -c`, retried, and ran `-a` and `-w`. Direct lookups
+failed. Read both mirrored thread mailboxes and their recipients and
+reply headers. `git patch-id --stable` yielded
+`305cdf21aba3834399830e44cd22ff7cd15320da` for both postings and the
+candidate. Checked the cover letter, RCU revision search, and stable-
+list searches. |
+| 5 | Used scoped source searches and read the wrappers, SRCU object,
+classic grace-period registration, timeout comparison, holdout
+callbacks, and diagnostic emitters. These establish which warning the
+timeout controls. |
+| 6 | Checked `git describe`, `HEAD`, Makefile version fields, file blob
+IDs, local diff, file history, and patch applicability. Confirmed
+v7.3.6, an exact preimage, and a clean application check. |
+| 7 | Read the RCU `MAINTAINERS` entry and the last 20 path-limited
+subsystem commits. |
+| 8 | Checked the config guard and rendered both document blobs to HTML
+with Docutils. Both rendered without warnings. Assertions confirmed the
+classic warning and parameter heading appear in both, and the obsolete
+Tasks Trace example appears only in the original. |
+| 9 | Compared those results with the local stable rules and the
+requested documentation exception. Independent testing, affected-user
+count, and discussion outside the searched archives remain unverified
+and carry no weight in the verdict. |
 
 **YES**
 
- Documentation/bpf/bpf_devel_QA.rst          | 30 ++++--------------
- Documentation/process/maintainer-netdev.rst | 35 +++++++++++++++++++++
- 2 files changed, 41 insertions(+), 24 deletions(-)
+ Documentation/RCU/stallwarn.rst | 22 +++++++++-------------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
-diff --git a/Documentation/bpf/bpf_devel_QA.rst b/Documentation/bpf/bpf_devel_QA.rst
-index edf8107a7beba..05adf4730d546 100644
---- a/Documentation/bpf/bpf_devel_QA.rst
-+++ b/Documentation/bpf/bpf_devel_QA.rst
-@@ -304,31 +304,13 @@ downstream distributions.
+diff --git a/Documentation/RCU/stallwarn.rst b/Documentation/RCU/stallwarn.rst
+index d7c8eff633174..a986358a5c279 100644
+--- a/Documentation/RCU/stallwarn.rst
++++ b/Documentation/RCU/stallwarn.rst
+@@ -122,10 +122,11 @@ warnings:
+ 	of RCU CPU stall warnings, eventually leading to the realization
+ 	that the CPU had failed.
  
- Q: Do you accept patches as well for iproute2's BPF loader?
- -----------------------------------------------------------
--A: Patches for the iproute2's BPF loader have to be sent to:
-+A: Patches for iproute2, including its BPF loader, are sent to
-+netdev@vger.kernel.org. For details on iproute2 patch submission, see
-+"Co-posting iproute2 patches" in Documentation/process/maintainer-netdev.rst.
+-The RCU, RCU-sched, RCU-tasks, and RCU-tasks-trace implementations have
+-CPU stall warning.  Note that SRCU does *not* have CPU stall warnings.
+-Please note that RCU only detects CPU stalls when there is a grace period
+-in progress.  No grace period, no CPU stall warnings.
++The RCU and RCU-tasks implementations have CPU stall warning.  Note that
++SRCU does *not* have CPU stall warnings, and now that RCU-tasks-trace
++is implemented in terms of SRCU, neither does it.  Please note that
++RCU only detects CPU stalls when there is a grace period in progress.
++No grace period, no CPU stall warnings.
  
--  netdev@vger.kernel.org
--
--While those patches are not processed by the BPF kernel maintainers,
--please keep them in Cc as well, so they can be reviewed.
--
--The official git repository for iproute2 is run by Stephen Hemminger
--and can be found at:
--
--  https://git.kernel.org/pub/scm/linux/kernel/git/shemminger/iproute2.git/
--
--The patches need to have a subject prefix of '``[PATCH iproute2
--master]``' or '``[PATCH iproute2 net-next]``'. '``master``' or
--'``net-next``' describes the target branch where the patch should be
--applied to. Meaning, if kernel changes went into the net-next kernel
--tree, then the related iproute2 changes need to go into the iproute2
--net-next branch, otherwise they can be targeted at master branch. The
--iproute2 net-next branch will get merged into the master branch after
--the current iproute2 version from master has been released.
--
--Like BPF, the patches end up in patchwork under the netdev project and
--are delegated to 'shemminger' for further processing:
--
--  http://patchwork.ozlabs.org/project/netdev/list/?delegate=389
-+While iproute2 BPF loader patches are not processed by the BPF kernel
-+maintainers, please Cc bpf@vger.kernel.org and the BPF maintainers for
-+review.
+ To diagnose the cause of the stall, inspect the stack traces.
+ The offending function will usually be near the top of the stack.
+@@ -213,21 +214,16 @@ RCU_STALL_RAT_DELAY
+ rcupdate.rcu_task_stall_timeout
+ -------------------------------
  
- Q: What is the minimum requirement before I submit my BPF patches?
- ------------------------------------------------------------------
-diff --git a/Documentation/process/maintainer-netdev.rst b/Documentation/process/maintainer-netdev.rst
-index 1739d9f856c3b..7e2fbd250babc 100644
---- a/Documentation/process/maintainer-netdev.rst
-+++ b/Documentation/process/maintainer-netdev.rst
-@@ -331,6 +331,41 @@ to the mailing list, e.g.::
- Posting as one thread is discouraged because it confuses patchwork
- (as of patchwork 2.2.2).
+-	This boot/sysfs parameter controls the RCU-tasks and
+-	RCU-tasks-trace stall warning intervals.  A value of zero or less
+-	suppresses RCU-tasks stall warnings.  A positive value sets the
+-	stall-warning interval in seconds.  An RCU-tasks stall warning
+-	starts with the line:
++	This boot/sysfs parameter controls the RCU-tasks stall warning
++	interval.  A value of zero or less suppresses RCU-tasks stall
++	warnings.  A positive value sets the stall-warning interval
++	in seconds.  An RCU-tasks stall warning starts with the line:
  
-+Co-posting iproute2 patches
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+The official git repositories for iproute2 are:
-+
-+- iproute2: https://git.kernel.org/pub/scm/network/iproute2/iproute2.git
-+- iproute2-next: https://git.kernel.org/pub/scm/network/iproute2/iproute2-next.git
-+
-+Patches for iproute2 must have a subject prefix of ``[PATCH iproute2]``
-+or ``[PATCH iproute2-next]`` to indicate the target repository where the
-+patch should be applied. If kernel changes target net-next or bpf-next,
-+then the related iproute2 changes need to target iproute2-next, else they
-+must target iproute2. The iproute2-next tree will be merged into the
-+iproute2 tree after the current iproute2 version has been released.
-+
-+Patches are tracked in patchwork under the netdevbpf project. iproute2
-+patches are delegated to 'shemminger' (Stephen Hemminger), iproute2-next
-+patches to 'dsa' (David Ahern):
-+
-+- iproute2: https://patchwork.kernel.org/project/netdevbpf/list/?delegate=7961&state=*
-+- iproute2-next: https://patchwork.kernel.org/project/netdevbpf/list/?delegate=123859&state=*
-+
-+Send patches to netdev@vger.kernel.org and always include the iproute2
-+maintainers in the email Cc: list. See the MAINTAINERS file in the
-+repository for email addresses and other details:
-+
-+  https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/tree/MAINTAINERS
-+
-+For patches that target iproute2's BPF loader, also include
-+bpf@vger.kernel.org and the BPF maintainers.
-+
-+For more information, see also README.devel in the repository:
-+
-+  https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/tree/README.devel
-+
- Co-posting selftests
- ~~~~~~~~~~~~~~~~~~~~
+ 		INFO: rcu_tasks detected stalls on tasks:
  
+ 	And continues with the output of sched_show_task() for each
+ 	task stalling the current RCU-tasks grace period.
+ 
+-	An RCU-tasks-trace stall warning starts (and continues) similarly:
+-
+-		INFO: rcu_tasks_trace detected stalls on tasks
+-
+ 
+ Interpreting RCU's CPU Stall-Detector "Splats"
+ ==============================================
 -- 
 2.53.0
 
