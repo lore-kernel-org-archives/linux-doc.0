@@ -1,85 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873733;
-	b=yw0/e5YhzX/cKT/tIGh0VDUzxICSnsDIkyE/hiLW/FqtpoWwPBkGNV3TFRjMMLhb0WnV
-	 gBhvI9PPadr294U+a4T0l3R5xWXsQQ9GctEixZ6Ph5WezL7LjgIP2Uo/C+QzfHJzd/2Hn
-	 12rgTvoRvWJgT9DJbSMOxFfXnLmhXE2+gRH4s0QfgDIg8mmGs7pmxg8dGgZ9+VJ3q5ueP
-	 d//s64Jq5F3rFjg+Id3s20LUV6ibsDZuZQKz8QdRoG6sStWbqxUAFHCRKGXM7bTvm3Zhd
-	 4tLOumFFjwf2f53ihoWzTXJrBTmXTyECi1ITaAsGvKDre7BJzkGsKmCxMlCmGWMDkwg==
+	t=1797873788;
+	b=L9eUQnVDz22+B30E2BHDBvbszBCTSBNlGSvtkiLL2iqXUWSlslAFkmk5UtBwkn5kFTEb
+	 dYlQlKnoTL7ESECyDxIGUf++MxRuJHO2SzGJ4GePuTugyOSfI0TRUIkW7ZIHybJ1P7CBv
+	 LiVq7W6o3CrauNN8Big6Frmz7Y+aTZGMgGtyspM0vkdGqWCqbXFrkIVTcDXjwEx05Re+e
+	 1AFlMfpwKMwnFnK8DH4XzucxOBRzBx1wSX32LURy7lY4KnvDeSdTyNu1bmE4B2y/NsUAk
+	 dejpwmUdKBALWGlq0KeAVRbigHvTlFbm/DZhpvSDfwgetpX0ylSveqYgNqSdUAz8ObA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873733;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=nFJzOB5jajKEjp2iDxEY9mGbo2m0gPtV8Rz20MThK7U=;
-	b=AV8wQT4hM5Y/kfKWGZnO7GVmFZpM7zQe2RiOmS62KWWi5GGOE3elZqKL6kfBEdRr0dPE
-	 cJUSd3e6yFXIzin+QL4RhaYf3oqV1kveGDhM69X2dMqc64iSdKi7bhtTW19x7wL/Obuld
-	 090vAJL4SiqHDxaB80fQcQRr+uqA0RMl+6UnPAEjTlzyDLdJbkLzLzDINvFglCqoDhyOf
-	 x2si93bRc7WgW/8D7LSFJx9WpV/kQlRJU/5a6RHwHjT+udVMx+CvT0MQNtBEQV/8x+xyr
-	 +c7KzZgsCiUD+FL2wszQ8N9PA2Ey9DVd7PalAm6IIMDGyZD2y6lWPHBpKL1ufcwz2sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873788;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ydxdRP4X9VlS/DIAG9cNgf0y5E2dTexug9ZiqB7iMvc=;
+	b=ZgPPK3zFK6c7di00zc0U4bS4abdSEGK7kK3u6knTtgmdpk+7p1fICx0UemxjADoGYOGg
+	 s5uT76I88lgfzDkvm6YPANTh7Ty0DZEQs5fVs5BX/Db/7VR3x30TK3XEghcLQxWTQfNoN
+	 AXSbc6oFHC1v8Sn+pLWsK9G+978YZqotcCN5E47dJfQ+lu6xqnm4nhncgj7+48Eaha/Yn
+	 QtVaIqv8dCUo4sasFhudAWrWzhTmo5/JIjLAlnzoGvbBr03+N1Ldqz/jgIMf/FVdKP8jw
+	 fwcMKKMvOvSU5zUp+HhqtDHP6zcxhMdfMoPhW/vxT36/V8Hcxh9hgvOOdQ2djxLEZnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ij7VweVm;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL3qVZse;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF1360AE6FB;
-	Mon, 21 Dec 2026 17:22:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BF1360AE6FB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C106081BBD;
+	Mon, 21 Dec 2026 17:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ij7VweVm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797873733; x=1829409733;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=nFJzOB5jajKEjp2iDxEY9mGbo2m0gPtV8Rz20MThK7U=;
-  b=Ij7VweVm8m2fMlnZrth5PkyjyCAAfM6ILniwbQYlFpO7TuPm8/iVqpzD
-   o9hU/UkJWQHpvHBVs3NETf7Q0k16C8m8nEo7bgh99h+jiZzUlKuNtXF0A
-   3oaQkTtMW/UUYDjaATUyFEEyidEWehDwj1lPyh23lUCwGrmm1dBqc2qw9
-   Dild1pofLV5iyO4E5N+MkLzdvDqt5m8kqznVVKp5orwiOZ/RMYMXqqsgn
-   1p5xgNaQqGrMWV1+Zwj6SPYQJ492F0osGqtZCJ9Avu9Ot1HYeX3TJadyv
-   n0xwQKCZznIbozgRcI/ekadLYW7jfxGqkoWAFknhvIIeIs/SX4Dgk83IK
-   A==;
-X-CSE-ConnectionGUID: A/lEL2vjQ++VXeYrstvoLQ==
-X-CSE-MsgGUID: OjZuS+tHRGS0zwD5waWlMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7033085"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="7033085"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 09:22:13 -0800
-X-CSE-ConnectionGUID: O1UuAISNSg6iH+1hcwVfJQ==
-X-CSE-MsgGUID: eqU6SiV3QvWHlrdEHdYDFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19090300"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 21 Dec 2026 09:22:09 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfh5L-000000000SN-0Pfh;
-	Mon, 21 Dec 2026 17:22:07 +0000
-Date: Mon, 21 Dec 2026 18:21:49 +0100
-From: kernel test robot <lkp@intel.com>
-To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
-	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/8] kho: expose handover status in sysfs
-Message-ID: <20261221181722.OAJ9bHlb-lkp@intel.com>
-References: <de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL3qVZse
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 063A51F00AE8;
+	Mon, 21 Dec 2026 17:23:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873787;
+	bh=ydxdRP4X9VlS/DIAG9cNgf0y5E2dTexug9ZiqB7iMvc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZL3qVZseSxpOqSmAXPnXJxO3xjGNm9crY5KtfREfepqNPOv1v7gQG6VLRiUcNuW0S
+	 k3svO/rGytXQCNWs4fwpKZk0A84UGq/ZBdpwhYCZM0DYi/gzQxmpGBOkPkSuBEkFGb
+	 Wetgjr1A/aApxVepxHbNZOpS/z2WL53zgndIpkuo6mTt8yGkpFemIlt2DUQyKot8j2
+	 HqUAQyL+QbG2mfaWGeBl6mTUDlwiCX9B/vOYAm2sZW3rrDEV4k8DQi2oDtdp7R+Nz7
+	 5mwDqJZBwYWl/VcWZ93j+crpwC+w9739JkUSfrUNY3rzPngOztsDDqPchKGEK4LnFi
+	 MOxH810cntQXg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	hawk@kernel.org,
+	ilias.apalodimas@linaro.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	corbet@lwn.net,
+	netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] docs: networking: page_pool: Use page_pool_put_netmem_bulk() in the kernel-doc directive
+Date: Mon, 21 Dec 2026 11:53:57 -0500
+Message-ID: <20261221171316.1184659-322-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -89,49 +71,288 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris@chrisdown.name>
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Chris,
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-kernel test robot noticed the following build warnings:
+[ Upstream commit bcf03907c5ec714f7b4fa0662b01be81f2919a17 ]
 
-[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
+page_pool.rst asks net/core/page_pool.c for page_pool_put_page_bulk().
+Commit 024bfd2e9d80 ("page_pool: make page_pool_put_page_bulk() handle
+array of netmems") renamed the function to page_pool_put_netmem_bulk().
+Since then the directive finds nothing and the bulk release helper is
+missing from the rendered page.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Chris-Down/kho-reclaim-the-metadata-page-left-reserved-after-kexec/20261220-134116
-base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-patch link:    https://lore.kernel.org/r/de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris%40chrisdown.name
-patch subject: [PATCH v3 5/8] kho: expose handover status in sysfs
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261221/20261221181722.OAJ9bHlb-lkp@intel.com/reproduce)
+Use the current name.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221181722.OAJ9bHlb-lkp@intel.com/
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260905084711.40105-1-kmehltretter@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-All warnings (new ones prefixed by >>):
+LLM Generated explanations, may be completely bogus:
 
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-kho:1: ERROR: Unexpected indentation. [docutils]
->> Documentation/ABI/testing/sysfs-kernel-kho:1: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:387: WARNING: Duplicate C declaration, also defined at driver-api/basics:436.
-   Declaration is '.. c:function:: unsigned int jiffies_to_msecs (const unsigned long j)'. [duplicate_declaration.c]
+Backport `bcf03907c5ec` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). I rendered its Page Pool API page before and after the
+one-line change. The current page omits the bulk-release helper. The
+corrected page includes its signature, both parameters, and the warning
+that the function overwrites the caller’s input array. The patch applies
+cleanly.
 
+### Phase 1 · Commit message
 
-vim +1 Documentation/ABI/testing/sysfs-kernel-kho
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `docs: networking: page_pool`, action verb `Use`. The
+patch updates a kernel-doc directive to use the helper’s current name. |
+| 1.2 Tags | In commit order: `Signed-off-by: Karl Mehltretter
+<kmehltretter@gmail.com>`, `Acked-by: Randy Dunlap
+<rdunlap@infradead.org>`, `Link:
+https://patch.msgid.link/20260905084711.40105-1-kmehltretter@gmail.com`,
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit has no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable `Cc`
+trailer. |
+| 1.3 Body | The author identifies `024bfd2e9d80` as the rename that
+left the directive pointing at `page_pool_put_page_bulk()`. The reported
+symptom is a missing entry in the rendered page. The message gives no
+affected version or crash report. |
+| 1.4 Hidden fix | The documentation defect is explicit. The diff
+changes only the identifier used to extract the entry. |
 
-   > 1	What:		/sys/kernel/kho/incoming/state
+### Phase 2 · Diff
 
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one hunk, `+1/−1`. The only changed line is
+the identifier in [page_pool.rst](/home/sasha/linux-
+cve/Documentation/networking/page_pool.rst:86). No function is modified.
+|
+| 2.2 Before and after | With `net/core/page_pool.c` as input, the old
+identifier produces zero bytes of kernel-doc output.
+`page_pool_put_netmem_bulk` produces the documented function and its
+parameters. |
+| 2.3 Mechanism | A stale symbol name causes the documentation extractor
+to silently omit an entry. The extractor exits successfully in both
+cases. |
+| 2.4 Quality | The replacement matches both the kernel-doc comment and
+the function definition. The one-line change restores the entry in HTML
+and has no runtime regression surface. [Helper documentation and
+definition](/home/sasha/linux-cve/net/core/page_pool.c:969) |
+
+### Phase 3 · Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `82e896d992fa` introduced the directive
+in 2023, when the old name was correct. `024bfd2e9d80` renamed the
+helper and its kernel-doc comment in December 2024, leaving the RST
+reference stale. The mismatch first shipped in **v6.14**, as confirmed
+by ancestry against `v6.13`, `v6.14-rc1`, and `v6.14`. |
+| 3.2 Introducing commit | The commit body names `024bfd2e9d80`, and the
+original email carries it as a `Fixes` trailer. Its diff confirms the
+rename. It is an ancestor of local `HEAD`. The three subsequent changes
+to this RST file before `HEAD` left the obsolete name in place. |
+| 3.3 File history | Blame attributes today’s line to `ac0056e4f14b`
+because that commit removed the adjacent `page_pool_get_stats`
+identifier. It retained the stale bulk-helper name. The candidate is
+standalone. |
+| 3.4 Author | Karl Mehltretter also authored networking documentation
+corrections for MCTP and a separate page-pool kernel-doc correction,
+`47dbcfdf942a`. The local `MAINTAINERS` file lists Jesper Dangaard
+Brouer and Ilias Apalodimas as page-pool maintainers. |
+| 3.5 Prerequisites | The renamed, documented helper exists locally. The
+directive selects it by name and extracts its local signature, so no
+implementation or signature change needs backporting. |
+
+### Phase 4 · Mailing-list investigation
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, a standalone `[PATCH net-next]` dated September 5,
+2026. The three-message thread contains the submission, Randy Dunlap’s
+acknowledgment, and a patchwork notification. It contains no objection,
+requested revision, or stable nomination. The posted patch also carried
+`Fixes: 024bfd2e9d80` and `Assisted-by: LLM`. [Original submission](http
+s://patch.msgid.link/20260905084711.40105-1-kmehltretter@gmail.com) |
+| 4.2 Recipients | Both page-pool maintainers, networking maintainers
+including Jakub Kicinski, documentation maintainer Jonathan Corbet, and
+the `netdev` and `linux-doc` lists received the patch. Randy Dunlap, a
+listed documentation reviewer, explicitly acknowledged it. [Reviewer rep
+ly](https://lore.kernel.org/netdev/a9eb3030-3f51-45ef-a675-
+94c1b2389555@infradead.org/) |
+| 4.3 Bug report | The commit link leads to the author’s report of the
+omission. A search for the symptom returned the same thread. A separate
+affected-user count is unverified. |
+| 4.4 Related patches | The author’s later `page_pool_alloc_va()`
+documentation correction concerns a different identifier. The submission
+and revision history show no companion patch required here. |
+| 4.5 Stable discussion | Stable-archive searches for the helper in the
+subject and for the reported symptom returned no matches. A positive-
+control lookup confirmed the stable archive answered queries. |
+
+### Phase 5 · Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function is added or modified.
+`page_pool_put_netmem_bulk()` is the documentation target. |
+| 5.2 Callers | The relevant consumer is Sphinx’s `kernel-doc`
+directive. A runtime caller, `xdp_flush_frame_bulk()`, already uses the
+current name. [XDP call site](/home/sasha/linux-
+cve/include/net/xdp.h:461) |
+| 5.3 Callees | The directive passes the requested identifier into
+`KernelFiles.msg()` after parsing the C file. The helper itself writes
+into `data[]`, confirming the practical value of restoring its caller
+warning. [Sphinx directive](/home/sasha/linux-
+cve/Documentation/sphinx/kerneldoc.py:154) · [Helper
+implementation](/home/sasha/linux-cve/net/core/page_pool.c:983) |
+| 5.4 Reachability | Building the Page Pool API page processes the stale
+directive and reproduces the omission. No syscall, device, privilege, or
+timing condition is needed. |
+| 5.5 Similar patterns | The obsolete name appears once under
+`Documentation/networking`. The neighboring `page_pool_create` directive
+selects from the same C file and produced one HTML entry in both builds.
+|
+
+### Phase 6 · Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`. This checkout
+has the old identifier at RST line 86 and the renamed helper at C line
+983. |
+| 6.2 Backport difficulty | Clean application. The local RST file and
+the upstream patch’s preimage have identical Git blob IDs. `git apply
+--check` passed without adjustment. |
+| 6.3 Equivalent fix | The local file history and the before-build both
+confirm that the entry is still missing. |
+
+### Phase 7 · Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem: networking page-pool API
+documentation, maintained under `PAGE POOL`. The affected artifact is
+the developer reference. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:20661) |
+| 7.2 Activity | Path-limited history shows ongoing networking
+documentation changes. Recent edits to this page covered statistics,
+NAPI consumer requirements, and a removed flag. |
+
+### Phase 8 · Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers of the v7.3.6 Page Pool API reference,
+including driver developers consulting the bulk-release contract. |
+| 8.2 Trigger | Rendering this page deterministically omits the entry.
+The build succeeds, so checking only its exit status misses the defect.
+|
+| 8.3 Severity | **LOW.** Readers lose the signature, parameter
+descriptions, and input-array warning. The verified failure is confined
+to documentation. |
+| 8.4 Trade-off | Modest, demonstrated benefit at very low risk. One RST
+substitution restores the existing API contract with no change to
+compiled code. |
+
+### Phase 9 · Synthesis
+
+**9.1 Record:** The reproduced omission, restored caller warning, exact
+preimage match, and documentation reviewer’s acknowledgment favor
+backporting. The limited severity weighs against prioritizing it. The
+number of affected readers is unknown and does not drive the decision.
+
+**9.2 Record:** The six requested stable criteria give the following
+results. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Before-and-after extraction and
+HTML rendering verified the change. |
+| Fixes a real user-visible bug | PASS | The existing helper’s entire
+API entry is missing from the local page. |
+| Important crash, security, corruption, or deadlock issue | FAIL |
+Severity is low and confined to documentation. |
+| Small and contained | PASS | One identifier replaced in one RST file.
+|
+| No new feature or API | PASS | The helper and its documented contract
+already exist locally. |
+| Applies to the local tree | PASS | Identical preimage and successful
+apply check. |
+
+**9.3 Record:** The requested documentation-fix exception applies.
+Restoring a missing API entry provides a concrete benefit to readers.
+
+**9.4 Record:** Backport the one-line change as written to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, `git describe`, and the Makefile
+version. Located the upstream commit by path-limited subject search and
+read its complete message and trailers. The matching project directory
+had no `memory/` index. |
+| 2 | Inspected `git show`, `--numstat`, the C comment and definition,
+and the directive implementation. Ran `scripts/kernel-doc` for both
+names: zero bytes for the old name, 761 bytes for the new one. |
+| 3 | Ran line-limited blame on the RST and C files, inspected the
+introducing and intervening diffs, tested release and `HEAD` ancestry,
+and searched path-limited file, author, and helper history. These checks
+distinguish the 2024 rename from the later edit that owns the RST line
+in blame. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+all three messages. Direct archive HTML requests returned HTTP 403, so I
+used the archive’s mbox interface for the author, symptom, and stable-
+list searches. The original-thread search and stable positive control
+succeeded. |
+| 5 | Inspected the Sphinx parser, XDP caller, helper body, networking
+index, and neighboring directives. Searched networking documentation for
+the old name. The neighboring `page_pool_create` entry served as a
+rendering control. |
+| 6 | Compared the local and upstream-parent RST blobs, checked local
+file history, and ran `git apply --check`. The tracked RST and C files
+were clean after verification. |
+| 7 | Read the `PAGE POOL`, `DOCUMENTATION`, and `NETWORKING [GENERAL]`
+maintainer entries and inspected the latest 20 path-limited networking
+documentation commits. |
+| 8 | Built the single page twice with Sphinx and the checkout’s kernel-
+doc extension. Both builds succeeded and emitted the same two unrelated
+`page_pool_params` warnings. The helper’s HTML anchor count went from
+zero to one, and its parameter descriptions and overwrite warning
+appeared. [Before build](/tmp/page-pool-doc-
+review.XMi3h5/before/html/page_pool.html) · [After build](/tmp/page-
+pool-doc-review.XMi3h5/after/html/page_pool.html) |
+| 9 | Compared the observed rendering failure, diff scope, test results,
+and applicability against the local stable rules and the requested
+documentation exception. The test covered the affected page only. |
+
+**YES**
+
+ Documentation/networking/page_pool.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Documentation/networking/page_pool.rst b/Documentation/networking/page_pool.rst
+index 817f8b78d2460..d0be2b800a060 100644
+--- a/Documentation/networking/page_pool.rst
++++ b/Documentation/networking/page_pool.rst
+@@ -83,7 +83,7 @@ that NAPI context, the page pool may safely access consumer-side resources
+ 		 page_pool_get_dma_addr page_pool_get_dma_dir
+ 
+ .. kernel-doc:: net/core/page_pool.c
+-   :identifiers: page_pool_put_page_bulk
++   :identifiers: page_pool_put_netmem_bulk
+ 
+ DMA sync
+ --------
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
