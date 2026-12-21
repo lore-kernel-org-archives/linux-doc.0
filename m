@@ -1,89 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843596;
-	b=lrqPSx9ui3lhMKDg5Xpwz8ik8lTJJDRZR9am6r2koqcoGqvPBHukghJoGDeDg+yIhOGp
-	 IgOV1lV0CJ4htDEROVWAn/GegEzLTFWo4EAyIVCRkhes0OOkWeKGSHFx+2qvlfKFXfnRd
-	 65bAgoZhQDGPAkZ7Pzk8U7gvbptTUjud+NjP4hqFPSkywRszZSaXuKUl8ZMQOLXWxvEbp
-	 iIIH3IWayQIxZuA9Yojb/EFBTfEWI5nLOQsvdrrqVGsFyLnmGOTm5NFrdrc8/HBDE0dM9
-	 ODhdA204sFXcXJsgi2rPg2x3RlhJ+4f+b8WoDge/ckYxtj8h6Ml7YfrLVqAWSRZV+Vw==
+	t=1797844479;
+	b=OlCNZt5pnKC0P3yE3qzRUD+rWFfeH9RL8sayrcBzzj+enrSR2SZKIq6159m3TLSkd6TR
+	 epcOXQP3gcFFGZxkRAVr6Cdb5ZIqMMORrpmflfbI8OODCn96pMM0NCvc/b0QtEZo0dnBx
+	 3x0gQ288IX5/9i0bPcP+QQ4lqgnqeWc6M9dQCnHg52FdZSSGiWQzrKDrCg48zsM8KYBiz
+	 +zaRJ5QMRDJxhjv2mrygozxP8uwxWIZve8hGwJG7jWJ6X82VHfzjrjPrtToawcR3hMAgX
+	 fkWNet3R7FcPD9je2nRH2TLGXFzIK8gSTmOago2vZQpYEtHBDNRwgX95VlfSRIjddDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843596;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UehP0hl1VoqKCPuicOYu/Vv721F3cgv8KtaAHI4fknk=;
-	b=seA/SpL6iR7EeHVfQo3AFE4MmkWuLguhOdj3/yqxkcDVB1R4NvtWQ9Cyu+7IIczAcVLq
-	 IoW15ss7i4XKLbvczNatQ5eh/hdoN1/NZ8bzsyNomKZfRWQGgkXN6d4o1lWajZZ5DU6RP
-	 XP8/p6DNhWNTVGkoi1ITLdOp8NvYetnBwYCTn0ElQ2bTGkaWq32gSh8Svd3aFmKqdnIdo
-	 wke5LUpDJ8WMc0L50raNFFhGTeSdpC2UrMs32yMblbse6kxHnzWhezjGFHaT73mypKNWr
-	 Q3sLC9UzcyLu82yTH6yYNa1TKKIM6LqiD6uz6fJGD7ju2xLUUXPd8EdWHU0jmMcVo5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844479;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TQGYeVOaB87WcZYmpgH7e3clSzMfqf+VKnjJBMZ50mw=;
+	b=UskYfkBC4x8AcC/NDnluTOc4SrtxVDo5PQKFdMCHgCmtR2WfyyyT0aH0Y5bD0UnsPerK
+	 UPwnOfLJlVt5aOpc4Lm+VsiIBKJYNEF/x3rzLRC88es2so28T57pqHzN/410XUD+WCuqk
+	 9xxA6SDCozEgjoEY9MCo91oi3ka/9kuLJZ5gtV/RFPLI7XCCTBY2j/QxU5+GGMB9aU3AI
+	 4ra/aPp5oL9xpbPJr7jhVQl6IH5B630rKOW6zbIJ4lRUxhdb+bQmKFtk5oSvaVcWfYKIP
+	 1l/iSYHzAvTxNy37YpcKfck6pFnknCEJfgotCIwfLu0Q5DjCPyonI79ND1dXRZELouQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PMJ8eCen;
-	arc=none smtp.remote-ip=43.163.128.43
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=osdev.it;
+	spf=pass smtp.mailfrom=osdev.it;
+	dkim=pass header.d=osdev.it header.i=@osdev.it header.a=rsa-sha256 header.s=purelymail3 header.b=JggwrDzh;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0UyNLiQ;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3DB606A335;
-	Mon, 21 Dec 2026 08:59:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C3DB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC6F606A339
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 09:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC6F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=osdev.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=osdev.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PMJ8eCen
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797843593; bh=UehP0hl1VoqKCPuicOYu/Vv721F3cgv8KtaAHI4fknk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PMJ8eCena2/7AY2a9xZnpCQ2dI3xHY030fGJAarW4JHZnikNH+B+pYxFUdb+WDt+Z
-	 09EDrIjLB8cuDXh1iIN66gODYXnKcoj0cUsKhLo8astiOCCcxnqZyYuGgH1ORnp9an
-	 kVIj8xsA4ZbwQ1odI5aAB4CeTcrhKqH7Q5i6aQzY=
-Received: from kyz ([2409:8a00:1853:6640:54ec:ab2e:5394:1b76])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id EF090C14; Mon, 21 Dec 2026 16:59:48 +0800
-X-QQ-mid: xmsmtpt1797843588tc4uw9zva
-Message-ID: <tencent_D10C27874083664C82217E5723007B2B0706@qq.com>
-X-QQ-XMAILINFO: MOnz+xTS1+9i0PqINEHPEkjpY8KjOMz+Q2LbxAh7s1pTvHuZyYrePJYm/kcQNc
-	 K90ju2XL4aWkDyJ3N/rRED6SptkzALcdBge78hmE7ceXIHXy6gY0KGBDuNggnCMcRzEgSOxSUS1j
-	 4A6ej1+6G/uOr4l7uDH+/dRQ0m4/tYMovBZP8+Xkv6KeRVqXLAOe5/4+4MQIp06KFmSQBpZTZ4lD
-	 pnmZBVpvyNVM0D+9qEZjfpWJABw9R/3eQHazGMaRsBTkbT1hOnndhtftel/GohLrBZmiFlFqlex2
-	 bWWsmxnB5YZlCm5ZLAvERUsMfunot5jyIPlB6V4HKN70+9jHmNAxaBbKlSw7ebGLpOAhxLHnLLUv
-	 AAbJL2elMKoT5IK4GKJX8EaZnvTkgj54eJSvQEsOpO2U5bGxXSqkMKKXv0tTruSYc/yv0Q9QWrmx
-	 xYzjfgJ3eZ15BTBD1QVpnQbuY5cELboQKGH1VAFDzdIR2CVIrpt7cEO3IdXoQ59JWSaUQAwM5IeO
-	 XsCcMjyWVO/+nPc7wKaL5Ys6ZDekwMmKO4lmyI3ElEfnAdTmkqMlm+4m5x8Qp/TEll3Mjgqz7elv
-	 aqPkUHXQlU8VA7jpJ4vHOosmc/mVOxmNLF9soGapNclP8tgbuWJ8Br+0cMOWn3yzQ/pD3W2JHDkd
-	 YFdgjL8UKLTPGAeESMMrxxh5NItaUsXlKfy0wACgWVypGpJ8NgAr7ipdJFelQag/wBl6htjSTwzz
-	 kSr7KatT1XrDpt9hMkh2VjN13iht38wo5/d0pQLc7QYLPXDcGGvCpVlySpJ55qva9QoTvWQaLPct
-	 Uql+TVzuWSkg7hYyQ0UJyR56eBA37oF15nopYGILphRax1GBAgVRbaGiHPdxHQMvqyj6Ppta42Dy
-	 vglcrNIzx8sw27Zhk6iG3hYuM57GzZCgr5ZO7MHKCUClRjCB52um9QqM4h+l4M8IlpPiYVJBCGDf
-	 M6HWZP7JZWNAqEQ+AQwvnszns612vqPkKgQ2/1RRwKHA7RrI98LTvUOk14X5Y8kbYPXHHIq+Jaxu
-	 ILIJeSJMZ193JZC8gbHbXDv9CqXZ0i8LbDo7GQUOSvEuYwnbI/N6q3iH7zmZn6NwspamW8+TpIha
-	 R5lHFFLL4rMIsnehs=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Yunzhi Ke <1578597627@qq.com>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Stefano Salsano <stefano.salsano@uniroma2.it>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org
-Subject: [PATCH net v2 2/3] seg6: enforce seg6_require_hmac on decapsulation without SRH
-Date: Mon, 21 Dec 2026 16:59:45 +0800
-X-OQ-MSGID: <20261221085945.389-1-1578597627@qq.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
-References: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=osdev.it header.i=@osdev.it header.a=rsa-sha256 header.s=purelymail3 header.b=JggwrDzh;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=f0UyNLiQ
+DKIM-Signature: a=rsa-sha256; b=JggwrDzhtvFGfdngGFmPUnnw/cJtEFbItIDuQtK57jkvu7g7FWhwHZAG3zFHmGQtt3EnPPffsc4rmLIqu4onk3K5MSwc9MwR1phXVwX7zrH5HQURtcLt9xq9lrw/b7/Q9Mf7whoFlDxtjNmG1TJvpPsr0e0Zozof51Re10c8eHRkZP7L9jbcCRJVmRKRfuo/RBxfUb2jdnrSzrTcfjV8mmKwzZUfIurPIl4ob57HMG0YsgmdQ+OPlt/VPR/GQbMvCz2VIx1Y3xN0GNTswdhi8c7RUN/VecCCVNDzjBsaegGTz7hrBZ0KzLqikJfpm/ITIh9CBmU78m0DUy8EXXkgjg==; s=purelymail3; d=osdev.it; v=1; bh=pBrkeFD41ZUTFb+AQZwpCAkTC4jerYj9Ctz+hHutyS4=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=f0UyNLiQPaEPALVYoeC13vXYk9mga2ccXL31LDCLbbxtCApW8QCiU2xLJnWM045UE8cL+NLLf79nxjrNQtqE9drJ/wyeaEAI1zfU0dVHHseGnJPnnIaVNOvz7iksJJ8M7k6U9ZU4PMsOhDE/9FgDbVRWMPZpF6GiR/rX+m1ax+8va2rQ8I0eqK3bzW+ITHJAYKyJbqym6cCuB1VA5lhlRPzBUPlLFuHpB91Dgh6w1tCFmTH2W+AkwyT4M4R2E4YTsmgzlUQSRhTrxT6PG7y5lfwWtLdmYT8bxI/9RrV3ZyhMK3gb3f8M+l2g7BUnaK8qNN5u8gIlPhAl2dCvoR3VMg==; s=purelymail3; d=purelymail.com; v=1; bh=pBrkeFD41ZUTFb+AQZwpCAkTC4jerYj9Ctz+hHutyS4=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1915243:72369:null:purelymail
+X-Pm-Original-To: linux-doc@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1364916417;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 21 Dec 2026 09:13:52 +0000 (UTC)
+Date: Mon, 21 Dec 2026 10:13:47 +0100
+From: Stefano Garzarella <sgarzare@osdev.it>
+To: Bobby Eshleman <bobbyeshleman@gmail.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Donald Hunter <donald.hunter@gmail.com>, 
+	Eric Dumazet <edumazet@kernel.org>, George Zhang <georgezhang@vmware.com>, 
+	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>, 
+	Willem de Bruijn <willemb@google.com>, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com
+Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
+ a network namespace
+Message-ID: <ayjsifAxj3psIYX8@sgarzare-osdev>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
+ <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,82 +74,85 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
 
-When seg6_require_hmac is set to 1, a node must not decapsulate an SRv6
-packet unless it carries a valid HMAC TLV. However, a packet without any
-Routing Header was decapsulated without any check: the sysctl was only
-consulted by seg6_hmac_validate_skb(), which was skipped when the SRH
-pointer was NULL. Omitting the SRH therefore bypassed the mandatory HMAC
-policy.
+On Fri, Dec 18, 2026 at 02:40:44PM -0800, Bobby Eshleman wrote:
+>On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
+>> On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
+>> > vsock network namespaces let a host put each VM in a namespace of its
+>> > own. A guest has no equivalent yet. It has a single G2H device that
+>> > cannot be assigned to a network namespace.
+>> >
+>> > This series lets a guest move that device into a network namespace. A
+>> > new generic netlink family, "vsock", supports the command
+>> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
+>> > by fd or PID, or else to the namespace the request was sent from. The
+>> > namespace's existing ns_mode then decides who may use it: a "global"
+>> > namespace shares the device with every other global namespace, and a
+>> > "local" namespace keeps the host connection to itself. The device starts
+>> > out in the initial namespace, so until the command is issued global
+>> > namespaces see no change, and local namespaces still cannot use it.
+>> > There is no explicit unassign as assigning the device back to the
+>> > initial namespace is equivalent.
+>> >
+>> > The command requires CAP_NET_ADMIN in the initial user namespace, so
+>> > that an unprivileged user namespace cannot claim the device.
+>> >
+>> > Connections that can no longer reach the device after a move are reset,
+>> > so that a namespace which has lost access cannot keep using a socket it
+>> > opened while it still had access. They are reset the same way as when
+>> > the device is removed, so to the old namespace a move looks like an
+>> > unplug. The assignment holds a reference on the namespace, so deleting
+>> > that namespace does not move the device; only another assignment does.
+>> >
+>> > Because a move looks like an unplug, swept sockets share two known
+>> > issues with unplug and replug: connect() can fail with ECONNRESET and
+>> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
+>> > still be sent once the device is reachable again. These will be
+>> > addressed in a separate series.
+>> >
+>> > A socket swept while connect() sleeps hits the same connect() vs reset
+>> > race as on unplug, which is fixed separately in net. This series builds
+>> > and applies without it:
+>> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
+>> >
+>> > Transports opt in through a new netns_assign_allow flag. Only
+>> > virtio-vsock sets it here, because it is the only guest transport
+>> > that I am able to test against.
+>> >
+>> > Based off of Stefano's original series:
+>> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
+>> >
+>> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
+>> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+>> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+>> > ---
+>>
+>> [...]
+>>
+>> @Stefano, @Michal: do you want to give this version a look or do you
+>> want me to send out v10 with the Sashiko changes?
 
-Make seg6_hmac_validate_skb() accept a NULL srh (no HMAC TLV can be
-present) and call it unconditionally from decap_and_validate(). With
-seg6_require_hmac > 0 this rejects all packets without a valid HMAC TLV,
-including SRH-less packets and reduced encapsulation, at every decap
-behavior that uses decap_and_validate(): End.DX2, End.DX4, End.DX6,
-End.DT4, End.DT6 and End.DT46. With the default value 0 the previous
-behaviour is preserved (no SRH is accepted), and -1 still ignores HMAC.
+Really up to you. I'm off this week, but I'll try to provide some 
+feedbacks if I can. That said, it's top priority for me next week to 
+review this or v10.
 
-Update Documentation/networking/seg6-sysctl.rst to describe the new
-meaning of the sysctl.
+>>
+>> The only kernel change in v10 will be the tap device net (pick
+>> sock_net() for tx, the device's net for rx).
+>>
+>> The rest is other odds and ends in vmtest.sh.
+>>
+>> Best,
+>> Bobby
+>
+>CC'ing Stefano's new email.
 
-Note that the RFC 8986 End flavors path does not need a separate check:
-SEG6_LOCAL_PKTINFO_NOHDR has no entry in flv8986_act_tbl, so it already
-reaches the default drop.
+Thanks for that :-) I still have access to the other for now, but this 
+new one is better.
 
-This fix was developed with AI assistance (DeepSeek
-deepseek-v4-1-flash-261017): the model analyzed the code path, wrote the
-reproducer and the initial patch, and the human submitter reviewed,
-built it and ran the A/B/C/D/E/F reproducer plus the SRv6 selftests on
-v7.4-rc7.  Reproducing the issue does not require any kernel modification.
-
-Fixes: 140f04c33bbc ("ipv6: sr: implement several seg6local actions")
-Signed-off-by: Yunzhi Ke <1578597627@qq.com>
----
- Documentation/networking/seg6-sysctl.rst | 3 ++-
- net/ipv6/seg6_hmac.c                     | 2 +-
- net/ipv6/seg6_local.c                    | 2 +-
- 3 files changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/networking/seg6-sysctl.rst b/Documentation/networking/seg6-sysctl.rst
-index 1b6af4779..7fade1ea5 100644
---- a/Documentation/networking/seg6-sysctl.rst
-+++ b/Documentation/networking/seg6-sysctl.rst
-@@ -21,7 +21,8 @@ seg6_require_hmac - INTEGER
- 
- 	* -1 - Ignore HMAC field
- 	* 0 - Accept SR packets without HMAC, validate SR packets with HMAC
--	* 1 - Drop SR packets without HMAC, validate SR packets with HMAC
-+	* 1 - Drop packets without a valid HMAC TLV (including packets
-+	      without an SRH) and validate SR packets with HMAC
- 
- 	Default is 0.
- 
-diff --git a/net/ipv6/seg6_hmac.c b/net/ipv6/seg6_hmac.c
-index bd2704d4c..ec20c5cb8 100644
---- a/net/ipv6/seg6_hmac.c
-+++ b/net/ipv6/seg6_hmac.c
-@@ -186,7 +186,7 @@ bool seg6_hmac_validate_skb(struct sk_buff *skb, struct ipv6_sr_hdr *srh)
- 	if (!idev)
- 		return false;
- 
--	tlv = seg6_get_tlv_hmac(srh);
-+	tlv = srh ? seg6_get_tlv_hmac(srh) : NULL;
- 
- 	require_hmac = READ_ONCE(idev->cnf.seg6_require_hmac);
- 	/* mandatory check but no tlv */
-diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index b76e98eff..1124d34a9 100644
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -262,7 +262,7 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
- 		return false;
- 
- #ifdef CONFIG_IPV6_SEG6_HMAC
--	if (srh && !seg6_hmac_validate_skb(skb, srh))
-+	if (!seg6_hmac_validate_skb(skb, srh))
- 		return false;
- #endif
- 
+Thanks,
+Stefano
 
