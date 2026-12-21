@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797848173;
-	b=Dfi1AmKuikV2x2C7cqtQrJ0AKBFKm9JU8DO1n7V48IYujgfy1nDhyl5OY3Wn+UIpVIxe
-	 tz3irvQs+O/XF8zi1gBZThlYlNqdG2lgDOMYjvsr8amo3AAF9VVOG+qGhdd2TER2IBJsZ
-	 2lZWy1RWNY5+5vXb4DlOZko7HIFoFyPCWxIeY0b1cZ9QRFcXA1yQ7MiYwVcpMCT13mFdi
-	 5WXqOamehW92WcpsxSbgH9rlkU5aBWx4NQH8eiqrR18nJ0ClTEFzkp2FDwnXvAUXO0p5R
-	 qdnjcrtkRXcG5kIcChEzRi+o3stuayqkB5Ob6NkWSI51CzqTcj3xKVHPInnjl5LBJ/w==
+	t=1797848174;
+	b=gEkTxZkPa5rIkWeWWGfyzXYTXlIiOO5NHTDgm940NZno/HL6CMwURp7bKgLnYgG9h6Xw
+	 O4ne3mu+TPwnQrHYvL6QIy3hdPic1FYgPAIasmk/HqG3LR81/Q534giGv3QpNe9mxHpCM
+	 JRLf+c6lBGlA+1mGoc4O8mhA7TPFVHVPJnBRx82mcKXo9C4imVNdPvHKXqBXBt2ZV7JUJ
+	 zTscAksPz1BKWsWge7eNKkmuPBwe3B1Ohm57N3Opd9l6g4Z1NvRie28gdITI4ACI3wUfl
+	 rCv9j7msoTGclIbx20N8bKxfhLTZULDoiROPhgXwOwxN5RAzPZwvjrjYBPzynLzJsrg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848174;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pS3f8VhYwH5H+HkuiBUrCw1V9sbw3wqiyVPAQgQvvms=;
-	b=jEB+CLnqFBM4Xo01JXlD44tV2OORV85geWPH1zPljqg8DCa3bDpZUEiv8Edj9OKD7Lp7
-	 ZV9ztXqRLpsBm13ouKI7BcdRGr4L8MLtYa327J3outfUb8Tb9aJP0KmL77coE7uBYtriJ
-	 dImmxG+jgiOA7Mut4IL5ECcmbrEemhmb7Tdw4m48DFPLtEno7iWIb3fdNGYm9q+VXy/Bz
-	 90rZFEVQLFJXpAOFq5cq7R+asOLqThu2Cq2VjS78OKWzfnfB0hU7s0J/Bzqeif86czy/D
-	 RLlR1TlC3r1dUcGCIyn/Thlh0hxMIw+NqrDVOa3k/SCUB2qZ3AHTObXh8yC33GlWfow==
+	bh=Z/MW+/1KdJaFDAj84XB7fC7/uUbPj0aU7O4+9GNwDew=;
+	b=b80wDnRRqe96tR6r2p5jH2iXYCArBHwO5h8ijiYXYeHNdHy4h8KKGiiNIOQIZrSiIZZF
+	 xA8jrNycX7MiKyyS6xdSmQoM543eGVXW30DiN2prRXhYaAVkfqKnbBhBW4q3v0Gi1xVJN
+	 mXX4PlJvPB9hhoS5h+l4O728/KARgBd6T9YE55GkckGr0UkWW4uRRRNOEcugSouHsnGdI
+	 /huv4mOzwMD7p/Olgn2TM+jp+UCC7hFCak0+MZtIa6oMUhCauST5DqRFVkhOCzPKdPM2X
+	 miTAmkvSwfmtXrdLdgimm3o2lRH8urUEE5NRFN9V2R34cfiF8mNOBMz4jAfTvhBJ3ag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf5BkS0u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq90C8uN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12078606A334;
-	Mon, 21 Dec 2026 10:16:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A4260A261C;
+	Mon, 21 Dec 2026 10:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf5BkS0u
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq90C8uN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797848172;
-	b=tdOS3NdxRuNEpEWihfrx1GAdQQr/DjbRBPBllTfJp2qSLid1n2EyjoRADBvKOtd3YIWU
-	 v3jIvVQp4a2VmtqPgoRkMi65xmAw3RrzspTkYTL90WiymFkR+jdSwnaF8a0EhPMh5eGUY
-	 2uSNnB/jTrMamxxHnTfhcgjUNzpgTNrYwAViDD+stlPOjAPuyC8FlrogaXusSQIrreUma
-	 Q5Hu1AbQen8PrivUHx8+xcxn7GtKvZQYxTpR8blu8YDdEX3UiZGDizcPkv/qcW8ZzO+Yu
-	 TABr7Oa983q27aYAYia1SjAzHAC6Zmh+xp8XlqjZ26VG0rcL+5KDdOEG1GGxRC8aYXQ==
+	t=1797848174;
+	b=tndKxUP4P0NQRQb7yBdi0lpwAzzcEr1oeWtt7eNvriR6lGpNwhN6W8aWUfT4HceaKQyn
+	 ZZwWSB2xLVTJ465xQTZNS06+vSBvpSnyCoLTxpbQThQfUHUOYEoDUZNgvFQn9jDpYuu3n
+	 56Ob4rkWjR5pTZzdHhCTRfhzQK4ptOv6AJf+1aaKHxetL8yrFeqgMIzj9UfnDailNOAx8
+	 twyGzn0b5NCsJ7XgYrtVypNjUAc8+AjX/5UiYAAFTMweXC3hpCizQvFx09k3T3fdnN514
+	 LpvH3rYBZ7pTzwwnl/o4GwKFyHrmOZKI2jhtXgODDO+R4GVlvg0RHw5xsS/dQnV7nyA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797848172;
+	c=relaxed/relaxed; t=1797848174;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pS3f8VhYwH5H+HkuiBUrCw1V9sbw3wqiyVPAQgQvvms=;
-	b=y6ladozUocB25AM1EpTxoFAkvN8pc3bxS6YKoUDjyClp9mhcMufXIZ/EUYULs3fKvj7y
-	 fEwxbxNtKdLfsq/IXXt9A4NpCJ52ztREcOH/SvfiHMR3pGEWiZglnlchx1M+tWFtzAVc7
-	 ROADVUBtnGKYdaHba2jxeUzA/mIDyAfdldFA1D6RG6kV2iFtBqJULE9PP/YYP6YqAY2ax
-	 N3CFINFXXvSLjXYcjpyf66hI97vZPBsucA8tW5IMiaf7klUJjq+vwa05enDEqgimAjPzo
-	 tfitQCgc+Q5+RszxGtzYXKsvm8NAh7SFR/laK703xxbgNGdwDgPtStK84EVeCdHM4iA==
+	bh=Z/MW+/1KdJaFDAj84XB7fC7/uUbPj0aU7O4+9GNwDew=;
+	b=duyCJCM1N/IHgzamHwwu4ldKS8/kqai897J26KUydJgpiNusl3vGmleLBPxHASrXhx8J
+	 fnjUfSbgYabESYXtsNXBBZnoQgbErQFZ5A5Np8dYoUurR3sc4fnZ88hkJqYLgf5z2ub2Z
+	 2GMsWrI+45fUbqdgp1ma6b4+wAPv0TuEJRI480wW6KEDxtCKeeLjvVAXhT/BghgnM+Oku
+	 5Awscgy5IZSOx69p7KWWBEYINOWXT9Xq1AtkdrewwSbw0wtBoupJhreT+jMrVbBIqxuT0
+	 qgdgH5Um5+ZuRUcSYCCKCC080elBrMG/eQInjzGex+BGOzky8zU1Ht3YmhorARvh+ew==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 12BFF1F000E4;
-	Mon, 21 Dec 2026 10:16:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C7151F000DE;
+	Mon, 21 Dec 2026 10:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797848172;
-	bh=pS3f8VhYwH5H+HkuiBUrCw1V9sbw3wqiyVPAQgQvvms=;
+	s=k20260515; t=1797848174;
+	bh=Z/MW+/1KdJaFDAj84XB7fC7/uUbPj0aU7O4+9GNwDew=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Gf5BkS0u1+v8MH8ulrW/L1cfZSSs55IC8FpqnlCviSfIX+dKX7/S2Xh2HII8MJIO7
-	 H3SOQMInmcEEVa+8X0/kFhAcAFv7hIHQ4T0LWnymll0XpYBD9mJucCBW9+M8o5AQbg
-	 7ozf0tcv0SRvY0OibghDUyoo6eIXGl5QBQhcOhmkN65sedp/XeE/NALAr2jr3VYIfb
-	 8/hkDcwEPsTBRZ9GHSsyh3ivTMFAJRGsqYTzaPTk2Y2uHI7dyIfUKcDZZ5xwfAlUdL
-	 30CG1//gxs7jR0Rdivaqn2nGP0bM09n03Jd+MM2ZWhwFXKA4fYsCjjjtHMybxxvQ2u
-	 5Rc/WIGZkS8BQ==
+	b=Nq90C8uNjFbjN54tArSm/jdkUP0/lKBUKJIF0V8Z6czG2GdTZOZJXnl9u8722IhZS
+	 1uOb8KiL5jYFR7656xW5P4ewLH8BChcx85uCpp+T7eUfZuIJlxEGw8tlTGL6OUmsB8
+	 nAplTnX72VxeN0bUTasVJcAUxm6kSPvCQxJj6/6vpe48wGCfc1Ztzbs/nIBjUhjABA
+	 9ucJ5zNvSpu5XvabUu1Umt+sDCi9+xGbMNE0y1XbRnceKPUTVlLl+su+Kmu7n9SYXi
+	 COZDJmFpGkO0udOXLfkLJqzhIAKsEJdD/BHjcO/i6CZOSZX0ETDKP1XCg2G+QxblXT
+	 wMP96rpjRn9jA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7669C56174;
-	Mon, 21 Dec 2026 10:16:09 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6B52156182;
+	Mon, 21 Dec 2026 10:16:10 +0000 (UTC)
 From: Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>
-Date: Mon, 21 Dec 2026 10:16:01 +0000
-Subject: [PATCH v2 06/11] iio: frequency: admv1355: add automatic LO
- nulling
+Date: Mon, 21 Dec 2026 10:16:05 +0000
+Subject: [PATCH v2 10/11] iio: ABI: add docs for admv1355 sysfs entries
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-admv1355-driver-v2-6-c8e081967204@analog.com>
+Message-Id: <20261221-admv1355-driver-v2-10-c8e081967204@analog.com>
 References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
 In-Reply-To: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
 To: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
@@ -99,11 +98,11 @@ Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848167; l=8862;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797848167; l=12165;
  i=rodrigo.alencar@analog.com; s=default; h=from:subject:message-id;
- bh=ylLQCVX5qzY9p2NKOonfdGSUtSw4BRAR6uiB4x0FbCE=;
- b=Jm/4s4cffhDU/X7pwYPX6tNXPf6Kn00gmMFMqkGXKqTOy4jOvpbCtw0qE7nEs4Euz3DAhqE3m
- R04GKQu9wPIBHblObBN+yBW8q9YlakS6oYRWRrKbhgJw/mMQHzqDz1f
+ bh=HKkmHI5N6HQ4SlPvxP5tJuLErmTVr7YPWTphhgcyUTg=;
+ b=93diAo1v3MZXx++B2aFQMrB/MdGB7LZGzPW4z7dWiAWsfdEtVLLwF8vzGzhVxAiKwCx4Vmccn
+ 5I6qFA8HX+DAGmjdbMEKmpSMK7yMEaKfKkr79OfJhlzEa62nrbHTAY2
 X-Developer-Key: i=rodrigo.alencar@analog.com; a=ed25519;
  pk=ULeHbgU/OYh/PG/4anHDfLgldFItQHAhOktYRVLMFRo=
 X-Endpoint-Received: by B4 Relay for rodrigo.alencar@analog.com/default
@@ -114,265 +113,263 @@ Content-Transfer-Encoding: 7bit
 
 From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-The device has an automatic LO nulling loop that measures the LO leakage
-with the internal ADC and envelope detector, and minimizes it by
-adjusting the I/Q LO nulling offset currents. It is supported with the
-complex IF and IF hybrid inputs, and for LO input frequencies from
-12.5 GHz. With the baseband input, running it returns -EOPNOTSUPP.
+Document the device-specific sysfs attributes of the ADMV1355 driver:
 
-Add the in_altvoltage0_calibbias_calibration attribute, following the
-calibbias_calibration naming of the ad7746 driver, to run the loop as
-described in the datasheet Rev. A: set up the ADC and the LO nulling
-block, tap the envelope detector of the selected RF band, run the loop
-for 1 ms and then stop it. The power-down and ADC mux settings, which
-the sequence changes, are restored afterwards. If the loop cannot be
-run, the previous offsets stay selected.
+- band selection for channels served by per-band signal chains.
+- mixer sideband selection for the LO channel.
+- unscaled I/Q phase calibration.
+- calibbias_calibration, to run the automatic offset calibration of a
+  channel, such as the LO leakage nulling.
+- filter_preset and hardwaregain_preset, to select the predefined
+  settings, such as the LUT entries, applied by the device.
+- filter_low_pass_raw and filter_high_pass_raw, the unscaled settings
+  of filters whose cutoff frequency is not characterized for each
+  setting.
 
-The loop selects the automatic I/Q offsets, which the device keeps
-internally. Writing a calibbias attribute of the LO I/Q channels
-afterwards disables the loop and switches both paths back to the manual
-offsets, as the datasheet describes for manual LO nulling.
+Extend the generic filter_type ABI to altvoltage channels, add the
+"narrowband" value, and describe "wideband" for tunable filters, as
+used by the LO harmonic-reject filters.
 
-A temperature read also runs the loop, with the ADC on the temperature
-sensor, which loses the automatic offsets. So after each temperature
-read, even a failed one, run the automatic LO nulling again if it is in
-use, unless it is no longer supported by the input and LO frequency.
+Also document the standard attributes of altvoltage channels that the
+driver creates: add them to the generic hardwaregain, label and
+calibbias_available entries, and add an entry for the frequency of
+altvoltage inputs.
 
 Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 ---
- drivers/iio/frequency/admv1355.c | 175 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 175 insertions(+)
+ Documentation/ABI/testing/sysfs-bus-iio            |  37 +++++++-
+ .../ABI/testing/sysfs-bus-iio-frequency-admv1355   | 105 +++++++++++++++++++++
+ MAINTAINERS                                        |   1 +
+ 3 files changed, 140 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
-index 52c6a13e1a0d..cd707ce06b8e 100644
---- a/drivers/iio/frequency/admv1355.c
-+++ b/drivers/iio/frequency/admv1355.c
-@@ -85,6 +85,7 @@
- #define   ADMV1355_HPF_BYPASS_VALUE_MSK		GENMASK(5, 0)
+diff --git a/Documentation/ABI/testing/sysfs-bus-iio b/Documentation/ABI/testing/sysfs-bus-iio
+index 83eb616862ea..269ea5c5264f 100644
+--- a/Documentation/ABI/testing/sysfs-bus-iio
++++ b/Documentation/ABI/testing/sysfs-bus-iio
+@@ -576,6 +576,8 @@ Description:
+ 		for gyroscope)/
  
- #define ADMV1355_REG_ADC_MUX			0x2A7
-+#define   ADMV1355_ADC_MUX_LON			0x00
- #define   ADMV1355_ADC_MUX_TEMP			0x01
+ What:		/sys/bus/iio/devices/iio:deviceX/in_accel_calibbias_available
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_i_calibbias_available
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_q_calibbias_available
+ What:		/sys/bus/iio/devices/iio:deviceX/in_anglvel_calibbias_available
+ What:		/sys/bus/iio/devices/iio:deviceX/in_temp_calibbias_available
+ What:		/sys/bus/iio/devices/iio:deviceX/in_proximity_calibbias_available
+@@ -718,6 +720,9 @@ Description:
+ 		yield value with any standardized unit.
  
- #define ADMV1355_REG_ADC_CTRL			0x300
-@@ -92,15 +93,21 @@
- #define   ADMV1355_ADC_CLK_EN_MSK		BIT(0)
+ What:		/sys/bus/iio/devices/iio:deviceX/out_voltageY_hardwaregain
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_hardwaregain
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_i_hardwaregain
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_q_hardwaregain
+ What:		/sys/bus/iio/devices/iio:deviceX/in_intensity_hardwaregain
+ What:		/sys/bus/iio/devices/iio:deviceX/in_intensity_red_hardwaregain
+ What:		/sys/bus/iio/devices/iio:deviceX/in_intensity_green_hardwaregain
+@@ -731,11 +736,15 @@ Description:
+ 		<type>_hardwaregain is used.
  
- #define ADMV1355_REG_ADC_LON_CTRL		0x302
-+#define   ADMV1355_LON_CURRENT_SEL_MSK		BIT(5)
- #define   ADMV1355_LON_AUTO_EN_MSK		BIT(2)
- #define   ADMV1355_ADC_RESET_MSK		BIT(1)
+ What:		/sys/bus/iio/devices/iio:deviceX/in_intensity_hardwaregain_available
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_hardwaregain_available
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_i_hardwaregain_available
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_q_hardwaregain_available
+ KernelVersion:	5.10
+ Contact:	linux-iio@vger.kernel.org
+ Description:
+-		Lists all available hardware applied gain factors. Shared across all
+-		channels.
++		Lists all available hardware applied gain factors, shared across
++		all channels of the type, or of channel Y if the attribute name
++		includes its index.
  
-+#define ADMV1355_REG_LON_CURRENT		0x304
-+#define   ADMV1355_LON_CURRENT_OPT		0x1F
-+
- #define ADMV1355_REG_LON_SELECT			0x305
- #define   ADMV1355_LON_EN_MSK			BIT(5)
- #define   ADMV1355_LON_Q_SELECT_MSK		BIT(1)
- #define   ADMV1355_LON_I_SELECT_MSK		BIT(0)
+ What:		/sys/.../in_accel_filter_low_pass_3db_frequency
+ What:		/sys/.../in_magn_filter_low_pass_3db_frequency
+@@ -839,6 +848,13 @@ Description:
+ 		operation. Y may be suppressed if all outputs are controlled
+ 		together.
  
- #define ADMV1355_REG_LON_TAP			0x306
-+#define   ADMV1355_RF_LB_ENV_TAP_MSK		BIT(5)
-+#define   ADMV1355_RF_HB_ENV_TAP_MSK		BIT(4)
- #define   ADMV1355_LON_RESET_MSK		BIT(1)
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_frequency
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Frequency of the signal at input channel Y, in Hz, such as the
++		local oscillator (LO) input of a mixer.
++
+ What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_frequency
+ What:		/sys/bus/iio/devices/iio:deviceX/out_altcurrentY_frequency
+ KernelVersion:	3.4.0
+@@ -2190,8 +2206,13 @@ Description:
+ 		Raw counter device counters direction for channel Y.
  
- #define ADMV1355_REG_ADC_OUT			0x30D
-@@ -175,6 +182,9 @@
+ What:		/sys/bus/iio/devices/iio:deviceX/in_altcurrentY_label
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_label
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_i_label
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_q_label
++What:		/sys/bus/iio/devices/iio:deviceX/in_tempY_label
+ What:		/sys/bus/iio/devices/iio:deviceX/in_voltageY_label
+ What:		/sys/bus/iio/devices/iio:deviceX/out_altcurrentY_label
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_label
+ What:		/sys/bus/iio/devices/iio:deviceX/out_voltageY_label
+ KernelVersion:	5.8
+ Contact:	linux-iio@vger.kernel.org
+@@ -2204,6 +2225,8 @@ Description:
+ What:		/sys/bus/iio/devices/iio:deviceX/in_voltageY_parent
+ What:		/sys/bus/iio/devices/iio:deviceX/out_voltageY_parent
+ What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_parent
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_i_parent
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_q_parent
+ What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_parent
+ What:		/sys/bus/iio/devices/iio:deviceX/in_currentY_parent
+ What:		/sys/bus/iio/devices/iio:deviceX/out_currentY_parent
+@@ -2472,6 +2495,7 @@ Description:
  
- #define ADMV1355_LO_FREQ_MIN_HZ		(8850ULL * HZ_PER_MHZ)
- #define ADMV1355_LO_FREQ_MAX_HZ		(27500ULL * HZ_PER_MHZ)
-+/* Automatic LO nulling is supported from this LO input frequency */
-+#define ADMV1355_LON_FREQ_MIN_HZ	(12500ULL * HZ_PER_MHZ)
-+#define ADMV1355_LON_SETTLE_US		1000
+ What:		/sys/bus/iio/devices/iio:deviceX/filter_type_available
+ What:		/sys/bus/iio/devices/iio:deviceX/in_voltage-voltage_filter_type_available
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_filter_type_available
+ KernelVersion:	6.1
+ Contact:	linux-iio@vger.kernel.org
+ Description:
+@@ -2509,10 +2533,17 @@ Description:
+ 		* "sinc6" - The digital sinc6 filter. balance between noise
+ 		  rejection and settling time.
+ 		* "wideband" - filter with wideband low ripple passband
+-		  and sharp transition band.
++		  and sharp transition band. For tunable filters, a setting
++		  covering a wide frequency range, for signals whose frequency
++		  changes continuously, at the expense of rejection.
++		* "narrowband" - Tunable filter set for a narrow frequency
++		  range around the signal, for the best rejection of
++		  unwanted content. Needs retuning when the signal frequency
++		  changes.
  
- enum admv1355_band {
- 	ADMV1355_BAND_LOW,
-@@ -646,6 +656,163 @@ static ssize_t admv1355_write_calibphase(struct iio_dev *indio_dev,
- 	return len;
- }
+ What:		/sys/bus/iio/devices/iio:deviceX/filter_type
+ What:		/sys/bus/iio/devices/iio:deviceX/in_voltageY-voltageZ_filter_type
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_filter_type
+ KernelVersion:	6.1
+ Contact:	linux-iio@vger.kernel.org
+ Description:
+diff --git a/Documentation/ABI/testing/sysfs-bus-iio-frequency-admv1355 b/Documentation/ABI/testing/sysfs-bus-iio-frequency-admv1355
+new file mode 100644
+index 000000000000..9ea7bc484127
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-bus-iio-frequency-admv1355
+@@ -0,0 +1,105 @@
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_band
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_band
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Select the frequency band of the channel, when the channel is
++		served by separate signal chains, each covering a frequency
++		band. Valid values are listed in the corresponding
++		_band_available attribute.
++
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_band_available
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_band_available
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		List of frequency bands supported by the channel, for example
++		"low" and "high".
++
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_sideband
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Select which mixing product of the local oscillator (LO)
++		channel is kept at the mixer output: "lower" for the product
++		below the LO frequency, "upper" for the product above it. The
++		other product is rejected as the image.
++
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_sideband_available
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		List of supported sidebands: "lower" and "upper".
++
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_i_calibphase
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_q_calibphase
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Unscaled phase calibration of the in-phase (I) or quadrature
++		(Q) component of the channel, used to correct quadrature phase
++		imbalance, for example to improve image rejection.
++
++What:		/sys/bus/iio/devices/iio:deviceX/in_altvoltageY_calibbias_calibration
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Write 1 to run the automatic offset calibration of the channel,
++		for example LO leakage nulling of a local oscillator (LO)
++		channel. The offsets found by the calibration are applied by
++		the device, and may not be reflected in the calibbias
++		attributes of the channel components. Writing one of those
++		attributes afterwards replaces all the calibrated offsets of
++		the channel with the values of those attributes. Returns
++		-EOPNOTSUPP if the calibration is not supported by the device
++		configuration.
++
++What:		/sys/bus/iio/devices/iio:deviceX/filter_preset
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_hardwaregain_preset
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Index of the predefined filter settings, or hardwaregain, preset
++		applied by the device, such as an entry of a device lookup table
++		(LUT). Writing a non-negative index applies that preset, and
++		writing a negative value stops applying presets, reading back
++		as -1. Writing an index returns -ENODATA while the presets are
++		not loaded. If the presets are selected by hardware, such as
++		input pins or a sequencer, writing a non-negative index enables
++		them, along with any part of the selection that the hardware
++		does not make, such as a LUT page, and reading returns the
++		preset currently applied. While a preset is applied, reading
++		the attributes of the settings it controls returns the applied
++		values, or -EBUSY if a value cannot be represented by the
++		attribute, and writing them returns -EBUSY, unless the device
++		can override the preset for that setting: the written value
++		then applies until a preset is written again.
++
++What:		/sys/bus/iio/devices/iio:deviceX/filter_preset_available
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_hardwaregain_preset_available
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Range of valid presets, given as [min step max], where -1
++		stands for no preset.
++
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_filter_low_pass_raw
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_filter_high_pass_raw
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Unscaled setting of a controllable low pass or high pass
++		filter applied to the channel, for filters whose cutoff
++		frequency is not characterized for each setting, so that
++		filter_low_pass_3db_frequency or filter_high_pass_3db_frequency
++		cannot be provided. How the setting relates to the cutoff
++		frequency is device specific. The valid settings are given by
++		the corresponding _available attribute.
++
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_filter_low_pass_raw_available
++What:		/sys/bus/iio/devices/iio:deviceX/out_altvoltageY_filter_high_pass_raw_available
++KernelVersion:	7.5
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Range of valid unscaled filter settings, given as
++		[min step max].
+diff --git a/MAINTAINERS b/MAINTAINERS
+index aa81bd248658..47ac77ddc649 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1897,6 +1897,7 @@ ANALOG DEVICES INC ADMV1355 DRIVER
+ M:	Rodrigo Alencar <rodrigo.alencar@analog.com>
+ S:	Supported
+ W:	https://ez.analog.com/linux-software-drivers
++F:	Documentation/ABI/testing/sysfs-bus-iio-frequency-admv1355
+ F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
+ F:	drivers/iio/frequency/admv1355.c
  
-+static const unsigned int admv1355_lon_saved_regs[] = {
-+	ADMV1355_REG_POWER_DOWN,
-+	ADMV1355_REG_ADC_MUX,
-+};
-+
-+/* Automatic LO nulling, see datasheet Rev. A p. 72 */
-+static const struct reg_sequence admv1355_lon_setup_seq[] = {
-+	{ ADMV1355_REG_ADC_LON_CTRL, ADMV1355_ADC_RESET_MSK },
-+	{ ADMV1355_REG_ADC_CTRL, ADMV1355_ADC_EN_MSK | ADMV1355_ADC_CLK_EN_MSK },
-+	{ ADMV1355_REG_LON_TAP, ADMV1355_LON_RESET_MSK },
-+	/* Also selects the automatic I/Q offsets */
-+	{ ADMV1355_REG_LON_SELECT, ADMV1355_LON_EN_MSK },
-+	{ ADMV1355_REG_POWER_DOWN, 0x00 },
-+	{ ADMV1355_REG_ADC_MUX, ADMV1355_ADC_MUX_LON },
-+};
-+
-+/* Run after tapping the envelope detector of the selected RF band */
-+static const struct reg_sequence admv1355_lon_run_seq[] = {
-+	{ ADMV1355_REG_ADC_LON_CTRL,
-+	  ADMV1355_LON_CURRENT_SEL_MSK | ADMV1355_ADC_RESET_MSK },
-+	{ ADMV1355_REG_LON_CURRENT, ADMV1355_LON_CURRENT_OPT },
-+	{ ADMV1355_REG_ADC_LON_CTRL,
-+	  ADMV1355_LON_CURRENT_SEL_MSK | ADMV1355_LON_AUTO_EN_MSK |
-+	  ADMV1355_ADC_RESET_MSK, ADMV1355_LON_SETTLE_US },
-+};
-+
-+static const struct reg_sequence admv1355_lon_stop_seq[] = {
-+	{ ADMV1355_REG_ADC_LON_CTRL,
-+	  ADMV1355_LON_CURRENT_SEL_MSK | ADMV1355_ADC_RESET_MSK },
-+	{ ADMV1355_REG_LON_TAP, ADMV1355_LON_RESET_MSK },
-+	{ ADMV1355_REG_ADC_CTRL, 0x00 },
-+};
-+
-+static int admv1355_lon_start(struct admv1355_state *st, unsigned int tap)
-+{
-+	int ret;
-+
-+	ret = regmap_multi_reg_write(st->regmap, admv1355_lon_setup_seq,
-+				     ARRAY_SIZE(admv1355_lon_setup_seq));
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(st->regmap, ADMV1355_REG_LON_TAP,
-+			   tap | ADMV1355_LON_RESET_MSK);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_multi_reg_write(st->regmap, admv1355_lon_run_seq,
-+				      ARRAY_SIZE(admv1355_lon_run_seq));
-+}
-+
-+/* Automatic LO nulling needs an IF input, and an LO from 12.5 GHz */
-+static int admv1355_lon_check(struct admv1355_state *st)
-+{
-+	if (st->input_mode == ADMV1355_INPUT_BASEBAND)
-+		return -EOPNOTSUPP;
-+
-+	if (st->lo_rate < ADMV1355_LON_FREQ_MIN_HZ)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int admv1355_run_lo_nulling(struct admv1355_state *st)
-+{
-+	unsigned int saved[ARRAY_SIZE(admv1355_lon_saved_regs)];
-+	unsigned int val, select, tap, i;
-+	int ret, ret2;
-+
-+	ret = admv1355_lon_check(st);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(st->regmap, ADMV1355_REG_RF_BAND_PHASE_Q, &val);
-+	if (ret)
-+		return ret;
-+
-+	tap = val & ADMV1355_RF_BAND_SELECT_MSK ? ADMV1355_RF_HB_ENV_TAP_MSK :
-+						  ADMV1355_RF_LB_ENV_TAP_MSK;
-+
-+	for (i = 0; i < ARRAY_SIZE(admv1355_lon_saved_regs); i++) {
-+		ret = regmap_read(st->regmap, admv1355_lon_saved_regs[i],
-+				  &saved[i]);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = regmap_read(st->regmap, ADMV1355_REG_LON_SELECT, &select);
-+	if (ret)
-+		return ret;
-+
-+	ret = admv1355_lon_start(st, tap);
-+
-+	/* Stop the loop and restore the previous state, even on failure */
-+	ret2 = regmap_multi_reg_write(st->regmap, admv1355_lon_stop_seq,
-+				      ARRAY_SIZE(admv1355_lon_stop_seq));
-+	for (i = 0; i < ARRAY_SIZE(admv1355_lon_saved_regs) && !ret2; i++)
-+		ret2 = regmap_write(st->regmap, admv1355_lon_saved_regs[i],
-+				    saved[i]);
-+
-+	/* Without new offsets, keep the previous ones selected */
-+	if (ret && !ret2)
-+		ret2 = regmap_write(st->regmap, ADMV1355_REG_LON_SELECT, select);
-+
-+	return ret ?: ret2;
-+}
-+
-+/*
-+ * The ADC conversions also run the LO nulling loop, which loses the automatic
-+ * LO nulling offsets when it is enabled. Run the automatic LO nulling again,
-+ * if it is in use and still supported.
-+ */
-+static int admv1355_lon_restore(struct admv1355_state *st)
-+{
-+	unsigned int val;
-+	int ret;
-+
-+	ret = regmap_read(st->regmap, ADMV1355_REG_LON_SELECT, &val);
-+	if (ret)
-+		return ret;
-+
-+	val &= ADMV1355_LON_EN_MSK | ADMV1355_LON_Q_SELECT_MSK |
-+	       ADMV1355_LON_I_SELECT_MSK;
-+	if (val != ADMV1355_LON_EN_MSK)
-+		return 0;
-+
-+	if (admv1355_lon_check(st))
-+		return 0;
-+
-+	return admv1355_run_lo_nulling(st);
-+}
-+
-+static ssize_t admv1355_write_lon_calibration(struct iio_dev *indio_dev,
-+					      uintptr_t private,
-+					      const struct iio_chan_spec *chan,
-+					      const char *buf, size_t len)
-+{
-+	struct admv1355_state *st = iio_priv(indio_dev);
-+	bool run;
-+	int ret;
-+
-+	ret = kstrtobool(buf, &run);
-+	if (ret)
-+		return ret;
-+
-+	if (!run)
-+		return -EINVAL;
-+
-+	guard(mutex)(&st->lock);
-+
-+	ret = admv1355_run_lo_nulling(st);
-+	if (ret)
-+		return ret;
-+
-+	return len;
-+}
-+
- static const struct iio_chan_spec_ext_info admv1355_rf_ext_info[] = {
- 	IIO_ENUM("band", IIO_SEPARATE, &admv1355_rf_band_enum),
- 	IIO_ENUM_AVAILABLE("band", IIO_SEPARATE, &admv1355_rf_band_enum),
-@@ -659,6 +826,11 @@ static const struct iio_chan_spec_ext_info admv1355_if_complex_ext_info[] = {
- };
- 
- static const struct iio_chan_spec_ext_info admv1355_lo_ext_info[] = {
-+	{
-+		.name = "calibbias_calibration",
-+		.shared = IIO_SEPARATE,
-+		.write = admv1355_write_lon_calibration,
-+	},
- 	IIO_ENUM("sideband", IIO_SEPARATE, &admv1355_sideband_enum),
- 	IIO_ENUM_AVAILABLE("sideband", IIO_SEPARATE, &admv1355_sideband_enum),
- 	{ }
-@@ -931,6 +1103,9 @@ static int admv1355_read_temp(struct admv1355_state *st, int *val)
- 	for (i = 0; i < ARRAY_SIZE(admv1355_temp_saved_regs) && !ret2; i++)
- 		ret2 = regmap_write(st->regmap, admv1355_temp_saved_regs[i],
- 				    saved[i]);
-+	/* Even if the conversion failed, as the ADC loop ran */
-+	if (!ret2)
-+		ret2 = admv1355_lon_restore(st);
- 	if (ret)
- 		return ret;
- 	if (ret2)
 
 -- 
 2.43.0
