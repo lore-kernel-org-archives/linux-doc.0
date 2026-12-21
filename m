@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864013;
-	b=mffI541Q72KUjyO/CgPGtwcfqHsMLFngqVWBOJd9DMMeH16xt1O1tzCI6USMG3GpEceW
-	 hJySHdsH0pQqaFUOB+fN3ipNiyNjRzYroxXDCImX/P20Rc+TWlxRGK1o33dsOzUZjXZGC
-	 CwJvZ5dXxEZbm7cmyW4U/9gjkJ0xmgLSSjMMqWH4asEQ7cJZ2+vygzqBEpKpcMSfUt2tB
-	 fbwfFnEcfIubfb1MjZRCqyBkgz8mTOMt6cEtjmfWK/T9OGlbZOsSpIHhwp/vgA4yoCoV/
-	 5ouGkYsP3JeKZC74HRI+eLwe8Tx28renEMc8kjGSsu/jLnucKwp/XrRzgm/AJ8Py61A==
+	t=1797865127;
+	b=rbkFBITUXozZYoJjb+BnDo1Kzz/kH6OgYMHehqa1odpeZMe4x0q/kQvJ0r/y28wRbVrE
+	 5b3W4txJyW+Sx4cGzXsF1OZ/dZb4PfKr52HML10zNNCzCwpLOPqw/uwZzt/0T7QShGtbC
+	 u4NSmDpr9zy+yi05WOLjaL91XhPt5RUpgoAy7NEsedykHbP0yYal9rqzwLPMIVgVHc6lN
+	 9w+fR2of1qCznJ3dxvyAAW8efr59apNPeX8rUw1KqVcHP147IUzERxjTS+3joOuZLEE8P
+	 yuKrUcbfmYVnp8MUBnrWu0NDXmZrHGAsdSGfUDPXl5fYhGilrkPwUgQkIjIJnXHGI/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865127;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZiWYebqKT1Ua6XnlmSeM1K5JJJAXfi0mRvpJ0DwAS+o=;
-	b=t/2fBnhiL+5cT63fE36mV3RssWN9sBYV56bDT0XRa4+hyCt2DcDtHGE5nXYG7TGjSTOt
-	 8M5Z8BcLzo1z3TgmF1rzKuK+aK29HNJ0GikXwAHbafSARwIfZruWzJ0QWWDsMMXD8yGCo
-	 AapQRCA92leBIc0SdnYSF/VtOji108Xd4spkIRdYXrhB4/+tdPgMOFT3fFxfXVRLI9H7r
-	 V3ENekZ4xqFmYd98lMjeuvBIYeC3HUG4I2cIP4w71l+k4NrpiZJsrxgFNSijZJNYwfOF5
-	 gcgJXHbtfOuAo9tg9HUJbnnK3rqehRhzWXxiHlcharPMafRytB2w0ZTd8uqkYuW3eXw==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=09eDOUAHGJXn5bu2m+JaTVm/2zCUW9TWWTDHDa7k2Y0=;
+	b=bWm8lA+ys/Opvy1uzhjwjaPE2i6bnNQp3TZ6dSbshSo2oaE61HxnHPh8RMlFnN1UXkEr
+	 C7Xrabuc5HNR2MNE6y05ymbPwk4o0syqBZxOBW7oj3FeqcAGBEa1hivG6Q5VOZ5ixwr70
+	 DX1SlDxswqCT6N6H6PZu+JOnSyT4tI+5NQOdRsVkad1wGVXYoaR1bUL93La3w0wOBHTAg
+	 vM/qPS8hIm59igr57EZEsDC4zs34mckEQPf1VFVxjUzFvJzdhGgkJdXW5OnYP4fQp+ROL
+	 MS41g1fwm7VRGROzM8UJBr5UcOIEG7EB+vCh5goA7Z4tYRP+88ChpQPgQoMDnOrZq2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rrbV0gp3;
-	arc=none smtp.remote-ip=91.218.175.133
-Received: from mta0.migadu.com (out-133.mta0.migadu.com [91.218.175.133])
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=R31VEzoa;
+	arc=none smtp.remote-ip=95.215.58.50
+Received: from mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8564606A333
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 14:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8564606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B64A606A333
+	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 14:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B64A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rrbV0gp3
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=R31VEzoa
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VtcDOosQ9dxJxDUgvEjpx9TFnMrn8xCU7eETk14WefI=;
- c=simple/simple; d=linux.dev;
+DKIM-Signature: a=rsa-sha256; bh=umwCKHqt6pB6A2kiwINklRziXCzwNVj6lkLXDVBAbzw=;
+ c=simple/simple; d=wyuan.org;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797864010; v=1; x=1798468810;
- b=rrbV0gp3pbELhhSGK1TnRCVTuudIyDGsbDCKmiZegAZaEbIt7ppL5IYl+hcxKtQ2uzHllMx/
- y6Tsu7cuU2pr1N+8cS1PyqJACXs5FYERNpL7rVPNPwQplGFvOSQgAjOUkzdyGn1/f0l7Oqg9Q4d
- +VLE6iWM1pQsv+6ViYv83hAw=
+ t=1797865124; v=1; x=1798469924;
+ b=R31VEzoaezndAqwQJoHg9uejqSxtOK33aSXite2tQoYPt0YQjFLUhimO7vO/l5rNOtFz2+1J
+ FP7PbL6Y+uXZ7h4b8cAUfYUXEtGXXAM9WWtXczpd7yIrrRg095S1ML6MHdANDdWE/X6f4Uky1ad
+ oc1cnRXeCBpVvjRKUJozlbOQiuv3Qsfn3rGkqG3VBIKZ3VcsvRo+GlkpVuHA6dNnDGNGOoDvlL0
+ VzyZV+GSb4zc5lHBo988GZpFCOmTaB9D5TO4hUie7MfiR4VA4SeL5baYNexk9zU9vDUZSOL3mnt
+ sUmrL6931Aftd++99CGgSuJfxBe3iw6T7R7MCLptmXh6Q==
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3c76fb4fee0a9709;
-	Mon, 21 Dec 2026 14:40:07 +0000
-X-Mizu-Trace-ID: 3c76fb4fee0a9709
+Received: by smtp.migadu.com with ESMTPS id f1f6f15e69976700;
+	Mon, 21 Dec 2026 14:58:44 +0000
+X-Mizu-Trace-ID: f1f6f15e69976700
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <82607541-8901-41ec-8d34-f5d0f5e99d80@linux.dev>
-Date: Mon, 21 Dec 2026 22:39:54 +0800
+Date: Mon, 21 Dec 2026 22:58:36 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Yi Dongquan <1050663363@qq.com>
+Cc: linux-doc@vger.kernel.org, alexs@kernel.org, si.yanteng@linux.dev,
+	dzm91@hust.edu.cn, corbet@lwn.net, chao.liu@processmission.com
+Subject: Re: [PATCH 0/4] docs/zh_CN: translate key management documentation
+Message-ID: <ayk-nOo96DqwGRWn@wyuan.org>
+References: <tencent_04A8CD331A1AEE04D231705EEE3B98D03808@qq.com>
+ <tencent_2706883B82F40D5C91BB3F261A8E6C339606@qq.com>
+ <ayk6JMxbSZ0D58Ke@wyuan.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,60 +67,44 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/5] arm64: cputype: Add FUJITSU MONAKA definition
-To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
- Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, Vladimir Murzin <vladimir.murzin@arm.com>,
- Kohei Enju <enju.kohei@fujitsu.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-perf-users@vger.kernel.org, kvmarm@lists.linux.dev
-References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
- <20261127-monaka-fix-for-upstream-v4-1-3395c415bbe4@fujitsu.com>
-Content-Language: en-US
-From: Zenghui Yu <zenghui.yu@linux.dev>
-In-Reply-To: <20261127-monaka-fix-for-upstream-v4-1-3395c415bbe4@fujitsu.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayk6JMxbSZ0D58Ke@wyuan.org>
 
-On 11/27/26 1:36 PM, Tomohiro Misono wrote:
-> Add cpu part definition for FUJITSU-MONAKA.
+On Mon, Dec 21, 2026 at 10:39:37PM +0800, Weijie Yuan wrote:
+> > Here are the archived patches, in order:
+> > 
+> > 1. eCryptfs encrypted keys translation
+> > https://lore.kernel.org/all/tencent_03380ECD711A49EED3D2DC705BEE41986008@qq.com/
+> > 
+> > 2. Keys core documentation
+> > https://lore.kernel.org/all/tencent_4A26E904384D77214C641CBB666A0D41F707@qq.com/
+> > 
+> > 3. Key request documentation
+> > https://lore.kernel.org/all/tencent_172CEE05D237708CEEA098193831CDE31A08@qq.com/
+> > 
+> > 4. Trusted and encrypted keys documentation
+> > https://lore.kernel.org/all/tencent_173EF724E96BB83DF74C4C099C80E6738D07@qq.com/
+> > 
+> > Sorry for the threading issue, and thank you for your review.
 > 
-> Acked-by: Mark Rutland <mark.rutland@arm.com>
-> Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
-> ---
->  arch/arm64/include/asm/cputype.h | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
-> index 6002d1d5f55f..fff0f460f43f 100644
-> --- a/arch/arm64/include/asm/cputype.h
-> +++ b/arch/arm64/include/asm/cputype.h
-> @@ -139,6 +139,7 @@
->  #define NVIDIA_CPU_PART_RIGEL		0x011
->  
->  #define FUJITSU_CPU_PART_A64FX		0x001
-> +#define FUJITSU_CPU_PART_MONAKA		0x003
->  
->  #define HISI_CPU_PART_TSV110		0xD01
->  #define HISI_CPU_PART_HIP09			0xD02
-> @@ -237,6 +238,7 @@
->  #define MIDR_NVIDIA_OLYMPUS MIDR_CPU_MODEL(ARM_CPU_IMP_NVIDIA, NVIDIA_CPU_PART_OLYMPUS)
->  #define MIDR_NVIDIA_RIGEL MIDR_CPU_MODEL(ARM_CPU_IMP_NVIDIA, NVIDIA_CPU_PART_RIGEL)
->  #define MIDR_FUJITSU_A64FX MIDR_CPU_MODEL(ARM_CPU_IMP_FUJITSU, FUJITSU_CPU_PART_A64FX)
-> +#define MIDR_FUJITSU_MONAKA MIDR_CPU_MODEL(ARM_CPU_IMP_FUJITSU, FUJITSU_CPU_PART_MONAKA)
->  #define MIDR_HISI_TSV110 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_TSV110)
->  #define MIDR_HISI_HIP09 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_HIP09)
->  #define MIDR_HISI_HIP12 MIDR_CPU_MODEL(ARM_CPU_IMP_HISI, HISI_CPU_PART_HIP12)
+> However, "b4" is not happy with current situation. I tried two or three
+> ways, seems that there's no way to make "b4 am/shazam" work ideally.
+> Now I'm going to do this manually ;-).
 
-Acked-by: Zenghui Yu <zenghui.yu@linux.dev>
+My manual am failed at [4/4]. Any ideas?
 
-Thanks,
-Zenghui
+$ git show --format=reference | head -n 1
+28ea7058275e (docs/zh_CN: sync process/cve.rst with upstream, 2026-12-04)
+
+[ Then pipe each email from mutt to "git am -sc3" ]
+
+Applying: docs/zh_CN: add eCryptfs encrypted keys translation
+Applying: docs/zh_CN: translate keys core documentation
+Applying: docs/zh_CN: translate key request documentation
+Applying: docs/zh_CN: translate trusted and encrypted keys documentation
+error: sha1 information is lacking or useless (Documentation/translations/zh_CN/security/keys/index.rst).
+error: could not build fake ancestor
+Patch failed at 0001 docs/zh_CN: translate trusted and encrypted keys documentation
+
+Thanks.
