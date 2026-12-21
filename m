@@ -1,125 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797842068;
-	b=EaEjixqg1m76D7kREHCaru7WhNyTJgwPQPREFfPgTbvQlPyRghPUwXCNti8sNwcJupmI
-	 /pbzJP7kwMcDTTTki1en7tHwELvG7S1IbOYcbObJJ/YklB4s0k5tfH8zJj6i2GcPag4vy
-	 xY2rpEr8bmivHRaEnAlpIHoTkcedubFzrT3VfYYGwEaLYRjRQGoTrBYwUcq/HDQCzQxKY
-	 H2bsKXTeoVEpDoEewZgrQoAKavApa9E7feThX88kH5Lrynx8Uiao4RF4SoYlKVAmeCF9o
-	 U1BWGp0VR5VLSF7jXA+YhCBmnEkiyDmN1psypXgJrxSuTYBbePBMyV4PqaYIHHZ5NsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842068;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=fTl+kQ8hslcblOvni7pT9DnxOQY3KsW9CovyePzPWHE=;
-	b=ZhuL+FAT1Sox0uYkWJqK/lJgIGqztfGJ7BB2QWKwsBfs8xwnM6U+mq40r3HDEXN50gaI
-	 5wyXeo8TuAir7s4VKYR1mM7xnNnyzZ8MsXwRscCZNhaXi1CruKqaUZNhjX/DydY3HsIJo
-	 kO9RO5ZXsrphNurCTrDNdxzPtCIeXV4XtsilPTcDiMOKMTvTHIpaWmjK+jZ05J7HSchXz
-	 2JwoCtPrEI4F5ti9gKek0sThLqACF14oHzz/C83FNkCzULpdAHHLr3xI2PafR0zrWJuAu
-	 DbVdQzDYWvbqmW9z8+Tt1J1EywqNSHTtzFIfeCQa2dR3dbMecQbL+FSCrBPPLvOZZpA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mn+FcWZp;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T6hE13X6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797843538;
+	b=hQ0Bu8OZuNY2J6WpmAHYmtW3bBBLOkb5vGqxs37JFG/wfNeC6SUjTa+yADIOB/845dEN
+	 +sQ0WTkKr7Fr61E9KY8AtoG3G6SElEL6MDS5vXtJslPh4mmyJlgU2giB2TqC1ZxhQK0kN
+	 dkB0bV+LNJ2V334xUTVXeP1YUzs3VFeIFdrA3ruRttx5Cl+90g7DgYPOCwHBN9JMFYt9x
+	 Cxs4BQ90sZvkGfb4lv4eaoppH+MqKkqay9kD8Yz/au76vL5369ZQCkC6Z9Zwg7+URJ07D
+	 1m5T9DPFI2T8a8A6XCQN3QGEIVq2/9Uy6vABBn4HtGl7vQXciIElyJF9JiDsnkIBG/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843538;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:Received:
+	 X-QQ-mid:Message-ID:From:To:Cc:Subject:Date:X-OQ-MSGID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=355FfshsZJcEHsO2ujN8nI5DVspzaPOQ8IS2ni4pFtc=;
+	b=jLyr930sNuSawBm+fDKXKKMWShh5IHO/h/wW2pHU91Rr12zwHDNrb31Bw4hMmX/5g5iC
+	 E4N1FhigKOfuajNiWWDDEIB8+JGrFVAc3SPDLZmBBBJaOmbnOMc0qBOpR5+8yWoOCX36A
+	 X3kdVej/3OWt8ZkDqs90gbz9Pdqj3FblrV+4BPgVWOuBNXGguMokbVpszmzvTbtdmYEjI
+	 9/v+DrqYhTAHdgvoEnaAvFn8wmNMwKU0zcDcOAQpB1za3Qvysmhq/gpJBggPdKw/dE2ly
+	 2xw79YgGUpKDbfRESCiuDG0wkPIe3TED8iAeVC7mHwCjk5hQALWoo7HTWT1ct1NSwdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=w1iMtCQT;
+	arc=none smtp.remote-ip=43.163.128.50
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.50])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A27606A334
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 08:34:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49A27606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A82A606A31A;
+	Mon, 21 Dec 2026 08:58:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A82A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mn+FcWZp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T6hE13X6
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7pBaM1846826
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 08:34:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	fTl+kQ8hslcblOvni7pT9DnxOQY3KsW9CovyePzPWHE=; b=mn+FcWZpKGG89Wne
-	rLXfPRM+FiQDRlH/oQOdsi725kZ6c9UPv2neMDuZCqMfwiQ21IcwSxYKZQ8NiLi8
-	av5BBlwZkXiVwOguX/uQh9yBpNGiN31yQiNklmDVCG8jBP3cSwwBhZVMfh1CJZYt
-	G20xt6k7Ec6fx58q1s8CtY6olgKzGYOjiYXByF2DZD7lRPsQHQ/qlIeKZwRWVEpM
-	M/14kKtPpo7cuhHJxTInNo67yaWYL7/6irh1NhzhaNp+ItBKBRr4COj4UDKWBrBI
-	k1lrI6tUtrLNq9sI3rw+wip9yFIcVyseQaKDouXKaeCPcCiVXGxT6Ryfy9X0a8AJ
-	gBlyDA==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy1j8cp1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 08:34:27 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95275a70b81so248518385a.0
-        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 00:34:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797842066; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GA12HSUecgB2L8ETq3GWJPDWQZi0N6OYFB77m6J8nPJCppgFLnBZ0kjeOpa4Aby3ah
-         3T5xyjjSN1qpJyWTU0DK73FS1P1GOtnjv2QfpUcXGjXQjXYsrh797nVLkvLADU2i+Ody
-         nMK8ylWLXTaGtKeUL+Gg7DqS2fqbdq6cNT1FVONfmxB0I49fW07N9XeIx5029eBckKqC
-         7wfOiTAYYbvxni5k7oj2GTBcOjeFDSt7O/sFe9mgs59V1z/h8kCuhEI9uTN7WVH5L8x8
-         V/hCUdZyxM+luEBTWZNTWkdXviCbB8q8Xv0r92i/phEnQtYNgFmI3n+7wOCEAHEMNDpw
-         JTCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fTl+kQ8hslcblOvni7pT9DnxOQY3KsW9CovyePzPWHE=;
-        fh=fNnZHk9Dxdwk2DUEix5WNJ0GKlRinXPVc/4LMTM/ESQ=;
-        b=pWhQdDczGK0kM78FyMNGwkL++qBYt6d4SPVa22UKwE1RUdjYxsfdufZsRwfc99zAX7
-         IJt3DcgNUdqoAFsF8PrgzhiDafBT/1eboZPPe4utfDjGMBhlLjc5hccOdvBRIikM8Phx
-         8mWDtYXIVdctsS9E5i1zWbejPr8TlicSyIcb+Lhxlbi+wCEAE2Bo3dH3WQURGkPvNxvh
-         MLGYIAr1O3NZsKJ9P1LH22mnhgKnT9XhnYqyI+0Wk4252bqWSQdhe9lSf5c4XCg0R0+e
-         P31LkI9DEe7PJTmvt6EHnmWdKhTE9j4B+ab8WtSU8aHB2GhL8/gdSTFypqKp0sbbxD1O
-         1Zfw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797842066; x=1798446866; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fTl+kQ8hslcblOvni7pT9DnxOQY3KsW9CovyePzPWHE=;
-        b=T6hE13X6DfrIPJJ4yra4ROhG6T0Sds6MxWtY3lEc0roo/ZDtysyycYWlIksVB9s5es
-         kMpfElvb3oIgEIz5NVApR/oEv5K91peLp4c+ZPjEIzboujJYtwQPKT4QK/bPneAbSOUV
-         ZgMNyF8D1IcyUlBhq8cGoI9BrkNE5I+X2hLn5l9gIBHV/T/ZfAMtRxJF6U5y6SaTOK1v
-         6zw0IbHJEOL8Jgz/CdDQS/ZV93Vv03jRtbJ+tpvPwyJceBqkbq9LSHaummbSuGqeg1Qk
-         sOYqZic7X4mui/5T27vAITPlOnXZcHz7v/ejBPI0reNxJpNm1V1hZUtNTS+Trn7TbiOG
-         tNEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797842066; x=1798446866;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fTl+kQ8hslcblOvni7pT9DnxOQY3KsW9CovyePzPWHE=;
-        b=HzxsllGsMKaUPBpJyOsFAOs00C6ka11D/O2p4j9DkrRsaigApjwWlCKbD1o7qYMnOE
-         vyi+wGH5Z2O9el8Hs0r5sM/3Cn7jb8lN0PftkyLeq4TX2cb+renhUOZ8OOjDfCOqTg/b
-         IGjAxleMPuTV7BqxVbArCGhLcFsAB7GzfuNDhWhGKRhoNmPI8UgSQNDGiU2cYwI5u1ow
-         cNpPAl51hhtk/CyOFfXVfhbYYnC0Chr88COGaBykLuImtxl+XxqM+rVLflylwW4N950K
-         +AgpsjWxpUuVI3p7Ly4cpUBOJ5RuuC0hNcYYwrTin6lk95M9uVH6/K6ci74jvQkZTtfg
-         TZNg==
-X-Forwarded-Encrypted: i=1; AL+hErG09/nMC2TdjfKlQQv0O4RG9jYgQRipz0IFzqlOWfGkb8CK8pcxWARLXnQMqDZ03xYcSfcaQSpsiu0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHupSgLGMtyC/lRAK0uAU6ohq9SqsfdPx32sWDxQa+ARCpISF8l
-	/ytZSj1IIbESPjUNjvOd5uIXGdFBtC7VWHHmkDklz+Q8VcK2QqczhwpVZ7WhYoj58pkf6VkPCRS
-	/UKO3P80of25I4UsEJavA+dDs4MXzPHh+24JfFT84RNl6PseGysMx/+uWXp3ZuIwlJqSOT1+nqT
-	2g7XtqGqdIxiuMH0LFE7VcGduNo8kYjLL5yQ7I/Q==
-X-Gm-Gg: AZFdTZdFus3IPq+qbd9WerLy4insPdsiQMwsbFzu/pjmVlnaLyb6xxPO4C3D9+44E6F
-	vIpGXKRkMojbeED1pL4IqCZez5T6EFcc8t1cxfNXIpLBSnvpH3baCzBP/mCDj2GMd+iGuBHLAlA
-	3+jVjl6vbW2XR2knl/CgRrhBjxOZVO47o7nAAnkv7jrgsVOOBGClRTOkChH+dKa4qV3VDHlOnIk
-	KyMkmEuQjQmr6vK6OiBnrNdvClEUXr1qudPLwunG1Ojht2W1+TOfAmMIRitPkyavhgwcL5AsMau
-	5FV3hvUqdHytwCCzoKRmjra4hUIXU/CwlBj4beQ=
-X-Received: by 2002:a05:620a:2989:b0:94a:9a16:e3e6 with SMTP id af79cd13be357-951def4f788mr1188936385a.26.1797842066409;
-        Mon, 21 Dec 2026 00:34:26 -0800 (PST)
-X-Received: by 2002:a05:620a:2989:b0:94a:9a16:e3e6 with SMTP id
- af79cd13be357-951def4f788mr1188931985a.26.1797842065909; Mon, 21 Dec 2026
- 00:34:25 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=w1iMtCQT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797843535; bh=355FfshsZJcEHsO2ujN8nI5DVspzaPOQ8IS2ni4pFtc=;
+	h=From:To:Cc:Subject:Date;
+	b=w1iMtCQTlHwhoHM3UIZgq34PanTtYQRFKoLZ+b6wINoqw7DDmDZgm+WWLUn2fLW/f
+	 FIkt+sFv2U1xtdDdqwfUfzZrcaOb0ibm8AnHgzEedHseEMj7XW1eW1ZJgh4zadMgVX
+	 vkwjnbIyhbpvck5s2hpzKtT2bd20j4z74ljiC6jg=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: N2zgDHximsrqbf3PGJm5IY9R6edXJn94uIEBhkdRE7aYN5Ti55bzrqn8VcDUsT
+	 pTh0ArnzAzvcgcwuMHIWFW55SaK9gpXvqHgnV/l3WBtSocwRBeWnhuYAhVexJ3+dSGRc8zf8TSqDf
+	 4iDsQvhojgzMkxcqgn+tOxQd+77etfsJT9CoeSUr+0qiUFrKGmeMcwNbLVhH2gTWrKAaPpXDRmGB5
+	 JS5ATaig59vahobfzfcJxHtpUX5GI7eIb1lHENtQFVINxCSI/9cTc4Ak7bDAzFyYa60Jx8srEZMnE
+	 /pIPDEvTEn5MrSXsrVkuJNLxkq0gVODaMAGrKRCXFjF8b1mXYbJVjRa5LN2NuEfLcfqtvo8HzidbT
+	 CEX2/V0BDP9/5jPp6GsO03zN9aLkxvEKPQ8GQUWIEYQ//d47S1chKGtKwSlUtyGtwVniLPGGMM8UH
+	 GuNTKHhMHn2ENy8rqbEvU1WkdODz7Xf3SPAQ+kkAuAF+Q+6xs8vsKMlWGKcDduEQBcQtp7tv14xlV
+	 wuqeftmLPMjAE7oHlO8W1FH6JdVXpMBrv0vaLeDm/VUZydYD/rPr889pFMx/bb7Nlpobz25bsNCRT
+	 IqQSPbec2bjbSlPFIK4cm/iesJpGBSsK+QEUqcKi6r6mCz4soKBQg0QyJ7xdkjffyFVnkyy5A7A9r
+	 8NqBADFneDSFpRKzOPztJrfpfAjqUwnN1QskkTENT0xrMV+9ZvNVOp8w0mKczqqIIoYGqQFvBvgQo
+	 7Oh8f8xddAilWbo8+uBUif+9Bj2Wqi6j7+1ChCZ+qSMPr+cykyDN5m1sottGMDFvPl6To0pz/jN10
+	 vz0BebbxLtCul9pc7AkuaEdQNFDicc6Xid63gpHALHwMIXiOenOIFnSODZtAvngMiBZ8BtDMN5usj
+	 QiIwIaXLCcrlnYT1X8yAJJiK2Yz/j0TkrB1O1sf7JHy2R8CPajImtpzQl79z+uroYRZ3KkbjhmStK
+	 dIaXX6/bohO2lEOFamikXdaAXHhJ712MviV57mgy9arJR1a/7ViBrBrkeqO7sAKrpkyyfOVQpoazq
+	 Zk522UwRi5sJit7nbr34FPzKyXXl5+WzABFY9OPQf9GB6ZgJUhIsxDecxS4ttS/GSYK3ITolJrLIp
+	 tBIWOhwgnnUkyNsuJ2m3FiFUihbRGJmUTAyEmJo2uANvCQ==
+Received: from kyz ([2409:8a00:1853:6640:54ec:ab2e:5394:1b76])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id EB02F807; Mon, 21 Dec 2026 16:58:48 +0800
+X-QQ-mid: xmsmtpt1797843528tiksdua2s
+Message-ID: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
+From: Yunzhi Ke <1578597627@qq.com>
+To: Andrea Mayer <andrea.mayer@uniroma2.it>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Stefano Salsano <stefano.salsano@uniroma2.it>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 0/3] seg6: fix decapsulation bypass of Segments Left and HMAC validation
+Date: Mon, 21 Dec 2026 16:58:44 +0800
+X-OQ-MSGID: <20261221085845.1980-1-1578597627@qq.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -129,114 +104,130 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
- <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com> <CAFEp6-0n2EZFjyZEqiZgXGNARJYdyNHKto0-y5aPRDPFsawG7A@mail.gmail.com>
- <4e54025ee70546f39babd5004ef03f1c@compal.com> <3c149736a33c4167a79f7075c0fdbac1@compal.com>
-In-Reply-To: <3c149736a33c4167a79f7075c0fdbac1@compal.com>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 09:34:14 +0100
-X-Gm-Features: Aa3M54rIL9AD0hHV-gAv5hg4-D-DSBgBPk92kY-eeR4Hq-eMvCiHq1lY71rzobE
-Message-ID: <CAFEp6-2Qwc6VNKjCSDTVG6u4d3Fr6OWaC-w1VNgjiXNWgcrNsw@mail.gmail.com>
-Subject: Re: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
-To: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
-Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-        Johannes Berg <johannes@sipsolutions.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Wen-Zhi Huang <wen-zhi.huang@mediatek.com>,
-        Shi-Wei Yeh <shi-wei.yeh@mediatek.com>,
-        Minano Tseng <Minano.tseng@mediatek.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        "Yu. Robert (GSM)" <robert_yu@compal.com>,
-        "Chang. Jeff (GSM)" <Jeff_Chang@compal.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-        "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-        "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-        "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
-        "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfX8oevWCe9Ty2s
- vlp2qm5Bcyfy0rwl63JdST+44gHSG+KWoYMP8P6tVqqMqvC+7RjnKGV1bPqbXFKVqdCH7WKEE3g
- evJ7SaKhjXCdJaX/RbO0OKq0AwvvIX8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMyBTYWx0ZWRfX5AglycWlYP9t
- lQ17PcT55ic/qGqCQMk5LUnjdnG8Zt2BoReR7P9ZByrkzEVtLZfVWYikZpeal2SK9WytATDHXgN
- BDjvKpg/lrcd+3gXMuEF+fDXbXmEiOWVp7XlZkwkNKj0H5pCJKlGZIKt6bnAsgrh8V9ijrhTYDE
- w7Y2MeCIlLfwZlbIYwD/zqM3Kat8hcOgTuBmcRmnOu6UEp22IEqA7ElcIfYSejZGuAGvo+0P/3j
- +oEMk5TJvDRCVWpbOcYBtMqo5bFvI6Sm6BgSbl3LSpBAjauIZ1jBOUip6tBnxeo41pzMoV9Rl8C
- lY/8qmz/rdIM6bpYOeqb9QDaOBKFVeJDplkJAfS2OHeAcOvTb+Jjw20LbCPBDrsUdMiJmYO00L0
- Ix1rrhsaP22IcnKBlLs2jcX5H1nlC+VjnHV0h309/jpZRZBco5nzQCZKS29OJrC1+t/Ks1n8S20
- LvaubARyHmL1Z//jQ+Q==
-X-Authority-Analysis: v=2.4 cv=Y95tIReN c=1 sm=1 tr=0 ts=6b28e493 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yOCtJkima9RkubShWh1s:22 a=3D83DlupAAAA:8 a=ki05GnRKlmFDKk88b7kA:9
- a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22 a=LLo2LcjZcqwTTUQ_I4Ao:22
-X-Proofpoint-ORIG-GUID: 1ZW2myBeULo_GnQurxI5wwE0S18oYJwI
-X-Proofpoint-GUID: 1ZW2myBeULo_GnQurxI5wwE0S18oYJwI
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 spamscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- phishscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210023
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 8:06=E2=80=AFAM Wu. JackBB (GSM) <JackBB_Wu@compal.=
-com> wrote:
->
-> On Sat, Dec 19, 2026 at 9:25 AM Wu. JackBB (GSM) <JackBB_Wu@compal.com> w=
-rote:
-> > I assume I should address this in V16 by moving all the information
-> > intended for Sashiko into that section and keeping the commit message
-> > concise. Is that correct?
->
-> Hi Loic,
->
-> To make this concrete, here is the shortened commit message for v16:
->
->   net: wwan: t9xx: Add FSM thread
->
->   The FSM (Finite-state Machine) thread synchronizes the actions of the
->   other modules. Events from the device or the OS are appended to an
->   event queue and handled one at a time; after each state transition the
->   FSM notifies the modules that registered for it. The states are OFF,
->   ON, BOOTUP and READY.
->
->   The FSM also runs the HS1/HS2/HS3 runtime feature handshake: when the
->   device reports that it is ready, the host opens the control port, sends
->   HS1 with the features it supports, parses the HS2 reply and confirms
->   with HS3. MD and SAP each run this sequence, and the FSM enters READY
->   once both are done (MD alone on an MD-only device).
->
->   The other modules follow the state transitions:
->    - the transport layer is initialized on ON;
->    - CLDMA is brought up on BOOTUP, which allocates its DMA pools and
->      workqueue and registers its MSI-X interrupt, and torn down on OFF;
->    - the port manager enables the control port of the side that is
->      handshaking on BOOTUP and disables every port on OFF.
->
->   Registering the CLDMA interrupt is what makes the TX and RX completion
->   paths of the earlier patches run, so this patch also adds the interrupt
->   handler, the recovery from a queue error and the quiesce step that
->   teardown needs before the queues are freed.
->
->   A modem that resets by itself while the driver is bound is not handled
->   by this series: the device has to be rebound.
+This series fixes three issues in the SRv6 receive path found while
+retesting the SRv6 HMAC receiver-validation work on v7.4-rc7. It is built
+on a clean net tree, independently of the earlier SRv6 HMAC
+receiver-validation series. That series v2 has split out its
+net/ipv6/seg6_hmac.c change, so the two series now have no file overlap
+and can be applied in either order. This series touches seg6.c,
+seg6_hmac.c, seg6_local.c, net/core/filter.c and the seg6 sysctl
+documentation.
 
-This looks much more understandable and readable like this.
+1/3 seg6: reject malformed SRH during decapsulation
 
-> The removed details are covered by code comments or move below the
-> "---" line. If this is OK, I will do the same for the other patches.
+seg6_get_srh() returns NULL both when the packet carries no Routing Header
+and when a Routing Header is present but invalid. decap_and_validate()
+treats NULL as "no SRH", so a malformed SRH with Segments Left > Last
+Entry+1 is decapsulated instead of being dropped, bypassing both the
+Segments Left check and seg6_hmac_validate_skb() even when
+seg6_require_hmac=1.
 
-Yes, that's fine.
+Return ERR_PTR(-EINVAL) for a malformed SRH, keep NULL for -ENOENT, and
+also keep NULL for an unrecognized Routing Type with Segments Left == 0,
+which RFC 8200 section 4.4 requires a node to ignore. A non-type-4
+Routing Header with a non-zero Segments Left is an error. Other negative
+ipv6_find_hdr() errors (for example -EBADMSG) are propagated as
+ERR_PTR(ret).
+
+2/3 seg6: enforce seg6_require_hmac on decapsulation without SRH
+
+When seg6_require_hmac is 1, a packet without any Routing Header was
+decapsulated without any check, so omitting the SRH bypassed the
+mandatory HMAC policy. Make seg6_hmac_validate_skb() accept a NULL srh
+and call it unconditionally from decap_and_validate(). This covers every
+decap behavior that uses decap_and_validate(): End.DX2, End.DX4,
+End.DX6, End.DT4, End.DT6 and End.DT46. The default value 0 keeps
+accepting SRH-less packets, and -1 still ignores HMAC.
+Documentation/networking/seg6-sysctl.rst is updated to describe the new
+meaning. The RFC 8986 End flavors path does not need a separate check
+because SEG6_LOCAL_PKTINFO_NOHDR has no entry in flv8986_act_tbl and
+already hits the default drop.
+
+3/3 seg6: enforce seg6_require_hmac in NEXT-C-SID End/End.X
+
+The NEXT-C-SID flavor is handled by end_next_csid_core() and
+end_x_next_csid_core() before end_flv8986_core() is reached. With a
+non-zero SID argument these functions advance the compressed SID list and
+forward the packet without looking at the SRH or at seg6_require_hmac, so
+a packet without an SRH (or without an HMAC TLV) was forwarded even when
+seg6_require_hmac=1. Run seg6_get_srh() and seg6_hmac_validate_skb() via
+a shared helper after the argument-zero shortcut and before advancing the
+argument.
+
+Testing on v7.4-rc7 (KASAN config, isolated netns topology):
+
+  A  compliant SRH, no HMAC TLV                     drop (0)
+  B4 no SRH, IPv4-in-IPv6 to End.DT4                drop (0)
+  B6 no SRH, IPv6-in-IPv6 to End.DT6                drop (0)
+  C4 malformed SRH (hdrlen=6,SL=2,Last=0)           drop (0)
+  C6 same, inner IPv6                               drop (0)
+  D4 compliant SRH + valid HMAC TLV                 delivered (3)
+  D6 same, inner IPv6                               delivered (3)
+  E  unknown Routing Type 99, SL=0, hdrlen=0,
+     no SRH in the segment list, require_hmac=0     delivered (3)
+  F  NEXT-C-SID End/End.X, non-zero argument,
+     no SRH, require_hmac=1                        unpatched: 6 forwarded,
+                                                    v2: 0
+
+E was measured with an unknown Routing Type 99 (SL=0, Hdr Ext Len=0),
+not with Type 2: Type 2 is Mobile IPv6 and is rejected by the generic
+IPv6 input path before seg6local, on both the unpatched and the v2
+kernel. With Type 99 the packet reaches seg6_get_srh(), is ignored as
+required by RFC 8200 section 4.4, and is decapsulated on both kernels
+(inner IPv4 delta = 3). F is measured with nstat Ip6OutForwDatagrams:
+6 (3 End + 3 End.X) unpatched, 0 with v2.
+
+SRv6 selftests (tools/testing/selftests/net/srv6_*.sh): 12 passed and
+1 skipped (srv6_encap_lookup_l3vpn_test.sh, "seg6 encap lookup attribute
+not supported") on both kernels, 0 failures. This includes
+srv6_end_next_csid_l3vpn_test.sh and srv6_end_x_next_csid_l3vpn_test.sh.
+
+Changes since v1 (addressing Sashiko review and the follow-up review):
+
+- [PATCH 1, Medium] A non-type-4 Routing Header with Segments Left == 0
+  is now treated as "no SRH" (returns NULL), so End.DX2/DX4/DX6/DT4/DT6/
+  DT46 keep decapsulating such packets when RFC 8200 section 4.4 says
+  the Routing Header must be ignored. Only non-type-4 with SL != 0, or a
+  malformed type-4 SRH, returns ERR_PTR(-EINVAL).
+- [PATCH 1, Low] Fixes: now points at 140f04c33bbc ("ipv6: sr:
+  implement several seg6local actions"), which introduced the ambiguous
+  NULL return and the decapsulation bypass, instead of 5829d70b0b6c.
+- [PATCH 1, note] The commit message now states explicitly that a
+  negative ipv6_find_hdr() result other than -ENOENT (for example
+  -EBADMSG for a malformed extension header chain) is propagated as
+  ERR_PTR(ret), not only malformed SRHs.
+- [PATCH 2, Low] The NULL-SRH policy is no longer open-coded at the call
+  sites: seg6_hmac_validate_skb() handles srh == NULL itself
+  (tlv = srh ? seg6_get_tlv_hmac(srh) : NULL) and decap_and_validate()
+  uses a plain seg6_hmac_validate_skb(skb, srh) call. seg6_push_hmac()
+  is left untouched, and Fixes: points at 140f04c33bbc.
+- [PATCH 2, Medium] The end_flv8986_core() hunk was removed because
+  SEG6_LOCAL_PKTINFO_NOHDR has no entry in flv8986_act_tbl and the
+  function already drops such packets; the commit message now says so.
+- [PATCH 2, Medium] The user-visible change of seg6_require_hmac is
+  documented in the commit message and in
+  Documentation/networking/seg6-sysctl.rst; the commit message lists all
+  decap_and_validate() callers (End.DX2/DX4/DX6/DT4/DT6/DT46) and the
+  SRH-less/reduced-encapsulation traffic that is now rejected when the
+  sysctl is 1.
+- [PATCH 3, High] New patch: end_next_csid_core() and
+  end_x_next_csid_core() run the HMAC check after the argument-zero
+  shortcut and before advancing the compressed SID list, through a
+  shared helper, so the NEXT-C-SID End/End.X bypass is closed without
+  charging the arg==0 path twice or changing IP6_FH_F_SKIP_RH semantics.
 
 
-Regards,
-Loic
+Yunzhi Ke (3):
+  seg6: reject malformed SRH during decapsulation
+  seg6: enforce seg6_require_hmac on decapsulation without SRH
+  seg6: enforce seg6_require_hmac in NEXT-C-SID End/End.X
+
+ Documentation/networking/seg6-sysctl.rst |  3 +-
+ net/core/filter.c                        |  2 ++
+ net/ipv6/seg6.c                          | 21 +++++++----
+ net/ipv6/seg6_hmac.c                     |  2 +-
+ net/ipv6/seg6_local.c                    | 44 ++++++++++++++++++++++--
+ 5 files changed, 62 insertions(+), 10 deletions(-)
+
