@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874212;
-	b=3eWoXfs3GNsNQyFLDMAN3t27jKbABymcjnPbFTLcwPusJXSEcIFJ6WFKQulDOLoxBeXu
-	 WgL3qcc0GQY74LZXQ68W6kffAoijFWcUQhBy87Qu5qDzqkcAMR93tX2wzh5X9M98MVt6o
-	 VPsDTYNs4R/0TzqDwnK/BlmA5hbMfZLJMFjzHSrQvyLxfAsgLL55sjvIha5fqKLZBopDy
-	 VgA80ZkDJ2SHpC0n1x06avIKd/d9fA6wbHLnaGAPsgtfl10Gw0Yd0TeOG4yu50toyaHFc
-	 GiI8c1zHNEjcyHI+Vz5LVq7iPBhgz/ttDwRbpBK5JrUKyaPicM/MEAuo/ESRceq/AIA==
+	t=1797874252;
+	b=J15z4S1sC5RjmDSzS6LGIpySgqaTOhRmVrMfOemI0WuSgXOReXBh7fCqXNC1DT4VU/Zd
+	 HE72wdAr+RQrzsjrdBcoJ4PTgrOveAJENnLpgp6nywWdfEGiLjnE//9TOKXaxh4O6RIx8
+	 dY+3auflygvi74kJY2+DcbYMIXeixeZCV+lE8rPjCHJhciE8NlAjgCRoOTStqdRz0Rcz+
+	 YKpJ2iVyRt31zaY4C4CmGPQIz0xzbnIqv1rKmit4sMau5hKszI9cfcbUADZBBwr249ut0
+	 mMWmCJur9v2KSeA/VieZi7XmmsVSFXzYm1V+tUhu/w3Y0bEmMm77eC8d9Mi88XPMLSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874252;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=FoAbTQPlbpbZjOxoMOGn75LT1zmaYJ0ErloFKnmTFXQ=;
-	b=22GzIhh88EuUw+wQ/pzWLywiBSy9E+4UnmJKtyDZmqLUGuQM58EBwaA9GrmWD0dxlsJB
-	 QYpmbT4IbO9BI5sxLQ5PNnjcNSVj15RAxFJKoe1FpaDyiNsoJmVQgz5Vwz8WI0TLNpdSj
-	 62O6K+4yjaLn94MtQdB+HoR7+YJU+pPSovPX60hfZ7MRcXiuCoMrfqUywdu3xMVqhfvkc
-	 0tXYQw9StIh6zjll02Mdb3Eh4SqrKSCEizGfYO6seCq/eSFo4zdlvDzHMNaxeQBQd+VrL
-	 gzQcKbyvmrtblMD9dauIRMOm3p/DJl4lGPzccayqwwbfmYrzOZqvoVzsWUNdnSDaO2g==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=1kQbLOMqxRZYObZmsoywKvGxMozbas5MAZB0uWlli2I=;
+	b=EXl1z/6oHg8+72N6I29wfmTtZaz7lhXVjStVwOWb5hZWMGbcMNYuImDV24BqhlqwttTZ
+	 sdy9EMgETcqd0FYzYOzf3ytt5tC9qo4rNmJamVqJazqF2a2rypbpv5TIn5y3a94BG0+2r
+	 OgC3uyHmAP02eoy+/lrNrchxJuFMOxsq2c/aXvMdJb9Hl2kZwEkD2j+Hkm7X70jW433OZ
+	 5qQXUagx+W7t5qwbAd18gyDiWOzKlRBL2nux0ZvR+Le3S2BIxLjhfjfH4CTXgBfvq389B
+	 6bHxJbdjjhyNl9KvlyFkIPNFQGRFjqf3eW/P5XLh0oBopVMPF7VPaJBYEKHPtIjjN8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRvJSayM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJRrr9pq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41952607958E;
-	Mon, 21 Dec 2026 17:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDE66098ACD;
+	Mon, 21 Dec 2026 17:30:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRvJSayM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B2451F000E7;
-	Mon, 21 Dec 2026 17:30:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJRrr9pq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59251F000D9;
+	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874212;
-	bh=FoAbTQPlbpbZjOxoMOGn75LT1zmaYJ0ErloFKnmTFXQ=;
+	s=k20260515; t=1797874251;
+	bh=1kQbLOMqxRZYObZmsoywKvGxMozbas5MAZB0uWlli2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CRvJSayMNxZ8PiGjnZFYWwAC3vz4P97yWyAd3Vxesn8UmhUelIYTbuWq5SLZXyp5y
-	 TEpWGxTGY4LIy7yaShZbJQuhdMDFNXTJg2yhCFfuPPAzzxQwRnaKqWvBaI7pB3foBE
-	 mX5zO/4Aa7d+XRYtsSgBZfQQV3WzvpFc/ZtJGJWS1KFuMtDqsh1AhTSINUyXw7RzeD
-	 VLLlS1hd0itLcuJJvnrJWw4O0uaIBvvYIo3OuL1NEqBqmbP5+WEQjD0HC/oamhxLbl
-	 A9qsLMX3NJEFg5bQBA1MSHpa9mzvbWwpXYI+L4vApyzSGNOm5Fp2KZViQVTN4cfWZ0
-	 qOITpUnhr+pkw==
+	b=BJRrr9pq33vftsa7YCUHV1zMGtJEW3Z7+4g77Om6mP/WLf8Jc/KAMndjcbNHB+bXZ
+	 wGsld7sxW8V5+GaaiY1HzPGQ/zhIAviFDi5CmQUGN6V0Ognd6r9B3BlvVXkqnQF4rH
+	 VLJR0XHrRb77x9tLYoCUAdO0SkojxkGw2D2GeVxzAc0cw8Lcf1hkcKxWplW9cF5s9k
+	 YpMxUqI7IGmcgXlLItAHNkAEmT2RKgGKDTxytuy2mAkh8ZpT6fl/um+uo6jzq2vaIN
+	 fb7mRtDZrvQj/8cGZrZPVzoiKXe81u+QIHChR93QmFC8jEHgmCezpjIXbaXbJP0t1b
+	 vIFD4SDDVmjJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Lincoln Wallace <locnnil0@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
 	Sasha Levin <sashal@kernel.org>,
+	corbet@lwn.net,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: futex2: fix documented errno names for futex_waitv
-Date: Mon, 21 Dec 2026 11:57:36 -0500
-Message-ID: <20261221171316.1184659-541-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] doc: describe CONFIG_LSM and lsm= as the selection mechanism
+Date: Mon, 21 Dec 2026 11:57:58 -0500
+Message-ID: <20261221171316.1184659-563-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,296 +64,312 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+From: Lincoln Wallace <locnnil0@gmail.com>
 
-[ Upstream commit baab8aa73d69ef80ea13a205c16d8cb0bfe4d6e2 ]
+[ Upstream commit 5a06263597a8b7b528d92999cf654667f61d92a7 ]
 
-The documentation cited -EAGAIN and -ETIMEOUT, but futex_waitv()
-returns -EWOULDBLOCK on value mismatch and -ETIMEDOUT when the
-timeout expires, per kernel/futex/waitwake.c.
+The LSM usage document states that security modules are selectable at
+build time via CONFIG_DEFAULT_SECURITY and can be overridden at boot
+time via the "security=..." kernel command line argument.
 
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260831143125.151360-2-ivanrwcm25@gmail.com>
+CONFIG_DEFAULT_SECURITY no longer exists: LSMs are enabled via
+CONFIG_LSM, an ordered list of the LSMs to initialize, which can be
+overridden at boot time with the "lsm=" parameter. The "security="
+parameter remains as a deprecated way to choose a legacy "major"
+security module, and is ignored when "lsm=" is specified; see commit
+89a9684ea158 ("LSM: Ignore "security=" when "lsm=" is specified").
+
+Update the paragraph to describe CONFIG_LSM and "lsm=" as the current
+selection mechanism, keeping "security=" documented as the deprecated
+legacy option, matching the wording in kernel-parameters.txt.
+
+Signed-off-by: Lincoln Wallace <locnnil0@gmail.com>
+[PM: subject tweak, dropped refs to earlier rejected revisions]
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `baab8aa73d69e` to the checked-out v7.3.6 tree.** Its
-`futex_waitv()` guide names `ETIMEOUT`, which is undefined in the local
-Linux errno headers. I verified that a C expression using the documented
-name fails to compile and that the corrected `ETIMEDOUT` compiles. The
-other edit is narrower: `EWOULDBLOCK` matches the implementation’s
-spelling and has the same value as `EAGAIN`. The two-line documentation
-change applies cleanly. [Local guide](/home/sasha/linux-
-cve/Documentation/userspace-api/futex2.rst:54) · [Errno
-definitions](/home/sasha/linux-cve/include/uapi/asm-generic/errno.h:22)
+**Backport `5a06263597a8` to the checked-out Linux v7.3.6 tree.** Its
+LSM usage guide directs administrators to `CONFIG_DEFAULT_SECURITY`, a
+symbol this tree does not define. The proposed paragraph correctly
+identifies `CONFIG_LSM` as the default ordered list, `lsm=` as its boot-
+time override, and `security=` as the legacy major-module selector. The
+exact patch applies cleanly, and the corrected paragraph renders without
+warnings. [Current guide](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/index.rst:9) · [Kconfig definition](/home/sasha/linux-
+cve/security/Kconfig:268) · [Boot-time selection](/home/sasha/linux-
+cve/security/lsm_init.c:433)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 1.1 Subject | Subsystem `docs: futex2`; action `fix`; intent is to
-correct the two errno names documented for `futex_waitv()`. |
-| 1.2 Tags | `Signed-off-by: Iván Ezequiel Rodriguez
-<ivanrwcm25@gmail.com>`; `Signed-off-by: Jonathan Corbet
-<corbet@lwn.net>`; `Message-ID:
-<20260831143125.151360-2-ivanrwcm25@gmail.com>`. These are the complete
-trailers. |
-| 1.3 Body | The author identifies the value-mismatch and timeout
-returns in `kernel/futex/waitwake.c`. The commit describes a discrepancy
-in the guide and gives no crash trace, affected release, or user
-incident. |
-| 1.4 Hidden fix | The subject describes the change directly. The
-meaningful distinction is that `ETIMEOUT` is an invalid identifier,
-whereas `EAGAIN` is a valid alias for the mismatch result. |
+| 1.1 Subject | `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
+The Makefile independently gives 7.3.6. A path-limited subject search
+found `5a06263597a8`. Prefix `doc`, verb `describe`, intent to correct
+the LSM selection instructions. |
+| 1.2 Tags | `git show` found exactly two trailers: `Signed-off-by:
+Lincoln Wallace <locnnil0@gmail.com>` and `Signed-off-by: Paul Moore
+<paul@paul-moore.com>`. Moore’s bracketed note records a subject edit
+and removal of references to earlier rejected revisions. There are no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
+or `Cc` trailers in the commit. |
+| 1.3 Body | The author identifies an obsolete configuration symbol and
+explains the precedence of the two boot parameters. The body cites
+`89a9684ea158`. It gives no affected release, crash trace, reproducer,
+or report of a deployed system failure. |
+| 1.4 Hidden fix | The documentation defect is explicit. The diff
+confirms that the entire change is in the administrator guide. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 2.1 Inventory | One file, `Documentation/userspace-api/futex2.rst`,
-with two insertions and two deletions in one hunk. No function changes.
-|
-| 2.2 Before and after | For a value mismatch, `-EAGAIN` becomes
-`-EWOULDBLOCK`. For timeout expiry, `-ETIMEOUT` becomes `-ETIMEDOUT`.
-Both edits describe existing return paths. |
-| 2.3 Mechanism | A reader using the documented timeout identifier in C
-gets an undeclared-identifier error with this tree’s headers. The
-mismatch edit makes the guide agree literally with the source. |
-| 2.4 Quality | Both replacement names match the relevant return
-statements. The corrected page parses as reStructuredText, and both
-names render as inline literals. The patch changes no executable code or
-UAPI definition. |
+| 2.1 Inventory | `git show --numstat` and the patch show one hunk, **5
+additions and 3 deletions**, in `Documentation/admin-
+guide/LSM/index.rst`. No function changes. |
+| 2.2 Before and after | The old paragraph names
+`CONFIG_DEFAULT_SECURITY` and presents `security=` as the override. Its
+replacement names the ordered `CONFIG_LSM` list, gives `lsm=` as the
+override, and retains the narrower purpose of `security=`. |
+| 2.3 Mechanism | The defect is incorrect configuration guidance. The
+similar-looking `CONFIG_DEFAULT_SECURITY_*` choices still exist, but
+their Kconfig help explains their role in supplying a default during
+configuration migration. The actual list is `CONFIG_LSM`. [Compatibility
+choice](/home/sasha/linux-cve/security/Kconfig:234) · [Ordered list and
+help](/home/sasha/linux-cve/security/Kconfig:268) |
+| 2.4 Quality | The replacement agrees with both parameter-reference
+entries and the implementation. `git diff --check` passed. I rendered
+the edited heading and paragraph with Docutils, checked all three
+command-line literals, and got no warnings. The patch changes no
+executable code. [Parameter reference for `lsm=`](/home/sasha/linux-
+cve/Documentation/admin-guide/kernel-parameters.txt:3747) · [Entry for
+`security=`](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
+parameters.txt:6938) |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 3.1 Blame | Both lines originate in `dd0aa2cd2e9e3`, “futex2:
-Documentation: Document sys_futex_waitv() uAPI.” Ancestry checks place
-it after v5.15 and in v5.16-rc1, as well as in local `HEAD`. The wording
-dates to the v5.16 release cycle. |
-| 3.2 `Fixes:` target | The commit has no `Fixes:` trailer. Blame
-independently identifies the original documentation commit. |
-| 3.3 File history | The original addition is the sole entry in this
-file’s local history. At the candidate commit, the file history contains
-the original addition and this correction. |
-| 3.4 Author | Rodriguez also authored `2fded3140d606`, an `ntsync`
-documentation correction. `MAINTAINERS` lists Corbet as documentation
-maintainer. |
-| 3.5 Prerequisites | The candidate references no prerequisite commit.
-Its parent’s documentation blob is byte-for-byte identical to the one at
-local `HEAD`, and the patch passes an independent applicability check. |
+| 3.1 Blame and first affected release | `git blame -L 5,11` traces the
+wording to `e163bc8e4a0c`, first released in v3.3, with RST formatting
+from `504f231cda56`. The wording became obsolete in **v5.1**. Path-
+limited history found `13e735c0e953` introducing `CONFIG_LSM`,
+`79f7865d844c` introducing `lsm=`, and `70b62c25665f` removing `config
+DEFAULT_SECURITY`. Ancestry checks place all three in v5.1 and outside
+v5.0. The v5.1 guide still contained the old wording. |
+| 3.2 Referenced commit | There is no `Fixes:` target. I inspected the
+body reference `89a9684ea158`. Its diff explicitly gives `lsm=`
+precedence over `security=`, and `git merge-base --is-ancestor
+89a9684ea158 HEAD` succeeded. |
+| 3.3 File history and series | Local path history since `89a9684ea158`
+shows IPE and Landlock documentation additions. Upstream companion
+`7dfacee94c9c` edits a different paragraph about
+`/sys/kernel/security/lsm` display order. Its diff confirms that it is
+independent of the selection correction. |
+| 3.4 Author | Path-limited author logs show Wallace also authored the
+companion correction and the IMA fix `5ff232d31106`. `MAINTAINERS` lists
+signatory Paul Moore as a security subsystem maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:24772) |
+| 3.5 Prerequisites | All four implementation commits identified above
+are ancestors of local `HEAD`. A function-name history search found
+later LSM initialization renames and reorganization. The proposed prose
+uses no internal function names, and the current implementation verifies
+the same behavior. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list review
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
-`[PATCH 1/7]` dated August 31, 2026. Its revision search returned v1
-only. Corbet’s cover-letter reply confirms he took the documentation
-patches. The retrieved thread contains no objection or stable nomination
-specific to the futex edit. [Original submission](https://lore.kernel.or
-g/all/20260831143125.151360-2-ivanrwcm25@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/all/87mrti70vy.fsf@trenco.lwn.net/) |
-| 4.2 Recipients | `b4 dig -w` lists Corbet, `linux-doc`, and `linux-
-kernel` among the recipients. Corbet signed the commit. The thread’s
-explicit `Reviewed-by` from Bartosz Golaszewski concerns the GPIO patch.
-|
-| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
-The cover letter says the author found the discrepancies by comparing
-documentation with the implementation on v7.3-rc1. The number of
-affected users is unknown. [Cover letter](https://lore.kernel.org/all/20
-260831143125.151360-1-ivanrwcm25@gmail.com/) |
-| 4.4 Series | The six sibling patches concern Landlock, GPIO, DMA-BUF
-heaps, VDUSE, and the ioctl registry. The futex correction applies
-independently. |
-| 4.5 Stable discussion | I found no stable-specific discussion. Subject
-and errno searches of the stable archive returned HTTP 404, although a
-release control query succeeded. An exhaustive negative remains
-unverified. |
+| 4.1 Submission and revisions | `b4 dig -c 5a06263597a8` matched the
+exact patch ID. `-a` returned v1, patch 1/2. The author-and-subject
+archive search found no later revision. Casey Schaufler raised a
+possible Kconfig simplification, Wallace treated it as separate work,
+and Moore accepted the documentation patch. I found no objection to this
+wording or stable nomination in the seven-message thread. [Submission
+and discussion](https://lore.kernel.org/all/20260714013832.977443-2-
+locnnil0@gmail.com/) · [Moore’s reply](https://lore.kernel.org/all/81cbd
+4589373304334c7df4c1eba3660@paul-moore.com/) |
+| 4.2 Recipients | `b4 dig -w` and the message headers confirm the patch
+went to Moore and documentation maintainer Jonathan Corbet, with the
+security, documentation, and kernel lists copied. Shuah Khan, Tetsuo
+Handa, and Randy Dunlap were also copied. Moore’s reply verifies his
+involvement. [Submission headers](https://lore.kernel.org/all/2026071401
+3832.977443-2-locnnil0@gmail.com/) · [Documentation
+maintainers](/home/sasha/linux-cve/MAINTAINERS:7793) |
+| 4.3 Original problem | The posted version links an earlier proposal by
+Dunlap. In that thread Handa and Moore explained why direct substitution
+changes the selected modules. Moore gave a concrete example:
+`security=apparmor` can preserve Yama from the built-in list, while
+`lsm=apparmor` omits Yama. This documents real confusion over the
+instructions. The number of affected installations is unknown. [Earlier
+discussion](https://lore.kernel.org/all/20250114225156.10458-1-
+rdunlap@infradead.org/) |
+| 4.4 Companion patch | The cover letter and patch 2 confirm that the
+companion corrects the *display order* of active modules. Patch 1 stands
+on its own. [Series cover letter](https://lore.kernel.org/all/2026071401
+3832.977443-1-locnnil0@gmail.com/) |
+| 4.5 Stable discussion and retrieval limits | Stable-archive searches
+by subject and by the two configuration symbols found no matching
+discussion. Direct web access to the lore pages failed. `b4 -m` and
+`lei` successfully retrieved the review thread, and `lei` retrieved all
+five messages in the earlier discussion. Two searches initially used an
+unsupported `lei` output option and succeeded when retried with JSONL. |
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No function is modified. The two relevant functions
-are `futex_wait_multiple_setup()` and `futex_wait_multiple()`. |
-| 5.2 Callers | The `futex_waitv` syscall calls `futex_wait_multiple()`,
-which calls `futex_wait_multiple_setup()`. `io_uring` also calls the
-setup helper. [Syscall](/home/sasha/linux-
-cve/kernel/futex/syscalls.c:348) · [io_uring caller](/home/sasha/linux-
-cve/io_uring/futex.c:272) |
-| 5.3 Callees and outcomes | Setup reads the futex value and unqueues
-earlier entries on mismatch. If no wakeup has already won, it returns
-`-EWOULDBLOCK`. After sleeping, the outer function checks for a woken
-entry before returning `-ETIMEDOUT` for an expired timer. [Mismatch
-return](/home/sasha/linux-cve/kernel/futex/waitwake.c:524) · [Timeout
-return](/home/sasha/linux-cve/kernel/futex/waitwake.c:594) |
-| 5.4 Reachability | Both outcomes are reachable through the ordinary
-userspace syscall. The local `futex_waitv` selftests explicitly expect
-`errno == EWOULDBLOCK` on mismatch and `ETIMEDOUT` on timeout with
-either supported clock. [Mismatch selftest](/home/sasha/linux-
-cve/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c:74)
-· [Timeout selftest](/home/sasha/linux-
-cve/tools/testing/selftests/futex/functional/futex_wait_timeout.c:168) |
-| 5.5 Similar patterns | The single-futex wait path uses the same errno
-pair. The affected line was the only `ETIMEOUT` occurrence found under
-`Documentation/userspace-api`. [Single-futex
-mismatch](/home/sasha/linux-cve/kernel/futex/waitwake.c:678) · [Single-
-futex timeout](/home/sasha/linux-cve/kernel/futex/waitwake.c:729) |
+`semcode` was unavailable. I checked the following paths with `git
+grep`, `rg`, and direct source reads.
 
-### Phase 6 — Local applicability
-
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 6.1 Presence | `git describe` identifies `HEAD` as **v7.3.6**, commit
-`1a0388846138e`. Its guide still contains `-EAGAIN` at line 54 and
-`-ETIMEOUT` at line 57. [Local guide](/home/sasha/linux-
-cve/Documentation/userspace-api/futex2.rst:54) |
+| 5.1 Modified functions | None. The hunk is entirely prose. |
+| 5.2 Callers | For the behavior being documented, the `__setup`
+registrations connect `security=` to `lsm_choose_security()` and `lsm=`
+to `lsm_choose_lsm()`. Both run during boot argument processing.
+[Handler registrations](/home/sasha/linux-cve/security/lsm_init.c:67) ·
+[Boot argument parsing](/home/sasha/linux-cve/init/main.c:1025) |
+| 5.3 Callees | The handlers save separate values. `security_init()`
+clears the legacy choice when `lsm=` is present and passes the command-
+line list to `lsm_order_parse()`. Otherwise it parses the built-in list
+initialized from `CONFIG_LSM`. [Built-in value](/home/sasha/linux-
+cve/security/lsm_init.c:25) · [Precedence branch](/home/sasha/linux-
+cve/security/lsm_init.c:433) |
+| 5.4 Reachability | `start_kernel()` processes the boot arguments and
+later calls `security_init()`. The parser matches list entries to built-
+in mutable LSMs and handles fixed-order modules separately. The
+documented choice concerns kernel configuration and boot, with no
+syscall trigger for the documentation defect. [Boot call
+site](/home/sasha/linux-cve/init/main.c:1169) · [List
+parser](/home/sasha/linux-cve/security/lsm_init.c:198) |
+| 5.5 Similar guidance | An exact-symbol search found the obsolete name
+in the guide and in Kconfig’s migration explanation. The local AppArmor
+guide already describes `CONFIG_LSM` as controlling order and selection.
+[AppArmor guide](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/apparmor.rst:23) |
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: finding and verification |
+|---|---|
+| 6.1 Defect present | Line 9 of the v7.3.6 guide still names the
+removed symbol. The local file, its `HEAD` blob, and the candidate’s
+parent blob have the same object ID, `b44ef68f6e4da…`. [Affected
+paragraph](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/index.rst:8) |
 | 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` succeeded on the exact candidate diff. No adjustment is
-needed. |
-| 6.3 Equivalent local fix | The current text, file history, and
-matching preimage blob establish that this tree still has the original
-wording. |
+--verbose` passed. Applying the exact diff to a temporary copy produced
+a byte-for-byte match with upstream blob `c24310c709dcd…`. The checkout
+remained unmodified. |
+| 6.3 Equivalent local fix | A path-limited history search found no
+equivalent correction. The identical preimage and the text at `HEAD`
+independently establish that the defect remains. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 7.1 Criticality | **CORE** synchronization interface. The changed
-artifact is its userspace reference guide. |
-| 7.2 Activity | The last 20 commits under `Documentation/userspace-api`
-show ongoing work, including `mseal`, Landlock, and `ntsync`
-documentation. This particular futex guide retains its original wording
-in local `HEAD`. |
+| 7.1 Criticality | **IMPORTANT** for administrators configuring the
+Linux Security Module framework. The changed file is its administrator-
+facing usage guide. |
+| 7.2 Activity | The last 20 changes under `security/` and the LSM
+documentation include recent LSM, AppArmor, IPE, and LoadPin work. The
+index file’s own history and blame show that its opening instructions
+persisted across that activity. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 8.1 Population | The direct beneficiaries are developers consulting
-this tree’s `futex_waitv()` documentation. Runtime use of the syscall
-requires `CONFIG_FUTEX`. [Build rule](/home/sasha/linux-
-cve/kernel/Makefile:68) |
-| 8.2 Trigger | Using `ETIMEOUT` as a C identifier is sufficient to
-encounter the documentation defect. The documented syscall outcomes
-require a mismatching value or an expired wait, respectively. The
-syscall path has no capability check for these ordinary waits. Frequency
-in deployed applications is unverified. |
-| 8.3 Severity | **LOW.** The compiler rejected the erroneous timeout
-name. No kernel failure or deployed application incident was
-established. |
-| 8.4 Trade-off | Modest, concrete benefit for developers implementing
-timeout handling. Regression risk is negligible because the patch
-changes two inline literals and both were checked against the local
-source and headers. |
+| 8.1 Population | Kernel builders and administrators selecting LSMs are
+the affected readers. The local `LSM` Kconfig entry depends on
+`SECURITY`. [Kconfig dependency](/home/sasha/linux-
+cve/security/Kconfig:268) |
+| 8.2 Trigger | Consulting the guide to choose the build default or boot
+override exposes the error. Any reader can encounter it. Changing the
+selected list requires control over the configuration or boot arguments.
+Frequency is unverified. |
+| 8.3 Severity | **LOW** for the demonstrated failure: incorrect
+administrative instructions. Reviewers established that choosing the
+wrong form can change which optional LSMs initialize. I found no report
+of a crash, data loss, or security incident attributable to this
+paragraph. [Review discussion](https://lore.kernel.org/all/2025011422515
+6.10458-1-rdunlap@infradead.org/) |
+| 8.4 Risk and benefit | **Concrete benefit, very low regression risk.**
+The correction tells readers how to select the intended LSM list and
+preserves the legacy option for those who need it. The single prose hunk
+applies exactly and changes no configuration default, parser, or ABI. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable rules and decision
 
-**9.1 Record:** The strongest evidence for backporting is the compiler
-diagnostic for `ETIMEOUT`, the matching implementation and selftests,
-and the clean apply. The case against is limited severity: the mismatch
-spelling already has the correct numeric value, and no deployed failure
-was reported. User incidence and any separate stable-list discussion
-remain unverified.
+**9.1 Record:** The evidence for backporting is the demonstrably wrong
+symbol in this checkout, confirmed boot-parameter semantics, documented
+reader confusion, maintainer acceptance, and exact patch applicability.
+The limiting evidence is severity: the verified defect concerns
+instructions. The incidence of deployment mistakes is unknown. Testing
+covered the exact patch and the edited RST paragraph. I did not run a
+kernel boot test or a full documentation build.
 
-**9.2 Record:** The local stable rules exclude trivial spelling changes
-*without user benefit*. Correcting an undefined identifier in syscall
-reference documentation has a demonstrable benefit. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+**9.2 Record:** I checked the six requested criteria against the local
+rules, which require a real user benefit and exclude trivial edits
+without one. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
 
-| Criterion | Result | Evidence |
+| Criterion | Result | Basis |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | Checked both return
-statements, compiled both corrected names against local headers, and
-parsed the corrected page. |
-| 2. Fixes a real user-facing bug | PASS | The guide supplies an invalid
-identifier for timeout handling. |
-| 3. Serious runtime issue | FAIL | Low-severity documentation defect. |
-| 4. Small and contained | PASS | Two replacements in one documentation
-hunk. |
-| 5. No new feature or API | PASS | The diff changes prose only. |
-| 6. Applies to the local tree | PASS | Identical preimage and
-successful `git apply --check`. |
+| Obviously correct and tested | PASS | Verified against Kconfig, both
+boot handlers, the selection branch, and the parameter reference. The
+edited paragraph rendered cleanly. |
+| Fixes a real user-facing bug | PASS | The guide points readers to a
+removed symbol and omits the ordered-list override. |
+| Serious runtime issue | FAIL | No verified crash, corruption,
+deadlock, or security incident. |
+| Small and contained | PASS | One paragraph in one file, +5/−3. |
+| No new feature or API | PASS | Documents existing behavior. |
+| Applies to this tree | PASS | Dry run succeeded and an isolated
+application reproduced the upstream file exactly. |
 
-**9.3 Record:** The requested documentation-fix exception applies. The
-compiler check demonstrates why this correction matters to readers.
+**9.3 Record:** The requested **documentation-fix exception** applies.
+This corrects operational instructions for selecting security modules.
 
-**9.4 Record:** Take the standalone documentation correction for v7.3.6
-as written.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject on `origin/master`, read the full commit
-and trailers with `git show`, and verified upstream ancestry. Initial
-sandbox commands failed before execution because `/tmp` had exhausted
-its inodes. The read-only checks were rerun successfully. The checkout-
-specific project directory had no `memory/` directory. |
-| 2 | Inspected `git show --numstat` and the full hunk. Compared both
-replacements against `waitwake.c` and generic and architecture-specific
-errno headers. |
-| 3 | Ran line-range blame, inspected the introducing commit, tested
-release and `HEAD` ancestry, and searched file- and author-scoped
-histories. Checked the documentation and futex entries in `MAINTAINERS`.
-|
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the cover letter,
-original submission, sibling subjects, and replies. The web reader could
-not open the archive and direct requests returned 403. `b4` recovered
-the thread. After initializing the archive client, stable-scoped
-searches returned 404; the original-submission and stable-release
-control searches succeeded. |
-| 5 | Semcode was unavailable. Searched local call sites and read the
-syscall, wait helpers, sibling paths, syscall table, and selftest
-assertions. Runtime selftests were inspected but not executed on a
-booted v7.3.6 kernel. |
-| 6 | Checked `git describe`, the Makefile, local line contents, blob
-IDs, and file history. Dry-ran the exact patch successfully and verified
-the tracked worktree was clean. |
-| 7 | Inspected the last 20 commits scoped to `Documentation/userspace-
-api` and compared them with the history of `futex2.rst`. |
-| 8 | Compiled syntax-only C assertions using the names extracted from
-the original and corrected pages. The original failed on undeclared
-`ETIMEOUT`; the corrected pair passed and matched the implementation.
-Parsed the corrected reStructuredText and verified both literals. |
-| 9 | Read this checkout’s stable rules and assessed the documentation
-exception against the demonstrated compiler error, diff scope, and local
-applicability. |
+**9.4 Record:** Backport the patch unchanged to the checked-out v7.3.6
+tree. It corrects a verified error for administrators and requires no
+prerequisite backport.
 
 **YES**
 
- Documentation/userspace-api/futex2.rst | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ Documentation/admin-guide/LSM/index.rst | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/userspace-api/futex2.rst b/Documentation/userspace-api/futex2.rst
-index 9693f47a7e628..615616305c57c 100644
---- a/Documentation/userspace-api/futex2.rst
-+++ b/Documentation/userspace-api/futex2.rst
-@@ -51,10 +51,10 @@ future extension.
+diff --git a/Documentation/admin-guide/LSM/index.rst b/Documentation/admin-guide/LSM/index.rst
+index b44ef68f6e4da..c24310c709dcd 100644
+--- a/Documentation/admin-guide/LSM/index.rst
++++ b/Documentation/admin-guide/LSM/index.rst
+@@ -6,9 +6,11 @@ The Linux Security Module (LSM) framework provides a mechanism for
+ various security checks to be hooked by new kernel extensions. The name
+ "module" is a bit of a misnomer since these extensions are not actually
+ loadable kernel modules. Instead, they are selectable at build-time via
+-CONFIG_DEFAULT_SECURITY and can be overridden at boot-time via the
+-``"security=..."`` kernel command line argument, in the case where multiple
+-LSMs were built into a given kernel.
++CONFIG_LSM, an ordered list of the LSMs to enable, and can be
++overridden at boot-time via the ``"lsm=..."`` kernel command line
++argument. The ``"security=..."`` kernel command line argument remains
++available to choose a legacy "major" security module, but has been
++deprecated by the ``"lsm=..."`` parameter.
  
- For each entry in ``waiters`` array, the current value at ``uaddr`` is compared
- to ``val``. If it's different, the syscall undo all the work done so far and
--return ``-EAGAIN``. If all tests and verifications succeeds, syscall waits until
-+return ``-EWOULDBLOCK``. If all tests and verifications succeeds, syscall waits until
- one of the following happens:
- 
--- The timeout expires, returning ``-ETIMEOUT``.
-+- The timeout expires, returning ``-ETIMEDOUT``.
- - A signal was sent to the sleeping task, returning ``-ERESTARTSYS``.
- - Some futex at the list was woken, returning the index of some waked futex.
- 
+ The primary users of the LSM interface are Mandatory Access Control
+ (MAC) extensions which provide a comprehensive security policy. Examples
 -- 
 2.53.0
 
