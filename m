@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874664;
-	b=QcXzZJBpP3qxMYaDD6IovUSPIxgQ9URvszJB7YIxcGnqsiRPYc1oLovftomEwL7GiXjv
-	 ubsJz0OcXiqRvBSR3hnZRs2a536ia+fky2/HB+EKGfK0VkfFLMJ+g9Y3mhgqC2xOhhe3t
-	 K7YOOeec3kCc/cc92gsvtey8YsDrXAFIbdjpbK+GiuTljzUGrLhf7vhUKcMmC8T5swNa8
-	 T7D1dKnlcwlJ/q1WzBwQ6eT06dnXV8i6T3sEJhiX82bAmLo+I6yb7Fm3vMoZ+pkb9OEH2
-	 wNY/AQd1wIjc7T8inTIXUb7zap7UMiv8u1m9PEoEyO3wK8p+pj3kS8CS2O0wDFGTCew==
+	t=1797874712;
+	b=Xxq+xdccsMHtvbnJbxkl9ZNC6Jg0+3pwtK4bvmtbgBa3qsARs7WyrGN+vCWpQ+sQqjy2
+	 feALtVGenuKWKebW2gyzTAeNdShs5F2//QoeJpgt5+tHCCIaLkDGbgQz4oT/5k4+GbW6P
+	 QCUdP1IQtdLSHkV+QE9b/oftpeFyildLTDnhnXHdLEoY2WMVtr08krzUbA6gCbAYYtRrT
+	 yrB1DPe5zzyU1wlzuGEN0aKWXGGvjObqvrpBwdCsYB5BEINSKXorwRcSgXzzowuvMlBTt
+	 QdcGRj7nHISny3rDIBceObSn/anj5+nDT9H0kK6uw1IBrVrCtKsgVY3mX40W+A9pbLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874712;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=f0eJxAZmdKvAF/oglinS5e7xpj08D2ff/VVrm66K0ds=;
-	b=n0e9+o08k+8+Wb4Cm6SXo9bc0ecIJqFXePnjw997hErquT8Ji3yeMDrV2fL7+O8taGCa
-	 dkiTt7RmsEeFeLp9LbEQUdml3FdP7OFCShnd/k4dp/8ozjov95bQSgc06mtO/nDHK5IyR
-	 WCW530FAT83Xzq+IfONISls6ycvCLNLzP5WTxP+TVFhuNaJ7pXEVDZCJdBFZ3Ho6cbbkY
-	 PtV6Ut76/DZjImxiv+OYVrx5DSK6dlQ0d/ZCtpLupDBrAebSa2drYqXNMRYXmrTgB85EZ
-	 4mMd8WXH0BKyFCbRLW7uM4XZpTRJQwgw7UlJW+nR/g6+y+zCAHrMNeffZPRrIeTuAVw==
+	bh=yY38O2Ay9oKA9swbjhFsQFopW0rI8nTy9a3KcfTV+lo=;
+	b=cKS7O0wh/+kS1yjKUzn/UE2qXOjHniluM64NP8K2zHDuvUSXdplNiOmeROVic96MceqF
+	 t8WmIycwXRfHRQ5fL/AK8pl5kYzVPUwZSGs9dRKpRJgANKjjxsX4tuXo/XB4w4Rseju82
+	 A5krCoWEmw6YSrivdrAbvkPj2D9C555LvPbaChC8jvKNeDCy393uSr3rsZm+RU8/iVhUa
+	 if/Fs5Ewb3kLkCpCaQ9Z8xsfPrAgE0KaT1cb5y4S7ekb2eR8/jVI0pC86MUFir5JIT5SH
+	 iCLJvTHXOhkqBgqW5XrMgT0mKvJVsJhOUl77hVUrGPGF+LEJTFvy4RfI1ZtgTNfZC7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I8cLg/Mz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzQ3zV0c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1CE661395E1;
-	Mon, 21 Dec 2026 17:37:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF08613F71D;
+	Mon, 21 Dec 2026 17:38:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8cLg/Mz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8041F000D9;
-	Mon, 21 Dec 2026 17:37:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzQ3zV0c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD8D1F008B3;
+	Mon, 21 Dec 2026 17:38:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874663;
-	bh=f0eJxAZmdKvAF/oglinS5e7xpj08D2ff/VVrm66K0ds=;
+	s=k20260515; t=1797874712;
+	bh=yY38O2Ay9oKA9swbjhFsQFopW0rI8nTy9a3KcfTV+lo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I8cLg/MzwDxwvxOd5YaRoBqXoY8s87ufSLyDdMAQa8R1qtWdxHiZ84vlx8M83rEFw
-	 2R9BmzgOiTo9wdYkKKpAqiitfmyn6XLJkyZRhwvK/+ERPCXZWLKrLrmLSpNxlU2jLX
-	 kQAKGcE+RozffMVuEAQcyvNc8E2Xv6qoHVU/BNDeYKWUEB1YdyrTG+UE7ygOfVVT8x
-	 1c3RoAURxt8fT8tjBR/r0h4pekfel74j52UXmbto7fsbVtVktOZThYdQNK159eXn/4
-	 8qwKPNp6xpeFgFVKbmhDiavhSqrcV/EmK1yqjYGKaLDWMCv5alMZc2M/0mrgrf2F2E
-	 tGeZ72TzBLrTw==
+	b=CzQ3zV0com7nCW1ESGhuvUf68r8/QgQ0dlsDk6WW72NH1O9PuAUAdU7OlcV6VG2ex
+	 hF5aMqP0cm63P2gCeAXxFHETsmRkI5HanLkAGBwuClCH5+/5ha+MA+BnwZErHZGK88
+	 TKNkpUiRC/1XMFehNwP/GuZPTnKu5gmaEHQPHsr1u6Ifoz7mAgdiuUGkPOtHe1Pts1
+	 ruEFyZz4UfJEzGBd0vEUczBncsPhzJ3PA1sPUnQSQo9B7mVFpijqgK6PGrRGJGzLwj
+	 ip4Tn0lFcY9J3LYEynbz5VhVRHa+QENr5+eBCXklz4jlC50RQcUx7+jUQNrT/NFQm+
+	 oL+FkypTO/v/w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	jk@codeconstruct.com.au,
+	matt@codeconstruct.com.au,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
 	corbet@lwn.net,
+	netdev@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: fix SCTP conntrack state names
-Date: Mon, 21 Dec 2026 12:01:48 -0500
-Message-ID: <20261221171316.1184659-793-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] docs: mctp: Fix the struct mctp_sk_key name
+Date: Mon, 21 Dec 2026 12:02:14 -0500
+Message-ID: <20261221171316.1184659-819-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,295 +77,276 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit 924c8a610d3acb186248dd7256e8787cf6a0e422 ]
+[ Upstream commit 0b799884350f722208206bdecb3f405138e54d92 ]
 
-Correct the names of constants:
+struct sk_key does not exist; the type is struct mctp_sk_key.
 
-Value 1 is SCTP_CONNTRACK_CLOSED, not "cloned".
-Value 6 is SCTP_CONNTRACK_SHUTDOWN_RECD, not "shutdown-received".
-Value 8 is SCTP_CONNTRACK_HEARTBEAT_SENT, there is no "shutdown-heartbeat"
-state.
+Use it.
 
-Note that there's also a value of 9 (HEARTBEAT_ACKED) but sctp_nla_policy
-caps the attribute at HEARTBEAT_SENT and HEARTBEAT_ACKED is marked no
-longer used in the header.
-
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260910003852.2184031-4-kuba@kernel.org
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20260905095150.42180-1-kmehltretter@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `924c8a610d3a` to the checked-out **v7.3.6** tree. Its YNL
-decoder displays a closed SCTP connection as `cloned` and a heartbeat as
-`shutdown-heartbeat-sent`. I tested identical Netlink attributes against
-the original and patched specifications. The patch corrected exactly
-three labels, preserved all nine supported numeric values, and applied
-cleanly on its own.
-
-## Verification
+**Backport `0b799884350f` to the checked-out v7.3.6 tree under the
+documentation-fix exception.** Its MCTP guide tells readers that
+`reasm_head` belongs to `struct sk_key`. The local header declares it in
+`struct mctp_sk_key`, and the receive code uses that type. The one-line
+patch applies without adjustment. I rendered the guide before and after
+applying it and verified that the type name was the only change in the
+HTML body. [Guide](/home/sasha/linux-
+cve/Documentation/networking/mctp.rst:299) · [Type
+declaration](/home/sasha/linux-cve/include/net/mctp.h:141) · [Reassembly
+code](/home/sasha/linux-cve/net/mctp/route.c:385)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `git show -s` identified the subsystem as `netlink:
-  specs: conntrack` and the action as `fix`. The stated intent is to
-  correct SCTP conntrack state names.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Hangbin Liu
-  <liuhangbin@kylinos.cn>`, `Signed-off-by: Jakub Kicinski
-  <kuba@kernel.org>`, and the `Link:` to the [original submission](https
-  ://patch.msgid.link/20260910003852.2184031-4-kuba@kernel.org). There
-  is no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or `Cc:`
-  trailer.
-- **1.3 Record:** The author identifies incorrect names at values 1, 6,
-  and 8. The explanation for excluding value 9 matches the checkout. The
-  UAPI marks `HEARTBEAT_ACKED` as no longer used, and `sctp_nla_policy`
-  caps the attribute at `HEARTBEAT_SENT`, value 8. The message gives no
-  affected version, crash trace, or field report. [SCTP UAPI
-  enum](/home/sasha/linux-
-  cve/include/uapi/linux/netfilter/nf_conntrack_sctp.h:8) · [Netlink
-  policy](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_proto_sctp.c:592)
-- **1.4 Record:** This is an explicit correctness fix. Its less obvious
-  effect is on software that reads the specification. The wrong names
-  appear in decoded replies as well as generated documentation, both
-  verified below.
+- **1.1 Record:** The prefix is `docs: mctp:` and the verb is `Fix`. The
+  subject identifies the incorrect structure name in the MCTP
+  documentation.
+- **1.2 Record:** The committed trailers, in order, are `Signed-off-by:
+  Karl Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Randy Dunlap
+  <rdunlap@infradead.org>`, `Link:` to the original submission below,
+  and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit has
+  no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable
+  `Cc:` trailer. [Original submission](https://patch.msgid.link/20260905
+  095150.42180-1-kmehltretter@gmail.com)
+- **1.3 Record:** The author identifies the incorrect name and supplies
+  the actual type. The message describes no packet-processing failure,
+  reproducer, or affected version.
+- **1.4 Record:** This is an explicit documentation correction. The diff
+  contains no hidden executable change.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat` and the full diff show one file,
-  one hunk, three additions, and three deletions. The hunk changes `nf-
-  ct-sctp-state` in `Documentation/netlink/specs/conntrack.yaml`. It
-  modifies no function. [Local enum](/home/sasha/linux-
-  cve/Documentation/netlink/specs/conntrack.yaml:71)
-- **2.2 Record:** The single hunk makes these substitutions on the
-  normal state-decoding path.
-
-  | Value | v7.3.6 label | Patched label | Local UAPI constant |
-  |---:|---|---|---|
-  | 1 | `cloned` | `closed` | `SCTP_CONNTRACK_CLOSED` |
-  | 6 | `shutdown-received` | `shutdown-recd` |
-  `SCTP_CONNTRACK_SHUTDOWN_RECD` |
-  | 8 | `shutdown-heartbeat-sent` | `heartbeat-sent` |
-  `SCTP_CONNTRACK_HEARTBEAT_SENT` |
-
-- **2.3 Record:** The bug is a value-to-name mapping error. YNL assigns
-  these enum values by position and looks up each received value by
-  number. The patch changes the names at the existing positions. [Enum
-  construction](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/nlspec.py:109) ·
-  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:918)
-- **2.4 Record:** All three replacements match the local UAPI and the
-  kernel’s own state-name table. The compatibility risk is confined to
-  symbolic consumers. I verified that YNL’s symbolic lookup rejects all
-  three old spellings with the patched spec. A script matching one of
-  those output strings would need adjustment. [Kernel state
-  names](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_proto_sctp.c:30)
+- **2.1 Record:** `Documentation/networking/mctp.rst` is the only
+  changed file, with one insertion and one deletion in one hunk. No
+  functions change.
+- **2.2 Record:** In the diagram for a multi-packet message arriving at
+  a local endpoint, `struct sk_key->reasm_head` becomes `struct
+  mctp_sk_key->reasm_head`. The edit concerns the description of first-
+  fragment storage.
+- **2.3 Record:** The defect is an incorrect C type name in prose. The
+  local declaration contains `struct sk_buff *reasm_head`, and
+  `mctp_frag_queue()` takes a `struct mctp_sk_key *key` and assigns the
+  first fragment through `key->reasm_head`. [Member
+  declaration](/home/sasha/linux-cve/include/net/mctp.h:165) ·
+  [Assignment](/home/sasha/linux-cve/net/mctp/route.c:399)
+- **2.4 Record:** The replacement matches both declaration and use. It
+  changes no markup delimiters, kernel code, or public interface. The
+  rendered comparison confirmed the scope.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame -L 70,83` attributes all three names to
-  Florian Westphal’s `23fc9311a526`, which added the conntrack dump and
-  stats specification. `git merge-base --is-ancestor` found it absent
-  from `v6.14` and present in `v6.15-rc1`, `v6.15`, and local `HEAD`.
-  Its first mainline release was v6.15.
-- **3.2 Record:** There is no `Fixes:` target. I inspected the
-  introducing commit identified by blame and verified its ancestry
-  directly.
-- **3.3 Record:** Path-limited history showed later local corrections to
-  conntrack filter types and dump masks. The upstream candidate follows
-  `68fd293d99e4` and `19be13c9c1e9`, which change timestamp attributes
-  and GET reply lists, respectively. Their diffs touch separate
-  sections.
-- **3.4 Record:** The author-filtered Netlink history shows Jakub
-  Kicinski authored both neighboring corrections. The local
-  `MAINTAINERS` file lists him as a maintainer of YAML Netlink and
-  general networking. [YNL maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:30079)
-- **3.5 Record:** Neither preceding series commit is an ancestor of
-  `HEAD`. The candidate applied and passed the decoder test without
-  either one. No prerequisite backport is needed.
+- **3.1 Record:** `git blame` attributes line 299 to Jeremy Kerr’s
+  `f4d41c59135d`, *doc/mctp: Add a little detail about kernel
+  internals*, dated September 29, 2021. Its diff introduced the
+  erroneous line. Ancestry checks and direct inspection place its first
+  mainline release cycle at v5.16, with the line present in v5.16-rc1.
+- **3.2 Record:** The committed message has no `Fixes:` trailer. The
+  original submission does name `f4d41c59135d`, and that commit is an
+  ancestor of local `HEAD`. Subsequent local document history covers
+  socket address types and tag-control ioctls. The typo survives at
+  `HEAD`.
+- **3.3 Record:** The adjacent upstream commit `a07a9480298f` corrects
+  `struct net_device` near line 22 of the same guide. It touches a
+  different paragraph and has a separate submission.
+- **3.4 Record:** Karl Mehltretter also authored that `net_device`
+  correction and a Phonet documentation correction, `413999d2e588`, on
+  September 5, 2026. The local MCTP maintainer entry names Jeremy Kerr
+  and Matt Johnston. [MCTP maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:15712)
+- **3.5 Record:** The candidate introduces no symbol or prerequisite.
+  The local document lacks the adjacent `net_device` correction, and the
+  candidate still passes the apply check on its own.
 
-### Phase 4 — Submission and review
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig -c 924c8a610d3a` matched patch 3/7 by exact
-  patch ID. `b4 dig -a` found one revision, v1. Direct web access
-  failed, and the first `b4` lookup encountered transient HTTP 503
-  responses. A subsequent `b4 dig -m` retrieved the 11-message thread.
-  Hangbin Liu reviewed the series against the conntrack code. The
-  retrieved discussion contained no objection or stable nomination. [Sub
-  mission](https://patch.msgid.link/20260910003852.2184031-4-
-  kuba@kernel.org) ·
-  [Review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/)
-- **4.2 Record:** `b4 dig -w` confirmed that the recipients included
-  `netdev`, `netfilter-devel`, YNL maintainer Donald Hunter, and
-  Netfilter maintainers Florian Westphal and Pablo Neira Ayuso. Hangbin
-  Liu supplied the recorded review.
-- **4.3 Record:** The commit’s link leads to the patch submission. The
-  cover letter describes issues found during review. I found no separate
-  user report establishing an incident or affected-user count. [Series
-  cover letter](https://lore.kernel.org/netdev/20260910003852.2184031-1-
-  kuba@kernel.org/)
-- **4.4 Record:** The other six patches cover timestamps, GET reply
-  lists, NAT attribute IDs, helper information, per-CPU stats, and
-  obsolete attributes. The series listing and standalone application
-  test establish that the SCTP correction can be taken independently.
-- **4.5 Record:** Direct stable-archive web access returned HTTP 403.
-  Archive queries through `liblore` found the netdev thread and returned
-  no matches for the stable-list subject and old-label searches. I found
-  no stable-specific rationale in either direction.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
+  revision, an unnumbered `[PATCH net-next]` posted September 5. The
+  three-message thread contains the submission, Randy Dunlap’s review,
+  and a netdev patchwork notification. The posted patch also carries
+  `Fixes: f4d41c59135d` and `Assisted-by: LLM`. The thread contains no
+  requested changes, objection, or stable nomination. [Original thread](
+  https://lore.kernel.org/netdev/20260905095150.42180-1-
+  kmehltretter@gmail.com/T/)
+- **4.2 Record:** Both MCTP maintainers were direct recipients. The
+  author copied `netdev`, `linux-doc`, Jonathan Corbet, Shuah Khan, and
+  Randy Dunlap. Dunlap, listed locally as a documentation reviewer,
+  supplied the review. Kicinski, listed as a networking maintainer,
+  signed the commit. [Review reply](https://lore.kernel.org/netdev/0955b
+  c99-242c-4e6f-9791-3a8dd8c1eaa3@infradead.org/) · [Documentation
+  reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) · [Networking
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
+- **4.3 Record:** The `Link:` resolves to the patch submission. The
+  thread and targeted archive search yielded no separate bug report,
+  crash report, or affected-user count.
+- **4.4 Record:** The author posted the `net_device` correction as a
+  separate, unnumbered patch with its own message ID. No companion patch
+  is needed here. [Related submission](https://lore.kernel.org/netdev/20
+  260905095116.42147-1-kmehltretter@gmail.com/)
+- **4.5 Record:** Targeted stable-list searches by subject terms and
+  commit ID found no nomination, objection, or technical reason to
+  exclude this correction through November 27, 2026.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** No function is added or modified. Semcode was
-  unavailable, so I traced the enum reference and its consumers using
-  local source searches.
-- **5.2 Record:** The `sctp-state` attribute references `nf-ct-sctp-
-  state` and has type `u8`. The Python YNL CLI passes dump replies
-  through `YnlFamily`, whose `_decode()` follows the nested attributes
-  and calls `_decode_enum()`. [Attribute definition](/home/sasha/linux-
-  cve/Documentation/netlink/specs/conntrack.yaml:255) · [CLI dump
-  path](/home/sasha/linux-cve/tools/net/ynl/pyynl/cli.py:313)
-- **5.3 Record:** `_decode_enum()` obtains the label through
-  `entries_by_val[raw].name`. On the kernel side, `sctp_to_nlattr()`
-  writes `ct->proto.sctp.state` with `nla_put_u8()`. This explains how
-  the kernel can emit the correct byte while the tool displays the wrong
-  state. [YNL lookup](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/ynl.py:918) · [Kernel
-  serialization](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_proto_sctp.c:559)
-- **5.4 Record:** I traced a userspace GET dump through
-  `ctnetlink_get_conntrack()`, `ctnetlink_dump_table()`,
-  `ctnetlink_fill_info()`, and `ctnetlink_dump_info()` to
-  `ctnetlink_dump_protoinfo()` and the SCTP serializer. The CLI prints
-  the decoded reply. [GET handler](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_netlink.c:3773) · [Protocol
-  dispatch](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_netlink.c:197)
-- **5.5 Record:** A scoped `git grep` over Netlink documentation, YNL,
-  Netfilter, and its UAPI headers found the three old enum entries only
-  in `conntrack.yaml`. The sibling TCP state attribute uses the same
-  enum-reference mechanism.
+- **5.1 Record:** The candidate modifies no function.
+  `mctp_frag_queue()` verifies the meaning of the edited line.
+- **5.2 Record:** Local `mctp_dst_input()` calls `mctp_frag_queue()`
+  during receive-side reassembly. This also identifies a separate dated
+  label in the diagram, which calls the handler `mctp_route_input()`.
+  [Local input handler](/home/sasha/linux-cve/net/mctp/route.c:434) ·
+  [Diagram](/home/sasha/linux-cve/Documentation/networking/mctp.rst:297)
+- **5.3 Record:** On the first fragment, `mctp_frag_queue()` stores the
+  result of `skb_unshare()` in `key->reasm_head`. On successful
+  completion, the input handler passes that head to
+  `sock_queue_rcv_skb()`. [First fragment](/home/sasha/linux-
+  cve/net/mctp/route.c:393) · [Completed message](/home/sasha/linux-
+  cve/net/mctp/route.c:605)
+- **5.4 Record:** The documented path runs from `mctp_pkttype_receive()`
+  through destination lookup and the local input callback to fragment
+  queuing. The typo itself is encountered by reading the guide. It has
+  no syscall or packet trigger. [Receive dispatch](/home/sasha/linux-
+  cve/net/mctp/route.c:1388) · [Local callback
+  selection](/home/sasha/linux-cve/net/mctp/route.c:1232)
+- **5.5 Record:** The guide also uses bare `sk_key` as shorthand in
+  lookup and continuation steps. Line 299 is the sole explicit `struct
+  sk_key` occurrence in the searched MCTP guide, core, and header.
+  [Continuation diagram](/home/sasha/linux-
+  cve/Documentation/networking/mctp.rst:305)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The Makefile
-  independently reported `7.3.6`. The checked-out specification matches
-  `HEAD` and contains all three incorrect entries at lines 75, 80, and
-  82. [Local specification](/home/sasha/linux-
-  cve/Documentation/netlink/specs/conntrack.yaml:75)
-- **6.2 Record:** `git apply --check --verbose` accepted the upstream
-  diff. I separately applied it with zero fuzz to a temporary copy of
-  the `HEAD` file. Both original and patched specifications passed
-  validation against the checkout’s `netlink-raw.yaml` schema.
-- **6.3 Record:** Path-limited history searches for the SCTP names found
-  the original definition and no intervening correction. Decoding with
-  the unmodified local file independently confirmed that the defect is
-  still present.
+- **6.1 Record:** `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`. The
+  incorrect line, correct type, and `reasm_head` member are all present
+  in this checkout.
+- **6.2 Record:** The only difference between the candidate’s parent
+  document and the local document is the separate `net_device` spelling
+  near line 22. `git apply --check` passed, and the unmodified candidate
+  applied successfully to an isolated copy of the `HEAD` document.
+- **6.3 Record:** Direct inspection and path-limited history confirm
+  that the local guide still needs the correction. No equivalent local
+  documentation fix was found.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, scoped to the Netfilter conntrack
-  Netlink specification and its consumers. The affected file falls under
-  the local YNL maintainers. Live SCTP conntrack reporting uses the
-  objects selected by `CONFIG_NF_CT_PROTO_SCTP` and
-  `CONFIG_NF_CT_NETLINK`. [Netfilter build rules](/home/sasha/linux-
-  cve/net/netfilter/Makefile:16)
-- **7.2 Record:** The latest 20 non-merge commits under
-  `Documentation/netlink/specs` show active maintenance, including
-  conntrack filter and mask fixes. Blame shows that the three SCTP
-  labels survived those edits.
+- **7.1 Record:** **IMPORTANT** at the subsystem level. MCTP is a
+  maintained networking protocol with a socket interface. This patch’s
+  audience is narrower: readers of its kernel-internals guide. [MCTP
+  overview](/home/sasha/linux-cve/Documentation/networking/mctp.rst:7)
+- **7.2 Record:** The local `net/mctp/` history shows active
+  maintenance, including October 2026 reassembly work in
+  `dcc521f4255a3`. Blame shows the documentation error predates that
+  work by five years.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is readers of the conntrack
-  specification and users of tools that consume it. Running the
-  checkout’s RST generator before and after produced exactly the three
-  documented label changes.
-- **8.2 Record:** The display error occurs every time a spec-based
-  decoder encounters 1, 6, or 8 in an SCTP state attribute. A live
-  conntrack dump requires `CAP_NET_ADMIN` in the relevant network
-  namespace. Reading the documentation or decoding saved attributes
-  needs no live dump. Field frequency is unverified. [Netfilter
-  permission check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:650)
-- **8.3 Record:** **LOW severity.** I compiled the enum and attribute
-  constants from local UAPI headers, constructed nested Netlink
-  attributes, and ran the checkout’s YNL decoder against identical bytes
-  before and after the patch. All nine supported values round-tripped
-  under both specifications. Only 1, 6, and 8 changed their displayed
-  names, and all nine patched names matched the UAPI. This was an
-  offline decoder test.
-- **8.4 Record:** **Modest benefit, low risk, favorable trade-off.** The
-  fix removes a demonstrably misleading diagnostic, particularly the
-  implication that a heartbeat signifies shutdown. The wire values and
-  kernel state machine are unaffected. Dependence on old output strings
-  is the specific compatibility concern. No deployed dependency on them
-  was verified.
+- **8.1 Record:** The affected population is developers and maintainers
+  using the guide to locate the structure that owns fragment reassembly
+  state.
+- **8.2 Record:** Any reader can encounter the error without privileges,
+  hardware, or a particular kernel configuration. Reader frequency and
+  the number affected are unverified.
+- **8.3 Record:** **LOW severity.** Following the explicit type name in
+  the guide leads to no matching declaration in the MCTP implementation.
+  The defect has no kernel runtime effect.
+- **8.4 Record:** The benefit is modest and concrete: the corrected
+  identifier leads directly to the owning structure. Regression risk is
+  negligible given the single literal-text change, clean application,
+  and verified rendering.
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** In favor are the reproduced decoder error, incorrect
-  generated documentation, independent review, three-line scope, and
-  clean standalone application. Against are the low severity and the
-  change to three observable strings. The number of affected deployments
-  and any scripts relying on the old labels remain unverified.
-- **9.2 Record:** I checked the requested criteria against the patch,
-  the local tests, and the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8).
+- **9.1 Record:** Evidence for backporting is the demonstrated local
+  error, exact match to the implementation, independent review, clean
+  application, and successful render comparison. The limiting factor is
+  low severity. No user incident or impact count was verified, and
+  neither is assumed.
+- **9.2 Record:** The six requested criteria evaluate as follows.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | All nine patched labels
-  matched the compiled UAPI constants in the decoder test. |
-  | Fixes a real user-visible bug | PASS | The local decoder and
-  generated documentation both produced the incorrect names. |
-  | Serious failure such as crash, corruption, or deadlock | FAIL | The
-  verified consequence is incorrect state reporting, rated LOW. |
-  | Small and contained | PASS | One YAML hunk, three lines replaced. |
-  | No new feature or API | PASS | The existing attribute, numeric
-  values, and supported state set are preserved. |
-  | Applies to this tree | PASS | Clean apply to v7.3.6 without
-  prerequisites or adjustments. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Header and assignment confirm
+the name. Both document versions rendered successfully. |
+| Fixes a real error affecting users | PASS | The published guide
+directs its readers to an incorrect type. |
+| Fixes an important runtime issue | FAIL | The effect is limited to
+documentation accuracy. |
+| Small and contained | PASS | One line replaced in one RST file. |
+| No new features or APIs | PASS | Only the displayed type name changes.
+|
+| Applies to this checkout | PASS | Dry-run and isolated application
+both succeeded. |
 
-- **9.3 Record:** The requested exception is a **documentation
-  correction**. The local stable rules exclude trivial spelling changes
-  *without user benefit*. The before-and-after decoder test establishes
-  that benefit here.
-- **9.4 Record:** Backport the candidate independently to v7.3.6. It
-  corrects what users see for existing kernel states with a tested,
-  narrowly scoped change.
+- **9.3 Record:** The requested **documentation-fix exception** applies.
+  The local stable rules exclude trivial edits without user benefit.
+  Here, correcting the identifier lets readers find the actual
+  declaration and its member. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.4 Record:** The correction merits inclusion in v7.3.6 on
+  documentation accuracy grounds. It needs no prerequisite or backport
+  adjustment.
+
+### Verification
+
+| Phase | Verification actions and results |
+|---|---|
+| 1 | Read the Git commit object and matched its author, subject, body,
+and four trailers to the supplied candidate. |
+| 2 | Inspected the complete patch and `--numstat`, confirming one RST
+hunk and `+1/−1`. Checked the declaration and member in
+`include/net/mctp.h`. |
+| 3 | Ran line-range blame, inspected the introducing diff, checked
+release and `HEAD` ancestry, and read path-limited file and author
+histories. Inspected the sibling commit to establish its separate scope.
+|
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the headers and bodies
+of all three messages. Direct web opens were unavailable, but `b4`
+retrieved the thread and `lei` searched the original and stable
+archives. Targeted searches found no separate incident or stable-
+specific discussion. |
+| 5 | Semantic-index tools were unavailable. Used `git grep` and read
+the local receive dispatch, callback selection, fragment helper, and
+socket delivery. Checked explicit and shorthand uses of `sk_key` in the
+guide. |
+| 6 | Checked the exact Git tag, commit ID, Makefile version, working-
+file agreement with `HEAD`, candidate-parent difference, and local fix
+history. The dry-run and isolated application both passed. |
+| 7 | Read the MCTP, documentation, and networking entries in
+`MAINTAINERS`, the guide’s overview, and the latest 20 local commits
+under `net/mctp/`. |
+| 8 | Rendered the original and patched RST with Docutils and compared
+the HTML bodies. Only the intended identifier differed. The thread
+supplied no affected-reader count. |
+| 9 | Checked the local stable rules against the diff, source, review,
+and render results. Applied the requested documentation exception while
+recording the failed runtime-severity criterion. |
 
 **YES**
 
- Documentation/netlink/specs/conntrack.yaml | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ Documentation/networking/mctp.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
-index 1357a34b88831..81da2c02a43fb 100644
---- a/Documentation/netlink/specs/conntrack.yaml
-+++ b/Documentation/netlink/specs/conntrack.yaml
-@@ -72,14 +72,14 @@ definitions:
-     type: enum
-     entries:
-       - none
--      - cloned
-+      - closed
-       - cookie-wait
-       - cookie-echoed
-       - established
-       - shutdown-sent
--      - shutdown-received
-+      - shutdown-recd
-       - shutdown-ack-sent
--      - shutdown-heartbeat-sent
-+      - heartbeat-sent
-   -
-     name: nf-ct-status
-     type: flags
+diff --git a/Documentation/networking/mctp.rst b/Documentation/networking/mctp.rst
+index 3bff00c11702e..1b4bffa1ed74d 100644
+--- a/Documentation/networking/mctp.rst
++++ b/Documentation/networking/mctp.rst
+@@ -296,7 +296,7 @@ There are a few possible packet flows in the MCTP stack:
+ 	: route lookup
+ 	-> rt->output() (== mctp_route_input)
+ 	   : sk_key lookup
+-	   : stores skb in struct sk_key->reasm_head
++	   : stores skb in struct mctp_sk_key->reasm_head
+ 
+ 	mctp_pkttype_receive()
+ 	: route lookup
 -- 
 2.53.0
 
