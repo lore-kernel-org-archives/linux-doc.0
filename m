@@ -1,41 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831551;
-	b=DNPeBxlnIJkRhQ1L/Y2R2qLHuHXy/eBqEKSO9NmCuPI+A0Gy6VG3VkjhmmHxQbcsanAF
-	 X3HSnW3cH+LwSAEHUeH+2aiU8xLHeEQmF3w/8hAGb63TUngPiVJ3sJVHn+Yyni33oH+N6
-	 8btIhlH28kQIwQFnoKQKNMHCtCkK4y9G9S5I1n1yEbZbIv9uNW+5vi91CsAECqHWL9EZm
-	 vnDI7ubxyNtHYKC1CMuh4UVRssrMHG8jnDVI/zazHyQPx8iwuxawR5Las0NWH+YBIBLX/
-	 my5HTYs8Ux5ygZjpMS6zGcV8Qf1mZL7A8/bi+q903Tz6LtZJ6r7Ud7eF7onll/L1fUg==
+	t=1797831622;
+	b=tXbP2aNHCI4By6IBy4YMwbOe0xJNHCYRkKqIHTS6MyeIbsAhLAwCT1Ehrg9m/KHrDhyP
+	 up1GcL+rnv24OpGf01YFlGQtxw6n7byWp3gCtJU4XaQAEUpTZpwhpYn9gY7Fh5rIBUiMc
+	 DZ1G60LanVmkrmJb82QxcGmrTjdN6J0KF2diNQgs3HcpBsH81KB+FSvnxGWR9nRcUzcni
+	 gjOenkYxftxaPOJSQJZUfexamsZUDRFdS8kJnNJP9lw+5FIBN/1rN3FW5cz3JEphp0C/R
+	 se9wLdqJFa7PmZUACM0EmCIAOdtiwYNVmtC3UTCGamNU/b6eAahYHxgIRGezDjXMYhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831551;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=fN+HVavPy+FWDTkEZRnXbF7vk7JDanyXGriwra/qyyE=;
-	b=pupy1YqPrXlnWHa5WjxZiFVonfUea7aktQz8YpmtX+TaJGMZ/sX3etg52pLA2y3oUAag
-	 s7diNq1C/TLtSFYsYQjwPo7hUqONjo7O3Y6e6QanycouJMt5Ak6X4pPpbYJD0lv2nSauG
-	 flrsDSZmcF11lboSXzp5USMyi3Po9iXl40Nt0WRXJ+/J9omY/JwplmOuV46XCV7nfrzTU
-	 dse3JR9Ig/meOFZorjav1X9yLEq1G8GaBYYp9++V8lxTtuCHAoeyHlA3nU+5l2kZnnvVG
-	 IlH+JaHBumAAIkJaHDhaiIvrYH8C6xfpiTZrA4oRAzoALve7Ie8TSLS+2aT+f+IlVow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831622;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=U0ThBffMpwuo1sUqwQPfbA74PY3bZEIxd0iJ2kgbKi4=;
+	b=MDfqsoKBmQTToYbnEHTAyNkZWZO8/N76glRE1ENNfKE4+PS5cfkjZWnHXioSBUi2OGLf
+	 ARKrDErGCVzk3jAeTDHP9xMQdXTgK++DOFabd899lzkiqCpNmYpbaIkhTa1nteGhKRSUB
+	 AvVMS0HYBB6RGrGLt4SDhm6saei03qsPNgx4PiP9UkorvsUGZ6X5H5SCxcgM2QyY0mEFT
+	 9AI5zrLUFv6g5Qrs/FB5ZPxCfT9uzv2mpowPRy0GjvO1I388cAc/FpBEIlR0Vic9JWtV2
+	 VDyC/km3jXc0EJNwJiBzc0H34dTDEqtyl+KvVDIO8JhmdFFRWEz9yCT7GNwGPav43Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EE2A606A31A
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 05:39:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE2A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.50])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMB2X0l7uyhrcvAyAA--.17341S2;
-	Mon, 21 Dec 2026 13:39:07 +0800 (CST)
-Received: from [100.95.22.57] (unknown [10.12.191.55])
-	by gateway (Coremail) with SMTP id _____wBH81R5uyhr_HUUAA--.4326S2;
-	Mon, 21 Dec 2026 13:39:06 +0800 (CST)
-Message-ID: <552518ff-e940-493a-9cbd-e01d37c036c8@hust.edu.cn>
-Date: Mon, 21 Dec 2026 13:39:05 +0800
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vt80uMtV;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0018606A31A;
+	Mon, 21 Dec 2026 05:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0018606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vt80uMtV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=U0ThBffMpwuo1sUqwQPfbA74PY3bZEIxd0iJ2kgbKi4=; b=vt80uMtVZrKSdFFdfWZvx3pOIi
+	TNonFjGIx7s3NeIy0HtVqdNlgj//HtnJ82af9zL7QdntyrxFG++qB98XtUTaGmg7T7VOPfBx353xs
+	HWnH1mUrFWV3U95AdyXfOQ/MM1n2vEpZhhbpwZm9Wr3DjP4yGi9Ac1fknvTmrWVKdJ8Seu5fFlawE
+	RyMeXSYhyNDBcP4aQeFgNjPVVRCjdzWwWoV5QMOcvKjAC84cern0cDQ6yJYgSEjaVUVkVXUqz8wTL
+	8aMEEjSUsB9QfwpWGTV6RNDTka298DyW61LqxD6sk0hHi1gSBaieZyHE3DO4hEP51vYJidNJlAcU+
+	imWvMMBQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfW88-00000007DjR-2l7X;
+	Mon, 21 Dec 2026 05:40:16 +0000
+Date: Sun, 20 Dec 2026 21:40:16 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Peng Huang <penghuang@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Waiman Long <longman@redhat.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	John Stultz <jstultz@google.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, linux-btrfs@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>, linux-doc@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [RFC PATCH v3 1/6] locking/rwsem: Track held rwsems per task
+Message-ID: <ayi7wEk7gUHQGZx7@infradead.org>
+References: <20261217170850.3003141-1-penghuang@google.com>
+ <20261217170850.3003141-2-penghuang@google.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -45,158 +82,14 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/4] docs/zh_CN: Add contribution maturity model
- translation
-To: YikunWei <YikunWei@126.com>, alexs@kernel.org
-Cc: si.yanteng@linux.dev, wy@wyuan.org, linux-doc@vger.kernel.org
-References: <20261212073757.4-1-YikunWei@126.com>
- <20261219053319.6-1-YikunWei@126.com> <20261219053319.6-2-YikunWei@126.com>
-From: Dongliang Mu <dzm91@hust.edu.cn>
-In-Reply-To: <20261219053319.6-2-YikunWei@126.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMB2X0l7uyhrcvAyAA--.17341S2
-Authentication-Results: app1; spf=neutral smtp.mail=dzm91@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3GF17tw1xAryrAr18uw45Jrb_yoWxGw1fpF
-	yDKFyxt3WxtryavF97WFy8WFn5WF4xGa17tF18Wa4Syw1xGay7tryUK3sxW3yrWFy8Zas5
-	ZrnYgry5C3yfurJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmlb7Iv0xC_Cr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxV
-	W8Jr0_Cr1UMcIj6x8ErcxFaVAv8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1U
-	McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64
-	vIr41l42xK82IY6x8ErcxFaVAv8VW8uFyUJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMxCI
-	bckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_Jr
-	I_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v2
-	6r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj4
-	0_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8
-	JbIYCTnIWIevJa73UjIFyTuYvjxUVoGHUUUUU
-X-CM-SenderInfo: asqsiiirqrkko6kx23oohg3hdfq/
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217170850.3003141-2-penghuang@google.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
+The disown/own API looks good, but it probably should be split into
+a separate prep patch, with conversions to it right after.
 
-On 12/19/26 1:33 PM, YikunWei wrote:
-> From: Yikun Wei <YikunWei@126.com>
->
-> Translate .../process/contribution-maturity-model.rst into Chinese.
->
-> Update the translation through commit 10a29eb658b3
-> ("Documentation/process: Add Linux Kernel Contribution Maturity Model")
->
-> Signed-off-by: Yikun Wei <YikunWei@126.com>
-Reviewed-by: Dongliang Mu <dzm91@hust.edu.cn>
-> ---
->   .../process/contribution-maturity-model.rst   | 79 +++++++++++++++++++
->   .../translations/zh_CN/process/index.rst      |  2 +-
->   2 files changed, 80 insertions(+), 1 deletion(-)
->   create mode 100644 Documentation/translations/zh_CN/process/contribution-maturity-model.rst
->
-> diff --git a/Documentation/translations/zh_CN/process/contribution-maturity-model.rst b/Documentation/translations/zh_CN/process/contribution-maturity-model.rst
-> new file mode 100644
-> index 000000000000..63be68d73c64
-> --- /dev/null
-> +++ b/Documentation/translations/zh_CN/process/contribution-maturity-model.rst
-> @@ -0,0 +1,79 @@
-> +.. SPDX-License-Identifier: GPL-2.0
-> +
-> +.. include:: ../disclaimer-zh_CN.rst
-> +
-> +:Original: Documentation/process/contribution-maturity-model.rst
-> +
-> +Linux 内核贡献成熟度模型
-> +========================
-> +
-> +背景
-> +====
-> +
-> +作为 2021 年 Linux 内核维护者峰会的一部分，与会者围绕内核维护者招募以及维护者
-> +接棒这一难题展开了 `讨论 <https://lwn.net/Articles/870581/>`_。讨论形成的一项
-> +共识是：作为 Linux 内核社区一员的各家公司，应当允许工程师把担任维护者纳入本职
-> +工作，使其得以成长为受人尊重的领导者，并最终成为内核维护者。为了维系一条稳固的
-> +人才梯队，应当允许并鼓励开发者承担上游贡献，例如审阅他人的补丁、重构内核基础设施
-> +以及编写文档。
-> +
-> +为此，Linux 基金会技术顾问委员会（TAB）提出了本《Linux 内核贡献成熟度模型》。
-> +这些针对上游社区参与的共同期望，旨在提升个体开发者的影响力、加强组织间的协作，
-> +并改善 Linux 内核生态的整体健康度。
-> +
-> +TAB 敦促各组织持续评估自身的开源成熟度模型，并承诺做出改进以与该模型对齐。为使
-> +评估真正见效，评估应吸纳来自组织各层面的反馈，包括管理层以及各个资历层级的开发者。
-> +本着开源的精神，我们鼓励各组织公开其评估结果以及改善上游社区参与度的计划。
-> +
-> +第 0 级
-> +=======
-> +
-> +* 不允许软件工程师向 Linux 内核贡献补丁。
-> +
-> +第 1 级
-> +=======
-> +
-> +* 允许软件工程师向 Linux 内核贡献补丁，无论是作为本职工作的一部分，还是利用
-> +  个人时间。
-> +
-> +第 2 级
-> +=======
-> +
-> +* 期望软件工程师将向上游 Linux 内核贡献作为本职工作的一部分。
-> +* 支持软件工程师将参加 Linux 相关的会议纳入工作范畴。
-> +* 在晋升与绩效评估中，将考量软件工程师的上游代码贡献。
-> +
-> +第 3 级
-> +=======
-> +
-> +* 期望软件工程师将审阅补丁（包括由其他公司工程师撰写的补丁）作为本职工作的
-> +  一部分。
-> +* 向 Linux 相关会议或学术会议（例如由 Linux 基金会、Usenix、ACM 等组织的会议）
-> +  提交演讲或论文，被视为工程师工作的一部分。
-> +* 在晋升与绩效评估中，将考量软件工程师的社区贡献。
-> +* 组织应定期汇报其开源贡献的度量指标，并对这些指标长期跟踪。这些指标可以仅限
-> +  组织内部发布，也可由组织自行决定部分或全部对外公开。强烈建议纳入的度量指标
-> +  包括：
-> +
-> +  * 团队或组织的上游内核贡献数量（例如，向某位经理、总监或副总裁汇报的所有人员）。
-> +  * 组织内做出过上游贡献的内核开发者，占组织内核开发者总数的比例。
-> +  * 组织服务器和/或产品中所用内核，与内部内核所基于的上游内核发布日期之间的
-> +    时间间隔。
-> +  * 内部内核中存在的树外（out-of-tree）提交数量。
-> +
-> +第 4 级
-> +=======
-> +
-> +* 鼓励软件工程师将一部分工作时间投入到“上游工作”中。此处“上游工作”指：审阅补丁、
-> +  担任程序委员会委员、改进核心项目基础设施（如编写或维护测试）、削减上游技术债务、
-> +  编写文档等。
-> +* 支持软件工程师协助组织 Linux 相关的会议。
-> +* 组织将在正式的绩效评估中，考量社区成员的反馈。
-> +
-> +第 5 级
-> +=======
-> +
-> +* 将上游内核开发视为一个正式的工作岗位，工程师至少要将三分之一的时间用于上游
-> +  工作。
-> +* 组织将主动征求社区成员的反馈，并将其作为正式绩效评估的一项考量因素。
-> +* 组织将在内部定期汇报：上游工作与直接追求业务目标的工作之间的时间比例。
-> diff --git a/Documentation/translations/zh_CN/process/index.rst b/Documentation/translations/zh_CN/process/index.rst
-> index 01d9135dbd1f..757c0f945bd4 100644
-> --- a/Documentation/translations/zh_CN/process/index.rst
-> +++ b/Documentation/translations/zh_CN/process/index.rst
-> @@ -58,6 +58,7 @@ Todolist:
->      license-rules
->      code-of-conduct
->      code-of-conduct-interpretation
-> +   contribution-maturity-model
->      kernel-enforcement-statement
->      kernel-driver-statement
->      stable-api-nonsense
-> @@ -67,7 +68,6 @@ Todolist:
->   
->   Todolist:
->   
-> -* contribution-maturity-model
->   * generated-content
->   * coding-assistants
->   * conclave
+And from grepping for rwsem_acquire_read there seems to be a few
+other candidates.
 
