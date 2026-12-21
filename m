@@ -1,100 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797873817;
-	b=IXny4biTqwaQCqh0UYVQm/ZFMoK/VeHhBVBKKs3AchMad+TM6pMLVwvwVjHilgSEi6GB
-	 me2Emcl09tqAoavboBbZficXlQViD9UPwICj1Glnxus9c4Y/gqGwDdoXuiEI5XgvnS0Hp
-	 bVRjXTZ9jP+hqNsxdKL6Z+McKiHvbYbsqzPFAeA5mK86yXpkTQc4gnt4QkPGaPLbX5isO
-	 4pKTAOvMcov4KEuQYEfq5cENf8e14u1Ip/Dt/b9T/sLhQHI+KuA4OSTphSmRmFibyqSrL
-	 OFzAbZFwb+UR//3Pz56RutNt4aUi1kCb1Ph97pAL6KLstn6J4b+au3Rhp1bRbBWDDrg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873817;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-	b=EgDn+uBHzmpUu9vYkl7F9f3w572J7R1LnNAkbA+8zrSkhvWw/IasB8peXEIzPAlH8AVq
-	 9ITg3fg0IVfliOfF/x/MftehPqqaUUv06WC8j5sCMcpWmIqZXTa7JoxludM1B5TRntEi7
-	 Rnjb/DQ+P8AyGhDRZHphXkcTlSCgY4aaUULLCpSDhq+2dHdFfWtb5hfIeqr6hmvxrGxsg
-	 /Wiqxk76bcjS2U0+FOEVAAH1Q2PKpJrxth54ZbKIQK2JSUcLDn97AlEfHDnkTuBmLk78s
-	 oarQl+/w+OQOZ8k05+tXmNSfZ5aLK32Pyh9MGN0uyk4wdcK82DI9g1wC1DhsF7tX+pQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="SE/XU+FL";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797873822;
+	b=I1Nc0iidrmg9rekDQDX6zIJW/fIEn03jZHp8ZsBErnlVGcbTn8Ldu5VgDwgpE138IrF9
+	 CUDbzu0ImWnO9+MGuJyySiRRNVgLQ/PZxDmPz9J1UZL03BWAaR7WEJ4wtZ9/8YTj1BhX1
+	 g56zlEEe8hmZYFWtzKy9F1H1+f1ffEjeVGnGNsYmus0X3bFeWvOIX0fTyQ7D6tPNM6Sii
+	 i0P2T7scvyhmzGXdvg59atfvB/exj8q8ruvZt0JXsFLtFU1FMsIKL6FFfJ4z1KGVsn/BG
+	 ryv5mGVwWWi/ZkFhl1g957EYlojeVpd1YMcMlevTPVjGM0ZBX8kZhP+upqp4HLQLwIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873822;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
+	b=tohq2aPn8WrFK6ddYiXnQkOao+ED2ajqd2bh2lG0sLWACuPXigajYmbRVOj6fRc2t9Gr
+	 eCCIj1MERb1CfCMTCXIrsjDl4yateOeCJTZxO8KmdZx6fs2M2CwEVlqWZgpGYr3itbxiP
+	 lnbQVFnZEb3UC7AguCl0dm0h803UYFc/ZM0vmiRsH89lrcd4zEF2f18EKIcqN9SRWqioS
+	 bmtBvbx5NneqsCZ3kR1tlgsV7dHQZDYuE2FCoPX1CgNiMUBDkzQiUJQDKP2ODbmeIBCmc
+	 qdJcGSzB5QOGvID96AgNaNbYrbTXcZMei/GCm+p5YePDmFF6BsQCm72TVC8pIF3+hsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F62960BBC1E
-	for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 17:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F62960BBC1E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22326084258;
+	Mon, 21 Dec 2026 17:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SE/XU+FL
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so187721fa.0
-        for <linux-doc@vger.kernel.org>; Mon, 21 Dec 2026 09:23:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797873815; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LhAMo4aSR6x5xKrfygbfprlmtFBihVcO3BRNwbaf1c5T1jps0U+JYciZIBht/5/7+E
-         Iw1rdhFrvvIjzp4ws7xbsO+TkThtnubaA9GN61UPN10a/HNtAitfnCir7esc8nJzMvZY
-         cXL96sAsTBOquN8G+KeNH+VSXzgKJbq3PZsHy5BEaodpem/mDm4s5Cik+hsP5eBcIHtL
-         wZ6//O4shUGbzlh74DrcNKYSvWW53tzjw/Jyo7xDUeZsxOXZ1Z/wS11AwxMBbzCX6Wdq
-         UqZ+el4x2ZDMAlttU5wn/BHoUWTkl7EnTWr2cVijtqzKauP82/TVXlA9Kw1J3O4mxQJb
-         FGvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        fh=JemeV36X5D0nW0YJ/ASfwo7IXnIiOQpz2iKqURI0qb8=;
-        b=oniqfwF8E3VzVTmLD6lqusHyRu7zRbOuCF2fPqgGnPdZ1nL3KVfiXafcgJuHAyrjfu
-         ZkYCSNIjkncSVWkt4JFbhJsl5QgMu/LJeuKb5ePMtiSTn2C0YI39Yocg/0YU37kcjIJH
-         DupiJQxJistxoq7/OzbVwgh2+Wy4r5cpTxmliyB4dMgvMH1QjxjhPxdU0ZNd9mqyK5vb
-         m6UThMGiIOwISFGPWv4XiDfXzcHdX5aNLzNWN2LZF58l/Y0hEoa6reRjogKM/AZe9s34
-         W9MTuRf/toQmcxfZhljL7mjaFVgaBqVYchWVVr9Xp+J7YhoNpaQq/LmUCUyHl3hpwZNR
-         NSRg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797873815; x=1798478615; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        b=SE/XU+FL3qLhSzomfCfJ6oyUsYCGDWfvEe2aMKX6xcF/ydkXih0RvP8V5bDEdnWCj0
-         xjJDItfvQhUIV7acvt37vyzZNKhJhnrj22PSfEgaVUl0HgwEXT9u3WKsXEVwawVoc3J+
-         vwp1zmCu/TiAr8T3i4rwSVYvNyKIjDa16SwPCHeYHzb29iIfRZHCycET7qnhaLKVJdmY
-         HjcMHFxiZ6XPjkaG1Y0/R5JUNgmeZuMkrJ0l35dCwQWasDAiW7Hbo3bT3naY4GEsFuL6
-         2yx1payrGSQmw2WwLSIggyStAKyoKf5QBdl9iEB4ukY1eAsAa2ed+l5dri2wtwtBv3Uw
-         EBEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873815; x=1798478615;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        b=Vi83Hlb/nSms4rBJ0yN/cl+PYkyBN1rpIPga4baM4XhPx4o/8VT58CnMZ2pwtxk5Jh
-         D31+72TqREL7ofUb9ErralCvHL299DGpLckVrPe9rQrDcqUk3pJlLjgKZ4910UetYGER
-         iG7bKFbMFuRlyQ8O9MVyB7e1Dp+SOmytJv7bzImLwWN9y/8MJEFEayAKB9xJsOvRLaA0
-         OmqzbE5xDOQ/DGTIzcX4HxsByB/QK4Wj8YGamZ8ZBUBLg6RljjdQoH0Ob28OhjTYxuyO
-         Y08tBwsJUia5n8xTPFStgojakdmWW/gOseO4YQxB+OkJeOf4I7O0ctssGo/Xi2gOadhF
-         6f1A==
-X-Forwarded-Encrypted: i=1; AL+hErGkUezpAvFo6peSH45jaMIs4tA189gQBHXPP8sNydYlELkP0lzmn6BAFtTJt54v/5Z/cYhr9u3QN5Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBokWaxPGchdJzFRPT7BnUdFifiTnyR74Zr1mD93diqrzDCht1
-	F7HwKJhY1mtEGl4v/u3OGG+8eQk2G4OxF+ZZT/YHr9uG9fPT0A9YFO4p/4mpkTkHoTaCsVLtQw0
-	5cwI1KbcHsx9p+aAbp39yMENSqj3pUsxtt7DXx8oA
-X-Gm-Gg: AZFdTZe9noSGPCNHDmt6jPRvkwoTx2blrzaFhg8YxDL10sSazQtUdDpgHUqzS3TQu9l
-	rkuskg07izIFQ6KpAXWtEG3cIRZ4zyNFctkdMgk9V2cCOHtam0sNOrX+tiYO6dk8FwLpuEBFG0S
-	aN0bVj2CTdBPbAADv9nclqFOppqvZrI7qK35TxPbvOli971OVthHlGctVD8Af9iAcVhJOnktxQP
-	27UUXabWMBH7yo/ksVTZphzdfLTpRwlarKLREYNam+nTLHSXuFLtgFGkJQfMgpE0Ev3em7f+uHr
-	TXdBds7Ofd4/5y/I1cUiZO7wZw1vXp3DopLEvdE7C20TwSE8Ps7nIxnlVG4baKVPZBUZAjzcHah
-	Vq5r9d/lRJieWuoReIE9qP2bQWb/RvgvtXqf8Q+VOwplqCQyA1W62U8A=
-X-Received: by 2002:a05:651c:1511:b0:3b3:aac0:3d0f with SMTP id
- 38308e7fff4ca-3be72227d44mr20585691fa.14.1797873814813; Mon, 21 Dec 2026
- 09:23:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32AD61F00AC4;
+	Mon, 21 Dec 2026 17:23:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873822;
+	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=d5mOsZHrkzq3vW6q9SWFiWx7h6K1KPEjriTqVuaT4u2F1H+PaGUBw+giYvTnZH/Cv
+	 i0eLe8WzqHO12SjmYXejshxEScwY3dAy2bSNMs4RNhnMTfaGmPLzR/UNWeGdApHhl6
+	 l96ZOrJDaYwOGPlIRB98jCJEji9xxO4npbeXRkB0wi4zSRh9xUshoqfLkVPMvzL7xT
+	 6utruT3RzZIywHOQv/d35PGweXRxuxeB4CiUSLXj2IO7d6w27q6rLIJovwWTP91Hv9
+	 jcbup7vJjKDupbg1eY5ZiK1IogjOatofzowRmnaPlBmdqpLXd1zCODTwT4GXNcrwk6
+	 mlJXVOvHq8l6A==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	corbet@lwn.net,
+	jiri@nvidia.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] devlink: fix the enum behind DEVLINK_ATTR_RELOAD_LIMITS
+Date: Mon, 21 Dec 2026 11:54:15 -0500
+Message-ID: <20261221171316.1184659-340-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,185 +68,352 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org> <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org> <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
- <ayiJ2TSMqSwcV6EK@hallyn.com>
-In-Reply-To: <ayiJ2TSMqSwcV6EK@hallyn.com>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Mon, 21 Dec 2026 09:23:22 -0800
-X-Gm-Features: Aa3M54omU60SIZljCKzSr9-XO1s6r0ZfXrJZnDju2ENU-4xCY4q4ieRzXWSJW5Y
-Message-ID: <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 6:07=E2=80=AFPM Serge E. Hallyn <serge@hallyn.com> =
-wrote:
->
-> On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
-> > On Fri, Dec 18, 2026 at 10:58=E2=80=AFAM Kees Cook <kees@kernel.org> wr=
-ote:
-> > >
-> > > I think you're right about the hooks. NNP needs them because an LSM p=
-olicy
-> > > may rely on it, but nobody can rely on a new flag that's documented t=
-o
-> > > go away with the next user namespace.
-> > >
-> > > I'd want two things from it:
-> > >
-> > > - A name and a prctl() of its own, so that nobody takes it for NNP by
-> > >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
-> > >   would keep reporting only NNP.
-> > > - It doesn't count where we ask for NNP today, as in seccomp, Landloc=
-k,
-> > >   and io_uring.
-> >
-> > I think this latter one may almost completely defeat the purpose.
-> >
-> > I thought about all this yesterday and overnight, and here's a sort of
-> > philosophical answer in the form of a counterfactual scenario:
-> >
-> > Suppose we we back in time (or had enormous staffing or, um, enormous
-> > LLM resources) and we designed a spiritually Linux-like system from
-> > scratch.  And we wanted to get the security model right, remembering
-> > all the lessons from the last few decades.  I bet we would settle on
-> > something where exec (or spawn) just starts a process and does nothing
-> > that that a process couldn't do itself.  The evolution of a task's
->
-> I haven't read this thread in enough detail, but felt I should point out
-> that this idea flies in the face of "type enforcement" in systems like
-> selinux, a well thought out and studied system where the new execution
-> domain very much is dependant on what is being executed.  Exec is in
-> fact the main place where auto transitions happen.
->
-> Can you be a bit more precise about what you do propose as the
-> credential or privilege switching mechanism?  It sounds like you are
-> suggesting that new privilege only comes in a VM or a container?  So
-> once init launches something, it can never change privilege again?
+From: Jakub Kicinski <kuba@kernel.org>
 
-No, that's not what I'm trying to say.
+[ Upstream commit 6c53effab88df871c5196b4f026cdac6943283e2 ]
 
-In my idealized model, processes/tasks would have a tree (just like in
-most OSes including Linux).  But there would be two rules that Linux
-does not have:
+DEVLINK_ATTR_RELOAD_LIMITS carries enum devlink_reload_limit, the spec
+says enum devlink_reload_action. The two are unrelated, and have
+a different set of values (bits 1, 2 vs bits 0, 1).
 
-1. The ordinary spawn API never grants privilege: if task A directly
-spawns task B, then task B cannot do anything that task A could not
-have done.
+AFAICT this is a cosmetic change - both DEVLINK_RELOAD_LIMIT_UNSPEC
+and the out of bounds bit 2 will be rejected either way because drivers
+don't declare them as supported. User will see either a policy
+validation failure or "Requested limit is not supported by the driver".
 
-2. The ordinary spawn API grants complete control over the child: if
-task A directly spawns task B, then task A may fully control task B.
+While at it annotate the right enum for reload-stats-limit
 
-and there would be a couple features that Linux makes somewhat
-awkward.  First, there would be real capability passing.  Second, the
-process tree would be less entangled with terminals and such -- it
-should be completely non-awkward for task C to ask task I to spawn D
-where D lives in C's terminal.  And third, I'm fine with having tasks
-have types, labels, etc, and even a way to attest to their labels (but
-labels need to have an appropriately transitive definition here: a
-task should not be able to arbitrarily label its children).
+Link: https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-In this model, no_new_privs is basically implicit.
+LLM Generated explanations, may be completely bogus:
 
-But I think that TE works even better than it does in Linux.  It just
-feels a little different.  Let's suppose that we want to use TE to
-make some rules: let's make it so that /home/user/.ssh can only be
-accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
-ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
-tricky.
+**Backport `6c53effab88df` to the checked-out v7.3.6 tree.** The current
+kernel rejects the documented `devlink dev reload DEV action fw_activate
+limit no_reset` request before the driver sees it. iproute2 sends
+selector `0x3` and value `0x2`. In a focused test using v7.3.6’s own
+validator, that request returned `-EINVAL` with the current policy and
+passed with the candidate. This restores an existing administrative
+operation on supporting devices. [iproute2 request encoder](https://gith
+ub.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L2476-L2483) ·
+[Kernel reload documentation](/home/sasha/linux-
+cve/Documentation/networking/devlink/devlink-reload.rst:49) · [Bitfield
+validator](/home/sasha/linux-cve/lib/nlattr.c:66)
 
-In Linux, if I'm in bash and I do:
+### Phase 1 — Commit message
 
-$ ssh host
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `devlink`. Action `fix`. The stated intent is
+to associate `DEVLINK_ATTR_RELOAD_LIMITS` with the reload-limit enum. |
+| 1.2 Tags | The complete trailers are `Link:
+https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org` and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. |
+| 1.3 Body | The author identifies the wrong enum and expects only a
+difference in where unsupported values are rejected. The body also
+mentions annotating the statistics attribute. It gives no affected
+version, crash trace, or user report. |
+| 1.4 Hidden impact | The body considers which **value** bits drivers
+support. Netlink also validates the **selector** independently. iproute2
+sets selector bit 0 while leaving value bit 0 clear. That distinction
+explains the failure of a valid request. |
 
-then, with SELinux running, a transition rule gets evaluated
-implicitly as part of the execve() call and, if no_new_privs is not
-set, then ssh gets labeled ssh_t:user. [0]
+### Phase 2 — Diff
 
-In my hypothetical system, that doesn't work at all.  If bash is
-labeled user:user/bash, then at best ssh can get labeled
-user:user/bash/ssh, and user:user/bash/ssh can only do things that
-user:user/bash can do, which had better not include accessing
-/home/user/.ssh.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `Documentation/netlink/specs/devlink.yaml` changes by
++14/−1 and `net/devlink/netlink_gen.c` by +1/−1. Total +15/−2. The only
+changed C object is the static policy table `devlink_reload_nl_policy`.
+|
+| 2.2 Hunks | The first YAML hunk defines `reload-limit` with `unspec=0`
+and `no-reset=1`. The second assigns that enum to the request bitfield.
+The third assigns it to the `u8` statistics field. The generated C hunk
+changes the request mask from `0x6` to `0x3`. |
+| 2.3 Mechanism | Request-validation logic error. For selector `0x3`,
+the existing check evaluates `0x3 & ~0x6` to `0x1` and returns
+`-EINVAL`. With mask `0x3`, validation passes and the handler extracts
+`0x2 & 0x3 = 0x2`, selecting `NO_RESET` alone. |
+| 2.4 Quality | The new mask matches `DEVLINK_RELOAD_LIMITS_VALID_MASK`
+in the local UAPI. The compatibility risk is specific: a client sending
+undefined selector bit 2 alongside a valid value can now receive
+`-EINVAL`. The statistics annotation also changes how schema-aware tools
+can display the existing `u8`. [UAPI definition](/home/sasha/linux-
+cve/include/uapi/linux/devlink.h:370) |
 
-So instead bash doesn't directly spawn ssh.  Bash observes that the
-user wants to run ssh and calls out to the user's service manager,
-which is part of the user's TCB.  So bash says:
+### Phase 3 — Git history
 
-"Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
-terminal.  Here's the capability to launch into my terminal."
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `f2f9dd164db079` introduced both the wrong YAML enum and
+generated mask `6`. Its parent used the UAPI mask in the handwritten
+policy. `cebe7306073d4` removed the old small-ops table. The generated
+reload policy was in use by v6.7-rc1, and both commits are ancestors of
+local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the blame-identified commit shows the error arose when
+devlink commands were described for generated split operations. |
+| 3.3 File history | Recent changes include devlink index support,
+resource dumping, and nested-device descriptions. The candidate is the
+first patch in its series and needs none of those other series patches
+to correct this mask. |
+| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski as a general
+networking maintainer and Jiri Pirko as the devlink maintainer. Path-
+limited author history also shows Kicinski maintaining this
+specification, including its nested-device descriptions. |
+| 3.5 Prerequisites | The local tree already has the UAPI enum,
+`bitfield32` generator support, reload handler, and statistics field.
+Applying the candidate by itself and regenerating the C policy confirmed
+it is standalone. |
 
-the service manager runs its AAA code and decides that this is okay.
-It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
-MAC policy grants the appopriate access.
+### Phase 4 — Mailing-list research
 
-sshd, in contrast, can probably get its label directly as
-systemd/service:sshd or something.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
+It found v1 1/8 on September 10 and v2 1/9 on September 15, 2026. For
+this patch, v2 added the commit-message sentence about statistics. In v2
+review, Sashiko identified the full-selector failure and suggested a
+`Fixes:` tag. Kicinski replied that bit 1 was the only practically
+useful limit. The iproute2 encoder confirms the selected value is bit 1
+**and** the selector includes bit 0. [v1](https://lore.kernel.org/netdev
+/20260910200312.2665792-2-kuba@kernel.org/) · [v2](https://lore.kernel.o
+rg/netdev/20260915161341.1053476-2-kuba@kernel.org/) · [Author’s reply](
+https://lore.kernel.org/netdev/20260917181926.5bb21a6b@kernel.org/) |
+| 4.2 Reviewers | `b4 dig -w` confirmed that netdev, Jiri Pirko,
+networking maintainers, and driver contributors were included. The
+retrieved discussion contains automated review and the author’s
+response. It establishes neither an independent human test nor a formal
+NAK. |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+selector issue was raised in review. I found no independent field report
+or affected-user count. |
+| 4.4 Series | The other v2 patches concern port, nested-device, region,
+line-card, padding, and rate attributes. The local application and
+regeneration checks succeeded with patch 1 alone. [Series cover letter](
+https://lore.kernel.org/netdev/20260915161341.1053476-1-
+kuba@kernel.org/) |
+| 4.5 Stable discussion | The reviewer explicitly raised stable-backport
+implications on netdev. The successful stable-list search returned
+unrelated results, and narrower archive queries encountered server
+errors. A separate stable-list request remains unverified. [Review messa
+ge](https://lore.kernel.org/netdev/178958611873.22033.170375096187910352
+32@kernel.org/) |
 
-Notably, bash is free to set seccomp and io_uring task restrictions,
-but those restrictions are not inherited by ssh, because ssh is not
-actually bash's direct child.
+### Phase 5 — Code semantics
 
+| Step | Record: |
+|---|---|
+| 5.1 Affected code | No function body changes. `DEVLINK_CMD_RELOAD`
+references the modified `devlink_reload_nl_policy` table and dispatches
+to `devlink_nl_reload_doit()`. [Operation
+registration](/home/sasha/linux-cve/net/devlink/netlink_gen.c:992) |
+| 5.2 Callers | Generic Netlink parses the request attributes before
+invoking the operation’s `pre_doit` and `doit` callbacks. A policy
+failure returns immediately. [Dispatch](/home/sasha/linux-
+cve/net/netlink/genetlink.c:1092) |
+| 5.3 Callees | `validate_nla_bitfield32()` checks selector, value, and
+their consistency. Once parsing succeeds, `devlink_nl_reload_doit()`
+checks the selected limit, driver support, and action/limit combination
+before calling `devlink_reload()`. Statistics use
+`devlink_reload_stat_put()` to emit the limit as `u8`. [Reload
+handler](/home/sasha/linux-cve/net/devlink/dev.c:520) · [Statistics
+encoder](/home/sasha/linux-cve/net/devlink/dev.c:58) |
+| 5.4 Reachability | iproute2 parses `no_reset`, constructs
+`DEVLINK_CMD_RELOAD`, and emits the full UAPI selector. The command
+requires `CAP_NET_ADMIN`. Both mlx5 and bnxt implement a firmware live-
+patch path for `FW_ACTIVATE` with `NO_RESET`. [Permission
+check](/home/sasha/linux-cve/net/netlink/genetlink.c:1182) ·
+[mlx5](/home/sasha/linux-
+cve/drivers/net/ethernet/mellanox/mlx5/core/devlink.c:228) ·
+[bnxt](/home/sasha/linux-
+cve/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c:468) |
+| 5.5 Sibling patterns | The flash-overwrite bitfield already uses its
+own enum and generated mask. The reload-actions-performed field
+correctly uses `reload-action`. The mismatch identified here is on
+`reload-limits`. |
 
-Now we run a Linux container.  Per #2 above, it's completely fine for
-a task (whatever unprivileged program decided to run the container) to
-start the container tasks under completely different rules, so long as
-the container itself can't do anything that the parent can't do.  If
-that means that no_new_privs=3D0 inside the container, that's fine --
-nothing in the container will ever gain a privilege that the parent
-didn't have unless the container convinces an outside service to grant
-a privilege.  (And the container can't even *talk to* outside services
-without permission from the manager.)
+### Phase 6 — Local applicability
 
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe --exact-match HEAD` returned `v7.3.6`,
+commit `1a0388846138e`. Its YAML assigns `reload-action` to `reload-
+limits`, and the compiled-source policy still specifies `6`. [Local
+YAML](/home/sasha/linux-
+cve/Documentation/netlink/specs/devlink.yaml:776) · [Local
+policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:337) |
+| 6.2 Application | `git apply --check` passed for both files. I also
+applied the unmodified patch to temporary copies of the local files and
+regenerated the policy with this checkout’s YNL generator. The output
+matched the patched C file byte for byte. |
+| 6.3 Equivalent fixes | Path-limited history and direct inspection
+found no equivalent correction. The old mask is active in the registered
+reload operation. |
 
+### Phase 7 — Subsystem
 
-[0] I'm pretending that ssh_t:user is the label for this particular
-user's ssh client.  I imagine that selinux can do this, possibly with
-extreme awkwardness.  I try to never write selinux policies.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — devlink is the networking device-
+management interface. This failure is confined to a privileged reload
+operation with an explicit limit. |
+| 7.2 Activity | The latest 20 local `net/devlink/` changes include
+active work on reload, regions, parameters, and rate management. The
+mask itself still blames to the original generated-policy change. |
 
->
-> There's a strong push right now to use large centralized network
-> services to hand out credentials and resources (like user namespace
-> ranges) and ban setuid (or filecap) executables entirely.  I've also
-> previously submitted p9auth patches, but centralized services have
-> their downsides (for instance challenge in providing separation that
-> TE provides) and completely lose their advantage when they become
-> large, complicated, consolidated, and frequently updated.  So I'm
-> curious what you're envisioning.
+### Phase 8 — Impact and risk
 
-Did the above answer the question?
+| Step | Record: |
+|---|---|
+| 8.1 Population | Administrators using iproute2 to request no-reset
+firmware activation on supporting devices. The local mlx5 and bnxt
+implementations establish concrete hardware paths. |
+| 8.2 Trigger | An authorized request with `action fw_activate limit
+no_reset`. The policy rejection is deterministic for iproute2’s encoding
+and occurs before hardware state matters. |
+| 8.3 Severity | **MEDIUM** — the kernel blocks a documented maintenance
+operation that lets an administrator require activation without reset or
+link flap. The observed failure is `-EINVAL` during validation. |
+| 8.4 Trade-off | **High benefit for affected users, low regression
+risk.** The patch restores the documented operation and confines
+stricter validation to an undefined selector bit. Passing validation
+still leaves firmware and device-specific checks in force. |
 
-(FWIW, I really really dislike selinux, primarily because it does not
-work the way
+### Phase 9 — Synthesis
 
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For** — an established client sends the rejected
+encoding, two local drivers implement the operation, the focused test
+confirms the failure and correction, and the patch applies cleanly.
+**Against** — clients using undefined selector bit 2 can lose previously
+accepted behavior, and schema-aware statistics output can change.
+**Unresolved** — field prevalence, independent hardware testing, and
+separate stable-list discussion. |
+| 9.2 Stable rules | **1 PASS** — UAPI agreement, six validator cases,
+and byte-identical regeneration. **2 PASS** — a real iproute2 command is
+affected. **3 PASS** — a supported no-reset maintenance operation is
+blocked, a functional regression of medium severity. **4 PASS** — +15/−2
+across one spec and its generated policy. **5 PASS** — the UAPI already
+defines the operation and enum. **6 PASS** — clean application to
+v7.3.6. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 Exceptions | No exception is needed. The documentation change
+accompanies a verified runtime fix. |
+| 9.4 Decision basis | Restoring the established userspace request
+warrants the small, independently applicable correction on this
+checkout. |
 
-In any case, I'm not actually advocating that Linux fully implement my
-dream, although I think it would be nice.  But I am trying to argue
-that no_new_privs=3D1 is a bit like my dream, and this sort of
-interpretation of no_new_privs=3D1 is fully compatible with running a
-container that has no_new_privs=3D0 inside.  And Linux could spell that
-CLONE_CLEAR_NNP | CLONE_NEWUSER.
+### Verification
 
---Andy
+- **Phase 1.** Matched the supplied subject against path-limited
+  upstream history and read the full commit body and trailers with `git
+  show`.
+- **Phase 2.** Inspected `git diff`, `--numstat`, both UAPI enums, and
+  the generated policy. Confirmed four logical hunks, two files, and one
+  changed C initializer.
+- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
+  commit and its parent, checked ancestry with `git merge-base --is-
+  ancestor`, and read path-limited file, author, and policy history.
+  This identifies the generated mask’s origin and the removal of the
+  handwritten policy.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read the archived v1 feedback, v2 thread, author response, and series
+  cover. Direct web access failed and some archive requests returned
+  HTTP 403/503. The retrieved mbox established the review discussion.
+  The stable-list results were inconclusive.
+- **Phase 5.** Traced registration, permission checking, attribute
+  parsing, handler dispatch, statistics encoding, and driver callbacks
+  in the checkout. Cross-checked the request construction against
+  iproute2’s released source and bundled UAPI header. [iproute2 encoder]
+  (https://github.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L
+  2476-L2483) · [iproute2 UAPI header](https://github.com/iproute2/iprou
+  te2/blob/v6.12.0/include/uapi/linux/devlink.h#L362-L373)
+- **Phase 6.** Confirmed the exact release by Git tag and Makefile,
+  checked clean application, regenerated the C file from the patched
+  local YAML, and compared it byte for byte. The tracked files were
+  unchanged by the investigation.
+- **Phase 7.** Checked `MAINTAINERS`, devlink’s Kconfig entry, and the
+  latest 20 commits scoped to `net/devlink/`.
+- **Phase 8.** Compiled the checkout’s `validate_nla_bitfield32()` in a
+  focused harness. For `(selector, value) = (3, 2)`, the result changed
+  from `-22` to `0`. `(2, 2)` passed both policies, and `(6, 2)` changed
+  from `0` to `-22`, confirming the compatibility trade-off. All six
+  assertions passed. End-to-end firmware activation on physical hardware
+  was unverified.
+- **Phase 9.** Compared the verified operation failure, diff size, test
+  results, and local applicability against
+  `Documentation/process/stable-kernel-rules.rst`. The decision rests on
+  the userspace regression and its tested policy correction.
+
+**YES**
+
+ Documentation/netlink/specs/devlink.yaml | 15 ++++++++++++++-
+ net/devlink/netlink_gen.c                |  2 +-
+ 2 files changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index 31667f43b8488..5a01304ef9715 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -174,6 +174,18 @@ definitions:
+         value: 1
+       -
+         name: fw-activate
++  -
++    type: enum
++    name: reload-limit
++    entries:
++      -
++        name: unspec
++        doc: no constraints
++      -
++        name: no-reset
++        doc: >-
++          No reset allowed, no down time allowed, no link flap and no
++          configuration is lost.
+   -
+     type: enum
+     name: param-cmode
+@@ -775,7 +787,7 @@ attribute-sets:
+       -
+         name: reload-limits
+         type: bitfield32
+-        enum: reload-action
++        enum: reload-limit
+         enum-as-flags: true
+       -
+         name: dev-stats
+@@ -793,6 +805,7 @@ attribute-sets:
+       -
+         name: reload-stats-limit
+         type: u8
++        enum: reload-limit
+       -
+         name: reload-stats-value
+         type: u32
+diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
+index dec00133178d1..30f01901b5877 100644
+--- a/net/devlink/netlink_gen.c
++++ b/net/devlink/netlink_gen.c
+@@ -334,7 +334,7 @@ static const struct nla_policy devlink_reload_nl_policy[DEVLINK_ATTR_INDEX + 1]
+ 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
+ 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
+ 	[DEVLINK_ATTR_RELOAD_ACTION] = NLA_POLICY_RANGE(NLA_U8, 1, 2),
+-	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(6),
++	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(3),
+ 	[DEVLINK_ATTR_NETNS_PID] = { .type = NLA_U32, },
+ 	[DEVLINK_ATTR_NETNS_FD] = { .type = NLA_U32, },
+ 	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
+-- 
+2.53.0
+
