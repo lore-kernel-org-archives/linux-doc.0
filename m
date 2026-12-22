@@ -1,45 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913371;
-	b=0LRvnkFKna8MA4v9DLHL7fNQVut78V0UL9u+3ypHyjP6cwb0zROQzAPLEwNKUOqXMsQ+
-	 /ONL89hodjMlk3ALp9a13uFZy3PXKtAcW5PCv24GDDchF1DFDOBH35u+lCxV3h1elyKVK
-	 jGCLjx3d96Q4gNDu5UPiZuY6CuzU1ORsyFPPtfks76OnoiS0TcO3j7w1e1K0a2UCa2Xgd
-	 e8fIYP6OQlKsff7UlzJLil7EmukX4XWB2RPdvsYCW42zYz//e5v1r72ZrFI4CgiF+nFCR
-	 I0BEMrHjrMHMZBlcSTbrOBqCspA1R2rfjhM11HCMN7RCN/5ByeTnkFVHX7kp7fGv9Hw==
+	t=1797914677;
+	b=JAKWRLJhkbbiUj+c0neCShnXpoZrA1LN4PL1tGTdEzx2tmekA04cHUnJ7RvV4Pb7emVD
+	 NPouL/Cernhsj3PEdLjE+NQ2VweyAxzJojAxsEQIkZ3SKr2ph4avqDBA5nMVnwJBTOGwa
+	 u2xV4xLJPiIFi27Hl+MxMyJRPoFhsEBhEu+ZpWJLyYF7kiLGRZZunlulhkCLjMcBen9L5
+	 j2nz59776IsSJBFue1l7cfH8WfHgrTmShA0tw/XsLYm0Yf2ibmi+mtRso7nvvdOOS5Y90
+	 fDnQi/j4i44YQnqYC+Bi9LcC+/HdZPkOdA8CkSZqygeOg1ntJTF77NaJ9DdySpIOw5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913371;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ceXx0YCQVY8t2BAj7oHXcS/ZyQbv1Lj3Z3sKAg8HRaY=;
-	b=x7W3ynqgfHDusALOSV/2Sn3UbXdhAmc5DBbYhY6W+8nofTOmwuPh6CPUtjVFKVAXgdt8
-	 dAFIT985vwnABdQ7stqz8nWDv21/Zn7vIRoi5HiHE20NbO3vdo/RLfsqb3yPfTWn1mtx7
-	 CGtj987wtV71b2IzHQgi/4FYl+T7Jf7aq8KdrzWcamkxsjkO+2/sdFC+BlJwr4tepmYru
-	 m3GqP4kaNIwAtd2QAT/5vf6Cz/WYRdoH4Il/uUjh5nPQXxEJQutZlEealpzaGp65oAoTV
-	 B/KxGQ0EGaXvM/As6RbmaMccs+tDP4fy0x0itBbvSIIJEkIKIdP9kF18jjmid5Y68AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797914677;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mUfF4nrOQk6BAiLf/ityeM8J3skFsAjdgClGv5NUwZg=;
+	b=PE1y0Rx6xpb/tTApLxncNda4VbuFZZLcH3DIPydftyDA6eNxOUjgkI7ksANDjCqWTzXC
+	 X73FdEJX4Ehrf2JhxY4pfxvnVM8DSzHIJSWS2pUbhZqvQdZAAUe5+yZ0Y6el6KzFmHioI
+	 MqI4afymnaptYOLo3a9YR0etpxLfenNtpp4rUb+BqAzmz28U/tn5KeTlndntJ+Yg+3/1S
+	 /JHxWkePcAFibELYIj0mXTS/T4K5r2UYA8tqTfHZsjlV37zhZkJtbYq3IvrcsWkZJOacB
+	 yWXsE9TZv+t1i9ryo35NKGBvOhHBq6yGfZ93MC9cPi6A9Qz2gE7yHjKerBhWLIpy78g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbyy2hFG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418C2606A6A5;
-	Tue, 22 Dec 2026 04:22:51 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MkkKu7JB;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3063606A333;
+	Tue, 22 Dec 2026 04:44:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3063606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbyy2hFG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6D71F000D9;
-	Tue, 22 Dec 2026 04:22:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797913370;
-	bh=ceXx0YCQVY8t2BAj7oHXcS/ZyQbv1Lj3Z3sKAg8HRaY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Kbyy2hFGEIru/QRLEwBL07MvJfiqtL9tTGw+R6VhdAogxIVbO4MKq/7vslyYWUx8f
-	 fUOlxQLkfa8Sp9bHAbMUnryLsDAOCMgBavp9n1z4I2+vykP23S504g3uPqvktXmgyF
-	 RDwzZ8zGIZAARBkN3FwOeqsEgcTFaVIhKN4uQq0CQY3hjTJzqfBl1S+Esl6CtEa+hX
-	 i/jlZaQrs2L1PevjGjekIuZsJuQXouRyVcEw9qXMyFfUfSEpcfqmBhGnR/HLjQk4C7
-	 ugCkM40tDTZ0k8rpuLKYKZ1ScoGM1xH/+YMw95lRFiNvVFHPcT0KpokIJi2qoi+bho
-	 suSwGZjHqZIJw==
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MkkKu7JB
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 03AAE1576;
+	Mon, 21 Dec 2026 20:44:26 -0800 (PST)
+Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 7EB043F628;
+	Mon, 21 Dec 2026 20:44:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797914668; bh=FFjcIs5/YkgEBh+H7QgLrAMSgOMq/F13Sl9m6YdVrDI=;
+	h=From:To:Cc:Subject:Date:From;
+	b=MkkKu7JBf9Y8cKZmzVQlMlZGdpVKdaleIEdrCRUHM/8V9ZHX39bxQtjnDOZ5wjLCH
+	 teZvo/hOhlpYW8xcyTt4MQ5sJ1B+t19hIQnIlkNtXplFBHfQ5FUcyDyV8AdBp+8O5D
+	 aDNWRkPkYdikVqauf5vcfxkepVudvHxpCe5kjPIk=
+From: Linu Cherian <linu.cherian@arm.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Dev Jain <dev.jain@arm.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Nick Piggin <npiggin@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Linu Cherian <linu.cherian@arm.com>
+Subject: [PATCH 0/2] mm, arm64: Clarify flush_tlb_page() and fix its level hint
+Date: Tue, 22 Dec 2026 10:14:02 +0530
+Message-ID: <20261222044404.275475-1-linu.cherian@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -49,70 +74,36 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 05/27] PCI: liveupdate: Add helpers to preserve
- struct pci_saved_state
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Vipin Sharma <vipinsh@google.com>
-Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-mm@kvack.org, 
- linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
- ajayachandra@nvidia.com, alex@shazbot.org, amastro@fb.com, 
- ankita@nvidia.com, apopple@nvidia.com, bhelgaas@google.com, 
- chrisl@kernel.org, christian.koenig@amd.com, corbet@lwn.net, 
- dmatlack@google.com, graf@amazon.com, jacob.pan@linux.microsoft.com, 
- jgg@nvidia.com, jgg@ziepe.ca, jrhilke@google.com, julianr@linux.ibm.com, 
- kees@kernel.org, kevin.tian@intel.com, leon@kernel.org, leonro@nvidia.com, 
- lukas@wunner.de, mattev@meta.com, michal.winiarski@intel.com, 
- parav@nvidia.com, pasha.tatashin@soleen.com, praan@google.com, 
- pratyush@kernel.org, rananta@google.com, rdunlap@infradead.org, 
- rientjes@google.com, rodrigo.vivi@intel.com, rppt@kernel.org, 
- saeedm@nvidia.com, schnelle@linux.ibm.com, skhan@linuxfoundation.org, 
- skhawaja@google.com, vivek.kasireddy@intel.com, witu@nvidia.com, 
- yanjun.zhu@linux.dev, yi.l.liu@intel.com, 
- Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261102153656.1431701-6-vipinsh@google.com>
-References: <20261102153656.1431701-1-vipinsh@google.com>
- <20261102153656.1431701-6-vipinsh@google.com>
-Date: Mon, 21 Dec 2026 23:22:25 -0500
-Message-Id: <179791334516.2593083.5574882475778515933.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=898; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=SiYT8QmZ+i978JTD4HQcbr6xBncLjobpFdnK+luWl5g=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsJzHkMh9vFLptb9M3Kwgv4Dr6+HKqYYCgW8
- roBFRqHtsuJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7CQAKCRC7dyhM23N6
- 3gugD/49XJSF7nj0+XAnrwFM2don9exi/WCiFvSc3/CpZnEGwRgfOeeu332/ZqWFDrzjaDolPKA
- WRUy9niv3Trqx3SDYh57pI5czdVSDVCGTPQ6htjj8e2J2gP7qkRjL7Uz+2y2Fqoblrwbv49g8W/
- LtACcrfxFMDjrilz5MNwkcyQHV5s2RE09BbqYxcoRbE7GnJ0S736iu+zxhDrZQIrunhajrUgfX/
- TmGq6OH0/4cCUqbAHCfBIDnUzaHTPEiVcKlbPalDUc3MHdXdakxxzhdyLjipYyrD60Jil3x7Qxw
- V1agkaM732Lp2UnGDyu49UN7mghO2deTXxer8HbDbh0xbIIe2Xj/U5MLAVnRoMCOFjpPSQE97Ix
- ToPiMdi7KD4sCWGMmy15utAn9iF1gGqt3nIxlGZ+6QFFYPmNbbekC+I9s6Ws/GPcpG770dDBFtK
- j3vVafVBPWGR4UJgMWN40IB0C14ATFhfYVzLclQqRvJS0eeK2fgkOmHt144UqUSDwIsQefgh8Cn
- fD8SSxYGVj4x6ylZ7ut+MxSuwqen6XMR2HFejPItV1T6og0S2Rf7D/aeGR/Ya2rBcH8Q7nZvSNN
- 4bt9Nx55GSN8ciUbmvrG6cWI9s2TVPpKV5pSb84aPAPIojXJu+MrmhkH/8W3vUz5aa3aHPKrj44
- F/OLXfTDbyITXaQ==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Transfer-Encoding: 8bit
 
-On Mon, 02 Nov 2026 07:36:34 -0800, Vipin Sharma <vipinsh@google.com> wrote:
-> Drivers that keep a device running across Live Update need to hand the
-> state they captured with pci_store_saved_state() to the next kernel,
-> since the next kernel never sees the device in that state. VFIO, for
-> example, captures it at first open and uses it to restore the device
-> when the last user closes it.
-> 
-> struct pci_saved_state is private to the PCI core and its in-memory
-> layout is not a stable ABI. Add helpers to serialize it into a
-> caller-provided buffer and rebuild it in the next kernel with a stable
-> struct pci_saved_state_ser ABI. Using caller-provided buffers allows
-> drivers to embed the serialized saved state directly in their own
-> KHO-preserved data with a single allocation and lifetime.
-> 
-> [...]
+Hi,
+This series follows up on the discussion of my earlier fix [1],
+"mm/memory: Use a level-agnostic TLB flush for arm64 CoW faults".
+That discussion highlighted the need to clarify the flush_tlb_page()
+API contract.
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+The cached translation covering an address passed to flush_tlb_page()
+may be a block translation. The API therefore does not guarantee a
+level 3 page-table entry.
+
+This series clarifies the API documentation and removes the level 3
+TTL hint from the arm64 implementation.
+
+[1] https://lore.kernel.org/r/20261215065636.3559103-2-linu.cherian@arm.com/
+
+LLM assistance was used for message drafting and sanity testing.
+
+Linu Cherian (2):
+  mm: Clarify size/leaf level assumptions for flush_tlb_page
+  arm64: Remove level 3 TTL hint from flush_tlb_page
+
+ Documentation/core-api/cachetlb.rst | 9 ++++++---
+ arch/arm64/include/asm/tlbflush.h   | 4 ++--
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+
+Thanks,
+Linu Cherian.
 
 -- 
-Pasha
+2.43.0
 
