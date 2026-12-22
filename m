@@ -1,93 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907597;
-	b=fMt3r16HMvwdESp5kJXJKHPrxoGa8XzWsY/4A7gWGegH4xuJTday+9H7s8AXibBbhkzs
-	 kt/QWq+Ff1vtrA2X2u93TS2i8S3QHruWraclGsIIsM271gMr5roo0A0NHoi6CFbfTtTSV
-	 YAJlMy51MT0Lugxfq76iAw9vGSqNNWzdjw9vrjoAGi3QXYCJEHQ+/WnV3OVXlGiLY0F1q
-	 s1c8ThS8mWZzf5CY3DgzAtFzgdrr4Knfbx/+n5oAUrUmw+OaYVKdodUBQmWAIh03wSeIU
-	 BDVWrlG1JeKEzZCgIcrDzijV+HMunf3LL9oBGJIGurSBIP+qth5xQ1AwLCyCn9Bct+A==
+	t=1797910182;
+	b=IrA8jOifRfjVjRogHfBw97z1IlOYLxlxgP1Cxk6LVgrI7dVw3iD0AZXX10IM9bmlsEUM
+	 /N/Qf8lfZBQktvIVisEA0DbEAYXwEW2aZtRtCgbxScRa9gy6Pi+ooMqKNgklLqRwizFaX
+	 ACV7ac3I1mZa5uAHP0Si7nEbNOsOLz5L2ZHJycAutf7NfUpte937XKK+ux3ir3Tf9nftD
+	 862q/8h/hmVMjUvKFJcRLnN7Yeu3rptdMlF/P9OTOHWaVKSOtnFvPltWCIcR2GVnHXU0V
+	 qBb9GAxXyyDAlPYzBHn+PkSE4xqnH5iZMigZ1D0s68H9GjBul+DTGoKo3dzRpARa3fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907597;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mJzf1k/Sfn0yswrpI5eAbt0J7KQEZsJ0ypYNrkknzMM=;
-	b=KB6fsc99n0yjK1YTxIpz5QvU0pedKIcCqBecL8gGbUIutqmzfppLUM7HvU+ePDI4VbJ8
-	 4E4AJOvDaJ72JxqXaLXZ0HxQwnuCHmKu9SptVfL+vq2stsepFS1eFk5EXPp3SVGlY9hrk
-	 n51Kg3aygeK2x0umg5lLn3Xl/lYUvfvy1a8tWzMA4AVAbHOIJfDNIJ6pMgVZBxj/m0eNt
-	 vMvc8RWjM+1zlzegmfLi1JwN2WrmPmF/anh3NWVpRgc1s1xwQlofxzrQRVhYwSZ8s+b8U
-	 0Bbwqg2cWEPDbVG6dLVumERi0bSCOG+S11SJmmiNiWUerr/hziFm7BFXuhgNFeQtajw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797910182;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=w2po6+SwtBJrXxzwWKBqTXbZnvZffmEf4FyBUUJlnAY=;
+	b=B0ak1M0fBfbkNbYVMB/fwexeQeLiR/ZIrPyQusgtrh5CfUn7TKBv8i2QOgDztGGIl5Bn
+	 tMgHvbR12sVvXyF3pASBIyKqfLO70MlfrdJ1nV74MgPtEfOy14s9YY+RETBrxpXw81MMR
+	 bpfKC5s/lZTemzz1/CSZNz8QY2M3aJ876iplChxObiDlMjTiiq6sIsFLI6kgfTUhS2eCB
+	 gyTMFvlZAvWEpirmiAE+wkYmJACPMuv19LE73OVEiQv5lMN0bARqwUP5Y6fgo0atW4TUb
+	 4QPdskHG/n0yMa/3oNDkQIByMc2XFKuLqPcKnRjuJWgr7SqKe9xs+SMQRoEScU2KoVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SLL4nU6+;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ArEsTcOg;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D27606A689;
-	Tue, 22 Dec 2026 02:46:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D27606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D95606A31A;
+	Tue, 22 Dec 2026 03:29:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D95606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SLL4nU6+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797907598; x=1829443598;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=mJzf1k/Sfn0yswrpI5eAbt0J7KQEZsJ0ypYNrkknzMM=;
-  b=SLL4nU6+1Wx2vkjQZ0rtr6u4jjwtc0aBcnWNBQqsitL1rCp0cZoYGW4s
-   iznA98WUydCqgSyKfoUliM38T3pqD7sZQX8egIDY4Q8aXwq2mInUWyypI
-   48ZvlMww1rxwCS805G2e/LFkQz4zOcwFitAxazYRRNChKbHE7V66l0/YR
-   o3WXrAh6dPkgJzthkvf0Xd1/wZ4A2x2cj85l+lnXJit7Vb2MsytKD7DjQ
-   xDJkR89GZ3lJss/0opCOqMWj+UkBGEhnWNlgZCJmPW+wQwF1zZAkDTTbm
-   f2uT0tcG1W8//Zr9/mx1tl8sowUvMJk5mdvp88Unno2JFps1YShsOzHA3
-   g==;
-X-CSE-ConnectionGUID: hpNqI4hkTKWUyuBeBX48xQ==
-X-CSE-MsgGUID: DC/AssCiTbGHp27/Kt0HAw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6981055"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6981055"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:46:37 -0800
-X-CSE-ConnectionGUID: vj58NrDATu6o6QTkzXVn3g==
-X-CSE-MsgGUID: r6LjiGQTT9KO+ppxaQgHMQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18816337"
-Received: from linux-pnp-server-11.sh.intel.com ([10.239.176.178])
-  by orviesa003.jf.intel.com with ESMTP; 21 Dec 2026 18:46:33 -0800
-From: Wangyang Guo <wangyang.guo@intel.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Zi Yan <ziy@nvidia.com>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Tim Chen <tim.c.chen@linux.intel.com>,
-	Tianyou Li <tianyou.li@intel.com>,
-	Pan Deng <pan.deng@intel.com>,
-	linux-mm@kvack.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Wangyang Guo <wangyang.guo@intel.com>
-Subject: [PATCH 2/2] mm: move zone->contiguous out of compaction cacheline
-Date: Tue, 22 Dec 2026 10:39:32 +0800
-Message-ID: <20261222023932.2685672-3-wangyang.guo@intel.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261222023932.2685672-1-wangyang.guo@intel.com>
-References: <20261222023932.2685672-1-wangyang.guo@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ArEsTcOg
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=w2po6+SwtBJrXxzwWKBqTXbZnvZffmEf4FyBUUJlnAY=;
+	b=ArEsTcOgBWkh9mSwR4X18DFXxphaSBvcfH7upaOqqNHJBxLS8lYpUJbeO5VOltAGW86OVpDFK
+	PwTajYYhVQv/EmA5BF9KCeJb7eXoRzWUBPzk0+vX1SOEpEoAEN7NLBikbG5fnCSAOu6cxMU0JXf
+	nN7tC5lJbkpRkwyv98JeDRY=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jtgZ13DNZz1T4Fx;
+	Tue, 22 Dec 2026 11:28:09 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 839854057D;
+	Tue, 22 Dec 2026 11:29:37 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
+ 2026 11:29:36 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <babu.moger@amd.com>, <catalin.marinas@arm.com>, <will@kernel.org>,
+	<mark.rutland@arm.com>, <james.morse@arm.com>, <ben.horgan@arm.com>,
+	<reinette.chatre@intel.com>, <fenghuay@nvidia.com>, <jic23@kernel.org>,
+	<tan.shaopeng@jp.fujitsu.com>, <gshan@redhat.com>,
+	<linux-arm-kernel@lists.infradead.org>
+CC: <Dave.Martin@arm.com>, <arnd@arndb.de>, <ashish.kalra@amd.com>,
+	<binbin.wu@linux.intel.com>, <bp@alien8.de>, <corbet@lwn.net>,
+	<dapeng1.mi@linux.intel.com>, <darwi@linutronix.de>,
+	<dave.hansen@linux.intel.com>, <elver@google.com>, <enelsonmoore@gmail.com>,
+	<eranian@google.com>, <ewanhai-oc@zhaoxin.com>, <fustini@kernel.org>,
+	<hpa@zytor.com>, <kim.phillips@amd.com>, <kmehltretter@gmail.com>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<luiz.capitulino@linux.dev>, <mingo@redhat.com>, <nikunj@amd.com>,
+	<peternewman@google.com>, <peterz@infradead.org>,
+	<prathyushi.nangia@amd.com>, <prsampat@amd.com>, <rdunlap@infradead.org>,
+	<ricardo.neri-calderon@linux.intel.com>, <rppt@kernel.org>,
+	<seanjc@google.com>, <skhan@linuxfoundation.org>, <superm1@kernel.org>,
+	<tglx@kernel.org>, <thomas.lendacky@amd.com>, <tony.luck@intel.com>,
+	<x86@kernel.org>, <ruanjinjie@huawei.com>
+Subject: [PATCH 0/2] arm_mpam: Implement the resctrl kernel mode via MPAM1_EL1
+Date: Tue, 22 Dec 2026 11:29:39 +0800
+Message-ID: <20261222032941.1852316-1-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <cover.1797449633.git.babu.moger@amd.com>
+References: <cover.1797449633.git.babu.moger@amd.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -98,78 +87,34 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-zone->contiguous is read-mostly, but it currently shares a cacheline with
-frequently updated compaction fields such as compact_cached_migrate_pfn[].
-During concurrent compaction, isolate_migratepages() reads zone->contiguous
-on every pageblock via pageblock_pfn_to_page(), hitting false sharing.
+While ago, a customer reported [1], in an offline/online co-located setup,
+MPAM gives the offline group a smaller MBW share, a softirq serving an
+online service runs with the PARTID of the throttled offline task it
+interrupted and is throttled with it, which seems a priority inversion.
 
-Move contiguous after pageset_batch into a read-mostly cacheline.  This
-fills an existing 4-byte hole on 64-bit, keeping sizeof(struct zone)
-unchanged.  Update Documentation/mm/physical_memory.rst to match.
+This patchset first extract the CDP CLOSID to PARTID mapping helper
+for reuse, then implement the resctrl kernel mode via MPAM1_EL1 based
+on below Babu's AMD PLZA patch set:
+	https://lore.kernel.org/all/cover.1797449633.git.babu.moger@amd.com/
 
-On the same 2-socket Intel Xeon 6767P workload (mean of 3 cold boots)
-compared against the previous patch:
+Tested on Kunpeng HIP12 and QEMU [2].
 
-  fault-huge Amean:  -6.9%
-  System CPU:        -7.9%
-  Elapsed time:      -6.6%
+[1]: https://lore.kernel.org/all/145b3c09-ff33-4fd7-935a-fa4f4c3c07b2@huawei.com/
+[2]: https://lore.kernel.org/all/20261216072917.1129052-1-ruanjinjie@huawei.com/
 
-In perf cycles profile, isolate_migratepages() takes 21.1% of total cycles
-before this patch.  This change cuts its cycle count by 16.2%.
+Jinjie Ruan (2):
+  arm_mpam: resctrl: Extract the CDP CLOSID to PARTID mapping
+  arm_mpam: Implement the resctrl kernel mode via MPAM1_EL1
 
-Signed-off-by: Wangyang Guo <wangyang.guo@intel.com>
----
- Documentation/mm/physical_memory.rst | 6 +++---
- include/linux/mmzone.h               | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ arch/arm64/include/asm/mpam.h  |  42 +++++++++++++-
+ arch/arm64/kernel/mpam.c       |   4 +-
+ drivers/resctrl/mpam_resctrl.c | 102 ++++++++++++++++++++++++---------
+ 3 files changed, 119 insertions(+), 29 deletions(-)
 
-diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
-index 2e67e8b23a99..bf2d15fce89a 100644
---- a/Documentation/mm/physical_memory.rst
-+++ b/Documentation/mm/physical_memory.rst
-@@ -445,6 +445,9 @@ General
-   to decide if the Per-CPU Pagesets return pages to the buddy allocator in page
-   free process.
- 
-+``contiguous``
-+  Set to true when the zone is contiguous (in other words, no hole).
-+
- ``pageblock_flags``
-   The pointer to the flags for the pageblocks in the zone (see
-   ``include/linux/pageblock-flags.h`` for flags list). The memory is allocated
-@@ -591,9 +594,6 @@ Compaction control
-   Set to true when compaction migration scanner and free scanner meet, which
-   means the ``PB_compact_skip`` bits should be cleared.
- 
--``contiguous``
--  Set to true when the zone is contiguous (in other words, no hole).
--
- Statistics
- ~~~~~~~~~~
- 
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 72ffb2959c4f..93b17948dd84 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -987,6 +987,8 @@ struct zone {
- 	int pageset_high_max;
- 	int pageset_batch;
- 
-+	bool contiguous;
-+
- #ifndef CONFIG_SPARSEMEM
- 	/*
- 	 * Flags for a pageblock_nr_pages block. See pageblock-flags.h.
-@@ -1161,8 +1163,6 @@ struct zone {
- 	bool			compact_blockskip_flush;
- #endif
- 
--	bool			contiguous;
--
- 	CACHELINE_PADDING(_pad3_);
- 	/* Zone statistics */
- 	atomic_long_t		vm_stat[NR_VM_ZONE_STAT_ITEMS];
 -- 
-2.52.0
+2.34.1
 
