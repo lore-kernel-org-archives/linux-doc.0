@@ -1,152 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926499;
-	b=icYtungczYF9zISXUEnLxdAaqZ0d+R6xNcp2e8cqVtrQLI+oiRyoTSXqFdUvokQ9dRJ2
-	 yPRrtlYiDA8DLHs1jt+oFHREnL5obtwslDgGtnzohsehF4sAzFJHRAeANQ7JCEHoGAsQr
-	 ikNVoj3RF/V9rqsMU6EYorMalqoFro1FtPwW9BtpQQohujvOJfohF/At6TNF2q7H0hGw4
-	 S5+V1gcOiJWzdodiqAEM5UDZjHWnZ8D+pzNjiBvbPFWOw9NgcBrVBYPCMV9FHGOf331QM
-	 U/ndFOCiMuKG/nkKgka5b6aH1LlD+D0MKPoDxUkjZmL84fSBZcD6mu3pmq4vIPoeu8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926499;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=lfdcg38uZmLeOM8rwBp3ZVQOBXWh/qUlKSUastnIFD0=;
-	b=cvCrpC8eqjD9zaY7mjAgmcS0V0sheQj4Podd3lG1TNZlXVQEZe0bLxjbJXFE1SXHY/Xo
-	 QNq634Dcc3KQaQncCgEhd/IRBSne3F5kOWrDbOsRghNksFZg57yZpTCE9Ru/DL2uo+7U4
-	 M2ESGAbR5T8of37mqJNYReJ+aWbWSKJXsVS+r0uH/HZ61d4SdHhGiqXFWnRWw8qB9XEQ1
-	 2LcTUqi8n9zHgNeWbD1PUvrZXBKUpanwtMm2NPUFSHj5DYilvhJGJAagv4J1BsByDWAYT
-	 Q2+Av9PMuWZRUND85dTWHPgf6Ht4FP029QQ+gP+RU6tnmbGa0NZUdIwWzqgkFzVLaEQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=JohnEricson.me;
-	spf=pass smtp.mailfrom=JohnEricson.me;
-	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=KBhxdCFm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DGLg8Yhb;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.39
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797927196;
+	b=sD8Nj1pQQjNPy/6oP6Nednj/B1WCXqirL2YENAaVIegKcQW6xSoib893pqeQI9elq+Nh
+	 5H/GpCOPY5Nhn8ouibfZ8g5AKX7XnFXriiqHcgqaQGZSw1MoL4UL9F2/X6xujy/MVYFdq
+	 j2Z7vkXfGWv6Swr/u5sIw/ODtoyZCVIGj7YUY0tIKwpKEcNXefi3bY5WialZ490ZlekI7
+	 EMRtsEY8riw/ynhyUl9pb0NhcOH2OXRrpS+n2BrSETTUbjWhi8Fc0uYf3PFTnAGo3emBt
+	 j9rzObwRsvdLsD7La9FmhUkgRl3k6d6qx6zwIJfleU52Mo8qOxmNvwIa3OGXrqZ+MCQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927196;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=PJpOe3Vej5ZVlH/u0aTIb3kEdpQnUgFVpNh01gSQYUY=;
+	b=UBwkiqyhF4Sud/VlRz7nQQ1jKPdgr0CmP4SoghHWmgzNO+I+xb13DL6xAm2qd7l597LV
+	 GJfDbapibUk3HBa6UE+wh5ySuUQ0zlKTe5cU0mqaxpAp9B9BTqbcDF633Tzs22GVHpKZk
+	 xrIdJw2iqgHQ55P1FSiB9qmE50UW1HzNzqv2ZSwAX4tCKrlzna7UTECg6/qkRe5tt/DUs
+	 wR6PJZN7S7Sv3LOGw4taQ7TcFdV3bEwWZeyYpjLF2mIIdjOrL8bu7M/hO8qpaayksZX1E
+	 4Y2Udr56erRsbzQOzqHtDkWWozqdHwB9bK23Qeadzz5/Sa9v0eapUe3jS9eBxdrhQ0w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=E3eYoZHJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.39
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010039.outbound.protection.outlook.com [52.101.61.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E52A606A338
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 08:01:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E52A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=JohnEricson.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=JohnEricson.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C25E606A31A;
+	Tue, 22 Dec 2026 08:13:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C25E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=KBhxdCFm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DGLg8Yhb
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id AAC9A1D000FF
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 03:01:38 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 03:01:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=johnericson.me;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1797926494; x=
-	1798012894; bh=lfdcg38uZmLeOM8rwBp3ZVQOBXWh/qUlKSUastnIFD0=; b=K
-	BhxdCFmUY6oUqQxxcMbdmgwoqD8s50dZSRQ7wT7BrMOJxRW47QbJv6DW1iawS5+a
-	pnFNnGWGCoBwYZ4csfAmzsHZdckijWEa3WQobYV4xadCnsYqOjCWS2+4QdnJrT7R
-	Qk7slz4/KobnOh8EMNoMXl4u8PEo6HbR6TTFujoRzFaNPusdcM9Dvm+pbUpSnRQD
-	MHopeA/5Ync/6j95ZIa9JyIYcslSU64unnugbRJ76pytWYE9GzmecO0zQeT66lk9
-	NgmYYNx0dOTVfr1dUZR07BC4INrLxsK64KorCqKVqow6Edgze6pSdEGxKQK9Fa31
-	pwirnSz72xLLCYJXx3Skw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797926494; x=1798012894; bh=l
-	fdcg38uZmLeOM8rwBp3ZVQOBXWh/qUlKSUastnIFD0=; b=DGLg8YhbRZiTDaNtb
-	TkhV2cX/jzSTDUrOHE2Qs56IbeyuYSfoUEeGrKIJFvVIulgtoRgrDmwkCz/EFR/f
-	JKH0mPuDGOL6PFN0KwEm3/O3+W96f/psYAEPkQS/xYT10Mm8ExpgVqCj4E9RjL4r
-	RWUokfWne9Ar+B5QSgbRm17SJoktYt/99WiIbsTtircwSBEW/OSVA6Oerrqqx2wB
-	tlMsmTbJc+pFtu3wlrqdSGK3CQMLa+0VJ1nHGTtYlwZQXSps3J4hWEto1Ujdy+Rk
-	RJbMFeI64WlMQAEaUYFhdC413ORgXHTDrMpErNdXpsOxRR2VmmQ+NaY35e7+REaV
-	twU2g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=johnericson.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797926494; d=johnericson.me;
-	mf=PG1haWxASm9obkVyaWNzb24ubWU+;
-	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:GSUIUUs16/Kv6xhJkYQi6yH2CAjLxHmqzCdh/m5j/TDJGdo
-	Jl3mBwkYgEJUFjD4oodJTRJeAikgI9orzlw5zF648ELkNg7JbbIxgjkddCLsAaJO
-	69z/nMjk99nG45uoHBsFGkrlmACaAQ15y9e0B2r1xZaV50oqJSLwzADFYFxjZzNs
-	sRZd8OGQi9PXPXzkDTZe8J3p8qGV9ymySiq9vQqnk8zQZVoJ8/gQo5ArZO4hORtN
-	EVMf77AqmAe/3fHJlJBv/rHK5Tr0K8812nTciDLZWWuzLKLAQBRySe3/HcVzmGlW
-	kpZrNdsWcsjMJa4a4354zCDVvK8CcA1N1MZDL+Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:bTR4MbwTJfduLHnl2rMtTh/0K5JylEFKzrQslbweqC8=:BTnX/p7n2cuiddHTFOZikVReWqysGG0z7PNMALeku8Q=;
-X-ME-Sender: <xms:Xi4qawtigt-QikeO6Qi7UYJhFsZD5B4HUNTzVAiVXlL9HKNGKez5qw>
-    <xme:Xi4qa0QG3t4LRx9fNi6bGCazaPLXvpeNQNFnBF4DS1cdOvcv8FJVjHALnS-bQqtLT
-    ItfaLuApbyh9zRl7nd7Ye-iLm2MeXCtVqCO6Bo-C7JHrkxrcNgbdM-_>
-X-ME-Received: <xmr:Xi4qa0tZZ_pJIN74-i9zUZcDbzUWvBoRfGj6d-dFO7GCwOwtkIL0dtU7X87j1OetW6qyGPRicNyyBQbe7XS9LNwLqu1_6siXlqX5gg>
-X-ME-Proxy-Cause: dmFkZTFD1qY1If6p/6aCI8IIDx33ObVUXCiU5FWw/MySnElomqGixKUeQzfQSGyq0UkEbH
-    Vqncgfx2BSHvrxeqRi+h8SifkKxhbfon7TaIMSns8Zv/bne5hD8zRLLQKlhFJA9vteqixB
-    7VHeyYqgZSxkT15b4Ay8bLZAUX4D+5fhexFENlw2o/JIeF4N5BkNPjvjXKHgjhZBRNzU4e
-    M+K6R0na36ExM6rDoigHVIKtzlKkfTRJ6UDUMIq6BxgVJKO0vPkk0gzORvktzW8CDD5Ddf
-    PdXsgpeBt7D44jpvk6HohlYNOjSWCF/jcuP7wPyh5pE6x3ozfZni+w78sdj9aoCVRNUnLD
-    zcgy68Kw/ahm3LNQgS6GBXBzrtrEUI8M72nUHG3QBcnX+he9lYWHSWxrg/B/s5AP37tZst
-    kbxSq1azQxNJFb8+IIpVldwFaKxg7/ZVPwaAk4om/26vaJ1Ygk6iW50GiVQLk5dvfRrL/Y
-    Gm2lDFZyntnZX1IUDye7ZVZ5UhVTn1X6xy70E+CRAKRjfZt5jNuY66TTabodb7pvxxDBq9
-    iIA1+ZPT3CYBleIBzq48VN+BH2IMrakN9VL2nWtAI4Dqv1P3xjdn5QwgwDCGr2Ycl2Cm15
-    bgsyM/NEAJ44v76MjiyAyU63GaxfeKlrYdWXVIVUV12kyvy5svOfCWReJ5dA
-X-ME-Proxy: <xmx:Xi4qa2AyYOvEaWKrk1hZe25x3fLpBJnAAcH7FOZLI2lQSzaKOsKUqg>
-    <xmx:Xi4qa1M2aHWscuAztmov-FtHEmT3C1ZqJB0ijM9jS196G_I4G5467A>
-    <xmx:Xi4qa50boA8mVaCloRALBpy7AOU829cUS2YC1hmAKap_PCo1LEm4wQ>
-    <xmx:Xi4qa44MdyV5pDZrOCJyG2BurytCjd5XrdXuH_AFn38oMkv0HnkeQg>
-    <xmx:Xi4qaw3CGBwtaILW2ZovmeDmMCWYcUe6QrBy88TvWlXk4cfIy3hxZEKa>
-Feedback-ID: ieb4144f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 03:01:33 -0500 (EST)
-From: John Ericson <mail@JohnEricson.me>
-To: Alejandro Colomar <alx@kernel.org>,
-	linux-man@vger.kernel.org
-Cc: Ian Kent <raven@themaw.net>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=E3eYoZHJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XV2cdgPW/V4MwUIkj2XeHJqk8spYWlSCAq1wAp4B37EF1PjBV5cEBb9rnvcXjPsLSXxYPp6HuXGWAsFGj5sMkX3Yp0TiscZd0PJc1DUZM0fW5EbdA+9sejCCJHhS7rB7VqJgwP5tFY5NWqF2jGVqih1qPjs5U1JVew8bLJ9+FZ1JVucABbsdT/4P+FGWCpiV151dJ9zLlV0LMgHTF1sRnT84QUiO9uuy2Eej6RZ9u7ty5LahUucbeTnlvbACCARoI/WF92msIndS1iislH5MiBibK0CY8l10fI918C1glwJYePs4f9T7IBm7+Ak7ShXd9riKJ9CgSQou2OB/l6AWAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PJpOe3Vej5ZVlH/u0aTIb3kEdpQnUgFVpNh01gSQYUY=;
+ b=ZmiVIRlYIcnSmkAY2MG1fWtGKRwFasVPdGQRacWjvykVBv0emexw0PxcaEfRyYeribG0i1mR04N+huReVFJ3zKtgOK2ubd7YxfNpjHCju5w3au9CqMAucujaYHeoClCwq/3JOC5G44b0zVnIV1OK+Na8bnywsny/S35YoA85l28E5z6bu5cfun4vreRIdbiqs9b+XyVmhSNdc3o6tpxKg6XB1m3kIZnafclj6/ynPXEABO6kqSAdNQ4jnd0SgkbMxPprxvx1C+CJ+bNUaqM+x2yrDrC2h+AcDiXOqshcp9zYMTn2x3H5UD2fxMRPKJg77R3X6JpoCT2HCdMcrGLIOA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=PJpOe3Vej5ZVlH/u0aTIb3kEdpQnUgFVpNh01gSQYUY=;
+ b=E3eYoZHJl6tLVX0yKgwxxTLCGfdJ4GJgpWWUswy40dYRPbLibcEfozqMB2PGQinjqJikhCyHe+jwwvBMKhqgnWGyONTSvZtxGvj0adixCUzsO8hJoaF6rj0jszwHMqh80eBbNBXQkjChBycZZorI1YnqGPJ5qpubonFHW28fBODBujhEgYrZYb3SC04Pbba9C3SZTK+GHu++bWBp//iFggve/ucaEKQvPpkyPTlPGBvLczFlfHOinWiyNYJ7OQYA5xqkpGtkcgpVbApghaq9ZawrzQdJCkSMVYcl3QWe55+OhERHgdk4wRHJVrr5Q9tH//cckxJa1IpkvFGkp6fBAg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHAPR12MB999224.namprd12.prod.outlook.com
+ (2603:10b6:610:302::6) by SJ1PR12MB6244.namprd12.prod.outlook.com
+ (2603:10b6:a03:455::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Tue, 22 Dec
+ 2026 08:13:07 +0000
+Received: from CHAPR12MB999224.namprd12.prod.outlook.com
+ ([fe80::e6c2:bda3:91c7:9d17]) by CHAPR12MB999224.namprd12.prod.outlook.com
+ ([fe80::e6c2:bda3:91c7:9d17%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 08:13:07 +0000
+From: Kai-Heng Feng <kaihengf@nvidia.com>
+To: Jonathan Corbet <corbet@lwn.net>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Alexander Aring <alex.aring@gmail.com>,
-	autofs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Andy Lutomirski <luto@kernel.org>,
-	Jann Horn <jannh@google.com>,
 	"H. Peter Anvin" <hpa@zytor.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	Li Chen <me@linux.beauty>,
-	Farid Zakaria <farid.m.zakaria@gmail.com>,
-	Sergei Zimmerman <sergei@zimmerman.foo>,
-	linux-api@vger.kernel.org,
-	John Ericson <mail@JohnEricson.me>
-Subject: [RFC PATCH] man/man2/setns.2: Document FD_NULL_NS
-Date: Tue, 22 Dec 2026 03:00:27 -0500
-Message-ID: <20261222080027.3214231-1-mail@JohnEricson.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
-References: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
+	Rob Herring <robh@kernel.org>,
+	Jon Mason <mason@myri.com>,
+	Jesse Barnes <jbarnes@virtuousgeek.org>,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+	linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	mochs@nvidia.com,
+	Kai-Heng Feng <kaihengf@nvidia.com>
+Subject: [PATCH v2 1/4] PCI: Honor hardware MRRS limits during performance tuning
+Date: Tue, 22 Dec 2026 16:12:51 +0800
+Message-ID: <20261222081254.35582-1-kaihengf@nvidia.com>
+X-Mailer: git-send-email 2.54.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI3PR01CA0008.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:296::7) To CHAPR12MB999224.namprd12.prod.outlook.com
+ (2603:10b6:610:302::6)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -156,252 +118,302 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHAPR12MB999224:EE_|SJ1PR12MB6244:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2eafbaf0-252c-4328-748a-08df600368e3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|18002099003|921020|261028144727099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261022075727099003|261102130727099003|261026121527099003|261026140227099003|261102123227099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	5y3uwcuU7d8OLUNYCBJ8iiJRMdlddmRmf/2BirTOt2cQd+uyrVU717xyHhf+PvfdzYofn637j52p96LBUmEfHoV+IzJVqhwyBxIa8ezM6aj7NPBYpvqhixJtoijTolplhocLKlP6mErkN4f9h3qKa543uxjGvqKEeB4G4Mr3vZgubKuAwMg8kKHwwu6EPBx0+aKmvyg4PJaaqRZGmd/pKApq3Nu7SMVssbRAGWvOqLQUneEaN2K3Hsp2ln4A7jwClMvrzR6cZE16+7QDTbQPgMsuYNaciSACnzpvWKHsFZ7IRqkkFREHBDed6M7Ip8fVxVRX6eqZtYOQTnJG6PKKBeLxYh/7avtaDGsYS1zgClcSHUK0V9nhCQlNFNfkymS+n41gFuWM9YZQFQjWXiudPaRBymOHq3YfUrqWQJ1la/vhs4JPTlwbURNR1+Nm1B4eGTv8dzkEj0uj9t6yIP4n2sas9e4fv+nJ68o8v0ImDqawCth/neqYhJ+cSvL6v/KepSIWO9H0twDd3qmzbKBS87pJgmXYgQGPUEd5EEFCelYvVGHzjEv0o8OXRXkNzTWUVoXLmUt28MGsE9FjF0idn2ytse5lOudolKU7Tv92rvv2qux7ewBnELwBRM3gFnqqUPivCuYPMHy4i4QJQnjStCcrGcg0SCI1lvIeyScOPrkypmniffNRM3QM5zi6DWtYS3pNSG3gBrUv0cfeKLJAlw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999224.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(18002099003)(921020)(261028144727099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261022075727099003)(261102130727099003)(261026121527099003)(261026140227099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?5jwAYITFiUHLlx0qN52cGv2NfBCQ+pLT9mlTsksJb01task2RkEOmVeVKoNE?=
+ =?us-ascii?Q?8XouMotqnBWGfmMtZQUwiUlCmulr4MJpfjyicwxg09/hO6yi3d8hEyC82M8i?=
+ =?us-ascii?Q?KcR5P8FLqw/RTdlmsZX2Tv65je8QPg5xzEkyhLmxvWC5SEwk6rrc0JRAtEtW?=
+ =?us-ascii?Q?ViIlUvWNHM6tViqL+Qt87n1nuxjS/uIYj1xQs7Lzzh9yLijHQHS+yaDzs9bl?=
+ =?us-ascii?Q?9ZIT3SPq8FCw6uY6vUd5O2hpUzOGSDmo6FwCHC5LCKVIP2xWkhLUT+3QqsQU?=
+ =?us-ascii?Q?J1//iw/aYP5Zi0FDlZStPho9tBUnIFgjICgUQaz7KahOtFSNM/aY0UMmOWuK?=
+ =?us-ascii?Q?9dFntRLKhx+B35xKAa8z0j6uEilAUdAxnSvmFg0Sx0o5pwzGVQjdiQpWzOAS?=
+ =?us-ascii?Q?iSgM+s+YLSjvLtIWg815uR8ASexrRCyIqE12Q4vPGNns9fb7RQ+Q195TPSLQ?=
+ =?us-ascii?Q?gltdC2zdaufpxf1kUgYdPFDA8UWU9pCTEWE+5zqu2JxgxlFqEzmCogyThd0H?=
+ =?us-ascii?Q?92in0nNwqHJr+aHyKc4iSb4Fi+4hqR0lJuuWafHZKl0BbGnDh50A1thrJ+qF?=
+ =?us-ascii?Q?aslf74l3Y1fxpRSmexofeLCoOdzOdA3oLgfTBB1SZLAkjuj42I+rRwJtuqcQ?=
+ =?us-ascii?Q?JkyD0KM4gGOhezinq+93IqSpPC1dD2gILwgNAnWcOC8VUoLRKaDL5FEH+P3h?=
+ =?us-ascii?Q?fA/jHQAY9brXUtyR1orMl7WtflFSKWr+3+sjZLRhAPncyEWhso8xlAD4qsOT?=
+ =?us-ascii?Q?mojvAaeyPnX+Hugblqcn5NulYsuUFel3CBSrv6HsiGgSyMGsorPStPIrNoa8?=
+ =?us-ascii?Q?4wtSetoPJOXwvzNPxOTj6ze8UKJeKdUNnLnlUMRFT9MOYdK/67LtR95qaOnp?=
+ =?us-ascii?Q?QNpjoqZxNypIqtcVwDfmHxALFYOQ+sgRVeCin82oPSDUzmqUnMtaTsM4uo8D?=
+ =?us-ascii?Q?pM9upjUqGPWRp5Mx7jc3qx2BEG0X5pjIBHEN+biJPl5gwPQ1pjUsPED1mjGh?=
+ =?us-ascii?Q?EPY9GKo6heP0sc06rGnadH6RoNeLmrplDzOLubjfA7iKmwanieX4cGcnXW1W?=
+ =?us-ascii?Q?jeadbaeb/+dZFKbQWShK5qynXm6QYKeOLAshV1CSWe84c1s2zl84pWbLgFe+?=
+ =?us-ascii?Q?B0L0p3OgTceeexsA56ykEH9INSY107VZdP0VbCi//ZDCh1vjU/DBCahQxwZE?=
+ =?us-ascii?Q?ONfZDTVqNcOyLpsMDIokdNDM7N8sImzdVrdeyCD6mSDCNaX00+YdyF7u9fVB?=
+ =?us-ascii?Q?z/awm41muUHAYI+S4HIj3PCPu7RlcWuZwervjfWYU4zqma5OtPH4nyTePZSw?=
+ =?us-ascii?Q?MO6+AsCp9ikbjCfJqUIOFMA+5u+MyouRbvq+4kNCDPj4VJVHfxXgs+LhedGk?=
+ =?us-ascii?Q?WiXA1zoXTQQUMoGJ/ll5RVpNS3lE7VJFXwSontn+fUyWPd99NIUnTK/bpih/?=
+ =?us-ascii?Q?URpql5jGD5EDcUrD/th54Uw/E6g8bNsrdDBqnSC13tLPpEMOXjhiKQBNEIPs?=
+ =?us-ascii?Q?Sq/EaIAbO7NIKO+yYWWukIOoRSeLw4gOLUrrXh7UHtG7cyKlQg0Mv9SHYhyA?=
+ =?us-ascii?Q?+nEBh0Cw92EW7ldXHRt9ktucbnqF9FitQSsSEXptkWREvYR6f4I3ieZJzb0B?=
+ =?us-ascii?Q?v3ozEEPBb6upJJgc/b6UT82CwmcYUBCyA5WzMijL8n3eFUsuk+15uzXEqnRg?=
+ =?us-ascii?Q?os0TJGY/tWg9d5RCpUugZ6zx0fxL9ngaqQkTxCcCYSdYvt4oP7KIulEs9v9e?=
+ =?us-ascii?Q?uiHzQ1IVHA=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2eafbaf0-252c-4328-748a-08df600368e3
+X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999224.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:13:07.3636
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: SZRNVwrM+tjgnFrekumVmg+z9K5q4qqc0vQfWFexOspWER4lwhQ2o/dKApYVseksmzfGc1LkK2NPqZ9oTj1xcw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6244
 
-setns(FD_NULL_NS, CLONE_NEWNS) moves the caller into the null mount
-namespace, with root and cwd on failfs. This exact command, and the
-concept of "not being in a mount namespace" are both described within.
+With pci=pcie_bus_perf, enumeration can program an MRRS above a
+controller limit before the enable fixup runs. A subsequent driver
+call to pcie_set_readrq() can also undo the fixup.
 
-The intent is that there will be more types of namespaces for which a
-process doesn't need to be in a namespace of that type, in the future. The
-docs are structured with this intent in mind.
+Record the existing Keystone, AM654 PG1, R-Car Gen4 and Xeon x2
+limits on the host bridge. Apply them to performance-mode requests
+during enumeration and from drivers. Compute the limit before
+comparing MRRS to the current setting so the kernel tries to lower
+an excessive firmware value even when MRRS already equals MPS.
 
-Signed-off-by: John Ericson <mail@JohnEricson.me>
+For the BCM5719, check the ASIC revision when a request exceeds
+2048 bytes. Keep the cap if the revision read fails and check again
+on the next request. Leave the enable fixup specific to A0.
+
+Retain the existing enable hooks and keep the MPS ceiling in place.
+A later change will retry smaller values after an ignored write.
+Those attempts also need to stay within the hardware limits.
+
+Fixes: b03e7495a862 ("PCI: Set PCI-E Max Payload Size on fabric")
+Signed-off-by: Kai-Heng Feng <kaihengf@nvidia.com>
 ---
- man/man2/setns.2 | 181 ++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 180 insertions(+), 1 deletion(-)
+ arch/x86/pci/fixup.c                        |  1 +
+ drivers/pci/controller/dwc/pci-keystone.c   | 18 ++++++++----
+ drivers/pci/controller/dwc/pcie-rcar-gen4.c |  4 ++-
+ drivers/pci/pci.c                           | 13 +++++++--
+ drivers/pci/pci.h                           |  8 ++++++
+ drivers/pci/probe.c                         |  2 +-
+ drivers/pci/quirks.c                        | 32 ++++++++++++++++-----
+ include/linux/pci.h                         |  2 ++
+ 8 files changed, 64 insertions(+), 16 deletions(-)
 
-diff --git a/man/man2/setns.2 b/man/man2/setns.2
-index 9e9315b38..81162217d 100644
---- a/man/man2/setns.2
-+++ b/man/man2/setns.2
-@@ -34,6 +34,10 @@ directory (or a bind mount to such a link);
- .IP \[bu]
- a PID file descriptor (see
- .BR pidfd_open (2)).
-+.IP \[bu]
-+the special value
-+.B FD_NULL_NS
-+(since Linux 7.6).
- .P
- The
- .I nstype
-@@ -149,6 +153,72 @@ setns(fd, CLONE_NEWUSER | CLONE_NEWNET | CLONE_NEWUTS);
- .EE
- .in
- .\"
-+.SS fd is FD_NULL_NS
-+Since Linux 7.6,
-+.\" commit: nsproxy: let setns() enter the null mount namespace
-+.I fd
-+may be the special value
-+.BR FD_NULL_NS ,
-+which refers to the absence of a namespace.
-+In this usage,
-+.BR setns ()
-+.I unsets
-+the calling thread's
-+.I nstype
-+namespace,
-+removing the thread from the namespace of that type it was in before,
-+if it was in one.
-+Threads not in any namespace of a given type
-+are as isolated from each other
-+as they are from threads in some namespace of that type.
-+For such a thread,
-+the corresponding
-+.B CLONE_NEW*
-+flag of
-+.BR clone (2)
-+and
-+.BR unshare (2)
-+has its usual requirements and side effects, but no main effect.
-+It leaves the thread (or the new child)
-+not in any namespace of that type,
-+because there is no namespace to either clone or share in that case.
-+.P
-+.B FD_NULL_NS
-+must be paired with an
-+.I nstype
-+that explicitly names the type of namespace to be unset.
-+An argument of 0 is rejected,
-+because
-+.B FD_NULL_NS
-+does not refer to any type of namespace in particular,
-+so there is no type to infer.
-+Currently, only
-+.B CLONE_NEWNS
-+is supported,
-+but the intent is to support more types in the future.
-+.P
-+As an example of
-+.B FD_NULL_NS
-+usage,
-+the following unsets the mount namespace of the calling thread,
-+without needing
-+.B CAP_SYS_CHROOT
-+(see
-+.I "Not in any mount namespace"
-+below):
-+.P
-+.in +4n
-+.EX
-+prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
-+setns(FD_NULL_NS, CLONE_NEWNS);
-+.EE
-+.in
-+.P
-+The meaning of not being in any namespace varies per type.
-+It is therefore described under
-+.I "Details for specific namespace types"
-+below for each namespace type that supports it.
-+.\"
- .SS Details for specific namespace types
- Note the following details and restrictions when reassociating with
- specific namespace types:
-@@ -195,18 +265,99 @@ and
- capabilities in its own user namespace and
- .B CAP_SYS_ADMIN
- in the user namespace that owns the target mount namespace.
-+If the caller also joins a user namespace in the same call
-+(by specifying both
-+.B CLONE_NEWUSER
-+and
-+.B CLONE_NEWNS
-+with a PID file descriptor),
-+.\" See kernel/nsproxy.c:validate_nsset()
-+the caller's own user namespace
-+(and not the one that owns the target mount namespace)
-+is the one joined.
- .IP
--A process can't join a new mount namespace if it is sharing
-+A process can't join a new mount namespace,
-+or leave its mount namespace,
-+if it is sharing
- filesystem-related attributes
- (the attributes whose sharing is controlled by the
- .BR clone (2)
- .B CLONE_FS
- flag) with another process.
- .\" Above check is in fs/namespace.c:mntns_install() [3.8 source]
-+.\" and, for leaving it, fs/namespace.c:mntns_install_null()
-+.IP
-+.\" See fs/namespace.c:mntns_install()
-+Joining a mount namespace resets the caller's root directory
-+and current working directory to the root of that namespace.
-+This is only where they start:
-+as usual, they may later be changed with
-+.BR chroot (2)
-+or
-+.BR fchroot (),
-+and
-+.BR chdir (2)
-+or
-+.BR fchdir (2).
- .IP
- See
- .BR user_namespaces (7)
- for details on the interaction of user namespaces and mount namespaces.
-+.RS
-+.TP
-+Not in any mount namespace
-+A thread not in any mount namespace has no mount tree
-+and can never change mount state, regardless of its capabilities.
-+.IP
-+When a thread leaves its mount namespace,
-+its root directory and current working directory are reset
-+to the root of
-+.IR failfs ,
-+on which every lookup fails,
-+even if the thread was already not in any mount namespace.
-+Without
-+.BR CAP_SYS_CHROOT ,
-+this is allowed under
-+.I no_new_privs
-+(see
-+.BR PR_SET_NO_NEW_PRIVS (2const))
-+when not in a
-+.BR chroot (2).
-+A root directory that is already
-+.I failfs
-+does not count as being in a
-+.BR chroot (2)
-+for this purpose.
-+.IP
-+.\" See fs/namespace.c:mntns_install_null()
-+.B CAP_SYS_CHROOT
-+is checked in the same user namespace
-+as when joining a mount namespace.
-+.IP
-+When a thread not in any mount namespace calls
-+.BR execve (2),
-+set-user-ID and set-group-ID mode bits and file capabilities are ignored.
-+This is actually not a special case,
-+but follows from the general rule that they are ignored
-+for any file on a mount
-+outside the mount namespace of the caller.
-+.IP
-+.\" See fs/namespace.c:copy_mnt_ns()
-+Such a thread can't create an empty mount namespace either,
-+since that contains a copy of the root mount
-+of the current mount namespace
-+(an empty, immutable directory),
-+and there is no current root mount in this case.
-+Concretely,
-+.B CLONE_EMPTY_MNTNS
-+and
-+.B UNSHARE_EMPTY_MNTNS
-+fail with the error
-+.BR EPERM .
-+.IP
-+Joining, via a PID file descriptor, the mount namespace of a thread
-+not in any instead removes the caller from its own to match.
-+.RE
- .TP
- PID namespaces
- In order to reassociate itself with a new PID namespace,
-@@ -305,6 +456,23 @@ is a PID file descriptor and
- .I nstype
- is invalid (e.g., it is 0).
- .TP
-+.B EINVAL
-+.I fd
-+is
-+.B FD_NULL_NS
-+and
-+.I nstype
-+is not
-+.BR CLONE_NEWNS .
-+.TP
-+.B EINVAL
-+.I fd
-+is
-+.B FD_NULL_NS
-+and the caller shares filesystem
-+.RB ( CLONE_FS )
-+state with other processes.
-+.TP
- .B ENOMEM
- Cannot allocate sufficient memory to change the specified namespace.
- .TP
-@@ -312,6 +480,17 @@ Cannot allocate sufficient memory to change the specified namespace.
- The calling thread did not have the required capability
- for this operation.
- .TP
-+.B EPERM
-+.I fd
-+is
-+.BR FD_NULL_NS ,
-+the caller lacks
-+.BR CAP_SYS_CHROOT ,
-+and either it has not set
-+.I no_new_privs
-+or its root directory is neither the root of its mount namespace nor on
-+.IR failfs .
-+.TP
- .B ESRCH
- .I fd
- is a PID file descriptor but the process it refers to no longer exists
+diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
+index 795d81c7a4de..ba0b1accf303 100644
+--- a/arch/x86/pci/fixup.c
++++ b/arch/x86/pci/fixup.c
+@@ -321,6 +321,7 @@ static void pci_xeon_x2_bifurc_quirk(struct pci_dev *pdev)
+ 		return;
+ 
+ 	bridge->no_ext_tags = 1;
++	bridge->mrrs_limit = 128;
+ 	bridge->enable_device = limit_mrrs_to_128;
+ 	pci_info(pdev, "Disabling Extended Tags and limiting MRRS to 128B (performance reasons due to x2 PCIe link)\n");
+ }
+diff --git a/drivers/pci/controller/dwc/pci-keystone.c b/drivers/pci/controller/dwc/pci-keystone.c
+index ebf341b45cd6..529b415168a3 100644
+--- a/drivers/pci/controller/dwc/pci-keystone.c
++++ b/drivers/pci/controller/dwc/pci-keystone.c
+@@ -524,13 +524,19 @@ static int ks_pcie_start_link(struct dw_pcie *pci)
+ 	return 0;
+ }
+ 
++static bool ks_pcie_is_am6_pg1(struct keystone_pcie *ks_pcie)
++{
++	u32 val = ks_pcie_app_readl(ks_pcie, PID);
++
++	return ((val & RTL) >> RTL_SHIFT) == AM6_PCI_PG1_RTL_VER;
++}
++
+ static void ks_pcie_quirk(struct pci_dev *dev)
+ {
+ 	struct pci_bus *bus = dev->bus;
+ 	struct keystone_pcie *ks_pcie;
+ 	struct device *bridge_dev;
+ 	struct pci_dev *bridge;
+-	u32 val;
+ 
+ 	static const struct pci_device_id rc_pci_devids[] = {
+ 		{ PCI_DEVICE(PCI_VENDOR_ID_TI, PCIE_RC_K2HK),
+@@ -588,10 +594,7 @@ static void ks_pcie_quirk(struct pci_dev *dev)
+ 		if (!ks_pcie)
+ 			return;
+ 
+-		val = ks_pcie_app_readl(ks_pcie, PID);
+-		val &= RTL;
+-		val >>= RTL_SHIFT;
+-		if (val != AM6_PCI_PG1_RTL_VER)
++		if (!ks_pcie_is_am6_pg1(ks_pcie))
+ 			return;
+ 
+ 		if (pcie_get_readrq(dev) > 128) {
+@@ -840,6 +843,11 @@ static int ks_pcie_host_init(struct dw_pcie_rp *pp)
+ 	if (ret < 0)
+ 		return ret;
+ 
++	if (!ks_pcie->is_am6)
++		pp->bridge->mrrs_limit = 256;
++	else if (ks_pcie_is_am6_pg1(ks_pcie))
++		pp->bridge->mrrs_limit = 128;
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+index 05556a3dc725..37107ac27c5c 100644
+--- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
++++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+@@ -616,8 +616,10 @@ static int rcar_gen4_pcie_host_init(struct dw_pcie_rp *pp)
+ 	struct rcar_gen4_pcie *rcar = to_rcar_gen4_pcie(dw);
+ 	int ret;
+ 
+-	if (pp->bridge)
++	if (pp->bridge) {
++		pp->bridge->mrrs_limit = 256;
+ 		pp->bridge->enable_device = rcar_gen4_pcie_enable_device;
++	}
+ 
+ 	rcar_gen4_pcie_host_perst_assert(pp, true);
+ 
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 7c6f2aba8144..b5f42727ed0f 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -5926,6 +5926,16 @@ int pcie_get_readrq(struct pci_dev *dev)
+ }
+ EXPORT_SYMBOL(pcie_get_readrq);
+ 
++int pcie_mrrs_hw_limit(struct pci_dev *dev, int rq)
++{
++	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
++
++	if (host->mrrs_limit)
++		rq = min(rq, host->mrrs_limit);
++
++	return pci_quirk_mrrs_limit(dev, rq);
++}
++
+ /**
+  * pcie_set_readrq - set PCI Express maximum memory read request
+  * @dev: PCI device to query
+@@ -5952,8 +5962,7 @@ int pcie_set_readrq(struct pci_dev *dev, int rq)
+ 	if (pcie_bus_config == PCIE_BUS_PERFORMANCE) {
+ 		int mps = pcie_get_mps(dev);
+ 
+-		if (mps < rq)
+-			rq = mps;
++		rq = pcie_mrrs_hw_limit(dev, min(rq, mps));
+ 	}
+ 
+ 	firstbit = ffs(rq);
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 77efa4c5c960..f4761942d3ff 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -129,6 +129,8 @@ bool pcie_cap_has_lnkctl(const struct pci_dev *dev);
+ bool pcie_cap_has_lnkctl2(const struct pci_dev *dev);
+ bool pcie_cap_has_rtctl(const struct pci_dev *dev);
+ 
++int pcie_mrrs_hw_limit(struct pci_dev *dev, int rq);
++
+ /* Standard Capability finder */
+ /**
+  * PCI_FIND_NEXT_CAP - Find a PCI standard capability
+@@ -1192,8 +1194,14 @@ struct pci_reset_fn_method {
+ extern const struct pci_reset_fn_method pci_reset_fn_methods[];
+ 
+ #ifdef CONFIG_PCI_QUIRKS
++int pci_quirk_mrrs_limit(struct pci_dev *dev, int limit);
+ int pci_dev_specific_reset(struct pci_dev *dev, bool probe);
+ #else
++static inline int pci_quirk_mrrs_limit(struct pci_dev *dev, int limit)
++{
++	return limit;
++}
++
+ static inline int pci_dev_specific_reset(struct pci_dev *dev, bool probe)
+ {
+ 	return -ENOTTY;
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 89a7c52ac3e5..b21f578ffa4d 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -2988,7 +2988,7 @@ static void pcie_write_mrrs(struct pci_dev *dev)
+ 	 * device or the bus can support.  This should already be properly
+ 	 * configured by a prior call to pcie_write_mps().
+ 	 */
+-	mrrs = pcie_get_mps(dev);
++	mrrs = pcie_mrrs_hw_limit(dev, pcie_get_mps(dev));
+ 
+ 	/*
+ 	 * MRRS is a R/W register.  Invalid values can be written, but a
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 4a02fc80755d..01375476a744 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -2683,18 +2683,36 @@ static void quirk_via_cx700_pci_parking_caching(struct pci_dev *dev)
+ }
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_VIA, 0x324e, quirk_via_cx700_pci_parking_caching);
+ 
+-static void quirk_brcm_5719_limit_mrrs(struct pci_dev *dev)
++static u32 brcm_5719_chip_rev(struct pci_dev *dev)
+ {
+ 	u32 rev;
+ 
+ 	pci_read_config_dword(dev, 0xf4, &rev);
++	return rev;
++}
+ 
+-	/* Only CAP the MRRS if the device is a 5719 A0 */
+-	if (rev == 0x05719000) {
+-		int readrq = pcie_get_readrq(dev);
+-		if (readrq > 2048)
+-			pcie_set_readrq(dev, 2048);
+-	}
++int pci_quirk_mrrs_limit(struct pci_dev *dev, int limit)
++{
++	u32 rev;
++
++	if (limit <= 2048 || dev->vendor != PCI_VENDOR_ID_BROADCOM ||
++	    dev->device != PCI_DEVICE_ID_TIGON3_5719)
++		return limit;
++
++	/* Keep the cap if the ASIC revision cannot be read. */
++	rev = brcm_5719_chip_rev(dev);
++	if (PCI_POSSIBLE_ERROR(rev) || rev == 0x05719000)
++		return 2048;
++
++	return limit;
++}
++
++static void quirk_brcm_5719_limit_mrrs(struct pci_dev *dev)
++{
++	/* The enable fixup applies only to the 5719 A0. */
++	if (brcm_5719_chip_rev(dev) == 0x05719000 &&
++	    pcie_get_readrq(dev) > 2048)
++		pcie_set_readrq(dev, 2048);
+ }
+ DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_BROADCOM,
+ 			 PCI_DEVICE_ID_TIGON3_5719,
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 4c1b1e557a60..9fc03a5e6504 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -660,6 +660,8 @@ struct pci_host_bridge {
+ 	void (*disable_device)(struct pci_host_bridge *bridge, struct pci_dev *dev);
+ 	int (*reset_root_port)(struct pci_host_bridge *bridge, struct pci_dev *dev);
+ 	void		*release_data;
++	/* pcie_bus_perf MRRS cap in bytes (power of 2, 128-4096), or 0 */
++	u16		mrrs_limit;
+ 	unsigned int	ignore_reset_delay:1;	/* For entire hierarchy */
+ 	unsigned int	no_ext_tags:1;		/* No Extended Tags */
+ 	unsigned int	no_inc_mrrs:1;		/* No Increase MRRS */
 -- 
-2.56.1
+2.54.0 (Apple Git-157)
 
