@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936586;
-	b=nFGxELLnbRb+Qu2KCGZRZnzXgmh+KzJXIuUAxPkX1diBmjrdFiWcNe8VbL5j3QoTL6kr
-	 5YqFb6NXRMt4m5+wW7j8R0+0mVsDDDG1Aa9Ep6KKzM+7zGDJpJLK4SH+NFtOTR8CWHQCN
-	 U7OKkntpTejOOj/qPX+VnMMzwIMu+XL1B34tj6kFK4cETwZH1w0OCjuNcEESVpSl8H/ur
-	 346+IhsWZW9MtfeiJDccDnbKyxMCUqnnUpMPPhM4/AN7DlUzvMZ9u1GM0wxzQQaV4pwYu
-	 ld+WUfSK+lld6dvj5ROHDU5yuaxt2D/20GPPxnPcuvCbVr3Knzr8GoKYMG4yTBuI6ZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936586;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Message-ID:In-Reply-To:
-	 References:MIME-Version:Date:Content-Type:Content-Transfer-Encoding;
-	bh=/Vf/Fjy1NmEA0AFCwd9iUwcjSvG2x79uKRHc+cjsUM8=;
-	b=YEs/WKCRWRMwaQF+YPI5y17PQYKztO7YqkJaJFHaHXK1RvVWwPQQmUyr7yz1Q2/dmi+V
-	 i3nvy3eN9fMNLQxDUVTjvtL0wRLRzKimS5WKi4zxaPrDYFUBoBa67M8wup/iTlj1+vqmi
-	 +rw+ATfoqliKf8OmTmxkRIRXptod+gwwkElxbf38b3Uqne/CbUcUHssrX8rn2FqyvdOgN
-	 ZA9DJMfEkEKNtzbwVVWbLM9FvR1kLt0i9pEnXmddJuSoPe1fdYtS1G2vbEoLbGTuL7acx
-	 IN85SvKZ+8owkPgDPFROD5Vjhy4/ywNaBTXVGSucpCCkbcGRIxcr3V2MiVHF9Bq2zvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PusKD9Vf;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PzHlFHBU;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797936616;
+	b=LUTZfRHYXbgxYHoPnj6pez6K6zrN43AL0siN5qlLqJQyrRWXHbtVwZ+cbMV2Q4Syxl8a
+	 6P4coKhfFkdKZ1FE0FSp0JSLXo+Jkef2mZ+RNUVy4I6/aamqV2EZSGWFkyh/QKBsJ/i6A
+	 pwl6Zuv5c4eTiyG1Gtiv7fI41oC6bsk8itrs44C0/gYARIT0YOvW05btCe349tC8AEB+w
+	 ztWq+jVT+dbIpfqIPUcErkiC0sWs4i+DDo55KYy4BHWtLjS2zWSrhUF48z/1zRXVSjZf4
+	 ZFTBERa1ToRIs7BpIOu9p5sqecdYDcsdbOcFHxQLI8C7xWVpbvwoXoHki8qixUBeydQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936616;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=9raL1pNcIzO+RQjqy1UGX8CMJnQM7hqUBmXfyrHBV2E=;
+	b=dms5/l7oK+l32drNKsM1PUjhe4vGIaK/oHPEjMNv38uNj40B6lFVTHc8YdElW1uM+knB
+	 2d1eUFiUxRvsFox08ZjoAEx/J99ex1Ux3dTgbmBiLObr/aw6ggQHmP9pPVpyXw7dOgYsE
+	 voRGhNfdDMi4hM94nws8RmjhDKagSnFLtkTGJb572YEVXIn8X3cCu0mc+AqOjkoCyiwcW
+	 LAdK/KQHdDtGsWnIwSVEVm6ZPVei0UWNA/4Z/4Pj42WUzlJ9BD5G1tMnFRMty1HJb2KGu
+	 N6UChYEpOVXMB0Uk5vZCQRm/Tft/ielJoZmtF25XFuSPjG2ozn12VgHmVL+poOI8IUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUuAeDtP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7699B606A334;
+	Tue, 22 Dec 2026 10:50:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUuAeDtP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797936616;
+	b=BrHrQ7VJUA/8jA0Td7VNOCxvadau/yhWEk/9g3SmO6TTRNbY2qKdOlaCs00j/3vlYgH5
+	 Q/+LIyOO7URi/9q1c4KDjMdny/da07oVrNo2GKW+Xg/M5tMnt4MwKRqLX+si/nZjERwnz
+	 Vk+XTcT2cclFZhginOHxKJFfNqW1ORPvGlOlQXNKWVNyJA/SzxcjmsTERa8K4Gmz+LGtc
+	 m9VCwFEsvhRDxt/nCQZ3OvILKL7sfgKwLM7drBBvSFBBV15pVGMU3R9L8Qbd34laiAjiA
+	 57tUlvLxtmUbTxqrSyZuAd+nVV0UpzapawY1oLR443GrN/BOHVhnJvGvczrRr1x8y+w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797936616;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9raL1pNcIzO+RQjqy1UGX8CMJnQM7hqUBmXfyrHBV2E=;
+	b=trBJ3sXJU8s2fpQMO5VjOcOTXcFo7DSV+cSRBtkmk7vMk51OaqQg1l0ksqqDwDI7p7H0
+	 Jh2/yWMBwW53WZW9jmpgV/9f5EiqhhzES0JuATN0R6a+G+/yM+pwu0VQ+9FkiRmiCYLmQ
+	 gi4Y+9HznLGOKh1sc2yXxyZXmclgu94yxq3sHdqXPwyQIbXI+xGMR303I4qZKS1OyT+Vi
+	 9N8j0G4fsJ+JPvaSZdlMObRyuYpe+4jMO0dYc7txZLKhTH9gTTLj4SGJm0x7QrcHuEk/r
+	 vvGihioX+arasQWw2v/lvpSvn3/fbVp2ISj0ESiUWPWhKYR/zxIkRS8v1an3HK8oeOw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BDCA606A336
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 10:49:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BDCA606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PusKD9Vf;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PzHlFHBU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797936585;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/Vf/Fjy1NmEA0AFCwd9iUwcjSvG2x79uKRHc+cjsUM8=;
-	b=PusKD9VfnJnBrOO4s/YEHjOB8JjTeuMntOzHolAFKyyb962F0t/kzQ+bV1fFtbOpVsVZfH
-	VUvjYgdge40O6+N+mSD+YMwf1tYk2YcGo3GUXGYBqSLpxkQNhQVSCmtR6/bs1q2kujITch
-	LW6mwUBrB+zgaT8q2GH5IIQ6l/3/d8U=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-312--kA3ZkCNMxulWuFqPXlcsQ-1; Tue, 22 Dec 2026 10:49:43 +0000
-X-MC-Unique: -kA3ZkCNMxulWuFqPXlcsQ-1
-X-Mimecast-MFC-AGG-ID: -kA3ZkCNMxulWuFqPXlcsQ_1797936582
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bdd3968dfaso2377325e9.2
-        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 02:49:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797936582; x=1798541382; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:date:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/Vf/Fjy1NmEA0AFCwd9iUwcjSvG2x79uKRHc+cjsUM8=;
-        b=PzHlFHBULMidZWc888NOse6sJcdAx2M9edZknfVPqEBF3iuz7DbUx43mI1Ov+LSVpl
-         XI+ruPEI41jlb7SsAjuP7f/UEw330YgZKTV38xteP9KghWY1+i8r94NOMnlQywN/7Iyp
-         hAqxbzj+Pz/rMuFngPrXxm0jTcKYDEyNr/g0XZD6TSMJ5gXP0ePwS64MYTmWj8zt09pd
-         qjEyt7dtemXurK5yZLwdPm7GoUAOCa7zSbSLTWKE3VEV2eHPc0JKIUciFWB7mHghb0Gi
-         uifTlcF4ppG4/76wCesLJXg0rTJT1r9aT+m42EZHG2ZN4ADfSfusHwgVt7KmfdiptemY
-         sQIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797936582; x=1798541382;
-        h=content-transfer-encoding:content-type:date:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/Vf/Fjy1NmEA0AFCwd9iUwcjSvG2x79uKRHc+cjsUM8=;
-        b=vvGaUYquhnREk98Spka93AZFTU2znN4UPgbnkO0xMjfIEOMuunlOkVBmFL/wo41Fez
-         RSYJP5Wp5vgvBjOpmKBlh1Ts+tc0p9Ia+cfhak9/FXbwi10dNpTU4d5zkqbm9pYMed2r
-         Aeod+X8XLwUWT+KHjpRsrN2OGx6oRC6sTvSL+c3rdju3uTfO36VmXmWy813gL7iUGjTm
-         QaDs4JYL9e2G7OgUpnw8RGbFU1KtrUsC2q0R9Qpa9moTkVEb59dCgRCVH+Urdz2sz5oL
-         npI3RZ+Pi0/0T/Tzkhd6dFp0Y7DQ9f8qs0b12dK0/XCQxRUMOB+mG/tyhcHuOCfnHPu3
-         Pqyg==
-X-Forwarded-Encrypted: i=1; AL+hErGvMQKRkpS6Ijb3JJL0pmb4QUVtexAp8Ed95eh+izEMADjW65ULGLGL7MKbYUs3bOnyhZBSrjLZfGI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFt+Fu8N84tWCbJ9Q31uuIXZR+vM3yVFNn8pZ72YxBOB6oewwap
-	0LUdVTQsgwYJHLlA7IBgncgbkmeblbMgZMcmkB7fa04tn9ltqiUdRVJcnSlFIF7/1JmPg3hcyIX
-	2Q/+Pwpq4VP9AllMxHN+palvGxRmYfv5Ft9Nw3HHFRPbBuxvm7adBz/nMrKI9gg==
-X-Gm-Gg: AZFdTZfk63LinmZyj7kuzbhPLMF+4A9DsTwMP92RBpmCxK8DZLJwXjWRz2ZlXT+NYes
-	bWTk9LWcqIdi4QGMyvJl5UBbs/9QTja+bI93qzXCNHnDrUoWaRSrwQ+JXwCnNlR+IETcrjLC7IV
-	MdZHYe52Kl2Ivw2J3P6ulU0vWf+56TBb8oWEf59iy6t4lUS+GXzp4XtW2q7Mpms5xggY+G0is8m
-	9v1GlXX1murwWc0rOO7LIVo367P3yLgQIDhAS9/QBaeb0uvNly5damF99qqrKFiLztOycU5D8ae
-	Nl1+gdi8MAtAzE6DQ+o9J8weo2q3FMwbe0z9mq5bM4F4Pna28jw/WY9BZI5wSjB1OTfRyW8YDYO
-	WdW6BqaFzHa5P9vmviLYwlksOUqGYxTD0hXf6p4vyb3GQxP9hJJjFQNQkWQ==
-X-Received: by 2002:a05:600d:82e4:b0:4bd:84dc:6b3c with SMTP id 5b1f17b1804b1-4bdcf8e39a2mr28333015e9.27.1797936582436;
-        Tue, 22 Dec 2026 02:49:42 -0800 (PST)
-X-Received: by 2002:a05:600d:82e4:b0:4bd:84dc:6b3c with SMTP id 5b1f17b1804b1-4bdcf8e39a2mr28332735e9.27.1797936582088;
-        Tue, 22 Dec 2026 02:49:42 -0800 (PST)
-Received: from [127.0.0.1] ([185.168.96.228])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc9667de5sm68268185e9.3.2026.12.22.02.49.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:49:41 -0800 (PST)
-From: "Gabriele Monaco" <gmonaco@redhat.com>
-To: kmehltretter@gmail.com
-Cc: rostedt@goodmis.org, corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com, namcao@linutronix.de, peterz@infradead.org, mingo@redhat.com, linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rv: opid: Allow self-wakeups with interrupts enabled
-Message-ID: <hylki-gnLLLP5DI3g6wBuLdy@redhat.com>
-In-Reply-To: <ayXSX2_rWiK_St1p@gmail.com>
-References: <20261202021108.32564-1-kmehltretter@gmail.com>
- <c44a417bf01b89ad13819d2b4d5cd08c43f03a41.camel@redhat.com>
- <ayXSX2_rWiK_St1p@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id D49AC1F000D9;
+	Tue, 22 Dec 2026 10:50:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797936616;
+	bh=9raL1pNcIzO+RQjqy1UGX8CMJnQM7hqUBmXfyrHBV2E=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=DUuAeDtPxDt0CIVguaoG3XYULd9/PakgvSyM4E48GXWo9hzBLreBUoHh8Ic8KkFI+
+	 wKWHyjiQaXGRUjcFqjUGCphcRHucl+SvlXxUeNkFwDins/kVBjCqsutSOZ1mrK3J5R
+	 l75FpkAgUVifC5IytuoPu590erJXrgZ5TxHt8fmDHeJ63HsGnl3oY2x0al5rkaEjGm
+	 TNMrcrvrURcJHeg+N/kQXD990ThJXHQ0xVJDTYo1GCt5RmCmY5K/VOjIPN3XzjLB8n
+	 TLjbB0gu7xqX1bZ39NkAoC2avn1Ig1Xdn6BYOjNNq8stLt/kGCfPTf/fN+T9F69Kxx
+	 uR7GVj77uuOfw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 64D795673F;
+	Tue, 22 Dec 2026 10:50:15 +0000 (UTC)
+From: Aliaksandr Samatyia via B4 Relay <devnull+grubian2.gmail.com@kernel.org>
+Subject: [PATCH RFC 0/3] kconfig: check fragments before expanding defaults
+Date: Tue, 22 Dec 2026 12:50:08 +0200
+Message-Id: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -116,41 +83,98 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 10:49:40 +0000
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBBFr1Jm7UATrIhbwQO4FRfJdJKO1bQka
+ SmU3t1Ul+/x/1shcRROcKlWiDxLkiEUUIcKqDPBM0pbGHStT0prjT0NwYlHF43/cMgJoyOcGyT
+ TMOtzTerYQLmPkZ0sv/QD7rcrPP8yTfbFlPfoPrMmMdpoAnW76u0k7xYDLxm27QsO1t0vnwAAA
+ A==
+X-Change-ID: 20261222-kconfig-fragments-rfc-v5-ca5ee280c145
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
+Cc: Julian Braha <julianbraha@gmail.com>, linux-kbuild@vger.kernel.org, 
+ Aliaksandr Samatyia <grubian2@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, linux-doc@vger.kernel.org, 
+ linux-mips@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2680; i=grubian2@gmail.com;
+ h=from:subject:message-id;
+ bh=39comY30vlb4hmPHtHwGbERAJz7N/rdls9pdszcrVeQ=;
+ b=owJ4nJvAy8zAJXbqtMauyecKFzGeVktiyNYKfcpn6Hw46+CC2JbNdv7Sb80Ose+u/Jp4PNpay
+ 3fVkYQz0353lLIwiHExyIopsvjaSE424eU69229JDPMHFYmkCEMXJwCMBFTC4Y/XFtOXC48+rsh
+ 970G3+H+ztBvVzQajux6xZU3+YLz0vYbDxj+u7HY8jiprg63ZN2/9ZLwnqhi+QPfS+T4Pbsdqr2
+ fvfvDCwDhZ0xB
+X-Developer-Key: i=grubian2@gmail.com; a=openpgp;
+ fpr=4D3C1993340D0ACEF6AF1903CACB28BA93CE71A2
+X-Endpoint-Received: by B4 Relay for grubian2@gmail.com/default with
+ auth_id=1963
+X-Original-From: Aliaksandr Samatyia <grubian2@gmail.com>
+Reply-To: grubian2@gmail.com
 
-Hi Karl,
+Hi,
 
-On 19 Dec 2026 at 01:47, Karl Mehltretter wrote:
+Nixpkgs builds kernels from an architecture defconfig and a shared set
+of distribution settings. Expanding the defconfig before applying those
+settings can freeze a default. For example, if B defaults to A and both
+are off in the expanded .config, enabling A later leaves B explicitly
+disabled. A fragment applied to the original seed lets B follow A.
 
-...
-> So I would keep the v1 condition. The p =3D=3D current path in
-> try_to_wake_up() skips pi_lock on purpose since aacedf26fb76
-> ("sched/core: Optimize try_to_wake_up() for local wakeups") and only
-> needs preemption disabled.
->
-> If you prefer to keep the stricter check on non-RT, p =3D=3D current &&
-> (in_serving_softirq() || IS_ENABLED(CONFIG_PREEMPT_RT)) also works. It
-> passes KUnit on non-RT, threadirqs and PREEMPT_RT, the SCTP test and=20
-> the
-> timer reproducer. It describes where such wakeups happen today rather
-> than what try_to_wake_up() requires, though.
->
-> Would you prefer that?
+This RFC proposes reading a checked fragment in conf before calculating
+defaults. For example, put the following in local.config
 
-Alright, thanks for the analysis. Thinking about it, the condition p =3D=3D=
-=20
-current
-is already tight, such local wakeup means the sleeping sequence didn't
-even schedule, so in fact, there was no sleep at all.
+    CONFIG_NET=y
+    ?CONFIG_DUMMY=m
 
-Let's not complicate things and keep it like your V1.
-The in_serving_softirq() isn't even a structural requirements, things=20
-might as
-well change in the future and make the model obsolete with no gain.
+and run
 
-Acked-by: Gabriele Monaco <gmonaco@redhat.com>
+    make KCONFIG_FRAGMENT="$PWD/local.config" defconfig
 
-Thanks,
-Gabriele
+A missing or unavailable DUMMY produces a warning. A request for NET
+that cannot be honored fails the command. The same mechanism works
+with olddefconfig, though it cannot recover defaults already expanded
+in the input file.
+
+The last patch adds an optional module policy for fragment users.
+It prefers modules where possible while leaving boolean defaults alone.
+KCONFIG_DEFAULT_MODULES=1 prefers modules. The keep-builtin setting
+retains built-in seed values and built-in defaults.
+
+Both modes honor KCONFIG_CONFIG. The MIPS generic defconfig rules
+clear KCONFIG_FRAGMENT for the intermediate board probe and apply
+the fragment when generating the final configuration.
+
+Would checked fragments be useful in conf, or would you prefer to keep
+this in merge_config.sh? Is the optional-request syntax appropriate
+for shared fragments? Is the module policy useful upstream?
+
+Thanks for considering the proposal.
+
+Assisted-by: OpenAI Codex
+---
+Aliaksandr Samatyia (3):
+      kconfig: share assignment parsing between configuration readers
+      kconfig: check fragment requests against the resolved configuration
+      kconfig: allow module defaults when applying a fragment
+
+ Documentation/kbuild/kconfig.rst           |  34 ++++
+ arch/mips/Makefile                         |   2 +-
+ scripts/kconfig/conf.c                     |  19 +-
+ scripts/kconfig/confdata.c                 | 287 +++++++++++++++++++++++------
+ scripts/kconfig/expr.h                     |   5 +
+ scripts/kconfig/lkc_proto.h                |   1 +
+ scripts/kconfig/symbol.c                   |   7 +
+ scripts/kconfig/tests/conftest.py          |   4 +-
+ scripts/kconfig/tests/fragment/Kconfig     |  38 ++++
+ scripts/kconfig/tests/fragment/__init__.py | 123 +++++++++++++
+ scripts/kconfig/tests/fragment/config      |   2 +
+ 11 files changed, 465 insertions(+), 57 deletions(-)
+---
+base-commit: d21580729e8ba701bf03ba9471c9b1ee42023df3
+change-id: 20261222-kconfig-fragments-rfc-v5-ca5ee280c145
+
+Best regards,
+--  
+Aliaksandr Samatyia <grubian2@gmail.com>
+
+
