@@ -1,67 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929353;
-	b=x5eoJ4WYKAL3CZX4wEfldjYE2Njdd6uaWJYXZCZfotHEoG1XC4tts9guRKJENcGzmbjh
-	 RsNjxrrUNlJfWG4yYjonzsC/WEi39UZNop73vTCjuyYhk5NEOu3dBDPGVNmjorLLokVqP
-	 Nit2iRrzUQ7Z49p9C9rwPEuSvvPDLAkKNI5uQAp6X6iR5eO7x7oNCQRjvIc9kmNmioWsC
-	 shwZ7Y4Hr1ogaE4SOpS2o3dx8NSLyVStRdIGG4uJEIovdMQiwiEB0ODMFqRTcge8Vlkjd
-	 rx/1k/pW+ZxWNUo14ttv5R8/AlaTKbueldDwacvMVkWaOY8SiDE2/ys6WwBO5lYAwuA==
+	t=1797929361;
+	b=id2cKBRQdfYm0r9tyiL7g10GvLM0joSHhIM3bdvd9RNd7/PJ9vtLC2j6NyolOU/wKIm2
+	 1rh6z8EldR202NzJJl4ZZaRzknZR1/89n56+uvXcSTu8iwVlLMPrGBD7N1HThHAZjjAGH
+	 ZoQ7mLxR2m4Z86XQTQPDuK57vUMmIRSF0JkLG8M3+uTkMSuEwh1clMfFrNsZkCUrBBiuE
+	 W1L4dKWiSDEyneazfye2qpUDF1Oa3k1Msos2nKkfKeiX4MHSMkmO3RyvF/skvw1BJVkBO
+	 UUPM6kTNd1uuUANrI/klx2tZtnCukZUbqaouRaN9jIx5U+mU928JbV00LggxZBM2NkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929361;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8OiP3oe1q7SbzHiwpFKnm3WsZHq+BiAmVTNSZe+vK+g=;
-	b=kjtPhmCAc4stEv5Bs4zWXyFGF4leLy7lcbcGF4+3a6p6js0nA6rIikKR7y5lchsGzN0x
-	 0LRGP5hAGua447RNMkl4vc2pgpgvoe0elxvKZqs36A1fVolQjwD8K6Rqt7x4eEjtQUfZ7
-	 1rgaJff+IphQCwX9bHap9VHx8QCN6C5zGlY6FAziOtKZB4UjSDXuLHVy67LQfPkEDspxX
-	 Ihqb6ygg6wNvtYcUby4M03YNfogIRI3rrotJ8bpEx/LdVt0FEGPsMqLVuhOEeSepotKRk
-	 tVZa6nzchLclTeyKRIrXbyPcy1jTAIdKxFc08GwS6uYEQJi2zGaW45Q/5hyphNOz/Mg==
+	bh=EZGXpkDEBO2Fnncblv7Cb7iCfrsQQ/q3V1tuEgKHZFw=;
+	b=p1Awhs7QhaYTV1qXKxrj+iDAi9FLmBqovFw3+nkXQ2GEK40a+iamJsb9/89a6WJlbSOK
+	 Kk5JZvFSt2dtOxcue8meAD2Xc2vw4B44zG8ZJRAFVH1c6DF9fM7NLgV0hrOkGbYkUd/0d
+	 fAr2EDAyDnGzdbQlZEZVGvxRGdG7TOxrfC65RKLKcO9MSNjXIEXQmgHOoCi2Kwrqk5LY1
+	 0BRy9Xt3o81s+M/it7iscbJBYkURYP/veYMKW2r921KKAc9mxi05qdgrDjKN9Uqk+KXtm
+	 Ac1SGXqre87PRoIn3opFn+N+3IFCiej1SLaj5ppuEWnw8YBAvaB/gyq2pvycAzf7wZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sBgzYcaM;
-	arc=none smtp.remote-ip=203.205.221.164
-Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=XBSf75HZ;
+	arc=none smtp.remote-ip=203.205.221.192
+Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A500606A31A
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 08:49:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A500606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00AC606A31A
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 08:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D00AC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sBgzYcaM
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=XBSf75HZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797929350; bh=8OiP3oe1q7SbzHiwpFKnm3WsZHq+BiAmVTNSZe+vK+g=;
+	t=1797929358; bh=EZGXpkDEBO2Fnncblv7Cb7iCfrsQQ/q3V1tuEgKHZFw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sBgzYcaMoaV4feHEsrf46JdL20FKss48iw45iDBh/sHyo+CtfDOMDPOTu6geQoZoT
-	 OPP2qZwLiyUN47VW2ity3Hvz7nog1Vum1MUQ9zNOuGL5s5lG44t9StorLoDyu2x2rN
-	 bVfVy/a0KD7JlFq1egE+t+ihurfVl1tlSqTyJ9U8=
+	b=XBSf75HZlP8afmqt1GFBAN98epRymMQUYK2dnHxJ9LfpH6tgtnNLvXbAuPwn/Q0Kq
+	 6645AFQBlDhQS8vIog3BJnpXCVlgdkAbhlmSfkEZhaHoJ0+TSMjqJ7YMp3S6FW0v3b
+	 usXEvtns6lQW/m68wNzMOU9xqad0WGSY9y10ORU4=
 Received: from DESKTOP-FHCFD8R.localdomain ([61.185.212.140])
 	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
 	id C391D49B; Tue, 22 Dec 2026 16:48:57 +0800
-X-QQ-mid: xmsmtpt1797929337tmvemlb7x
-Message-ID: <tencent_7F1F61FEE2D0369B6A64B9DF48C3C3EDBB0A@qq.com>
-X-QQ-XMAILINFO: MLndokwGveMiwe+k733l2SEuwZNgPmCQmHmVyWVH4nCSK46R+0YoRXP61f/NcQ
-	 qvqhOuIauRZsoBZHffjIO6NJUdmBvjQ44UQF1FJ+tNUIAs/wRlrmHs/hWE1rSIutkXR7XG35ZLWQ
-	 nNCF4EalstCDNahvOfEPc9pnX+OdfP0td2djH+v7lQikr7zwL4TZSf1NWnk805mHAOnkWRaJRKdq
-	 AlhwSsDeMbVHcGyXtPYmt+pB9c3nAVWgnqVGIntt07BN/cGGjYSd9HXW6IvyO5BHVJbB76TIIbSX
-	 Pkq5zwPPf+Ks7sKmOXiCjHLqrKHd6JEFwvGuS19J4mkpeuQig/rNexmTLaDTMcrHK8ul28bSJu8w
-	 fKXuwYHbvnfRFzh/oZpyn0+TFkg7HqFJfhMpD67dF+o6hqPqONNcG2Dr6Q29D+Or+jlKp5BAKnId
-	 Cj9X2thj7WsMgvyhqDigSCocUbGuoYnX0BSAYm5h+85tvh5uE2dFljsGwpeqv/Iw3FSo0FJEpTG7
-	 A0nM68JeaviwwKm0+6H1/dBKLEgcwmo0zQDW6bN5OEyoNaYc2idYQfd9+fawTvBKZ0g3FL5fip6z
-	 zQqI5S7RvxVDHrJSxejvFEPpRxBO6s6h4bUnHSHtVfDlXDTcn3U6yWT+lHygcMQsCepUEwHxnaaI
-	 vDTqwuKg7nzjj8V5+0xxyLzQl2ARmwKgYa/0XW6xXZB+JXE3aKknXkr2o3UJK2LfmyD6mPj5trch
-	 he9tB/Qu006UrjCb2dcU6mTrjtYMejGZsrUO0Un7aH4XHsL2uO6TGSLVfKZFhD2AdjFaCSpe49Oi
-	 gHXnA3xxbVP4KlZOrRIjRoKYwvbDCaKicXDDOPYW24foPHJFkJSBo5uMGynRB7sdHq91B8EzaZPy
-	 mOAWdomPFgPyUH4pqsZhdDxO1BTcf4i+thm1kjCVGudFtbKiHtpBiFb2P4A2I/vzL0zQBzyTUgPJ
-	 R8yocu0P/Ly5mfpEyvKCP3hyN1GMQYonQLo2i8cagsxCI6QI/Y32ee+Zlmi6Ex6YhMlqhSPg/a17
-	 G/0SeSbUbDkRKsk4s9dJGBEV2ctqSv7RKD+uDynYNBp0hI/pnsrJOJ9zu/hZtTND9qVP6ePf+t/H
-	 /jbHwGN4vFcYTXG7I5orIhs/MGz6VePJki5Zdw8gDorcuDqO0v64Z8eh6E5r51wQoFubjf4ha9dU
-	 +IeyVi3DFoXltLhQ==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-mid: xmsmtpt1797929352tehmuy6de
+Message-ID: <tencent_3F3E66110E56F3BC86817BB2F402DCBBFB06@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5sEhltsEX4sV9AqmINw51eEoHVN9rj7+bmVr1Pe5eKpKQvl4Ox5
+	 vUeJlLaoIFKSCdZJqlRP9TqOoueyFrDIU7Kxlu6lJl95tgAa70HR9UOasKWS4sge7JylHHqUmDUp
+	 FuM8Y0P5eTWugATH/hCWVok2cs5GtiwcLpGZVRG4ZfVmF1M9AdgyN51zwRcE5ydzVYSALasJNljk
+	 IGB/G1Hem847mzhp+JHtSuNYzGFGreXRiCIqYViSkHSj6OiwUi+4Cv36IaXhLxGl331GzGQ3WTki
+	 nqBYxOEKpZaNyEGqSX2myc1orEqaeeQb9VmcSkJueOtCndqY9gucypKBxRix7kbrAHkScZZBiDLT
+	 FDwmjxa1eiBj7NCb4dPUGP838tFwlDgs2log1pQCYstWoN37Sx36JPIWtKj8sZivPcRiS7oHEP3R
+	 2Yfr3hrIqPbWeVaqn4sSxBWA3hZXAW4rkXRUfnMyIToLtMAZTOR3NEsj3hLUlkEFTw7xoCBSQCg1
+	 GkdP1plTvao+duXcRaqCx+MvenwCp0HPAtLMeOaW5CmOUeqQvs5v2ML+PIJt1I/jzsaeIljzuyGD
+	 MdPNQ77oARkXuQrJbAn7yTwZpLIywFukTf0nQ2YwSRhqytkJT9Kg8fTPBhInjKTr/OHMjb2+B+1t
+	 sKM0N/8RoAfFDc95CaMUUViQVmnruzGso0kyzLBECV0WZdPazFGMsy4R/Z+iqKmO248F2Xpg2rhy
+	 xBYe/GtwqLpYj7kwxBYCb4JIUITHCi6nDF169vGdWV/ZKeqG5Wo8X0nMES+Xd0RT5zPyEr7Ypmew
+	 2NcYF403h6H0FVgi8bS4LkLz5A7SI01jHSuNs08FZngBTnCv5fnjwTsyYQ4ePQKxdj/THP5waoUr
+	 ugsfenE1oVfL8Z+MEntzCjcbeqiY/Iq33ggPCSdMb6mNYkTOX4NlSdeiw7vg99oUDPeZCKLf7us4
+	 Zrc/k1U+DwiPGWIXLWM8/8/nbzio/sG4ph3Uor6djApyjaUsd7ICc+R2jEiWhmyjJBI29/oP8Qgj
+	 NzpxdvZGZf0rhmkjK6queGVBIYBJ3Aa3I1qJajcWiSA/KnsGGk4hme4sS2rd2PsDzZnve+mj5Eu0
+	 5zhBfMcf7UAiXeVE9qNarkMEPN/wPftXV1TAys
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 From: Yi Dongquan <1050663363@qq.com>
 To: wy@wyuan.org,
 	alexs@kernel.org,
@@ -70,9 +69,9 @@ To: wy@wyuan.org,
 	corbet@lwn.net,
 	linux-doc@vger.kernel.org
 Cc: chao.liu@processmission.com
-Subject: [PATCH v3 1/4] docs/zh_CN: add eCryptfs encrypted keys translation
-Date: Tue, 22 Dec 2026 16:48:52 +0800
-X-OQ-MSGID: <20261222084855.209875-1-1050663363@qq.com>
+Subject: [PATCH v3 3/4] docs/zh_CN: translate key request documentation
+Date: Tue, 22 Dec 2026 16:48:54 +0800
+X-OQ-MSGID: <20261222084855.209875-3-1050663363@qq.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <tencent_C81D77666924384E773C4C6F1CBD664C0D07@qq.com>
 References: <tencent_C81D77666924384E773C4C6F1CBD664C0D07@qq.com>
@@ -90,119 +89,204 @@ Content-Transfer-Encoding: 8bit
 
 From: Yi Dongquan <2206114165@stu.xjtu.edu.cn>
 
-Translate Documentation/security/keys/ecryptfs.rst into Chinese.
-Add it to the security keys index.
-
-Update the translation through commit ff348763775e
-("doc: Fix acronym "FEKEK" in ecryptfs").
-
-OpenAI Codex was used to prepare an initial translation draft.
-The submitter reviewed and revised it and verified the HTML build.
+Translate Documentation/security/keys/request-key.rst into Chinese.
 
 Co-developed-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yi Dongquan <2206114165@stu.xjtu.edu.cn>
 ---
- .../zh_CN/security/keys/ecryptfs.rst          | 76 +++++++++++++++++++
- .../zh_CN/security/keys/index.rst             |  2 +-
- 2 files changed, 77 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/translations/zh_CN/security/keys/ecryptfs.rst
+ .../zh_CN/security/keys/request-key.rst       | 184 ++++++++++++++++++
+ 1 file changed, 184 insertions(+)
+ create mode 100644 Documentation/translations/zh_CN/security/keys/request-key.rst
 
-diff --git a/Documentation/translations/zh_CN/security/keys/ecryptfs.rst b/Documentation/translations/zh_CN/security/keys/ecryptfs.rst
+diff --git a/Documentation/translations/zh_CN/security/keys/request-key.rst b/Documentation/translations/zh_CN/security/keys/request-key.rst
 new file mode 100644
-index 0000000000000000000000000000000000000000..e3caae7a2822a79745fce935a6568b8dc5e1a50c
+index 0000000000000000000000000000000000000000..fcf3d88e635cd7e9dc3d2f129208a931bb2633d7
 --- /dev/null
-+++ b/Documentation/translations/zh_CN/security/keys/ecryptfs.rst
-@@ -0,0 +1,76 @@
++++ b/Documentation/translations/zh_CN/security/keys/request-key.rst
+@@ -0,0 +1,184 @@
 +.. SPDX-License-Identifier: GPL-2.0
 +.. include:: ../../disclaimer-zh_CN.rst
 +
-+:Original: Documentation/security/keys/ecryptfs.rst
++:Original: Documentation/security/keys/request-key.rst
 +
-+===========================
-+eCryptfs 文件系统的加密密钥
-+===========================
++============
++密钥请求服务
++============
 +
-+eCryptfs 是一种堆栈式（stacked）文件系统，它使用随机生成的文件
-+加密密钥（File Encryption Key，FEK）透明地加密和解密每个文件。
++密钥请求服务是密钥保留服务的一部分（参见
++Documentation/security/keys/core.rst）。本文更详细地说明请求算法的工作
++方式。
 +
-+每个 FEK 随后还会由另一个密钥加密。这个用于加密 FEK 的密钥称为
-+FEKEK（File Encryption Key Encryption Key，即用于加密文件加密
-+密钥的密钥）。该操作既可以在内核空间中完成，也可以在用户空间中
-+由名为 ``ecryptfsd`` 的守护进程完成。在前一种情况下，内核
-+CryptoAPI 直接使用 FEKEK 加密 FEK；该 FEKEK 根据用户按提示输入的
-+口令派生得到。在后一种情况下，``ecryptfsd`` 借助外部库加密 FEK，
-+以支持公钥密码学、PKCS#11 和基于 TPM 的操作等其他机制。
++密钥请求可以由内核调用 ``request_key*()`` 发起::
 +
-+eCryptfs 定义了一种名为认证令牌（authentication token）的数据
-+结构，用于保存解密 FEK 所需的信息。目前，认证令牌可以存储在
-+``user`` 类型的内核密钥中。``ecryptfs-utils`` 软件包提供的用户
-+空间工具 ``mount.ecryptfs`` 会将该密钥添加到用户的会话密钥环中。
++	struct key *request_key(const struct key_type *type,
++				const char *description,
++				const char *callout_info);
 +
-+随着新格式 ``ecryptfs`` 的引入，``encrypted`` 密钥类型得到了扩展，
-+以便与 eCryptfs 文件系统配合使用。采用这种新格式时，加密密钥中会
-+保存一个认证令牌。该令牌包含一个由内核随机生成、并受上级主密钥
-+保护的 FEKEK。
++或::
 +
-+为防范已知明文攻击，通过 ``keyctl print`` 或 ``keyctl pipe`` 命令
-+获取的数据块不会包含完整的认证令牌。由于认证令牌的内容是已知的，
-+该数据块只包含加密后的 FEKEK。
++	struct key *request_key_tag(const struct key_type *type,
++				    const char *description,
++				    const struct key_tag *domain_tag,
++				    const char *callout_info);
 +
-+使用加密密钥能为 eCryptfs 文件系统带来以下好处：管理员可以安全地
-+生成挂载所需的密钥；在系统启动时，待 ``trusted`` 密钥解封后，再向
-+eCryptfs 提供该挂载密钥，从而确保挂载操作在受控环境中进行。另一个
-+优点是，密钥只在内核层以明文形式存在，因此不会暴露于恶意软件的
-+威胁之下。
++或::
 +
-+用法::
++	struct key *request_key_with_auxdata(const struct key_type *type,
++					     const char *description,
++					     const struct key_tag *domain_tag,
++					     const char *callout_info,
++					     size_t callout_len,
++					     void *aux);
 +
-+   keyctl add encrypted name "new ecryptfs key-type:master-key-name keylen" ring
-+   keyctl add encrypted name "load hex_blob" ring
-+   keyctl update keyid "update key-type:master-key-name"
++或::
 +
-+其中::
++	struct key *request_key_rcu(const struct key_type *type,
++				    const char *description,
++				    const struct key_tag *domain_tag);
 +
-+	name:= '<16 hexadecimal characters>'
-+	key-type:= 'trusted' | 'user'
-+	keylen:= 64
++也可以由用户空间调用 ``request_key`` 系统调用发起::
 +
-+``name`` 由 16 个十六进制字符组成；``key-type`` 可以是 ``trusted``
-+或 ``user``；``keylen`` 固定为 64。
++	key_serial_t request_key(const char *type,
++				 const char *description,
++				 const char *callout_info,
++				 key_serial_t dest_keyring);
 +
-+在 eCryptfs 文件系统中使用加密密钥的示例：
++这些入口的主要区别在于：内核接口直接返回密钥指针，调用者持有密钥引用，
++因此无须将密钥链接到密钥环来防止其立即被销毁。调用者用完后须释放该引用。
 +
-+创建一个名为 ``1000100010001000``、长度为 64 字节、格式为
-+``ecryptfs`` 的加密密钥，并使用先前加载的用户密钥 ``test`` 保存它::
++``request_key_tag()`` 调用与内核中的 ``request_key()`` 类似，但前者还
++接收一个域标签，用于按命名空间隔离密钥，并将一组密钥一起撤销。
 +
-+    $ keyctl add encrypted 1000100010001000 "new ecryptfs user:test 64" @u
-+    19184530
++``request_key_with_auxdata()`` 与 ``request_key_tag()`` 类似，但还可向
++回调的接收方传递辅助数据，默认值为 NULL。此功能仅对自行实现回调机制、
++而不使用 ``/sbin/request-key`` 的密钥类型有用。
 +
-+    $ keyctl print 19184530
-+    ecryptfs user:test 64 490045d4bfe48c99f0d465fbbbb79e7500da954178e2de0697
-+    dd85091f5450a0511219e9f7cd70dcd498038181466f78ac8d4c19504fcc72402bfc41c2
-+    f253a41b7507ccaa4b2b03fff19a69d1cc0b16e71746473f023a95488b6edfd86f7fdd40
-+    9d292e4bacded1258880122dd553a661
++``request_key_rcu()`` 调用与 ``request_key_tag()`` 类似，但它不检查正在
++构造的密钥，也不会尝试构造缺失的密钥。
 +
-+    $ keyctl pipe 19184530 > ecryptfs.blob
++用户空间接口将密钥链接到与进程关联的密钥环，以防密钥消失，并将密钥序列号
++返回给调用者。
 +
-+使用已创建的加密密钥 ``1000100010001000``，将一个 eCryptfs 文件系统
-+挂载到 ``/secret`` 目录::
 +
-+    $ mount -i -t ecryptfs -oecryptfs_sig=1000100010001000,\
-+      ecryptfs_cipher=aes,ecryptfs_key_bytes=32 /secret /secret
-diff --git a/Documentation/translations/zh_CN/security/keys/index.rst b/Documentation/translations/zh_CN/security/keys/index.rst
-index 617e39739b7c0c741e63570a16393e1f0bf929da..e6fa2e582cb6ea2b8dd24c30eafdbf41f09e62ef 100644
---- a/Documentation/translations/zh_CN/security/keys/index.rst
-+++ b/Documentation/translations/zh_CN/security/keys/index.rst
-@@ -11,9 +11,9 @@
- .. toctree::
-    :maxdepth: 1
- 
-+   ecryptfs
- 
- TODOLIST:
- * core
--* ecryptfs
- * request-key
- * trusted-encrypted
++以下过程假定所涉及的密钥类型没有实现自己的回调机制。若已实现，则由该机制
++代替派生进程并执行 ``/sbin/request-key``。
++
++
++请求过程
++========
++
++请求按以下方式进行：
++
++  1) 进程 A 调用 ``request_key()``。该系统调用会调用相应的内核接口。
++
++  2) ``request_key()`` 搜索该进程订阅的密钥环，查看其中是否有合适的密钥。
++     如果有，就返回该密钥。如果没有，并且未设置 ``callout_info``，则返回
++     错误；否则继续执行下一步。
++
++  3) ``request_key()`` 发现 A 尚无所需密钥，因此创建两个对象：
++
++      a) 一个具有所请求类型和描述、尚未实例化的密钥 U。
++
++      b) 一个引用密钥 U 的授权密钥 V。它记录进程 A 的上下文；密钥 U 应
++         在该上下文中完成实例化和安全处理，相关密钥请求也可由此得到满足。
++
++  4) ``request_key()`` 随后派生子进程，为其设置一个链接了授权密钥 V 的
++     新会话密钥环，并执行 ``/sbin/request-key``。
++
++  5) ``/sbin/request-key`` 取得与密钥 U 关联的授权。
++
++  6) ``/sbin/request-key`` 通过 ``exec`` 执行适当的程序，完成实际的实例化。
++
++  7) 该程序可能需要访问进程 A 上下文中的另一个密钥（例如 Kerberos TGT
++     密钥）。它只需请求相应的密钥；密钥环搜索会发现会话密钥环的最底层包含
++     授权密钥 V。
++
++     因此，该程序可以使用进程 A 的 UID、GID、所属组和安全信息搜索其
++     密钥环，就像搜索由进程 A 自己发起一样，最终找到密钥 W。
++
++  8) 随后，该程序借助密钥 W 获取实例化密钥 U 所需的数据（例如用 TGT
++     联系 Kerberos 服务器），再实例化密钥 U。
++
++  9) 密钥 U 实例化后，授权密钥 V 会被自动撤销，因而无法再次使用。
++
++  10) 随后程序以状态 0 退出，``request_key()`` 删除密钥 V，并将密钥 U
++      返回给调用者。
++
++这一过程还可以进一步延伸。如果密钥 W（上述第 7 步）不存在，就会创建尚未
++实例化的密钥 W，再创建另一个授权密钥 X（同第 3 步），并启动另一个
++``/sbin/request-key`` 实例（同第 4 步）；不过，授权密钥 X 指定的上下文仍是
++进程 A，与授权密钥 V 中的一样。
++
++这是因为不能简单地把进程 A 的密钥环挂接到 ``/sbin/request-key`` 的适当
++位置：(a) ``execve`` 会丢弃其中两个密钥环；(b) 整个过程必须始终使用相同的
++UID、GID 和组。
++
++
++负实例化和拒绝
++==============
++
++授权密钥的持有者可以对正在构造的密钥进行负实例化，而不提供密钥数据。这样
++会留下一个短期占位项；在它存在期间，再次请求该密钥会失败：负实例化返回
++ENOKEY，显式拒绝则返回指定的错误码。
++
++此机制用于防止为了一个永远无法获取的密钥而反复大量启动
++``/sbin/request-key`` 进程。
++
++如果 ``/sbin/request-key`` 进程以非 0 状态退出，或因信号而终止，正在构造
++的密钥会被自动负实例化一小段时间。
++
++
++搜索算法
++========
++
++对任一特定密钥环的搜索按以下方式进行：
++
++  1) 密钥管理代码搜索密钥时（``keyring_search_rcu``），首先对起始密钥环
++     调用 ``key_permission(SEARCH)``；如果权限被拒绝，就不再继续搜索。
++
++  2) 接着检查该密钥环中所有非密钥环类型的密钥。若某个密钥满足匹配条件，
++     则对其调用 ``key_permission(SEARCH)``，检查是否允许搜索到它。获准
++     时返回该密钥；否则继续搜索，并在错误码优先级高于当前记录时更新错误码。
++
++  3) 接着考虑当前所搜索密钥环内所有密钥环类型的密钥。对每个密钥环调用
++     ``key_permission(SEARCH)``；若获准，就递归进入该密钥环，执行步骤 (2)
++     和 (3)。
++
++一旦找到有效且获准使用的密钥，搜索过程会立即停止。此前匹配尝试产生的所有
++错误都会被丢弃，并返回该密钥。
++
++调用 ``request_key()`` 时，如果 ``CONFIG_KEYS_REQUEST_CACHE=y``，系统会先
++检查每任务单密钥缓存中是否有匹配项。
++
++调用 ``search_process_keyrings()`` 时，会按以下顺序搜索，直至一次成功：
++
++  1) 如果存在，搜索进程的线程密钥环。
++
++  2) 如果存在，搜索进程的进程密钥环。
++
++  3) 搜索进程的会话密钥环。
++
++  4) 如果进程已取得某个 ``request_key()`` 授权密钥所授予的权限，则：
++
++      a) 如果存在，搜索调用进程的线程密钥环。
++
++      b) 如果存在，搜索调用进程的进程密钥环。
++
++      c) 搜索调用进程的会话密钥环。
++
++一旦某次搜索成功，所有待处理错误都会被丢弃，并返回找到的密钥。如果
++``CONFIG_KEYS_REQUEST_CACHE=y``，该密钥会被放入每任务缓存，替换先前的密钥。
++该缓存会在进程退出时或即将恢复执行用户空间代码之前清空。
++
++只有上述搜索全部失败，整个操作才会以最高优先级的错误失败。请注意，其中若干
++错误可能来自 LSM。
++
++错误优先级为::
++
++	EKEYREVOKED > EKEYEXPIRED > ENOKEY
++
++只有直接搜索某个特定密钥环，并且基础密钥环未授予搜索权限时，才会返回
++EACCES/EPERM。
 
