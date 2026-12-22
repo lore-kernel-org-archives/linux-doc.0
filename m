@@ -1,47 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966274;
-	b=Dv+50TcEu4NhrsRPieBcN8Cu821j5Xij38WTDwgwqzu5udanrRSl46hS4RFcVs8Cm5vO
-	 BPDfNQS2tOHFG5YPZn1WVGFNJ+JKLsfDEv8zjIu5vs1BtnnS2JSGj4+huyXqYwpnEoWId
-	 jE0eCzfx140c0T261cck/7EwwgC7+RkpI89KsifWmV3UdU7xuT/PCOT8Ad+9enIs4ixFz
-	 wwcSbU3KB9xu7RlKIHqkvrQD31wQFg7i397D3DOp0pf1pi/GT1VQLQphE4Y8haU0I1KWU
-	 e6dMoqzGt2YOVFnFlQ41ZEvMYrHPGD6AhMYTvCjJDMgimf7eGn8Cqbu2S2BfsEHBpaw==
+	t=1797966741;
+	b=1uMQ1tzSF2BWQ9fM+1F3+94WmTpu2z8BwztNqj6WGgaybJXfY7X0YjUM+VmOoR3fwZjZ
+	 xfOoy4BnmajpolA39OmcWkXHgzPN0DcN7qqVFSVrhJiNLYi15+rk8eR/tlNgzyjdAAjVD
+	 pyUpp5NNJKnGYXHp+ZpxmiepUkksIot/f5JpTlXtVzQsywLzpAfsQ1EZfkCaCHfe0Nh3l
+	 6RB0YNnbsJGSVv9U3ghVnj6Vda7rdA8x4OiaHrZYNpNygB2GsmWLpzHOvvj+EXLA8TdoK
+	 p7qBxq1PWYughTfSILpz3byvfvv9LY4xdyKyNBOvOSdYFcablq+KEmHFL40ce1APpRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966274;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zu8eLarzi2xGrNm/4nVbzI/x6UcNvfKsUv2rVJx4Z/g=;
-	b=LdLDfe+fcn+Y7jnHm/M6Rg9xzsQGSoT2i7gUl72o3UrdN69Oyrrfy51aBRnsFjfth4OI
-	 TakBb/XfvDmoXj+VLyzyjOf547MRv4K+B3P9sG93vDnv0cd8cjgJk+fmwyjG9VkbNoYJ6
-	 7ccAyUBAG9rEQfxmRmJGG/d84eZV606pan48Xn44v9FEQaILSAwmtIQGPvWiISuyzL8+L
-	 WI0TY1aFgOfPaaIYQW5xsWayFfIyqbnyJ/8qRtiJj1Xi7xaikEz3ANx83Ojc/XG8+avnx
-	 PzdvuUJzvzOmHjFZ4+iQm50k8w7PxiVopSvawZdBP/djgGpgR/oLPWTk2OsZXhxjUig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966741;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type;
+	bh=mjF/mId2INKlxbM2EGK7KF1QxUFoe7DX76JN+ZAKgYU=;
+	b=cmaDhTFNQsC+L0HrS18kr++gzGzAdD0KAPiTkrv71GNeVnxYITFUdlLG2UJtE7YBxA0r
+	 asbiGR637qCgEmYXKjMpwtFxFciT9FYMyWgqqFuTKIzWMeRKbizPnmLgXT7mMCgxbW0DL
+	 7uBsEyx8qy7PdZnqab8POz1hS2BJCeZyw7ZekCUa4mdn3LenMAcGG8xWXvd8dFyZrO5GD
+	 x24ULxcW71Gkhjtpe9t+ke0Ya+pS6LoVsYVj3mEKghEjPzgNcHx4zwawh/y/nnHPDlZ7a
+	 aGUKT3d3dakfWGZl/FuQ9SG7Bn7yZPISXD5q1O1itp81tqkWOrWmkNkfCyGu9DUGK4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDdEj4Py;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMJkovLP;
+	arc=none smtp.remote-ip=209.85.222.46
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66768606A31A;
-	Tue, 22 Dec 2026 19:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4BF606A69D
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 19:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4BF606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDdEj4Py
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C51C1F000D9;
-	Tue, 22 Dec 2026 19:04:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797966273;
-	bh=zu8eLarzi2xGrNm/4nVbzI/x6UcNvfKsUv2rVJx4Z/g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bDdEj4PyhcFMhSMC4FlRkk58ihxHlNWdgjdHNk48rUGuO9lgnk8UsBnZTmtOXmKAD
-	 8w9+u5aI1KPI/IkGWn/ibJHK/G5vMLMa6fZTZZkHQWDw1NpgXB1g14Qz+b5O4uSSfR
-	 QJhmgY847rAgzoFhVvuc4Dju1jb4ubhCvzETfhe3XzlBJ6ETAhdQGgIE+CixCxweQR
-	 LdCVikFmYQvyF4vtutP3JnvGT6apkHg8usn0ErntncI3m3n8OklascKBqJbB5NnuA/
-	 EBuDComNYfP/fu/liACD7rMJyZIELku/pRJ1cXrnVPRjbFwu74NeAi2+HqIwyh0c70
-	 QAt3OcUJmqCMA==
-Message-ID: <25cb23b0-86a4-4a49-86cf-37a48158ad82@kernel.org>
-Date: Tue, 22 Dec 2026 20:04:27 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMJkovLP
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-9a37de9ad2aso521813241.3
+        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 11:12:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797966740; x=1798571540; darn=vger.kernel.org;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mjF/mId2INKlxbM2EGK7KF1QxUFoe7DX76JN+ZAKgYU=;
+        b=WMJkovLPFQEmLCD9ypUnHWDemijgUnw30MeQrgw6HcY8MyWWB3rPvEB8bkYcWFgh1W
+         yPKieCuCBQ6TGOyWRfcfZZrJXcNGfY/2NCmjqxU1z0fVOZksKqp3PD6m3PyoSJ7LRZbZ
+         QZ7SeJUNVmLqE1aqe9knbK24A1nNaWQB4bwI9sv3K8b1rTKmU8ymFTJcnKIa0UmMNVyF
+         D3djEYPNGNW8KQ7/euJ1K1sqqwv7Qh0GoocSN/rCTcM4wb2IqtZEU9Itsc/wEc6NxFAW
+         GV3EL7iNTunpTF7T2qH8sl5u8z37lXzJCj0t3P+IHB+tlOtl16kLCrkYUFQo2tMisTxr
+         ViEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797966740; x=1798571540;
+        h=content-type:in-reply-to:from:content-language:references:cc:to
+         :subject:user-agent:mime-version:date:message-id:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mjF/mId2INKlxbM2EGK7KF1QxUFoe7DX76JN+ZAKgYU=;
+        b=W8iEhcfhmac2s3CxUNOQtdHr004CUdXShhrSFSd4W9OodWflA3cznyDjIgnKWRgW5b
+         aG92LTOZVDrDrlMrahA8yb8xSXWL0DOoLawliw3LXF8WgEonJ5gGnXVHpecCV/lrWla2
+         FZz+xHTb4iJpph6TtuNXOiSeu5PIJ4j2B7dJlxJdpYancDhQ48EhvhqUX9cBAESV2gVd
+         taBtnBH9vxXui9eLwQQVt2j0Ac2jdomkRO8YPesn8vH6HEWYs+AKIpG7nV6KzSNAxiM6
+         9p9iHSTyBOyfUoEyVxdD8zVm98K1Vp3rPsEbQ9/izIvHeYCrXYclHpSEXORnfcR1x/o9
+         fwSg==
+X-Forwarded-Encrypted: i=1; AL+hErFUXXn1i6GF8eZ7Ik1RXX6iafwcRkSz6e92RuZiYjHZ9IJwRvPrdX6N9OpMiZuTGyvLXkX6hmblWcU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcMAhlzDYgiCTseVimvfSkB/U1vz7ipgRx2JRMEp+UNY2J6FUv
+	J06yoegy2OvQKE/cNAitqU7Pkr/ptDjIFezOh/Gnf9aOG/eo0+RFHEgM
+X-Gm-Gg: AZFdTZdWq1sCRKuRp+RzoyszBmLRszgV1E74f9Nuq5BWQUlQprFZqjoqHgDFLFLOFWr
+	l4kiYf6pnBckkphaXTS1PxDBPZJUJvS55ME3ygCaUEt2yX9FPb1Az4dZXpghbOrZ07JrJ9wHv50
+	bNphGlUtAfWzfbU5Hm0gMR52FrBiwSJJVSML/mU7sY2akJpyyqlGTBiZxhYnTSZIhZiSGCe56j4
+	JQLrRn0gwsi00b5LKTo7V3ga2XDsNWyb7NQns2SK4CEebxpDinKXljtyQOBn8FQBRADdYNlnczf
+	F0U/3OgaLH/xNlLnTMC5I832boO0XplvR+b8/YIxMy7WJ2fblm6pLqOUN8fu+v5V3KKiGgd7qtD
+	PteIUY6ZVFVNlUFNAZDIZ07NeYUnO0O/1QZ1mKjM90A+vXO43TphNackXYlN8FrkQ/Xqj8mt+ru
+	wZwxbsifDYMF/NsbL2xNLbcrW9Q1GDOGuzcT3SEeftQu4q44jGHUSDRAQxKYwby5ctjcXPrg2bu
+	8ntuIKBqQpxNjyxB0MqLIbTRQRP+Ta3pdTQz41py24WjKnLZqT7fGCwZwTHZ8jUKLlCBhU0MBKn
+	yYaFrkWvXSM+6yr1IiyLAHTAk9sNCURJ48/jOnG4WLy5AAZ272l7V/6jy+U7GSegMVTl1BCoOiW
+	76VuNg67LlL/joQ==
+X-Received: by 2002:a05:6102:8501:20b0:7dd:9943:5974 with SMTP id ada2fe7eead31-7ddc0010fb8mr1031554137.18.1797966740167;
+        Tue, 22 Dec 2026 11:12:20 -0800 (PST)
+Received: from [192.168.1.181] ([170.205.167.19])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a9e2sm3866071137.1.2026.12.22.11.12.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 11:12:19 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+Message-ID: <e06ba784-0987-4f62-aa53-76fb0368ae96@gmail.com>
+Date: Tue, 22 Dec 2026 19:12:17 +0000
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -52,134 +93,113 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v10 4/4] veth: implement Byte Queue Limits (BQL)
- for latency reduction
-To: Simon Schippers <simon.schippers@tu-dortmund.de>
-Cc: j.koeppeler@tu-berlin.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, akpm@linux-foundation.org,
- ast@kernel.org, daniel@iogearbox.net, john.fastabend@gmail.com,
- sdf@fomichev.me,
- wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
- david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
- mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
- kernel-team@cloudflare.com, netdev-bot+sashiko@kernel.org
-References: <f7efc333-4216-48ab-abcd-c5af0bac66fe@tu-dortmund.de>
- <20261222115408.1352511-1-hawk@kernel.org>
- <83085d2a-10e3-4039-a721-f5aa901b490f@tu-dortmund.de>
+Subject: Re: [PATCH RFC 0/3] kconfig: check fragments before expanding
+ defaults
+To: grubian2@gmail.com, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ linux-doc@vger.kernel.org, linux-mips@vger.kernel.org,
+ "Ahmed S. Darwish" <darwi@linutronix.de>
+References: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
 Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <83085d2a-10e3-4039-a721-f5aa901b490f@tu-dortmund.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------3aXkNW8CVUpi379TrarF4hbG"
 
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------3aXkNW8CVUpi379TrarF4hbG
+Content-Type: multipart/mixed; boundary="------------ZkyaUQuRpa0ggg5VYUMh90E6";
+ protected-headers="v1"; hp="clear"
+Message-ID: <e06ba784-0987-4f62-aa53-76fb0368ae96@gmail.com>
+Date: Tue, 22 Dec 2026 19:12:17 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 0/3] kconfig: check fragments before expanding
+ defaults
+To: grubian2@gmail.com, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ linux-doc@vger.kernel.org, linux-mips@vger.kernel.org,
+ "Ahmed S. Darwish" <darwi@linutronix.de>
+References: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
+Content-Language: en-US
+From: Julian Braha <julianbraha@gmail.com>
+In-Reply-To: <20261222-kconfig-fragments-rfc-v5-v1-0-80e5089793c3@gmail.com>
 
+--------------ZkyaUQuRpa0ggg5VYUMh90E6
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/22/26 14:58, Simon Schippers wrote:
-> On 12/22/26 12:54, Jesper Dangaard Brouer wrote:
->> On Mon, 21 Dec 2026 10:27:31 +0100, Simon Schippers wrote:
->>> On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
->>>> [Severity: Medium]
->>>> Does putting packet counts under byte_queue_limits risk making a
->>>> mixed-unit ABI permanent?
->> [...]
->>> Jesper, Jonas: I am considering moving veth's BQL files to a new
->>> sysfs packet_queue_limits directory, documented in packets and selected
->>> by a net_device bit. It only needs a few lines of code changes and a
->>> bit of documentation. Are you fine with that?
->>
->> Yes, I am fine with that. Sashiko is right to point out the unit
->> problem, and a packet_queue_limits directory makes sense to me.
->>
->> DQL (Dynamic Queue Limits), the library under BQL (Byte Queue Limits),
->> already counts objects, not bytes. Its goal, from the comment in
->> include/linux/dynamic_queue_limits.h, is "to calculate the limit as the
->> minimum number of objects needed to prevent starvation". BQL makes the
->> object a byte. So DQL can and should support a PQL (Packet Queue
->> Limits) variant, where the object is a packet.
->>
->> We need PQL for virtual devices that have no physical bandwidth limit.
->> Their limit is the cost to process each packet, which depends on the
->> CPU speed and on CPU scheduling. Essentially, PQL finds the minimum
->> packet queue needed to prevent starvation, that is, to hide the
->> scheduling latency.
-> 
-> Thanks, will include it in v11.
-> 
->> 	
->> On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
->>> Inside the kernel, try_bulk_dequeue_skb() computes
->>> qdisc_avail_bulklimit(txq) - skb->len and then keeps subtracting
->>> nskb->len. So it mixes packet units from dql_avail() with skb lengths
->>> in bytes. The commit message says this never dequeues more than the
->>> limit allows, and that holds because skb->len is at least ETH_HLEN.
->>> But it also suppresses bulk dequeue unless dql_avail(), counted in
->>> packets, exceeds the length in bytes of the first skb. That is rarely
->>> the case.
->>
->> But sysfs is not the only place where the unit matters. Sashiko is
->> also right [1] that try_bulk_dequeue_skb() treats the BQL limit as
->> a byte count. This series must include a patch that fixes it.
->>
->> try_bulk_dequeue_skb() in net/sched/sch_generic.c uses the BQL limit
->> to decide how many skbs to dequeue in one go:
->>
->> 	int bytelimit = qdisc_avail_bulklimit(txq) - skb->len;
->> 	...
->> 	while (bytelimit > 0) {
->> 		...
->> 		bytelimit -= nskb->len; /* covers GSO len */
->>
->> qdisc_avail_bulklimit() returns dql_avail(), the room left under the
->> limit. With this series, veth counts that room in packets, but the loop
->> subtracts skb->len in bytes.
->>
->> The loop never takes more than the limit, but only by accident.
->> skb->len is so large that the value soon drops to zero or below, and
->> the while (bytelimit > 0) check then stops the loop. Subtracting bytes
->> from a packet count is still wrong. Example: with room for 100 packets
->> and a first skb of 1514 bytes, the start value is 100 - 1514 = -1414.
->> The loop never runs, and the qdisc dequeues one skb at a time, while
->> BQL allows 100.
->>
->> I added this bulk dequeue in commit 5772e9a3463b ("qdisc: bulk dequeue
->> support for qdiscs with TCQ_F_ONETXQUEUE"), and it assumes that the
->> BQL limit is in bytes. When the limit is in packets, the loop must
->> subtract packets. But one skb is not always one packet: a GSO skb
->> carries several. So the loop must subtract qdisc_pkt_segs(nskb), not
->> one per skb. qdisc_pkt_segs() counts the packets in an skb, as
->> nskb->len counts its bytes. Both cover GSO.
->>
->> The net_device bit that selects packet_queue_limits can also select
->> the unit here. Please put the fix before the veth patch, so that no
->> commit in the series mixes the units.
->>
->> [1] https://lore.kernel.org/all/179761815663.3147.15445759560157447104@kernel.org/
->>
->> --Jesper
-> 
-> I tried qdisc_pkt_segs(). TCP through fq_codel then loses 42% against
-> unpatched. Without bulk dequeue there is no regression.
-> 
-> With coalescing, the BQL limit grows larger than the ptr_ring. At
-> 100 us it is around 1000 packets, while the ptr_ring has 256 entries.
-> My suspicion is that bulk dequeue then overflows the ptr_ring, and the
-> rest is requeued. There are 23M requeues per 10 s instead of 2.5M.
-> 
+Hi Aliaksandr,
 
-That analysis sounds correct.
+Thanks for reporting this!
 
-> So I would rather not bulk dequeue for bql_coal devices at all, with
-> an early return in try_bulk_dequeue_skb() before the veth patch. It is
-> inactive for veth today anyway, as dql_avail() is 0 without BQL. Bulk
-> dequeue for them could then be fixed later... Or do you see a better
-> way? I am happy to test it.
-> 
+On 12/22/26 10:50, Aliaksandr Samatyia via B4 Relay wrote:
+> Hi,
+>=20
+> Nixpkgs builds kernels from an architecture defconfig and a shared set
+> of distribution settings. Expanding the defconfig before applying those=
 
-Based on your analysis I agree that we should not bulk dequeue for PQL.
+> settings can freeze a default. For example, if B defaults to A and both=
 
---Jesper
+> are off in the expanded .config, enabling A later leaves B explicitly
+> disabled. A fragment applied to the original seed lets B follow A.
 
+Just noting that there's a caveat: B needs to be visible in the frontend
+(have an active prompt).
 
+Anyway, I've looked into how nix builds kernels, and in my opinion, the
+fix belongs in the nixpkg:
+
+Instead of converting the shared settings from nix format into a custom
+format for the perl script to use, convert them into another defconfig
+fragment, as the architecture settings already are. Then they can be
+merged. (This is closer to what other distros do, like Debian [1])
+
+So as an example, take these shared settings from common-config.nix:
+
+    {
+      NLS =3D yes;
+      NLS_DEFAULT =3D freeform "utf8";
+      NLS_UTF8 =3D module;
+    }
+
+and turn it into a Kconfig defconfig fragment (probably script this):
+
+    CONFIG_NLS=3Dy
+    CONFIG_NLS_DEFAULT=3D"utf8"
+    CONFIG_NLS_UTF8=3Dm
+
+Then, in the nixpkg, use '-m' with scripts/kconfig/merge_config.sh to
+merge the architecture defconfig with these shared distribution settings
+without evaluating defaults. *Then* you can use that perl script to
+answer the prompts.
+
+[1]
+https://salsa.debian.org/kernel-team/linux/-/blob/debian/latest/debian/bi=
+n/kconfig.py
+
+- Julian Braha
+
+--------------ZkyaUQuRpa0ggg5VYUMh90E6--
+
+--------------3aXkNW8CVUpi379TrarF4hbG
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCayrLkgUDAAAAAAAKCRDElYPCBXNxIIqY
+AQCYSmgxe/JtYNqDw9bJWgtqrV7FR3ZHuxbFBDoLUQmbsAD/ab40+Wbt1XW+sUR9+glKvB4PE/MO
+0kY+xJTpIbth/gU=
+=xyBx
+-----END PGP SIGNATURE-----
+
+--------------3aXkNW8CVUpi379TrarF4hbG--
