@@ -1,81 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940457;
-	b=L1AguqvVsY9HtNBGJFb91vJps7HajKMIvcfGWacRiNe/DZ5TWXgVClveh6CC3hw0TfJn
-	 WVN6GYn5XakSuH5RKpGunjttQjtOjEVo5t6Z7Zjy9wE+SmqDZI/TigDN3PoRAxmQlhBC7
-	 Z4qLm5jaCQ83C9XT0ewcD5JKQKOi1ffYo5uca5uUxoFIuOLGleh0u7CdaSAuaTm8x9gfG
-	 vPPzwwj16vmGwBciM7jzQiKBqq7kr0TNnv9w+MP1cJYNc/Gcx5dimlLrF0onByefKydRo
-	 jWUQEgc7wJ1iVW5nM9mC6sRN48nHgiecUnY9M5dYYvNWRzpktAPS4NDOdMpcSuVqjEg==
+	t=1797943159;
+	b=JFQ5IVUt+FMXLhMsBKvZZs68xe6MWogzTuOzVX09FG2hAvPnbXC15Q6wgrBkwLLwKkdt
+	 lB3UweGSW+77FSSCcQGmJOEFCBe1r8eNpfX6jS2Hh+9SlnS+dQn/4qc/EHw59DDap1loL
+	 S9XUQwDavgNab7PXLU0949VAoP795xMlRQxHQPSMpmtxLD09S2RzZ0vxDrkPrvLyaUE2i
+	 N1r9q2JfqIMRvpeKvIOHF9uCOmRsGEIf0QuPqI24DSR6ypYiACMupo+InXbOWDDH9Dltu
+	 wo/inNYV5GpmMcfrQpvy38XaWrOoSP4T8s4pOOzI1KNLg2w8ZxofIJYi/efRPNZrI5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940457;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=aigEEEzw7r3sR13ptnd+XD8pSpF4K9YH83O0NNVf1qM=;
-	b=rceF0AoiR/zWIRKsFn/R1UjbgKMGTsTf523lSi1fRQbb6il6pb7Mt97rnQWDpM6xYrI1
-	 uHt8WeyXhXTOKHbuWDwewQ9xzQH9po+CH7bivdim4ixjjLKo7MG65FlkD2aFss4t7IphG
-	 GoaYvS7xhZAAnbLeFGYaRfNAoBxPpfsGzpfFKvKSdwMJLKjV0l/fwZj8YKQYfmEG1vEvC
-	 m4/7LWrz0NtJh+iOWGsQtRosBGOFkl96eXW7sVIPtve9BI/W7QrWxxRIDd1Zq0rRvdcLb
-	 pDSCr57xouFXNgC7WJWnp74cEYUS2K3wuhA0O0LV7w0z5ASrXRk1vF8gL7kJJG3zg8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943159;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=VX677n7E6dThul1CXT69NKbvwvlrjoqzO7MemSXv+5o=;
+	b=hXCL53mOVodwWScidpDqem1AHopv0bZ7/nQW8HovaN3dJ9I8MSJFHceVTGoekmGM4EVB
+	 z1p0I6hJUnQx3iAAVYx8R1uAbcOyAB3nIDGl5J131YepeHQ4ol8gIukoudY2Yj0c0/Zz5
+	 CuJwkG86al7z+hQshaCu2c2/PvKBybwHLYqOydBBp8w0fE3/V71aoK+mz60AzVCrNSY/M
+	 scat1rYPVtNx7pp99m4HRnALDeSHSeaDGxGkpnMDdRlP69sXN1XeqYP4RkpeN1HABuaYs
+	 AxaohQRZ/xLPwYp3saJUcV7p8bdq1b5WnLoaAAWPakTeEpckFvJEJ2b/xSGMb7ZutKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8qrdQ6N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=eo9FfFLh;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743A9606A688;
-	Tue, 22 Dec 2026 11:54:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C0D606A333;
+	Tue, 22 Dec 2026 12:39:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C0D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8qrdQ6N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4B821F000D9;
-	Tue, 22 Dec 2026 11:54:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797940457;
-	bh=aigEEEzw7r3sR13ptnd+XD8pSpF4K9YH83O0NNVf1qM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A8qrdQ6Npnn8/TvksETpBeSLJ2gJ6U4LKmwcovcjJH1qVc4eteIhrSG9LOxuSy0Xr
-	 /i9xKFU1fU2lA4079Sf40SoqxKe+WQJBntcCZydgkd6foOKuNOxp0GL/GP2BUu8xS/
-	 gKL5d92w5L1bOQMfmGkO0bv5SzMZj2rGKQahroJXVO+EgjcYqUGAdDrCIkLxxsXzmP
-	 KrA0pIOASsY2feHITtSx6y05oCup9eXLbyt2SbFqhnC7glavQ2wHbffWumcYMECoVE
-	 uWikLNWKfiTzMHD62jx6M4L9E/uipUn+Z6TSwpHm3h4sea3u2oUITm+gwdA43om7dn
-	 VMA29B5v/9HiA==
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-To: Simon Schippers <simon.schippers@tu-dortmund.de>
-Cc: Jesper Dangaard Brouer <hawk@kernel.org>,
-	j.koeppeler@tu-berlin.de,
-	netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	akpm@linux-foundation.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
-	david.laight.linux@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	bpf@vger.kernel.org,
-	carges@cloudflare.com,
-	mfreemon@cloudflare.com,
-	toke@toke.dk,
-	leitao@debian.org,
-	kernel-team@cloudflare.com,
-	netdev-bot+sashiko@kernel.org
-Subject: Re: [PATCH net-next v10 4/4] veth: implement Byte Queue Limits (BQL) for latency reduction
-Date: Tue, 22 Dec 2026 12:54:08 +0100
-Message-ID: <20261222115408.1352511-1-hawk@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <f7efc333-4216-48ab-abcd-c5af0bac66fe@tu-dortmund.de>
-References: <f7efc333-4216-48ab-abcd-c5af0bac66fe@tu-dortmund.de>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=eo9FfFLh
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jtvnv48QMz8Xrrf;
+	Tue, 22 Dec 2026 20:39:15 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797943155;
+	bh=i7lPmRSmB9Sf10vrXIwclyIXM/uMNWfdOwhDtNKZAwk=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=eo9FfFLhbkWZiPiMMjT+27PUnJkXIhpM3C58aHWK8ai3gSGDSMIvYJVyg6FPlSb9U
+	 ZbDeqQ2hysNeCFcqWUaPuBEM1eITFPutqH2gIkDLpbW2YRFCFN+oHumYrXEtvJ1U3a
+	 MU/qTLN5uv1D+luBjJT2KBPAuK/D+ey3XCyncp5wA5HlTbEgn3GLYgJHA6oRTJg3/Q
+	 pPtchETrlxJ3DZo+2AxrYuovpJ8hb8oLOY7HQMxl49LSB7/4HQXwxth0+I1/Wr9zRk
+	 GGxU2srAQdIAwTD2tO9FkjtUfbo5bc5KIYl3IVyl6nARLf0iLI0a8kgpGJbsFvB0lq
+	 wBu3LwAwi3Evw==
+Received: from xaxapp05.zte.com.cn ([10.99.98.109])
+	by mse-fl2.zte.com.cn with SMTP id 6BMCd7hr000478;
+	Tue, 22 Dec 2026 20:39:08 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 22 Dec 2026 20:39:10 +0800 (CST)
+X-Zmail-TransId: 2afa6b2a6f6e8e9-c0f9a
+X-Mailer: Zmail v1.0
+Message-ID: <20261222203910808SvB3CF6hoYilIrsJhun76@zte.com.cn>
+In-Reply-To: <20261221192101.GB16085@google.com>
+References: 202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn,20261221192101.GB16085@google.com
+Date: Tue, 22 Dec 2026 20:39:10 +0800 (CST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,83 +72,72 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <ebiggers@kernel.org>
+Cc: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
+        <mpatocka@redhat.com>, <bmarzins@redhat.com>,
+        <sarthakkukreti@google.com>, <bgeffon@google.com>,
+        <stevensd@chromium.org>, <linux-kernel@vger.kernel.org>,
+        <linux-doc@vger.kernel.org>
+Subject: =?UTF-8?B?UmU6IFtQQVRDSCB2M10gZG0tdmVyaXR5OiBjbGFyaWZ5IHRyeV92ZXJpZnlfaW5fdGFza2xldCBkZXNjcmlwdGlvbg==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BMCd7hr000478
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Tue, 22 Dec 2026 20:39:15 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2A6F73.000/4jtvnv48QMz8Xrrf
 
-On Mon, 21 Dec 2026 10:27:31 +0100, Simon Schippers wrote:
-> On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
->> [Severity: Medium]
->> Does putting packet counts under byte_queue_limits risk making a
->> mixed-unit ABI permanent?
-[...]
-> Jesper, Jonas: I am considering moving veth's BQL files to a new
-> sysfs packet_queue_limits directory, documented in packets and selected
-> by a net_device bit. It only needs a few lines of code changes and a
-> bit of documentation. Are you fine with that?
+Hi Eric,
 
-Yes, I am fine with that. Sashiko is right to point out the unit
-problem, and a packet_queue_limits directory makes sense to me.
+Thank you for the detailed review. I have prepared the next version of
+the patch.
 
-DQL (Dynamic Queue Limits), the library under BQL (Byte Queue Limits),
-already counts objects, not bytes. Its goal, from the comment in
-include/linux/dynamic_queue_limits.h, is "to calculate the limit as the
-minimum number of objects needed to prevent starvation". BQL makes the
-object a byte. So DQL can and should support a PQL (Packet Queue
-Limits) variant, where the object is a packet.
+> Maybe "on a kworker" instead of "on the target's workqueue".  The latter
+> conflates the concept of workqueues (which includes the BH workqueue)
+> with the kworker execution context, and it commits to a one-to-one
+> mapping between targets and workqueues (which could change in the
+> future).
 
-We need PQL for virtual devices that have no physical bandwidth limit.
-Their limit is the cost to process each packet, which depends on the
-CPU speed and on CPU scheduling. Essentially, PQL finds the minimum
-packet queue needed to prevent starvation, that is, to hide the
-scheduling latency.
+Agreed. I'll use "on a kworker" instead of "on the target's workqueue".
 
-On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
-> Inside the kernel, try_bulk_dequeue_skb() computes
-> qdisc_avail_bulklimit(txq) - skb->len and then keeps subtracting
-> nskb->len. So it mixes packet units from dql_avail() with skb lengths
-> in bytes. The commit message says this never dequeues more than the
-> limit allows, and that holds because skb->len is at least ETH_HLEN.
-> But it also suppresses bulk dequeue unless dql_avail(), counted in
-> packets, exceeds the length in bytes of the first skb. That is rarely
-> the case.
+> The new wording also isn't clear whether the described behavior is with
+> the option or without the option.  The first sentence should either
+> continue to use the imperative tense ("For I/O within the size limit for
+> its priority class, try to verify ..."), or it should have the option as
+> the subject of the sentence ("For I/O within the size limit for its
+> priority class, this option causes dm-verity to try to verify ...").
 
-But sysfs is not the only place where the unit matters. Sashiko is
-also right [1] that try_bulk_dequeue_skb() treats the BQL limit as
-a byte count. This series must include a patch that fixes it.
+Agreed. I'll make the option the subject of the first sentence and say
+that this option causes dm-verity to try to verify the data blocks inline
+at I/O completion or in softirq context.
 
-try_bulk_dequeue_skb() in net/sched/sch_generic.c uses the BQL limit
-to decide how many skbs to dequeue in one go:
+> Note that inline verification is also intentionally conditional
+> !need_resched(), i.e. it isn't done if the scheduler wants to switch
+> away from current.  The proposal still misleadingly implies that "If
+> verification cannot complete without sleeping" is the only condition.
 
-	int bytelimit = qdisc_avail_bulklimit(txq) - skb->len;
-	...
-	while (bytelimit > 0) {
-		...
-		bytelimit -= nskb->len; /* covers GSO len */
+Agreed. I'll replace that condition with a general fallback statement
+and keep the examples without implying that they are the only
+conditions.
 
-qdisc_avail_bulklimit() returns dql_avail(), the room left under the
-limit. With this series, veth counts that room in packets, but the loop
-subtracts skb->len in bytes.
+> There are likely to be some other conditions in the future too, as we
+> work to find the optimal conditions for it.
+> https://lore.kernel.org/linux-block/20261214022608.72385-5-ebiggers@kernel.org/
+> for example adds inline verification for blk-crypto-fallback decryption
+> with slightly different conditions.  The conditions it uses are likely a
+> bit better than what dm-verity uses and should be adopted there too.
+>
+> So please try to avoid over-documenting implementation details, as they
+> can and will change in the future.
 
-The loop never takes more than the limit, but only by accident.
-skb->len is so large that the value soon drops to zero or below, and
-the while (bytelimit > 0) check then stops the loop. Subtracting bytes
-from a packet count is still wrong. Example: with room for 100 packets
-and a first skb of 1514 bytes, the start value is 100 - 1514 = -1414.
-The loop never runs, and the qdisc dequeues one skb at a time, while
-BQL allows 100.
+Agreed. I'll keep the option description high-level and avoid listing
+the conditions or other implementation details. Changing the conditions
+would be a separate change, so I'll leave that out of this documentation
+patch.
 
-I added this bulk dequeue in commit 5772e9a3463b ("qdisc: bulk dequeue
-support for qdiscs with TCQ_F_ONETXQUEUE"), and it assumes that the
-BQL limit is in bytes. When the limit is in packets, the loop must
-subtract packets. But one skb is not always one packet: a GSO skb
-carries several. So the loop must subtract qdisc_pkt_segs(nskb), not
-one per skb. qdisc_pkt_segs() counts the packets in an skb, as
-nskb->len counts its bytes. Both cover GSO.
-
-The net_device bit that selects packet_queue_limits can also select
-the unit here. Please put the fix before the veth patch, so that no
-commit in the series mixes the units.
-
-[1] https://lore.kernel.org/all/179761815663.3147.15445759560157447104@kernel.org/
-
---Jesper
+Thanks,
+Shao
