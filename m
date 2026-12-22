@@ -1,69 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944923;
-	b=k1KYFfycDxtuptlCb+gjtrtxXm+MOrxQnUwMmuLgm8fhaMSgiDdDq9GJN/tjQJeZB8pI
-	 pm3NAaHjXtNxBm3TkhZKBe8bdR/KpROd0BvJbHNHTOqQBbIT8gYsSADfT1N0fPHXrKhyl
-	 pWZ1KQMs0FYmGtcTBnnjCZPM2HmoxvyM34Tvn/aefKldksfsYM2iAbnfOK9/eZOGFPLJe
-	 nLfyS7gLAkbVSszmTZ+fLD6ctaZ8n6PwI3WBA7J4LRoI2Jgd0W2/tn7NIof4L+vtn8s/c
-	 jicQd2RMcXm6/9+FiUTrz//bUwufHhshhzLdKOUrKJhxSUm8zQq/9iohoIE+Q5+smAg==
+	t=1797945002;
+	b=Z/lNtHOMqDbUtwjz45foCbqZmo4BEa2d7b6O5Bxk5prfFse8nG06brZ5YbV91y2qyLWy
+	 oI0BTIdGSUjVUQIvba8oLnd7fZTzekIE2oTFCDKfTW//Q/ziZXXO+7MvMbiqHJ11grYN8
+	 m4rAJXGS62/OIJs1EGkdx8sPT+Yvm7Z3e4AVzLZLqikxftCJ9jG8vuxU+ahHzhFFq+w7F
+	 kiKmaE9kUrSx8t7cNQhtTzLbF4+hUheaXFJCDq4Sc/u9ppH5Td1MQNLp4FkTcWog5/US1
+	 xecD/r884chRyg7IHb+qsIC9inWxgXitynlCJYKOk9QxJwJIonz8OsAppDTCRPvvvow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944923;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3kRROiWjQYdSlI/egzWqBks6eLkM2IypRJk6m1CS7jk=;
-	b=rt33xSjhak3b7t/lms5YCsiMZmnQHNVE+jfsz1MjhKwlgf1SfHo0bJzOb8WeGhPDN7lJ
-	 /iVqsRrED9YvESsPzoZKrn+U6A7k0xtV/KMSlVzQCkse4lylJ8yepDIwadNTCCNzASvys
-	 Ne1bCAgpkRBtx+h5VEL322YwudjjX2UVavI6OC4eLmKk189PobY/R57x2iW7j51DLsZ+k
-	 NDMdAr8yewMBq/tJATpFyGLYHoibV98PFLt1a0wBiaKlefIkZSvpilV8p21dFOZFAD9XF
-	 gRJblglTxsuXyQTHh/m7f6/iEGPDjzvicZJXgS4/K60JxQ0+WNEuUDmPkthlSGIvYxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945002;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=;
+	b=tYhXUdqlTxVaA2Z6QyGGWq2PE6CLtXLnpWFH+eCHeo7uMIxL0wMEuMCOhot7KjBh+6MC
+	 DD3Clh4oAvRXsa4QKHvFIP6Px6nyG0EQUmP1AMnpUbeZKsIbc1cuzI1RCdtA/8T7kQIhu
+	 YmV/wvIuGEMeSiFofa9LXMastgf+h9n1bYjBeLe+smi+ICXGvvtQbRox4aF5r2xiMV5oS
+	 Wt5GSXhuLOHEIqVObtHYgoxxYqYkEkXo+Q/VR2CEWDbvCVbkXWgUuT0VpdunbyiSi9+uG
+	 oxPCYCRGJGaBfGV7xKFRu5df63QBgboefY99RnD40eW2PCn1hCnmqZ9gUA75PKFTgOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0CWTKaY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="Nts75/aY";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PNyWmZiH;
+	arc=none smtp.remote-ip=202.12.124.138
+Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27473606A31A;
-	Tue, 22 Dec 2026 13:08:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D713B606A31A
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 13:10:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D713B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0CWTKaY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4379B1F000D9;
-	Tue, 22 Dec 2026 13:08:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797944922;
-	bh=3kRROiWjQYdSlI/egzWqBks6eLkM2IypRJk6m1CS7jk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Z0CWTKaYCYjE1VrI29gld83/TtqKFG4SQUZ16AyPzzCTAvZsizWEaim/eroUl9l4l
-	 u1mK4ciK1iME75Q5EEkHNlKb21XK6NkRCfFWYGHki52oKHzWicjaRWU4Jl+esBdiEx
-	 HvWkZNZvGZTn5EnxZ0h31K2ye8qWAij/d0B6XgDO3/Rs/d1sSqeELQ38Hk2pV6tjUQ
-	 npjKaITw4EhXOo+zKFA0z1zKHQyCaJTassCe7hpXHEWiC7v3j8GkPE7pAoAOMlo9iz
-	 wZ5YQWBkzsiERk/PKgUJ2Yh8bUTrAy7Ba64B1hyu5YLrUvS9arINbyBaOwRUlbI0UV
-	 JeCtLC9HRSQNA==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
- magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
- saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
- razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
- ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
- sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
- skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v3 05/15] xsk: Back a queue's page pools with
- UMEM chunks
-In-Reply-To: <179788554348.3133.15115888943748036040@kernel.org>
-References: <20261218133846.1145413-6-bjorn@kernel.org>
- <179788554348.3133.15115888943748036040@kernel.org>
-Date: Tue, 22 Dec 2026 14:08:40 +0100
-Message-ID: <87tsk5laxz.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=Nts75/aY;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PNyWmZiH
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 8EC7313008D4
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 08:09:59 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 08:09:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797944985;
+	 x=1797948585; bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=; b=
+	Nts75/aYZcPPmCQlGhqC+HqySgZIfGi3NBWGb+wgwQScrhfvPUFQMiLaRgjWCC0f
+	l71XSYvTKC7n/nxe9Z4zlc0B2JeNkHvA2vKs1QV7soV80MC6Y2NkLc9aTP+huOlm
+	xPyxDfpdMBUnTWLMyA1TZcmH/gnKVxeybSifekE1mq6dQ7LWnBSk7A2eCw8y2TuQ
+	OrZ1Ydaz3gH+TXFBEPPmYvLVmpQqCKlqe5+EdaXKISs3Le3iPUIA4fMDx6yx9sYi
+	v8iayzR8IBLK4zROyQ0Cpz9Sb7tw2EdC8Gvyulp80rbKEVdOJVjjpRzpXe/KIgzm
+	OFUApQF8gIphPCb+pBJE3w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797944985; x=
+	1797948585; bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=; b=P
+	NyWmZiHsipG0hYxxTAEnhT9hFBMfDCTHeArsOviC1XuJo3AFvp45otkVys64g/fs
+	Yqx9CeYbCavk8qXM0R4hrERxWtIWnQRymCjv9RYu1WWCvn+EWITlfqnyPt+vOEKm
+	j5ZAMIClOc4XCnD3G5G+WI2KWSeHi2eoKss/fNHbazhgmU4HVTXzDsvM3Q8LVDEU
+	Mw4MzdF3MsESADDoQk3Twdrp8mi1fDjfpXAqGUzOesNnunxXibQlZtQa9bFypD8e
+	SAfoNe9vqqBK2GaUSL5SA/6/8/gTMOGsE9LvLl+iMSepQhESi7BTXnEELJ8VaDIN
+	ne1AsZDW40RK6h9Zyf7dw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797944985; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:gMCr6G5RifWmh2ykdEjxNdbIjCMc50/eD7QK9ZQlR0fT05K
+	CKqEy4CK82alGmRU925OndbMnyUu2CS0UeMp8r6BJUj9qedEc0JhiJbYOGEkE3Ed
+	lN4HVc5/q+DJv3mmN0stbHqnMWfUyGtuaNhgSzlIdl+Mqr7YYMHREPDFN6vMy6b+
+	07728XB1NxP3f1L1g+82tfCvMMXprAouC4ohNV+DbHA5hAqGX+SmWoM+XMMSMdy+
+	ZEi7yw9hqyrH4TEsZAlj7jXDg5GEeUrXob5ViY3PaxrgIEkeWcVkPf9unL6IhH2Y
+	gZ+t/YqZV+gQHR37Ad6SaxzYNeDPZnTJ8002ttA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SzVZ5LomCLrGnR+fRJ28cUMR1toIJ5b3kSraK+c2Ytg=:5PrPOQESngV0tsJaXzuSnYWkvdMTSEBfXzfnwz5V7uQ=;
+X-ME-Sender: <xms:jnYqayFw13byrZf4kaipTiifPPxHN6bmkKSo5P4fiHdf99IRPcz3Kg>
+    <xme:jnYqa-I3cwCUHVHfxSwNlAPUYli9szfg54CEFRv34pSlUVKs8ySTE-13N51VNAd8L
+    AhnwlFxIhsYsCV03f3JmJ7V6US87zffsb9wL_hchDdyF0Z1wAi3gA>
+X-ME-Proxy-Cause: dmFkZTFxmtPlf8eMs6yXm0x4Ye/W/3cyq2RnFk+9hBoeVIvNyoBs+HJ/n+vMDY8ModaFmE
+    cllHf4Ud98FuXBoCa5jDVo1+D7OpBOedtNSNWfA5n1STp+cD2O2tUt1EgsypCwFc8jZWdD
+    PevfPMrJb/+s4quQTUYP9+djfBUh8xJA3JU6RgFyTFlrjUOGt9/0MOk0vtneQMBOF1an2Y
+    4ZlPRNgtFUzl1hF/unQaAMpFJ5WJ89Klv3N9M/kVE2tcY+1gCjDI/u0WlQff4o35acy4SH
+    GrNcbw6K6HiF0yCkfkElgY4/GK6JtNeNlatDrUL4hC+p5xx2/tqISTqfCFiZfu9OkOJzQ7
+    JZZBV3KoEnGD0h9nabA2bltr0BgmrMmnm+5GhIkhRCcQihbxLm+AvfI8u6FIR72jHdmDnl
+    IuE3/irBbJJ8rnmIrWKDd9L9N04+w2K99PbAufNIHD6WiLNKwZ4LFEFGNvpnUoedCJwZso
+    JWjc/el+xCSNy0imLUadBrcpuqyrg6K0W1T0FGfU7lRUucwwPFq/Z+ky8CpBz4Qr6ejHad
+    16FB7AbuFAL3a9ZVG39VSJtE/+xY0tqDYP2cyDro973E3gXQ9pWZYP+OlOmBWMbgpSVfJM
+    RtWOkHkYQaPys0PZiVMVfzlCSKUQaVNpzYiF9JFbAGchVIDIPrIzS9aG0aGg
+X-ME-Proxy: <xmx:knYqa22TUPQKFpIWLE6uPvvjJzmmSPsTTAu7S2FRDSr2kinRQd2yzw>
+    <xmx:knYqaxdMg0NoCPrz5zw33LflhJEfmZm3I-ENt4Yw7SdyYVtCrh49Zw>
+    <xmx:knYqaxFoPPdean5cw3mpbOXiYjSBV42bbx0M0HeS2b7MPWEcSLjA7g>
+    <xmx:knYqa_rGQSmVJQKtR8mZ1weTNm1Ks7wNwI9iuFxsuPtIxzQ6S40JfQ>
+    <xmx:mHYqa5YOlVB5hS-g3ysWMngPK7qxiAlIyO7fJe_eZcnhjt4-0iZGcC4_>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 9698FF8009C; Tue, 22 Dec 2026 08:09:34 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,91 +115,101 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AlSFCt_DZt2J
+Date: Tue, 22 Dec 2026 14:08:52 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Kai-Heng Feng" <kaihengf@nvidia.com>
+Cc: "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "H. Peter Anvin" <hpa@zytor.com>,
+ "Rob Herring" <robh@kernel.org>, "Jon Mason" <mason@myri.com>,
+ "Jesse Barnes" <jbarnes@virtuousgeek.org>,
+ "Benjamin Herrenschmidt" <benh@kernel.crashing.org>,
+ linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ mochs@nvidia.com, "Jonathan Corbet" <corbet@lwn.net>,
+ "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas Gleixner" <tglx@kernel.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Lorenzo Pieralisi" <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ "Manivannan Sadhasivam" <mani@kernel.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
+ "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
+ "Magnus Damm" <magnus.damm@gmail.com>
+Message-Id: <a5e69860-940c-4e0a-998b-a3c2c323813e@app.fastmail.com>
+In-Reply-To: <20261222081254.35582-4-kaihengf@nvidia.com>
+References: <20261222081254.35582-1-kaihengf@nvidia.com>
+ <20261222081254.35582-4-kaihengf@nvidia.com>
+Subject: Re: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-netdev-bot+sashiko@kernel.org writes:
+Hi Kai-Heng,
 
-> [Severity: Medium]
-> xsk_mp_take_fill() moves up to PP_ALLOC_CACHE_SIZE entries from FILL
-> into pp->alloc.cache. xsk_mp_take_released() then tops up to
-> min(XSK_MP_RESERVE, PP_ALLOC_CACHE_SIZE), which is the whole cache on
-> 16K and 64K page kernels. When xsk_mp_alloc_netmems() then hands out
-> cache[n - 1], pp->alloc.count can be left at PP_ALLOC_CACHE_SIZE - 1.
+On Tue, Dec 22, 2026, at 09:12, Kai-Heng Feng wrote:
+> Exercise bus configuration and later driver requests using synthetic
+> PCI configuration space. Start with a 512-byte MRRS and a 128-byte
+> MPS below a 256-byte Root Port. Check that performance mode raises
+> MRRS to 4096 and that other policies preserve the firmware MRRS.
 >
-> The page pool makes the cache twice PP_ALLOC_CACHE_REFILL so that a
-> refill leaves half of it free for direct recycling from NAPI. The
-> other refillers all stop at PP_ALLOC_CACHE_REFILL:
-> __page_pool_refill_alloc_cache(), the slow path, devmem and io_uring
-> zcrx.
+> Pass the bus policy explicitly to private helpers so the tests can
+> exercise all five modes without changing the system-wide policy.
+> Use the public interfaces for the actual boot policy.
 >
-> With the cache filled to the top, page_pool_recycle_in_cache() finds
-> it full after a single recycle. Every further XDP_DROP then goes to
-> the ptr_ring under its producer lock. For this provider that is the
-> hot path, because the core turns every verdict that would build an skb
-> or a frame into a drop.
+> Cover VMD-like domains, switch and Function limits, a conventional
+> Host Bridge sharing a Root Port slot, SR-IOV, partial hotplug passes
+> and failed configuration accesses. Isolate the effect of Mixed MPS
+> with a Root Port configured below its maximum supported payload.
+> Test the ARI Function 0 setting independently of the requester's
+> supported payload size. Cover stale and reserved local MPS values,
+> the smaller driver fallback and contention with a smaller sibling
+> Function. Combine an unreadable or reserved MPS with a device that
+> rejects all requests above 128 bytes. Check that a missing PCIe
+> capability cannot be mistaken for a valid 128-byte setting.
 >
-> It also doubles the burst of dma_sync_single_range_for_device() calls
-> per refill on non-coherent devices.
+> Exercise both rejected and silently ignored MRRS writes through
+> enumeration and later driver calls. Check that a failure at the
+> original MPS cap still reaches the driver.
 >
-> Was the full cache intended?
+> On hosts that forbid MRRS increases, check both a prohibited
+> increase and an ARI request that succeeds at the requesting
+> Function's own MPS. Model the BCM5719 chip revision register to
+> test the A0 workaround, later revisions and recovery after a
+> failed revision read.
+>
+> Signed-off-by: Kai-Heng Feng <kaihengf@nvidia.com>
 
-No, it should stop at PP_ALLOC_CACHE_REFILL like the others. I'll change
-it (if the numbers agree).
+Thanks for your patch!
 
-[...]
+Where can I find v1? What has changed? No cover letter?
 
-> [Severity: Medium]
-> xsk_mp_stop() waits in synchronize_net() every time, and all its
-> callers hold RTNL and the instance lock.
->
-> On unregister, dev_memory_provider_uninstall() calls
-> xsk_mp_uninstall() for each bound queue. That is one grace period per
-> queue, after unregister_netdevice_many_notify() has already waited for
-> one.
->
-> The NETDEV_UNREGISTER notifier then runs xp_clear_dev() and
-> xp_clear_dev_all(). Since xsk_mp_uninstall() leaves pool->mp set,
-> __xp_clear_dev() goes through xsk_mp_unbind() and xsk_mp_detach() into
-> xsk_mp_stop() again. It waits once more, even though mp->rxq and
-> mp->fq are already NULL by then.
->
-> Now put a socket on each queue of a 64 or 256 queue NIC. Unregister
-> holds RTNL across two grace periods per queue. Closing the sockets
-> adds one more per queue in xp_release_deferred(), also under RTNL.
-> devmem, io_uring zcrx and the classic zero-copy teardown do not wait
-> for a grace period on these paths.
->
-> Is the second wait needed only for readers of pool->mp in xsk_wakeup()?
+> --- a/drivers/pci/Kconfig
+> +++ b/drivers/pci/Kconfig
+> @@ -271,6 +271,17 @@ config VGA_ARB_MAX_GPUS
+>  	  Reserves space in the kernel to maintain resource locking for
+>  	  multiple GPUS.  The overhead for each GPU is very small.
+> 
+> +config PCI_MRRS_KUNIT_TEST
+> +	bool "KUnit tests for PCIe MRRS limits" if !KUNIT_ALL_TESTS
 
-Ya, rxq, fq and xs are already NULL by then. There's no need to wait
-twice. I'll free the provider with RCU instead.
+Any specific reason this cannot be tristate?
 
-[...]
+> +	depends on KUNIT=y
+> +	default KUNIT_ALL_TESTS
+> +	help
+> +	  Use the KUnit kernel unit testing framework to check PCIe Maximum
+> +	  Read Request Size during enumeration and driver requests on
+> +	  synthetic PCI hierarchies, including performance mode.
+> +
+> +	  If unsure, say N.
 
-> [Severity: Medium]
-> If netif_mp_open_rxq() fails, xsk_mp_detach() undoes the provider and
-> the DMA map. It does not clear the XDP_RING_NEED_WAKEUP bit that
-> xsk_set_rx_need_wakeup(pool) set in pool->fq->ring->flags a few lines
-> up, so that bit stays set.
->
-> pool->fq is the socket's fq_tmp. On this error xsk_bind() only
-> destroys xs->pool, which leaves the socket in XSK_READY with its FILL
-> ring still attached.
->
-> Now take a later bind of the same socket, say with a regular UMEM in
-> copy or classic zero-copy mode. It gets a fresh pool with
-> cached_rx_need_wakeup of 0, while the ring still advertises
-> NEED_WAKEUP. xsk_clear_rx_need_wakeup() returns early when
-> cached_rx_need_wakeup is 0, so the stale bit is never cleared. From
-> then on the ring flag and the cached state disagree.
->
-> Should this error path call xsk_clear_rx_need_wakeup(pool) before
-> xsk_mp_detach()?
+Gr{oetje,eeting}s,
 
-Yes. A socket with its own UMEM can only rebind with explicit return,
-which sets the flag anyway. After a failed shared UMEM bind it can end
-up in copy mode with the flag stuck, though. I'll clear it.
+                                                Geert
 
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-Bj=C3=B6rn
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
