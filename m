@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962772;
-	b=WEjzHubkRvYAd+6Acx4SGcEcrbrMWJJqA4ore6+kgVR/+nV2nNjw1TuiCdW7cLImofjf
-	 Jyd1d4M7yrVz4b5mEFplYmRuearUy7kCR8zq350otMlBOF0yPpbZ9buTsiAfPOxF8l47Y
-	 uvmHZeUMNnxrWRUEjoiQOWK26Q8qmzs+ALd/QqAXx37N4WIB/L4qgoESkR/ovXx3i+Ccu
-	 BROxDaG2W+bu4X0FjpjA6KaA2vMpYBjzXJjAg0np86qUd2FT+z2u48xB3MS2IWjOTOR+4
-	 GBIzX8u5dw9KVREz+OZdZ3DZe6cwAcghyD09LDOOWhrvckEPOVsOKhT8WA+F9dWYj8g==
+	t=1797963842;
+	b=zb6E3QbyZkz8DfZejrColahhCjInK2Qc4JyxgVu5KjuahZzQPo6DhxmauuhdFSNJZOvp
+	 qRG1/4JOseqEYFWxX97P5x91/qsJuAkxRHMOIPVuEnTfyL6PPUUx1CYmULC0nwAmYQOPU
+	 Xk+nxyfCAhdP4YYO+QLffbmaljG1PUjnrZ5oWMNQnPpQ5opGIRc8aZm3iNmQ8u4eUTC/w
+	 VB2IV+nYufwJqcWhUp5cSa9snkt0My9j+eqLya7H1suhhsrNepYJGza82IJlA0Vs/Fmu2
+	 Neu6j5+eb3Eo2JNLKYEwEBKK4uLHfbU7qOznwzuwe+mChSgp4PWACwcIl+hATlmAwaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962772;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=z5aeGfH3IYtHUR76crsDqU24js/dKxA3t9XzUnDpHNI=;
-	b=EF5CbjO+2fq+Kn1bmJZBGAqBjXgv1EaFFkkCz/KqyHSudvxnFIEOcP0IGSBtCFcZwnnh
-	 gY5a/b/4JyFwafZe1FK/6qoNGZCuITosG6MxKfbC13At1wEgSY1xWxQ069S5N9NYqaV/L
-	 VJ9BkrygCDS9FC8DaAjJ0Z5Dr67NYOYF2pyGUEVVwIZ85zGUYIoR5DCyFRK1qAEU5r764
-	 ovcAhn/V74nzOLU3xCGftirgg8+LISv4pfV4Tnm4wsfKBjqYETFtTZ3wipLjL2ABtFfjT
-	 sQDOOefmLgoZ8ntaeVf/9AtX3VGsDWlv2WbinIKGQu2pOpQLkO9odvtphoXaO/Yi2Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963842;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sWh28rUYBxVaxOhvV1LTjEagbjKrhihIh6KQAvdKEJw=;
+	b=e/5vjRqLYinc1tmgrP5ceaJ4KrFuDT/8VRKE8TQ6vCRx3p6yPmIWwNm3RnOSuI/oXBR3
+	 LKRJItspKs05X+0UBpkv8ouG6eJ+8vjbv7kdobveYXarMjNOEVJep9/yFlOf3CSpUh05u
+	 0yj+/6uW6WpezRzN57Us8ovt39kEacw3RZyajXmkbzHTlO0RhNrPYmAGZfogWPJ9Mus1z
+	 5fALVjx1GfOaH8rUmHbFGEwVeWtQRnfLnzzWGqKUcCQvxSfwh9ZeySikeKimkSp6BknOA
+	 wiGjcH+MFOg2ma+PwSnTVe2Dv6as5Nm95+Hh/eS9CdAeMSn+lcwXm3R/Ppn9b32BSfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RBcf7DEl;
-	arc=none smtp.remote-ip=209.85.217.50
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3p2smmz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C30606A333
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 18:06:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C30606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74ECD606A31A;
+	Tue, 22 Dec 2026 18:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RBcf7DEl
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7d2eba2b74aso547492137.2
-        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 10:06:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962771; x=1798567571; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z5aeGfH3IYtHUR76crsDqU24js/dKxA3t9XzUnDpHNI=;
-        b=RBcf7DElyprgbcnZ+js9ZeeMzf7B5Z9WzGb3Rau1pAM3sDCQxEeWH4Z0J6wra6PR/l
-         mPuFu7wGqc36UbIzbb8ALZN1ZnSkWHrC4NvzNS16aVdaXJs6lxFFfke1fm+QpcPJrpcj
-         bgRwvXseg9lMbnpuZxJStQzjaZa9P6IR97bjTZANqChK0EroRZXjRVfYXcQ7cv/AdcDq
-         yIeHrA9zvwQp9vK7M03Tr0WvLFmt/s3eeo7bXAmM5il7Uq7atPzH6q0mBSjApCKhNDrJ
-         lhRwx2iwHyk/tJXVimQJmY4y799s0cGqjeM6slwZ4UV8j2uPVxRJqjsSCcoXxvlu33QO
-         IDaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962771; x=1798567571;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z5aeGfH3IYtHUR76crsDqU24js/dKxA3t9XzUnDpHNI=;
-        b=APTd+t/Z7Uh9mpHm68vy0rEaGRmTGPV+kDaVEiKZ/YM72dFz+GigE9JFUtOTY5Uspz
-         LIzTbITIKmle2Q+DoDF7t01us4A5xZwdFOkzqy0R4Rdk5eFduyzOQ2jIfd4BwhvxhUtY
-         E+Z4zE147r63MBqtLnhvgorQYFRRAKpcW9dKmDhltx8I2JLRePujDfLcQVTMUAqb1VJ1
-         /2jlvA4Ei5O+Wniicn1LCJDiguMhH2u+64/7/OjupHdqLFaTRMea6EzDJiQaamizTRVE
-         AuIKIOQTOkraWXi7OE+rX8cVifwEU7ueK8rp2gTfjhNETXbuVg3lyek5yoNSjEJxOL9f
-         QGZQ==
-X-Forwarded-Encrypted: i=1; AL+hErFf+YCbUA03/x/OpdKx8amTWMMbmDf/ovXcJNcIEfT9z6jUGuN5tQPXLp8CxBE9xWRm3bL+9iUufo0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNMBmv4Z0hG+jh1v3ysBTZzyxRXyMU1rI4OGuRW7OlJw1xBPGe
-	D8C0mBdMA7hOma8x+oGxnHH6ZKGQE7/MGmwjooEWVhYMzRZm3gyKDBrE
-X-Gm-Gg: AZFdTZfPi1SWklEGmy8Tl6dVCdrWjVUElEOnLz9P92bcowMwl9zj3wWglsYJFZ7TSTr
-	Ur6cmwFngfnW4HG8Nz41+QFOsCc1D9kBBKB0Q6TnGr7l4ULfK0agXlewkW/VjpvANaCatjB86WU
-	dQiEF0Xo9hSlNpZXYp9xayEDaSryb8r1L+K+mBKq0nXF1R7AIfdpe0y0N2Y3OKnhk0joyRP4H+3
-	OZUhGz6yLqLdP+kRVhrkrngFQd82ZOtOfTFmgB1jczwu7rLc/UwJ7vSY7mUTSe3Z7rdxrKkUPiD
-	ktHvo5sN7rywkARXd6TUPKmAuyUkSEOXKsLFusGbTavsdHMxRDEST6hKo2/RGQl0jum/nNu5XNE
-	KLaTrMEzEcydd/sgTleChGvb4iWil6gQJZj4p2TuVgiwsT6wZvfoStdRsk7/t1p4SYbAlDWNlCO
-	J/JC2eLsilp4U49Amocy25dzOSv3o+KfoOf27efeoZewV2jRpgVEnrt80/6XmBleK2wZ3nTSS1T
-	DKa6UhHDnga+IIPWknwMbzNrZXFcX2hICgyJugANZtMFLVILVHvfHcyHzKBduUNe/N0zkwSUaHD
-	AOoRj7LsnPpn0J/n17wg/d2se37qpYDfoePej4cI+b7lM8W3tWJBS1q/8jJnBkkVmRZMPCa0gcy
-	16tBljJPSSY/c+TJP0Ld5QrGwUAIhACSETynixyKD6HF95Vdz96Zi9YZ7Hbh3wpQ08vk=
-X-Received: by 2002:a05:6102:5345:b0:7db:806c:39de with SMTP id ada2fe7eead31-7ddc003a146mr1171530137.25.1797962771445;
-        Tue, 22 Dec 2026 10:06:11 -0800 (PST)
-Received: from localhost.localdomain (c-69-141-67-19.hsd1.nj.comcast.net. [69.141.67.19])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef4244asm86691166d6.41.2026.12.22.10.06.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 10:06:10 -0800 (PST)
-From: Aditya Tipre <tipreaditya@gmail.com>
-To: ssaha2000@gmail.com
-Cc: louis.chauvet@bootlin.com,
-	dri-devel@lists.freedesktop.org,
-	oaroraetimis@gmail.com,
-	hamohammed.sa@gmail.com,
-	simona@ffwll.ch,
-	melissa.srw@gmail.com,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tipreaditya@gmail.com
-Subject: Re: [PATCH v2] drm/vkms: Keep composition enabled for concurrent users
-Date: Tue, 22 Dec 2026 13:06:05 -0500
-Message-ID: <20261222180605.1922-1-tipreaditya@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <c5957e58-802d-4a4a-9808-7f043e36ebda@gmail.com>
-References: <c5957e58-802d-4a4a-9808-7f043e36ebda@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3p2smmz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEF51F000D9;
+	Tue, 22 Dec 2026 18:24:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797963842;
+	bh=sWh28rUYBxVaxOhvV1LTjEagbjKrhihIh6KQAvdKEJw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=E3p2smmzJzx2Sge3yZJZKCQT1Yf1ZzeV0is7wZTafF/kB0zZsOeAQOyFey4AcoKLs
+	 DeX9D5hphhtpQTp/ZfLNM2A4wL4JgIwyu30LWQW+i7DJIjbZTS1zDz8dR9mu7U4Gnn
+	 ap6jv1ztE+Nj+qzYqB87F6ZgYQj2d8Ey6GPvyDiEvavv5OZZEiUZVtpmtPk8+vBo1i
+	 aQ29Livbi6KOTb8rbgN+gFmSYTa4YvxOvkwI3ulsPuU2q3JoSIBbnITLk9O+D9lxua
+	 FiNkB99OUWGzfxTUSfZzVzXxVgywAACGIxzMF2DQUsEwOdzU9BmSzcX2SnGkReBz7f
+	 g6mjY7Xr8yhHg==
+Date: Tue, 22 Dec 2026 18:24:00 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: shao.mingyin@zte.com.cn
+Cc: dm-devel@lists.linux.dev, agk@redhat.com, snitzer@kernel.org,
+	mpatocka@redhat.com, bmarzins@redhat.com, sarthakkukreti@google.com,
+	bgeffon@google.com, stevensd@chromium.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v4] dm-verity: clarify try_verify_in_tasklet description
+Message-ID: <20261222182400.GD817903@google.com>
+References: <20261222203920195MJ2ppJRoruz7alq5KEmpj@zte.com.cn>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -106,19 +58,78 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222203920195MJ2ppJRoruz7alq5KEmpj@zte.com.cn>
 
-Hi Sidharth,
+On Tue, Dec 22, 2026 at 08:39:20PM +0800, shao.mingyin@zte.com.cn wrote:
+> From: Shao Mingyin <shao.mingyin@zte.com.cn>
+> 
+> The description of try_verify_in_tasklet implies that small reads with
+> cached hashes are always verified in a bottom half. It also does not
+> make clear how the option relates to the path taken when verification
+> is deferred.
+> 
+> Update the description so the option is the subject of the sentence and
+> dm-verity only tries to verify data blocks inline at I/O completion or
+> in softirq context. Otherwise, the data blocks are verified on a
+> kworker, for example when an uncached hash block or a hash mismatch
+> requires sleeping. Avoid implying that needing to sleep is the only
+> condition for deferring verification or over-documenting implementation
+> details that may change.
+> 
+> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+> ---
+> Changes in v4:
+> - Refer to the kworker execution context instead of the target's
+>   workqueue.
+> - Make the option the subject of the first sentence and say that
+>   dm-verity tries inline or softirq verification.
+> - Replace the sleep-only fallback condition with a general fallback
+>   statement and keep the examples without documenting implementation
+>   details.
+> 
+> v3: https://lore.kernel.org/all/202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn/
+> v2: https://lore.kernel.org/all/20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn/
+> v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
+> 
+> Documentation only. Checked the described paths in
+> drivers/md/dm-verity-target.c on next-20261221 and rendered verity.rst
+> with rst2html --halt=warning.
+> 
+> OpenAI Codex helped check the review comments against the source,
+> revise the documentation and commit message, and run the checks.
+> 
+>  Documentation/admin-guide/device-mapper/verity.rst | 13 ++++++++++---
+>  1 file changed, 10 insertions(+), 3 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
+> index 9e9d4b8157c0..37a193d7b8c0 100644
+> --- a/Documentation/admin-guide/device-mapper/verity.rst
+> +++ b/Documentation/admin-guide/device-mapper/verity.rst
+> @@ -169,9 +169,16 @@ root_hash_sig_key_desc <key_description>
+>      can no longer be turned off.
+>  
+>  try_verify_in_tasklet
+> -    If verity hashes are in cache and the IO size does not exceed the limit,
+> -    verify data blocks in bottom half instead of workqueue. This option can
+> -    reduce IO latency. The size limits can be configured via
+> +    For I/O within the size limit for its priority class, this option
+> +    causes dm-verity to try to verify data blocks inline at I/O completion
+> +    or in softirq context. This can reduce latency when the required
+> +    hash blocks are cached.
+> +
+> +    Otherwise, dm-verity verifies the data blocks on a kworker. For
+> +    example, it may need to read an uncached hash block or handle a
+> +    hash mismatch, possibly using FEC.
+> +
+> +    The size limits can be configured via
+>      /sys/module/dm_verity/parameters/use_bh_bytes. The four parameters
+>      correspond to limits for IOPRIO_CLASS_NONE, IOPRIO_CLASS_RT,
+>      IOPRIO_CLASS_BE and IOPRIO_CLASS_IDLE in turn.
+> 
+> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 
-Thanks for testing and for identifying the writeback-only case.
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
 
-I've rebased the patch onto drm-misc-next, included your Tested-by,
-and updated the commit message to describe both failure scenarios.
-
-I also reproduced the writeback fence timeout on ARM64 QEMU.
-
-v3 is available here:
-https://lore.kernel.org/all/20261222175926.99863-1-tipreaditya@gmail.com/
-
-Thanks,
-Aditya
+- Eric
