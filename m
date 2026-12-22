@@ -1,97 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960070;
-	b=2gFcKVOlSbA7hduMZ1WBxwa8Rgae8R2wV/xlEDRHPKHdfmj/rDjj4feSkyZXlVW8xJmy
-	 ChIcs48SFVitdVLycrlmO7NctMsA5lBJdSaenHPN/nAdJwB7zNFiTm6P1QocWc7Yw/Xff
-	 qliUFGLs/ZtCZfVgtq6IcYZv2XtVaJnpnIxpLbKPtb1QXG6R/qBYCb15VbldqP0vg9xfG
-	 wo3RgONytBsoC1DWeT0TMsY4BFWqRu4AaWdn41YDJMwm4xelFahkeq2gXH6EK4ssqRrTv
-	 wMhucRLDIHqkW13XyELksdVaGcxbS4jGREoeAU0CP8X9thJR/Js+2FZ/O/mNG+Fbe9A==
+	t=1797961895;
+	b=agXSkt7wVNiDK0k8xJ1JOo+jHYSqlUOd6YGmLIpC3OXFm19MwE0DXVXeWzzi9lkStonE
+	 SpokmA/4WmjxFGOK20Jt5l8f6jHe6H9qQSE5s0hpUhOWd11iEvRDyKkVwx1E/+IM25EGb
+	 jB3VBfCl4syY6v8q2JWR54+hO96+GUiUyGPX+O9Thn4ong6R9L1TFgsdOQLBRBXgQ+iUe
+	 ST3p3foHnNponzpNZdSQJ2ePicBWNId/p9GIKYqOUUeXm65OrwzmwWRwMQetqE9jsp+UT
+	 OuDBiFBQ7MwEjWBIHOxrTHcpHZrdT39dDRYX1Tc+SrHGdTu4clZwKbm6ECtxGKPPn2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960070;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
-	b=w84lNoVTt9hzwmRx+MQlY/rVBLEorUkpiNBQc5IDM3EcOmHYcUloWwkMIwXQMh0aXRWz
-	 g60A75VGCJIzJq05AUVnwwBYyTPCTx5f2TdrFO4Y3BhjRipGBPI7naFMt3uGSYbvqAgGZ
-	 5qzpNFHJl9xj7vwHNmL6wq70ZmiXGlu3mmET+gG56KD3o9S+EjcOeLibtI0TeGChPq+m5
-	 oKL/WnHriwa1fOUCKEOsVtb73Hy1CGnUaUsIIyZtWM/6J/jnaokgROWLzWRKoqdT0yTJX
-	 BOCw5OMMDnTvAn3ph0EVjvw7+CsfpC8sIBs/zwRt5tP0j3cHCAFXFE1lZFE+uS/zgfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961895;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=HuI5nY1Vf+WCT5glKBJsnYf4YLceD3gwHiLg+QjJ8ME=;
+	b=uvcP7cw7K0dbyIwdYo61gAUPhljifrtPwU7mGvVlqXInNXDmiA6HKAi4HtGKmUgJJaVR
+	 je2Nr1RVSkl9FMQScclVTkW3bKNE5pMVniouGPFHy6V5M0mgvWaUdRz5Qd1dd9bgeoU1Y
+	 Fry8dNfMBlCuAMYoUqtdwp2UpzU1vHaI/KATUVZ4ePP4RuYrkvJHeTJs8nrzUskVm//Fs
+	 d5u2v3Ji0Cl6AuTkYE2Tu9Ldx/KSZdq1reIV+gn/fnzOX+iOM3LD6ujRuk//qXq1wRKvu
+	 zKQ+5G/idEHNWI7p2+eyNlwbU+xvVqq0qeJA11hFT43YWD+GWXuIa1yFsOhy9F1ebEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=038IJpm4;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BM8earwk;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F070606A33B;
-	Tue, 22 Dec 2026 17:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F070606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=laQ2XDi8;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F104606A31A;
+	Tue, 22 Dec 2026 17:51:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F104606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=038IJpm4;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BM8earwk
-Date: Tue, 22 Dec 2026 18:21:05 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797960067;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
-	b=038IJpm4NhQtOERXx3yjCQR7xN1dvFhaEPUklNrBUO5mX3F1K0FborYUQw+O0mJW9x3gF5
-	oNQVsn/JU7MDlXf3R1WoCpY/V/hYoWqvRZwRm4MAW/1b/8+7njWZHMmP3Ou7+iIZ2eLGmx
-	3xocdCstqtpx35GkVDhymH8up274oWyAKzPavI+jpqH1KYffIS8FUaaVtSSme3BbhgeYbJ
-	DczldpIz+1bHlyzm6yx9X2n69Grmfd1ki3wExgbkmC5iIhXYNcbpiL/ItatjrRGt5Oo0x2
-	aUZHzbkAjxLLmq40eMWISwvFT26lIq5LavGjaEnmp9xvX6ajrw8BIdQQ6MeWig==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797960067;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GiZsaWdw2WGu6QSaJwe54fmjIib56LvU1RTTPRczXD4=;
-	b=BM8earwkdQXHnaob6T1FHaxVXg3jaCNo8cKjn+QScn+lPTHX9P4aECenNMoykhROtGUA/6
-	c79Hh97rNm/WZuCw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Matteo Martelli <matteo.martelli@codethink.co.uk>
-Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=laQ2XDi8
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 76D1F152B;
+	Tue, 22 Dec 2026 09:51:26 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 11F713F85F;
+	Tue, 22 Dec 2026 09:51:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797961889; bh=J9Yz/gwDq4fd6wMous16nn8xFA1NgUNuF/6iQ3IiVdA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=laQ2XDi8mYYDQdHZYmp96tdPc3BuJSvl/rQ6j60ueoO7yup63hiWy89zdob7h31iY
+	 BoP24fn0X3kB3IiPAlV/XiJ1B1kBOTJOyICntKTSvkmZyjCsl7hIqPcaQ9WHBFQ5AX
+	 o5ISZmoG79cb1Vhjf7MSS7gW9FqqEw4zcR5CUUG0=
+Date: Tue, 22 Dec 2026 17:51:14 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Tomohiro Misono <misono.tomohiro@fujitsu.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v10 0/6] sched: RT throttling cleanup and a bit of
- documentation
-Message-ID: <20261222172105.hy4ZOg7-@linutronix.de>
-References: <20261222-sched_dl-v10-0-c4cae4a69b8e@linutronix.de>
- <179795776061.295849.75148836471834947.b4-review@b4>
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Vladimir Murzin <vladimir.murzin@arm.com>,
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH v4 5/5] arm64: Add workaround to replace WFE with NOP for
+ FUJITSU-MONAKA Erratum E#030004
+Message-ID: <ayq4khhR47Jw179l@arm.com>
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-5-3395c415bbe4@fujitsu.com>
+ <ayLlXOXFdRqzCBUG@arm.com>
+ <8633rp4l0x.wl-maz@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,29 +77,57 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179795776061.295849.75148836471834947.b4-review@b4>
+In-Reply-To: <8633rp4l0x.wl-maz@kernel.org>
 
-On 2026-12-22 17:42:40 [+0100], Matteo Martelli wrote:
-> On Tue, 22 Dec 2026 16:38:22 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
-> > [...]
+On Tue, Dec 22, 2026 at 11:22:54AM +0000, Marc Zyngier wrote:
+> On Wed, 16 Dec 2026 19:24:12 +0000,
+> Catalin Marinas <catalin.marinas@arm.com> wrote:
+> > On Fri, Nov 27, 2026 at 02:36:34PM +0900, Tomohiro Misono wrote:
+> > > This option adds a workaround for FUJITSU-MONAKA erratum E#030004.
+> > > 
+> > > On affected CPUs, if a wake-up event generated by clearing the
+> > > global exclusive monitor or by a SEV instruction arrives in the
+> > > same cycle as a WFE instruction commits, the CPU may fail to
+> > > advance the program counter and re-execute the same WFE
+> > > instruction. If no further wake-up event occurs, the CPU may
+> > > remain waiting indefinitely (for example, in spinlock code).
+> > > This may cause a system hang before the generic timer event stream
+> > > is enabled. WFI, WFIT, and WFET instructions are not affected.
+> > > 
+> > > After the event stream is enabled (shortly after the secondary CPU
+> > > bring-up), event stream could wake up affected cores.
+> > > However, in order to prevent the condition during secondary CPU
+> > > bring-up, the workaround replaces all WFE instructions in host kernel
+> > > code with NOP using the boot alternative framework before the secondary
+> > > CPU bring-up on the MONAKA CPU.
 > > 
-> > ---
-> > Changes in v10:
-> > - EDITME: describe what is new in this series revision.
-> > - EDITME: use bulletpoints and terse descriptions.
-> > - Link to v9: https://patch.msgid.link/20261218-sched_dl-v9-0-df55d88fc581@linutronix.de
+> > Are there power implications with this change or you don't care for such
+> > deployment? All waiters become busy polling.
+> > 
+> > The event stream is currently only enabled from a core_initcall(), after
+> > smp_init(), so it doesn't cover secondary CPU bring-up. An alternative
+> > may be to enable the event stream in .cpu_enable() for this erratum. At
+> > a quick look, we don't have any locks on this path before the
+> > secondaries reach it. For the primary CPU, we don't care anyway since
+> > there's no contention to trigger the WFE. We also need to avoid clearing
+> > the event stream in arch_counter_set_user_access().
+> > 
+> > Anyway, not saying it is simpler/better, just wondering whether it has
+> > been considered as an alternative to NOPs.
 > 
-> It seems this version only fixes patch 2 (sched: Issue a warning for sysctl
-> sched_rt_runtime_us on !RT_GROUP_SCHED) by adding a semicolon at the end of the
-> msg declaration. Can you confirm Sebastian?
+> Honestly, I don't really understand why SCR_EL3.TWE is not considered
+> here. The EL3 firmware could perfectly handle the traps and emulate a
+> non-blocking WFE.
 
-Oh shoot. Yes, the missing semicolon got added and 6/6 subject line
-contains Drop instead Replace. But this is it. There were no other
-complains.
+I agree. Even better, if MONAKA supports FEAT_TWED, so the firmware can
+avoid trapping all blocking WFEs immediately (just set the trap delay
+longer than the event stream period; well, unclear what the Arm ARM
+means by TWED "cycles", presumably CPU cycles).
 
-> Thanks,
-> Matteo
+Tomohiro, could you confirm that a WFE stuck because of this erratum
+would still trap to EL3 (including with a TWED delay)?
 
-Sebastian
+-- 
+Catalin
