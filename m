@@ -1,70 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797915316;
-	b=1HqJmMYj4yXrSNtfjEbgcMd3iltKIaSUAa6kVNdTwX/OuIyeudsFFBlR4vz7+aJdg8Lc
-	 GQRNVZQZFpv7XJE9lV4ZlaHdVPvlFx8OuS/OS+7KKdcT+suCDOdYuu6aCdQgtgTKq9GMy
-	 qIuu2YMpmht1ewHywq53aVzNpUMp35Bdqy6X/YEhmi+utirZeOMNMIt6SkZ0FUOJQS9ij
-	 GfjEPhwbfa2R4mF0jyvDnM4+NuZHMs+BIgM011OXsaXi6sHtDlHuJpv2NfzLISKp0Tr3H
-	 3+l9VKxXujItI1ijYDh+3PEnCoIKhF14C0wHgy3rNhlQI9JBRVbZe4uIttoGzhfiddg==
+	t=1797917422;
+	b=aFupaTWRBAb0smJjb1Q7v+xABaZ2vLT4XD+QtJFLBAWiVztAHmIstqyIZi+syqtGzLZc
+	 vCHH4al7/0szgX2uf+T49FCQORdUDOLq/gZt3oJdim7qSCIoNYJaSN5xmCtzsvzIcMzX2
+	 jYCJjvIvB64nR9oN89uNbB4qHFiIB99KLcbgdQoV3selbkJIQpfM17mF3dhryg+tCUJXx
+	 7Hz38byHLyq9WJT3LjxAHcINAhgnVP6xkLKHhl1L9U72hR3wpIl/UId2TXmT+CgLQsoVd
+	 3Owhisan18iYeIUAyo+l3WRHDogTeT2MdfY9BxXiaStm24HWHZvrsev4AyYWfVrdbXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797915316;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=ZjsAW5jM2jEFB5W+lqHIkrDHCmaUBWR3S/hnG88++2w=;
-	b=qiAWRLpWolbbCjJZZSKA192LaIi2XdFj84KRIGBrair8QpjByq293xtfR7fg+jM/nAxV
-	 nhk1zXf4uON74ki/ETdBgtXtoLUvzPjaLAPRIiKbSn8F/v8hMHMglE72BKiyu20C6rBCm
-	 iBjnZbHX5LByMzKWafp4hMIoTzIVXOmc7b+mvKjJc8c3/1Svhyub2PIN7lUCwfCw2l1a5
-	 LnbEwmjSvd8/qHJRYcePu+YMHs7/rh9qEA6Wku+KSOIj1WklARlgMDwUzAR7RZsl21Vuf
-	 fjZ814AcoR0rp8w2JrBxwsp0IPLMz216V2u6nL2w8EYRaBPaEIA1FUN3feztnvYF81Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917422;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=jMCRnissGoo8d75i9XMWhbgK5kcIbY+ZGMS5b3Pn98o=;
+	b=goKEoX5arD7xF4MeWMyR/0RhQ3IEp0szNSsBNneILYzqGKZ4zMVMj5PteBEV1z6sZXXp
+	 pFQv4bWoQB5KKdWPwDXTeWYinDLekgTXSBI6WNwXa8NBjCdXzFdZTb59hJ40ZZ5fTPyaD
+	 ErjYomJYZtOwOpIr8VYW4spnTnRXUSNYao55GiW0bNxZ94Uq64HEKAfzQBiRhUwYOe6dr
+	 i/p7ORuWXszMUhTaRQ12xql8taxmLlZ0NOYnnzfgR3ylmuh8nhDu6NfEIY89uNU/Tv2KG
+	 UP6zE3aM7DeXqWF6KGwEML+rQWpFRHU3infmnq6H0OkKmKn0Mm/iimSf3FOUCCx55Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=XQ5Sm3NT;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=dVHdEKi+;
+	arc=none smtp.remote-ip=91.218.175.128
+Received: from mta0.migadu.com (out-128.mta0.migadu.com [91.218.175.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE559606A31A;
-	Tue, 22 Dec 2026 04:55:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE559606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A310A606A334
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 05:30:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A310A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=XQ5Sm3NT
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:Content-Type
-	:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=ZjsAW5jM2jEFB5W+lqHIkrDHCmaUBWR3S/hnG88++2w=; b=XQ5Sm3NTyk/pLSFXBqGodIYEzE
-	3Mqx/wVDRN9opUjpzZ5vaU40lJuAPYZzWgyMyMFET5mtAwaRAT9LziD5DLX88UmdrUfIp8Wd3xvsM
-	Kqxl09WUOqWL88sXmWIzh2TxvGrzlMjeqKq67OYhAnO9py/uvlQTTqz6697hK4Jst15h07p6NTAkr
-	xnyhHvpfPm2QNMb2eUIUn9AH/miFGxadI23Lkt18EGu8FD2LpJGoBQaVxB1vhQgYiG7xS5Pw3r9o9
-	YPRcATij9LsMFVDpzFxCA2vMAi2wUFVuepOHPNMsPEUfsbnu5HA/sERDAMpY/nWj8dRlMYm8LqKTv
-	LFAUQHuw==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xfru1-001GYZ-2h;
-	Tue, 22 Dec 2026 04:55:10 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Even Xu <even.xu@intel.com>,
-    Xinpeng Sun <xinpeng.sun@intel.com>,
-    Jiri Kosina <jikos@kernel.org>,
-    Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    linux-doc@vger.kernel.org
-Subject: Re: [PATCH v13 3/6] HID: intel-thc-hid: intel-ipts: Receive reports
-Date: Tue, 22 Dec 2026 12:50:00 +0800
-Message-ID: <1797915000.3.emfox@debian.org>
-In-Reply-To: <SJ0PR11MB7704A6338CF4DD6522FEF981F458A@SJ0PR11MB7704.namprd11.prod.outlook.com>
-References: <20261219112741.11-4-emfox@debian.org>
- <SJ0PR11MB77044B64DD189392A0BD9CBCF4592@SJ0PR11MB7704.namprd11.prod.outlook.com>
- <1797901834.4.emfox@debian.org>
- <SJ0PR11MB7704A6338CF4DD6522FEF981F458A@SJ0PR11MB7704.namprd11.prod.outlook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=dVHdEKi+
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=muY5DUH5pc0nmb+2ndEZAEqAdYjC6xo/FjwlQ/MB2ok=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797917419; v=1; x=1798522219;
+ b=dVHdEKi+RG77rmBS8mjByju3WjuwXs3JN88nUUKjb4F2l6DfdyNMUf1am9JMY8FjsVKBr8SW
+ /uft4+MeOdoXdxFWTv8i7YqAEGFKEfGqeCBupACzKmlPczgb3qWDQIRSfEQvj+8E2h0xiTempeM
+ pDzCjqPA6BOwCPpgp7ldBPRzVu4GZ3h49iSp9KFvif3LulHggpR78TFX/1uZMXHzD+QMb9eLRnd
+ nd2ZEuXUB+3V238/S981a5Tp8bGkIy5FZRBBYgyM6mSUXfo8ZjR71Dcs456QBEgK60ophhhyn4L
+ es6UkgjrkDmEb7nHXP4EW6OXB+gH8CD8xoYLZ0vPhoRgA==
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 94fe155685144b50;
+	Tue, 22 Dec 2026 05:30:18 +0000
+X-Mizu-Trace-ID: 94fe155685144b50
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 22 Dec 2026 13:30:15 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: patches@lists.linux.dev, stable@vger.kernel.org,
+	Chen-Yu Yeh <chenyou910331@gmail.com>, Alex Shi <alexs@kernel.org>,
+	src.res@email.cn, corbet@lwn.net,
+	linux-doc-tw-discuss@lists.sourceforge.net,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3-6.12] docs/zh_TW: process: localize
+ terminology in code-of-conduct-interpretation.rst
+Message-ID: <ayoK56kBr1u2Fcaz@wyuan.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
+ <20261221171316.1184659-152-sashal@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,61 +71,57 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+In-Reply-To: <20261221171316.1184659-152-sashal@kernel.org>
 
-Hi Even,
+On Mon, Dec 21, 2026 at 11:51:07AM -0500, Sasha Levin wrote:
+> From: Chen-Yu Yeh <chenyou910331@gmail.com>
+> 
+> [ Upstream commit 3e65003c04d2bff9e1eb804a1c6fcaf3ffa955ea ]
+> 
+> Localize mainland terms to Taiwanese Mandarin (內核→核心, 社區→社群,
+> 軟件→軟體, ...) and sync with the English original: rewrite the
+> enforcement section to match the current committee/TAB wording and add
+> the "Enforcement for Unacceptable Behavior" section introduced by
+> commit c818d5c64c9a ("Documentation/CoC: spell out enforcement for
+> unacceptable behaviors").
+> 
+> update to commit 04c4bb90ae6e ("Documentation/CoC: Spell out the TAB
+> role in enforcement decisions")
+> 
+> Acked-by: Weijie Yuan <wy@wyuan.org>
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+> Signed-off-by: Alex Shi <alexs@kernel.org>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
 
-> Then these state names confused me.
->
-> PENDING means recover flow pending,  RUNNING means work item running, STOPPING points to driver want stops the recover flow.
-> They refer to three different entities, but share the same name prefix and are placed in the same enum, which can easily cause confusion.
+Hi Sasha,
 
-I agree that the current flags describe three different conditions:
-recovery requested, recovery running, and stop requested. Sharing the
-`RECOVER_` prefix makes that hard to see.
+This patch is part of a larger series aimed at correcting the
+wording of certain specific terms between Simplified Chinese and
+Traditional Chinese.
 
-> Actually, this issue is easy to resolve. I suggest using a single entity and refining its states. For example, use the recover work item as the entity: THC_IPTS_RECOVER_NONE during initialization and whenever no recovery is needed; THC_IPTS_RECOVER_QUEUED when the work item is enqueued; THC_IPTS_RECOVER_RUNNING when execution begins; THC_IPTS_RECOVER_STOPPING when the work item needs to be stopped; and THC_IPTS_RECOVER_STOPPED once it has finished or has been forcibly stopped.
->
-> What's your idea?
+I'm not sure about whether it is useful to backport, as zh_TW docs
+was not maintained from 6.12 - 6.18. So many docs were not synced
+with English docs at that time.
 
-The five-state model can be made to work with atomic transitions, but
-`stop()` has at least two different cases:
+Thanks.
 
-- a write is already in flight: `STOPPING` is true, `RUNNING` is false,
-  and the IRQ handler must still wake the thread to deliver the write
-  completion;
-- the reset work is `RUNNING`: `RUNNING` and `STOPPING` are both true,
-  and the handler must not acknowledge status or wake the thread.
+> LLM Generated explanations, may be completely bogus:
+> 
+> Backport `3e65003c04d2` to the checked-out **v7.3.6** tree under the
+> documentation-fix exception. Its Traditional Chinese translation says a
+> two-thirds vote can **overturn** a Code of Conduct Committee decision.
+> The English policy in this same checkout requires two-thirds of voting
+> Technical Advisory Board (TAB) members to **approve** enforcement
+> measures and excludes members who also serve on the committee from that
+> vote. That difference changes what a reader understands about who can
+> authorize a ban. [Local translation](/home/sasha/linux-
+> cve/Documentation/translations/zh_TW/process/code-of-conduct-
+> interpretation.rst:104) · [Local English policy](/home/sasha/linux-
+> cve/Documentation/process/code-of-conduct-interpretation.rst:146)
 
-A single `STOPPING` state cannot distinguish these two cases. `STOPPED`
-is also not needed: the port state is already `DOWN`, and
-`thc_ipts_start()` resets the recovery state.
-
-There are two ways forward:
-
-A) Use a work-item state enum plus a separate stop request flag:
-
-   - `recover_state`: `NONE / QUEUED / RUNNING`
-   - `stop_requested`: boolean
-
-   `stop_requested` is not a work-item state, so it stays separate.
-   The enum transitions need atomic updates (e.g. `cmpxchg`).
-
-B) Keep the bitmask, but name the three conditions explicitly:
-
-   The field `recover_state` stays an `unsigned long` bitmask. Rename:
-
-   - `THC_IPTS_RECOVER_PENDING` -> `THC_IPTS_RECOVERY_REQUESTED`
-   - `THC_IPTS_RECOVER_RUNNING` -> `THC_IPTS_RECOVERY_RUNNING`
-   - `THC_IPTS_RECOVER_STOPPING` -> `THC_IPTS_STOP_REQUESTED`
-
-   No functional change and no new atomic primitive. The stop bit can
-   coexist with the recovery bits.
-
-Option A has clearer semantics, while option B needs no lock and does not add code
-complexity. Which do you prefer?
-
-Thanks,
-Emfox
+[...]
