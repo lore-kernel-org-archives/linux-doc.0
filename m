@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962378;
-	b=sE1COcvFwqB/eX4Kw/iNmmQxaQM2tkR9Sjy/0Yxxz9K+PyzA2GhSGa4fBhSThmD3EJju
-	 2Rg4AjsZl/aQyaH/Kx6L/eCrefTZXxMrm2qUeWwjNtvy9AM+HO0kbdqq4E6/Kxw9bNex7
-	 Y/8IaI9PeGiQksS/biuE1X3Dm3O2Kj+TLnMEhuh0nsrC7yA3Znz4Jgi/DiZ7FfBmf2+5P
-	 Awl8A9FR96yZNNphb02TbqYP18d5dSnAsQRoXnK/adMN9FtCoIHnr00RjJ3KEmJgrvu5l
-	 CvT4y+Z/6GU6/aguDDVC75nmdAMVKZxwpeH8/hQ3ieGeIbCF69pTleZq5UzD07ReiTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962378;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797962604;
+	b=AxChvbNnDXulIoALpXquBuY6von+6nO1+1AvrKfvjrZGW2cDMQHTb1MiyBLPnnQ3Xq7F
+	 IQE3ilHA8PBs3BOfoxeSDRgY7ss1khgtsNiH8otV3WQFoyv/KxtYcS/f4+JCUUrRpf1na
+	 ZlfvaHkrqR7bCudg/oVjPcjHFiUbiJllGvnyQNlsI6PogV2m6e7SVrLHZmEownawY6XsM
+	 pwfmvbm/G702ZwX4VgoKlLTE2V9YTS6AR7wn6wtjwUsPlMlBYh1C5ZXGHwj7FRI26iAW8
+	 tvUotrav3sRoa4Zc95VfpVazN+VzextamIUL2+Mt13cnHqLUvbLKSteOseh4sA86ddA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962604;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PfxmD4P9dRMuoxpYfZnPKFJgVOhPkh7ndfUG/7Z0PHc=;
-	b=1bUadjm4TWt7VwV4j5st7LHhXBuKKHDvh2FQ1M577rcozFne4Ohz/mST3g3dQ2+MryiA
-	 r8WpqFrVJGb2n+8ub6Zr7jpwxnT3WG6OdZFDc3sRTudwOhufPqxg3AxDSBkYkj5yYBMRa
-	 owC3OcJBWT0cjVOrhoLnv6u7/OrZejbsSy/sJQ1zBDk00VYt9VN8dD+T3tTHzkAxuxNhL
-	 FW6AH2r9f2q5anLnWnHcGYB3bNul6eLjwU+BU8PFrmF8oudZ32kUMNsmbJ1S1ygVgpkdg
-	 PezPMoQ7oM+wMiwnbvsqafr8NU5wBxftfuZMT5puJvFSCGA+Tduqbu95FHxak++DGlQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Kd9WUqV/";
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+	b=WeUsvv0J8HTeU8fwF1MBtGrKABfkVy6I8RrspGqcC+lj9325cXcuaEt0DwZ4gYRwAVnf
+	 8g0fddmolp4MQhovC0KY2DOQRfPQ5ENYp7VaK7tL3jEBk4581bl5n+BDqEPwbG5aAUsZb
+	 fphQuL0AhZo5F+lyiNdDcBs/69X+kAo16lUAJszvhC6etnW7AzhmzHdGqESJYnRIXcizy
+	 tyBhfyP6AmOXsxZC7TK9YzqdGotjSZPFfa+Viq/H9gQzPiaLKIUbPCNSl/4zXEwZZ08t5
+	 SBTVXNLFtzL+tWRY3tafDrksxrJCbY97/v7dpyVuy4HFdx59eH9Majvh811krUVajbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B90W7K4L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85937606A31A
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 17:59:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85937606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04989606A682
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 18:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04989606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kd9WUqV/
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94f7bb4890dso136616685a.1
-        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 09:59:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B90W7K4L
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-56076953dc9so439981cf.0
+        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 10:03:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797962603; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AjH9OQcczsWaBWviUOI3F3Kabv9syZ8YWgj5d40DXj/rDrrm7vOPqZOk02w0dDdeJ4
+         gr1F4BRHo/4JrJdSiJkZ5Ui7IJCbeH3/3EeeW2DdIXzQYnxy8temuOEvFYJqEDvvriKH
+         qSI5coo9Ti8vlDz+OwtDiEh6Df0jdKjlqf14rlKH3EvyTi/0O2hy0YFi21YVx1LyarH/
+         tjHVNrvGfACGPgt4EabfpLDq3PQHofwnc9eKDn7b+lI9XJ93gV1QDBDMu0brDXnsoCVp
+         oIilqTWnkAuUOU+fKPfC4wD9zYSn0CrSm+rAHhnp6wcZSdtXZNAy7HJdtsewH2WHF/1m
+         wO8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+        fh=2ZnzRHSZyGzDUxrS57e/bVHfLZjpcmMkUcQlxaABeuk=;
+        b=NmtDYzUzVzOANrEa4D5RF8qQYOiAnrv94/cKTk9as07Ryw3X9GNr8GiLwi4D+zLAHn
+         BgctbVF5y/6xV/mqNLiOhHnvgIMkEn0HcEfi+bQCDJUW2Qe+QoBUJ9rk1s/FkJyxsNN5
+         rVgpc2DVXleLwC/fw2cZHungxDsiGuoyAMJn7OUjvhurWC7Vhp7Q3fs7vCgv8vin1hpe
+         HHFoFGopf0RBiD+wwqBbZf4sEwsBmJGlpavOklE4aO+yvJMgeFrZD4XBDk5+RsIYMX7m
+         gF70Me6RXFEGCgcRjHI/oUACs1TjGnSGH/Q4yA+uBtIodvtJxgeNsWMDkz3UKLJGIrqN
+         2L7A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962376; x=1798567176; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PfxmD4P9dRMuoxpYfZnPKFJgVOhPkh7ndfUG/7Z0PHc=;
-        b=Kd9WUqV/0I7ATPw5AbxYdw5IcpL5xFCMSzPfvS5gPRrHVA+FBoBo8RMXSoVl3tjT03
-         uYEDxCe3PcNH26nj5w95dTFQp6+VCiXGLbwieFdDbhEW+KJXDeMVra7eqddz1GkU2y1u
-         1iElCs5wFNaVJM6ItvX6Xs19FkShXyZW9qpHVmdQ6/fmR15EUTSsV7+7cxPCmj6lfu3v
-         TLYKvGoxFPpLibZfKSd9h1vFFG9vq15zAP5S2bXZHFrr/CMCjAd6I+0WG2JNSnaRSgJw
-         SnJ7brg8T6ywrJobuxl8qSN6Xx5R0wLt1IcWwhbdAkx721zzHPRixvSIpqqdc0UdCh91
-         a47g==
+        d=google.com; s=20260707; t=1797962603; x=1798567403; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+        b=B90W7K4LVWNlDwlyM0kkS0fUJH2wY0yVJE2KObp7OIhTa0y590BzL44RS9bQcdi6no
+         n3gmcITYY9iXW1npGQXXwKjLgwcGcVmcsIWZRLEsM2YFrY+jjhPiZL7yEys1+ONq9nGi
+         sBhvy8AE0MygQyecJbdoCnTegR7xMgnous81oB69lol3LBZUtjNp1OKiYYTXjr1VR/uM
+         OjBrUmMCMNTpdwEwxLGtNLhC68g5uKh8rpx1tRxYw5zOgOyu+9Zc0XlbtiK95f89Z4Dk
+         P7mrdHCxVpxnKwEl/BoQp4PT0Pcd1un/ze+Rv4Bs2N2UoulaPCRA49pP0W3+N46V/GDH
+         SNuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962376; x=1798567176;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PfxmD4P9dRMuoxpYfZnPKFJgVOhPkh7ndfUG/7Z0PHc=;
-        b=ZC/d+SAOHQOcTn/8/TyaPyMzQVG3nBnw48pSYcIJqBb2NmOYXpbIRx2hRGgyHPJnEn
-         WPZ0bu1GqgGTGzOyWKLcfKzQlGjbYf67r8xcF4QTpAqn72v1eMULs+2d4NRVoN2Wm5l3
-         KkDjrwekjFq3xx0Kga+3uKtoyHbBIrvXsYAJr+eRlOfowiZY+p6RPBmagW9NWAx50KNG
-         zYKT8S19deBNTGR4GR6YBOEveZ2yfeeMPGsdIUYfFv9XQczMQcSFcpTd31yskOuNfvn2
-         /yCiDIH70c7LUd2CLiC8L54SnHD+G/sV4cbSrd4pwzpnw1c7RO95spIENTyZ/YTG0puR
-         JHVg==
-X-Forwarded-Encrypted: i=1; AL+hErGAqo7OaOiI/5T87TJ0ZUImBWFJNfB1gBTPM/QTO0jBvOLwflcMkUDw/C8W1fabao5WGMkeBuyRz5k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECP5MyeRJBy6EOljw0/2uImI1N/LDTXUnFZd/2zVOaT8F9dvdo
-	63lqyjfX/ASCsjgTVUNcBAkoe7l/6awV4+pFlcuwG+KIU1oL68Sh7Ffp
-X-Gm-Gg: AZFdTZc//EgnAaJqF4p4KlO9d33aJLm1NWDi6bUl+Gx/R5/u1QFuU5Xc2YtVgMxYV8d
-	m7FkKmyA37yjTi+HRMlb36BcYHr1imMAO3mL+fftg92vU6dOV5+RrXvTraFs/DEBE6G7ITcrLUR
-	uEoEDDLdESMNgT8vfNm/1XlVxc+gkSgPCg9iHmwd1bEPGuTqcLY0zhOCnXaY4jDTpXGwP/WNM3A
-	UbSiH8uLHKFG6o1u0bffWZX06rRMJ/zcqFNu2iplAlVcOPV+gwCi9qwa5fTR3WxT/+YkF8KwiAN
-	GWTTHLufwzR5C6eEBATvk5ofbGgudZ9fSvxvGcD4vA2OWtsZ3iM/a4U5qq8BjTCTj/p2y4wVx2U
-	6RWMZ53/cgWDDFG6wYW6vctAsV+/gG5mBTjQQVXjLoeXpejEDaah3gwYi3lIsIMU5RmgIOHOTxW
-	TmQJvT0kqxa0Qst2MfXQVyi7X/HWZF/A6mNSikAwbBJkArH2xIdBcWoMA3JZdOtxo7isuhM0w0v
-	WPzz7aysziM9ulIyqVPqrVOtjatcSc8cfuL022BJWlDOMgHXtdHFPSdD0MM8CIhtpD2wHIOfho/
-	5KodKF0aBgyD2iixIB99NCykipx6S5NtgQKjzPdYycWDWXqrEqBMY9V/xa0TMWvaDiDNPfsjxx0
-	ZQTGb7LnF1WClCAB79UVR/nAEAW4u2K1FJ48mckilKDBXNcy3/poK/QyTKenTUxc73Ao=
-X-Received: by 2002:a05:620a:290d:b0:94c:9b36:73db with SMTP id af79cd13be357-9562a7bdda8mr517967885a.29.1797962376455;
-        Tue, 22 Dec 2026 09:59:36 -0800 (PST)
-Received: from localhost.localdomain (c-69-141-67-19.hsd1.nj.comcast.net. [69.141.67.19])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc34bdb9sm848433185a.6.2026.12.22.09.59.35
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 09:59:35 -0800 (PST)
-From: Aditya Tipre <tipreaditya@gmail.com>
-To: louis.chauvet@bootlin.com
-Cc: dri-devel@lists.freedesktop.org,
-	ssaha2000@gmail.com,
-	oaroraetimis@gmail.com,
-	hamohammed.sa@gmail.com,
-	simona@ffwll.ch,
-	melissa.srw@gmail.com,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tipreaditya@gmail.com
-Subject: [PATCH v3] drm/vkms: Keep composition enabled for concurrent users
-Date: Tue, 22 Dec 2026 12:59:26 -0500
-Message-ID: <20261222175926.99863-1-tipreaditya@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        d=1e100.net; s=20260707; t=1797962603; x=1798567403;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cQ00vmWCbqGzXDgxMLp0Xj9krdBJf0T+R04vTYNSF44=;
+        b=Y7HSFdUm6DFwI1x4Y+wgm2cX8TefTM2xZ/w2XHoliRPynGlfzF0KHOTgiOCw6AE/UX
+         za/ood+qeWKDrW4fvbI2dEPwaThytgggJLwMumFKGBYDkXpS699jB1guh2YAxDj2wrUX
+         CAudmZ3Qyr7p/f5lXomSe9vjDpD1ZdB5Im+p9fpLDuFTWLUPLGbRmkqj1KIzm9OYaz3U
+         FkXgtzL+ZykYkn32F+GQfifHMuRrByPabhEfg/Ey/cpEyyHTxxpIYTT3+HLOHbi27poP
+         862Y0eF0MwjVJZP6FolR31wLwnFzyONGdD0hv2B4gkP2GvCWh8CnkcdEkDD4/NvTZjeY
+         9lhg==
+X-Forwarded-Encrypted: i=1; AL+hErHM9xE/j7FjCjR2gsE7OVRH4fjPhekjaQyW6C9dOCt2Qg1YdaWw0pqKgT+lvTatrbCYsZoUwBhkgIQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXYwAU/vf+BhX0ODO+P6OKz1z1p2LIAMvTf0ffwzLYVri3kCxM
+	LKFUoFEweNt6EQ7XEq3GFdPs9CPgL5r+NajkAIU5RDJdbMrEl3c75kwe3L3uF09f2VJC9DHSRyP
+	t27QysjOV+0YHhqN5+n+UWpA9NswWK9qO5tN2u580
+X-Gm-Gg: AZFdTZcArVn7dtQdM+jGw6bou6BxxSWOhEG2qx9Vh1FKI0QzSmpHJSa2GjzNzgxBeFz
+	i4wPMgGTmSRTMByqVMmETuk5i704181fyCduEOolhbVCqEG2Xi0AZqqJt1uCFbZBAHVwdn10XSp
+	5zj35g4TrrtkHBhp9jHRMXenvXWbeCl2AWJG3Xr/KSNbuW4QOvDOwKFONzLKvoOQqQ9xfFVw3IS
+	azHJIM5cI5NIQkLfbBJ4HOt6Nj306P/GPoOERcfwgNJ7hPgD79P+coiovfLKpIo2FkEwdi64gJl
+	A2wFlYXC/NTJddUZOr4hR4kXn33qqdeD4NcmnN5Tlae0pnZDm5NRdA6Mt26SQSYFuAzAyyROOVY
+	mXfGowwKwwber4LuJqlk9ixUHuArWlgD06o/OTEr4J9UAWTlC3yWYrYkwYCTtEe9pP4xUAK+Soa
+	wPvEf4Aepg5B9sCHJIBL3uqnOL4lcmmQfOBdYxiJitV040KwFv1Td6po2+PuRU4s9mM4IPSQ==
+X-Received: by 2002:a05:622a:401a:b0:560:6ea9:5ea3 with SMTP id
+ d75a77b69052e-5608e523a15mr9584631cf.23.1797962602334; Tue, 22 Dec 2026
+ 10:03:22 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -103,248 +105,105 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+ <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
+In-Reply-To: <ayPzHjoPXMe8kEgT@KASONG-MC4>
+From: Suren Baghdasaryan <surenb@google.com>
+Date: Tue, 22 Dec 2026 10:03:11 -0800
+X-Gm-Features: Aa3M54qaCPlQUpVGMurPSBd2CrmGb7dE9PcpswVvEcve9mC2K_GGF7e0xED7B9Y
+Message-ID: <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+To: Kairui Song <ryncsn@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Chuanhua Han <hanchuanhua802@gmail.com>, 
+	Barry Song <baohua@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
+	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-CRC capture and writeback share a single composer_enabled flag. When
-writeback cleanup clears the flag during CRC capture, the composer
-stops producing samples and reads from the CRC data file stall.
+On Tue, Dec 22, 2026 at 8:25=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrot=
+e:
+>
+> On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
+> > > Series layout> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > >
+> > >  1.   Preparation, no functional change: should_skip_vma() takes the
+> > >       VMA and the walk, so that the new walk can call it directly.
+> > >
+> > >  2.   Walk each mm under per-VMA locks instead of mmap_lock.
+> > >
+> > >  3.   Keep the PTE lock across a handoff at the PTE level, instead of
+> > >       dropping and retaking it for each VMA in the table.
+> > >
+> >
+> > There is a lot of hand-crafted VMA lookup+walking code in there that ma=
+kes me a
+> > bit uneasy.
+> >
+> > Does it really make sense that vmscan.c implements all that itself?
+> >
+> > I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
+> >
+> > From a quick glimpse this is open-coding too much in vmscan.c
+> >
+> > VMA (lock) maintainers, please have a look if/how it should be done cle=
+anly.
+> >
+> >
+> > Last but not least, it was raised in the past that we don't want to mak=
+e MGLRU
+> > ever more special. What's the plan here?
+>
+> What I have in mind is, for the page table walking part, it can be
+> merged into the generic walker, and optimize the generic walker instead,
+> so others can benefit too, while de-bloating the code. I had a try locall=
+y
+> and it worked fine, with even better performance for some cases, while
+> removing the burden of re-implementing page table walking in vmscan.c
+> competely.
+>
+> Once mentioned this somewhere but not every one reads every lore
+> discussion...
+>
+> https://lore.kernel.org/all/CAMgjq7DzLFcznTqVaRneoN+qa9StPTvcBwHMdLM52Zbf=
+Z-ffEQ@mail.gmail.com/
+>
+> But I think it better be done after the recent cross memcg promotion
+> from Barry and PUD filter from Baoquan, there will be a lot of conflicts
+> with them, and the implementation may have to change a bit after that
+> two series.
+>
+> Also add Barry, Baoquan here, how do you think?
 
-Writeback alone can trigger the same bug. DRM signals a job's fence
-before scheduling cleanup. Even if userspace waits for that fence,
-the next job can enable composition before the first job's cleanup
-disables it. Userspace can then time out waiting for the second fence.
+Sorry for the delay. I went over the patchset and I'm also not happy
+with the amount of custom code used to walk the VMAs under VMA locks.
+We do such walks in other places with the difference that they fall
+back to mmap_lock while in here we just trylock. Have you tried making
+the fallback versus trylock behavior an attribute of the walk and
+reusing the same mechanism?
 
-Count composer users under the output lock and check the count under
-the same lock in the vblank callback. Hold one vblank reference from
-the first user until the last user leaves. If two users race to start
-composition, drop the extra vblank reference.
+Another detail that seems very fragile in this series is walking the
+VMA tree while dropping mm_users. AFAIK we never walk the VMA tree
+this way anywhere else and I think that conceptually doing this is
+wrong. You explain why it is safe today with regards to exit_mmap()
+path but this sounds like a side-effect of the current implementation
+and could easily break.
 
-Track whether each writeback job acquired a composer reference so
-cleanup of a prepared but uncommitted job cannot drop another user's
-reference. Propagate errors when starting CRC capture, which can race
-with CRTC disable. Warn if acquiring the reference for writeback fails
-since the atomic helpers enable the CRTC before issuing writeback.
-
-Fixes: dbd9d80c1b2e ("drm/vkms: Add support for writeback")
-Link: https://lore.kernel.org/r/c5957e58-802d-4a4a-9808-7f043e36ebda@gmail.com/
-Tested-by: Sidharth Saha <ssaha2000@gmail.com>
-Signed-off-by: Aditya Tipre <tipreaditya@gmail.com>
----
-Changes in v3
-- Rebase onto drm-misc-next at 0e00e8557a1b. Only the surrounding
-  context changed, including the gamma LUT comments in vkms_drv.h.
-- Describe the writeback-only failure reported by Sidharth Saha
-  and carry forward his Tested-by for v2.
-
-Validation on ARM64 QEMU with one and two CPUs, KASAN and lockdep
-
-With the IGT v4 series [1], writeback-preserves-crc timed out on the
-unpatched kernel and passed with this change on both CPU counts.
-
-Running writeback-fb-id followed by writeback-check-output in the
-same process hit a fence timeout in one of three two-CPU runs on the
-unpatched kernel. All six runs passed with this change, as did all
-six with the proposed VKMS initialization changes [2] also applied.
-
-With unmodified IGT at 45b7aef25, the one-CPU runs showed framebuffer
-checksum mismatches both with and without this change. The first
-patch in [1] waits for writeback before reusing the framebuffer.
-
-VKMS unloaded successfully after writeback-fb-id in 20 cycles with
-this change and 20 more with [2] applied. No KASAN or lockdep reports
-were observed.
-
-v2 https://lore.kernel.org/r/20261129210542.53757-1-tipreaditya@gmail.com/
-[1] https://lore.kernel.org/r/20261129180700.89278-1-tipreaditya@gmail.com/
-[2] https://lore.kernel.org/r/20261215-vkms-init-decouple-v1-0-bc7eec579815@gmail.com/
-
- Documentation/gpu/vkms.rst            |  5 ---
- drivers/gpu/drm/vkms/vkms_composer.c  | 47 ++++++++++++++++++++++-----
- drivers/gpu/drm/vkms/vkms_crtc.c      |  5 +--
- drivers/gpu/drm/vkms/vkms_drv.h       |  9 ++---
- drivers/gpu/drm/vkms/vkms_writeback.c |  9 +++--
- 5 files changed, 52 insertions(+), 23 deletions(-)
-
-diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
-index 1e79e62a6bc4..fe7dc8def44a 100644
---- a/Documentation/gpu/vkms.rst
-+++ b/Documentation/gpu/vkms.rst
-@@ -246,11 +246,6 @@ module through configfs. Use/Test-cases:
- Writeback support
- -----------------
- 
--- The writeback and CRC capture operations share the use of composer_enabled
--  boolean to ensure vblanks. Probably, when these operations work together,
--  composer_enabled needs to refcounting the composer state to proper work.
--  [Good to get started]
--
- - Add support for cloned writeback outputs and related test cases using a
-   cloned output in the IGT kms_writeback.
- 
-diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
-index 6ef98984183d..37fd435abe4a 100644
---- a/drivers/gpu/drm/vkms/vkms_composer.c
-+++ b/drivers/gpu/drm/vkms/vkms_composer.c
-@@ -827,19 +827,44 @@ int vkms_verify_crc_source(struct drm_crtc *crtc, const char *src_name,
- 	return 0;
- }
- 
--void vkms_set_composer(struct vkms_output *out, bool enabled)
-+int vkms_composer_get(struct vkms_output *out)
- {
--	bool old_enabled;
-+	bool already_enabled;
-+	int ret;
- 
--	if (enabled)
--		drm_crtc_vblank_get(&out->crtc);
-+	spin_lock_irq(&out->lock);
-+	if (out->composer_users) {
-+		out->composer_users++;
-+		spin_unlock_irq(&out->lock);
-+		return 0;
-+	}
-+	spin_unlock_irq(&out->lock);
-+
-+	ret = drm_crtc_vblank_get(&out->crtc);
-+	if (ret)
-+		return ret;
-+
-+	spin_lock_irq(&out->lock);
-+	already_enabled = out->composer_users != 0;
-+	out->composer_users++;
-+	spin_unlock_irq(&out->lock);
-+
-+	/* Another user may have enabled composition while we got vblank. */
-+	if (already_enabled)
-+		drm_crtc_vblank_put(&out->crtc);
-+
-+	return 0;
-+}
-+
-+void vkms_composer_put(struct vkms_output *out)
-+{
-+	bool last_user;
- 
- 	spin_lock_irq(&out->lock);
--	old_enabled = out->composer_enabled;
--	out->composer_enabled = enabled;
-+	last_user = --out->composer_users == 0;
- 	spin_unlock_irq(&out->lock);
- 
--	if (old_enabled)
-+	if (last_user)
- 		drm_crtc_vblank_put(&out->crtc);
- }
- 
-@@ -850,8 +875,12 @@ int vkms_set_crc_source(struct drm_crtc *crtc, const char *src_name)
- 	int ret = 0;
- 
- 	ret = vkms_crc_parse_source(src_name, &enabled);
-+	if (ret)
-+		return ret;
- 
--	vkms_set_composer(out, enabled);
-+	if (enabled)
-+		return vkms_composer_get(out);
- 
--	return ret;
-+	vkms_composer_put(out);
-+	return 0;
- }
-diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
-index ab8ef23d93c4..10f954eef499 100644
---- a/drivers/gpu/drm/vkms/vkms_crtc.c
-+++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-@@ -18,7 +18,7 @@ static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
- {
- 	struct vkms_output *output = drm_crtc_to_vkms_output(crtc);
- 	struct vkms_crtc_state *state;
--	bool ret, fence_cookie;
-+	bool ret, fence_cookie, composer_enabled;
- 
- 	fence_cookie = dma_fence_begin_signalling();
- 
-@@ -28,9 +28,10 @@ static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
- 		DRM_ERROR("vkms failure on handling vblank");
- 
- 	state = output->composer_state;
-+	composer_enabled = output->composer_users != 0;
- 	spin_unlock(&output->lock);
- 
--	if (state && output->composer_enabled) {
-+	if (state && composer_enabled) {
- 		u64 frame = drm_crtc_accurate_vblank_count(crtc);
- 
- 		/* update frame_start only if a queued vkms_composer_worker()
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
-index 2df905159abd..643f352a5bdc 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.h
-+++ b/drivers/gpu/drm/vkms/vkms_drv.h
-@@ -89,6 +89,7 @@ struct vkms_writeback_job {
- 	struct iosys_map data[DRM_FORMAT_MAX_PLANES];
- 	struct vkms_frame_info wb_frame_info;
- 	pixel_write_t pixel_write;
-+	bool composer_ref;
- };
- 
- /**
-@@ -218,8 +219,7 @@ struct vkms_crtc_state {
-  *	       vblank timestamps
-  * @composer_workq: Ordered workqueue for @composer_state.composer_work.
-  * @lock: Lock used to protect concurrent access to the composer
-- * @composer_enabled: Protected by @lock, true when the VKMS composer is active (crc needed or
-- *		      writeback)
-+ * @composer_users: Protected by @lock, number of CRC capture and writeback users
-  * @composer_state: Protected by @lock, current state of this VKMS output
-  * @composer_lock: Lock used internally to protect @composer_state members
-  * @gamma_lut_table: Precomputed gamma LUT indexed by the 16-bit channel value. Allocated
-@@ -234,7 +234,7 @@ struct vkms_output {
- 	struct workqueue_struct *composer_workq;
- 	spinlock_t lock;
- 
--	bool composer_enabled;
-+	unsigned int composer_users;
- 	struct vkms_crtc_state *composer_state;
- 
- 	spinlock_t composer_lock;
-@@ -329,7 +329,8 @@ int vkms_verify_crc_source(struct drm_crtc *crtc, const char *source_name,
- 
- /* Composer Support */
- void vkms_composer_worker(struct work_struct *work);
--void vkms_set_composer(struct vkms_output *out, bool enabled);
-+int vkms_composer_get(struct vkms_output *out);
-+void vkms_composer_put(struct vkms_output *out);
- void vkms_writeback_row(struct vkms_writeback_job *wb, const struct line_buffer *src_buffer, int y);
- 
- /* Writeback */
-diff --git a/drivers/gpu/drm/vkms/vkms_writeback.c b/drivers/gpu/drm/vkms/vkms_writeback.c
-index 8e0218ac9cce..d99506fc817a 100644
---- a/drivers/gpu/drm/vkms/vkms_writeback.c
-+++ b/drivers/gpu/drm/vkms/vkms_writeback.c
-@@ -122,7 +122,9 @@ static void vkms_wb_cleanup_job(struct drm_connector *connector,
- 
- 	drm_framebuffer_put(vkmsjob->wb_frame_info.fb);
- 
--	vkms_set_composer(vkms_output, false);
-+	/* Prepared jobs can be cleaned up without ever being committed. */
-+	if (vkmsjob->composer_ref)
-+		vkms_composer_put(vkms_output);
- 	kfree(vkmsjob);
- }
- 
-@@ -144,9 +146,10 @@ static void vkms_wb_atomic_commit(struct drm_connector *conn,
- 	if (!conn_state)
- 		return;
- 
--	vkms_set_composer(output, true);
--
- 	active_wb = conn_state->writeback_job->priv;
-+	/* The commit helper enables the CRTC before issuing writeback. */
-+	active_wb->composer_ref = !vkms_composer_get(output);
-+	drm_WARN_ON_ONCE(conn->dev, !active_wb->composer_ref);
- 	wb_frame_info = &active_wb->wb_frame_info;
- 
- 	spin_lock_irq(&output->composer_lock);
-
-base-commit: 0e00e8557a1ba29cb5905808253fe1d594ab7964
+While looking at the series I also realized that trylock_next_vma()
+should have an end parameter so that we don't lock a VMA past our
+search range and then realize that we overshot only after the fact.
+I'll incorporate that in the next version.
+Thanks,
+Suren.
