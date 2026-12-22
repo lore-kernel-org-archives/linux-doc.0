@@ -1,45 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911481;
-	b=AoufWelXcOQ+o/821M/Tb42YOzgMv9NcJ6RUnmyUwSfZzTY70rcVFm5Rzp/3xqR813jf
-	 jfErMiLD1Tvy7X2ihPrayiQmHDdnvKUpz5g/qkNadHywlgcwOOPH5oL0WfEX280Wr0dKn
-	 py6VnQJ4FkvO8ei68LvPT0tZn76W+gueJREbhf7WGNWPCLR4JA+TNT4IkseD30I2c+bTU
-	 zE7PkWxWIbzIPpk+aQATkUIHojRtTVjwcRx6FFOcrgRLM7rkdf5mvFVtdKK/lC1BGkdpt
-	 pZ7PeN7WQIR5RAZ8i7jQLjfqRxrEHeXiF0CFQWf+kuGuRvxiJJCW1gNAqDao0Kiv+tg==
+	t=1797912720;
+	b=lCsRIcMYqxCDuMxmZNbn+7nRjnBd5e4qpEGpec7IJUXujZ64wFLiJfTNDwcBjhhaWj8f
+	 RwjSWJ+SY0EG14Csir2rMF/2KqJj1meaG1QOek9tTtxv1s0WdeD5+0S+i/GgLSWJNJyx7
+	 IlXICp44GWmtw8/1OWflgG7sN8jCgHF5FnW38DHStiU5gBNkryQvX4z3MKYeHZtnNgrme
+	 ymEs8UNgkBG17yodZR28NY0jqK7tAU8VOfs+fyPKw8u4rq0ZCD9N2HhMr0lmfSZ+An98w
+	 0w1jDIdJZYCWSvH0EQc04Oabi4GXHoCvXcKTg7sKbIhTpBrmn9Mk8oc0yfPtOPi8G/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911481;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=0pmgBc3Hgz5MGJ6E4+vlkkJqlUZ8Cezz9wErJu323jM=;
-	b=mVHcdXkTc03/rITJibQxS3zqAiGNspQlz6iOtY34qv/ppYFMNOfNjEfHLS8QpOIMLTXH
-	 o9h4ejZmBP0O03Cr/6tDEgefrwZsLZH4U0qN9iqIZUeJKZqla/HFtmTfAuj64mA6180lw
-	 pzJLOPomchG01kJlnjzzh2IEr7mQm2IE6MV7qrnzkjarfiUV9lDwxGg1Yk0eErFUreoWv
-	 BaxHkY0TPgo1s7YIRT22xZVgxm62Wj2rAkG78+amF2tqxjnK/ntU1nkKdOII07xcR4wj5
-	 T6kn1sXIBl4g2oSnEcKFL5kd10bVM5vP7G7jOVnJFH4Qql5oZy5ZIGzlPHnWlq/VYfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797912720;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+WQzWKsAyqVBm9iMEJZ0xTgQQOjVateZDqZZmjjaKps=;
+	b=bXpEn8DqBfRlksBdBeiJg8hYXqKVez94zRsVb9Qhzh5262vD7CDOFMNSXt/qVspN0uYe
+	 De5CtT4DGvJRPkGpT1KsNyTkbKc9r2Ti0sKVX+2RQcrjAPXQth2y3qcKEU81e5rduemLG
+	 Lu6RSFHsk8/As5JvBSrrF4ct44Yhj9uytxXzV6wkfFwGZJH/p9bDU8QgFqsVU5ADMHpkV
+	 ZANmEC7lBWPwklf2xglG1c/XHI+1jNaBIlDKoWCxGeDBNMIJeyIJxMEvWKLQKAftZ6G45
+	 XXjWwov4rJjVyq+bbIpY9TNjU1f9UVJtiDBw6m7w/DH+UHGUNHQzzQAsyOTXAcxIIOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yl1NvZTt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=fLPVd+sN;
+	arc=none smtp.remote-ip=95.215.58.251
+Received: from mta1.migadu.com (out-251.mta1.migadu.com [95.215.58.251])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9915606A31A;
-	Tue, 22 Dec 2026 03:51:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DF9606A698
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 04:11:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21DF9606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yl1NvZTt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37CC91F000D9;
-	Tue, 22 Dec 2026 03:51:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797911481;
-	bh=0pmgBc3Hgz5MGJ6E4+vlkkJqlUZ8Cezz9wErJu323jM=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To;
-	b=Yl1NvZTt+T7qqNgbv29NtOnYA16RcY4TW1w7XMP1j1lwbtufE0t56e2dgsHln4cQf
-	 /DOaThehXaTmVNo+fMh52ULzG2l0zUSnA73+oEGKCHpyOH7lcH1+pzOAVwu4k/ZqRF
-	 LcQLCJ1MXQXtHuHEpvHWc2EtmCuMAqfOE7mqt4uhXQ+cZEEE79tmxWlQCWMQy1qFr1
-	 l7lrKlTfzJOseZrbK5/5sh8Jj/MQpMvj2VfRoFWlx1Vy+Cp2W6l8bb6Onl9m4J9g91
-	 ee+jh/edcF658g3qKyTEFboPf60R5ii69WrUGFVVNbbAa6aez9TC2NULEAnmFW7Xiq
-	 3LeU9HuYrSOsQ==
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=fLPVd+sN
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=uRQAx8ZHiMoTavUqZ/TV+1nR9QBHY1KFnsGp0/6OP2U=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797912717; v=1; x=1798517517;
+ b=fLPVd+sNKsJCXopsXSQh7bsa+dvEcyf/UsLYKOZvovOqp92N6dhYDfeebaz85GEHyS9eXk40
+ VZSgdR+F1HuYA5RDyXSkDZ7Ge2FJ8JzLqlxEJyiJwtkU/xXuUW1+TRpdpYf/dStVLfF9uvRorDP
+ WHPqittu6A5RY/ofljrD9/v6oWO4OJacSxroKiWBM9ZANmTBBI03FCbGK8ScsdE2KGudL4Nb5go
+ 6DiEFWV5NZVYJGph8FHkCE8TMR+63FRUuQRhPLbMMfl292v01LQl0KooJ6jsNRqqjEGAodHhBMY
+ cR9k9KftocLHiNk7EKwT41Tic4KYEjClw1gp2aOMboUDA==
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 16a258d8feef474f;
+	Tue, 22 Dec 2026 04:11:56 +0000
+X-Mizu-Trace-ID: 16a258d8feef474f
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 22 Dec 2026 12:11:52 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Yi Dongquan <1050663363@qq.com>
+Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn,
+	corbet@lwn.net, linux-doc@vger.kernel.org,
+	chao.liu@processmission.com
+Subject: Re: [PATCH v2 4/4] docs/zh_CN: translate trusted and encrypted keys
+ documentation
+Message-ID: <ayn4iGBBvDlot3n5@wyuan.org>
+References: <ayk-nOo96DqwGRWn@wyuan.org>
+ <tencent_979EDD73A493E1A6DCDF30A7704E9A553409@qq.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -48,93 +67,35 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 22:51:18 -0500
-Message-Id: <DNQYFEXO8M19.2BZFQH3VI9R19@kernel.org>
-Cc: <amd-gfx@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-mm@kvack.org>, <linux-pci@vger.kernel.org>,
- <linuxppc-dev@lists.ozlabs.org>, <linux-scsi@vger.kernel.org>,
- <liveupdate@lists.linux.dev>, "Alexander Graf" <graf@amazon.com>, "Alex
- Deucher" <alexander.deucher@amd.com>, "Alex Williamson" <alex@shazbot.org>,
- "Bjorn Helgaas" <bhelgaas@google.com>, =?utf-8?q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, "David Airlie" <airlied@gmail.com>, "James E.J.
- Bottomley" <James.Bottomley@HansenPartnership.com>, "Jason Gunthorpe"
- <jgg@nvidia.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke"
- <jrhilke@google.com>, "Kenneth Feng" <kenneth.feng@amd.com>, "Lukas Wunner"
- <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, "Mike Rapoport"
- <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Simona Vetter"
- <simona@ffwll.ch>, "Sourabh Jain" <sourabhjain@linux.ibm.com>, "Vipin
- Sharma" <vipinsh@google.com>
-Subject: Re: [PATCH v3 00/20] PCI: Index saved configuration space by offset
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: "Pasha Tatashin" <tatashin@kernel.org>, "David Matlack"
- <dmatlack@google.com>
-X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
-References: <20261215215406.985352-1-dmatlack@google.com>
- <179791132439.2593083.15168874456076528964.b4-review@b4>
-In-Reply-To: <179791132439.2593083.15168874456076528964.b4-review@b4>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_979EDD73A493E1A6DCDF30A7704E9A553409@qq.com>
 
-On Mon Dec 21, 2026 at 10:48 PM EST, Pasha Tatashin wrote:
->> This series can be found on GitHub:
->>=20
->>   https://github.com/dmatlack/linux/tree/liveupdate/pci/savedstate/v3
->>=20
->> This series replaces the per-capability save buffers and
->> pci_dev.saved_config_space with a single per-device store of saved
->> configuration space indexed by offset, lays out struct pci_saved_state
->> the same way, and adds helpers for drivers to preserve struct
->> pci_saved_state across a Live Update.
->>=20
->> The main motivation here is Live Update. VFIO snapshots a device's state
->> with pci_store_saved_state() when the device is first opened and
->> restores it with pci_load_and_free_saved_state() when it is last closed.
->> A Live Update can happen in between, so VFIO needs to pass this state to
->> the next kernel.
->>=20
->> This is not safe today because the layout of struct pci_saved_state is
->> defined by the kernel that produced it: which capabilities get a record,
->> how large each record is, and what each word in it means.  Nothing ties
->> a saved value back to the register it came from, so preserving it as is
->> would turn the private layout of every capability save buffer into Live
->> Update ABI [1]. Indexing saved values by configuration space offset
->> makes the layout a property of the hardware rather than of the kernel
->> version, so it can be preserved as a bitmap of saved DWORDs plus their
->> values, and the next kernel can decide per register what to restore.
->>=20
->> [1] https://lore.kernel.org/linux-pci/aukvTvnfyAvahb51@google.com/
->>=20
->> The same change also makes saving and restoring capabilities simpler
->> and more robust:
->>=20
->>   - Capability save buffers were allocated at ten sites (plus one
->>     hand-built by a quirk) across three phases of a device's life, and
->>     four of them (AER, DPC, PTM, TPH) ignored allocation failure, so
->>     nothing in the PCI core reported which capability went unsaved. Now
->>     a device's saved state is allocated at one point during device
->>     setup, and a failure is reported.
->>=20
->>   - Each capability's save and restore routines had to walk the same
->>     registers in the same order through a buffer cursor, and code
->>     elsewhere had to know which entry held which register. Now saving
->>     is a single pass over a bitmap of reserved registers, each restore
->>     routine names its registers by offset, and the common logic lives
->>     in one small helper library (drivers/pci/saved-config.c).
->>=20
->> Outside of the new helper library (about half of which is comments),
->> patches 1-19 remove about 180 lines.
->
-> The series looks fine, as agreed it earlier, it should go through PCI=20
-> tree, but the live update aspect is OK.
+On Tue, Dec 22, 2026 at 10:00:13AM +0800, Yi Dongquan wrote:
+> Hi Weijie,
+> 
+> Thanks for trying this manually. I reproduced the failure with the
+> keys directory from 28ea7058275e. My original patch tried to remove
+> an empty translator field that was already absent there. After
+> patches 1-3, the index blob is e6fa2e582cb6, while v1 expected
+> 6c6bd3517b34.
 
-Forgot to add:
+Ah, I see.
 
-Acked-by: Pasha Tatashin <tatashin@kernel.org>=20
+> Please use this patch in place of v1 4/4 after the first three
+> patches. I verified that the four patches apply with git am -sc3
+> using that directory as the starting point.
 
---=20
-Pasha
+Yup, this one is good, applied cleanly.
+
+Note that the general rule is to post your v2 as a complete series, not
+an individual patch. I myself don't mind this, but some automated tools
+could be confused by this situation, such as b4.
+
+So the same, your "resend" series should be named "[PATCH 0/4 RESEND]
+foo: bar ..." or similarly, to distinguish the first version where you
+have a problem. Now you can see that there's two "v1" on list, which is
+probably the reason why b4 and public-inbox got confused.
+
+Anyway, thanks for the follow-up.
