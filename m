@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966136;
-	b=PZYFHczdMo+GOcjQl8aZWc3ldRQmMuxkOZpjRh0PWG76Z5bI3wL18Y4tKVULPzSRrlkH
-	 PIzSOtl/cW3iJQOtFF/C9KblnQKC3w5avkOxsFTuOEvqeaSludnV92/LetZvD6FpZ+tdt
-	 5FfP+9zu93ReZDSc2qgu2ko58qyannEOPXn7i9Kdg4fUVmoogzufkN3IOUMKa+R4bPzk8
-	 p3asA8W3KDFgr/vpgr0WPlteHelEBJplE1/itO6Oi0AHLAkVMBb68Zyj2Z/fEl1/ozkWC
-	 hCmoO5WkGkSQt2wGqPeQsuNFdVHRDDecsmqTGmiEF7lCpYKjdKzCZZnAzR53A/yiwcQ==
+	t=1797966138;
+	b=YSMdnxYCrr4UuGWxRGwWN4Kjnxj05i/BCgPoRrUCi/CxQt3AgCyrV0KcOkppTih0niq8
+	 IVuz1xfnrx0sWw49Gi3SR/ugWxTd1l5a30fMUh4IjuAgR68RV41eGJvhkdX62oN6d4Lej
+	 gT1pt00bAzqpmZnhRoDaNh3CA4AEL7SKgAoqDAs3XHw1gpv2NahV2Tm7ywwreioVqFIGC
+	 wG2jUnV7XBKMzt6RtDQqxnSC7zY/4IwZ1lqP/LrVovlkS+VmaVHIvv2S1WcNTMDsZxHa9
+	 APMRJZ356pi77aQrcCUCER6pGhWx71XpybSwALmpwSTDqk6IMMVqJi13dWEmPr16JbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966138;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=v+0hyWtuK0ujsdT/knPgQsdsPE28zC1v+PVmuh2sg6g=;
-	b=5dtAWM90TAh2BFi/4L02KWJEZ5Ipisz8NvGOn28gwAKyykJh3StROnR3WQ+VoB6evK/g
-	 FrxPN+erJso2TGTofqnK1TJpRlHlXjtQYWU6TygrKdYDYCQRlntAdjsuhWNm19Jr0flf4
-	 Xuw1NtMTFHQRI6fkv/Qm3L3HbVl77yF5ECzQZeNJ+ob8W9do5u/bwQh2YhkSve51REkpO
-	 eh16wNQhkbpmsO7R4sYbBFEbZlkaX0w2R0VChxVf46HFKWMH99FtU4hN4pNPZOJWzFc4K
-	 Rf0EI/VdHkmkvqjjw6DxTWwK0Ez4kZ80w+E33FgseHmKloLpIwkXO1HKGzry3MK12FA==
+	bh=edofoGdBf7z6db1YQUaFwFQEPM8TfbubHzQJUMn6wS0=;
+	b=zwdW2ev1NUQ2WbgMrXTQx8snvd3VdDDcGUVyeIGeiWIggZu+83HkOSMEqYryuZ/VOkSO
+	 RTSkU2W6a46XXF+N1XhiDMayexwMIY5RJL6HwkrxRZ5JFGNXJfoeRdD9M4/Q+sQxwrVAs
+	 Jxd3/9BZRg2J6jQn3FaTRKJqxJUhFHWxv/CNmNk6mRb5MymPxSIpIzz830GhuXWzLwlJN
+	 xFa/KahsxPpGQbtqr65ieO0yroXF4y4BmdJXFSUGLK3gT1SoANZj3tvEOnwvdYFXj7+tn
+	 iZPgyjDabkJdJ4hSdt3kR7M1GRwXoR8KSl/Kr5rrCoafvbtBFzxDzA3v/AXyzjnnTaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rHLupOWs;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=oU8Lh5VN;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE932606A333
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 19:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE932606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3489606A336
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 19:02:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3489606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rHLupOWs
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso591135f8f.1
-        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 11:02:15 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=oU8Lh5VN
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so8013215e9.3
+        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 11:02:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797966134; x=1798570934; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1797966136; x=1798570936; darn=vger.kernel.org;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=v+0hyWtuK0ujsdT/knPgQsdsPE28zC1v+PVmuh2sg6g=;
-        b=rHLupOWscK3M6NOlfvSmjphA3lXLm3vQKZ4hsYwo3TUfQJvhIG7lRxVUwirizW5qhH
-         fquzt+Nt+pCuvdf8mN2ZjL4kZ3DRILczDFy7TeFbAoDxXeI6l4LC4TA/R9646MqeODdq
-         c+gqhWJ2TkZg1rIqoW3vSDF6IJYSNoacdz8HA=
+        bh=edofoGdBf7z6db1YQUaFwFQEPM8TfbubHzQJUMn6wS0=;
+        b=oU8Lh5VNFb+M8DxEGZJjIzI2UxtOrX+8w6MGZ/KO5TfMaNqPBQAs6W+8oJMjxBSbSc
+         Z1FyASd0PP7iH43dGy/1XEX64UX7zAPRuoZx2ECx6zyQI+N6tjYtck3KxkWLv2k6W7Dj
+         do55uig298sxoelRZ374AqQ74dwSKeFao1Tic=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966134; x=1798570934;
+        d=1e100.net; s=20260707; t=1797966136; x=1798570936;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=v+0hyWtuK0ujsdT/knPgQsdsPE28zC1v+PVmuh2sg6g=;
-        b=YZmBQfbFwuIciFC+iE4KN5vYMTuSkQwTtV053J/yqUXzzmhiwFrDKwSB85lNKKM0ZZ
-         61+NMNYzbBffKxvjDhT+mTRBrVqbhMwsXAk1cdeNuu0Bmc5vrnYyI8LuthOK6q0ppiVP
-         TDiTkx4ECHys26jWf0Suh9TQIYFt1LYbtWa3l/zGKozJOpQ+CyYHrY0qeAOTEGKOoQIn
-         qElWqgTFOhVFER50k8LcnqrG49gxRTrE20j65+ysbjWY3xmIUgVLBeVIg2soo8PSQL56
-         Y26UV75K69KbFBTEIeh362hbFU3/AnIt1Pt0KKoDQNUk7wPvHGz7zvIN4Y+i0GQ9TPm0
-         cjkg==
-X-Forwarded-Encrypted: i=1; AL+hErF2IDSn+AQ//HTJK+k1F19U0e2QqqnRc04KOS2yZ7ihVRdoLSRC3j0PtVteRiHiZjSfmU9GFJFgL0Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEc7GWc/cDrWDkWVS6hBAmn079zMsy1pxl7BD9U2bYzM+rBkTaa
-	nxJAD7yc0X9T2SRCf600uO4m+ZPoAgcFH0yEx5UIjRFCpGg6zLUzi5oUIo48/uQXSZQ=
-X-Gm-Gg: AZFdTZe2H05PIUxFev/Wra8n8PZwRqZqdAy0liGMSdE0HNM756y8kDzinaDC+Y8/K5r
-	ROkunspy63VKX0ebwS4d6y5qlwWn4NMvFgKq8pXLpA2T4fEmNrMpBtKDiWLWdYmyUmqgeFY3wV1
-	55iJDhnHaV1G/36koEtme9Kn4slupdzpUPmHumYc+uOr37rcuFgbNtp0hMYWTUy6Wbx2fuDe6n+
-	LG/cciheRHvm+KBItW64/Mq0AdCjYH29B0Z9ik8S9S8cHcqPZwcwdZ6m+Jny/D29eBKWQUcCi01
-	ZLZ7VOSRBtGq8xQ6VRjXuYE4O2JJmnDiqKIUtiusdhCWJPVPjw9QGvTHhz9CAlHgqLAvUTj2Fyf
-	kbIaaDjh580EmewOT90Cck9mIKQ3mK9ANAMlgYxxjl/2lI9sIAxYSytWJaF/rKZWxHkPt7DuPHM
-	ighzwNRHIezvML3p4n4J+wmpvJsARO+4AnZRKl6U+0JSHVNt8J0JiV8jegonp0riX9JZehehIbK
-	wD5oDTE5XeplDjmPVSBqBFCl59Bc3r4g7df4SPvZPJIqcTiPQG4DWyAqhsgft9TdUCwzqbXpNS9
-	3vdnLu69oeKyxlVRsXnaAU5PoZCwFju8TlzWiZEg3GpsZZz/Y0a4Oz1XQerCithwIV+J2fExZ4O
-	aQU1UBOOlsnG9JLuH4omv7CX4po88tBgeVDGA24wSNOyPYev/jtkiq7a9NgSvduIjyPWv9Ml/lD
-	b3lLwFOn92+D5ETtakdqZur4aR96vHBNGi63ww4/wtJlzuKKEhNTf/ypLsfx/HUYt/cxW1GvPan
-	eXxURqRc8bSqA==
-X-Received: by 2002:a5d:5f42:0:b0:4eb:4466:be3f with SMTP id ffacd0b85a97d-4f00e1d930amr5284094f8f.48.1797966133754;
-        Tue, 22 Dec 2026 11:02:13 -0800 (PST)
+        bh=edofoGdBf7z6db1YQUaFwFQEPM8TfbubHzQJUMn6wS0=;
+        b=iHvsy8dvlLhHX/YHjMPAnaZklAsHF78r721k9M8BsUYp6flFGJNETJ4FTRlShc4rN4
+         yIWgJosU8gY0zrcB2dcetAkuUs2EV1dL8IRFnXBDlc6iUrZKh9A74V7jCS6OfURpNOBj
+         4f3BJ8vx25/L36zbrT5ag19nBvP/FWRlThrOzumS+UVi038/pnZ2znhRyQQyLfVjb6Nn
+         yufvFs01G/WH0HUokkKSUt90FyBxk1w93nR329Y3Fa7kM3l0KF3uLC82SHakxr3gmk6R
+         TJuO44shooptaI5o9p9NXHykAsir3b/FaRQPGiDVItlQJBikqA3NpQ6QmYIWqUAdm7EB
+         PTdg==
+X-Forwarded-Encrypted: i=1; AL+hErE7BZWnARsiuI+Wo9yl1h4JuzC3DImW/IPNA845xTqSkwl8ITmCTAAiKzJdYV0ah3Imp+tw8X6H24A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGctrOWhxGMwmOZpH1XDow04D4cplJzP+A6EXxQO+o3kMPgfixp
+	kyuwNp0UJMbpd5Y+LrdSFuuI+Ox7glsiAK5rKpnrDsOnWU6Z+XP1dZmTaA4MV0OEOgA=
+X-Gm-Gg: AZFdTZevz9++nIqjdBdUi61W/Bb2li0fVZ0SE5rOn14G1qXsIajrADkRLCn2H54tD22
+	FWGR2ZLvN9wAcfcXt+G6RivkQ9d3Z7dTTSvwtJ+9BumUwG5Fv3cEiYWeTOM9EIGS9/exJVxvNVk
+	S4ybEq5FSAOGrq0s/3STFjzNJrxi6ZCYK8e7bGsyYpfUg5dqsWG8BKwycZTZ3/2KXfapIilOXPI
+	1AWzOYSDm1Z1CgtUnFZKjfGMFn7MFuOqpzGNWqi+BR9L60VB8ICBUZVZOPYkMoXXLltSgMegXPG
+	frjbrKvbrlQzo4RNRJOoKFJHHm9+kAaa+jVJ0MhD1H+187wGu6vhG78qub9elC0EDN43BUil6Z+
+	7LvO7EcQrrDhOTn6MYVp4H20p3ij7aUbsNUs/XgfgehSGVb+txMQmmUAaGmT+raCxtsOHEM5Z6Q
+	EzcnDc3jBTXg7/C8flghwt02WlJ4opnNm4JD/WX3XR7dMisq7pQW9uqsiwK+o877JBKV0rJCD44
+	1EBf+vu293DrXblJNvwTNG6r0kFqePUew9T1CgGtnES3ASC+VfYQoJsGNbs0IuHMshsttmBIohL
+	amQopR8rS3ztaARdt66bdUTxYIzq5CgZtI+cBsFf2Ct6Vkk3WxFBVXrLAe5kl0/dupKLL7Bu3/L
+	1yfUw2/lfcLGUXQper/nqP/3+NUFe/dxf+fNEZQNFCFiBqW6jY0bpsZrv3l+W0Hlhcw92bhqd9S
+	xfT5YuRxkvC646uGmhzWrQw8SwvIfWuGv8BkOK6FvaQqOv1ZcqoMBqeYbNW/Wd+NDy6hndDy/Cb
+	+8+grGPXLe9
+X-Received: by 2002:a05:600c:3acf:b0:4bd:8956:753a with SMTP id 5b1f17b1804b1-4bdcf8b091emr62272235e9.24.1797966136016;
+        Tue, 22 Dec 2026 11:02:16 -0800 (PST)
 Received: from chrisdown.name ([2600:1900:0:4a01::c01])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm15842459f8f.6.2026.12.22.11.02.12
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm20843028f8f.58.2026.12.22.11.02.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:02:12 -0800 (PST)
-Date: Tue, 22 Dec 2026 19:02:09 +0000
+        Tue, 22 Dec 2026 11:02:15 -0800 (PST)
+Date: Tue, 22 Dec 2026 19:02:13 +0000
 From: Chris Down <chris@chrisdown.name>
 To: Pasha Tatashin <tatashin@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
@@ -90,11 +90,12 @@ Cc: Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
 	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
 	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <ayrJMW5Q2X0xQRRf@chrisdown.name>
+Subject: Re: [PATCH v3 3/8] liveupdate: add sysfs counters for incoming
+ sessions and files
+Message-ID: <ayrJNRpVkxj-yqwS@chrisdown.name>
 References: <cover.1797802756.git.chris@chrisdown.name>
- <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
- <179788894483.2551658.2804947506470647308.b4-review@b4>
+ <cb8c6c559f619b4d30f9588a0a2e09a4738dc7dc.1797802756.git.chris@chrisdown.name>
+ <179788894483.2551658.7543600994601118990.b4-review@b4>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -106,31 +107,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179788894483.2551658.2804947506470647308.b4-review@b4>
+In-Reply-To: <179788894483.2551658.7543600994601118990.b4-review@b4>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
 Hi Pasha,
 
 Pasha Tatashin writes:
->I think you want to make this a list to avoid thehtmldocs indentation errors:
+>If we populate these in luo_session_setup_incoming() (see below), this
+>simplifies to the number of sessions and files handed over by the
+>previous kernel (as recorded in the incoming session metadata), with no
+>partial-count caveat since both are fixed before sysfs is exposed.
 
-Yeah, I'll fix that for v4. Thanks!
+Good idea, that's simpler, and the counts are there before the first
+open too. I'll do that in v4.
 
->CONFIG_LIVEUPDATE does not depend on or select CONFIG_SYSFS (and let's
->keep it this way). So, let's gate this with CONFIG_SYSFS
+>Please add: Each file is counted once, when its retrieve outcome is
+>recorded or at session finish; lookups of unknown tokens are not
+>counted.
 
-Will do (and for kho_sysfs.o as well).
-
->Nit: please also include <linux/errno.h> for -ENOMEM instead of relying
->on transitive includes.
-
-Sounds good.
-
->Let's call this directly from luo_late_startup() instead of relying on
->the implicit ordering of late_initcalls for these functions. We do not
->know which one is called first.
-
-Makes sense, I'll do that for v4.
+Will do, and the includes too.
 
 Thanks!
 
