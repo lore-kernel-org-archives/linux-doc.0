@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966145;
-	b=AT4/8Uhbxj46A+W/6X6QTfLX6U0ZVZwfJfoziU2rneXhHJX9F/q5WjdByNlx4V+Kb7KH
-	 SusDuSAU2VODhKDxgHzAzsba6DEzlT2vLX5wZpjGwdRXSidD19Y1pN1jnh03RbfuEqXb+
-	 kjB86JXG4wagGIExqwiJUSlQd4fMUf2Rbz127QETelAYz5awN5xjSYWYksscUwBi//bZv
-	 SS2HvX6DUi592/KysQHdPmyiFy1ZTm2xlhfKaBw29iNDDlZNzLL7yaZ9MnjSQhnprOcqo
-	 V4sVtP9tYNt/24o7zcY5ffFH0dyiOSxzZeXm3vje0VmLVrwNZMwLpWhge6IJdtJ/6gA==
+	t=1797966274;
+	b=Dv+50TcEu4NhrsRPieBcN8Cu821j5Xij38WTDwgwqzu5udanrRSl46hS4RFcVs8Cm5vO
+	 BPDfNQS2tOHFG5YPZn1WVGFNJ+JKLsfDEv8zjIu5vs1BtnnS2JSGj4+huyXqYwpnEoWId
+	 jE0eCzfx140c0T261cck/7EwwgC7+RkpI89KsifWmV3UdU7xuT/PCOT8Ad+9enIs4ixFz
+	 wwcSbU3KB9xu7RlKIHqkvrQD31wQFg7i397D3DOp0pf1pi/GT1VQLQphE4Y8haU0I1KWU
+	 e6dMoqzGt2YOVFnFlQ41ZEvMYrHPGD6AhMYTvCjJDMgimf7eGn8Cqbu2S2BfsEHBpaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966145;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=vGTN12EnV9w9nW2i7t6onvWsjo42E2HAAWdEJWIZ6o4=;
-	b=0yPWespkmIJgGGqkneqduPf5Ir5dpooG1xU9fW3e/ucJSDOqaeGcVIm1sqOTrjqX5V/2
-	 agqVw9VJRR05mB8oQNhgztvyOtEDqMPl07Zw/WJWgpZqkn/Ctw/0/JpWyQsn6CMGw6tux
-	 y9NVnA3uPn+hqVQeSK3Dtwoz8fi04zkxem8dUoURGZayFStZxk4v2ikTEgKxlowFxJrlZ
-	 E8ik1OQ4muThRedvDjPMAnVY7k4Esb9cltdUcDYXgEGaPK0j2Dgf5wrEMdBlP6HPmO5RT
-	 Z9TTArRXmwt2wjDGFjL0bCnRM5Qd6IS8P35yrgshNVl4CqDidQ9oGo2biZ1ualZwdBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966274;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zu8eLarzi2xGrNm/4nVbzI/x6UcNvfKsUv2rVJx4Z/g=;
+	b=LdLDfe+fcn+Y7jnHm/M6Rg9xzsQGSoT2i7gUl72o3UrdN69Oyrrfy51aBRnsFjfth4OI
+	 TakBb/XfvDmoXj+VLyzyjOf547MRv4K+B3P9sG93vDnv0cd8cjgJk+fmwyjG9VkbNoYJ6
+	 7ccAyUBAG9rEQfxmRmJGG/d84eZV606pan48Xn44v9FEQaILSAwmtIQGPvWiISuyzL8+L
+	 WI0TY1aFgOfPaaIYQW5xsWayFfIyqbnyJ/8qRtiJj1Xi7xaikEz3ANx83Ojc/XG8+avnx
+	 PzdvuUJzvzOmHjFZ4+iQm50k8w7PxiVopSvawZdBP/djgGpgR/oLPWTk2OsZXhxjUig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=oBgbEdgq;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDdEj4Py;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C72606A684
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 19:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C72606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66768606A31A;
+	Tue, 22 Dec 2026 19:04:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=oBgbEdgq
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4eff4679153so802216f8f.2
-        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 11:02:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797966143; x=1798570943; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=vGTN12EnV9w9nW2i7t6onvWsjo42E2HAAWdEJWIZ6o4=;
-        b=oBgbEdgq+hy4nPpTdzB0pQ1wnBIY3ik0YvFrj9MQ+8deem1ih2h+mbhiyEZtnTqn8D
-         jDn73d+aE20Dua4SR/M13e4DoOkfgxjLc8HLGdXWMvCh6qyuTkYG+pc22FCFc0qd1J+i
-         hLetkJX+q4MhSESxt1NGLHUQkMxnXEvocEVmg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966143; x=1798570943;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vGTN12EnV9w9nW2i7t6onvWsjo42E2HAAWdEJWIZ6o4=;
-        b=TVIPTHA9rLwJf+AsbwF9ckffL2zBFeMg/TCYl4OkjyYYFlrxCjKgdeidYe89f7dacC
-         1XUDTeBNGjS17xSY5rqpoh5R9ZVhAabukcC2sCbH0OepM1qYgrU93L5QLWLXP5PCOcVb
-         l6rutJ2DlsftgFRWOggRBLOH0A82U2oOJqv0HheIThHU8Q560qhBz2vefZZ0Hp4AiGLC
-         ImAhmeOXNhfo9y4NSV2B7rJGZBSR3E2iMSDH7RLsbkrQiDQ8dsoR1RcSEAxfrols3b9A
-         cGbUwWCtj1jm/7RQsbSwXVYviXTBvaeh/J6QQNFOyevIM2PGIS8iCgulBbD9+27cwaPC
-         /5kg==
-X-Forwarded-Encrypted: i=1; AL+hErGVCE0BaA8WY2k3E7yNdasC/9q3AsLRY1nAU6GimE7+Nw9ssYtdhUQIfSNLZJRsq5ad8wOTD5c7MCc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIw7y+DqR9/skKcsDPFPc0q8Zf2NY38yuSx8NYuMMg1zmrcEsf
-	XDVDws0z8Bv4pv7543NNy8eeD4waznsL1Ix276zwA+iXHgvu1EESudjRJWDJKLavFA8=
-X-Gm-Gg: AZFdTZeWl4rIPRzEgxxqXOitJyyHHOlfZIP1ANgdUp11b+nedq02JtaNkwAS+SIjHGp
-	P9EKSuNtJwf5Uycm36KzTIVJjdnkzsfJwUxrAbAvookrnMmZO4ELu5P4iZqEFhzjacj54ntKmWc
-	bFYeyriUD2ErYHpPph/oVqUfERDA9mDeMNTcDsVyt8/Ewk4UVuhxcgf82NEKZBOBc2FCMFZSlj0
-	ShYiV/VYbmqbrnAS1ZcubbJiVzeuaLJ5MoIlNZjpGWdvxi5TwcWFXOndEvCADe+xvTNVJfE/8xA
-	QSwKM8dluUhi3Oj7viLZBIvLuNkvt4R379FZakwtYIcJ8uwTJ0qY/AgNHNg6pL22V0LnTsfaoZ7
-	ixX1bSquSNgeaCNM/NpAxY/fOCwvzUAZ/VNzC/l/abXkUQ1B/vmxaIjjBetTN4N5Q+z0TH99Z2k
-	Bn6bNFEjUGlCnUCWKUy3ljVXO1Nor7T0WVbIVx0kkRkzRbU4nbihF2Z4cxZIqhfPvRuqE1mECqy
-	RYDVHMvueU4O65wtzqYtAIdEqQw21mdmJq0Luqho4IpGgfdjpRnLEqFCtFKvHZR6KSCp+09BL/6
-	PYMa4X1/fdikWFS2DqQSeTj4JuZtmKZHo0M6TBszY3CsTi8Jds54ImrHZqswGJSAqt0VXgBSlja
-	ASkwubxyVtejg1gYCC9AYtTNJp/5iqE+zBFxHp/bAFCjvBPfcO59+JpCBrTRVfM5mi1xbG9yxS9
-	NCa0q7lDnYY+dxTVC1EUNm45i8Gu9Mii2WJT0A+OGw2riM/qgBz6K4L/zmHV3NIXg7SlktM9v2W
-	jHmoazfAy69
-X-Received: by 2002:a05:6000:268a:b0:4f1:3e58:85bf with SMTP id ffacd0b85a97d-4f13e5889ffmr598880f8f.3.1797966143018;
-        Tue, 22 Dec 2026 11:02:23 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a01::c01])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef405b942dsm26495880f8f.20.2026.12.22.11.02.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:02:21 -0800 (PST)
-Date: Tue, 22 Dec 2026 19:02:20 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6/8] kho: report how much handover memory is preserved
- and restored
-Message-ID: <ayrJPIDSlTV9A3l-@chrisdown.name>
-References: <cover.1797802756.git.chris@chrisdown.name>
- <5503b3e719928702d49b24044d19b899fecd7666.1797802756.git.chris@chrisdown.name>
- <179788894484.2551658.12098689162788791039.b4-review@b4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDdEj4Py
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C51C1F000D9;
+	Tue, 22 Dec 2026 19:04:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797966273;
+	bh=zu8eLarzi2xGrNm/4nVbzI/x6UcNvfKsUv2rVJx4Z/g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=bDdEj4PyhcFMhSMC4FlRkk58ihxHlNWdgjdHNk48rUGuO9lgnk8UsBnZTmtOXmKAD
+	 8w9+u5aI1KPI/IkGWn/ibJHK/G5vMLMa6fZTZZkHQWDw1NpgXB1g14Qz+b5O4uSSfR
+	 QJhmgY847rAgzoFhVvuc4Dju1jb4ubhCvzETfhe3XzlBJ6ETAhdQGgIE+CixCxweQR
+	 LdCVikFmYQvyF4vtutP3JnvGT6apkHg8usn0ErntncI3m3n8OklascKBqJbB5NnuA/
+	 EBuDComNYfP/fu/liACD7rMJyZIELku/pRJ1cXrnVPRjbFwu74NeAi2+HqIwyh0c70
+	 QAt3OcUJmqCMA==
+Message-ID: <25cb23b0-86a4-4a49-86cf-37a48158ad82@kernel.org>
+Date: Tue, 22 Dec 2026 20:04:27 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,24 +51,135 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179788894484.2551658.12098689162788791039.b4-review@b4>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v10 4/4] veth: implement Byte Queue Limits (BQL)
+ for latency reduction
+To: Simon Schippers <simon.schippers@tu-dortmund.de>
+Cc: j.koeppeler@tu-berlin.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, akpm@linux-foundation.org,
+ ast@kernel.org, daniel@iogearbox.net, john.fastabend@gmail.com,
+ sdf@fomichev.me,
+ wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+ david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
+ mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
+ kernel-team@cloudflare.com, netdev-bot+sashiko@kernel.org
+References: <f7efc333-4216-48ab-abcd-c5af0bac66fe@tu-dortmund.de>
+ <20261222115408.1352511-1-hawk@kernel.org>
+ <83085d2a-10e3-4039-a721-f5aa901b490f@tu-dortmund.de>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <83085d2a-10e3-4039-a721-f5aa901b490f@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Pasha,
 
-Pasha Tatashin writes:
->I would clarify that restored_size includes memory restored and freed,
->and that both are 0 if the handover failed before reserving memory.
 
-Will do.
+On 12/22/26 14:58, Simon Schippers wrote:
+> On 12/22/26 12:54, Jesper Dangaard Brouer wrote:
+>> On Mon, 21 Dec 2026 10:27:31 +0100, Simon Schippers wrote:
+>>> On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
+>>>> [Severity: Medium]
+>>>> Does putting packet counts under byte_queue_limits risk making a
+>>>> mixed-unit ABI permanent?
+>> [...]
+>>> Jesper, Jonas: I am considering moving veth's BQL files to a new
+>>> sysfs packet_queue_limits directory, documented in packets and selected
+>>> by a net_device bit. It only needs a few lines of code changes and a
+>>> bit of documentation. Are you fine with that?
+>>
+>> Yes, I am fine with that. Sashiko is right to point out the unit
+>> problem, and a packet_queue_limits directory makes sense to me.
+>>
+>> DQL (Dynamic Queue Limits), the library under BQL (Byte Queue Limits),
+>> already counts objects, not bytes. Its goal, from the comment in
+>> include/linux/dynamic_queue_limits.h, is "to calculate the limit as the
+>> minimum number of objects needed to prevent starvation". BQL makes the
+>> object a byte. So DQL can and should support a PQL (Packet Queue
+>> Limits) variant, where the object is a packet.
+>>
+>> We need PQL for virtual devices that have no physical bandwidth limit.
+>> Their limit is the cost to process each packet, which depends on the
+>> CPU speed and on CPU scheduling. Essentially, PQL finds the minimum
+>> packet queue needed to prevent starvation, that is, to hide the
+>> scheduling latency.
+> 
+> Thanks, will include it in v11.
+> 
+>> 	
+>> On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
+>>> Inside the kernel, try_bulk_dequeue_skb() computes
+>>> qdisc_avail_bulklimit(txq) - skb->len and then keeps subtracting
+>>> nskb->len. So it mixes packet units from dql_avail() with skb lengths
+>>> in bytes. The commit message says this never dequeues more than the
+>>> limit allows, and that holds because skb->len is at least ETH_HLEN.
+>>> But it also suppresses bulk dequeue unless dql_avail(), counted in
+>>> packets, exceeds the length in bytes of the first skb. That is rarely
+>>> the case.
+>>
+>> But sysfs is not the only place where the unit matters. Sashiko is
+>> also right [1] that try_bulk_dequeue_skb() treats the BQL limit as
+>> a byte count. This series must include a patch that fixes it.
+>>
+>> try_bulk_dequeue_skb() in net/sched/sch_generic.c uses the BQL limit
+>> to decide how many skbs to dequeue in one go:
+>>
+>> 	int bytelimit = qdisc_avail_bulklimit(txq) - skb->len;
+>> 	...
+>> 	while (bytelimit > 0) {
+>> 		...
+>> 		bytelimit -= nskb->len; /* covers GSO len */
+>>
+>> qdisc_avail_bulklimit() returns dql_avail(), the room left under the
+>> limit. With this series, veth counts that room in packets, but the loop
+>> subtracts skb->len in bytes.
+>>
+>> The loop never takes more than the limit, but only by accident.
+>> skb->len is so large that the value soon drops to zero or below, and
+>> the while (bytelimit > 0) check then stops the loop. Subtracting bytes
+>> from a packet count is still wrong. Example: with room for 100 packets
+>> and a first skb of 1514 bytes, the start value is 100 - 1514 = -1414.
+>> The loop never runs, and the qdisc dequeues one skb at a time, while
+>> BQL allows 100.
+>>
+>> I added this bulk dequeue in commit 5772e9a3463b ("qdisc: bulk dequeue
+>> support for qdiscs with TCQ_F_ONETXQUEUE"), and it assumes that the
+>> BQL limit is in bytes. When the limit is in packets, the loop must
+>> subtract packets. But one skb is not always one packet: a GSO skb
+>> carries several. So the loop must subtract qdisc_pkt_segs(nskb), not
+>> one per skb. qdisc_pkt_segs() counts the packets in an skb, as
+>> nskb->len counts its bytes. Both cover GSO.
+>>
+>> The net_device bit that selects packet_queue_limits can also select
+>> the unit here. Please put the fix before the veth patch, so that no
+>> commit in the series mixes the units.
+>>
+>> [1] https://lore.kernel.org/all/179761815663.3147.15445759560157447104@kernel.org/
+>>
+>> --Jesper
+> 
+> I tried qdisc_pkt_segs(). TCP through fq_codel then loses 42% against
+> unpatched. Without bulk dequeue there is no regression.
+> 
+> With coalescing, the BQL limit grows larger than the ptr_ring. At
+> 100 us it is around 1000 packets, while the ptr_ring has 256 entries.
+> My suspicion is that bulk dequeue then overflows the ptr_ring, and the
+> rest is requeued. There are 23M requeues per 10 s instead of 2.5M.
+> 
 
->Move this right after memblock_reserve() succeeds, since a failure in
->memblock_reserved_mark_noinit() leaves the range reserved in memblock.
+That analysis sounds correct.
 
-Good point, I'll move it in v4.
+> So I would rather not bulk dequeue for bql_coal devices at all, with
+> an early return in try_bulk_dequeue_skb() before the veth patch. It is
+> inactive for veth today anyway, as dql_avail() is 0 without BQL. Bulk
+> dequeue for them could then be fixed later... Or do you see a better
+> way? I am happy to test it.
+> 
 
-Thanks for all of the reviews!
+Based on your analysis I agree that we should not bulk dequeue for PQL.
 
-Chris
+--Jesper
+
+
