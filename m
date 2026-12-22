@@ -1,64 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797912720;
-	b=lCsRIcMYqxCDuMxmZNbn+7nRjnBd5e4qpEGpec7IJUXujZ64wFLiJfTNDwcBjhhaWj8f
-	 RwjSWJ+SY0EG14Csir2rMF/2KqJj1meaG1QOek9tTtxv1s0WdeD5+0S+i/GgLSWJNJyx7
-	 IlXICp44GWmtw8/1OWflgG7sN8jCgHF5FnW38DHStiU5gBNkryQvX4z3MKYeHZtnNgrme
-	 ymEs8UNgkBG17yodZR28NY0jqK7tAU8VOfs+fyPKw8u4rq0ZCD9N2HhMr0lmfSZ+An98w
-	 0w1jDIdJZYCWSvH0EQc04Oabi4GXHoCvXcKTg7sKbIhTpBrmn9Mk8oc0yfPtOPi8G/w==
+	t=1797913357;
+	b=Fr3txym6NEfydH9Gnds72zfMunoT1p9p/DYcyCTv6N2asCiEFUD9S1TBSdEZzKs+PuVS
+	 TgUe3Q/ZPxFMAZJwlb17gkoD0i7GbreZrasSft393lo9cVlSBCN8DIstnXDv4aTPdVtF4
+	 YtaFez44DQlXDJT0UydF+TL/cfglZaozZdbZr8QhwE1SCxXtbfAoZ+Shf+4LtI/7XKc5f
+	 mUXw/rRnr3dqBOkgKMFsbMetVHgJiQAS88khjtUCJrgXeof4XwtEb+RSFfzb9W+eIjpPn
+	 Qi9QofxmEW2ydumMPsCCJ015TTmBrQwAq7E+YA9shExdFZ5jMhk8wUL1LgfAQzumUBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797912720;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+WQzWKsAyqVBm9iMEJZ0xTgQQOjVateZDqZZmjjaKps=;
-	b=bXpEn8DqBfRlksBdBeiJg8hYXqKVez94zRsVb9Qhzh5262vD7CDOFMNSXt/qVspN0uYe
-	 De5CtT4DGvJRPkGpT1KsNyTkbKc9r2Ti0sKVX+2RQcrjAPXQth2y3qcKEU81e5rduemLG
-	 Lu6RSFHsk8/As5JvBSrrF4ct44Yhj9uytxXzV6wkfFwGZJH/p9bDU8QgFqsVU5ADMHpkV
-	 ZANmEC7lBWPwklf2xglG1c/XHI+1jNaBIlDKoWCxGeDBNMIJeyIJxMEvWKLQKAftZ6G45
-	 XXjWwov4rJjVyq+bbIpY9TNjU1f9UVJtiDBw6m7w/DH+UHGUNHQzzQAsyOTXAcxIIOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797913357;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=YfK3UrA2aBkaN5Jw8SGzvwMnTABnbCx47QAPi4hTtnY=;
+	b=Z763uPUWRnOTEw6FiV6tD5/37mHWSdkgFDss+jBRAdzbjZYRQxuPIij5AWzcIvTUMsXX
+	 pwwWIBdlCsGqd3HDPfkvnbftLY6w4SbJ6QCuWpsucTWzL9yFsWlayjZw4OyIUCNSLOgzP
+	 ZISqYxK1qt0WrH41z98Xk1clvZycyCBX5cIweF7po1mjXLmMEqbqkUp8/rIQuKC9EYWli
+	 4c6tRWhVu2IHttdqo7Rj51z3GaYfvL5JH4SkiWvgtg/hJ1z7Fo4Y1almxkh5dud4bs++1
+	 kAO6LNYby2cG+9rth6VilkgPr0PYo1P56yCIHYFW0JiFz9QFchDg3WR93Gm12tvoHJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=fLPVd+sN;
-	arc=none smtp.remote-ip=95.215.58.251
-Received: from mta1.migadu.com (out-251.mta1.migadu.com [95.215.58.251])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ey0M8N9m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DF9606A698
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 04:11:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21DF9606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9726606A693;
+	Tue, 22 Dec 2026 04:22:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=fLPVd+sN
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=uRQAx8ZHiMoTavUqZ/TV+1nR9QBHY1KFnsGp0/6OP2U=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797912717; v=1; x=1798517517;
- b=fLPVd+sNKsJCXopsXSQh7bsa+dvEcyf/UsLYKOZvovOqp92N6dhYDfeebaz85GEHyS9eXk40
- VZSgdR+F1HuYA5RDyXSkDZ7Ge2FJ8JzLqlxEJyiJwtkU/xXuUW1+TRpdpYf/dStVLfF9uvRorDP
- WHPqittu6A5RY/ofljrD9/v6oWO4OJacSxroKiWBM9ZANmTBBI03FCbGK8ScsdE2KGudL4Nb5go
- 6DiEFWV5NZVYJGph8FHkCE8TMR+63FRUuQRhPLbMMfl292v01LQl0KooJ6jsNRqqjEGAodHhBMY
- cR9k9KftocLHiNk7EKwT41Tic4KYEjClw1gp2aOMboUDA==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 16a258d8feef474f;
-	Tue, 22 Dec 2026 04:11:56 +0000
-X-Mizu-Trace-ID: 16a258d8feef474f
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 22 Dec 2026 12:11:52 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Yi Dongquan <1050663363@qq.com>
-Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn,
-	corbet@lwn.net, linux-doc@vger.kernel.org,
-	chao.liu@processmission.com
-Subject: Re: [PATCH v2 4/4] docs/zh_CN: translate trusted and encrypted keys
- documentation
-Message-ID: <ayn4iGBBvDlot3n5@wyuan.org>
-References: <ayk-nOo96DqwGRWn@wyuan.org>
- <tencent_979EDD73A493E1A6DCDF30A7704E9A553409@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ey0M8N9m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292731F000D9;
+	Tue, 22 Dec 2026 04:22:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797913357;
+	bh=YfK3UrA2aBkaN5Jw8SGzvwMnTABnbCx47QAPi4hTtnY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=ey0M8N9mXHT9PeQf0L/9WlFXKCeRJcYSq2fiQ/5SjMosSerrN79MWY5Xlz820Kfhy
+	 wqUMGjgYOw6c9DPTL4Y/em5XRS1RpB7skkkt2/6tKQu6Iq1QJPKH0bRYUseKcCaiG/
+	 9AveZKfNsrW/a3kY7cbtv73qtMa7Hi+MBwQBOfQNlcudMMKzdXpQLw7fROH8+WekOt
+	 V53BAfDWlPd6BAB9UqewOxzVtHX2ckgmGtmDW8zu5yJeQ+Mtqn874UnTivy4KPdTIb
+	 0BShNcRWMlhOnYZzPpMr1Q7IXNAmfeXa7LWFdHLf7vB4yQySD3fY+YnjWPOuIb0xcg
+	 CrhJ/2HOVlqlg==
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,34 +49,65 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_979EDD73A493E1A6DCDF30A7704E9A553409@qq.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v6 01/27] vfio/pci: Factor out the reset logic in VFIO
+ PCI device close path
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Vipin Sharma <vipinsh@google.com>
+Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-mm@kvack.org, 
+ linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
+ ajayachandra@nvidia.com, alex@shazbot.org, amastro@fb.com, 
+ ankita@nvidia.com, apopple@nvidia.com, bhelgaas@google.com, 
+ chrisl@kernel.org, christian.koenig@amd.com, corbet@lwn.net, 
+ dmatlack@google.com, graf@amazon.com, jacob.pan@linux.microsoft.com, 
+ jgg@nvidia.com, jgg@ziepe.ca, jrhilke@google.com, julianr@linux.ibm.com, 
+ kees@kernel.org, kevin.tian@intel.com, leon@kernel.org, leonro@nvidia.com, 
+ lukas@wunner.de, mattev@meta.com, michal.winiarski@intel.com, 
+ parav@nvidia.com, pasha.tatashin@soleen.com, praan@google.com, 
+ pratyush@kernel.org, rananta@google.com, rdunlap@infradead.org, 
+ rientjes@google.com, rodrigo.vivi@intel.com, rppt@kernel.org, 
+ saeedm@nvidia.com, schnelle@linux.ibm.com, skhan@linuxfoundation.org, 
+ skhawaja@google.com, vivek.kasireddy@intel.com, witu@nvidia.com, 
+ yanjun.zhu@linux.dev, yi.l.liu@intel.com, 
+ Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261102153656.1431701-2-vipinsh@google.com>
+References: <20261102153656.1431701-1-vipinsh@google.com>
+ <20261102153656.1431701-2-vipinsh@google.com>
+Date: Mon, 21 Dec 2026 23:22:25 -0500
+Message-Id: <179791334512.2593083.13231086951888859336.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=532; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=fAOwDWCW2BEiOb1H8IUt8DZD++XecT44E2mI+o7Tf1U=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsHkji5HCD045kQzYCn1ZOClGof7kBdAKsrh
+ VzLmtwEeOCJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7BwAKCRC7dyhM23N6
+ 3h7YD/9ObV3dZTvz3ukJiebA7Nd3Kyab95jLO+0EzfI5vIwcdmaR/evp+KtNHi/Ykyvs+YXm80I
+ 9VP+HJd1eX2aTfrTwVRkU+Le+fmGxDYYS1ruped4A6ylcHe4qgN7Uv/ic6eaLJbXFz6fcMZtXAP
+ d2YjUN8KFZnBUSkU80kbxwldzniF5LzTR5VS093CneKkMe36pfP70GGPdL8WTXS38dBkSMBABSo
+ S8HKbGDw/YZciBE2zzsE5ZcU1MZnzP5Ir/Vs3Kg3OFeH/S2Yqo7EMgq1coN7q7oi3hotRvmuPL5
+ l1FBAWVJl0YrIxPI+JP5Da02bHQI/NqPLEQgNk8iKtHSV34IDMQFx3xpHZjunS84CgkkChELc3g
+ 9mYFw6A+HEx/pMU9q5yJnl8Y4duy1uSYow+Kdqdsb6LDjvDcUBMcShPy3uvH4jNtLRSHmAdPHzC
+ 3E8byyRCYUJ5cm0SkHMGyz2geozTPmrcXaWjD3reIIVWqjlw1Q3vG3KVXvatG8h7VtRWUzmpBzZ
+ af8S8l4zYLxqI9QAnKil/DgEEr+8PymL94aZqHXzv1YGloXXuCnZ7Llw99TkFnFOr4NzWqKajEE
+ s48lj4y1hgRP7jC/5mRXpDdQXWzFunpYPdDT05GS1gyp81i/8QDRRbLSOwfj+AmkCeVTtzsdsb/
+ 1wnUFjH6PI6voaQ==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Tue, Dec 22, 2026 at 10:00:13AM +0800, Yi Dongquan wrote:
-> Hi Weijie,
+On Mon, 02 Nov 2026 07:36:30 -0800, Vipin Sharma <vipinsh@google.com> wrote:
+> vfio_pci_core_disable() is a very long function doing multiple things
+> like exiting runtime power management, setting device to D0 power,
+> clearing bus master, clearing irqs, freeing eventfds, releasing device
+> regions, unmapping PCI bars, and performing device/bus resets.
 > 
-> Thanks for trying this manually. I reproduced the failure with the
-> keys directory from 28ea7058275e. My original patch tried to remove
-> an empty translator field that was already absent there. After
-> patches 1-3, the index blob is e6fa2e582cb6, while v1 expected
-> 6c6bd3517b34.
+> The upcoming VFIO Liveupdate feature will also need to utilize same
+> reset logic.
+> 
+> [...]
 
-Ah, I see.
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-> Please use this patch in place of v1 4/4 after the first three
-> patches. I verified that the four patches apply with git am -sc3
-> using that directory as the starting point.
+-- 
+Pasha
 
-Yup, this one is good, applied cleanly.
-
-Note that the general rule is to post your v2 as a complete series, not
-an individual patch. I myself don't mind this, but some automated tools
-could be confused by this situation, such as b4.
-
-So the same, your "resend" series should be named "[PATCH 0/4 RESEND]
-foo: bar ..." or similarly, to distinguish the first version where you
-have a problem. Now you can see that there's two "v1" on list, which is
-probably the reason why b4 and public-inbox got confused.
-
-Anyway, thanks for the follow-up.
