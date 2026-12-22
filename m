@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929051;
-	b=KtNwqfMSjoJ5ne820kGKWKH9FNFFRYpNbJhn1SIJLFFYeSTGwFdOrtJfTMhY0SCbrUKg
-	 A0e8H9OgTu3H0qSIpzIVOo7IgbF2Vp7bCM92yCERPKXXQiPulIEnKm5oQofRK6U9QfXfC
-	 SyFQRctTTZnqAZBRpT+8hCkPl2CPQYSvPWHLP0trMK2BOrIWiu+1iEXbeiUE87BFCIViz
-	 9tcXCDhO4jUpa9OGNl3OtHB3ANUlP5i2+xiskVU5vd6YxgMYN/7HB+kE4HJ1rq4DV/K6b
-	 e8sP27R4OPEcq8Ulk7NJVmTOphsGAntosOum46ZkQPJH+BD0JrxjbK+n7hJueKdX3Bw==
+	t=1797929109;
+	b=FbraXx5rS6Jj2MAjLXdOaJkbvLsK5JIRHPWsOQv32BXpFmZPPjgWVYRMkAP4AWafKmzK
+	 AX4PTRwgo4ETtzW4z1UXAp4CFt7LTly5JfqjK6y0hyzvpHWeqYlbMNDQ6Mo9YM+DsY9qj
+	 cHXHGD7A4ktB/nE0NBjwaYTP6ByoWpK6L4ZWGOA6FAZkOKKlgZKtkHHnojToxBFc2Uh7Q
+	 1tCKXKenWlVwZw1Z6vf8pnB1IGNoizckOFoI6wzw/GKh9r0IqiolM0B50Gro38PG984MH
+	 l5Fz3XZr3ZwjZUXx/3IwS5uuRE2oV8LofR+AB/BPHi/F4GHNRIrgfyBBKicNgn9glSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929109;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sbIMpbhSMQbKiYZ60gCliUoedAXY+Q0Y6Qy0LNiGizM=;
-	b=ELzwDFfkkaB/P+tOC4fHC97l79Y8JWA6T0ASAim1o85W/etAyz5JhQmjVawUzn7nyK48
-	 WBFocAlKaVMNHx2Q3RLBAFW8gsMxMaO21ZxVvyiySDy6bHdRKbZnUqFvymAs7XFH5U6qL
-	 wRJlGTAtaTQwkyd0ngeRv596mmM8EdGlJUrV8JKd4VNmhm7g1RvaN/GnJqfLgZk2Kh5FW
-	 TYukwQG4XBgSBMCSjZIQ/C0LWb7XY9HIlFYcxy1/O6SSsnUjws/P44OPslo8FoeZSnDbk
-	 objuACwxicoxUiyQaWXtx1kTUJg/H4v1Y+kECmsrkt/pcvSCypYu5MDlYY8EhYjqMrQ==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gYuWCNADtUWUEU8Z0JEIvuiJ71wQcPp6/4F6ukDqVNY=;
+	b=JRLtxQgByiJvUOpaN/J90EFbwO511tU5OgTima7BGLnwkYlYwZtrXRntgdS1s0bL9FK5
+	 xGYygrD62W2KimCW8yC48LPeuqNuz2A7taFq9F+hPFl2N1pAhnLujemFJdFwrliYHuGx7
+	 waXZKrviAfKFGnbOhq17l8H8pmQEKAW0y0uYE9nHyQjdGHwQcN3OlkD97zFdZK7bwxy1B
+	 HIh2VHc6LxqZsPUThJXbkAtQ+SaG9dMt7fisJ2lIr5VPAu/cpvVVfsCUZJjxzuRSYbd43
+	 mWVFjVWqpXgNR8miykPGgt9FwVG4oVhIt4IcWFHVvyMdzOjxUPSw9FRV9yNpN44vdjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hs+S7L9c;
-	arc=none smtp.remote-ip=203.205.221.192
-Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ehrwNS31;
+	arc=none smtp.remote-ip=203.205.221.210
+Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B292606A31A
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 08:44:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B292606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BAA6606A31A
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 08:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BAA6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hs+S7L9c
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ehrwNS31
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797929041; bh=sbIMpbhSMQbKiYZ60gCliUoedAXY+Q0Y6Qy0LNiGizM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hs+S7L9cvsLeG3HZPkXSLML7u+n5s1Oi6e93yLgNtJtEYzIhqM9NGn6hy6qg5ji/2
-	 G7DBL7y9WGaccicGwU3h77tNzX6W1PjpiKcCf3nzToYCvtEWo6LiNAg3rF2HvOAh6P
-	 BLEUIfZynaMeYTViJIQ601v8h6AuYHFnxek8uO/8=
+	t=1797929106; bh=gYuWCNADtUWUEU8Z0JEIvuiJ71wQcPp6/4F6ukDqVNY=;
+	h=From:To:Cc:Subject:Date;
+	b=ehrwNS31AHeE5ugoLrxStmDWGy12cEIa6aXNenX6TmjDpytnTqiZwiSko3mh+GH7t
+	 xrH+oD45UUNRvqSdK07ueijSkpTnJjEZXHJqiUAK+z6S5vExfIb1rlmexgknBGRPtr
+	 B/kckRj+sIwF+tqN8Ac0uxPcn9zDKq1qUMRKtN4w=
 Received: from DESKTOP-FHCFD8R.localdomain ([61.185.212.140])
 	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id ADF8C4B7; Tue, 22 Dec 2026 16:43:31 +0800
-X-QQ-mid: xmsmtpt1797929011t9pe77i0v
-Message-ID: <tencent_E60E0D0B777CE947B82E771FCC241CF0E607@qq.com>
-X-QQ-XMAILINFO: MyOGqh57N7XmM06YprEbWkLx8AGD+lyV7XirD0kJ2JIrfFnrz2x8VJhXr+utId
-	 SWUxFWEklCW1oCs3spLTfDUNaedMpDcK5y+oppxJDi3MbuX0sfuoVnICNCb+Q6SG7oeMbuePOeqR
-	 gwkJNDzaRnzybDnxge/wVKVbv1gHoP4ol8t426dxdiaLzdc9UkDg44h1tpecWZ93jcrkWhqQWicj
-	 w6gcURgkD5bTv3fxGpkMD9am/DNOVAVK3Wd7WCyCiSJoZySv7xdqQZWqCDrNgjWbNQKzDhk3ASLh
-	 vMQWDPXpRaWeV/MmjJvkKzyyQN6sQwIY2SliWC27t3cz7cwQ133Ls8bRidwkZBFjkIPvX5p6W8qb
-	 ltG4vxDbLICPV7JpZKyMQqD1D94qNZ8KoSwiijZ0JS1Ost7GXEvtPaRon1uXXbaMCV2FTO9SM4/M
-	 0uZofL/kt1aMreEcnLmC26elr/zDjHD+IodzMeHA7hmlpIeUoRSXKAoAce+UPx89cUHEg65HSIt7
-	 ZbcFWPDohzgYWt5VGfpRLa6yFmg/BqILktBouTQ8mRb0RnCCkvlYoJcv3rC213YNcxZk4WQ1RX1g
-	 9auYJ6M4LYdINVEhy9PIRjHFMQ4OioxMIPoKWY/vTFEEvEY3/wyuroPKen4BCBI7E4kT9rgEhKSm
-	 KQw9KU484Sp7cTrSAz9gQP5nfNMeCttG02E2pKgUJYoaWSOECTZRENuSUq+n0HMilAqSXiRdPxKj
-	 PMZj5uWLooIK1d7BWOp/3qGO7CyhHc67taGLu9ZGS4sK16MPWkheN97U5wSTQmGNOf3KbaxX85hk
-	 igV9goErAFXIu+OadLZL+bGGvQQI77YuGATm3zkEXUEa/eUsu95NU16N5bZjfx1Va7kcTLYVjXT5
-	 m6qeqxhf+XOkDCpM5xFhpZekBWAQ1PaU4P+s2uBJ49uuSA0QVGHXc/E5WtN20IdrckpZUaCxhYSs
-	 taW6BPyKCjuSsBlHy+pkflKwvk6+Vfwg1+4V0mE2OZl1mYOVtSYZ6PAB8MiGfBzytOYKMT7Pvg3F
-	 S7MQZ8H95VigdXubmf4KqJIMMEhF/qN/S9OzP5xoI3jlA4ix5Ej3zFBCfRwy4=
+	id B413B0FF; Tue, 22 Dec 2026 16:45:01 +0800
+X-QQ-mid: xmsmtpt1797929101trkbsawl8
+Message-ID: <tencent_C81D77666924384E773C4C6F1CBD664C0D07@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb54ZgYxA90I8BsKPZmeSECRa/tFxzwTXopYAJED0I6GxFXqTdfF3
+	 r4v8jCqdZCTqPvqOXNgSDpKRIyza6U60DUDHF4p98T22O07NtQ0Rbx7/JJ2pYX5/bmG3FIhCjuW/
+	 HJ/U2tp+QDfDgDVcMGjGz0YGgVOIOcojRAjPbB714ySzFfptL7dsqG0DF58Z2SYoN6OKIdCX/ZKr
+	 0rWU8x8i5aRMjh5eIF+QnrpHPpR4eiU3dOKnR9Qbr0aG5QAAwmdJ4oiER6Lyuwn6NcTKf2MMfw6X
+	 z5Z+l1DErCZ4QcR3MfFvV6kU8rXop4FolI9MYhaz+w6u5AoYasiBFqDTxf+P109uM4OVzw+xNEfh
+	 zPWddPuJ6wtfYEho3JUJfBZWIWE5jctzgDFqtfr0mvjPBv8JSNnC/pDL667uVB7myruSY67MlUaW
+	 XklU67SVtuGCxX0Spoe8sdn73O2uFuGYtqHURdgW9NcEjQqZGpVjbFdESbjh7hf4lF061Nf77/9N
+	 Dm/GSbTaQsnBqNon5xh1NgYvoxHWdxa2CGfEzKRI4lqshFl3hajZlVhkD8OWNiTX2Wco7tNBtuo4
+	 qsYHED1IqMQMei0uDlOLRrc6XLfsFAqWmDpuqQvL7llierCaiLEUirj2O91kThOkTUwlfFp5nloC
+	 sMBicmQblPuzoo1haaimVFH4w15Rbo9OzjxROqNi//baPX1fBxGRwJGKkZ0FFmLTmrUNr4l6nKk9
+	 bWuiJcKaMlIN6AmEX59aVfZ+D+lZNSxhFHXZT2oQy/zotKI32MGSssh1RERyNQn/XDt3ViXiJqMt
+	 1mJJygJCqpp03PIJv+icrPwYx+NQLOSzpCFA1GMyQHdOumnRhhvUtsRuTmIUGxDgKudwMJLnL+I2
+	 UWQlq10+8EuPYMk+8B//k8fURX0v6LNfzD+ZPqY8tJueP72HQl5yWjAd7vggThzfdUZ28USdq5QF
+	 knkD4yR3rVf1T96i7DUhoS4m4y1VP0SpguBWwl1lV7qepYAt6map6CyuqInlzPBqQCSxc1e94sP4
+	 gbFYv6YUj4ETzFIgt5mkoCPxh6NtztgDULnLduS1/THZyp2u8U5ShPpzi5SQ4teT9aGh3LMpIG2b
+	 fvhUD9UGzImOEbw4EXAFXtcPwB09WCj7C6ZdQD
 X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 From: Yi Dongquan <1050663363@qq.com>
 To: wy@wyuan.org,
@@ -68,12 +68,10 @@ To: wy@wyuan.org,
 	corbet@lwn.net,
 	linux-doc@vger.kernel.org
 Cc: chao.liu@processmission.com
-Subject: Re: [PATCH v2 4/4] docs/zh_CN: translate trusted and encrypted keys documentation
-Date: Tue, 22 Dec 2026 16:43:29 +0800
-X-OQ-MSGID: <20261222084330.209256-1-1050663363@qq.com>
+Subject: [PATCH v3 0/4] docs/zh_CN: translate key management documentation
+Date: Tue, 22 Dec 2026 16:44:59 +0800
+X-OQ-MSGID: <20261222084459.209661-1-1050663363@qq.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ayop013CeasKjI0Y@wyuan.org>
-References: <ayop013CeasKjI0Y@wyuan.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -85,18 +83,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Weijie,
+Hi all,
 
-> Sphinx complains:
+This series translates the eCryptfs, core, request-key and
+trusted-encrypted documents into Simplified Chinese and adds them to
+the security/keys index. It is based on the keys directory at
+28ea7058275e in the Chinese documentation tree.
 
-Thanks for catching this. I reproduced the warning when building the
-English and Chinese pages together. Both pages used kernel-doc to
-register struct dcp_blob_fmt.
+Thanks to Weijie Yuan for reporting the duplicate C declaration.
+The English and Chinese pages both registered struct dcp_blob_fmt.
+The translation now includes the definition as a code listing and
+explains the fields in Chinese. Only the English page registers the
+type with Sphinx.
 
-I switched the translation to literalinclude for the C definition and
-translated the field descriptions. The combined build now passes with
--W. I'll send the complete series as v3.
+I tested the four translations, their index and the English
+trusted-encrypted page together in a focused HTML build using
+Sphinx 9.1.1 and the kernel's kernel-doc extension. The build
+passed with warnings treated as errors.
+
+I used AI assistance to draft and revise the translations.
+
+Changes in v3:
+- Send the complete series.
+- Fix inline markup for request_key() in patch 3.
+- Use literalinclude for the DCP structure and translate the DCP
+  documentation in patch 4.
+
+Changes in v2:
+- Refresh the index diff in patch 4 for the updated Chinese tree.
+
+Previous series and review:
+https://lore.kernel.org/all/tencent_2706883B82F40D5C91BB3F261A8E6C339606@qq.com/
+https://lore.kernel.org/all/tencent_979EDD73A493E1A6DCDF30A7704E9A553409@qq.com/
+https://lore.kernel.org/all/ayop013CeasKjI0Y@wyuan.org/
 
 Thanks,
 Yi Dongquan
+
+Yi Dongquan (4):
+  docs/zh_CN: add eCryptfs encrypted keys translation
+  docs/zh_CN: translate keys core documentation
+  docs/zh_CN: translate key request documentation
+  docs/zh_CN: translate trusted and encrypted keys documentation
+
+ .../translations/zh_CN/security/keys/core.rst | 1605 +++++++++++++++++
+ .../zh_CN/security/keys/ecryptfs.rst          |   76 +
+ .../zh_CN/security/keys/index.rst             |   10 +-
+ .../zh_CN/security/keys/request-key.rst       |  184 ++
+ .../zh_CN/security/keys/trusted-encrypted.rst |  590 ++++++
+ 5 files changed, 2459 insertions(+), 6 deletions(-)
+ create mode 100644 Documentation/translations/zh_CN/security/keys/core.rst
+ create mode 100644 Documentation/translations/zh_CN/security/keys/ecryptfs.rst
+ create mode 100644 Documentation/translations/zh_CN/security/keys/request-key.rst
+ create mode 100644 Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst
 
