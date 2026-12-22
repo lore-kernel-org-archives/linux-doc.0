@@ -1,67 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935383;
-	b=aEEpFGWW3FVVeNhCVv3DBxSH16hmvaQA+RQKE91i232KNR0fB0zUt2QATP/pcsYk9etz
-	 2N5BS94l0p4ao7nmsPoLDBG2QwyNa0PY8ZZd5TwLURqxoKAY9L9tywJU+389MiIkFM2J8
-	 gdS0Qi2TRTY7SuC3QkM57r59KupBtiQ1SpwVx9+dJEvPOpMrsK9POJK8RepMb1YCjDbEF
-	 YsWvuCCr7rcLVdlnp+neIK5Y6m/mOI2HQPfEOMWBeNtjQcRMn9kqv65gQIbB2TsWHnXQK
-	 BKNvttFt2dSeYXWs7+o7VOPhTUgXyNb6A5XrvRHws2nV5L2YqDKSjcnoyc4H4wjpPJQ==
+	t=1797936586;
+	b=nFGxELLnbRb+Qu2KCGZRZnzXgmh+KzJXIuUAxPkX1diBmjrdFiWcNe8VbL5j3QoTL6kr
+	 5YqFb6NXRMt4m5+wW7j8R0+0mVsDDDG1Aa9Ep6KKzM+7zGDJpJLK4SH+NFtOTR8CWHQCN
+	 U7OKkntpTejOOj/qPX+VnMMzwIMu+XL1B34tj6kFK4cETwZH1w0OCjuNcEESVpSl8H/ur
+	 346+IhsWZW9MtfeiJDccDnbKyxMCUqnnUpMPPhM4/AN7DlUzvMZ9u1GM0wxzQQaV4pwYu
+	 ld+WUfSK+lld6dvj5ROHDU5yuaxt2D/20GPPxnPcuvCbVr3Knzr8GoKYMG4yTBuI6ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936586;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=Bi9uhhW4MPQLCif7vYxMqu03hxhJeiXVyZcuG8+joG8=;
-	b=ylLSKb8ZlfS9L4dI4+iwi1gBIUqh7THMFMa4J369b9RTFrTUENIG/yu2mzsS6w2UlS/d
-	 Ae6aLZ/1TIxcdEaI1nbuH8cTwZUodkz/k4h9n4m7QM88xmpux61ea1CLJuJ4OGruQi1uS
-	 rvDZ5gpYXazQCe5IrTjRq5F3YCIwsK9Ep4DtJmopYRnSGePkFmE45D+5NH+BO1y9dBiIt
-	 WgiLK/QxKN8qgouq7AgdAQNl32J835eJQtLuKiA5DIwP+wsbCaxqWjAK3JRMSW01tJhJB
-	 08cn6/yDy/Z1MbBiCBbE36joJ336pK4rA0peYNcCeHm1ptd9sM4VfyoH7RR3Hj6VTuw==
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Message-ID:In-Reply-To:
+	 References:MIME-Version:Date:Content-Type:Content-Transfer-Encoding;
+	bh=/Vf/Fjy1NmEA0AFCwd9iUwcjSvG2x79uKRHc+cjsUM8=;
+	b=YEs/WKCRWRMwaQF+YPI5y17PQYKztO7YqkJaJFHaHXK1RvVWwPQQmUyr7yz1Q2/dmi+V
+	 i3nvy3eN9fMNLQxDUVTjvtL0wRLRzKimS5WKi4zxaPrDYFUBoBa67M8wup/iTlj1+vqmi
+	 +rw+ATfoqliKf8OmTmxkRIRXptod+gwwkElxbf38b3Uqne/CbUcUHssrX8rn2FqyvdOgN
+	 ZA9DJMfEkEKNtzbwVVWbLM9FvR1kLt0i9pEnXmddJuSoPe1fdYtS1G2vbEoLbGTuL7acx
+	 IN85SvKZ+8owkPgDPFROD5Vjhy4/ywNaBTXVGSucpCCkbcGRIxcr3V2MiVHF9Bq2zvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gyupNyjj;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PusKD9Vf;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PzHlFHBU;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CE7606A333
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 10:29:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68CE7606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BDCA606A336
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 10:49:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BDCA606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gyupNyjj
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PusKD9Vf;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PzHlFHBU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797935381;
+	s=mimecast20190719; t=1797936585;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=Bi9uhhW4MPQLCif7vYxMqu03hxhJeiXVyZcuG8+joG8=;
-	b=gyupNyjjK2Uj8ZB/eNwBWSYusZOr9EfX9gjJsy3maVeIU80BCj0rJBOgidTGM3oG2yRgTx
-	7F7WKwXp5dNn2rd6cgTCOz6pIa2c2UVkoPmdqAd/lFQh53B4baK6p8dAHOAYMfpUDs+zlJ
-	yMv+v0HUOhpLxoUiNloHX2iWeu0aPhI=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-212-3uwRthFVMkCDEvkYSWGVsQ-1; Tue,
- 22 Dec 2026 10:29:38 +0000
-X-MC-Unique: 3uwRthFVMkCDEvkYSWGVsQ-1
-X-Mimecast-MFC-AGG-ID: 3uwRthFVMkCDEvkYSWGVsQ_1797935376
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2869F1800354;
-	Tue, 22 Dec 2026 10:29:35 +0000 (UTC)
-Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 1C2F7180197E;
-	Tue, 22 Dec 2026 10:29:27 +0000 (UTC)
-Message-ID: <2a064c11-d929-4c9e-ae79-12ae00fb084b@redhat.com>
-Date: Tue, 22 Dec 2026 11:29:26 +0100
+	 in-reply-to:in-reply-to:references:references;
+	bh=/Vf/Fjy1NmEA0AFCwd9iUwcjSvG2x79uKRHc+cjsUM8=;
+	b=PusKD9VfnJnBrOO4s/YEHjOB8JjTeuMntOzHolAFKyyb962F0t/kzQ+bV1fFtbOpVsVZfH
+	VUvjYgdge40O6+N+mSD+YMwf1tYk2YcGo3GUXGYBqSLpxkQNhQVSCmtR6/bs1q2kujITch
+	LW6mwUBrB+zgaT8q2GH5IIQ6l/3/d8U=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-312--kA3ZkCNMxulWuFqPXlcsQ-1; Tue, 22 Dec 2026 10:49:43 +0000
+X-MC-Unique: -kA3ZkCNMxulWuFqPXlcsQ-1
+X-Mimecast-MFC-AGG-ID: -kA3ZkCNMxulWuFqPXlcsQ_1797936582
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bdd3968dfaso2377325e9.2
+        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 02:49:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797936582; x=1798541382; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:date:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/Vf/Fjy1NmEA0AFCwd9iUwcjSvG2x79uKRHc+cjsUM8=;
+        b=PzHlFHBULMidZWc888NOse6sJcdAx2M9edZknfVPqEBF3iuz7DbUx43mI1Ov+LSVpl
+         XI+ruPEI41jlb7SsAjuP7f/UEw330YgZKTV38xteP9KghWY1+i8r94NOMnlQywN/7Iyp
+         hAqxbzj+Pz/rMuFngPrXxm0jTcKYDEyNr/g0XZD6TSMJ5gXP0ePwS64MYTmWj8zt09pd
+         qjEyt7dtemXurK5yZLwdPm7GoUAOCa7zSbSLTWKE3VEV2eHPc0JKIUciFWB7mHghb0Gi
+         uifTlcF4ppG4/76wCesLJXg0rTJT1r9aT+m42EZHG2ZN4ADfSfusHwgVt7KmfdiptemY
+         sQIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797936582; x=1798541382;
+        h=content-transfer-encoding:content-type:date:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/Vf/Fjy1NmEA0AFCwd9iUwcjSvG2x79uKRHc+cjsUM8=;
+        b=vvGaUYquhnREk98Spka93AZFTU2znN4UPgbnkO0xMjfIEOMuunlOkVBmFL/wo41Fez
+         RSYJP5Wp5vgvBjOpmKBlh1Ts+tc0p9Ia+cfhak9/FXbwi10dNpTU4d5zkqbm9pYMed2r
+         Aeod+X8XLwUWT+KHjpRsrN2OGx6oRC6sTvSL+c3rdju3uTfO36VmXmWy813gL7iUGjTm
+         QaDs4JYL9e2G7OgUpnw8RGbFU1KtrUsC2q0R9Qpa9moTkVEb59dCgRCVH+Urdz2sz5oL
+         npI3RZ+Pi0/0T/Tzkhd6dFp0Y7DQ9f8qs0b12dK0/XCQxRUMOB+mG/tyhcHuOCfnHPu3
+         Pqyg==
+X-Forwarded-Encrypted: i=1; AL+hErGvMQKRkpS6Ijb3JJL0pmb4QUVtexAp8Ed95eh+izEMADjW65ULGLGL7MKbYUs3bOnyhZBSrjLZfGI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFt+Fu8N84tWCbJ9Q31uuIXZR+vM3yVFNn8pZ72YxBOB6oewwap
+	0LUdVTQsgwYJHLlA7IBgncgbkmeblbMgZMcmkB7fa04tn9ltqiUdRVJcnSlFIF7/1JmPg3hcyIX
+	2Q/+Pwpq4VP9AllMxHN+palvGxRmYfv5Ft9Nw3HHFRPbBuxvm7adBz/nMrKI9gg==
+X-Gm-Gg: AZFdTZfk63LinmZyj7kuzbhPLMF+4A9DsTwMP92RBpmCxK8DZLJwXjWRz2ZlXT+NYes
+	bWTk9LWcqIdi4QGMyvJl5UBbs/9QTja+bI93qzXCNHnDrUoWaRSrwQ+JXwCnNlR+IETcrjLC7IV
+	MdZHYe52Kl2Ivw2J3P6ulU0vWf+56TBb8oWEf59iy6t4lUS+GXzp4XtW2q7Mpms5xggY+G0is8m
+	9v1GlXX1murwWc0rOO7LIVo367P3yLgQIDhAS9/QBaeb0uvNly5damF99qqrKFiLztOycU5D8ae
+	Nl1+gdi8MAtAzE6DQ+o9J8weo2q3FMwbe0z9mq5bM4F4Pna28jw/WY9BZI5wSjB1OTfRyW8YDYO
+	WdW6BqaFzHa5P9vmviLYwlksOUqGYxTD0hXf6p4vyb3GQxP9hJJjFQNQkWQ==
+X-Received: by 2002:a05:600d:82e4:b0:4bd:84dc:6b3c with SMTP id 5b1f17b1804b1-4bdcf8e39a2mr28333015e9.27.1797936582436;
+        Tue, 22 Dec 2026 02:49:42 -0800 (PST)
+X-Received: by 2002:a05:600d:82e4:b0:4bd:84dc:6b3c with SMTP id 5b1f17b1804b1-4bdcf8e39a2mr28332735e9.27.1797936582088;
+        Tue, 22 Dec 2026 02:49:42 -0800 (PST)
+Received: from [127.0.0.1] ([185.168.96.228])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc9667de5sm68268185e9.3.2026.12.22.02.49.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 02:49:41 -0800 (PST)
+From: "Gabriele Monaco" <gmonaco@redhat.com>
+To: kmehltretter@gmail.com
+Cc: rostedt@goodmis.org, corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com, namcao@linutronix.de, peterz@infradead.org, mingo@redhat.com, linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rv: opid: Allow self-wakeups with interrupts enabled
+Message-ID: <hylki-gnLLLP5DI3g6wBuLdy@redhat.com>
+In-Reply-To: <ayXSX2_rWiK_St1p@gmail.com>
+References: <20261202021108.32564-1-kmehltretter@gmail.com>
+ <c44a417bf01b89ad13819d2b4d5cd08c43f03a41.camel@redhat.com>
+ <ayXSX2_rWiK_St1p@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,162 +116,41 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
- as pin links
-From: Ivan Vecera <ivecera@redhat.com>
-To: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko <jiri@resnulli.us>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Donald Hunter <donald.hunter@gmail.com>,
- "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
- Richard Cochran <richardcochran@gmail.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
- Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
- Karol Kolacinski <karol.kolacinski@intel.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- "Oros, Petr" <poros@redhat.com>
-References: <20261126203231.934632-1-ivecera@redhat.com>
- <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
- <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
- <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
- <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
- <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
- <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
-Content-Language: en-US
-Autocrypt: addr=ivecera@redhat.com; keydata=
- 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
-In-Reply-To: <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Date: Tue, 22 Dec 2026 10:49:40 +0000
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-On 12/16/26 17:35, Ivan Vecera wrote:
-> On 12/16/26 12:32, Kubalewski, Arkadiusz wrote:
->>> From: Ivan Vecera <ivecera@redhat.com>
->>> Sent: Friday, December 11, 2026 12:32 PM
->>>
->>> [...]
->  >>
->>> Fair enough. The zl3073x channels of one type differ only in the index
->>> the driver passes to dpll_device_get(), and netlink does not report
->>> it. And yes, I meant the mux devices. The series brings the same gap
->>> to ice, where TXC avoids it with a clock-id per PF. The muxes cannot
->>> simply get different clock-ids: a port pin is registered with both, so
->>> both must be of its owner.
->>>
->>> So I would rather close the gap in the core, for all drivers. Two
->>> options for discussion:
->>>
->>> 1. Device index: report the index the driver passes to
->>>     dpll_device_get() as a new attribute, and accept it as a key in
->>>     device-id-get. It is simple and needs no driver change, but the
->>>     number means something else in each driver.
->>>
->>> 2. Device label: an optional label set by the driver, like the board
->>>     label of a pin, reported by device-get and accepted as a key by
->>>     device-id-get. ice would name the muxes after their outputs (RCLK0,
->>>     RCLK1), zl3073x could read the names from a new property next to
->>>     dpll-types. It needs a small addition to the driver API, but the
->>>     name tells the user what the device is.
->>>
->>> Either would be a separate series, as it is not tied to the links.
->>> Any preference, or other ideas?
->>
->> We need input from Vadim and Jiri or others interested in this.
-> 
-> Agreed.
-> 
->> For the idea '1' the user with id passed by a driver would still
->> need a way to determine which is which by looking into the driver
->> code?
->>
->> AFAIR label is not good way to go here, as this would tend to create
->> multiple labels for the same issue, where userspace would not be
->> deterministic on this.
-> 
-> Fair points, both options have that weakness.
-> 
->> For the TX clk we use generic dpll type and user needs to find those
->> through the associated pf clock id and the links between pins, so
->> similar to your previous idea. After all, maybe a way to go here?
->> Nevertheless a kind of magic is still there for one pf which would
->> register 2 generic type dpll devices and they would differ in the pin
->> connections, where user needs to find out the purpose based on pin
->> connection.
->>
->> But if such is already netdev-approved, then not sure if we want to
->> look for a new one.
-> I would go that way too. The muxes need no new key, they are found
-> through their pins like TXC: the netdev gives its port pin, the port
-> pin lists both muxes as parents, and each mux has one output pin,
-> RCLK0 or RCLK1 by its board label, linked with the zl3073x input it
-> drives. A user tells the zl3073x inputs apart the same way, by their
-> labels.
-> 
-> Devices with the same module, clock-id and type are not new either:
-> zl3073x registers all its channels as PPS when the firmware has no
-> dpll-types.
-> 
-> So I would keep the series as it is and leave a device-id-get key for
-> later, when Vadim, Jiri or a user ask for one.
-> 
-> Vadim, Jiri, is finding the muxes through their pins fine with you?
-> 
-> Unless Vadim or Jiri object, I'll send v1 with the 'link' nest renamed
-> to 'linked-pin'.
-Vadim, Jiri, any comments?
+Hi Karl,
+
+On 19 Dec 2026 at 01:47, Karl Mehltretter wrote:
+
+...
+> So I would keep the v1 condition. The p =3D=3D current path in
+> try_to_wake_up() skips pi_lock on purpose since aacedf26fb76
+> ("sched/core: Optimize try_to_wake_up() for local wakeups") and only
+> needs preemption disabled.
+>
+> If you prefer to keep the stricter check on non-RT, p =3D=3D current &&
+> (in_serving_softirq() || IS_ENABLED(CONFIG_PREEMPT_RT)) also works. It
+> passes KUnit on non-RT, threadirqs and PREEMPT_RT, the SCTP test and=20
+> the
+> timer reproducer. It describes where such wakeups happen today rather
+> than what try_to_wake_up() requires, though.
+>
+> Would you prefer that?
+
+Alright, thanks for the analysis. Thinking about it, the condition p =3D=3D=
+=20
+current
+is already tight, such local wakeup means the sleeping sequence didn't
+even schedule, so in fact, there was no sleep at all.
+
+Let's not complicate things and keep it like your V1.
+The in_serving_softirq() isn't even a structural requirements, things=20
+might as
+well change in the future and make the model obsolete with no gain.
+
+Acked-by: Gabriele Monaco <gmonaco@redhat.com>
 
 Thanks,
-Ivan
-
+Gabriele
