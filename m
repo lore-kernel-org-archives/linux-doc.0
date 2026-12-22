@@ -1,66 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943175;
-	b=poHE0E5xsp7iZ+tZchFIuy5cII8cIar0xjzFWIV7ggJZstoT6CIcjCcPSe/G6IqcLQ6D
-	 T78Y2i+PKkwT7xzlyB2kxJfYnDG/KDDdjRzUws31uFE44c9nlOd3Uh//I3vSYPNzxko5i
-	 y20r27yzwJ7fF9oZz01NDi8HRihzi7P5vkWZvpHn3N4qeHu9pvvokp5ItZfwixHW6k9Wo
-	 1miVYYoih5P0E0cWlvVutfymyH2W0lfvX8yPJZE2ya3BvqVADFmhHJKmwQH1g+AKaL2/C
-	 ciaggGIDBxOFtTHtlRbkiEwupkflzkLSc7n3DfPrva28ZpFdNj59s1Urf/vLbCfKkdw==
+	t=1797944691;
+	b=XQRJ+IfMhu8ijzOdO8RFjyrBJNL/JrC2J3noYmYxcEHGyWxhRQ+U7OW3y4eF1MNzIBfu
+	 dyp4OfQpbPXlTWV3KvchjUSF3gZQt7bfUvo6VH3+vtekHOIm9sVf6tM/3HGdAG8hDfRPm
+	 tD/+ntcr91U5ylDnqFUGSbpnIdA4hl2pEIOAwi+ZyqyIRsFsB5IAXnK402i9p3xd92RGZ
+	 HOz4S1JMLrVIGNn1uL/k+PBg6GfiUVDHZEhyI+PnZyh1SPcKi1ueAFfmPrsQryTthNJq/
+	 5yN2WBwHjTSrxWwMplhRgzqy21PK5kXpm3OQIHxmeqE8FU3uAS/gbN6tdN9MA0sGU/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943175;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=GEV2KTe6MtzOibTbIvtbrpteu2Q3KiyCnH7bKCe3P0M=;
-	b=P1Hgulu03NfrhaQdgYcCw9OcjuE2Oa2A8nik7GeNyj6eXRW5QE/FI+9QVD2138/FVA+P
-	 Zi326CSAqaONaIk6z+obY2IL/ulQ1mVS5fP9Tt32hGVRYkJmoeVZLaicIkve8bzfzh0JP
-	 USMQ1xEyND0CyY2vRtQHcQPku356GpVLPR48PuBLOpazckoXhqZzIXcj6ZJvz0Nrn40Dz
-	 iVPQBrgkl1lhLUcT3vtjSxtBUYU2opoQ0cLL8Z5aAZFItvO8tzyRjplNUu7BTBgGSFd1L
-	 NLuZ2DpWy/p5+6IFYxHtIhNXshKyzhvTZgcV1B+4lGLTOh+PphrcUxslsPaGGbWcfpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944691;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=N7rJg2IA7OC4ytAVSPlBzwDNwZqZ/Wh9xfewyYu4ECs=;
+	b=4k1uG1eoEMmQRoATnjl9UYJSYyuQq/dylg7H6uUU5dmeWTV+XiIhSgcrKJnqnkFVzH1z
+	 EYWMSfG2nkNY4PzdtGifdcIEE2//aSr/ap0Hd2fnvP035Buy3+PQhT8xWzdR0tQYwSKz0
+	 nAoQXgsRQiMZonoMZBnN9VsmM17yXNEPJiYqsK5C4KzMndonfD2iPG9ShL0W+ijJVd99W
+	 D5P7kx25vG6iQz2KrgwHmReleW/6lcViDwLujjbx455HiMqbJ44BDoABmPEL159v6c5X4
+	 JUJ0Rz0/vQa6lmNbqfV48/6nuJ1WFKVJ0jJNagR+MjMEsRV4AY9bUIO7rpPEMkduihA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=llR3dlwZ;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtZMgW2t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F7A606A31A;
-	Tue, 22 Dec 2026 12:39:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F7A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D69606A31A;
+	Tue, 22 Dec 2026 13:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=llR3dlwZ
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jtvnz3YGjz5B1J6;
-	Tue, 22 Dec 2026 20:39:19 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797943159;
-	bh=O2i3ZVYLj+oU3E9DQ+e/0Ato+chmd7VR1bOna94N/Q8=;
-	h=Date:From:To:Cc:Subject;
-	b=llR3dlwZzk1UFv6JUCLo2xOeJlNcNkwS3qV0K3srf9kEEik9v/sUKSWAUlgPqhQX4
-	 bRrhabOGFQ1f0dFYoaj+k3dwGE1etrzbOkMmr6CkdmUuWUCGPXQg1XIHRn5fde9oPB
-	 aDjotdmzF1q6SvSdXTeP7zE6YRMQseqPwFQxrOr8pFuMnXzBoN0Vqr9gHih837FWbD
-	 wijIOC9Y6F+4dvsz2mYO78dCycAnrn+BXg+BxExXoV6AhZorhHy8nvsKE/+h0MntVA
-	 wkcoHtsFAbCMiGBvcBtcRGvSWA5oO7Z9K0RWsBLMJjP5tndxFkvgyCzDDlZZU2NFN9
-	 Ju/XFjEtnUB7A==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl1.zte.com.cn with SMTP id 6BMCdHUN091242;
-	Tue, 22 Dec 2026 20:39:17 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp01[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Tue, 22 Dec 2026 20:39:20 +0800 (CST)
-X-Zmail-TransId: 2af96b2a6f78ffc-dd691
-X-Mailer: Zmail v1.0
-Message-ID: <20261222203920195MJ2ppJRoruz7alq5KEmpj@zte.com.cn>
-Date: Tue, 22 Dec 2026 20:39:20 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtZMgW2t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E431F000D9;
+	Tue, 22 Dec 2026 13:04:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797944690;
+	bh=N7rJg2IA7OC4ytAVSPlBzwDNwZqZ/Wh9xfewyYu4ECs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=FtZMgW2t7AojKhlJCO9TRR+kDu6HrgMM95ezaDX51Jjw41bdLc5nINcTyD2TWAVqz
+	 MNOrK7kDE+QFpS2ZHXefYiCRLwBBclfU3fODwmIHqpZGhEHd8mfTi5uHldCobXGwV1
+	 oz+lc78c+1KPlHmcAhluz1hRon3kXB2Yqt1Z5J0Y+KabmR+cf4WkegEV+YzZqoq+s4
+	 1l0ivS5hX3fZOsfN0F5znxDVALO3G7XfCfssL56bOEsq0nbQeAY9dbQJrYVgw3C0ry
+	 lCvHhTgw6qSd9ypn0HA8dK3ZaSwMzMAIeC6hoxSanW9gpZBDbTL9mWoBn/V+g+bJJ/
+	 X/BZq9Dc02qbA==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
+ magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
+ saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
+ razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
+ ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
+ sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 03/15] page_pool: Let memory providers take
+ back net_iovs
+In-Reply-To: <179788554042.3133.12321049884450664259@kernel.org>
+References: <20261218133846.1145413-4-bjorn@kernel.org>
+ <179788554042.3133.12321049884450664259@kernel.org>
+Date: Tue, 22 Dec 2026 14:04:48 +0100
+Message-ID: <874ic5mpov.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,89 +72,47 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <dm-devel@lists.linux.dev>, <agk@redhat.com>, <snitzer@kernel.org>,
-        <mpatocka@redhat.com>, <bmarzins@redhat.com>
-Cc: <sarthakkukreti@google.com>, <ebiggers@kernel.org>, <bgeffon@google.com>,
-        <stevensd@chromium.org>, <linux-kernel@vger.kernel.org>,
-        <linux-doc@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHY0XSBkbS12ZXJpdHk6IGNsYXJpZnkgdHJ5X3ZlcmlmeV9pbl90YXNrbGV0IGRlc2NyaXB0aW9u?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BMCdHUN091242
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Tue, 22 Dec 2026 20:39:19 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2A6F77.001/4jtvnz3YGjz5B1J6
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+netdev-bot+sashiko@kernel.org writes:
 
-The description of try_verify_in_tasklet implies that small reads with
-cached hashes are always verified in a bottom half. It also does not
-make clear how the option relates to the path taken when verification
-is deferred.
+> [Severity: Medium]
+> The kernel-doc says @pool may go away at once after this call, as the
+> niovs may have been its last. atomic_add() is a void RMW, though, and
+> it has no ordering at all (see Documentation/atomic_t.txt).
+>
+> On weakly ordered machines such as arm64, powerpc or riscv, the
+> provider's earlier accesses can become visible after the increment of
+> pool->pages_state_release_cnt. Those accesses include reads of
+> pool->mp_priv and stores to provider and niov state. Examples are
+> niov->mp_hand_off, niov->mp_state, and the returned-list bookkeeping
+> that the AF_XDP provider does later in the series.
+>
+> On another CPU, page_pool_release_retry() calls page_pool_release(),
+> which reads the counter with a plain atomic_read() in
+> page_pool_inflight(). The producer_lock lock/unlock that follows gives
+> no synchronization edge here, because net_mp_release_page_pool() never
+> takes that lock. If inflight reads as zero, __page_pool_destroy() calls
+> pool->mp_ops->destroy() and frees the pool. The releasing CPU may still
+> have accesses in flight to the pool, or to provider state that
+> destroy() tears down. That is a use-after-free window on teardown.
+>
+> This mirrors the existing atomic_inc_return_relaxed() in
+> page_pool_return_netmem(), so the same question may apply there. The
+> new helper widens it, though: it is called from provider code that
+> touches shared state right before the release.
+>
+> Would atomic_add_return_release() work here, or smp_mb__before_atomic()
+> ahead of the atomic_add()? It would need to pair with acquire ordering
+> on the inflight check before __page_pool_destroy(). Or is there an
+> ordering edge in the AF_XDP provider that I am missing?
 
-Update the description so the option is the subject of the sentence and
-dm-verity only tries to verify data blocks inline at I/O completion or
-in softirq context. Otherwise, the data blocks are verified on a
-kworker, for example when an uncached hash block or a hash mismatch
-requires sleeping. Avoid implying that needing to sleep is the only
-condition for deferring verification or over-documenting implementation
-details that may change.
+Right, the comment promises more than atomic_add() gives. I don't see a
+path where the provider goes away at that point today, but I'll add
+smp_mb__before_atomic(). The destroy side frees only after it has read
+the count, so that side should be fine.
 
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Changes in v4:
-- Refer to the kworker execution context instead of the target's
-  workqueue.
-- Make the option the subject of the first sentence and say that
-  dm-verity tries inline or softirq verification.
-- Replace the sleep-only fallback condition with a general fallback
-  statement and keep the examples without documenting implementation
-  details.
 
-v3: https://lore.kernel.org/all/202612212207010903d2ABOnVkftzTuVXaOtFR@zte.com.cn/
-v2: https://lore.kernel.org/all/20261221014744533dQdG6gfVp9dHi8fqFQM-y@zte.com.cn/
-v1: https://lore.kernel.org/all/2026121618275562926dldI9YZxdvJ5Ovov1it@zte.com.cn/
-
-Documentation only. Checked the described paths in
-drivers/md/dm-verity-target.c on next-20261221 and rendered verity.rst
-with rst2html --halt=warning.
-
-OpenAI Codex helped check the review comments against the source,
-revise the documentation and commit message, and run the checks.
-
- Documentation/admin-guide/device-mapper/verity.rst | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/admin-guide/device-mapper/verity.rst b/Documentation/admin-guide/device-mapper/verity.rst
-index 9e9d4b8157c0..37a193d7b8c0 100644
---- a/Documentation/admin-guide/device-mapper/verity.rst
-+++ b/Documentation/admin-guide/device-mapper/verity.rst
-@@ -169,9 +169,16 @@ root_hash_sig_key_desc <key_description>
-     can no longer be turned off.
- 
- try_verify_in_tasklet
--    If verity hashes are in cache and the IO size does not exceed the limit,
--    verify data blocks in bottom half instead of workqueue. This option can
--    reduce IO latency. The size limits can be configured via
-+    For I/O within the size limit for its priority class, this option
-+    causes dm-verity to try to verify data blocks inline at I/O completion
-+    or in softirq context. This can reduce latency when the required
-+    hash blocks are cached.
-+
-+    Otherwise, dm-verity verifies the data blocks on a kworker. For
-+    example, it may need to read an uncached hash block or handle a
-+    hash mismatch, possibly using FEC.
-+
-+    The size limits can be configured via
-     /sys/module/dm_verity/parameters/use_bh_bytes. The four parameters
-     correspond to limits for IOPRIO_CLASS_NONE, IOPRIO_CLASS_RT,
-     IOPRIO_CLASS_BE and IOPRIO_CLASS_IDLE in turn.
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
--- 
-2.27.0
+Bj=C3=B6rn
