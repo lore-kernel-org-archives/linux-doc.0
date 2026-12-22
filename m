@@ -1,74 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797914686;
-	b=GQaerkxPOjfwf4oP/JSGGMgSTzRisrCMn1WHhm0AKy//y/nw9OmC++NszF7XkR9lyfhE
-	 jhSUWomHK/XcD0tlvoQ2ztQmCaJDdhv0LnxALrAxpN/k7w3HQaFICPaX2LYb4a5s7XMU4
-	 +za16QmmGNIRiLhRHoFR35SDlFmSQ2Ej+B15s+W/tV5X3W24+J2hUzshaiRtyGQ7HaT6L
-	 Crz4d2G0SkZPkU3oBSb4Xp01TG1MItAaKAfXMvo+VjQur8n0HhTgw2OQrYC7vQ85B9HO7
-	 7Ljwg3GBukSMXrS1wfn7Atq2P1veVIpk0Z/W5by7YN2k3Bopk6qbje1p8PHySTYi8kw==
+	t=1797915316;
+	b=1HqJmMYj4yXrSNtfjEbgcMd3iltKIaSUAa6kVNdTwX/OuIyeudsFFBlR4vz7+aJdg8Lc
+	 GQRNVZQZFpv7XJE9lV4ZlaHdVPvlFx8OuS/OS+7KKdcT+suCDOdYuu6aCdQgtgTKq9GMy
+	 qIuu2YMpmht1ewHywq53aVzNpUMp35Bdqy6X/YEhmi+utirZeOMNMIt6SkZ0FUOJQS9ij
+	 GfjEPhwbfa2R4mF0jyvDnM4+NuZHMs+BIgM011OXsaXi6sHtDlHuJpv2NfzLISKp0Tr3H
+	 3+l9VKxXujItI1ijYDh+3PEnCoIKhF14C0wHgy3rNhlQI9JBRVbZe4uIttoGzhfiddg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797914686;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DI5TwSgoSB4nBGGUuFfUpD4lQgXEOlpRFSkuaLgWA3A=;
-	b=EkkdW5tFvK+CNb16HqNPwhLQgaAzoaN/Gda5p9QdaiQzyWZA44ndHwbf++VsWPRQCMzx
-	 sUL6l5eHWWCMCZZilLO3v+5LTfBKuZRYm6nkAzppAIkl5hkeDa1Qpk1kU6LG/FIDHCtfo
-	 5wQ2lPV5gsAKw3emzs7QDgDh94T5EFiTbTmTiT8F4ycNLIHKlL7eVZVfjp9mW4aqEWUWM
-	 Gv2lO/8mgz2gqTFNoqwCrP2A1w3GgseFQrjulR4fmRX0k2Q0KALtFHof8qY6vq4ZwT3Vu
-	 lEscDyWXh4fnaLpjnl8Hh7+1x5polHoWInaIlc2MCdm08bq61UcNKOWneraqsYAzQ2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915316;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Debian-User;
+	bh=ZjsAW5jM2jEFB5W+lqHIkrDHCmaUBWR3S/hnG88++2w=;
+	b=qiAWRLpWolbbCjJZZSKA192LaIi2XdFj84KRIGBrair8QpjByq293xtfR7fg+jM/nAxV
+	 nhk1zXf4uON74ki/ETdBgtXtoLUvzPjaLAPRIiKbSn8F/v8hMHMglE72BKiyu20C6rBCm
+	 iBjnZbHX5LByMzKWafp4hMIoTzIVXOmc7b+mvKjJc8c3/1Svhyub2PIN7lUCwfCw2l1a5
+	 LnbEwmjSvd8/qHJRYcePu+YMHs7/rh9qEA6Wku+KSOIj1WklARlgMDwUzAR7RZsl21Vuf
+	 fjZ814AcoR0rp8w2JrBxwsp0IPLMz216V2u6nL2w8EYRaBPaEIA1FUN3feztnvYF81Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l89rKIrY;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76E53606A336;
-	Tue, 22 Dec 2026 04:44:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E53606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=XQ5Sm3NT;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE559606A31A;
+	Tue, 22 Dec 2026 04:55:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE559606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l89rKIrY
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BB6251576;
-	Mon, 21 Dec 2026 20:44:42 -0800 (PST)
-Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 12A873F628;
-	Mon, 21 Dec 2026 20:44:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797914685; bh=ptoBBSPHiss4Y8xYrNI/EOLTM5ofNHIGMTUokMGGAmI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=l89rKIrY09oAZVXAWXPtEk8tdj00r01NCF/Tia1m1zZ2LDJCLCzGblPjYlUEw79yj
-	 G0LEFYD1Pf95+V0kb90W0RQadz4JmhoOFzYN4p/jmVNgQhKHg8ssHRak9+67BPilZy
-	 hK4Ngw//36TXfn5cudMw0wkrPlLbfZOk2UXBkTXI=
-From: Linu Cherian <linu.cherian@arm.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	David Hildenbrand <david@kernel.org>,
-	Dev Jain <dev.jain@arm.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Linu Cherian <linu.cherian@arm.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] arm64: Remove level 3 TTL hint from flush_tlb_page
-Date: Tue, 22 Dec 2026 10:14:04 +0530
-Message-ID: <20261222044404.275475-3-linu.cherian@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222044404.275475-1-linu.cherian@arm.com>
-References: <20261222044404.275475-1-linu.cherian@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=XQ5Sm3NT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:Content-Type
+	:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=ZjsAW5jM2jEFB5W+lqHIkrDHCmaUBWR3S/hnG88++2w=; b=XQ5Sm3NTyk/pLSFXBqGodIYEzE
+	3Mqx/wVDRN9opUjpzZ5vaU40lJuAPYZzWgyMyMFET5mtAwaRAT9LziD5DLX88UmdrUfIp8Wd3xvsM
+	Kqxl09WUOqWL88sXmWIzh2TxvGrzlMjeqKq67OYhAnO9py/uvlQTTqz6697hK4Jst15h07p6NTAkr
+	xnyhHvpfPm2QNMb2eUIUn9AH/miFGxadI23Lkt18EGu8FD2LpJGoBQaVxB1vhQgYiG7xS5Pw3r9o9
+	YPRcATij9LsMFVDpzFxCA2vMAi2wUFVuepOHPNMsPEUfsbnu5HA/sERDAMpY/nWj8dRlMYm8LqKTv
+	LFAUQHuw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xfru1-001GYZ-2h;
+	Tue, 22 Dec 2026 04:55:10 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Even Xu <even.xu@intel.com>,
+    Xinpeng Sun <xinpeng.sun@intel.com>,
+    Jiri Kosina <jikos@kernel.org>,
+    Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    linux-doc@vger.kernel.org
+Subject: Re: [PATCH v13 3/6] HID: intel-thc-hid: intel-ipts: Receive reports
+Date: Tue, 22 Dec 2026 12:50:00 +0800
+Message-ID: <1797915000.3.emfox@debian.org>
+In-Reply-To: <SJ0PR11MB7704A6338CF4DD6522FEF981F458A@SJ0PR11MB7704.namprd11.prod.outlook.com>
+References: <20261219112741.11-4-emfox@debian.org>
+ <SJ0PR11MB77044B64DD189392A0BD9CBCF4592@SJ0PR11MB7704.namprd11.prod.outlook.com>
+ <1797901834.4.emfox@debian.org>
+ <SJ0PR11MB7704A6338CF4DD6522FEF981F458A@SJ0PR11MB7704.namprd11.prod.outlook.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -78,44 +74,61 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-flush_tlb_page API callers do not guarantee the cached translation
-to be always present in level 3 of the page table.
+Hi Even,
 
-Fix this by partially reverting commit 752a0d1d483e
-("arm64: mm: Provide level hint for flush_tlb_page()")
-to remove the level 3 TTL hint from __flush_tlb_page().
+> Then these state names confused me.
+>
+> PENDING means recover flow pending,  RUNNING means work item running, STOPPING points to driver want stops the recover flow.
+> They refer to three different entities, but share the same name prefix and are placed in the same enum, which can easily cause confusion.
 
-Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Linu Cherian <linu.cherian@arm.com>
----
- arch/arm64/include/asm/tlbflush.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I agree that the current flags describe three different conditions:
+recovery requested, recovery running, and stop requested. Sharing the
+`RECOVER_` prefix makes that hard to see.
 
-diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
-index a05520d3a013..618ec7480242 100644
---- a/arch/arm64/include/asm/tlbflush.h
-+++ b/arch/arm64/include/asm/tlbflush.h
-@@ -347,7 +347,7 @@ static inline void __tlbi_sync_s1ish_hyp(void)
-  *	__flush_tlb_page(vma, addr, flags)
-  *		Invalidate a single user mapping for address 'addr' in the
-  *		address space corresponding to 'vma->mm'.  Note that this
-- *		operation only invalidates a single level 3 page-table entry
-+ *		operation only invalidates a single last level page-table entry
-  *		and therefore does not affect any walk-caches. flags may contain
-  *		any combination of TLBF_NONOTIFY (don't call mmu notifiers),
-  *		TLBF_NOSYNC (don't issue trailing dsb) and TLBF_NOBROADCAST
-@@ -647,7 +647,7 @@ static inline void __flush_tlb_page(struct vm_area_struct *vma,
- 	unsigned long start = round_down(uaddr, PAGE_SIZE);
- 	unsigned long end = start + PAGE_SIZE;
- 
--	__do_flush_tlb_range(vma, start, end, PAGE_SIZE, 3,
-+	__do_flush_tlb_range(vma, start, end, PAGE_SIZE, TLBI_TTL_UNKNOWN,
- 			     TLBF_NOWALKCACHE | flags);
- }
- 
--- 
-2.43.0
+> Actually, this issue is easy to resolve. I suggest using a single entity and refining its states. For example, use the recover work item as the entity: THC_IPTS_RECOVER_NONE during initialization and whenever no recovery is needed; THC_IPTS_RECOVER_QUEUED when the work item is enqueued; THC_IPTS_RECOVER_RUNNING when execution begins; THC_IPTS_RECOVER_STOPPING when the work item needs to be stopped; and THC_IPTS_RECOVER_STOPPED once it has finished or has been forcibly stopped.
+>
+> What's your idea?
 
+The five-state model can be made to work with atomic transitions, but
+`stop()` has at least two different cases:
+
+- a write is already in flight: `STOPPING` is true, `RUNNING` is false,
+  and the IRQ handler must still wake the thread to deliver the write
+  completion;
+- the reset work is `RUNNING`: `RUNNING` and `STOPPING` are both true,
+  and the handler must not acknowledge status or wake the thread.
+
+A single `STOPPING` state cannot distinguish these two cases. `STOPPED`
+is also not needed: the port state is already `DOWN`, and
+`thc_ipts_start()` resets the recovery state.
+
+There are two ways forward:
+
+A) Use a work-item state enum plus a separate stop request flag:
+
+   - `recover_state`: `NONE / QUEUED / RUNNING`
+   - `stop_requested`: boolean
+
+   `stop_requested` is not a work-item state, so it stays separate.
+   The enum transitions need atomic updates (e.g. `cmpxchg`).
+
+B) Keep the bitmask, but name the three conditions explicitly:
+
+   The field `recover_state` stays an `unsigned long` bitmask. Rename:
+
+   - `THC_IPTS_RECOVER_PENDING` -> `THC_IPTS_RECOVERY_REQUESTED`
+   - `THC_IPTS_RECOVER_RUNNING` -> `THC_IPTS_RECOVERY_RUNNING`
+   - `THC_IPTS_RECOVER_STOPPING` -> `THC_IPTS_STOP_REQUESTED`
+
+   No functional change and no new atomic primitive. The stop bit can
+   coexist with the recovery bits.
+
+Option A has clearer semantics, while option B needs no lock and does not add code
+complexity. Which do you prefer?
+
+Thanks,
+Emfox
