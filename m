@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945002;
-	b=Z/lNtHOMqDbUtwjz45foCbqZmo4BEa2d7b6O5Bxk5prfFse8nG06brZ5YbV91y2qyLWy
-	 oI0BTIdGSUjVUQIvba8oLnd7fZTzekIE2oTFCDKfTW//Q/ziZXXO+7MvMbiqHJ11grYN8
-	 m4rAJXGS62/OIJs1EGkdx8sPT+Yvm7Z3e4AVzLZLqikxftCJ9jG8vuxU+ahHzhFFq+w7F
-	 kiKmaE9kUrSx8t7cNQhtTzLbF4+hUheaXFJCDq4Sc/u9ppH5Td1MQNLp4FkTcWog5/US1
-	 xecD/r884chRyg7IHb+qsIC9inWxgXitynlCJYKOk9QxJwJIonz8OsAppDTCRPvvvow==
+	t=1797945062;
+	b=0/KFIcUAN9hitxzik+mhdEiYjiC1D0dxH1F53iEsuamHAVYwplWXp1mOc9hSB4SUi+0a
+	 mQG+APcBEmtANehzKpfjEdU1AfLZAI+h6hQkId/nxge+wub8oVbblkluNUErJswW3SP5Q
+	 EH32+Wep/RQFzLz7NemXHORW9P7ua/ZAGsca8zjLHOq+lsliDNB64VphUkovm03yTpnI7
+	 Cokh3xwV33f/6QqKGYtm2qRzPHZS8m1FC8wsVYKxT8OxNFYWfNVq9jAJo97vpc1hTf8rS
+	 b/qaN5U43tLFHdN2MW1WFS3lCkUNGSAoKODfjgYd5n+xv2uIMAb+nRtv5RbupR+D39w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945002;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=;
-	b=tYhXUdqlTxVaA2Z6QyGGWq2PE6CLtXLnpWFH+eCHeo7uMIxL0wMEuMCOhot7KjBh+6MC
-	 DD3Clh4oAvRXsa4QKHvFIP6Px6nyG0EQUmP1AMnpUbeZKsIbc1cuzI1RCdtA/8T7kQIhu
-	 YmV/wvIuGEMeSiFofa9LXMastgf+h9n1bYjBeLe+smi+ICXGvvtQbRox4aF5r2xiMV5oS
-	 Wt5GSXhuLOHEIqVObtHYgoxxYqYkEkXo+Q/VR2CEWDbvCVbkXWgUuT0VpdunbyiSi9+uG
-	 oxPCYCRGJGaBfGV7xKFRu5df63QBgboefY99RnD40eW2PCn1hCnmqZ9gUA75PKFTgOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945062;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=eZGEUMQXDU1lc9qLAZPCnwldIrsevuOONFV1xFp4MNs=;
+	b=Td858bynUfpBd2yABtYJjOdZlAp0JccZqZvurcPBKmRb/D5ygrNbP3t206a/cWDnA9fw
+	 8V046BsAqA7n7r2bNEljqzhoBrwsIglhaYlS4o1BticdFcB4lyv5BIz7HC1Z+o9/3niGX
+	 s3YeybGbFr1lnuzhAhOf4B3JWq7pHNNB207FEgwtoohMaL9u3Jwgr4kedMRxIgzRgsmSF
+	 PF+51hmuzZWBE8dt6wLTPrnt5g1DIFW2zxuvg9HY/sPX7uwka5TlrbjgGAS3p5AIyGgIW
+	 WZSrVllZWolrywkdQhcGSWKE+Zwe5Zppp8uqOdXC9NxBxN8el15eZJpqcbv3iJSBaow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="Nts75/aY";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PNyWmZiH;
-	arc=none smtp.remote-ip=202.12.124.138
-Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXgFwvOI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D713B606A31A
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 13:10:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D713B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00575606A33A;
+	Tue, 22 Dec 2026 13:11:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=Nts75/aY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PNyWmZiH
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 8EC7313008D4
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 08:09:59 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 08:09:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797944985;
-	 x=1797948585; bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=; b=
-	Nts75/aYZcPPmCQlGhqC+HqySgZIfGi3NBWGb+wgwQScrhfvPUFQMiLaRgjWCC0f
-	l71XSYvTKC7n/nxe9Z4zlc0B2JeNkHvA2vKs1QV7soV80MC6Y2NkLc9aTP+huOlm
-	xPyxDfpdMBUnTWLMyA1TZcmH/gnKVxeybSifekE1mq6dQ7LWnBSk7A2eCw8y2TuQ
-	OrZ1Ydaz3gH+TXFBEPPmYvLVmpQqCKlqe5+EdaXKISs3Le3iPUIA4fMDx6yx9sYi
-	v8iayzR8IBLK4zROyQ0Cpz9Sb7tw2EdC8Gvyulp80rbKEVdOJVjjpRzpXe/KIgzm
-	OFUApQF8gIphPCb+pBJE3w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797944985; x=
-	1797948585; bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=; b=P
-	NyWmZiHsipG0hYxxTAEnhT9hFBMfDCTHeArsOviC1XuJo3AFvp45otkVys64g/fs
-	Yqx9CeYbCavk8qXM0R4hrERxWtIWnQRymCjv9RYu1WWCvn+EWITlfqnyPt+vOEKm
-	j5ZAMIClOc4XCnD3G5G+WI2KWSeHi2eoKss/fNHbazhgmU4HVTXzDsvM3Q8LVDEU
-	Mw4MzdF3MsESADDoQk3Twdrp8mi1fDjfpXAqGUzOesNnunxXibQlZtQa9bFypD8e
-	SAfoNe9vqqBK2GaUSL5SA/6/8/gTMOGsE9LvLl+iMSepQhESi7BTXnEELJ8VaDIN
-	ne1AsZDW40RK6h9Zyf7dw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797944985; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:gMCr6G5RifWmh2ykdEjxNdbIjCMc50/eD7QK9ZQlR0fT05K
-	CKqEy4CK82alGmRU925OndbMnyUu2CS0UeMp8r6BJUj9qedEc0JhiJbYOGEkE3Ed
-	lN4HVc5/q+DJv3mmN0stbHqnMWfUyGtuaNhgSzlIdl+Mqr7YYMHREPDFN6vMy6b+
-	07728XB1NxP3f1L1g+82tfCvMMXprAouC4ohNV+DbHA5hAqGX+SmWoM+XMMSMdy+
-	ZEi7yw9hqyrH4TEsZAlj7jXDg5GEeUrXob5ViY3PaxrgIEkeWcVkPf9unL6IhH2Y
-	gZ+t/YqZV+gQHR37Ad6SaxzYNeDPZnTJ8002ttA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SzVZ5LomCLrGnR+fRJ28cUMR1toIJ5b3kSraK+c2Ytg=:5PrPOQESngV0tsJaXzuSnYWkvdMTSEBfXzfnwz5V7uQ=;
-X-ME-Sender: <xms:jnYqayFw13byrZf4kaipTiifPPxHN6bmkKSo5P4fiHdf99IRPcz3Kg>
-    <xme:jnYqa-I3cwCUHVHfxSwNlAPUYli9szfg54CEFRv34pSlUVKs8ySTE-13N51VNAd8L
-    AhnwlFxIhsYsCV03f3JmJ7V6US87zffsb9wL_hchDdyF0Z1wAi3gA>
-X-ME-Proxy-Cause: dmFkZTFxmtPlf8eMs6yXm0x4Ye/W/3cyq2RnFk+9hBoeVIvNyoBs+HJ/n+vMDY8ModaFmE
-    cllHf4Ud98FuXBoCa5jDVo1+D7OpBOedtNSNWfA5n1STp+cD2O2tUt1EgsypCwFc8jZWdD
-    PevfPMrJb/+s4quQTUYP9+djfBUh8xJA3JU6RgFyTFlrjUOGt9/0MOk0vtneQMBOF1an2Y
-    4ZlPRNgtFUzl1hF/unQaAMpFJ5WJ89Klv3N9M/kVE2tcY+1gCjDI/u0WlQff4o35acy4SH
-    GrNcbw6K6HiF0yCkfkElgY4/GK6JtNeNlatDrUL4hC+p5xx2/tqISTqfCFiZfu9OkOJzQ7
-    JZZBV3KoEnGD0h9nabA2bltr0BgmrMmnm+5GhIkhRCcQihbxLm+AvfI8u6FIR72jHdmDnl
-    IuE3/irBbJJ8rnmIrWKDd9L9N04+w2K99PbAufNIHD6WiLNKwZ4LFEFGNvpnUoedCJwZso
-    JWjc/el+xCSNy0imLUadBrcpuqyrg6K0W1T0FGfU7lRUucwwPFq/Z+ky8CpBz4Qr6ejHad
-    16FB7AbuFAL3a9ZVG39VSJtE/+xY0tqDYP2cyDro973E3gXQ9pWZYP+OlOmBWMbgpSVfJM
-    RtWOkHkYQaPys0PZiVMVfzlCSKUQaVNpzYiF9JFbAGchVIDIPrIzS9aG0aGg
-X-ME-Proxy: <xmx:knYqa22TUPQKFpIWLE6uPvvjJzmmSPsTTAu7S2FRDSr2kinRQd2yzw>
-    <xmx:knYqaxdMg0NoCPrz5zw33LflhJEfmZm3I-ENt4Yw7SdyYVtCrh49Zw>
-    <xmx:knYqaxFoPPdean5cw3mpbOXiYjSBV42bbx0M0HeS2b7MPWEcSLjA7g>
-    <xmx:knYqa_rGQSmVJQKtR8mZ1weTNm1Ks7wNwI9iuFxsuPtIxzQ6S40JfQ>
-    <xmx:mHYqa5YOlVB5hS-g3ysWMngPK7qxiAlIyO7fJe_eZcnhjt4-0iZGcC4_>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 9698FF8009C; Tue, 22 Dec 2026 08:09:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXgFwvOI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC331F000D9;
+	Tue, 22 Dec 2026 13:11:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797945061;
+	bh=eZGEUMQXDU1lc9qLAZPCnwldIrsevuOONFV1xFp4MNs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=mXgFwvOI41zwT7nbjgiUa1w7tUv9j+R+6rbqovCjp4AegHC34ZWa+4MsBd6/QURjS
+	 pHRfDXwHLylQCalmlcIAt7SQKSNBOZ1M0xAtzg5pO7Wf1lGRfNOXqgfyxsC22SoO97
+	 qkqBNNYKIaZu+8L5OjMJdi8t6ZThawKo6S4CoLNRSuiwxVpEro5lBeuouzkbpaU7GG
+	 InrXLaX9MIukLWft0O2apsJLhTGboXmE3iNepUveVc6x9vvTzP3jta65stt8V5DPTe
+	 Op4yPoTtz9KVXZ4g6duGsbXssUBih+dhy9beDbQT798QdqOg8RRmP4ry6YhyIG6adP
+	 kHUWi8JN6/JAQ==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
+ magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
+ saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
+ razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
+ ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
+ sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v3 07/15] xsk: Receive with explicit chunk return
+In-Reply-To: <179788554652.3133.4550513923982764833@kernel.org>
+References: <20261218133846.1145413-8-bjorn@kernel.org>
+ <179788554652.3133.4550513923982764833@kernel.org>
+Date: Tue, 22 Dec 2026 14:10:58 +0100
+Message-ID: <87o6adlau5.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,101 +72,94 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AlSFCt_DZt2J
-Date: Tue, 22 Dec 2026 14:08:52 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Kai-Heng Feng" <kaihengf@nvidia.com>
-Cc: "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, "H. Peter Anvin" <hpa@zytor.com>,
- "Rob Herring" <robh@kernel.org>, "Jon Mason" <mason@myri.com>,
- "Jesse Barnes" <jbarnes@virtuousgeek.org>,
- "Benjamin Herrenschmidt" <benh@kernel.crashing.org>,
- linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- mochs@nvidia.com, "Jonathan Corbet" <corbet@lwn.net>,
- "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas Gleixner" <tglx@kernel.org>,
- "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "Lorenzo Pieralisi" <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- "Manivannan Sadhasivam" <mani@kernel.org>,
- "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
- "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
- "Magnus Damm" <magnus.damm@gmail.com>
-Message-Id: <a5e69860-940c-4e0a-998b-a3c2c323813e@app.fastmail.com>
-In-Reply-To: <20261222081254.35582-4-kaihengf@nvidia.com>
-References: <20261222081254.35582-1-kaihengf@nvidia.com>
- <20261222081254.35582-4-kaihengf@nvidia.com>
-Subject: Re: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Kai-Heng,
+netdev-bot+sashiko@kernel.org writes:
 
-On Tue, Dec 22, 2026, at 09:12, Kai-Heng Feng wrote:
-> Exercise bus configuration and later driver requests using synthetic
-> PCI configuration space. Start with a 512-byte MRRS and a 128-byte
-> MPS below a 256-byte Root Port. Check that performance mode raises
-> MRRS to 4096 and that other policies preserve the firmware MRRS.
+> [Severity: Medium]
+> Is WRITE_ONCE() enough here, now that rxq->napi has a lockless reader
+> that dereferences it?
 >
-> Pass the bus policy explicitly to private helpers so the tests can
-> exercise all five modes without changing the system-wide policy.
-> Use the public interfaces for the actual boot policy.
+> xsk_mp_wakeup() loads rxq->napi with READ_ONCE() under
+> rcu_read_lock() and passes it straight to napi_schedule(). That reads
+> and updates napi->state and links napi->poll_list into the per-CPU
+> poll list.
 >
-> Cover VMD-like domains, switch and Function limits, a conventional
-> Host Bridge sharing a Root Port slot, SR-IOV, partial hotplug passes
-> and failed configuration accesses. Isolate the effect of Mixed MPS
-> with a Root Port configured below its maximum supported payload.
-> Test the ARI Function 0 setting independently of the requester's
-> supported payload size. Cover stale and reserved local MPS values,
-> the smaller driver fallback and contention with a smaller sibling
-> Function. Combine an unreadable or reserved MPS with a device that
-> rejects all requests above 128 bytes. Check that a missing PCIe
-> capability cannot be mistaken for a valid 128-byte setting.
+> The comment added to struct netdev_rx_queue says when the NAPI may be
+> freed. It does not say what orders the NAPI's initialization before
+> the pointer becomes visible. WRITE_ONCE() only keeps the compiler from
+> tearing the store; it does not order earlier stores before it.
 >
-> Exercise both rejected and silently ignored MRRS writes through
-> enumeration and later driver calls. Check that a failure at the
-> original MPS cap still reaches the driver.
+> netif_napi_add_weight_locked() sets NAPI_STATE_SCHED,
+> NAPI_STATE_NPSVC and NAPI_STATE_DISABLED with plain set_bit(). The
+> release in list_add_rcu() inside netif_napi_dev_list_add() orders
+> those stores before the dev->napi_list update. It does not order them
+> before a later store to rxq->napi.
 >
-> On hosts that forbid MRRS increases, check both a prohibited
-> increase and an ARI request that succeeds at the requesting
-> Function's own MPS. Model the BCM5719 chip revision register to
-> test the A0 workaround, later revisions and recovery after a
-> failed revision read.
+> Drivers then publish the NAPI with netif_queue_set_napi(), some of
+> them before napi_enable(), as bnxt_init_one_rx_ring() does. On arm64,
+> powerpc or riscv a waker could see the new pointer while napi->state
+> still reads stale, which is zero for a freshly allocated NAPI.
+> napi_schedule_prep() would then succeed and queue a NAPI that is not
+> set up yet.
 >
-> Signed-off-by: Kai-Heng Feng <kaihengf@nvidia.com>
+> A similar question applies to driver state set just before the
+> publish. One example is MLX5E_RQ_STATE_ENABLED, set in
+> mlx5e_activate_rq() just before mlx5e_activate_channel() calls
+> netif_queue_set_napi(). If a wakeup schedules the NAPI before that bit
+> is visible, can the refill it asked for be lost?
+>
+> The window is narrow and needs CAP_NET_ADMIN to set up. Still, this
+> patch is what turns the pointer into a lockless publication.
+>
+> Would smp_store_release() in netif_queue_set_napi() be enough here,
+> pairing with the address dependency after the READ_ONCE() in
+> xsk_mp_wakeup()? Alternatively, rxq->napi could become __rcu, using
+> rcu_assign_pointer() and rcu_dereference(), though that touches every
+> reader of the field. Either way, could the comment in struct
+> netdev_rx_queue state the ordering rule too?
 
-Thanks for your patch!
+I think so. I'll do that, and add the ordering rule to the comment...
 
-Where can I find v1? What has changed? No cover letter?
+> [Severity: Medium]
+> Does this need to wait out the grace period with RTNL and the instance
+> lock held?
+>
+> xsk_mp_release() takes rtnl_lock() and netdev_lock_ops(dev) and then
+> calls xsk_mp_del_sock(). That function clears mp->xs and calls
+> synchronize_net(). With RTNL held, synchronize_net() takes the
+> expedited path:
+>
+> net/core/dev.c:synchronize_net() {
+> 	might_sleep();
+> 	if (from_cleanup_net() || rtnl_is_locked())
+> 		synchronize_rcu_expedited();
+> 	else
+> 		synchronize_rcu();
+> }
+>
+> So every close of a receiving socket on an explicit-return UMEM sends
+> expedited grace period IPIs to all CPUs. Meanwhile every other RTNL
+> user on the host, and every ops-locked operation on this device, waits.
+>
+> Right after the locks are dropped, xsk_release() calls
+> xsk_unbind_dev(), which calls synchronize_net() again. Each close
+> therefore pays for two grace periods back to back.
+>
+> An application with one socket per queue pays this once per queue on
+> exit, serialized on RTNL. With 64 or 128 queues the stall adds up.
+> Before this patch, xsk_release() never took RTNL and waited for a
+> single normal grace period.
+>
+> Once mp->xs is NULL, mp->rx_taken stays set, so xsk_mp_add_sock() can
+> never install another receiver. Could xsk_mp_del_sock() only clear
+> mp->xs under the locks?
 
-> --- a/drivers/pci/Kconfig
-> +++ b/drivers/pci/Kconfig
-> @@ -271,6 +271,17 @@ config VGA_ARB_MAX_GPUS
->  	  Reserves space in the kernel to maintain resource locking for
->  	  multiple GPUS.  The overhead for each GPU is very small.
-> 
-> +config PCI_MRRS_KUNIT_TEST
-> +	bool "KUnit tests for PCIe MRRS limits" if !KUNIT_ALL_TESTS
+Hmm, yes. Nobody looks at mp->owed once mp->xs is NULL. If the notifier
+already unbound the socket, xsk_mp_stop() has cleared mp->xs and waited.
 
-Any specific reason this cannot be tristate?
+So I think both the wait and the mp->owed =3D 0 can go.
 
-> +	depends on KUNIT=y
-> +	default KUNIT_ALL_TESTS
-> +	help
-> +	  Use the KUnit kernel unit testing framework to check PCIe Maximum
-> +	  Read Request Size during enumeration and driver requests on
-> +	  synthetic PCI hierarchies, including performance mode.
-> +
-> +	  If unsure, say N.
 
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Bj=C3=B6rn
