@@ -1,79 +1,184 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904840;
-	b=DAaClLvQZtI5fYIJFR07Xsj9kvIIU5SJqqNRAPvttbB809COP9OsfvLCHUwHLdeeLOG9
-	 YNgm9m25CcJkAqjyOprJhQI0GlS96jZ62uXfjMlF4lrcu0sZ738qd9RwwqFLR+tcOv0/S
-	 hTFEyD7p4qmJ0RzuoS2CykpGxA1j8bIjktZYBr0h/U+ONpOYNJvYzabBFuxpTR6C8UMJO
-	 D1uSAUu4qCi8r6tZwibUNCgj8MI/700ABl6KHkKlMRQ6aqJ9s71PnRCNL4BvmZgA/XNR9
-	 RTPb1rNwqO2fvK/Q6JIKEM69haDLo68khsSsm9MqrPbiikSwVu0WsxL5K9I7c1v61cQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904840;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bHIAxdu0+LRLBPd6mEiAUpJaLtUolSsAsThqcBzKxt0=;
-	b=15jHAIbyOYBtFEg8YdvnraAHil7aUAYKMIvhT11XTAffhF81Ixruq2KX10OsExbnJXql
-	 pZZ6mRBmKkbHryYRUBCRX3Y68dgf5hNYZ+iyHBBSVMj5GjpiRuZa7S+BJ7st1tgkyWqPm
-	 oF/N6tjZ5EjFshmpFIYUV5NdgQTUdduqxp7S/43eRivAMvN3mGG0sbZZi11eO59khj6M8
-	 +h5ixmPgdDcvdUfUPyYYqgRhkXoUTYUpwdIMYwS2MlQCuyR//mVQc6J8MbAKsaNAU8GwX
-	 TlkLjaKjLBpa+uFE8Y/JqqxrNMqMsBLr39s2xYTLb9Wfq/UGcxWwkhV4+SOdLHyGJww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="k8i/w9Up";
-	arc=none smtp.remote-ip=203.205.221.236
-Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797906763;
+	b=xeUYSqamOCa8Po5kpO0JP97XXlifynkbVi987UpDe7ukyVaNAJ4DP3ZIZ/T0q4w+DPzx
+	 zIX+PFivDFd26tuHVocpv4r9EtvsSGpdttamzZPlBaoQMZASaLlUYGLx0xAi3WC3RCnPs
+	 0TVwg6tSYDcadZYtnQo5cvFgLaHV3qqLxX90H2kIYOIVCEVf8bKUR1IfqCkqSfAxCTqXC
+	 GVb37x6H3FLNQwh4ZXVJGaWm66aZSw5TWJRHC7/xuUaE+K2YUQ/j9XUBcc1kFp4eVcOWn
+	 f9J3M0CnBM5jB4biZ06aLRAupuz9oAAzB/AK87KmvREvfBtqma8oW1Qj9hTXSfLO43Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906763;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=MYalH7wnQvdo76AYaOLb2m3DsWRgvDepeo+6ZsAzRVA=;
+	b=WOU3KctRw2/wbov4fL0HXTs9LMTkzK1Q6MpbNDD1Vxz3llHOU4mqtrpfTmRxRjaedF5P
+	 B1lAysf7YGqiJQo3PhUXwDrwI5OyLsO5JzXikRD6veA+p7CcnWC42fcL9jWr/8Gk33vkK
+	 2qvWAJSNqJtOjatW25j1jbolNSDO0m8N0FM2OaOqk9dw+oC4lxjoN/jX3YXb2HJJ08y5Z
+	 l34dISt2Uke/UwIwiEpYdsgXRirjSax2kdHGCZbHnLlWjH+yvYwSmKEfVFrHLR72NDstG
+	 wlXu2LRuAAJLHos3sdbo85y0NwpVFqpHP1sDWByCnHXDjJ1xY+BHBQRJ2i5Tb6WpKoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jgc1JVIq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79523606A31A
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 02:00:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79523606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0445606A31A;
+	Tue, 22 Dec 2026 02:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0445606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=k8i/w9Up
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797904836; bh=bHIAxdu0+LRLBPd6mEiAUpJaLtUolSsAsThqcBzKxt0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k8i/w9UpM41WGIA8bFmeNTCJeIRkoCHVnAmFW/FveCyu5gdabkUhAoKNWm+rS1SkJ
-	 nzNEBfds/hLTVMMNnclbMV3mXYHVtO2vWr2KTLsPMyusTLFAP3Q4YE3nydOJ30T0sU
-	 wr61TDqcC6JdofrKwG9nLdkiIwK2VXnwgFrTLl20=
-Received: from DESKTOP-FHCFD8R.localdomain ([61.185.212.140])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id C9807C; Tue, 22 Dec 2026 10:00:12 +0800
-X-QQ-mid: xmsmtpt1797904812tlmry1boi
-Message-ID: <tencent_979EDD73A493E1A6DCDF30A7704E9A553409@qq.com>
-X-QQ-XMAILINFO: MhK4DKsBP06iy9FGpadz9KJkXnarJ9WlS0oKfk3/z1ohE31A3SFzD2i6zTKtf1
-	 P363fSQPdpngkSBP1ICmchKFMN47jc5Bi4DbD4lxeK2lPyh/0hbpuAnKmD2I8aI84hsaTC6J0BQ9
-	 vge+gLW832XBaa+c6ixDW09n8zeNqqmTplGU5Yl/1RkG54PRJdhmimaP/1pZX4Vp86woHHvvrK1U
-	 dOAH+bMksAnpJdcNe4SMt4ttM4BaF0d9TdUhemM3mTcM9YP/4AtFT1YMzT/i6EGGnIS0WMOn6YoO
-	 KlhPveGB1y6J7MKbcF+GuloQq0Z10bCyYPeWa4mfMhwHB3VWRLmQONWSrcJyxBFjwo36Ns55C2ri
-	 xx13aOYoRyAx1BE/vB2w9a64gl1IJtiUvhZy6gQLfgImhiRsIj969WcP2wZ8JbUXiaMlBDrMDsQ7
-	 TnqOVyHdSIBCMD14N5deO5TN4EXieo9OITwO67djpMhJk1AQC+xxjYa0IGnVdcxIGD4clWcIuRsT
-	 1IdUyCSa3zjuvQl0e4bIcoByXstLqhV4h7rMgj9NP46DrbVIVeLvhEqUs82o4kPeP4V3BSVDksQ3
-	 BUEMc3Yk1+q2TpF7lsD/TuGKqMDJzpjEX+OnODBDWr58qIHo8vzYG0HfUfkk2mmXvow4sYEzGQhY
-	 M0MlA647CeE5qO+Fjdp0TxYDFtWCv9UV1GAgkL5HLHu47crOVJmaPT+maKsuqzxUxuqXqOtlZuSD
-	 fauaGzzg1hM3DZqZeDoPRhQrrfPdL0Uz8lyLPIFXssDRh6jkkUKnCFs4EVRV2DVTdz+MEMbjJiZC
-	 +QUncI1sC409lbTmytwzIra9t3QdF7U7HRlh5pkXw0Y+XX4q9i5ZqEDqbnZmqbuWFDu1p3vv/vet
-	 toFGNtWV8WgTWD/zl5UgeFt23oA9hMU8BBj69cBEau3Xsai8Ice92FS9MXFy+oNafRpVBEinadsM
-	 wac7AKtvwYId33JucvxCB9cMs1+szZSrKDi1HF06T+ecF1TMNYyRdLg/hU1zcv9vrrC4GuipfP0d
-	 YxB20RzDTogBIRs+UM2KzIvVCFlRiXp25OO2WTy8tCGc53c+/xIbqyQet4YJI=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Yi Dongquan <1050663363@qq.com>
-To: wy@wyuan.org,
-	alexs@kernel.org,
-	si.yanteng@linux.dev,
-	dzm91@hust.edu.cn,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org
-Cc: chao.liu@processmission.com
-Subject: [PATCH v2 4/4] docs/zh_CN: translate trusted and encrypted keys documentation
-Date: Tue, 22 Dec 2026 10:00:13 +0800
-X-OQ-MSGID: <20261222020013.206132-1-1050663363@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ayk-nOo96DqwGRWn@wyuan.org>
-References: <ayk-nOo96DqwGRWn@wyuan.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jgc1JVIq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797906762; x=1829442762;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=MYalH7wnQvdo76AYaOLb2m3DsWRgvDepeo+6ZsAzRVA=;
+  b=jgc1JVIqSXlymcRXAxYoTZJzOrxFpvWNIyEA0y3S4ZvVvl09MVFXYwSc
+   g76XvyB1DEGS0lHbe+ucnla067SmDrH4KAmiEYIF91Is1nO+aZRoAST33
+   mHSGCIeyYhHNK5hnnV93s4RsoS0dE4OBNiEpC+lrCRaqgqwdp/69jNy7N
+   eNUkfT1RL0mDJFLt5m8Z0eicJXGX1qP1CZ33jozcx8S1g59mB+7R8J8PB
+   YKlAZU+hfsDhlXm+gaYzfrAYlebokduxyMvu9m0MAdZjxEcr65EwZquZ8
+   PwOkJ9dPx6gaeza3SxaN7lI/CQzSyNmiv1GdMJOQ/yjLHS9Pob2Ra69Id
+   A==;
+X-CSE-ConnectionGUID: Ke6LbuI7RqOBRwaG33p0nw==
+X-CSE-MsgGUID: WmcWDiPjSzeG8rhUFXYalA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6907683"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6907683"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:32:41 -0800
+X-CSE-ConnectionGUID: h3qRZJTzS3uaKciLAvr6WQ==
+X-CSE-MsgGUID: 7vW+HyLFS/uLzamaEbKimg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="20870236"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 18:32:42 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 18:32:40 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 18:32:40 -0800
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.29)
+ by edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 18:32:39 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LnUFm4tVys63WROWJAzeOk7VFfyu855CRzAelmLhNkNoPcWt4bbU6P1uDbOsUOuVUyDNzv+1+6fm1b6AnSnqjbxwNrgKP95A78qF8oYAquCooIPPYfd6yeFrHnKLvw1QYNC/ddPsIMUFu+9IXpzoFrj/WVdhEUegNo/NIcRMtZT/7zwBLbs15iMVIcmO0tXVUzfyvAcNgYvQsNcG+Z+VjTfYRfCNzN5z4w8jkUtkIJ/HGAFHWBIHKXmrRy/xhxa/ZxUQI6fkNJU36IzBtnWXVujDlNzy+Ed3FfktMG/ddtkYrwGnOwaK5Ai6GE4a957tulvfx2gjl+WeStrLi30cQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MYalH7wnQvdo76AYaOLb2m3DsWRgvDepeo+6ZsAzRVA=;
+ b=pJ3HLllIvdokxXK4we1U+5fNGjOfrV5ZRkFsdvOnvL4LQfpA9oD6WDIXs2Z+arguKqO1P8Emf4AmpYvi6iw7VQiVVj3pB90HravbFQ1ivynmo1lUx1M3EgxNfF61WfOeW7A1VGIixpmCa6n0N4Q8R1G41X/j8tiCGCivM1uK4+ZHbggJvSf9M4CJX4oDPw/nHrOoVE92BE5dyiArkHRJXn9lZhqdYqTugyMFDX/M6kStJjw/gwqtiPd+AO+jg7P3PolmbBaZMMx8tLjhcx5li0j2BMaZ75QXcz6MBUnM6ULcPKo2SgEU2x7SZdS4fItmOdyG0J5KSaGJo416kxiepw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SJ0PR11MB7704.namprd11.prod.outlook.com (2603:10b6:a03:4e7::5)
+ by CY8PR11MB7081.namprd11.prod.outlook.com (2603:10b6:930:53::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 22 Dec
+ 2026 02:32:31 +0000
+Received: from SJ0PR11MB7704.namprd11.prod.outlook.com
+ ([fe80::a8b5:7722:c11b:63c5]) by SJ0PR11MB7704.namprd11.prod.outlook.com
+ ([fe80::a8b5:7722:c11b:63c5%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 02:32:31 +0000
+From: "Xu, Even" <even.xu@intel.com>
+To: Emfox Zhou <emfox@debian.org>, "Sun, Xinpeng" <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
+Subject: RE: [PATCH v13 3/6] HID: intel-thc-hid: intel-ipts: Receive reports
+Thread-Topic: [PATCH v13 3/6] HID: intel-thc-hid: intel-ipts: Receive reports
+Thread-Index: AQHdj6wTx8ShHSuMn0y8e0Qp++0LqLdnBAeggAE/HgCAABHzwA==
+Date: Tue, 22 Dec 2026 02:32:31 +0000
+Message-ID: <SJ0PR11MB7704A6338CF4DD6522FEF981F458A@SJ0PR11MB7704.namprd11.prod.outlook.com>
+References: <20261219112741.11-4-emfox@debian.org>
+ <SJ0PR11MB77044B64DD189392A0BD9CBCF4592@SJ0PR11MB7704.namprd11.prod.outlook.com>
+ <1797901834.4.emfox@debian.org>
+In-Reply-To: <1797901834.4.emfox@debian.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ0PR11MB7704:EE_|CY8PR11MB7081:EE_
+x-ms-office365-filtering-correlation-id: 97567f66-7cd7-439b-08b4-08df5fd3d42c
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|56012099006|4143699003|11063799006|6133799003|18002099003|22082099003|261028144727099003|261026121527099003|261009223027099003|261021121427099003|261022075727099003|261026140227099003|261022105027099003|261102123227099003|10067099003|38070700021;
+x-microsoft-antispam-message-info: ntHrTVIZ/XOkMJ7HpmLdBudnnaePwNALF4KWuVyI0rQiCT9LZEO5mfvJSYmqLeDo5hNUezbHuAHHUln8DmKXoFiykI3uLj5/caYymLBg6+3Lx5P1EBhuRIRn6afokskKb8O+2glYp3Y3e5ufzHMoNpZCM1k2r/ZbzH/HkFzZ1D28GWW2yg3y3ff6OIXcyx7sfUGQb0l0zU6EE5W6ApQQig72vwxcH/YfHfHLbDWmT18Pt81tFeIvmkYQOTO1juYDso/4DdZMinh6WmmlOjO0wt8iiAHXj6ni+QMVbTwOi2MMDCWA/X3Q2X4BrGMJ32GtXwwMBLuupKqrm3Tolx43YQyOxMh1y6doqjjaxGkJsbIGqWnQESa1UKnbZti5aTEKmP40Cl8R6NUKji4b6z3XonG0gOWfHn8yDFh8A5CxTvhDr4JYxmxYa9UV7E8JY61B8yrG9UAaPuFeV8C1Wpczqr6ef8rGkdiJ8DnLtS4vq0nOI84B2q2+6YYPzNnX0ZZQu3qFmAh82K0qGdyTbAqUMUNq3OAhQepz+AU3biSZ1xYyQNNF0y2wwVcJBCniimMVlSC//0CEop/83N9+oA3CV5WraE+NxZf6LgI4WUfMa5sedOXrDqT3LhGlaF2anlsAp8p4fU9vRcGva+hgfAUF7VHZU5XC9Wwh5qvONJPuKOlG9T7sz2r7Hx/knb4WBq9lMokyf/CuUR+tiPXkUejNzFyDyGyCyi3wMExEohUzLys=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB7704.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261009223027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261022105027099003)(261102123227099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?cU5CaEhmQmtnTnFIckt6ZFdSOEFrV1F4T2hvODMwdXNPQXVVVmsrMFJ5dkgx?=
+ =?utf-8?B?a2IvdW1BRmFhOTVrejZkNHo0RUFtTTAyME9RZjlnODFPMUlwd0pVUXFTdGlI?=
+ =?utf-8?B?bEFiUGpXNWFNZlAzYUJvT0dueTIvM2hJeTR6YU4zWVZtaEVJb0h3Yml1Yk9q?=
+ =?utf-8?B?UW1oK0NRUFZCSzJMUy9taGcycHVYZWhNSTVZS0R5SWh5MHoyVXhxa21zaFdt?=
+ =?utf-8?B?Sk8veWxTaVVRYjdkWGZXanZpaFF4L3lrbkp6MmR0eDlvcWl0MmlxY3J1eFlr?=
+ =?utf-8?B?cjNKREZ1czJ6OHBtdk9QMjc0QzdvR2FZRzZPQ0R5ZzV5L0ZISkdyRGFaa2Y2?=
+ =?utf-8?B?aTVubXYyWHpJT2piQ2FuUDJxYlFGNnBKQVM0QWdnOEtNTktJc0xMUmxxVFJl?=
+ =?utf-8?B?dzB1WnF2N2NQTnhkK05HbFJuanJBbHl5T0JiZ1hNMmx4ZFhPb1cyRGFIYlVn?=
+ =?utf-8?B?NVZvS3pMY3czY0cra1RxTy93QnJKZ1F1c1Zxd1VQOUYzWWxRWFpOak0yWk81?=
+ =?utf-8?B?eURBc1haZDNMTHJ6WnBXTTV6bFVudDFIUWVkYkYwM0hMNWFZN0FURisveDB2?=
+ =?utf-8?B?SEFOV0hDTjFhQW9zUHlKUjZ1Y3BYVk9XdkQzUC9hT2lsak40dndtSERjZVdR?=
+ =?utf-8?B?dG51SFMxMENOL2ltS0RvUk9KQTkycmJ6UjViVENKbXd0UmtldExmejMrazY4?=
+ =?utf-8?B?U1FoOUcvLzFDNC9RZkxnQVhsMlV3Z2o1aDgyOWhhMWF0emR3b0JGUG14ckxS?=
+ =?utf-8?B?MWQ2UWdZblBxVUdsZXF1VElpaSs4T2d0dXZKOTM0OGkycEVndk1tREJSNkV2?=
+ =?utf-8?B?WVgyK2NBKzhKN2RvNUhwWGNESHFZZnZnYlFIQncwK1QwclJhWEladTFuek1W?=
+ =?utf-8?B?S0pYYzczZml1YUJTUk1CQXpMR3o1SmFJK0hid3pjT1JQOGlEWmJiR1MzY1l6?=
+ =?utf-8?B?RlNJTXJzOVpEY292bVpxeFZPaHZKeTJJbWJONXBkQmhyZEZuaTlaTXMzb3Zn?=
+ =?utf-8?B?N2orVXlOSWpXTklrbkxENVdhdGIvTis2OHFyZnBGdUd6VkRXSDdQdHBhamhh?=
+ =?utf-8?B?a3ZqQS9IVTRsN1pGaFcxdmY5ZUZweEtMM3NCZk9BczhOanpQeHk4N1hTM2pk?=
+ =?utf-8?B?d1hvd1huaGUrcGhaK21iUEZRRS85b2VHMmZwb3pGb0pUbGVKdm9TaTBpY0VS?=
+ =?utf-8?B?Y0I1dmNIemtLcklCeXN4TXRTQjVmMWdBVWFlSTdhSTVZQkNVeHEvOC9MSkVF?=
+ =?utf-8?B?NHFucWd6YjdjOG95Z202TEdqT3JudkJ4RC9iSG1QNWp0TlJ1OW82MnZTUE8z?=
+ =?utf-8?B?S3BhN1lrb2s1WnpNM2JBNEtENlNZZVpIRVhjMVBncmZPZlpSMXNtaFVjVjFS?=
+ =?utf-8?B?c3NDS3lRRWZVRDYrSlM3ZVdPZ3E4L0ZyOERWMSt0ZEhYdXhiVjZpUWRZSVFh?=
+ =?utf-8?B?WDFoak1yOTZHQTNxMXBUQzNpYm8rblM1OTlWdk92eEhnemtTejNUWEVzMDE0?=
+ =?utf-8?B?T1FlL2kxc2dFUXZ0bEJWYitiZ3FxZGdkTzFpQ0xQSURSc21JV0VMdlBPazBK?=
+ =?utf-8?B?aS9oVTVpZEMxNmtaaGZLVlNIb2ZkN2VzZDc5eEpGQ09TVEZRcnR0alFzZE9N?=
+ =?utf-8?B?L1JoOWhKeFZLQzluMHpab2hFaUhINEtZdGpSR2VheUZ2RFlXT1lIWHdPZGFN?=
+ =?utf-8?B?ZVFmdTJ2UHk1TFF1RW1FcVc2VkhxK2tlcVFFRGp3ODNicjNtYmpkMlBWVG5R?=
+ =?utf-8?B?eTJwZVNZZ3FNZ0JjZnRlTmJLRGJCaE1XMjNxNTc0YWlrV0J3blNQWE5GUGZQ?=
+ =?utf-8?B?aW40NVJieXVxUkZMZEV2SDN1UTJYajR0MXQwSTFLR2lqNjlVV1o0cGZXOWhE?=
+ =?utf-8?B?WXhLSXpmb1hWWDVZa2E0aTNueVBqak81WEQrM0dCNmV2OHdtWTNsc1RPOGQx?=
+ =?utf-8?B?V1lrUnNFZTA4WFpDbytiQXdEYm14VjE2N0xDQWk5TGVXNHUyaDl5SEJxOWY4?=
+ =?utf-8?B?Q3dZVnFGREJwNWxTQzF1b2FFQXBMSmoxcGgzektmVWhPUk5aeUNDdzkzalFk?=
+ =?utf-8?B?Nnl3SDIxRGlhcC9aY1dTb2w1TTIweWRUQm9kMmNrQU9nbUJydzJ3N3UzUGJI?=
+ =?utf-8?B?cVJtVU1ucUQ4K3JvTjQ4N3Eyb2NPWTMvdndoRHBlSkcrYk5UTXBaRDFwS1Y0?=
+ =?utf-8?B?RDRSZnRQcnZyUFNQaVdTM1BUM2ZzWmNZT3EvNDhTWDBFUmRGZTlzWU91QjVE?=
+ =?utf-8?B?OS9PVklwM2R6bkM1QUVEbkxYNENMNFVhQWpnbjFpZkNTMkoyU2k0NnRyMUF0?=
+ =?utf-8?Q?ZH1XnA7gIFo3ZpdGbT?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,625 +188,67 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: j2CMRIwaQoCUEac/wQHXGZVRapBHDqBP27Wr4PQ/t2n/aBBxgip+rTNz/BvXUEXibOaQlr836qbvWFgaHPDVCeoauO6NmE8aPIXA6QCjpO3k2cyv2PKwK0d8TajoWhyc4VPFNomv5JwgtHN4SRCEkTAP0+AfI8Nx/7sTqVQIS1vxzAR8paDc4VxOyPxL8YOqmGEptwSkcY/7iJKRQ1ZVDZIHLiVlWG25/RDJgKS2WuFkVkblzejyh648RE4/rvAtM5zPrDNiZjQgv45ibMXNRemyHz7o7jAievaIiyI86h/taHHh0k8rHzAoiTtGBintq5BJzJqcy/izSOZDzb2KpQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB7704.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 97567f66-7cd7-439b-08b4-08df5fd3d42c
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 02:32:31.2143
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: XwpComWN/C9i8MFktCB/5TGtyIlBbl+9NSEo8+ziW0dh80h4ZbnelmVMFqcSczJGkqoPzq7Hqas77rAjHPxpPQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR11MB7081
+X-OriginatorOrg: intel.com
 
-From: Yi Dongquan <2206114165@stu.xjtu.edu.cn>
-
-Translate Documentation/security/keys/trusted-encrypted.rst into Chinese.
-
-Update the security keys index.
-
-Co-developed-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Yi Dongquan <2206114165@stu.xjtu.edu.cn>
----
-Hi Weijie,
-
-Thanks for trying this manually. I reproduced the failure with the
-keys directory from 28ea7058275e. My original patch tried to remove
-an empty translator field that was already absent there. After
-patches 1-3, the index blob is e6fa2e582cb6, while v1 expected
-6c6bd3517b34.
-
-Please use this patch in place of v1 4/4 after the first three
-patches. I verified that the four patches apply with git am -sc3
-using that directory as the starting point.
-
-Thanks,
-Yi Dongquan
-
-Changes in v2:
-- Regenerate the index diff against the tree after patches 1-3.
-  The translation is unchanged.
-
- .../zh_CN/security/keys/index.rst             |   8 +-
- .../zh_CN/security/keys/trusted-encrypted.rst | 561 ++++++++++++++++++
- 2 files changed, 564 insertions(+), 5 deletions(-)
- create mode 100644 Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst
-
-diff --git a/Documentation/translations/zh_CN/security/keys/index.rst b/Documentation/translations/zh_CN/security/keys/index.rst
-index e6fa2e582cb6..9201eed949a4 100644
---- a/Documentation/translations/zh_CN/security/keys/index.rst
-+++ b/Documentation/translations/zh_CN/security/keys/index.rst
-@@ -11,9 +11,7 @@
- .. toctree::
-    :maxdepth: 1
- 
-+   core
-    ecryptfs
--
--TODOLIST:
--* core
--* request-key
--* trusted-encrypted
-+   request-key
-+   trusted-encrypted
-diff --git a/Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst b/Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst
-new file mode 100644
-index 000000000000..7147ce0c70ca
---- /dev/null
-+++ b/Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst
-@@ -0,0 +1,561 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. include:: ../../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/security/keys/trusted-encrypted.rst
-+
-+==================
-+可信密钥和加密密钥
-+==================
-+
-+可信密钥（Trusted Keys）和加密密钥（Encrypted Keys）是内核密钥环服务中的
-+两种密钥类型。两者均为长度可变的对称密钥，密钥都在内核中创建；用户空间只能
-+查看、存储和加载加密后的密钥数据块。可信密钥依赖信任源提供额外保护，加密密钥
-+则可用于任何系统。为了方便使用，面向用户空间的数据块均以 ASCII 十六进制形式
-+显示和加载，并接受完整性校验。
-+
-+作为受保护密钥的可信密钥
-+========================
-+
-+将密钥以可信密钥形式保存在内核密钥环中时，需要区分：
-+
-+- 密钥数据块（key blob）：供用户空间存储、加载和查看的加密密钥数据。
-+- 密钥数据（key data）：系统内存中的明文密钥，仅供内核空间使用。
-+
-+尽管用户空间无法获取明文密钥数据，内核空间使用时，明文仍会出现在系统内存中。
-+若内核遭到入侵，或攻击者通过侧信道读取系统内存，密钥仍可能泄露。
-+
-+为了保护内核空间中的密钥，引入“受保护密钥”（protected keys）概念，作为
-+额外的保护层。受保护密钥的密钥数据使用密钥加密密钥（Key Encryption Key，
-+KEK）加密，并在信任源边界内解密。明文密钥绝不会暴露在外部系统内存中。因此，
-+任何使用受保护密钥执行的密码操作，都只能由生成密钥数据块的信任源完成。
-+
-+因此，即使受保护密钥的数据块泄露，攻击者也无法直接利用其中的密钥数据。
-+
-+当可信密钥作为受保护密钥使用时，信任源应能生成：
-+
-+- 供用户空间加载、存储和查看的密钥数据块。
-+
-+信任源
-+======
-+
-+信任源为可信密钥提供安全基础。本节列出当前支持的信任源及其安全注意事项。
-+一个信任源是否足够安全，取决于其实现的强度和正确性，也取决于具体用例的威胁
-+环境。内核既不了解所处环境，也没有衡量信任程度的指标，因此应由可信密钥的
-+使用者判断信任源是否足够安全。
-+
-+  * 存储信任根
-+
-+    (1) TPM（可信平台模块：硬件设备）
-+
-+        以永不离开 TPM 的存储根密钥（Storage Root Key，SRK）为根。TPM
-+        提供密码操作，以建立存储信任根。
-+
-+    (2) TEE（可信执行环境：基于 Arm TrustZone 的 OP-TEE）
-+
-+        以硬件唯一密钥（Hardware Unique Key，HUK）为根。该密钥通常烧录
-+        在片上熔丝中，仅 TEE 可以访问。
-+
-+    (3) CAAM（密码加速与保障模块：NXP SoC 上的 IP）
-+
-+        启用高保障启动（High Assurance Boot，HAB）且 CAAM 处于安全模式
-+        时，以 OTPMK 为信任根。OTPMK 是制造时为每个 SoC 随机生成并熔入其中、
-+        永不公开的 256 位密钥。否则会改用一个通用的固定测试密钥。
-+
-+    (4) DCP（数据协处理器：多种 i.MX SoC 的密码加速器）
-+
-+        以通常烧录在片上熔丝中、只能由 DCP 加密引擎访问的一次性可编程密钥
-+        （OTP）为根。DCP 提供两个可用作信任根的密钥：OTP 密钥和 UNIQUE
-+        密钥。默认使用 UNIQUE 密钥，也可通过模块参数 ``dcp_use_otp_key``
-+        选择 OTP 密钥。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        以每个 LPAR 独有的密钥为根；该密钥由系统范围内随机生成的 LPAR 根
-+        密钥派生。运行时，每个 LPAR 的密钥和 LPAR 根密钥都保存在虚拟机
-+        监控器管理的安全内存中；LPAR 根密钥还会持久保存在处理器 SEEPROM、
-+        经虚拟机监控器加密的 NVRAM 等安全位置。
-+
-+  * 执行隔离
-+
-+    (1) TPM
-+
-+        在隔离执行环境中运行固定的一组操作。
-+
-+    (2) TEE
-+
-+        在通过安全启动或可信启动过程验证的隔离执行环境中，运行可定制的一组
-+        操作。
-+
-+    (3) CAAM
-+
-+        在隔离执行环境中运行固定的一组操作。
-+
-+    (4) DCP
-+
-+        在隔离执行环境中运行固定的一组密码操作。这里只执行基本的数据块密钥
-+        加密；实际的密钥密封和解封在主处理器或内核空间中完成。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        在片上硬件密码加速单元 NX 中执行一组固定的密码操作。用于封装和解封的
-+        密钥由 PowerVM Platform KeyStore 管理：一份隔离副本保存在虚拟机
-+        监控器的安全内存中，一份持久副本保存在经虚拟机监控器加密的 NVRAM 中。
-+
-+  * 可选绑定到平台完整性状态
-+
-+    (1) TPM
-+
-+        密钥可以选择密封到指定的 PCR（完整性度量）值。只有 PCR 和数据块的
-+        完整性验证均匹配时，TPM 才会解封密钥。已加载的可信密钥可以使用新的
-+        （未来的）PCR 值更新，因此在更新内核和 initramfs 等情况下，可以轻松
-+        将密钥迁移到新的 PCR 值。同一个密钥可以在不同 PCR 值下保存多个数据
-+        块，因而能方便地支持多次启动。
-+
-+    (2) TEE
-+
-+        依赖安全启动或可信启动过程保障平台完整性，还可扩展使用基于 TEE 的
-+        度量启动过程。
-+
-+    (3) CAAM
-+
-+        依赖 NXP SoC 的高保障启动（HAB）机制保障平台完整性。
-+
-+    (4) DCP
-+
-+        依赖安全启动或可信启动过程（供应商称之为 HAB）保障平台完整性。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        依赖 IBM Power 系统的安全启动和可信启动过程保障平台完整性。
-+
-+  * 接口和 API
-+
-+    (1) TPM
-+
-+        TPM 具有文档完备的标准化接口和 API。
-+
-+    (2) TEE
-+
-+        TEE 具有文档完备的标准化客户端接口和 API。更多详情请参阅
-+        ``Documentation/driver-api/tee.rst``。
-+
-+    (3) CAAM
-+
-+        接口由芯片供应商定义。
-+
-+    (4) DCP
-+
-+        供应商专用 API，作为 ``drivers/crypto/mxs-dcp.c`` 中 DCP 密码驱动
-+        的一部分实现。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        Platform KeyStore 在 PAPR 文档中提供了完备的接口说明。请参阅
-+        ``Documentation/arch/powerpc/papr_hcalls.rst``。
-+
-+  * 威胁模型
-+
-+    使用特定信任源保护与安全相关的数据时，必须评估该信任源对给定用途的强度
-+    和适用性。
-+
-+
-+密钥生成
-+========
-+
-+可信密钥
-+--------
-+
-+新密钥由随机数创建，并使用存储密钥层次结构中的子密钥进行加密和解密。信任源
-+内部必须使用强访问控制策略保护对子密钥的加密和解密。所用随机数生成器随选定
-+的信任源而异：
-+
-+  * TPM：基于硬件设备的 RNG
-+
-+    密钥在 TPM 内生成。随机数的强度可能因设备制造商而异。
-+
-+  * TEE：基于 Arm TrustZone 的 OP-TEE RNG
-+
-+    RNG 可按平台需要定制。它既可以直接输出平台专用硬件 RNG 的结果，也可以
-+    使用由多个熵源播种、基于软件的 Fortuna CSPRNG。
-+
-+  * CAAM：内核 RNG
-+
-+    使用常规内核随机数生成器。要使用 CAAM HWRNG 为其播种，请启用
-+    ``CRYPTO_DEV_FSL_CAAM_RNG_API`` 并确保设备已被探测。
-+
-+  * DCP（数据协处理器：多种 i.MX SoC 的密码加速器）
-+
-+    DCP 硬件设备本身不提供专用 RNG 接口，因此使用内核默认 RNG。具有 DCP
-+    的 SoC（例如 i.MX6ULL）确实提供独立于 DCP 的专用硬件 RNG，可以启用它
-+    来支持内核 RNG。
-+
-+  * PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+    使用常规内核随机数生成器生成密钥。
-+
-+用户可以在内核命令行指定 ``trusted.rng=kernel``，强制以内核随机数池替代
-+原本使用的 RNG。
-+
-+加密密钥
-+--------
-+
-+加密密钥不依赖信任源，并且因为使用 AES 加密和解密而速度更快。新密钥可以由
-+内核生成的随机数或用户提供的已解密数据创建，并使用指定的“主”密钥进行加密和
-+解密。“主”密钥可以是可信密钥类型或用户密钥类型。加密密钥的主要缺点是：如果
-+它们不以可信密钥为根，其安全性不会高于用于加密它们的用户密钥。因此，应以尽
-+可能安全的方式加载主用户密钥，最好在启动早期完成。
-+
-+
-+用法
-+====
-+
-+可信密钥用法：TPM
-+-----------------
-+
-+TPM 1.2：默认情况下，可信密钥密封在 SRK 下，SRK 使用默认授权值（20 个值为
-+0 的字节）。可以在取得所有权时使用 TrouSerS 工具进行设置：
-+``tpm_takeownership -u -z``。
-+
-+TPM 2.0：用户必须先创建一个存储密钥并将其持久化，使该密钥在重启后仍可用。
-+可以使用以下命令完成。
-+
-+使用 IBM TSS 2 栈::
-+
-+  #> tsscreateprimary -hi o -st
-+  Handle 80000000
-+  #> tssevictcontrol -hi o -ho 80000000 -hp 81000001
-+
-+或使用 Intel TSS 2 栈::
-+
-+  #> tpm2_createprimary --hierarchy o -G rsa2048 -c key.ctxt
-+  [...]
-+  #> tpm2_evictcontrol -c key.ctxt 0x81000001
-+  persistentHandle: 0x81000001
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen [options]" ring
-+    keyctl add trusted name "load hex_blob [pcrlock=pcrnum]" ring
-+    keyctl update key "update [options]"
-+    keyctl print keyid
-+
-+    选项：
-+       keyhandle=    密封密钥句柄的 ASCII 十六进制值
-+                     TPM 1.2：默认为 0x40000000（SRK）
-+                     TPM 2.0：无默认值，每次都必须指定
-+       keyauth=      密封密钥的授权值，采用 ASCII 十六进制形式；
-+                     默认为 40 个 ASCII 字符 0
-+       blobauth=     密封数据的授权值，采用 ASCII 十六进制形式；
-+                     默认为 40 个 ASCII 字符 0
-+       pcrinfo=      PCR_INFO 或 PCR_INFO_LONG 的 ASCII 十六进制值；无默认值
-+       pcrlock=      要扩展以“锁定”数据块的 PCR 编号
-+       migratable=   0 或 1，表示是否允许用新的 PCR 值重新密封；
-+                     默认为 1，即允许重新密封
-+       hash=         哈希算法名称；TPM 1.x 只允许 sha1，TPM 2.x 允许
-+                     sha1、sha256、sha384、sha512 和 sm3-256
-+       policydigest= 授权策略摘要；须使用 hash= 指定的算法计算
-+       policyhandle= 授权策略会话的句柄；该会话须定义与密封密钥时
-+                     相同的策略，并使用相同的哈希算法
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式为标准
-+TPM_STORED_DATA。新密钥的密钥长度始终以字节为单位。可信密钥可以为
-+32--128 字节（256--1024 位）；上限是为了使其连同所有必需的结构和填充一起
-+容纳在 2048 位 SRK（RSA）密钥长度内。
-+
-+可信密钥用法：TEE
-+-----------------
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式取决于具体 TEE
-+设备实现。新密钥的密钥长度始终以字节为单位。可信密钥可以为 32--128 字节
-+（256--1024 位）。
-+
-+可信密钥用法：CAAM
-+------------------
-+
-+可信密钥用法::
-+
-+    keyctl add trusted name "new keylen" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式为 CAAM 专用格式。
-+新密钥的密钥长度始终以字节为单位。可信密钥可以为 32--128 字节
-+（256--1024 位）。
-+
-+可信密钥作为受保护密钥的用法::
-+
-+    keyctl add trusted name "new keylen pk [options]" ring
-+    keyctl add trusted name "load hex_blob [options]" ring
-+    keyctl print keyid
-+
-+    其中，pk 指示信任源生成受保护密钥。
-+
-+    选项：
-+       key_enc_algo =      CAAM 支持 ECB(2) 和 CCM(1) 加密算法
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式为 CAAM 专用格式。
-+新密钥的密钥长度始终以字节为单位。可信密钥可以为 32--128 字节
-+（256--1024 位）。
-+
-+可信密钥用法：DCP
-+-----------------
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式取决于此 DCP
-+密钥数据块实现。新密钥的密钥长度始终以字节为单位。可信密钥可以为
-+32--128 字节（256--1024 位）。
-+
-+可信密钥用法：PKWM
-+------------------
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen [options]" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+    选项：
-+       wrap_flags=   安全策略要求的 ASCII 十六进制值
-+                     0x00：不要求安全启动（默认）
-+                     0x01：要求安全启动处于审计或强制模式
-+                     0x02：要求安全启动处于强制模式
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式取决于 PKWM
-+密钥数据块实现。新密钥的密钥长度始终以字节为单位。可信密钥可以为
-+32--128 字节（256--1024 位）。
-+
-+加密密钥用法
-+------------
-+
-+加密密钥的已解密部分既可以包含简单的对称密钥，也可以包含更复杂的结构。复杂
-+结构的格式由应用程序定义，并通过 ``format`` 标识。
-+
-+用法::
-+
-+    keyctl add encrypted name "new [format] key-type:master-key-name keylen"
-+        ring
-+    keyctl add encrypted name "new [format] key-type:master-key-name keylen
-+        decrypted-data" ring
-+    keyctl add encrypted name "load hex_blob" ring
-+    keyctl update keyid "update key-type:master-key-name"
-+
-+其中::
-+
-+	format:= 'default | ecryptfs | enc32'
-+	key-type:= 'trusted' | 'user'
-+
-+可信密钥和加密密钥的使用示例
-+----------------------------
-+
-+创建并保存一个名为 ``kmk``、长度为 32 字节的可信密钥。
-+
-+注意：使用 TPM 2.0 和句柄为 0x81000001 的持久密钥时，应在引号内的语句后
-+附加 ``keyhandle=0x81000001``，例如
-+``new 32 keyhandle=0x81000001``。
-+
-+::
-+
-+    $ keyctl add trusted kmk "new 32" @u
-+    440502848
-+
-+    $ keyctl show
-+    Session Keyring
-+           -3 --alswrv    500   500  keyring: _ses
-+     97833714 --alswrv    500    -1   \_ keyring: _uid.500
-+    440502848 --alswrv    500   500       \_ trusted: kmk
-+
-+    $ keyctl print 440502848
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+    $ keyctl pipe 440502848 > kmk.blob
-+
-+从保存的数据块加载可信密钥::
-+
-+    $ keyctl add trusted kmk "load `cat kmk.blob`" @u
-+    268728824
-+
-+    $ keyctl print 268728824
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+创建并保存一个名为 ``kmk``、长度为 32 字节、作为受保护密钥的可信密钥。
-+
-+::
-+
-+    $ keyctl add trusted kmk "new 32 pk key_enc_algo=1" @u
-+    440502848
-+
-+    $ keyctl show
-+    Session Keyring
-+           -3 --alswrv    500   500  keyring: _ses
-+     97833714 --alswrv    500    -1   \_ keyring: _uid.500
-+    440502848 --alswrv    500   500       \_ trusted: kmk
-+
-+    $ keyctl print 440502848
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+    $ keyctl pipe 440502848 > kmk.blob
-+
-+从保存的数据块加载可信密钥::
-+
-+    $ keyctl add trusted kmk "load `cat kmk.blob` key_enc_algo=1" @u
-+    268728824
-+
-+    $ keyctl print 268728824
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+在新的 PCR 值下重新密封（TPM 专用）可信密钥::
-+
-+    $ keyctl update 268728824 "update pcrinfo=`cat pcr.blob`"
-+    $ keyctl print 268728824
-+    010100000000002c0002800093c35a09b70fff26e7a98ae786c641e678ec6ffb6b46d805
-+    77c8a6377aed9d3219c6dfec4b23ffe3000001005d37d472ac8a44023fbb3d18583a4f73
-+    d3a076c0858f6f1dcaa39ea0f119911ff03f5406df4f7f27f41da8d7194f45c9f4e00f2e
-+    df449f266253aa3f52e55c53de147773e00f0f9aca86c64d94c95382265968c354c5eab4
-+    9638c5ae99c89de1e0997242edfb0b501744e11ff9762dfd951cffd93227cc513384e7e6
-+    e782c29435c7ec2edafaa2f4c1fe6e7a781b59549ff5296371b42133777dcc5b8b971610
-+    94bc67ede19e43ddb9dc2baacad374a36feaf0314d700af0a65c164b7082401740e489c9
-+    7ef6a24defe4846104209bf0c3eced7fa1a672ed5b125fc9d8cd88b476a658a4434644ef
-+    df8ae9a178e9f83ba9f08d10fa47e4226b98b0702f06b3b8
-+
-+
-+可信密钥的最初使用者是 EVM；EVM 在启动时需要一个高质量对称密钥，以 HMAC
-+保护文件元数据。使用可信密钥可以有力保证 EVM 密钥没有因用户层问题而失陷；
-+当它密封到平台完整性状态时，还能抵御启动攻击和离线攻击。使用上述可信密钥
-+``kmk`` 创建并保存加密密钥 ``evm``：
-+
-+选项 1：省略 ``format``::
-+
-+    $ keyctl add encrypted evm "new trusted:kmk 32" @u
-+    159771175
-+
-+选项 2：将 ``format`` 显式定义为 ``default``::
-+
-+    $ keyctl add encrypted evm "new default trusted:kmk 32" @u
-+    159771175
-+
-+    $ keyctl print 159771175
-+    default trusted:kmk 32 2375725ad57798846a9bbd240de8906f006e66c03af53b1b3
-+    82dbbc55be2a44616e4959430436dc4f2a7a9659aa60bb4652aeb2120f149ed197c564e0
-+    24717c64 5972dcb82ab2dde83376d82b2e3c09ffc
-+
-+    $ keyctl pipe 159771175 > evm.blob
-+
-+从保存的数据块加载加密密钥 ``evm``::
-+
-+    $ keyctl add encrypted evm "load `cat evm.blob`" @u
-+    831684262
-+
-+    $ keyctl print 831684262
-+    default trusted:kmk 32 2375725ad57798846a9bbd240de8906f006e66c03af53b1b3
-+    82dbbc55be2a44616e4959430436dc4f2a7a9659aa60bb4652aeb2120f149ed197c564e0
-+    24717c64 5972dcb82ab2dde83376d82b2e3c09ffc
-+
-+使用用户提供的已解密数据实例化加密密钥 ``evm``::
-+
-+    $ evmkey=$(dd if=/dev/urandom bs=1 count=32 | xxd -c32 -p)
-+    $ keyctl add encrypted evm "new default user:kmk 32 $evmkey" @u
-+    794890253
-+
-+    $ keyctl print 794890253
-+    default user:kmk 32 2375725ad57798846a9bbd240de8906f006e66c03af53b1b382d
-+    bbc55be2a44616e4959430436dc4f2a7a9659aa60bb4652aeb2120f149ed197c564e0247
-+    17c64 5972dcb82ab2dde83376d82b2e3c09ffc
-+
-+可信密钥和加密密钥预计还可用于磁盘和文件加密等场景。特别是，为了使用加密
-+密钥挂载 eCryptfs 文件系统，已经定义了新的 ``ecryptfs`` 格式。更多用法详情
-+请参阅 ``Documentation/security/keys/ecryptfs.rst``。
-+
-+另一个新格式 ``enc32`` 用于支持负载大小为 32 字节的加密密钥。它最初用于
-+nvdimm 安全，也可能扩展到其他需要 32 字节负载的用途。
-+
-+
-+TPM 2.0 ASN.1 密钥格式
-+----------------------
-+
-+TPM 2.0 ASN.1 密钥格式经过设计，即使以二进制形式也易于识别（修复了 TPM 1.2
-+ASN.1 格式中遇到的问题），并可扩展以支持可导入密钥和策略等新增功能::
-+
-+    TPMKey ::= SEQUENCE {
-+        type		OBJECT IDENTIFIER
-+        emptyAuth	[0] EXPLICIT BOOLEAN OPTIONAL
-+        parent		INTEGER
-+        pubkey		OCTET STRING
-+        privkey		OCTET STRING
-+    }
-+
-+``type`` 即使在二进制形式下也能区分密钥，因为该 OID 由 TCG 指定为唯一值，
-+会在密钥的偏移量 3 处形成可识别的二进制模式。目前可用的 OID 为::
-+
-+    2.23.133.10.1.3 TPM 可加载密钥：非对称密钥，通常为 RSA2048 或椭圆
-+                    曲线密钥，可通过 TPM2_Load() 操作加载。
-+
-+    2.23.133.10.1.4 TPM 可导入密钥：非对称密钥，通常为 RSA2048 或椭圆
-+                    曲线密钥，可通过 TPM2_Import() 操作导入。
-+
-+    2.23.133.10.1.5 TPM 密封数据：由 TPM 密封的不超过 128 字节的数据，
-+                    通常表示对称密钥，使用前必须先解封。
-+
-+可信密钥代码只使用 TPM 密封数据对应的 OID。
-+
-+如果密钥采用众所周知的空授权值 ``""``，则 ``emptyAuth`` 为 true。如果它为
-+false 或不存在，则密钥需要显式的授权短语。大多数用户空间使用者据此决定是否
-+提示输入密码。
-+
-+``parent`` 表示父密钥句柄，可以位于 0x81 MSO 空间，例如 RSA 主存储密钥的
-+0x81000001。用户空间程序还支持指定 0x40 MSO 空间中的主句柄。在这种情况下，
-+系统会使用 TCG 定义的模板即时生成椭圆曲线版本的主密钥，将其放入易失对象，
-+并用作父密钥。当前内核代码只支持 0x81 MSO 形式。
-+
-+``pubkey`` 是 TPM2B_PRIVATE 的二进制表示，不包含起始的 TPM2B 头；该头可
-+根据 ASN.1 八位字节字符串的长度重建。
-+
-+``privkey`` 是 TPM2B_PUBLIC 的二进制表示，不包含起始的 TPM2B 头；该头可
-+根据 ASN.1 八位字节字符串的长度重建。
-+
-+DCP 数据块格式
-+--------------
-+
-+.. kernel-doc:: security/keys/trusted-keys/trusted_dcp.c
-+   :doc: dcp blob format
-+
-+.. kernel-doc:: security/keys/trusted-keys/trusted_dcp.c
-+   :identifiers: struct dcp_blob_fmt
-
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogRW1mb3ggWmhvdSA8ZW1m
+b3hAZGViaWFuLm9yZz4NCj4gU2VudDogVHVlc2RheSwgRGVjZW1iZXIgMjIsIDIwMjYgOToxMSBB
+TQ0KPiBUbzogWHUsIEV2ZW4gPGV2ZW4ueHVAaW50ZWwuY29tPjsgU3VuLCBYaW5wZW5nIDx4aW5w
+ZW5nLnN1bkBpbnRlbC5jb20+OyBKaXJpDQo+IEtvc2luYSA8amlrb3NAa2VybmVsLm9yZz47IEJl
+bmphbWluIFRpc3NvaXJlcyA8YmVudGlzc0BrZXJuZWwub3JnPg0KPiBDYzogbGludXgtaW5wdXRA
+dmdlci5rZXJuZWwub3JnOyBsaW51eC1rZXJuZWxAdmdlci5rZXJuZWwub3JnOyBsaW51eC0NCj4g
+ZG9jQHZnZXIua2VybmVsLm9yZw0KPiBTdWJqZWN0OiBSZTogW1BBVENIIHYxMyAzLzZdIEhJRDog
+aW50ZWwtdGhjLWhpZDogaW50ZWwtaXB0czogUmVjZWl2ZSByZXBvcnRzDQo+IA0KPiBIaSBFdmVu
+LA0KPiANCj4gPiBJIHRoaW5rIHRoZXNlIFJlY292ZXIgc3RhdGVzIGFyZSBtdXR1YWxseSBleGNs
+dXNpdmUsIHNvIHRoZXJlJ3Mgbm8NCj4gPiBuZWVkIHRvIHJlcHJlc2VudCB0aGUgcmVjb3ZlciBz
+dGF0ZSB3aXRoIGJpdCBmbGFncy4NCj4gPiBGb3IgZXhhbXBsZSwgeW91IGNhbiBpbml0IGxpa2Ug
+dGhpczoNCj4gPiBXUklURV9PTkNFKGlkZXYtPnJlY292ZXJfc3RhdGUsIFRIQ19JUFRTX1JFQ09W
+RVJfTk9ORSk7DQo+ID4NCj4gPiBUaGVuIGZvciB0aGlzIGJsb2NrOg0KPiA+IElmIChSRUFEX09O
+Q0UoaWRldi0+cmVjb3Zlcl9zdGF0ZSkpIHsNCj4gPiAgICAgICAgIElmIChSRUFEX09OQ0UoaWRl
+di0+cmVjb3Zlcl9zdGF0ZSkgPT0gVEhDX0lQVFNfUkVDT1ZFUl9TVE9QUElORykNCj4gPiAgICAg
+ICAgICAgICAgICAgcmV0dXJuIC1FU0hVVERPV047DQo+ID4gICAgICAgICBlbHNlDQo+ID4gICAg
+ICAgICAgICAgICAgIHJldHVybiAtRUFHQUlOOw0KPiA+IH0NCj4gPg0KPiA+IC4uLg0KPiA+DQo+
+ID4gSnVzdCBpbml0IGFzOg0KPiA+IFdSSVRFX09OQ0UoaWRldi0+cmVjb3Zlcl9zdGF0ZSwgVEhD
+X0lQVFNfUkVDT1ZFUl9OT05FKTsNCj4gPg0KPiA+IC4uLg0KPiA+DQo+ID4gSGVyZSBvbmx5IG5l
+ZWQgY2hlY2s6DQo+ID4NCj4gPiBSRUFEX09OQ0UoaWRldi0+cmVjb3Zlcl9zdGF0ZSkgIT0gVEhD
+X0lQVFNfUkVDT1ZFUl9OT05FOw0KPiA+DQo+ID4gSXQgd2lsbCBiZSBtb3JlIHNhbXBsZXIgYW5k
+IGNsZWFyLg0KPiA+DQo+ID4gSnVzdCBteSBzdWdnZXN0aW9uLCB5b3UgY2FuIHRoaW5rIGFib3V0
+IGl0LCBpZiBJIGFtIHdyb25nLCBwbGVhc2UgZmVlbA0KPiA+IGZyZWUgdG8gcG9pbnQgaXQgb3V0
+Lg0KPiA+DQo+ID4gQmVzdCBSZWdhcmRzLA0KPiA+IEV2ZW4gWHUNCj4gDQo+IEkga2VwdCB0aGUg
+Yml0bWFzayBiZWNhdXNlIHRoZXkgb3ZlcmxhcDogYFBFTkRJTkdgIHJlbWFpbnMgc2V0IHdoaWxl
+IHRoZSB3b3JrDQo+IGl0ZW0gcnVucyB3aXRoIGBSVU5OSU5HYCwgYW5kIGBzdG9wKClgIGNhbiBz
+ZXQgYFNUT1BQSU5HYCB3aGlsZSByZWNvdmVyeSBpcw0KPiBxdWV1ZWQgb3IgcnVubmluZy4gVGhl
+IHdvcmsgaXRlbSBuZWVkcyBgU1RPUFBJTkdgIHByZXNlcnZlZCBzbyBpdCBkb2VzIG5vdA0KPiB1
+bm1hc2sgdGhlIGludGVycnVwdCBkdXJpbmcgdGVhcmRvd247IGFuIGVudW0gd291bGQgb3Zlcndy
+aXRlIG9uZSBzdGF0ZSB3aXRoDQo+IGFub3RoZXIuDQo+IA0KSGksIEVtRm94LA0KDQpUaGVuIHRo
+ZXNlIHN0YXRlIG5hbWVzIGNvbmZ1c2VkIG1lLg0KDQpQRU5ESU5HIG1lYW5zIHJlY292ZXIgZmxv
+dyBwZW5kaW5nLCAgUlVOTklORyBtZWFucyB3b3JrIGl0ZW0gcnVubmluZywgU1RPUFBJTkcgcG9p
+bnRzIHRvIGRyaXZlciB3YW50IHN0b3BzIHRoZSByZWNvdmVyIGZsb3cuDQpUaGV5IHJlZmVyIHRv
+IHRocmVlIGRpZmZlcmVudCBlbnRpdGllcywgYnV0IHNoYXJlIHRoZSBzYW1lIG5hbWUgcHJlZml4
+IGFuZCBhcmUgcGxhY2VkIGluIHRoZSBzYW1lIGVudW0sIHdoaWNoIGNhbiBlYXNpbHkgY2F1c2Ug
+Y29uZnVzaW9uLg0KDQpBY3R1YWxseSwgdGhpcyBpc3N1ZSBpcyBlYXN5IHRvIHJlc29sdmUuIEkg
+c3VnZ2VzdCB1c2luZyBhIHNpbmdsZSBlbnRpdHkgYW5kIHJlZmluaW5nIGl0cyBzdGF0ZXMuIEZv
+ciBleGFtcGxlLCB1c2UgdGhlIHJlY292ZXIgd29yayBpdGVtIGFzIHRoZSBlbnRpdHk6IFRIQ19J
+UFRTX1JFQ09WRVJfTk9ORSBkdXJpbmcgaW5pdGlhbGl6YXRpb24gYW5kIHdoZW5ldmVyIG5vIHJl
+Y292ZXJ5IGlzIG5lZWRlZDsgVEhDX0lQVFNfUkVDT1ZFUl9RVUVVRUQgd2hlbiB0aGUgd29yayBp
+dGVtIGlzIGVucXVldWVkOyBUSENfSVBUU19SRUNPVkVSX1JVTk5JTkcgd2hlbiBleGVjdXRpb24g
+YmVnaW5zOyBUSENfSVBUU19SRUNPVkVSX1NUT1BQSU5HIHdoZW4gdGhlIHdvcmsgaXRlbSBuZWVk
+cyB0byBiZSBzdG9wcGVkOyBhbmQgVEhDX0lQVFNfUkVDT1ZFUl9TVE9QUEVEIG9uY2UgaXQgaGFz
+IGZpbmlzaGVkIG9yIGhhcyBiZWVuIGZvcmNpYmx5IHN0b3BwZWQuDQoNCldoYXQncyB5b3VyIGlk
+ZWE/DQoNCj4gQWxzbywgNC82IGluIHYxMyBhZGRyZXNzZXMgeW91ciB2MTIgY29tbWVudHM7IGlm
+IGl0IGxvb2tzIGdvb2QsIGNvdWxkIHlvdSByZXBseSB0bw0KPiA0LzYgd2l0aCBhIFJldmlld2Vk
+LWJ5Pw0KDQpCZWNhdXNlIDQvNiBhbHNvIGhhcyB0aGVzZSByZWNvdmVyX3N0YXRlIGFuZCBwZW5k
+aW5nIG9uIGRpc2N1c3Npb24sIHNvIEkgZGlkbid0IG1hcmsgaXQgYXMgcmV2aWV3ZWQuDQoNClBs
+ZWFzZSBmZWVsIGZyZWUgdG8gc2hhcmUgeW91ciB0aGlua2luZywgdGhlbiB3ZSBjYW4gaGF2ZSBh
+IGRpc2N1c3Npb24uDQoNCkJlc3QgUmVnYXJkcywNCkV2ZW4gWHUNCj4gDQo+IFRoYW5rcywNCj4g
+RW1mb3gNCg==
