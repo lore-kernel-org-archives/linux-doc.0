@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969716;
-	b=gAzSvA7DjXxXNv4+ftYFL4lHB2tCDDIclZvVqRb48zlXycB+NDLrIX9pTxV7hh5JTz+0
-	 NmS7YVqaMDc9bpHPUPlIUYtiFzH2AneBI0L1uTC8rT7rpVMXmLMWJDdZiGfUvmVkDyqp+
-	 rfI19HmLVaHtoMBU8nv/Pq056uejzLOkVJYSbRur03ocnQ1BFsPlgLRuP3glHEwSJNKhc
-	 19GA1hLmOgeXNE5tE8HOWyEaPy4xl1sQlBycdGDDdKFHDOw1A+AM9Q64bh80BwjPnZOkj
-	 xEe3IaPfOecHTW41nLyyFK+DsW9CdRhbwYhhxvQiPIjml77FLh1W3Z78QbMVa2A298A==
+	t=1797969717;
+	b=dEeUi/06INWeVAKE/a+viOiqHhnpev0a+1cLltCkbM9tfUIsWsg1NUZ21CVSfC9HomPH
+	 ykTaXKyhQXooHOQrd0vnz0Tj7iBk/nq81KN7Hg169EqSlgJN5wAYveXb0rJs6e/k5rBSQ
+	 Dzb+D/mn2xhaX3VxAgKIuQqq4XTLgAEF840QB01Pz4ZYXq2QUUMee5uAhmYWIgvzgqvZy
+	 tBZ5ldpBrxrtg8vmMuyALEaAyULEK7kxXzlKtqJjC6YJ4gPZ+nTlpdEqj3SYaGqKjc21S
+	 7EuhvI1sgbxSSAJhZw7dES514yxvDdV/4jvVlnynQnzuvbKfhB9mjbniTmANQEEZUSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969717;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a0Y8YN2m0EGentE+5SzLWTzzXJph/cI8OQRoAsSXn/g=;
-	b=HEYauciKDGugCokg64I0qkRXhcLFBeqqfIzXr41g8BTdmpdJML133LIteUI1xv6hIgSO
-	 jPvGVGM0WjaD887zezM3rMjnSCYSXpCqmccsq0oKO8/p6lJSwMqUlo1CBEOH5x/bo6cR6
-	 uCFAFpzXgEf+sJaZVtsLnrScmgN9ma3aetxjNg6SPrXBI1qF1aU929+NQ9+n9NVzBTkFi
-	 NuaqcV6PuA5V+A/BIbc/JkNrANQdNoJVJrBaBl/aHNAttvcUW4vynThKyGdSSpCjt8cFx
-	 r3Ad2KFLMujB8tr9z3w+dkOSjOKQ0Ta0CUc/fgMs6M6d4aSBsHJGeQ1bnORkNJhzHug==
+	bh=wWVXcgML+QQt5BAs7HgzZX1zG2700oyR95Ps/qgq/04=;
+	b=fYag7Mf+hGpuklP0vf74ep+8Q1LLF/duVtc0MEfNcPtnhsLGcjabHWRWfuH+GUbAKsrr
+	 GOxdGPCHL26aDoKimzNeZe5k6TEZDi5U4xyIiTkf/CuMh3no5R16vi6+6Zxb453W9RxzD
+	 mPX7F7lprMJ/YFTimxdaUiapzS9iHGJ/ZAa9Grq4Ya5EBCqZgGgU3UuXOpnruM5phvftP
+	 Kzp2B6zvxfmdnAPZaZp2PY/E6vKqjwbFSR3xluIUN/ytdCLjMSyxx/owdTciLAgpDEtW2
+	 z/dQ+M5yoGE2v4I6eQYdkzzRssrlnu/bBii7PE0IDRKCYfWtZ0XobbSrhlNz0l0yLmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdBmtu+7;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uh2ghyCP;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B3E60A260F
-	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 20:01:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26B3E60A260F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D0460A262B
+	for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 20:01:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56D0460A262B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdBmtu+7
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so893586c88.1
-        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 12:01:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uh2ghyCP
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so868722c88.0
+        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 12:01:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797969714; x=1798574514; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797969715; x=1798574515; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a0Y8YN2m0EGentE+5SzLWTzzXJph/cI8OQRoAsSXn/g=;
-        b=jdBmtu+7vOZ2XDpw5WGJkVjqvTnYrTpx9Cq/R74y8mZz4Pc2grKi9Jrmz5j6Za2B+q
-         uLRnut/kgHa2JJRvibbZFLMJuRkFfEOLfw7w7R41cNGWSny8kSZPNEMymWbGrE078AG6
-         MYyTP4ZdUo9LxGbb1oQSZAXXb7d0JCUcthi2qOqJderRPaOqLjCtFHNUMZ2VG2s6If+D
-         TtPd3pF5Cm9ABUVVKHVHXIbWqGlaq/7x4hcZK+kk9rMweNQky/ct5aQAkUmqn2MhiLQ+
-         5ZB+ds66/VxyGwZb1jswhaIbG2FoKe2AU3iOxxPUNGf24tsNYSHI5rIFGjnOpjK01iQy
-         LnXw==
+        bh=wWVXcgML+QQt5BAs7HgzZX1zG2700oyR95Ps/qgq/04=;
+        b=uh2ghyCPMbWi0dlAq+Jnm4AthHSKsA5vMRK+sZWPtrcrPdWuLuxZ4bEvv2KDFddFJw
+         EXPPMWSoPFpZEQ2BHEiQNO80xtlVDXSw5jkyG21WOKdhm6PNLqI9K7EZ55nSqvcvZhFv
+         T9FukmwK8dyuHhh/isT4hbZ6x2ybuAyJ/4yS4cTUkYi/tDY3w0n6RjI2c2Ekke/y01JK
+         C+2pDXM+O42fOP0aPTV8WQecOpdpB/luvY2ITWRLZj3ti1ZzGDo63gcOp2KwPiKOarUe
+         jMkqT+M5OZzCsSHYdPNVHhPBjPbK8wU8YCP1L9gQwRWkd+pMj212kO1xiiEM3lyoBwBh
+         e/VA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797969714; x=1798574514;
+        d=1e100.net; s=20260707; t=1797969715; x=1798574515;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a0Y8YN2m0EGentE+5SzLWTzzXJph/cI8OQRoAsSXn/g=;
-        b=V692fWVRLI8s1uA/Xsv/C64fd8WT5w6pRpuoBPVudNtLvGgdNXiFr3FkrTBCTAUO7a
-         C+eHtKIH3HvK7nnzlLgupompdBWy4kuawXW7+DGHltc+hRzwpBj472KHHSjHMJYOJqLy
-         Y1ZH9EtplelrMN235YO91VtuPVDb9uRLQLewjVGeKBbTf6ZY4pBoIyR7QilWmAvvMSPc
-         FMEon+FeSmWGEis4lTTCAzkvP5dQtuucscxGkhZcPuPBszzek8fYlQS1bQNmlnScSxNE
-         7bWZqJhShx/g55xdNTXP2FxvYmp8vGjqx35d91qFqkv91siFOQrC9BjifmYgH4+9Jacg
-         kbMQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGPA0rd2nv2gEi+GIhKhy4qnaY8s80X3u0UaX1JochgMIBsMFRAoq0JyzJJ6aRlME/qbQa/ic9LDg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFp7UsMs193puXpCffaO882WFFrJNiJrYr5WRu/hQSzidjHQD4G
-	V6xnZq8El0PT0l6aYH+NX6xplcpVhHq6petTw21J4OAAjTt0Fa1HAaiG
-X-Gm-Gg: AZFdTZcu3ZHbHRGbOEGhuZimSsFXYYYbDgI5HhHeSGRZtybrSJSd0MltanF/88vBV9A
-	HSDt2oY6WxFBklBQGCmrPEzZgREQSKKQt3wxxBuetbtN9tMa8tZgK2SV2QEdNyNLKzzJp6Y0gyG
-	VonxQEFUOrqYGqF7M8pe/tDwtu0D0IyiW4UwYfj5jxL915F1C1j+1OHetwgtp82QjDHDrmHrIKw
-	opFmnkjvU40MsT+qJ+qhj7U4wX76B+CbPQZPbc7gz23ooUgBfv3GCLuo+STCotDc6cOWn22HBsw
-	zPVlq9NVk4sJj8yESdob6O5vMo/fd4tHPSD+qoyFpRwt4RR20AgWbNjc3RaI7itExCY5YPVMgNF
-	yIswHE76Gi/JRKa6fRNnwTjRfPtoWiLZiI6yGufscHaYCEfhJNoTQd9CbgUsaXHWe+5tac1id/7
-	eeNnX93N1c0Vfebi+SuJeCegzX3hAmmUm4rOPnGKzUTEqiVcrLU27y5c+FE+A1UgqRDoek8R+Lb
-	Qlncfnxv72cd4ZKD57dCijrjbKCrAaztVqUPiBh+9yaZo+mEaD/iH5FM9J2iX7P/MrxLOei+j4a
-	OtXnIp+kr9bASUfxSrcq9/tZacweUWXvl/kcgQbA2hp/XFRgdPBc1nz6K+h51pof9v8nMEf7Rpe
-	0XT6cpCXk7WmcPlxV5f5gbIoRyaSU0RKSY2qeyXpZ4dvw2rsdr3rv3jtJs5jjnrdI49Q=
-X-Received: by 2002:a05:701a:699f:10b0:1b5:f642:c9ac with SMTP id a92af1059eb24-1c9b8b31eb3mr2817685c88.19.1797969714227;
-        Tue, 22 Dec 2026 12:01:54 -0800 (PST)
+        bh=wWVXcgML+QQt5BAs7HgzZX1zG2700oyR95Ps/qgq/04=;
+        b=NS9v/1Cgx6z1Ts1YS8QYJuwiUJY71ZX/TYEmS4Y2W5o/FH6R+X0z3W7p/4z00XTBmj
+         bYJt7OhT7AgYhTiI/BuWSjUlozYFUYK7xdKoy216HN5wAD/NkKwc1HP0wVbpO13BrHVG
+         wQ6tPxCkuJ2kDJy+BarJ0hehNIwhGeMvTOu1z3xASmubdpQ/BV1HweZ+RX2/F1EK+5zN
+         5t7Z55N9TOBhnHq1AvkCB7t8Z9T5m+O/hID8Rk8wvCn/XembPstrh/prHNYqOgjiZ7G2
+         wRdfrxpu9xkAERV88zkeV6+/J0CBbJj0Fnjvs7fm4+XeRPwj8LFGbVS4hFru/tiE57r8
+         BkmA==
+X-Forwarded-Encrypted: i=1; AL+hErG8/p1Qh7uHd0cME/1wghAxAj9aD/GYh3qDsW4HNpStgYZBMTYBU9Tsuo2udOILCxcOrlLP5/bgseY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8+P2jpwznreNGKo09s7J+X5xN74Y+eyNzf1zL8IXFykofVOEp
+	GegZVM/9zt2GoZqbKI9UkPDOeXB9hk2YYqjVIzPeqZoA9j601MaVMpCg
+X-Gm-Gg: AZFdTZcGtrmcTcrNgC8YwHoSmJFO5+as413IhKgJ5y1ld07Ap2cSmExAveb2hG4N3YX
+	SrvnU+/TbKwcErocrmcfJ+F1b4GuN6yoAZN7Hg9qFJt1Y1dyhsNcYQQB04eVqW69QWRH0Oab9MS
+	aiXjRN2O/TvEm7YX9Rkd0SV7PhCSRjQic+WCAVyY6PnrCl056OiVrkOSu+e5+sDde3n5eEex4CG
+	Htf8czByFfJmx2LV9UWjGK88ZIQNq9l+ALXAb072TU49EHEZ3eGHGoa5q1/OzI8LuFgzBbeZLpn
+	M5Wbh0VZalBfovqzEifazzze/VZpxwRFhCMgPPnSeJUo56P51y/P1JC97U946P2HAhhGfKILXHB
+	5573SF/rh4HaCeWeWY4st5f+73qv0yuivcbdRe6jtLDUofMqwY2sXsFCEiIQ5cVF51opt+8m2Yw
+	wkOIf64zP9K/HX4/6kIf2a6ZJMy9QEIrK1t0W2M/39wHuL3EF9QxDvZpPZ8c7xO4MPR1Nyj6SD5
+	F6Bo16FJB0jcqrjHhdkYuFauL6VwK0MoBAOEhwwYE6FJCjdel2RKyIiHOMnD6yndJUfOIkwCQnu
+	RVfhblsmWR4yqAKY5Z6GaSNVWR5cvemMm4IQWhg/Ut6PLiPmuegWWE9nHz8LEFQiptHetYSBrIR
+	AgJSvx87pePsfhEtBoDQhvD7pJaXPdjmrXCxeRu502Ana5RR+lpWbGrTfhmjLqFlhiY8=
+X-Received: by 2002:a05:7022:b149:20b0:1c8:99ea:9d02 with SMTP id a92af1059eb24-1c9b76f8f9fmr2829709c88.10.1797969715245;
+        Tue, 22 Dec 2026 12:01:55 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:97b3:7a8a:5d8f:b72a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.53
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm25428100c88.2.2026.12.22.12.01.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:01:53 -0800 (PST)
+        Tue, 22 Dec 2026 12:01:54 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -101,9 +101,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	dave.seddon.ca@gmail.com
-Subject: [RFC PATCH net-next 5/6] net: add a host sysctl for host-wide socket diagnostics
-Date: Tue, 22 Dec 2026 12:01:46 -0800
-Message-ID: <20261222200147.131735-6-dave.seddon.ca@gmail.com>
+Subject: [RFC PATCH net-next 6/6] selftests: net: test host-wide TCP socket dumps
+Date: Tue, 22 Dec 2026 12:01:47 -0800
+Message-ID: <20261222200147.131735-7-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
 References: <20261222200147.131735-1-dave.seddon.ca@gmail.com>
@@ -118,107 +118,906 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Default host-wide TCP dumps to off. Check the host switch once at
-admission after the credential check. Disabling it blocks new requests
-and allows an admitted reader to finish. A kernel without CONFIG_SYSCTL
-keeps the switch off.
+Cover SOCK_DIAG_BY_FAMILY_ALL_NETNS:
+
+ - the sysctl gate, request validation and authorization, table driven;
+ - parity with per-namespace dumps over shared and private established
+   tables, IPv4 and IPv6, including a namespace kept alive only by its
+   sockets;
+ - listns() does not list that namespace, the host-wide dump reports its
+   sockets;
+ - namespace cookies on timewait and request sockets;
+ - a reader that stops reading does not delay namespace teardown, seen
+   as the veth peer of a deleted namespace disappearing while the dump
+   is still open;
+ - the namespace whose private table is being walked goes away, and a
+   namespace appears, in the middle of a dump;
+ - two dumps at once, many namespaces, and dumps racing namespaces that
+   exit with timewait and request sockets still hashed.
+
+INET_DIAG_ALL_NETNS_STRESS=1 lengthens the last two.
 
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- Documentation/admin-guide/sysctl/net.rst | 14 ++++++++++++++
- include/linux/sock_diag.h                |  2 ++
- net/core/sock_diag.c                     |  7 +++++++
- net/core/sysctl_net_core.c               | 10 ++++++++++
- 4 files changed, 33 insertions(+)
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/inet_diag_all_netns.py      | 859 ++++++++++++++++++
+ 2 files changed, 860 insertions(+)
+ create mode 100755 tools/testing/selftests/net/inet_diag_all_netns.py
 
-diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
-index fe43e8595958..24156feb0984 100644
---- a/Documentation/admin-guide/sysctl/net.rst
-+++ b/Documentation/admin-guide/sysctl/net.rst
-@@ -46,6 +46,20 @@ Table : Subdirectories in /proc/sys/net
- 1. /proc/sys/net/core - Network core options
- ============================================
- 
-+sock_diag_all_netns
-+-------------------
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 5c9bec88f8cd..f982e900d244 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -51,6 +51,7 @@ TEST_PROGS := \
+ 	gtp.py \
+ 	icmp.sh \
+ 	icmp_redirect.sh \
++	inet_diag_all_netns.py \
+ 	io_uring_zerocopy_tx.sh \
+ 	ioam6.sh \
+ 	ip6_gre_headroom.sh \
+diff --git a/tools/testing/selftests/net/inet_diag_all_netns.py b/tools/testing/selftests/net/inet_diag_all_netns.py
+new file mode 100755
+index 000000000000..d69af415cbc5
+--- /dev/null
++++ b/tools/testing/selftests/net/inet_diag_all_netns.py
+@@ -0,0 +1,859 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: GPL-2.0
++"""Host-wide TCP socket dumps: SOCK_DIAG_BY_FAMILY_ALL_NETNS."""
 +
-+Allow host-wide TCP socket dumps with SOCK_DIAG_BY_FAMILY_ALL_NETNS.
-+The switch exists only in the initial network namespace. A request also
-+needs a NETLINK_SOCK_DIAG socket in that namespace and CAP_NET_ADMIN in the
-+initial user namespace, so enabling the switch grants nothing to a
-+container's network administrator. Ordinary per-namespace dumps are not
-+affected.
++import contextlib
++import ctypes
++import errno
++import os
++import platform
++import resource
++import socket
++import struct
++import time
++import traceback
 +
-+The switch is checked when a dump starts; a dump already running completes.
++from lib.py import ksft_run, ksft_exit, ksft_eq, ksft_true, ksft_pr
++from lib.py import ksft_variants, KsftNamedVariant, KsftSkipEx
++from lib.py import NetNSEnter, ctl_file_write, defer, ip
 +
-+Default: 0 (disabled)
++NETLINK_SOCK_DIAG = 4
++LOCAL, GLOBAL = 20, 22          # SOCK_DIAG_BY_FAMILY{,_ALL_NETNS}
++A_INFO, A_MD5, A_ULP, A_COOKIE = 2, 18, 19, 23
++REQ_BYTECODE, REQ_PROTOCOL = 1, 3
++NLMSG_ERROR, NLMSG_DONE = 2, 3
++NLM_F_DUMP_INTR = 0x10
++DUMP = 0x301                    # NLM_F_REQUEST | NLM_F_DUMP
++TCP_MD5SIG = 14
++ESTABLISHED, SYN_RECV, TIME_WAIT, LISTEN = 1, 3, 6, 10
++CLONE_NEWUSER = 0x10000000
++CLONE_NEWNET = 0x40000000
 +
- bpf_jit_enable
- --------------
- 
-diff --git a/include/linux/sock_diag.h b/include/linux/sock_diag.h
-index fcb6f43417bb..599057eda548 100644
---- a/include/linux/sock_diag.h
-+++ b/include/linux/sock_diag.h
-@@ -22,6 +22,8 @@ struct sock_diag_handler {
- 	int (*destroy)(struct sk_buff *skb, struct nlmsghdr *nlh);
- };
- 
-+extern u8 sysctl_sock_diag_all_netns;
++SYSCTL = "/proc/sys/net/core/sock_diag_all_netns"
++CHILD_EHASH = "/proc/sys/net/ipv4/tcp_child_ehash_entries"
++STRESS = bool(os.environ.get("INET_DIAG_ALL_NETNS_STRESS"))
++RDS_TCP_PORT = 16385            # rds_tcp listens here in every netns
++LIBC = ctypes.CDLL(None, use_errno=True)
++V4, V6 = socket.AF_INET, socket.AF_INET6
 +
- int sock_diag_register(const struct sock_diag_handler *h);
- void sock_diag_unregister(const struct sock_diag_handler *h);
- 
-diff --git a/net/core/sock_diag.c b/net/core/sock_diag.c
-index 3ab0266daf11..a23ada99f9e7 100644
---- a/net/core/sock_diag.c
-+++ b/net/core/sock_diag.c
-@@ -21,6 +21,8 @@ static const struct sock_diag_inet_compat __rcu *inet_rcv_compat;
- 
- static struct workqueue_struct *broadcast_wq;
- 
-+u8 sysctl_sock_diag_all_netns __read_mostly;
++# Two numbers that are not the same on every architecture.
++MACHINE = platform.machine()
++SO_NETNS_COOKIE = next((v for k, v in (("parisc", 0x4045), ("sparc", 0x50))
++                        if MACHINE.startswith(k)), 71)
++SYS_LISTNS = next((v for k, v in (("alpha", 580), ("mips", None))
++                   if MACHINE.startswith(k)), 470)
 +
- DEFINE_COOKIE(sock_cookie);
- 
- u64 __sock_gen_cookie(struct sock *sk)
-@@ -271,6 +273,11 @@ static int sock_diag_all_netns_check(struct sk_buff *skb,
- 		return -EPERM;
- 	}
- 
-+	if (!READ_ONCE(sysctl_sock_diag_all_netns)) {
-+		NL_SET_ERR_MSG(extack, "Disabled by net.core.sock_diag_all_netns");
-+		return -EACCES;
-+	}
 +
- 	if (nlmsg_len(nlh) < sizeof(*req))
- 		return -EINVAL;
- 
-diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
-index 375af3bc208a..ead86fb273ec 100644
---- a/net/core/sysctl_net_core.c
-+++ b/net/core/sysctl_net_core.c
-@@ -11,6 +11,7 @@
- #include <linux/sysctl.h>
- #include <linux/module.h>
- #include <linux/socket.h>
-+#include <linux/sock_diag.h>
- #include <linux/netdevice.h>
- #include <linux/ratelimit.h>
- #include <linux/vmalloc.h>
-@@ -436,6 +437,15 @@ proc_dolongvec_minmax_bpf_restricted(const struct ctl_table *table, int write,
- #endif
- 
- static struct ctl_table net_core_table[] = {
-+	{
-+		.procname	= "sock_diag_all_netns",
-+		.data		= &sysctl_sock_diag_all_netns,
-+		.maxlen		= sizeof(sysctl_sock_diag_all_netns),
-+		.mode		= 0644,
-+		.proc_handler	= proc_dou8vec_minmax,
-+		.extra1		= SYSCTL_ZERO,
-+		.extra2		= SYSCTL_ONE,
-+	},
- 	{
- 		.procname	= "mem_pcpu_rsv",
- 		.data		= &net_hotdata.sysctl_mem_pcpu_rsv,
++class Dump:
++    """One dump request, read one datagram at a time."""
++
++    seq = 0
++
++    def __init__(self, sk, command=GLOBAL, family=V4, protocol=6, flags=DUMP,
++                 attrs=b"", states=0xffffffff, port=0):
++        Dump.seq += 1
++        self.sk, self.command, self.seq = sk, command, Dump.seq
++        self.rows, self.datagrams, self.done = [], 0, False
++        req = struct.pack("=BBBBI", family, protocol, 1 << (A_INFO - 1), 0,
++                          states)
++        req += struct.pack("!HH", port, 0) + bytes(36) + b"\xff" * 8
++        sk.send(struct.pack("=IHHII", 16 + len(req) + len(attrs), command,
++                            flags, self.seq, 0) + req + attrs)
++
++    def step(self):
++        """Read one datagram. Returns True once NLMSG_DONE was seen."""
++        data, _, flags, _ = self.sk.recvmsg(1 << 20)
++        if flags & socket.MSG_TRUNC:
++            raise RuntimeError("truncated datagram")
++        self.datagrams += 1
++        pos = 0
++        while pos < len(data):
++            size, kind, nlflags, seq, _ = struct.unpack_from("=IHHII", data,
++                                                             pos)
++            body = data[pos + 16:pos + size]
++            pos += (size + 3) & ~3
++            if seq != self.seq:
++                raise RuntimeError("wrong sequence number")
++            if nlflags & NLM_F_DUMP_INTR:
++                raise RuntimeError("dump interrupted")
++            if kind == NLMSG_ERROR:
++                err = struct.unpack_from("=i", body)[0]
++                if err:
++                    raise OSError(-err, os.strerror(-err))
++            elif kind == NLMSG_DONE:
++                err = struct.unpack_from("=i", body)[0]
++                if err < 0:
++                    raise OSError(-err, os.strerror(-err))
++                self.done = True
++            else:
++                self.rows.append(self.decode_row(self.command, kind, body))
++        return self.done
++
++    @staticmethod
++    def decode_row(command, kind, body):
++        if kind != command:
++            raise RuntimeError(f"unexpected message type {kind}")
++        attrs, pos = {}, 72
++        if len(body) < pos:
++            raise ValueError("short record")
++        while pos < len(body):
++            if len(body) - pos < 4:
++                raise ValueError("short attribute")
++            size, attr = struct.unpack_from("=HH", body, pos)
++            attr &= 0x3fff
++            if size < 4 or pos + size > len(body):
++                raise ValueError("invalid attribute length")
++            if attr == A_COOKIE and attr in attrs:
++                raise ValueError("duplicate cookie")
++            attrs[attr] = body[pos + 4:pos + size]
++            pos += (size + 3) & ~3
++        cookie = attrs.get(A_COOKIE)
++        if (cookie is not None) != (command == GLOBAL):
++            raise ValueError("netns cookie present in the wrong mode")
++        if cookie is not None:
++            if len(cookie) != 8:
++                raise ValueError("invalid cookie length")
++            cookie = struct.unpack("=Q", cookie)[0]
++        return cookie, body, attrs
++
++    def finish(self):
++        end = time.monotonic() + 30
++        while not self.step():
++            if time.monotonic() > end:
++                raise RuntimeError("dump did not complete in 30 seconds")
++        return self.rows
++
++
++def diag_socket():
++    sk = socket.socket(socket.AF_NETLINK, socket.SOCK_RAW, NETLINK_SOCK_DIAG)
++    sk.settimeout(10)
++    sk.bind((0, 0))
++    return sk
++
++
++def dump(**kwargs):
++    with diag_socket() as sk:
++        return Dump(sk, **kwargs).finish()
++
++
++def dump_errno(sk=None, **kwargs):
++    try:
++        if sk:
++            Dump(sk, **kwargs).finish()
++        else:
++            dump(**kwargs)
++    except OSError as e:
++        return e.errno
++    return 0
++
++
++def identity(row):
++    """Family, state and socket ID; TCP_INFO and timers are racy."""
++    return row[1][:2] + row[1][4:52]
++
++
++def by_cookie(rows):
++    out = {}
++    for row in rows:
++        out.setdefault(row[0], []).append(identity(row))
++    return out
++
++
++def stalled_dump(sk, **kwargs):
++    """Start a dump the reader does not drain; it must still be unfinished."""
++    sk.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4096)
++    req = Dump(sk, **kwargs)
++    data = sk.recv(1 << 20, socket.MSG_PEEK)
++    pos = 0
++    while pos < len(data):
++        size, kind = struct.unpack_from("=IH", data, pos)
++        if kind in (NLMSG_ERROR, NLMSG_DONE):
++            raise RuntimeError("dump finished before it could stall")
++        pos += (size + 3) & ~3
++    return req
++
++
++class Namespace:
++    """A netns with TCP sockets and a veth peer that shows when it is gone."""
++
++    count = 0
++
++    def __init__(self, private=False, conns=3, families=(V4, V6)):
++        Namespace.count += 1
++        self.name = f"idan-{os.getpid()}-{Namespace.count}"
++        self.link = f"idan{Namespace.count}"
++        self.socks, self.alive = [], False
++        with open(CHILD_EHASH, encoding="ascii") as f:
++            saved = f.read()
++        try:
++            with open(CHILD_EHASH, "w", encoding="ascii") as f:
++                f.write("4096" if private else "0")
++            ip(f"netns add {self.name}")
++        finally:
++            with open(CHILD_EHASH, "w", encoding="ascii") as f:
++                f.write(saved)
++        self.alive = True
++        defer(self.delete)
++        ip(f"link add {self.link} type veth peer name peer netns {self.name}")
++        ip("link set lo up", ns=self.name)
++        with NetNSEnter(self.name):
++            with open("/proc/sys/net/ipv4/tcp_ehash_entries",
++                      encoding="ascii") as f:
++                if (int(f.read()) > 0) != private:
++                    raise KsftSkipEx("could not select the ehash mode")
++            for family in families:
++                listener = self.listen(family)
++                for _ in range(conns):
++                    self.connect(listener)
++                bound = socket.socket(family, socket.SOCK_STREAM)
++                bound.bind(("127.0.0.1" if family == V4 else "::1", 0))
++                self.socks.append(bound)
++            self.cookie = struct.unpack("=Q", self.socks[0].getsockopt(
++                socket.SOL_SOCKET, SO_NETNS_COOKIE, 8))[0]
++
++    def listen(self, family, address=None):
++        listener = socket.socket(family, socket.SOCK_STREAM)
++        if family == V6:
++            listener.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
++        listener.bind((address or ("127.0.0.1" if family == V4 else "::1"), 0))
++        listener.listen(128)
++        self.socks.append(listener)
++        return listener
++
++    def connect(self, listener):
++        client = socket.socket(listener.family, socket.SOCK_STREAM)
++        client.connect(listener.getsockname())
++        server, _ = listener.accept()
++        self.socks += [client, server]
++        return client, server
++
++    def local(self, family):
++        """What a dump from inside the namespace reports."""
++        with NetNSEnter(self.name):
++            return {identity(r) for r in dump(command=LOCAL, family=family)}
++
++    def close_sockets(self):
++        # Reset rather than FIN, so no TIME_WAIT socket is left behind.
++        for sk in self.socks:
++            sk.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER,
++                          struct.pack("=ii", 1, 0))
++            sk.close()
++        self.socks = []
++
++    def unlink(self):
++        """Drop the name; sockets held by this process keep the netns alive."""
++        if self.alive:
++            ip(f"netns del {self.name}")
++            self.alive = False
++
++    def delete(self):
++        self.close_sockets()
++        self.unlink()
++
++    def gone(self):
++        return not os.path.exists(f"/sys/class/net/{self.link}")
++
++    def wait_gone(self, comment):
++        end = time.monotonic() + 10
++        while not self.gone() and time.monotonic() < end:
++            time.sleep(0.01)
++        ksft_true(self.gone(), comment)
++
++
++def enable():
++    if os.path.exists(SYSCTL):
++        ctl_file_write(SYSCTL, "1")
++
++
++def in_child(func):
++    """Run func() in a forked child and return its integer result."""
++    rfd, wfd = os.pipe()
++    pid = os.fork()
++    if pid == 0:
++        try:
++            os.write(wfd, struct.pack("=i", func()))
++        except BaseException:
++            traceback.print_exc()
++        finally:
++            os._exit(0)
++    os.close(wfd)
++    data = os.read(rfd, 4)
++    os.close(rfd)
++    os.waitpid(pid, 0)
++    if len(data) != 4:
++        raise RuntimeError("child failed")
++    return struct.unpack("=i", data)[0]
++
++
++def drop_privileges():
++    os.setgroups([])
++    os.setgid(65534)
++    os.setuid(65534)
++
++
++def enter_userns():
++    uid, gid = os.getuid(), os.getgid()
++    if LIBC.unshare(CLONE_NEWUSER):
++        raise OSError(ctypes.get_errno(), "unshare")
++    for path, text in (("setgroups", "deny"), ("uid_map", f"0 {uid} 1"),
++                       ("gid_map", f"0 {gid} 1")):
++        with open(f"/proc/self/{path}", "w", encoding="ascii") as f:
++            f.write(text)
++
++
++def test_sysctl():
++    """Exercise admission with and without the optional host switch."""
++    if not os.path.exists(SYSCTL):
++        ksft_eq(dump_errno(states=0), 0, "capability-only admission without sysctl")
++        return
++    with open(SYSCTL, encoding="ascii") as f:
++        ksft_eq(f.read().strip(), "0", "default")
++    ksft_eq(dump_errno(), errno.EACCES, "disabled")
++    enable()
++    try:
++        with open(SYSCTL, "w", encoding="ascii") as f:
++            f.write("2")
++    except OSError as e:
++        ksft_eq(e.errno, errno.EINVAL, "out of range")
++    else:
++        ksft_true(False, "out-of-range value accepted")
++    ksft_eq(dump(states=0), [], "no states requested")
++
++    ns = Namespace(conns=150, families=(V4,))
++    with diag_socket() as sk:
++        req = stalled_dump(sk)
++        with open(SYSCTL, "w", encoding="ascii") as f:
++            f.write("0")
++        ksft_eq(dump_errno(), errno.EACCES, "new dump after disable")
++
++        def reader():
++            drop_privileges()
++            req.finish()
++            return len(req.rows)
++        ksft_true(in_child(reader) >= len(ns.local(V4)),
++                  "admitted dump completes after disable and setuid")
++    with open(SYSCTL, "w", encoding="ascii") as f:
++        f.write("1")
++
++
++def cookie_attr(payload):
++    return struct.pack("=HH", 4 + len(payload), A_COOKIE) + payload + bytes(-len(payload) % 4)
++
++
++wide_cookie = 0x123456789abcdef0
++valid_attr = cookie_attr(struct.pack("=Q", wide_cookie))
++
++
++@ksft_variants([
++    KsftNamedVariant("positive-wide", "upper cookie bits survive", valid_attr, wide_cookie),
++    KsftNamedVariant("negative-missing", "global cookie required", b"", ValueError),
++    KsftNamedVariant("corner-duplicate", "cookie must be unique", valid_attr * 2, ValueError),
++    KsftNamedVariant("boundary-short", "seven cookie bytes", cookie_attr(bytes(7)), ValueError),
++    KsftNamedVariant("boundary-long", "nine cookie bytes", cookie_attr(bytes(9)), ValueError),
++])
++def test_decoder(description, attrs, expected):
++    try:
++        got = Dump.decode_row(GLOBAL, GLOBAL, bytes(72) + attrs)[0]
++    except ValueError:
++        got = ValueError
++    ksft_eq(got, expected, description)
++
++
++def request_cases():
++    """Malformed and unsupported requests are refused."""
++    dev_cond = struct.pack("=HHBBHI", 12, REQ_BYTECODE, 9, 8, 12, 1)
++    cases = [
++        {"description": "IPv6 TCP dump", "expected": 0, "request": {"family": V6}},
++        {"description": "plain TCP dump", "expected": 0, "request": {}},
++        {"description": "not a dump", "expected": errno.EOPNOTSUPP,
++         "request": {"flags": 1}},
++        {"description": "AF_UNIX", "expected": errno.EAFNOSUPPORT,
++         "request": {"family": socket.AF_UNIX}},
++        {"description": "UDP", "expected": errno.EPROTONOSUPPORT,
++         "request": {"protocol": 17}},
++        {"description": "UDP by protocol attribute",
++         "expected": errno.EPROTONOSUPPORT,
++         "request": {"attrs": struct.pack("=HHI", 8, REQ_PROTOCOL, 17)}},
++        {"description": "malformed bytecode", "expected": errno.EINVAL,
++         "request": {"attrs": struct.pack("=HHI", 8, REQ_BYTECODE,
++                                          0xffffffff)}},
++        {"description": "device condition", "expected": errno.EINVAL,
++         "request": {"attrs": dev_cond}},
++        {"description": "device condition, local dump", "expected": 0,
++         "request": {"attrs": dev_cond, "command": LOCAL}},
++    ]
++    return [KsftNamedVariant(c["description"].lower().replace(" ", "_"), c) for c in cases]
++
++
++@ksft_variants([
++    KsftNamedVariant("protocol", {"protocol": 17}, errno.EPROTONOSUPPORT,
++                     "Host-wide dumps require TCP"),
++    KsftNamedVariant("device", {"attrs": struct.pack("=HHBBHI", 12, REQ_BYTECODE,
++                                                     9, 8, 12, 1)},
++                     errno.EINVAL, "Device filters are namespace-local"),
++])
++def test_extack(request, expected, message):
++    """Check the extended ACK delivered to the requesting socket."""
++    enable()
++    sol_netlink, cap_ack, ext_ack = 270, 10, 11
++    with diag_socket() as sk:
++        sk.setsockopt(sol_netlink, cap_ack, 1)
++        sk.setsockopt(sol_netlink, ext_ack, 1)
++        req = Dump(sk, **request)
++        data = sk.recv(4096)
++    length, kind, flags, seq, _, error = struct.unpack_from("=IHHIIi", data)
++    ksft_eq((kind, seq, error), (NLMSG_ERROR, req.seq, -expected), message)
++    # Capped ACKs have a struct nlmsgerr followed immediately by TLVs.
++    ksft_eq(flags & 0x300, 0x300, "NLM_F_CAPPED and NLM_F_ACK_TLVS")
++    attrs = {}
++    pos = 36
++    while pos < length:
++        size, attr = struct.unpack_from("=HH", data, pos)
++        if size < 4 or pos + size > length:
++            raise ValueError("invalid extended ACK attribute")
++        attrs[attr] = data[pos + 4:pos + size]
++        pos += (size + 3) & ~3
++    ksft_eq(attrs.get(1), message.encode() + bytes(1), "NLMSGERR_ATTR_MSG")
++
++
++@ksft_variants(request_cases())
++def test_requests(case):
++    enable()
++    ksft_eq(dump_errno(**case["request"]), case["expected"], case["description"])
++
++
++@ksft_variants([
++    KsftNamedVariant("dump_errno", "host root, init_net",
++                     "dump_errno", 0),
++    KsftNamedVariant("negative-netns", "host admin with a child-netns socket",
++                     "other_netns", errno.EPERM),
++    KsftNamedVariant("negative-userns", "root of a child user namespace",
++                     "userns_root", errno.EPERM),
++    KsftNamedVariant("corner-opener", "unprivileged opener, privileged sender",
++                     "borrowed_socket", errno.EPERM),
++    KsftNamedVariant("unprivileged", "unprivileged user",
++                     "unprivileged", errno.EPERM),
++    KsftNamedVariant("unprivileged_bad_request", "credentials checked before family and flags",
++                     "unprivileged_bad_request", errno.EPERM),
++    KsftNamedVariant("unprivileged_local", "unprivileged user, local dump",
++                     "unprivileged_local", 0),
++    KsftNamedVariant("dropped_sender", "privileged opener, unprivileged sender",
++                     "dropped_sender", errno.EPERM),
++    KsftNamedVariant("sysctl_visible", "host sysctl hidden in child netns",
++                     "sysctl_visible", 0),
++])
++def test_authorization(description, action, expected):
++    """Only host CAP_NET_ADMIN on an init_net socket is admitted."""
++    ns = Namespace(conns=0)
++
++    def sysctl_visible():
++        with NetNSEnter(ns.name):
++            return int(os.path.exists(SYSCTL))
++
++    def other_netns():
++        with NetNSEnter(ns.name):
++            return dump_errno()
++
++    def unprivileged():
++        drop_privileges()
++        return dump_errno()
++
++    def unprivileged_bad_request():
++        drop_privileges()
++        return dump_errno(family=socket.AF_UNIX, flags=1)
++
++    def unprivileged_local():
++        drop_privileges()
++        return dump_errno(command=LOCAL)
++
++    def userns_root():
++        enter_userns()
++        return dump_errno()
++
++    def borrowed_socket():
++        # Opened without privilege, used by root: the opener's creds count.
++        ours, theirs = socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
++        pid = os.fork()
++        if pid == 0:
++            try:
++                drop_privileges()
++                with diag_socket() as sk:
++                    socket.send_fds(theirs, [b"fd"], [sk.fileno()])
++            finally:
++                os._exit(0)
++        _, fds, _, _ = socket.recv_fds(ours, 8, 1)
++        os.waitpid(pid, 0)
++        with socket.socket(fileno=fds[0]) as sk:
++            sk.settimeout(10)
++            return dump_errno(sk)
++
++    def dropped_sender():
++        with diag_socket() as sk:
++            drop_privileges()
++            return dump_errno(sk)
++
++    actions = {
++        "other_netns": other_netns,
++        "userns_root": userns_root,
++        "borrowed_socket": borrowed_socket,
++        "dump_errno": dump_errno,
++        "unprivileged": unprivileged,
++        "unprivileged_local": unprivileged_local,
++        "unprivileged_bad_request": unprivileged_bad_request,
++        "dropped_sender": dropped_sender,
++        "sysctl_visible": sysctl_visible,
++    }
++    enable()
++    ksft_eq(in_child(actions[action]), expected, description)
++
++
++def test_parity():
++    """A global dump equals the union of per-namespace dumps."""
++    enable()
++    spaces = [Namespace() for _ in range(8)]
++    spaces.append(Namespace(conns=150))
++    spaces += [Namespace(private=True, conns=40) for _ in range(2)]
++    kept = Namespace(private=True)
++
++    with NetNSEnter(spaces[0].name):
++        md5 = spaces[0].listen(V4)
++        addr = struct.pack("=H", V4) + bytes(2)
++        addr += socket.inet_aton("127.0.0.2") + bytes(120)
++        key = b"inet-diag-selftest"
++        md5.setsockopt(socket.IPPROTO_TCP, TCP_MD5SIG, addr +
++                       struct.pack("=BBHi", 0, 0, len(key), 0) +
++                       key.ljust(80, b"\0"))
++        local = dump(command=LOCAL)
++        ksft_true(any(A_MD5 in row[2] for row in local), "MD5 fixture")
++
++    expected = {(f, ns.cookie): ns.local(f)
++                for ns in spaces + [kept] for f in (V4, V6)}
++    # Only the sockets this process holds keep this namespace alive.
++    kept.unlink()
++
++    with diag_socket() as sk:
++        for family in (V4, V6):
++            req = Dump(sk, family=family)
++            got = by_cookie(req.finish())
++            ksft_true(req.datagrams > 2, "multipart dump")
++            for row in req.rows:
++                ksft_eq(row[1][0], family, "family filter")
++                ksft_true(A_MD5 not in row[2] and A_ULP not in row[2],
++                          "no MD5 keys or ULP data")
++                if row[1][1] == ESTABLISHED:
++                    ksft_true(A_INFO in row[2], "TCP_INFO")
++            for (fam, cookie), want in expected.items():
++                if fam != family:
++                    continue
++                have = got.get(cookie, [])
++                ksft_eq(len(have), len(set(have)), "no duplicates")
++                ksft_eq(set(have), want, f"netns {cookie} family {family}")
++
++    for _ in range(3):
++        rows = dump(states=1 << LISTEN)
++        ksft_true(rows and all(r[1][1] == LISTEN for r in rows),
++                  "state filter")
++
++
++def listns_net():
++    """IDs of the network namespaces listns() reports to host root."""
++    if SYS_LISTNS is None:
++        raise KsftSkipEx(f"listns() number not known on {MACHINE}")
++    ids, last = [], 0
++    while True:
++        req = struct.pack("=IIQIIQ", 32, 0, last, CLONE_NEWNET, 0, 0)
++        buf = (ctypes.c_uint64 * 256)()
++        got = LIBC.syscall(ctypes.c_long(SYS_LISTNS), ctypes.c_char_p(req),
++                           buf, ctypes.c_size_t(256), ctypes.c_uint(0))
++        if got < 0:
++            # ENOENT: nothing after the last ID of a full batch.
++            if last and ctypes.get_errno() == errno.ENOENT:
++                return ids
++            raise OSError(ctypes.get_errno(), "listns")
++        ids += list(buf[:got])
++        if got < len(buf):
++            return ids
++        last = ids[-1]
++
++
++def test_socket_only_netns():
++    """listns() skips a netns that only a socket keeps alive; the dump
++    reports its sockets."""
++    enable()
++    ns = Namespace(conns=1)
++    try:
++        listed = ns.cookie in listns_net()
++    except OSError as e:
++        if e.errno == errno.ENOSYS:
++            raise KsftSkipEx("no listns()") from e
++        raise
++    ksft_true(listed, "named netns is listed by listns()")
++    want = ns.local(V4)
++    ns.unlink()
++    ksft_true(ns.cookie not in listns_net(),
++              "socket-only netns is not listed by listns()")
++    got = by_cookie(dump())
++    ksft_eq(set(got.get(ns.cookie, [])), want, "socket-only netns is dumped")
++
++
++def test_kernel_socket():
++    """A kernel listener holds no netns reference and is still reported."""
++    enable()
++    ns = Namespace(conns=0)
++    query = {"family": V6, "states": 1 << LISTEN, "port": RDS_TCP_PORT}
++    with NetNSEnter(ns.name):
++        want = {identity(row) for row in dump(command=LOCAL, **query)}
++    if not want:
++        raise KsftSkipEx("no kernel TCP listener, needs CONFIG_RDS_TCP")
++    got = by_cookie(dump(**query))
++    ksft_eq(set(got.get(ns.cookie, [])), want, "kernel listener")
++    # Its namespace can go away while a dump is in flight.
++    for _ in range(50 if STRESS else 5):
++        victim = Namespace(conns=0)
++        with diag_socket() as sk:
++            req = Dump(sk, **query)
++            victim.delete()
++            req.finish()
++
++
++def poll_for(cookie, state, port):
++    """Dump until a socket in @state on @port shows up with @cookie."""
++    end = time.monotonic() + 5
++    while time.monotonic() < end:
++        rows = dump(states=1 << state, port=port)
++        if any(r[0] == cookie and r[1][1] == state for r in rows):
++            return True
++        time.sleep(0.01)
++    return False
++
++
++def make_timewait(ns):
++    """Leave a TIME_WAIT socket in @ns and return its local port."""
++    with NetNSEnter(ns.name):
++        listener = socket.socket(V4, socket.SOCK_STREAM)
++        listener.bind(("127.0.0.1", 0))
++        listener.listen(1)
++        client = socket.socket(V4, socket.SOCK_STREAM)
++        client.connect(listener.getsockname())
++        server, _ = listener.accept()
++        port = client.getsockname()[1]
++        client.shutdown(socket.SHUT_WR)
++        server.recv(1)
++        server.close()
++        client.recv(1)
++        client.close()
++        listener.close()
++    return port
++
++
++def make_request(ns):
++    """Leave a request socket in @ns: a SYN from a peer that never answers."""
++    ip("link add reqdev type dummy", ns=ns.name)
++    ip("addr add 10.23.0.1/24 dev reqdev", ns=ns.name)
++    ip("link set reqdev up", ns=ns.name)
++    with NetNSEnter(ns.name):
++        listener = ns.listen(V4, "10.23.0.1")
++        port = listener.getsockname()[1]
++        src, dst = socket.inet_aton("10.23.0.2"), socket.inet_aton("10.23.0.1")
++        tcp = struct.pack("!HHIIBBHHH", 40000, port, 123, 0, 80, 2, 4096, 0, 0)
++        pseudo = src + dst + struct.pack("!BBH", 0, 6, len(tcp)) + tcp
++        total = sum(struct.unpack("!16H", pseudo))
++        while total >> 16:
++            total = (total & 0xffff) + (total >> 16)
++        tcp = tcp[:16] + struct.pack("!H", ~total & 0xffff) + tcp[18:]
++        hdr = struct.pack("!BBHHHBBH", 0x45, 0, 40, 1, 0, 64, 6, 0) + src + dst
++        with socket.socket(V4, socket.SOCK_RAW, socket.IPPROTO_RAW) as raw:
++            raw.sendto(hdr + tcp, ("10.23.0.1", 0))
++    return port
++
++
++@ksft_variants([KsftNamedVariant("shared", False),
++                KsftNamedVariant("private", True)])
++def test_minisocks(private):
++    """TIME_WAIT and request sockets carry their namespace's cookie."""
++    enable()
++    ns = Namespace(private=private)
++    ksft_true(poll_for(ns.cookie, TIME_WAIT, make_timewait(ns)), "TIME_WAIT")
++    ksft_true(poll_for(ns.cookie, SYN_RECV, make_request(ns)), "SYN_RECV")
++
++
++@ksft_variants([KsftNamedVariant("shared", False),
++                KsftNamedVariant("private", True)])
++def test_stalled_reader(private):
++    """A reader that stops reading does not delay namespace teardown."""
++    enable()
++    bulk = Namespace(conns=150, families=(V4,))
++    victim = Namespace(private=private)
++    with diag_socket() as sk:
++        req = stalled_dump(sk)
++        victim.delete()
++        victim.wait_gone("teardown while a dump is stalled")
++        got = by_cookie(req.finish())
++        ksft_true(req.datagrams > 2, "dump was multipart")
++        ksft_eq(set(got[bulk.cookie]), bulk.local(V4), "rest of the dump")
++
++    # Closing an unfinished dump has nothing to release either.
++    for _ in range(8):
++        other = Namespace(private=private)
++        with diag_socket() as sk:
++            stalled_dump(sk)
++            other.delete()
++        other.wait_gone("teardown after a dump was abandoned")
++
++
++def test_private_netns_dies_mid_walk():
++    """The walk moves on, from bucket zero, when its namespace goes away."""
++    enable()
++    first = Namespace(private=True, conns=150, families=(V4,))
++    second = Namespace(private=True, conns=60, families=(V4,))
++    total = sum(1 for i in first.local(V4) if i[1] == ESTABLISHED)
++    want = second.local(V4)
++    with diag_socket() as sk:
++        req = stalled_dump(sk, states=1 << ESTABLISHED)
++        req.step()
++        seen = len(by_cookie(req.rows).get(first.cookie, []))
++        if not 0 < seen < total:
++            raise KsftSkipEx(f"dump did not stop inside the table: {seen}")
++        first.delete()
++        first.wait_gone("teardown of the namespace being walked")
++        got = by_cookie(req.finish())
++    ksft_true(len(got[first.cookie]) < total, "dead namespace is partial")
++    have = got.get(second.cookie, [])
++    ksft_eq(len(have), len(set(have)), "no duplicates")
++    ksft_eq(set(have), {i for i in want if i[1] == ESTABLISHED},
++            "next namespace walked in full")
++
++
++def test_netns_created_mid_dump():
++    """Allocate a private ID above the admitted limit while a reader is paused."""
++    enable()
++    Namespace(conns=150, families=(V4,))
++    with diag_socket() as sk:
++        req = stalled_dump(sk)
++        shared = Namespace(conns=20, families=(V4,))
++        private = Namespace(private=True, conns=20, families=(V4,))
++        got = by_cookie(req.finish())
++    for ns in (shared, private):
++        have = got.get(ns.cookie, [])
++        ksft_eq(len(have), len(set(have)), "no duplicates")
++        ksft_true(set(have) <= ns.local(V4), "only its own sockets")
++    ksft_true(all(i[1] != ESTABLISHED for i in got.get(private.cookie, [])),
++              "new private table excluded from admitted dump")
++    fresh = by_cookie(dump(states=1 << ESTABLISHED))
++    ksft_eq(set(fresh[private.cookie]),
++            {i for i in private.local(V4) if i[1] == ESTABLISHED},
++            "new private table included in next dump")
++
++
++def test_concurrent_dumps():
++    """Two dumps on separate sockets do not disturb each other."""
++    enable()
++    spaces = [Namespace(conns=60, families=(V4,)),
++              Namespace(private=True, conns=60, families=(V4,))]
++    with diag_socket() as sk1, diag_socket() as sk2:
++        reqs = [Dump(sk1), Dump(sk2)]
++        while not all(r.done for r in reqs):
++            for req in reqs:
++                if not req.done:
++                    req.step()
++        for req in reqs:
++            got = by_cookie(req.rows)
++            for ns in spaces:
++                have = got.get(ns.cookie, [])
++                ksft_eq(len(have), len(set(have)), "no duplicates")
++                ksft_eq(set(have), ns.local(V4), f"netns {ns.cookie}")
++
++
++def test_many_namespaces():
++    """Enumerating many namespaces without private tables stays cheap."""
++    enable()
++    count = 2000 if STRESS else 200
++    spaces = [Namespace(conns=0, families=(V4,)) for _ in range(count)]
++    began = time.monotonic()
++    got = by_cookie(dump(states=1 << LISTEN))
++    elapsed = time.monotonic() - began
++    ksft_pr(f"{count} namespaces dumped in {elapsed:.3f}s")
++    ksft_true(elapsed < 30, "dump deadline")
++    ksft_eq(sum(1 for ns in spaces if len(got.get(ns.cookie, [])) == 1),
++            count, "one listener per namespace")
++
++
++def churn_worker(rounds):
++    """Create and destroy namespaces that hold TIME_WAIT and request sockets."""
++    Namespace.count += 10000   # names the parent will not reuse
++    for i in range(rounds):
++        ns = Namespace(private=bool(i % 2), conns=4, families=(V4,))
++        make_timewait(ns)
++        make_request(ns)
++        # FIN, not reset: leave more TIME_WAIT sockets for netns exit to purge.
++        for sk in ns.socks:
++            sk.close()
++        ns.socks = []
++        ns.unlink()
++    return 0
++
++
++def test_churn():
++    """Dumps stay safe and complete while namespaces come and go."""
++    enable()
++    Namespace(conns=150, families=(V4,))
++    rounds = 128 if STRESS else 24
++    rfd, wfd = os.pipe()
++    pid = os.fork()
++    if pid == 0:
++        status = 1
++        try:
++            status = churn_worker(rounds)
++        finally:
++            os.write(wfd, b"x")
++            os._exit(status)
++    os.close(wfd)
++    os.set_blocking(rfd, False)
++    dumps = 0
++    while True:
++        for family, states in ((V4, 0xffffffff), (V6, 0xffffffff),
++                               (V4, (1 << TIME_WAIT) | (1 << SYN_RECV))):
++            rows = dump(family=family, states=states)
++            ksft_true(all(row[0] for row in rows), "every record is tagged")
++            dumps += 1
++        with contextlib.suppress(BlockingIOError):
++            os.read(rfd, 1)
++            break
++    os.close(rfd)
++    _, status = os.waitpid(pid, 0)
++    ksft_eq(os.waitstatus_to_exitcode(status), 0, "churn worker")
++    ksft_pr(f"{dumps} dumps across {rounds} namespace generations")
++
++
++def main():
++    if os.geteuid() != 0:
++        raise SystemExit("this test must run as root")
++    _, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
++    resource.setrlimit(resource.RLIMIT_NOFILE, (hard, hard))
++    cases = [
++        test_decoder,
++        test_sysctl,
++        test_requests,
++        test_extack,
++        test_authorization,
++        test_parity,
++        test_socket_only_netns,
++        test_minisocks,
++        test_kernel_socket,
++        test_stalled_reader,
++        test_private_netns_dies_mid_walk,
++        test_netns_created_mid_dump,
++        test_concurrent_dumps,
++        test_many_namespaces,
++        test_churn,
++    ]
++    if not os.path.exists(SYSCTL) and dump_errno(states=0):
++        def test_unsupported():
++            raise KsftSkipEx("kernel lacks SOCK_DIAG_BY_FAMILY_ALL_NETNS")
++        cases = [test_unsupported]
++    ksft_run(cases)
++    ksft_exit()
++
++
++if __name__ == "__main__":
++    main()
