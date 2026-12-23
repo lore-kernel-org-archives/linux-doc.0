@@ -1,95 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035277;
-	b=ckCaDTiAmFPQAbMVSp1JrbsF4HJz9ZpJpvA2gZvcfRtYPBrlpXa7xj+3gkOyNQr3AZ2X
-	 pyQ3HNzv+OVxpfDMTpICB+HqcPdfF4v/ZwIIvXNTfUpmAt5FU1si/gGVA9+49/TcR9tih
-	 oO8u+hjPbusrE3uOmZxLUrtIy11fD7avdf2yQ3x+G9nX3L3FdikkZf78qfOLpEvhcMlej
-	 Fyt8H76FzNRAPy9NTnTS1sRe4c79DkotaQF+gn/rusd2TJlEINwlMTqBOkBGZkBxyggef
-	 er0hfUTzYVmO8SJRKC96FrOLtduz2ipavhBJzWAaQhrqtvyI9EwEHFJQ6ObWTSQ0zvg==
+	t=1798036875;
+	b=0CXzerndMYauU2rpriDFRUxUlwroD2bpNBBLtq5RWmHaZ+5+52C3yOJ1M8FoaqxWssqz
+	 /whcd2fsWIKj4iKZ20FCu6SxpJVWJLaNmYK08Kb05Plq5EulZc6fVcAz35heGhHTnTFug
+	 RdavUG9XwSrlN68pZyK9AcS1BGYmDPPsEYq9rPZ5ZOIm+QlwMSZPY3bif+RccKshBk6QZ
+	 z5IfaG9GykSrPJ5lfZw3aLlYQWPYdaoJFTRU0P72Kk/m+3aFL01+N7LH0u+3lHkjm2hRY
+	 EvzgE13U9IWPVFUGsKNW+JLCyEz+/ON2Amxe0GtkHm9gJ+9wx3lOVQ31IV0yS1AUfnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035277;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=wqlO69TuWSLAnwXuK1PPuRulnQ1A40X05UXTYIyETps=;
-	b=zFr0PghYJO5zEx+lQfqB6bS1dKEFNWnvpMSCTfSYNXPias6x44DL/EN1CXR4kzSL4gld
-	 XiubWY5x22qRf+UwBGP4jA3Kb08wgWs8Kwgl71whNWX8dR113ZdaEIRYLiwOPRLjpbdWV
-	 F69Fie2vp83T8kQu18y0Ne7H7rwteEsXhnhW+bYADjp2eCeV8E1DlraxdwLc0yptL3ei2
-	 q5E5Wx0ZSsF/4mvmZwk/54vPo2ziaMgVO5ikbNFibhn1VMu5TMubYhwz6BSfy6V2XJ0S2
-	 VEDIG7cFQzVsAKPev6FglHe3Vz6X2qeYh++XcX6lpieQA51x4AyJbM9VbUmcuzXXmlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036875;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Q3sHD0EwGMDh9nHQBMrQNFrcuDUk1+A5aoxOBE++I/k=;
+	b=AihDNvC6bWwNptKnJRbxnAueuEkWVXAK6CaeEqEBAyjOtCxDz7W/Ad0IO0WYxwOCkjeC
+	 e+UUNHBV2HCMLlIPZq8MZBpkU/HZz2rY1x9opm+14I12YAExy9iKdKi5dCUExtY+ERw6E
+	 veLl0mHc1X2XCPE8mdJ5FLEEhJBCABz7aOwKwvIrkGU/uXoTfOWC9T0sg0v6jAWOH3VQM
+	 a2ArXjSocHl9DYPBzl7ehhGhaaWq6NoUBp1mv/Dat8jKQwf/ZLbgaesiwg4s1Kc0xNh49
+	 W91dIDYNDlxAWnmDIm7qF4ISfTvw7jvyw5qkkpBfKuNSlGoHwRDBALt1LfDVOoKCMqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jDPAPE1z;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQSx1wEr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5A7606A31F;
-	Wed, 23 Dec 2026 14:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B5A7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F094606A31A;
+	Wed, 23 Dec 2026 14:41:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jDPAPE1z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798035276; x=1829571276;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=wqlO69TuWSLAnwXuK1PPuRulnQ1A40X05UXTYIyETps=;
-  b=jDPAPE1zeT/PwrGjRLIjTd8m4me50VKAVHDLwLRfikOSVsK8SsYrq6TX
-   lgO7y2WUU1DLgbX5RodMWylIwELfGavrHyG0mtuLSuMSjRsI+UT606BtL
-   hJ5nHpdSDQzhyaAuwQQvY0FQY412p+0G/vjJr1SFz3zy4IYOJ4iKxC8Q4
-   E4gfANkx8ewZ8i5S9O8drHZ8OWQXFgUAFELwCkg7Ck6P9cdIa4PoXupHK
-   OuWgZIqMEDWDrwhdvBlYkdT6y4HSRAOHNyKAO6DVg/RoSkkhlVgKl+swI
-   KiW+9I+YOufAHgQMETjv9DwyDMqgN7bIZ3CZX+ouS8oV4n97T3pkczVFF
-   Q==;
-X-CSE-ConnectionGUID: uziHzHZnSLeQJzuXy6ruUA==
-X-CSE-MsgGUID: GD3MqhccTCGuUYYFbdRcyw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7071014"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7071014"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:14:35 -0800
-X-CSE-ConnectionGUID: tMFqS5wpQl21ZAwzMh5loQ==
-X-CSE-MsgGUID: p656A9ihSK+cRBaqld1IOA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="16465065"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 23 Dec 2026 06:14:30 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgN6p-000000001Kh-22Np;
-	Wed, 23 Dec 2026 14:14:27 +0000
-Date: Wed, 23 Dec 2026 15:14:06 +0100
-From: kernel test robot <lkp@intel.com>
-To: Kai-Heng Feng <kaihengf@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"H. Peter Anvin" <hpa@zytor.com>, Rob Herring <robh@kernel.org>,
-	Jon Mason <mason@myri.com>, Jesse Barnes <jbarnes@virtuousgeek.org>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	mochs@nvidia.com, Kai-Heng Feng <kaihengf@nvidia.com>
-Subject: Re: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
-Message-ID: <20261223150321.UueM8jxd-lkp@intel.com>
-References: <20261222081254.35582-4-kaihengf@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQSx1wEr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9AA31F000D9;
+	Wed, 23 Dec 2026 14:41:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798036874;
+	bh=Q3sHD0EwGMDh9nHQBMrQNFrcuDUk1+A5aoxOBE++I/k=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=eQSx1wEr2IE1/zJPiWBQDMuRNXJb35GM0jx15Krkec11VykB1GeFo6Bvmt6NUKiRz
+	 A8dmM4ZueHM3ksTCKF2wIcexhN/JDEGHJIat8/WBR206HxFwibhHGlNVHu73znWg5u
+	 vRUVA4f1kLEKpeoDFlu3SRRZzs2bcJNd7ohXxTQDdRMsxaHarn6M6zksZ2ugCOvyrs
+	 fHcL6vuC5bJ5QE2dtBnu4mmSnu9OEc4j/mMibRigI/OH+EiR9Bz1G+aWUrBVCGTRbP
+	 Rky3a898eCedoS4X6hxKR4hdgh8or+YdfxOHTaZ/H9NCWZc75gx1TVoFXzvz6qMDSb
+	 GJAVUAP1w7z8g==
+Message-ID: <3a296aa8-8dde-44d8-8914-9db51efeb270@kernel.org>
+Date: Wed, 23 Dec 2026 15:41:08 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -99,59 +51,71 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222081254.35582-4-kaihengf@nvidia.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] sched: Replace nr_pinned offset hack with a dedicated
+ per-CPU counter
+From: Vincent Mailhol <mailhol@kernel.org>
+To: Qiurong Fang <fangqiurong@kylinos.cn>, Ingo Molnar <mingo@redhat.com>,
+ Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>,
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+ linux-kbuild@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org, Luis Augenstein <luis.augenstein@tngtech.com>,
+ Maximilian Huber <maximilian.huber@tngtech.com>, linux-kernel@vger.kernel.org
+References: <20261216100618.853347-1-fangqiurong@kylinos.cn>
+ <c3aa06df-22e2-4f41-81d4-c8322e479d50@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=mailhol@kernel.org; keydata=
+ xjMEZluomRYJKwYBBAHaRw8BAQdAf+/PnQvy9LCWNSJLbhc+AOUsR2cNVonvxhDk/KcW7FvN
+ JFZpbmNlbnQgTWFpbGhvbCA8bWFpbGhvbEBrZXJuZWwub3JnPsKZBBMWCgBBAhsDBQsJCAcC
+ AiICBhUKCQgLAgQWAgMBAh4HAheAFiEE7Y9wBXTmfyDldOjiq1/riG27mcIFAmrTM8wFCR1O
+ HxcACgkQq1/riG27mcJ2KAEAhG19xBSkjiA9dtatvq2WJnGaes4SUmY+LSn7dh1Lf7YBAIwB
+ lsMMmigMTk3Qgwymg1nT+Z8z1Owc/TGtRlo4ZcwMzjgEZx4y8xIKKwYBBAGXVQEFAQEHQJrb
+ YZzu0JG5w8gxE6EtQe6LmxKMqP6EyR33sA+BR9pLAwEIB8J+BBgWCgAmAhsMFiEE7Y9wBXTm
+ fyDldOjiq1/riG27mcIFAmrTNKcFCRUFdT0ACgkQq1/riG27mcLEVwD/VmnQtTf6yhowaIFj
+ AjUtwiyQz9ja4NRu9GOvz/pb2L8A/3QcADR0dcxADGsmOiBpN2M9KI7nqdNIq3VPM/3/5fcB
+In-Reply-To: <c3aa06df-22e2-4f41-81d4-c8322e479d50@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Kai-Heng,
+On 16/12/2026 at 19:25, Vincent Mailhol wrote:
+> On 16/12/2026 at 11:06, Qiurong Fang wrote:
+>> From: fangqiurong <fangqiurong@kylinos.cn>
+>>
+>> migrate_disable()/migrate_enable() are inline in include/linux/sched.h
+>> but update rq->nr_pinned through a generated offset constant because
+>> struct rq is incomplete there. Replace it with a per-CPU variable
+>> rq_nr_pinned. The runqueue address is no longer computed;
+>> CONFIG_DEBUG_PREEMPT adds a __this_cpu_preempt_check() call, and runtime
+>> behaviour is unchanged.
+>>
+>> This removes rq-offsets.c, its Kbuild rule, the generated include and the
+>> remaining references in the kbuild docs and SBOM script; the missing-syscalls
+>> rule now depends on $(offsets-file) instead of $(rq-offsets-file).
 
-kernel test robot noticed the following build warnings:
+Meanwhile, commit 7e9b69c59428 ("kbuild: make rq-offsets-file an
+explicit preparation dependency") added a new dependencies to
+rq-offsets-file in the Kbuild at the root of the project.
 
-[auto build test WARNING on pci/for-linus]
-[also build test WARNING on v7.4]
-[cannot apply to pci/next linus/master next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+You now need a to add an additional:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Kai-Heng-Feng/PCI-Verify-MRRS-programming-and-retry-smaller-values/20261222-161252
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git for-linus
-patch link:    https://lore.kernel.org/r/20261222081254.35582-4-kaihengf%40nvidia.com
-patch subject: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
-config: hexagon-randconfig-2200-20261222 (https://download.01.org/0day-ci/archive/20261223/20261223150321.UueM8jxd-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223150321.UueM8jxd-lkp@intel.com/reproduce)
+  sed -i "s/rq-offsets-file/offsets-file/g" Kbuild
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223150321.UueM8jxd-lkp@intel.com/
+to your patch.
 
-All warnings (new ones prefixed by >>):
+>> Signed-off-by: fangqiurong <fangqiurong@kylinos.cn>
+> 
+> Thanks for this v2!
+> 
+> Reviewed-by: Vincent Mailhol <mailhol@kernel.org>
 
-   In file included from drivers/pci/of.c:20:
->> drivers/pci/pci.h:135:10: warning: declaration of 'enum pcie_bus_config_types' will not be visible outside of this function [-Wvisibility]
-     135 |                          enum pcie_bus_config_types mode);
-         |                               ^
-   drivers/pci/pci.h:137:16: warning: declaration of 'enum pcie_bus_config_types' will not be visible outside of this function [-Wvisibility]
-     137 |                                       enum pcie_bus_config_types mode);
-         |                                            ^
-   2 warnings generated.
+(you can keep the Reviewed-by tag if you send a v3).
 
 
-vim +135 drivers/pci/pci.h
-
-   131	
-   132	int pcie_read_mps(struct pci_dev *dev);
-   133	int pcie_mrrs_limit(struct pci_dev *dev, int rq, bool bus_locked);
-   134	int pcie_set_readrq_mode(struct pci_dev *dev, int rq,
- > 135				 enum pcie_bus_config_types mode);
-   136	void pcie_bus_configure_settings_mode(struct pci_bus *bus,
-   137					      enum pcie_bus_config_types mode);
-   138	int pcie_program_mrrs(struct pci_dev *dev, int limit);
-   139	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Yours sincerely,
+Vincent Mailhol
