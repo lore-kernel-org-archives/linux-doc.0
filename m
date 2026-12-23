@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034778;
-	b=WIT20wfvytAS3N3zZubYw6zWShJGXcQBOZIeK0zogbrmnImcDLnYB6R4ozcJuKByAjqQ
-	 Vn6l/eYM1qw47UtiBNkm6rKWXAG7SqQafDCcQM/6PpydRu+ogXFq7awc1yG9WZeIlvn6b
-	 VyuSUz+H2bpxVNrR9Cv8Og0Aj5bt4FquaG6hnHvRJe78XWq6N59OGz7LVTY3kkAlGmsMi
-	 8UqBgo9NiJJI70ZR2FQAxeqyKJd4xTyi++nvmnh4KYB3LfMOnjG/oOlV5JfsEtYxbWYg+
-	 NgHVATTDsiDjqoSptGkwlIcDRCsoipmiu0OvfInMcf2hAZzBjW5Ax2aC++/gxK7SIAg==
+	t=1798034855;
+	b=Lfl1YJDOjh8w8qMfxya+b10Ry+rFytqpszzvM4U3Kz0g6+wMnUTFtYAYAS8Whu1ke53G
+	 xzeGzAYbMwvfYCIyvKf8hqQt+96qBmFaGwJZKugkFTXId41YtDDlXV3CZbVpQw+Taw+by
+	 VkenGWxAsPVToxhuXKXYwpKWoilZ9vSqJnw7+Urn8STekzNTUYSVdgHJVWSTx6+swRUYg
+	 Gkrkwgiy+Xbc67h+XjlFvqDdPasRrY88bk1DbC5ZkYJx2G7Sk/7FzaKi/mLkBBDuu27MS
+	 aTc++dg2uNU9ViwjOGu1mJqr8BK9qUNhP5+eAEkJ4qCQ4RRZpd+5Qc7anwxLCZgjZcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034778;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=O3tV4h/UU2hHyhH+B6hQ/OB2TaF4Mvgi1Cy11E+7bhc=;
-	b=QHANpmei18QVpMozKn/p+qN7oZ7mBpUHB8MxWrtlJq5QVfsCtbjRH3liulHlB23W0QBG
-	 gGaDV4+ZE8HztRJhQ51+VUbcV2yd9pp7dqePnCCoGSRsmn7I0CvG7k8EunwyXLk1lbH04
-	 1IFdLKuRDwCY8HnfM+mJ9MSQ0Or5c/Aqw7AhWv2Ro73IwOtFyWoyOAyXSr3rcfOuyHhVq
-	 oLpvOgpfDv6ZHclW6s4H6aglMLqhSB/OH5DUibfFEsj2yQHLgNKcUZZrxt3fUbb/bzcVv
-	 0f+gZ+Hsns8pVAyHZ6RC6A/JDyu5/hifaQvurGmy3/7WocyHEPUr/rZfMZlO5KpcXGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034855;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=CX67Ads8PYeBrucSeGgg2husPoCUuR28GLAdLwTEUeo=;
+	b=nMxUUKEPIFe7upUR5nT7/DspGwSmMXs7xU1isJYJOASHV5cfqfsYtMIxXC6VgfZ1Z/6/
+	 eQPT0RvS8Sh7EQ/SOrrOtImFVIxWLN9HPl0roqv82b694ugRj7emnJxSiOzSaXEXU42yI
+	 PlzOfK8R/TZcOqcFw4kZVOS1Z9eQ+FMxjhp/pdxZWJfTwbHeNy7cMC4oMiN0YCBQwG+uJ
+	 Pm+HCgIGf9zva0yOd/QuApFbnnts+ZxY4X4fgc4UvlKCjztUH9zSgSu9BvYl/nNNq82in
+	 upUhAj3uJM6x6UAdgoM639YiS9jPfIaAfJyuaPVaXrJw40KVKEaVJHBVwn/UpqaZgOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iXmMNwgy;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZRIk2n0P;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0523606A31A
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 14:06:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0523606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77331606A337
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 14:07:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77331606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iXmMNwgy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version:
-	Content-Type; bh=O3tV4h/UU2hHyhH+B6hQ/OB2TaF4Mvgi1Cy11E+7bhc=;
-	b=iXmMNwgyIqReFqOwY4inbZcIO1K4ZF8B0RvKe1EowhW00lQyecfjZiKt1lvND4
-	fqQP4cjCe+SENJ0F/fPsyNIt00c+Gzstj0RNRED1f0whvAHwJ6t6PphoC/s5Yi0B
-	kv3Us9+eN0sr7CIG3L5muT8h4tEhAeHbJy8heIjGknGBw=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAHkJ7_1CtrQcniNQ--.64783S2;
-	Wed, 23 Dec 2026 22:04:47 +0800 (CST)
-From: Chenjia Lv <lvchenjia@163.com>
-To: Alex Shi <alexs@kernel.org>,
-	Yanteng Si <si.yanteng@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>
-Cc: Dongliang Mu <dzm91@hust.edu.cn>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Xu Xin <xu.xin@linux.dev>,
-	linux-doc@vger.kernel.org,
-	Chenjia Lv <lvchenjia@163.com>
-Subject: [PATCH] docs/zh_CN: sync mm/ksm.rst with upstream
-Date: Wed, 23 Dec 2026 22:04:35 +0800
-Message-Id: <20261223140435.15195-1-lvchenjia@163.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZRIk2n0P
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798034853;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=CX67Ads8PYeBrucSeGgg2husPoCUuR28GLAdLwTEUeo=;
+	b=ZRIk2n0P1jyp4fE9GuSKm2ZkUqj090IrVxBObcqVCgvT1SguzHlSSsUnRkF6DfeMeKCIUV
+	j5JPV+i9Ft9B+/t4akT9OCC1M3mZjd+IqtqJvjmLqLupdb1zQKdeZg672Ynpli5biGSIMs
+	d0FjCQYoxERRc0nIaGy1UKNTv9E+Pg4=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-290-3NSdVPXRNgiQdnoFAmyAAA-1; Wed,
+ 23 Dec 2026 14:07:29 +0000
+X-MC-Unique: 3NSdVPXRNgiQdnoFAmyAAA-1
+X-Mimecast-MFC-AGG-ID: 3NSdVPXRNgiQdnoFAmyAAA_1798034846
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 618EC1956050;
+	Wed, 23 Dec 2026 14:07:25 +0000 (UTC)
+Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9374830002D3;
+	Wed, 23 Dec 2026 14:07:18 +0000 (UTC)
+Message-ID: <9705c314-cb72-4ec2-97a9-b72b13adf889@redhat.com>
+Date: Wed, 23 Dec 2026 15:07:17 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,59 +71,141 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAHkJ7_1CtrQcniNQ--.64783S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar1fZrWUXw47Cr17GFy8Xwb_yoW8uFW3pF
-	ZIkryftF13AF1I9w1rGryDCr4ayan7Ka1UJry2gw1FyF1kZ3y0qF4Utr97KFyrtrW8ZFy5
-	XF4FvFZ5G3WYy37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUj4ENUUUUU=
-X-CM-SenderInfo: xoyfxvpqmltqqrwthudrp/xtbDAR8a1msr1P+gngAA3H
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
+ as pin links
+To: Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+ "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ Jiri Pirko <jiri@resnulli.us>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Donald Hunter <donald.hunter@gmail.com>,
+ "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
+ Karol Kolacinski <karol.kolacinski@intel.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ "Oros, Petr" <poros@redhat.com>
+References: <20261126203231.934632-1-ivecera@redhat.com>
+ <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
+ <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
+ <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
+ <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
+ <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
+ <2a064c11-d929-4c9e-ae79-12ae00fb084b@redhat.com>
+ <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
+Content-Language: en-US
+From: Ivan Vecera <ivecera@redhat.com>
+Autocrypt: addr=ivecera@redhat.com; keydata=
+ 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
+In-Reply-To: <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Translate the new "Smart scan" section from Documentation/mm/ksm.rst
-into Simplified Chinese.
+On 12/22/26 16:22, Vadim Fedorenko wrote:
+> I haven't had enough time to look into all the details, but in general,
+> 'linked-pin' will express physical topology of the board - connection between
+> ASIC and DPLLs through muxes, right?
 
-Also update the structure names in the Reference section to
-ksm_mm_slot, ksm_stable_node, and ksm_rmap_item (and refer to them as
-structs rather than functions), matching commit 1e1ef39523fc
-("docs/mm: ksm: use the renamed ksm structure names").
+Right, with one detail: the muxes are not on the board, they are in
+the ASIC. A linked pin is a wire on the board between pins of two
+devices, for example the RCLK0 output of the E825 and the REF1P input
+of the zl3073x, or the OUT3 output of the zl3073x and the SyncE TX
+reference input of each E825 PF. The driver takes the wire from its
+firmware node, so user space cannot add, change or remove a link, and
+a link has no state.
 
-Update the translation through commit 54dc248a5c86
-("docs/mm: ksm: describe how smart scan picks the scans to skip")
+ > And user-space will be able to discover> muxes through this *fixed* objects, 
+right?
 
-Signed-off-by: Chenjia Lv <lvchenjia@163.com>
----
- Documentation/translations/zh_CN/mm/ksm.rst | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+Yes, from both ends. From the netdev: rtnetlink reports the port pin
+of the netdev, and the port pin lists both muxes as its parent
+devices. From the zl3073x: REF1P reports RCLK0 as its linked pin, and
+RCLK0 is the output pin of the mux that drives it. A link is reported
+while both of its pins are registered. The muxes and their pins exist
+while ice drives the adapter, also without zl3073x.
 
-diff --git a/Documentation/translations/zh_CN/mm/ksm.rst b/Documentation/translations/zh_CN/mm/ksm.rst
-index 822c7a289..ea3bce3f0 100644
---- a/Documentation/translations/zh_CN/mm/ksm.rst
-+++ b/Documentation/translations/zh_CN/mm/ksm.rst
-@@ -64,7 +64,22 @@ rmap链表变得过大。rmap的遍历具有O(N)的复杂度，其中N是共享
- KSM会定期扫描稳定节点"链"中链接的所有稳定树"副本"，以便删减过时了的稳定节点。
- 这种扫描的频率由 ``stable_node_chains_prune_millisecs`` 这个sysfs 接口定义。
- 
-+智能扫描
-+--------
-+
-+启用 ``smart_scan`` 后，ksmd 会跳过此前尝试合并但未成功的页面。页面
-+ksm_rmap_item 中的 ``age`` 字段记录了该页面处于未合并状态期间经过的扫描
-+次数。对于 ``age`` 小于 3 的页面，每次扫描都会检查；此后，若 ``age``
-+不超过 5 则每 2 次扫描检查一次，不超过 8 则每 4 次扫描检查一次，超过 8
-+则每 8 次扫描检查一次。
-+
-+检查某页面的扫描轮次由全局扫描编号 ``ksm_scan.seqnr`` 决定，而非按页面
-+单独计数。不稳定树在每次扫描时都会重建，因此两个内容相同的页面只有在同一次
-+扫描中均被检查时才能合并。由于各周期均为 2 的幂，当扫描编号为 8 的倍数时，
-+每个页面都会被检查；因此，无论两个相同页面的 ``age`` 为多少，它们至少每
-+8 次扫描就会相遇一次。
-+
- 参考
- ====
- 内核代码请见mm/ksm.c。
--涉及的函数(mm_slot  ksm_scan  stable_node  rmap_item)。
-+涉及的结构体（ksm_mm_slot、ksm_scan、ksm_stable_node、ksm_rmap_item）。
--- 
-2.39.5 (Apple Git-154)
+On the GNR-D it looks like this ([..] is a DPLL device, the rest are
+pins, === is a link):
+
+                ice                    |    zl3073x
+                                       |
+    eno1np0 --+--> [mux 0] --> RCLK0 ===== REF1P --+--> [EEC]
+    eno1np1 --+                        |           |
+    ...       |                        |           |
+    eno2np3 --+--> [mux 1] --> RCLK1 ===== REF1N --+--> [PPS]
+
+ > How will this muxes limit the pins> that is possible to connect with each 
+other? I'm lost here actually...
+
+A mux does not connect pins with each other, it selects one of its
+inputs, like a DPLL device in manual mode. Its inputs are the port
+pins of the adapter, as the hardware can route any port to either
+output, and its only output pin is RCLK0 or RCLK1. Setting the state
+of a port pin on mux 0 to connected routes that port to RCLK0 and
+disconnects the port routed there before. User space can set the state
+of a pin only on the devices the pin is registered with, so the choice
+is limited to what ice registered: the ports of the adapter, on mux 0
+or mux 1. Which pins are linked is given by the firmware, not by the
+muxes.
+
+> PS. I'm going to be with limit access to email till next year, may not respond
+> quickly. We can continue discussion after holidays
+
+No hurry, enjoy the holidays. ;-)
+
+Thanks,
+Ivan
 
