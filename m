@@ -1,120 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798062331;
-	b=V8+7bSE0vxHgVEipZLVtL2RYU5u8PorNqTPXvMIe1deAcbqKztWMM1wVhl9JqLTabGaW
-	 JaFOPDhB/PzrScL3j7yrUomShErgdy2maA+MPqFWUTgwpuhLGlMQlq/W7pBX8by5AL1H0
-	 QH8Pqolnsl4n6eiF6TLtOvPA0H1RNFI0KhLaSb4BUAYBqARwquia0J5e1uAfJSlz+mtPK
-	 W7vp9FTazbhdM8BG50seeA1dtegrjAzfQKxlPPFANyxreww/Jvt4tYQO7vYZAbW41ONn5
-	 hO73DIgUA2GuoNOhgcTnll6sWTPU0U1CfMjKT4n7S5O/57sLmYo3D9h5rxC2zVcvQ9Q==
+	t=1798062987;
+	b=09CvpkU1S3haqIqN7Yt3n5pTjx+PzwsnukcyR12FdzvewbA6AT4dbYZM/WaH5ouGTEsM
+	 AueGsH+j2VzP/N4e/rPE/IRjbhg6+QWwf1wVQxdqd3cjNtdI7OOmW4tTaVNt8VpFFIxjo
+	 63dGsegSl4gTRPv95NHJp7Lt+pDs6+RhPdrevsetvGmuDHoFRZ9L4DdJTAc/eFWGtrufq
+	 Ycecp4gSX2lmv8iThpY4bjhjZcQtWpaUZcLBRcahXmO/563z6aa80QV4yNOZj05ARc4s3
+	 AHYTX58WTc+i6lMFlunn1vM+yAolBPTwrwWyRv6UPdOXq7MNXo4zMaajjZO0/7Dc1IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798062331;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pi9dNV2h55IRzk1HTAxAad4/hftbp+oF0MWWUGE+Sg8=;
-	b=nnMbdMza3NEB8pokgbsy2J7xiKeY+YiUcQGmOgRYkseARfIaWHuwBTmA4s899S0eFZvu
-	 pUIPkHOhCH+7DAMl+DP83JpJd9SMvmWChZHl2fasJvxJjwMLsznHEXeQOXWR9BrYCJm1w
-	 2n8u6ibvk6MD1rO26V3LObxFi0XHpxLxLXZWfRlwBqEV7P0OhW+ed+V3L4P8weLNSfMCI
-	 5pRZMhREUVvnT2Mbt1jEPHa6p9bfUjBWLzhkg4pSnsFQH4o2XQJqP5Dr7MESPCxvDZIeh
-	 R0N82W/1YI3EjC23iwfhkYNOzcny4e+lvR1JvuUFxPR/aLQcM9MRYCMwTmIWdWjyW1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798062987;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=F7mcoaN5SvLpEYzh62VbJsTkiFQ3j49G+fsIyVjIdKo=;
+	b=Xmtt2G3qdy2QSiVpcJxAXhOfo/IUXzP5P86QhoEKyhlJic5cl4ELekqOw77ajgaSlsdq
+	 1V3chLOMJpujcLxSBzfs+v3F7YM1duF30T6m7myZkmz/yAMvWBnMwcEyW6i55tbroKaag
+	 HmHVuD/tfHFZV5SYjILTDxs2lbBdlU+0eUXii4CkxqFRGnWnNpE4IVBy6rb0YRfqxpXH4
+	 YsU7/9zq4HpY2JoV9tf6N4UhJYnUSGbj+Vwo+oE0939tjwk3C1H6lIr1Wi+CuGj4neECM
+	 5pBPYqZ042EPMFGZ7kDU9uVon0w6NGKLNWMifURDLKBnrOrltK0+MSqbxBer8nb+M9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="H8/kPnOd";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=T8Y5+QIn;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q/g23oaG";
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D977606A31A
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 21:45:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D977606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D5A606A31A
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 21:56:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9D5A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H8/kPnOd;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=T8Y5+QIn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798062328;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Pi9dNV2h55IRzk1HTAxAad4/hftbp+oF0MWWUGE+Sg8=;
-	b=H8/kPnOdNc9kT1sweWX98Vwqtv0uJlKXYAb3IS6ygT9GoVobrkly00wWeg4RJaPfIXVa+U
-	6qupJPXxqbiI9/oIgx7fOmI453HxOuMqwK4UfDa2HQ4vgHxlOXGR7OhbMXQcYVGQK0+yY7
-	b0Qgil1THPwXMTlWU2+Obom16Wrblio=
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-104-4wMBV7I7M3es_gZhqIjAEA-1; Wed, 23 Dec 2026 21:45:26 +0000
-X-MC-Unique: 4wMBV7I7M3es_gZhqIjAEA-1
-X-Mimecast-MFC-AGG-ID: 4wMBV7I7M3es_gZhqIjAEA_1798062325
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9541f7a9888so325621785a.1
-        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 13:45:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q/g23oaG
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55e717f7c9fso22265391cf.1
+        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 13:56:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798062325; x=1798667125; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798062986; x=1798667786; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Pi9dNV2h55IRzk1HTAxAad4/hftbp+oF0MWWUGE+Sg8=;
-        b=T8Y5+QInOhFK3YDjeFmFYDZPJVC8YMXT03VDqkDfKhRlPGsro0BAVnUgEEp6lhjRXs
-         ZaBDJQ2cumcco/wTlaIKyqc1CvgbywRy2AG3/ueuSF4DSXcsI3vcJM/kg7S+s4bXcx7d
-         iPCh/YXuQvZ4JAgxyEWx8LE47pFxDsQIs+uS/05FlfjCmy40EHKZP5JX0ibd+tCGqXwH
-         EylR/v2ldiLAydCm1vDZVFXxzSUO1v2iNIFGfaAsUWiIFChHV5dxH3rDeBYBzRi+/2R1
-         GzEZ8FOaG9Wv5RRgvzgeBnRwicRS06cDn2wAd1EOx+mRAZj40xHyfTFBdd84XpVToFSP
-         aR3w==
+        bh=F7mcoaN5SvLpEYzh62VbJsTkiFQ3j49G+fsIyVjIdKo=;
+        b=q/g23oaGFgJkQFNEBjTHV1DB34vpRAds/DjP3sj4u5AIIhFZX/qNWY5rS/vgkCzfE7
+         ZxyXcdFB+7SFdet+xDfgPE6UkKoeQ9z0MG0IephepRxEpFvRcZnCfmDu3phPOyjedCvh
+         w/jTRglW3kyQUuuebl1zCl8FoDimHWkKUK13HGHr2vzWRV0veMQjZUcxkBnXyZi1azeU
+         7VOKpC0QOw9jeNU36JN/p4hyi/nLO+qWjqRZUqS6zxsCMUe0jwOGarp5RYZX3/AuVGq6
+         gWivuPmAE/GzGBvZwDDcX95ZPQ6ONmOthTTZ1VSjGSJeispOlZ27wz8QDmceVbnxEUIC
+         IS/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798062325; x=1798667125;
+        d=1e100.net; s=20260707; t=1798062986; x=1798667786;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Pi9dNV2h55IRzk1HTAxAad4/hftbp+oF0MWWUGE+Sg8=;
-        b=KuoGVQPYkASY2d3TdCWCyhhVAYkPaUW7WKhFqZuYR5g4yCVz4JV3PexHg5NT3ov/bK
-         EOAkNTznCzY9w4w0/MEanOvB4zaXDHynUtjBaW8K9gUXEK8RYnwuaTg0NkvYDWuuvaaC
-         Ks2o40IKDiTsQCcUZX/PXO4FYrn/0vP3I8M92jd++0Sc+yrNfMlZaP4IWRvpeNdgA9uT
-         CP2u6jyDg8K0VbAiuTuESCOgX0TwhllKNqOp1lAmbM8uTKP/aaH4S4k++3R5FnA9mFIB
-         UYLIsCJ1XKDIIAwKxfT/VhuhEtfFtwUsHk1RKBptJL9ZvgJ1jZRweYN2n4P0aOW2w4yb
-         jjLg==
-X-Forwarded-Encrypted: i=1; AL+hErFTPkwguZnrkgMZGg4Gwe8uz4nKtGXdupxT/wkdHeEHBDLMR6AChydTaM3OJEs5UOCNEY3d/Ji4k6E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+mTDNYMgIJGBp4NJdqt5tVK/FSZApaKOHlTfsnVeFmOZJhQYQ
-	w5/GuTxSjUiJxvvm9hk0WR+7TAoq6ZvTybvNzjlVDNmJEwOjmnGZ6PrO1TLMQE0it2RMYXypymB
-	mH3cwg9EzkAONPTDptFgr6w4SFm7qvVRDmIhrFPjZM9m9oacuBRObI9q4PRfuzA==
-X-Gm-Gg: AZFdTZfGMrakqeHthCo8fJ9lq6y8Cd6dg9M/QxY8YR5fbZ+krgwIcgSH+uhr9EZr7bh
-	JCb2rT1kx2UahsGEzIg6AtHn/kS0DZpwfq9ldgM4hSMu1wLC32utwBNJAYmJQOZuj8Xmhz/v3UG
-	t2wAREjAcnIRAYfcWIkKqFctVaNH5SrHt9STLCfo2TbjMQgSHBTarbL7GhQ6DJZWrqWByynFD2q
-	iwP7gYP+1x1+BEvXHRJeLGQLxIMilAAhRS8EZGPIhu32oNgN3YrTAjMjpkt3ytjlFvLcDpWokxp
-	rcCKUu7PVUBg0cc3ydf9c46l4vYyJcKm6LHKYeUdu5L5uqa+dKPynMPf8T/giGRvQQz38mc0C2t
-	fqoozJt5BBhD0ycOkVxzNN3yJc864wJqfzI634SMIzZmNMZvlzM9Kvec=
-X-Received: by 2002:a05:620a:172a:b0:94c:b888:fdb7 with SMTP id af79cd13be357-9562e5cf490mr1330011085a.61.1798062325188;
-        Wed, 23 Dec 2026 13:45:25 -0800 (PST)
-X-Received: by 2002:a05:620a:172a:b0:94c:b888:fdb7 with SMTP id af79cd13be357-9562e5cf490mr1330006285a.61.1798062324551;
-        Wed, 23 Dec 2026 13:45:24 -0800 (PST)
-Received: from localhost ([142.188.212.246])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc34be93sm1136766385a.2.2026.12.23.13.45.23
+        bh=F7mcoaN5SvLpEYzh62VbJsTkiFQ3j49G+fsIyVjIdKo=;
+        b=s6V3q/J66HlBw8UgZorTjMRbHcyc7BylDVqM9+M5fBwdVl5gz6rfu/vElHE+DYa86O
+         6K/B2d0V7jz/mKIouJITNz+Lbqh9CEFDkScaTnCaFTOuZDTFUdPcx82axQFXQcTETifm
+         aT2hc+oTWPK2vt9jGmg75MAOztRbRms316z/PsElb4FQPtZme4x6SoCqhKrSWt0pioci
+         yyAR8HSbEEUU6D2WKHuAshNruEb83NO4WxznNiCpOaqhul4swEOZt3npHIIy94QVOnlN
+         Z22Ya5FQSbovhjdg49VfF49f6m9ecEh3Qz2jm9lfq1VwFGXaVPXpjQgm0jTTKLjJMIwd
+         azCA==
+X-Forwarded-Encrypted: i=1; AL+hErHyMHkoZVE+pRkcYsqppxL1DnVRRW22rA0USTHkIwqNwYUJyuFsVhM+NbJ5BYFMFe/aPXWwYaKLsfE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqDxBzhB0chdOjoqIc/CnRQMr73BX4yIH/D47Rppfp5IN3wh31
+	rwgRX1Dyuyuu2XY/ro1Kfm9OEFQ1QWHkCbZVy6bOqtWOD9wCXgeTBo91
+X-Gm-Gg: AZFdTZdye43rpWmOC0diN6a+jZVX8sJ477HDXPgew4PGzNMelZ7gxOGuHKMSWqlMyeW
+	MBnZtDugehNCVLqxGihn225E/8ig+QVl53AZX1JwWd+YlpZ97MObexaYC5PGRFw9tBIdozM0e15
+	INJFGoiO+sXnqIWNHdpzVQ2gzwLMYXz1NMCx113cgU2fnlGDBmuuhLybuEf5xuB4c8FShf8zWUx
+	EqdIHSCs7PZlzkirDc7DBjGvIG3miiZgJZ+yyNGkYk+60kUuD2hTWPYxxqATTU45NzxSWu17/Ko
+	U1qhf/0r3i+x7g+RuRBOWW8NDt3+O7LwFrZmrpLbalNAKDLwH34Oq7sk2e8ct5G9QQBX+IrmE8n
+	emspF0XX7mpqalVuR2QTM6EJwRUP4pAg+grHj8XMlfgX0E+i92wGggOLBF48NF43vT/6wu9oCBf
+	SRrAeck2dYo15DOYCUPEFyq+0nKSCgkZF8niPR/YZHcgJ+A2biynoB18Ppy3NmLzJ+49qmkg9eV
+	YKkYyQzPkW0cGwDcs/BAHImhHbmI24wy3Hl+5LcwdszFMz7urDZr5XFwyMPRuWoRtQapab/nai6
+	rF58eOlSgs0rVHpCTSk5StWWBZkljc/XgGuRkbHkri/6OXO1
+X-Received: by 2002:a05:622a:1794:b0:560:856a:6bd6 with SMTP id d75a77b69052e-5608f4d7fc3mr109157391cf.46.1798062985730;
+        Wed, 23 Dec 2026 13:56:25 -0800 (PST)
+Received: from localhost ([2a03:2880:ff:46::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm127942411cf.2.2026.12.23.13.56.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 13:45:24 -0800 (PST)
-Date: Wed, 23 Dec 2026 16:45:23 -0500
-From: Peter Xu <peterx@redhat.com>
-To: Lai Jiangshan <jiangshanlai@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	Lai Jiangshan <jiangshan.ljs@antgroup.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+        Wed, 23 Dec 2026 13:56:25 -0800 (PST)
+Date: Wed, 23 Dec 2026 13:56:24 -0800
+From: Bobby Eshleman <bobbyeshleman@gmail.com>
+To: Stefano Garzarella <sgarzare@osdev.it>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-doc@vger.kernel.org, Andrea Arcangeli <aarcange@redhat.com>
-Subject: Re: [PATCH 2/2] userfaultfd: keep unread faults on a separate list
-Message-ID: <ayxA88_sfQibLBTy@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <20261207151400.91251-1-jiangshanlai@gmail.com>
- <20261207151400.91251-3-jiangshanlai@gmail.com>
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	George Zhang <georgezhang@vmware.com>,
+	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>,
+	Willem de Bruijn <willemb@google.com>,
+	virtualization@lists.linux.dev, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	sargun@sargun.me, jlinbox@meta.com
+Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
+ a network namespace
+Message-ID: <ayxDiGC89y9PwsTo@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
+ <ayW2bH0v6IQFuned@devvm29614.prn0.facebook.com>
+ <ayjsifAxj3psIYX8@sgarzare-osdev>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -124,484 +118,77 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207151400.91251-3-jiangshanlai@gmail.com>
+In-Reply-To: <ayjsifAxj3psIYX8@sgarzare-osdev>
 
-On Mon, Dec 07, 2026 at 11:14:00PM +0800, Lai Jiangshan wrote:
-> From: Lai Jiangshan <jiangshan.ljs@antgroup.com>
+On Mon, Dec 21, 2026 at 10:13:47AM +0100, Stefano Garzarella wrote:
+> On Fri, Dec 18, 2026 at 02:40:44PM -0800, Bobby Eshleman wrote:
+> > On Fri, Dec 18, 2026 at 10:03:35AM -0800, Bobby Eshleman wrote:
+> > > On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
+> > > > vsock network namespaces let a host put each VM in a namespace of its
+> > > > own. A guest has no equivalent yet. It has a single G2H device that
+> > > > cannot be assigned to a network namespace.
+> > > >
+> > > > This series lets a guest move that device into a network namespace. A
+> > > > new generic netlink family, "vsock", supports the command
+> > > > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
+> > > > by fd or PID, or else to the namespace the request was sent from. The
+> > > > namespace's existing ns_mode then decides who may use it: a "global"
+> > > > namespace shares the device with every other global namespace, and a
+> > > > "local" namespace keeps the host connection to itself. The device starts
+> > > > out in the initial namespace, so until the command is issued global
+> > > > namespaces see no change, and local namespaces still cannot use it.
+> > > > There is no explicit unassign as assigning the device back to the
+> > > > initial namespace is equivalent.
+> > > >
+> > > > The command requires CAP_NET_ADMIN in the initial user namespace, so
+> > > > that an unprivileged user namespace cannot claim the device.
+> > > >
+> > > > Connections that can no longer reach the device after a move are reset,
+> > > > so that a namespace which has lost access cannot keep using a socket it
+> > > > opened while it still had access. They are reset the same way as when
+> > > > the device is removed, so to the old namespace a move looks like an
+> > > > unplug. The assignment holds a reference on the namespace, so deleting
+> > > > that namespace does not move the device; only another assignment does.
+> > > >
+> > > > Because a move looks like an unplug, swept sockets share two known
+> > > > issues with unplug and replug: connect() can fail with ECONNRESET and
+> > > > leave the socket SS_CONNECTED, and shutdown() and credit updates can
+> > > > still be sent once the device is reachable again. These will be
+> > > > addressed in a separate series.
+> > > >
+> > > > A socket swept while connect() sleeps hits the same connect() vs reset
+> > > > race as on unplug, which is fixed separately in net. This series builds
+> > > > and applies without it:
+> > > > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
+> > > >
+> > > > Transports opt in through a new netns_assign_allow flag. Only
+> > > > virtio-vsock sets it here, because it is the only guest transport
+> > > > that I am able to test against.
+> > > >
+> > > > Based off of Stefano's original series:
+> > > > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
+> > > >
+> > > > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
+> > > > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+> > > > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> > > > ---
+> > > 
+> > > [...]
+> > > 
+> > > @Stefano, @Michal: do you want to give this version a look or do you
+> > > want me to send out v10 with the Sashiko changes?
 > 
-> Reading a fault moves its wait entry between two queues. A concurrent
-> waker can see both queues empty during that move, so it needs a
-> sequence counter to retry the lockless check.
-> 
-> Keep each fault on one wait queue until it is woken or withdrawn. Give
-> the stack waiter a second list entry for unread faults, protected by
-> the same lock. Insert faults at the head of the unread list and read
-> from its tail to preserve FIFO delivery. A read now removes only the
-> unread entry, so range wakeups can check a single queue and refile_seq
-> can go away.
-> 
-> Unlink the unread entry before publishing removal of the wait entry
-> with list_del_init_careful(). The faulting task can then use
-> list_empty_careful() to tell when it can release its stack waiter.
-> 
-> Signed-off-by: Lai Jiangshan <jiangshan.ljs@antgroup.com>
+> Really up to you. I'm off this week, but I'll try to provide some feedbacks
+> if I can. That said, it's top priority for me next week to review this or
+> v10.
 
-I didn't see anything wrong, and it looks like a good cleanup to me, feel
-free to take:
+Sounds like a plan. Looks like it'll be this one since I missed the
+window.
 
-Reviewed-by: Peter Xu <peterx@redhat.com>
+I'll be off next week, so talk to you after the new year!
 
-I also cced Andrea in case he has things to say.  Only one nitpick below,
+Happy holidays!
 
-> ---
->  Documentation/admin-guide/mm/userfaultfd.rst |   2 +-
->  include/linux/userfaultfd_k.h                |  14 +-
->  mm/userfaultfd.c                             | 243 ++++---------------
->  3 files changed, 52 insertions(+), 207 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/mm/userfaultfd.rst b/Documentation/admin-guide/mm/userfaultfd.rst
-> index 783d969f0e28..a3bf14f1b2ec 100644
-> --- a/Documentation/admin-guide/mm/userfaultfd.rst
-> +++ b/Documentation/admin-guide/mm/userfaultfd.rst
-> @@ -532,7 +532,7 @@ never traps on its own ::
->                        off, len);
->              /*
->               * Wake any vCPU blocked on the RWP fault for this range:
-> -             * fallocate() does not iterate ctx->fault_pending_wqh.
-> +             * fallocate() does not wake userfaultfd waiters.
->               */
->              ioctl(uffd, UFFDIO_WAKE, &(struct uffdio_range){
->                  .start = (uintptr_t)guest_mem + off, .len = len });
-> diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
-> index 5768a3902c7c..5ecb3dc981d2 100644
-> --- a/include/linux/userfaultfd_k.h
-> +++ b/include/linux/userfaultfd_k.h
-> @@ -36,13 +36,9 @@
->  #define UFFD_SHARED_FCNTL_FLAGS (O_CLOEXEC | O_NONBLOCK)
->  
->  /*
-> - * Start with fault_pending_wqh and fault_wqh so they're more likely
-> - * to be in the same cacheline.
-> - *
->   * Locking order:
->   *	fd_wqh.lock
-> - *		fault_pending_wqh.lock
-> - *			fault_wqh.lock
-> + *		fault_wqh.lock
->   *		event_wqh.lock
->   *
->   * To avoid deadlocks, IRQs must be disabled when taking any of the above locks,
-> @@ -50,16 +46,14 @@
->   * also taken in IRQ context.
->   */
->  struct userfaultfd_ctx {
-> -	/* waitqueue head for the pending (i.e. not read) userfaults */
-> -	wait_queue_head_t fault_pending_wqh;
-> -	/* waitqueue head for the userfaults */
-> +	/* All waiting faults, including those already read by userspace. */
->  	wait_queue_head_t fault_wqh;
-> +	/* Unread faults, newest first, protected by fault_wqh.lock. */
-> +	struct list_head pending;
->  	/* waitqueue head for the pseudo fd to wakeup poll/read */
->  	wait_queue_head_t fd_wqh;
->  	/* waitqueue head for events */
->  	wait_queue_head_t event_wqh;
-> -	/* a refile sequence protected by fault_pending_wqh lock */
-> -	seqcount_spinlock_t refile_seq;
->  	/* pseudo fd refcounting */
->  	refcount_t refcount;
->  	/* userfaultfd syscall flags */
-> diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-> index 086eb9f75481..e0466f94c1b7 100644
-> --- a/mm/userfaultfd.c
-> +++ b/mm/userfaultfd.c
-> @@ -2434,6 +2434,7 @@ struct userfaultfd_unmap_ctx {
->  struct userfaultfd_wait_queue {
->  	struct uffd_msg msg;
->  	wait_queue_entry_t wq;
-> +	struct list_head pending;
->  	struct userfaultfd_ctx *ctx;
->  };
->  
-> @@ -2485,6 +2486,15 @@ bool userfaultfd_wp_unpopulated(struct vm_area_struct *vma)
->  	return userfaultfd_features(ctx) & UFFD_FEATURE_WP_UNPOPULATED;
->  }
->  
-> +static void userfaultfd_remove_fault(struct userfaultfd_wait_queue *uwq)
-> +{
-> +	lockdep_assert_held(&uwq->ctx->fault_wqh.lock);
-> +	/* read() may already have removed the pending entry. */
-> +	list_del_init(&uwq->pending);
-> +	/* Publish removal of both entries before the faulting task returns. */
-> +	list_del_init_careful(&uwq->wq.entry);
-> +}
-> +
->  static int userfaultfd_wake_function(wait_queue_entry_t *wq, unsigned mode,
->  				     int wake_flags, void *key)
->  {
-> @@ -2502,20 +2512,8 @@ static int userfaultfd_wake_function(wait_queue_entry_t *wq, unsigned mode,
->  		    start + len <= uwq->msg.arg.pagefault.address))
->  		goto out;
->  	ret = wake_up_state(wq->private, mode);
-> -	if (ret) {
-> -		/*
-> -		 * Wake only once, autoremove behavior.
-> -		 *
-> -		 * After the effect of list_del_init is visible to the other
-> -		 * CPUs, the waitqueue may disappear from under us, see the
-> -		 * !list_empty_careful() in handle_userfault().
-> -		 *
-> -		 * try_to_wake_up() has an implicit smp_mb(), and the
-> -		 * wq->private is read before calling the extern function
-> -		 * "wake_up_state" (which in turns calls try_to_wake_up).
-> -		 */
-> -		list_del_init(&wq->entry);
-> -	}
-> +	if (ret)
-> +		userfaultfd_remove_fault(uwq);
->  out:
->  	return ret;
->  }
-> @@ -2541,10 +2539,9 @@ static void userfaultfd_ctx_get(struct userfaultfd_ctx *ctx)
->  static void userfaultfd_ctx_put(struct userfaultfd_ctx *ctx)
->  {
->  	if (refcount_dec_and_test(&ctx->refcount)) {
-> -		VM_WARN_ON_ONCE(spin_is_locked(&ctx->fault_pending_wqh.lock));
-> -		VM_WARN_ON_ONCE(waitqueue_active(&ctx->fault_pending_wqh));
->  		VM_WARN_ON_ONCE(spin_is_locked(&ctx->fault_wqh.lock));
->  		VM_WARN_ON_ONCE(waitqueue_active(&ctx->fault_wqh));
-> +		VM_WARN_ON_ONCE(!list_empty(&ctx->pending));
->  		VM_WARN_ON_ONCE(spin_is_locked(&ctx->event_wqh.lock));
->  		VM_WARN_ON_ONCE(waitqueue_active(&ctx->event_wqh));
->  		VM_WARN_ON_ONCE(spin_is_locked(&ctx->fd_wqh.lock));
-> @@ -2668,7 +2665,7 @@ static inline bool userfaultfd_huge_must_wait(struct userfaultfd_ctx *ctx,
->  
->  /*
->   * Verify the pagetables are still not ok after having registered into
-> - * the fault_pending_wqh to avoid userland having to UFFDIO_WAKE any
-> + * the fault_wqh to avoid userland having to UFFDIO_WAKE any
->   * userfault that has already been resolved, if userfaultfd_read_iter and
->   * UFFDIO_COPY|ZEROPAGE are being run simultaneously on two different
->   * threads.
-> @@ -2910,19 +2907,16 @@ vm_fault_t handle_userfault(struct vm_fault *vmf, unsigned long reason)
->  	if (vma_is_hugetlb(vma))
->  		hugetlb_vma_lock_read(vma);
->  
-> -	spin_lock_irq(&ctx->fault_pending_wqh.lock);
-> +	spin_lock_irq(&ctx->fault_wqh.lock);
-> +	__add_wait_queue(&ctx->fault_wqh, &uwq.wq);
-> +	list_add(&uwq.pending, &ctx->pending);
->  	/*
-> -	 * After the __add_wait_queue the uwq is visible to userland
-> -	 * through poll/read().
-> -	 */
-> -	__add_wait_queue(&ctx->fault_pending_wqh, &uwq.wq);
-> -	/*
-> -	 * The smp_mb() after __set_current_state prevents the reads
-> -	 * following the spin_unlock to happen before the list_add in
-> -	 * __add_wait_queue.
-> +	 * Order queue insertion before rechecking the page tables.
-> +	 * In wake_userfault(), wq_has_sleeper() orders the page table update
-> +	 * before the queue check.
->  	 */
->  	set_current_state(blocking_state);
-> -	spin_unlock_irq(&ctx->fault_pending_wqh.lock);
-> +	spin_unlock_irq(&ctx->fault_wqh.lock);
->  
->  	if (vma_is_hugetlb(vma)) {
->  		must_wait = userfaultfd_huge_must_wait(ctx, vmf, reason);
-> @@ -2941,26 +2935,13 @@ vm_fault_t handle_userfault(struct vm_fault *vmf, unsigned long reason)
->  	__set_current_state(TASK_RUNNING);
->  
->  	/*
-> -	 * Here we race with the list_del; list_add in
-> -	 * userfaultfd_ctx_read(), however because we don't ever run
-> -	 * list_del_init() to refile across the two lists, the prev
-> -	 * and next pointers will never point to self. list_add also
-> -	 * would never let any of the two pointers to point to
-> -	 * self. So list_empty_careful won't risk to see both pointers
-> -	 * pointing to self at any time during the list refile. The
-> -	 * only case where list_del_init() is called is the full
-> -	 * removal in the wake function and there we don't re-list_add
-> -	 * and it's fine not to block on the spinlock. The uwq on this
-> -	 * kernel stack can be released after the list_del_init.
-> +	 * Pairs with list_del_init_careful() in userfaultfd_remove_fault().
-> +	 * An empty entry means the waker is done accessing our stack waiter.
->  	 */
->  	if (!list_empty_careful(&uwq.wq.entry)) {
-> -		spin_lock_irq(&ctx->fault_pending_wqh.lock);
-> -		/*
-> -		 * No need of list_del_init(), the uwq on the stack
-> -		 * will be freed shortly anyway.
-> -		 */
-> -		list_del(&uwq.wq.entry);
-> -		spin_unlock_irq(&ctx->fault_pending_wqh.lock);
-> +		spin_lock_irq(&ctx->fault_wqh.lock);
-> +		userfaultfd_remove_fault(&uwq);
-> +		spin_unlock_irq(&ctx->fault_wqh.lock);
->  	}
->  
->  	/*
-> @@ -3323,15 +3304,8 @@ static int userfaultfd_release(struct inode *inode, struct file *file)
->  
->  	userfaultfd_release_all(mm, ctx);
->  
-> -	/*
-> -	 * After no new page faults can wait on this fault_*wqh, flush
-> -	 * the last page faults that may have been already waiting on
-> -	 * the fault_*wqh.
-> -	 */
-> -	spin_lock_irq(&ctx->fault_pending_wqh.lock);
-> -	__wake_up_locked_key(&ctx->fault_pending_wqh, TASK_NORMAL, &range);
-> -	__wake_up(&ctx->fault_wqh, TASK_NORMAL, 1, &range);
-> -	spin_unlock_irq(&ctx->fault_pending_wqh.lock);
-> +	/* Wake any remaining faults after detaching the VMAs. */
-> +	__wake_up(&ctx->fault_wqh, TASK_NORMAL, 0, &range);
->  
->  	/* Flush pending events that may still wait on event_wqh */
->  	wake_up_all(&ctx->event_wqh);
-> @@ -3341,37 +3315,6 @@ static int userfaultfd_release(struct inode *inode, struct file *file)
->  	return 0;
->  }
->  
-> -/* fault_pending_wqh.lock must be hold by the caller */
-> -static inline struct userfaultfd_wait_queue *find_userfault_in(
-> -		wait_queue_head_t *wqh)
-> -{
-> -	wait_queue_entry_t *wq;
-> -	struct userfaultfd_wait_queue *uwq;
-> -
-> -	lockdep_assert_held(&wqh->lock);
-> -
-> -	uwq = NULL;
-> -	if (!waitqueue_active(wqh))
-> -		goto out;
-> -	/* walk in reverse to provide FIFO behavior to read userfaults */
-> -	wq = list_last_entry(&wqh->head, typeof(*wq), entry);
-> -	uwq = container_of(wq, struct userfaultfd_wait_queue, wq);
-> -out:
-> -	return uwq;
-> -}
-> -
-> -static inline struct userfaultfd_wait_queue *find_userfault(
-> -		struct userfaultfd_ctx *ctx)
-> -{
-> -	return find_userfault_in(&ctx->fault_pending_wqh);
-> -}
-> -
-> -static inline struct userfaultfd_wait_queue *find_userfault_evt(
-> -		struct userfaultfd_ctx *ctx)
-> -{
-> -	return find_userfault_in(&ctx->event_wqh);
-> -}
-> -
->  static __poll_t userfaultfd_poll(struct file *file, poll_table *wait)
->  {
->  	struct userfaultfd_ctx *ctx = file->private_data;
-> @@ -3388,19 +3331,9 @@ static __poll_t userfaultfd_poll(struct file *file, poll_table *wait)
->  	 */
->  	if (unlikely(!(file->f_flags & O_NONBLOCK)))
->  		return EPOLLERR;
-> -	/*
-> -	 * lockless access to see if there are pending faults
-> -	 * __pollwait last action is the add_wait_queue but
-> -	 * the spin_unlock would allow the waitqueue_active to
-> -	 * pass above the actual list_add inside
-> -	 * add_wait_queue critical section. So use a full
-> -	 * memory barrier to serialize the list_add write of
-> -	 * add_wait_queue() with the waitqueue_active read
-> -	 * below.
-> -	 */
->  	ret = 0;
-> -	smp_mb();
-
-Removal of mb() is implicit and not mentioned, but IMHO worth mention
-commit cacd9ae4bf80 ("poll_wait: add mb() to fix theoretical race between
-waitqueue_active() and .poll()") in commit log to be clear.
-
-Thanks,
-
-> -	if (waitqueue_active(&ctx->fault_pending_wqh))
-> +	/* poll_wait() orders registration before these lockless checks. */
-> +	if (!list_empty(&ctx->pending))
->  		ret = EPOLLIN;
->  	else if (waitqueue_active(&ctx->event_wqh))
->  		ret = EPOLLIN;
-> @@ -3442,59 +3375,25 @@ static ssize_t userfaultfd_ctx_read(struct userfaultfd_ctx *ctx, int no_wait,
->  	LIST_HEAD(fork_event);
->  	struct userfaultfd_ctx *fork_nctx = NULL;
->  
-> -	/* always take the fd_wqh lock before the fault_pending_wqh lock */
-> +	/* Always take the fd_wqh lock before the fault_wqh lock. */
->  	spin_lock_irq(&ctx->fd_wqh.lock);
->  	__add_wait_queue(&ctx->fd_wqh, &wait);
->  	for (;;) {
->  		set_current_state(TASK_INTERRUPTIBLE);
-> -		spin_lock(&ctx->fault_pending_wqh.lock);
-> -		uwq = find_userfault(ctx);
-> +		spin_lock(&ctx->fault_wqh.lock);
-> +		uwq = list_last_entry_or_null(&ctx->pending, typeof(*uwq), pending);
->  		if (uwq) {
-> -			/*
-> -			 * Use a seqcount to repeat the lockless check
-> -			 * in wake_userfault() to avoid missing
-> -			 * wakeups because during the refile both
-> -			 * waitqueue could become empty if this is the
-> -			 * only userfault.
-> -			 */
-> -			write_seqcount_begin(&ctx->refile_seq);
-> -
-> -			/*
-> -			 * The fault_pending_wqh.lock prevents the uwq
-> -			 * to disappear from under us.
-> -			 *
-> -			 * Refile this userfault from
-> -			 * fault_pending_wqh to fault_wqh, it's not
-> -			 * pending anymore after we read it.
-> -			 *
-> -			 * Use list_del() by hand (as
-> -			 * userfaultfd_wake_function also uses
-> -			 * list_del_init() by hand) to be sure nobody
-> -			 * changes __remove_wait_queue() to use
-> -			 * list_del_init() in turn breaking the
-> -			 * !list_empty_careful() check in
-> -			 * handle_userfault(). The uwq->wq.head list
-> -			 * must never be empty at any time during the
-> -			 * refile, or the waitqueue could disappear
-> -			 * from under us. The "wait_queue_head_t"
-> -			 * parameter of __remove_wait_queue() is unused
-> -			 * anyway.
-> -			 */
-> -			list_del(&uwq->wq.entry);
-> -			add_wait_queue(&ctx->fault_wqh, &uwq->wq);
-> -
-> -			write_seqcount_end(&ctx->refile_seq);
-> -
-> -			/* careful to always initialize msg if ret == 0 */
-> +			list_del_init(&uwq->pending);
->  			*msg = uwq->msg;
-> -			spin_unlock(&ctx->fault_pending_wqh.lock);
-> +			spin_unlock(&ctx->fault_wqh.lock);
->  			ret = 0;
->  			break;
->  		}
-> -		spin_unlock(&ctx->fault_pending_wqh.lock);
-> +		spin_unlock(&ctx->fault_wqh.lock);
->  
->  		spin_lock(&ctx->event_wqh.lock);
-> -		uwq = find_userfault_evt(ctx);
-> +		uwq = list_last_entry_or_null(&ctx->event_wqh.head,
-> +					      typeof(*uwq), wq.entry);
->  		if (uwq) {
->  			*msg = uwq->msg;
->  
-> @@ -3622,48 +3521,11 @@ static ssize_t userfaultfd_read_iter(struct kiocb *iocb, struct iov_iter *to)
->  	}
->  }
->  
-> -static void __wake_userfault(struct userfaultfd_ctx *ctx,
-> -			     struct userfaultfd_wake_range *range)
-> -{
-> -	spin_lock_irq(&ctx->fault_pending_wqh.lock);
-> -	/* wake all in the range and autoremove */
-> -	if (waitqueue_active(&ctx->fault_pending_wqh))
-> -		__wake_up_locked_key(&ctx->fault_pending_wqh, TASK_NORMAL,
-> -				     range);
-> -	if (waitqueue_active(&ctx->fault_wqh))
-> -		__wake_up(&ctx->fault_wqh, TASK_NORMAL, 1, range);
-> -	spin_unlock_irq(&ctx->fault_pending_wqh.lock);
-> -}
-> -
->  static __always_inline void wake_userfault(struct userfaultfd_ctx *ctx,
->  					   struct userfaultfd_wake_range *range)
->  {
-> -	unsigned seq;
-> -	bool need_wakeup;
-> -
-> -	/*
-> -	 * To be sure waitqueue_active() is not reordered by the CPU
-> -	 * before the pagetable update, use an explicit SMP memory
-> -	 * barrier here. PT lock release or mmap_read_unlock(mm) still
-> -	 * have release semantics that can allow the
-> -	 * waitqueue_active() to be reordered before the pte update.
-> -	 */
-> -	smp_mb();
-> -
-> -	/*
-> -	 * Use waitqueue_active because it's very frequent to
-> -	 * change the address space atomically even if there are no
-> -	 * userfaults yet. So we take the spinlock only when we're
-> -	 * sure we've userfaults to wake.
-> -	 */
-> -	do {
-> -		seq = read_seqcount_begin(&ctx->refile_seq);
-> -		need_wakeup = waitqueue_active(&ctx->fault_pending_wqh) ||
-> -			waitqueue_active(&ctx->fault_wqh);
-> -		cond_resched();
-> -	} while (read_seqcount_retry(&ctx->refile_seq, seq));
-> -	if (need_wakeup)
-> -		__wake_userfault(ctx, range);
-> +	if (wq_has_sleeper(&ctx->fault_wqh))
-> +		__wake_up(&ctx->fault_wqh, TASK_NORMAL, 0, range);
->  }
->  
->  static void wake_userfault_range(struct userfaultfd_ctx *ctx,
-> @@ -4396,11 +4258,7 @@ static int userfaultfd_set_mode(struct userfaultfd_ctx *ctx,
->  	if (mode.enable & UFFD_FEATURE_RWP_ASYNC) {
->  		struct userfaultfd_wake_range range = { .len = 0 };
->  
-> -		spin_lock_irq(&ctx->fault_pending_wqh.lock);
-> -		__wake_up_locked_key(&ctx->fault_pending_wqh, TASK_NORMAL,
-> -				     &range);
-> -		__wake_up(&ctx->fault_wqh, TASK_NORMAL, 1, &range);
-> -		spin_unlock_irq(&ctx->fault_pending_wqh.lock);
-> +		__wake_up(&ctx->fault_wqh, TASK_NORMAL, 0, &range);
->  	}
->  
->  	mmput(mm);
-> @@ -4726,18 +4584,12 @@ static long userfaultfd_ioctl(struct file *file, unsigned cmd,
->  static void userfaultfd_show_fdinfo(struct seq_file *m, struct file *f)
->  {
->  	struct userfaultfd_ctx *ctx = f->private_data;
-> -	wait_queue_entry_t *wq;
-> -	unsigned long pending = 0, total = 0;
-> +	unsigned long pending, total;
->  
-> -	spin_lock_irq(&ctx->fault_pending_wqh.lock);
-> -	list_for_each_entry(wq, &ctx->fault_pending_wqh.head, entry) {
-> -		pending++;
-> -		total++;
-> -	}
-> -	list_for_each_entry(wq, &ctx->fault_wqh.head, entry) {
-> -		total++;
-> -	}
-> -	spin_unlock_irq(&ctx->fault_pending_wqh.lock);
-> +	spin_lock_irq(&ctx->fault_wqh.lock);
-> +	pending = list_count_nodes(&ctx->pending);
-> +	total = list_count_nodes(&ctx->fault_wqh.head);
-> +	spin_unlock_irq(&ctx->fault_wqh.lock);
->  
->  	/*
->  	 * If more protocols will be added, there will be all shown
-> @@ -4766,11 +4618,10 @@ static void init_once_userfaultfd_ctx(void *mem)
->  {
->  	struct userfaultfd_ctx *ctx = (struct userfaultfd_ctx *) mem;
->  
-> -	init_waitqueue_head(&ctx->fault_pending_wqh);
->  	init_waitqueue_head(&ctx->fault_wqh);
-> +	INIT_LIST_HEAD(&ctx->pending);
->  	init_waitqueue_head(&ctx->event_wqh);
->  	init_waitqueue_head(&ctx->fd_wqh);
-> -	seqcount_spinlock_init(&ctx->refile_seq, &ctx->fault_pending_wqh.lock);
->  }
->  
->  static int new_userfaultfd(int flags)
-> -- 
-> 2.39.5 (Apple Git-154)
-> 
-> 
-
--- 
-Peter Xu
+-Bobby
