@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798015390;
-	b=QMaYq26t9l7X+umQzhTDCT1V8I6Za53vOEdLeiYy6vXofmHupfb42QTgYuCd82ZFnQ6q
-	 lGPAfJPC0kUJSCOh1qq3VB2mMIeMHxkf5LCBAyz8Kk4hW+WrNEFnsQx0v6aQuPfEhvKLf
-	 Lg1tLIBjIfCa39tQHYFYrygyuk1WDu4Vh6Ky1oxUTJwQvfRfDUBpBrFeRQP2NCq5Ecsdy
-	 I3K/qVOhv97h+QBEeCrO1gUcfkHSW5Pr4kwvt4qcu4yUgAkYSgnIpZpzSHITthE0scShw
-	 ECsA4azdHVlzY3ZwyWt/mmpWIcFkTrBWIQia69pw+ndzcqTYOJ6dFYLi3mX1b0YuffA==
+	t=1798015424;
+	b=BSHDjeO1lWKVv5M3gIKqFIc9aFgNq01iXoHGe333Yq+UeZYaapLjOwezfOVVVvb62vGK
+	 1+KsF2krF9PEDo3FonKMZlrD0IbmeFnrd4bBkH3DOyHT8aYGbqCwMCL+2MIs9CxuSrgoD
+	 HMMxs6MkWJpvupgFXwxJ8GO11+AS64IW/owbKzROuJc57n4fuWaM3gDkpzWMWh4TTkGqf
+	 OS/YEfI7cM674W8CvD6e3ma+bnXC7AbBg4XI/E1IOr9Qo13aBrJXKh3xEmamzRekk+9b0
+	 j9ctyNZbi3MMBpjBDrfc1Cny6WzbszTf2o3Ff0WBwy4yJujrcrMuYa37s9RYLBc7cLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798015390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798015424;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Qiuy4hM0glClkhsXFJUppRvky6baungNC6piHwgrNyQ=;
-	b=eQi+hZIY8IHCRAVs6ll8XqsgUbM4u9zHJ2Y0banucvatTI/QGhINlhCq+E5uydmdFCjz
-	 v8vkGNd1JekfYoBinthEXMFLnfgKN9JH/j40fwDy2Hf2ReMNKtwwxbIhFRD7LyASBX0Va
-	 EbsxigQOf7XDlz7ox0ifodhilxvN4kyAyHj2SfStqiS+LcBGH6iTBvbQkS9xEb1Lr1Ow2
-	 hH6dv4hy2j1tQYygmJ9I+B/txbvib7rlVc/tQGNzAc/auCYHaNGDMAcylXdayTbvE8RTG
-	 5rNzt3D1bjdqIvvIkEVmX1thJzLwVnyHwp21jNOqsvzZYU8CuHg02tRAvE0gEniyjNg==
+	bh=SO3xLKEtS81q0MIWKf6MWWiO1eMbHEzY6SukMORs+bE=;
+	b=MQ/n1EKEALN2Oa13is6EtftN4gEvZQLar4gR/RLpvIVfL4ZYyHyrKPyjwFxU7OZgvfjv
+	 RAuL0fupAiialBoqN0hbeki/HDnYwgK8k3hBKYstlIDRWgdSf6pr8MXPEMus2SJFJhFuF
+	 frjOh+YL4MxCj3h532/h8hLdrRNOxD/W87t4VSmzDm/veFq5lD9V9bJ8W4R7dbG8RBf2r
+	 5HVDbfmK5UpblwsPNRpTeQb03zrNuSw96M5b7te+A959pdq0Tz8tHZh4f1uxo2wcw5ndA
+	 voYTNF+p2Hd770ZGXSZsDrxWfbupFAPUhY2EMeJ9G4DKfukXBYkB8992UQ2oeg79tfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OpcHnGqN;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Dh2nyRuW;
 	arc=none smtp.remote-ip=198.175.65.13
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58E2606A31A;
-	Wed, 23 Dec 2026 08:43:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B58E2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98678606A31A;
+	Wed, 23 Dec 2026 08:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98678606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OpcHnGqN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Dh2nyRuW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798015390; x=1829551390;
+  t=1798015424; x=1829551424;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=Qiuy4hM0glClkhsXFJUppRvky6baungNC6piHwgrNyQ=;
-  b=OpcHnGqNjqIKFvXbTg1HDbpFpt9oSG9ywfetmAO4NbDdfaxiflMepotX
-   bt7gy0YmUEMjeHsawOWV2aW4XcoyMJILNRY3TSFox9p02BebJeXFJeOMf
-   vfzPuQzFghg4xkXK6ZyAvI6qIXVNFVWuPHkUanwJH/mTRpM8JCJJI8qHj
-   9BZPfqOimvi3OnskoKdMOCqu8alJyErsPpKHlm0oM2VXr4ncmb+tiTbLz
-   CghyxsQ4bp2FrBgNVpeoIx0odvUgSNSaYRPcZWIvlYHyi5yS4djYBiFlH
-   SF9/C5OEHaNy+3bGKuwJ3DZ6URMXM9uebGddsjt9vHsjWHP+EnsBP4R11
-   g==;
-X-CSE-ConnectionGUID: BtBzUEeNRKuEzYguIsebGg==
-X-CSE-MsgGUID: PEIlDeBcRreoonhYplpyCw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7056854"
+  bh=SO3xLKEtS81q0MIWKf6MWWiO1eMbHEzY6SukMORs+bE=;
+  b=Dh2nyRuWMWrxF2icDuSaFaY3ZP7FMeCwzknAN/kYH+bkdhSZc9xPxEp+
+   qF79PvaI8/OzroNY+BISjsAh1GnsocgCJZFVRTsOgGd89x7BDU5xbHWA4
+   owrt0jUsuTXCuRcMConfCK/etwJ5EvT/4fROadRF/QGDmylCyPD8ydz5e
+   Lgu1LSEZN6QXi+gMpddlOWQoSgCVN+UWZY1LsScGN3v3WtKudIda5Wkrb
+   ou6RQIOgxb5s8Kh7qfAPEii9IaVtG+CRtWGvElNuk0t1W2fxv5e0JqKtx
+   FciIHUNkMfSxCby0v6pdvw2ZWhw4kfxa0yLjnBPnxDmsQtrxarDqrd0GQ
+   Q==;
+X-CSE-ConnectionGUID: JANdiP+NR/qD3YR43KcA8Q==
+X-CSE-MsgGUID: gQoV4OyaR3KDdmFbQtA5SQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7056879"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7056854"
+   d="scan'208";a="7056879"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:43:10 -0800
-X-CSE-ConnectionGUID: YeqQO4KcQ66KK6FcVHiHVA==
-X-CSE-MsgGUID: hza8VEhTTtuv56girtx9gQ==
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:43:32 -0800
+X-CSE-ConnectionGUID: agPNcUmFQ+CIS2nupoNb6A==
+X-CSE-MsgGUID: vv7H60BATHm3/HsbHc1lFw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19796445"
+   d="scan'208";a="19796506"
 Received: from linux.intel.com ([10.54.29.200])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:43:08 -0800
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:43:31 -0800
 Received: from [10.107.18.217] (unknown [10.107.18.217])
-	by linux.intel.com (Postfix) with ESMTP id A561A20B8CEE;
-	Wed, 23 Dec 2026 00:43:05 -0800 (PST)
-Message-ID: <28c7a4c6-c01e-4a67-9a57-bf8ad329c4ec@linux.intel.com>
-Date: Wed, 23 Dec 2026 16:43:03 +0800
+	by linux.intel.com (Postfix) with ESMTP id 656B820B8CEE;
+	Wed, 23 Dec 2026 00:43:28 -0800 (PST)
+Message-ID: <a82077b0-1da1-45a8-8b97-5ee9feffb720@linux.intel.com>
+Date: Wed, 23 Dec 2026 16:43:26 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,8 +77,7 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] pps: generators: move TIO ownership to auxiliary
- parent
+Subject: Re: [PATCH 4/4] pps: clients: add Intel TIO PPS capture
 To: Rodolfo Giometti <giometti@enneenne.com>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
  Jonathan Corbet <corbet@lwn.net>
@@ -88,11 +87,11 @@ Cc: Thomas Gleixner <tglx@kernel.org>,
  christopher.s.hall@intel.com, khai.wen.tan@intel.com,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
 References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
- <20261202172254.1188109-4-khai.wen.tan@linux.intel.com>
- <19d9f2fb-d957-4258-8dcc-b39fc485ebcb@enneenne.com>
+ <20261202172254.1188109-5-khai.wen.tan@linux.intel.com>
+ <364ad34a-0785-4b84-85c1-9cc3a881cdb6@enneenne.com>
 Content-Language: en-US
 From: KhaiWenTan <khai.wen.tan@linux.intel.com>
-In-Reply-To: <19d9f2fb-d957-4258-8dcc-b39fc485ebcb@enneenne.com>
+In-Reply-To: <364ad34a-0785-4b84-85c1-9cc3a881cdb6@enneenne.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
@@ -100,757 +99,618 @@ On 12/21/2026 5:29 PM, Rodolfo Giometti wrote:
 > On 02/12/2026 18:21, KhaiWenTan wrote:
 >> From: Voon Weifeng <weifeng.voon@intel.com>
 >>
->> Move ACPI enumeration and register ownership to a shared TIO
->> platform driver, then convert the existing generator to an auxiliary
->> driver. Preserve the existing generator-facing names and behavior.
+>> Add an auxiliary PPS client for Intel Timed I/O hardware. The shared
+>> TIO owner arbitrates the pin between capture and generation, so both
+>> interfaces remain registered while only one role is active. Reject
+>> requests to enable either role while the other owns the pin.
+>>
+>> Poll the latched event timestamp and event count, convert the ART
+>> timestamp to system time, and report the selected rising or falling
+>> edge. Warn about overwritten events and conversion failures. Read an
+>> initial counter baseline and retry inconsistent capture reads.
+>>
+>> Keep capture disabled by default and document the per-device capture
+>> enable and edge controls. The capture registers remain readable while
+>> capture is disabled and retain their values when capture is enabled,
+>> allowing the initial counter baseline to be read before enabling capture.
 > 
-> As I wrote to Hong Aun, this could be fine, as long as this message
-> says why the registers need a shared owner (now only the cover letter,
-> read together with 4/4, tells it) and the patch holds only the move.
+> What is capture_enable for? A TIO pin is either a PPS source, used by
+> pps-gen, or a PPS receiver, used by a PPS client: that is a property of
+> the board. Couldn't the firmware say which one (e.g. as a device
+> property), so that only the matching driver is bound? Then capture
+> could start at probe, as for any other PPS client.
 > 
-Will update the commit message in 3/4 to cover the needed details in v2.
+
+The TIO hardware supports runtime configuration of the same pin as 
+either a PPS generator or a PPS receiver, although both modes are 
+mutually exclusive.
+
+The capture_enable attribute is intended to allow userspace to runtime 
+enable or disable PPS capture and release the pin for PPS generation 
+when capture is no longer required.
+
+The TIO pin is exposed as a bidirectional interface, we would like to 
+preserve the flexibility to configure its role at runtime.
+
+Would it be acceptable to retain capture_enable to support such use cases?
+
 >>
->> Let TIO manage its enabled state so the generator core cannot overwrite
->> an asynchronous missed-pulse failure.
+>> This builds on earlier Intel TIO work by Christopher Hall, Pandith N
+>> and Subramanian Mohan.
 >>
->> Keep the migration generator-only; the PPS client and capture-specific
->> register configuration are added in a later patch.
->>
+>> Co-developed-by: Christopher Hall <christopher.s.hall@intel.com>
+>> Signed-off-by: Christopher Hall <christopher.s.hall@intel.com>
 >> Signed-off-by: Voon Weifeng <weifeng.voon@intel.com>
 >> Signed-off-by: KhaiWenTan <khai.wen.tan@linux.intel.com>
 >> ---
->>   drivers/pps/Kconfig                  |   5 +
->>   drivers/pps/Makefile                 |   1 +
->>   drivers/pps/generators/Kconfig       |   1 +
->>   drivers/pps/generators/pps_gen.c     |   9 +-
->>   drivers/pps/generators/pps_gen_tio.c | 264 ++++++++++-----------------
->>   drivers/pps/generators/sysfs.c       |   4 +-
->>   drivers/pps/pps_tio.c                | 155 ++++++++++++++++
->>   drivers/pps/pps_tio.h                |  47 +++++
->>   include/linux/pps_gen_kernel.h       |   2 +
->>   9 files changed, 314 insertions(+), 174 deletions(-)
->>   create mode 100644 drivers/pps/pps_tio.c
->>   create mode 100644 drivers/pps/pps_tio.h
+>>   .../ABI/testing/sysfs-platform-intel-tio      |  24 ++
+>>   Documentation/ABI/testing/sysfs-pps-gen-tio   |   1 +
+>>   Documentation/driver-api/pps.rst              |  29 ++
+>>   MAINTAINERS                                   |   1 +
+>>   drivers/pps/clients/Kconfig                   |  10 +
+>>   drivers/pps/clients/Makefile                  |   1 +
+>>   drivers/pps/clients/pps_tio_client.c          | 298 ++++++++++++++++++
+>>   drivers/pps/generators/pps_gen_tio.c          |   4 +-
+>>   drivers/pps/pps_tio.c                         |  14 +-
+>>   drivers/pps/pps_tio.h                         |  10 +
+>>   10 files changed, 390 insertions(+), 2 deletions(-)
+>>   create mode 100644 Documentation/ABI/testing/sysfs-platform-intel-tio
+>>   create mode 100644 drivers/pps/clients/pps_tio_client.c
 >>
->> diff --git a/drivers/pps/Kconfig b/drivers/pps/Kconfig
->> index e1651d51cfc9..86b54239351f 100644
->> --- a/drivers/pps/Kconfig
->> +++ b/drivers/pps/Kconfig
->> @@ -38,6 +38,11 @@ config NTP_PPS
->>   
->>   	  It doesn't work on tickless systems at the moment.
->>   
->> +config PPS_TIO
->> +	tristate
->> +	depends on X86 && CPU_SUP_INTEL
->> +	select AUXILIARY_BUS
+>> diff --git a/Documentation/ABI/testing/sysfs-platform-intel-tio b/Documentation/ABI/testing/sysfs-platform-intel-tio
+>> new file mode 100644
+>> index 000000000000..64e910f1a2f8
+>> --- /dev/null
+>> +++ b/Documentation/ABI/testing/sysfs-platform-intel-tio
+>> @@ -0,0 +1,24 @@
+>> +What:		/sys/bus/platform/devices/INTC102[1-4]:*/capture_enable
+>> +Date:		November 2026
+>> +Contact:		"Tan Khai Wen" <khai.wen.tan@intel.com>
+>> +Description:
+>> +		Read or enable Intel Timed I/O PPS capture. This attribute is
+>> +		present when the Intel TIO PPS client is bound.
+>> +		It accepts a boolean value and reads back 0 or 1. Capture is
+>> +		disabled initially.
 >> +
->>   source "drivers/pps/clients/Kconfig"
+>> +		Writing 1 fails with EBUSY while PPS generation is active, and
+>> +		with ENODEV if the system clocksource is not based on ART.
+>> +		It fails with EAGAIN if a system-time snapshot is unavailable
+>> +		or the capture registers cannot be read consistently.
+>> +		Disable capture before enabling PPS generation on the same pin.
+>> +
+>> +What:		/sys/bus/platform/devices/INTC102[1-4]:*/capture_edge
+>> +Date:		November 2026
+>> +Contact:		"Tan Khai Wen" <khai.wen.tan@intel.com>
+>> +Description:
+>> +		Select the edge captured by the Intel Timed I/O PPS source.
+>> +		The accepted values are "rising" and "falling". The default is
+>> +		"rising". Writes fail with EBUSY while capture or generation
+>> +		is active. The rising edge is reported as PPS assert, and the
+>> +		falling edge as PPS clear.
+> 
+> Why a new capture_edge attribute? In LinuxPPS which edge is on time is
+> a property of the board (see pps-gpio's assert-falling-edge), and it is
+> reported as an assert; choosing between assert and clear is already in
+> the RFC 2783 API, through PPS_SETPARAMS. With capture_edge set to
+> falling, the edge is reported as a clear event: a program that uses
+> only assert events would then see no pulses at all, and nothing would
+> tell it why.
+> 
+
+Thanks for the clarification. We will update the event reporting to 
+follow RFC 2783 and report the selected physical edge as a PPS assert 
+event, regardless of whether it is rising or falling. This ensures that 
+applications relying on assert events continue to receive timestamps in 
+either configuration.
+
+However, the TIO hardware supports runtime configuration of the physical 
+edge used for timestamping. We would therefore like to retain the 
+capture_edge attribute solely for configuring the hardware 
+edge-selection register, independently of the logical PPS event type.
+
+As PPS_SETPARAMS does not currently propagate the requested capture mode 
+to the underlying hardware, it cannot directly configure the physical 
+edge selection.
+
+What is your thought on this?
+
+>> diff --git a/Documentation/ABI/testing/sysfs-pps-gen-tio b/Documentation/ABI/testing/sysfs-pps-gen-tio
+>> index 3c34ff17a335..c1489b8fa708 100644
+>> --- a/Documentation/ABI/testing/sysfs-pps-gen-tio
+>> +++ b/Documentation/ABI/testing/sysfs-pps-gen-tio
+>> @@ -4,3 +4,4 @@ KernelVersion:	6.15
+>>   Contact:	Subramanian Mohan<subramanian.mohan@intel.com>
+>>   Description:
+>>   		Enable or disable PPS TIO generator output.
+>> +		Enabling fails with EBUSY while PPS capture is active on the pin.
+>> diff --git a/Documentation/driver-api/pps.rst b/Documentation/driver-api/pps.rst
+>> index 598729f9cd27..f52fb669670b 100644
+>> --- a/Documentation/driver-api/pps.rst
+>> +++ b/Documentation/driver-api/pps.rst
+>> @@ -309,3 +309,32 @@ Start generating PPS signal::
+>>   Stop generating PPS signal::
 >>   
->>   source "drivers/pps/generators/Kconfig"
->> diff --git a/drivers/pps/Makefile b/drivers/pps/Makefile
->> index 0aea394d4e4d..d0b9d9385f00 100644
->> --- a/drivers/pps/Makefile
->> +++ b/drivers/pps/Makefile
->> @@ -6,6 +6,7 @@
->>   pps_core-y			:= pps.o kapi.o sysfs.o
->>   pps_core-$(CONFIG_NTP_PPS)	+= kc.o
->>   obj-$(CONFIG_PPS)		:= pps_core.o
->> +obj-$(CONFIG_PPS_TIO)		+= pps_tio.o
->>   obj-y				+= clients/
->>   obj-$(CONFIG_PPS_GENERATOR)	+= generators/
->>   
->> diff --git a/drivers/pps/generators/Kconfig b/drivers/pps/generators/Kconfig
->> index 4ef02b3f2576..328260bacd8b 100644
->> --- a/drivers/pps/generators/Kconfig
->> +++ b/drivers/pps/generators/Kconfig
->> @@ -26,6 +26,7 @@ config PPS_GENERATOR_DUMMY
->>   config PPS_GENERATOR_TIO
->>   	tristate "TIO PPS signal generator"
->>   	depends on X86 && CPU_SUP_INTEL
+>>           $echo 0 > /sys/class/pps-gen/pps-genx/enable
+>> +
+>> +Intel Timed I/O PPS capture
+>> +---------------------------
+>> +
+>> +When CONFIG_PPS_CLIENT_TIO is enabled, the TIO client registers a PPS
+>> +source. The hardware latches edges in the ART clock
+>> +domain. The driver polls the capture register and converts each observed
+>> +timestamp to system time. Capture is disabled initially.
+>> +
+>> +Generation and capture are mutually exclusive on each TIO pin. Stop the
+>> +generator before enabling capture, and stop capture before enabling the
+>> +generator. The platform device for a PPS source is available through the
+>> +source's ``device`` symlink. To enable capture for ``pps0``::
+>> +
+>> +    $ echo 1 > /sys/class/pps/pps0/device/capture_enable
+>> +
+>> +To stop capture::
+>> +
+>> +    $ echo 0 > /sys/class/pps/pps0/device/capture_enable
+>> +
+>> +The captured edge defaults to rising and may be changed while the pin is
+>> +idle::
+>> +
+>> +    $ echo falling > /sys/class/pps/pps0/device/capture_edge
+>> +
+>> +The hardware retains only the latest captured timestamp. Edges occurring
+>> +between polls may therefore be lost. The driver reports a warning when the
+>> +event counter indicates that this has happened, or when conversion to system
+>> +time fails. Failed conversions are not reported as PPS events.
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 84cb98ef4c49..cd8bc2060a8e 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -22379,6 +22379,7 @@ M:	Rodolfo Giometti <giometti@enneenne.com>
+>>   L:	linuxpps@ml.enneenne.com (subscribers-only)
+>>   S:	Maintained
+>>   W:	http://wiki.enneenne.com/index.php/LinuxPPS_support
+>> +F:	Documentation/ABI/testing/sysfs-platform-intel-tio
+>>   F:	Documentation/ABI/testing/sysfs-pps
+>>   F:	Documentation/ABI/testing/sysfs-pps-gen
+>>   F:	Documentation/ABI/testing/sysfs-pps-gen-tio
+>> diff --git a/drivers/pps/clients/Kconfig b/drivers/pps/clients/Kconfig
+>> index 4f3244e17aa1..24097e945b60 100644
+>> --- a/drivers/pps/clients/Kconfig
+>> +++ b/drivers/pps/clients/Kconfig
+>> @@ -35,3 +35,13 @@ config PPS_CLIENT_GPIO
+>>   	  GPIO. To be useful you must also register a platform device
+>>   	  specifying the GPIO pin and other options, usually in your board
+>>   	  setup.
+>> +
+>> +config PPS_CLIENT_TIO
+>> +	tristate "Intel TIO PPS client"
+>> +	depends on X86 && CPU_SUP_INTEL
 >> +	select PPS_TIO
->>   	help
->>   	  If you say yes here you get support for a PPS TIO signal generator
->>   	  which generates a pulse at a prescribed time based on the system clock.
->> diff --git a/drivers/pps/generators/pps_gen.c b/drivers/pps/generators/pps_gen.c
->> index 8f68061b8698..be4f699cb4ca 100644
->> --- a/drivers/pps/generators/pps_gen.c
->> +++ b/drivers/pps/generators/pps_gen.c
->> @@ -78,7 +78,8 @@ static long pps_gen_cdev_ioctl(struct file *file,
->>   			ret = pps_gen->info->enable(pps_gen, status);
->>   			if (ret)
->>   				return ret;
->> -			pps_gen->enabled = status;
->> +			if (!pps_gen->info->driver_manages_enabled)
->> +				WRITE_ONCE(pps_gen->enabled, !!status);
-> 
-> Isn't the race rather that pps_gen_tio already writes
-> pps_gen->enabled itself (from the timer callback too), while the core
-> writes it as well? Could that be fixed instead, so that only the core
-> owns enabled, as it should be?
-> 
-> driver_manages_enabled adds a flag to the generator core for a single
-> driver: if the core really needs a change, it should work for every
-> generator.
-> 
-Agree. The race originates from both the PPS generator core and the TIO 
-driver updating pps_gen->enabled, including from the timer callback.
-
-Will be removing driver_manages_enabled and all direct accesses to 
-pps_gen->enabled from the TIO driver, leaving the generator core as its 
-sole owner.
-
-Best Regards,
-KhaiWen
->>   		}
+>> +	help
+>> +	  Capture PPS edges using Intel Timed I/O. Capture is disabled
+>> +	  initially and can be enabled using the platform device's
+>> +	  capture_enable attribute. A pin cannot capture and generate
+>> +	  PPS signals at the same time.
+>> diff --git a/drivers/pps/clients/Makefile b/drivers/pps/clients/Makefile
+>> index 7a3807e57832..eebb7b2f4550 100644
+>> --- a/drivers/pps/clients/Makefile
+>> +++ b/drivers/pps/clients/Makefile
+>> @@ -7,5 +7,6 @@ obj-$(CONFIG_PPS_CLIENT_KTIMER)	+= pps-ktimer.o
+>>   obj-$(CONFIG_PPS_CLIENT_LDISC)	+= pps-ldisc.o
+>>   obj-$(CONFIG_PPS_CLIENT_PARPORT) += pps_parport.o
+>>   obj-$(CONFIG_PPS_CLIENT_GPIO)	+= pps-gpio.o
+>> +obj-$(CONFIG_PPS_CLIENT_TIO)	+= pps_tio_client.o
 >>   
->>   		break;
->> @@ -220,7 +221,7 @@ static int pps_gen_register_cdev(struct pps_gen_device *pps_gen)
->>   		pr_err("failed to add char device %d:%d\n",
->>   				MAJOR(pps_gen_devt), pps_gen->id);
->>   		mutex_lock(&pps_gen->info_lock);
->> -		if (pps_gen->enabled)
->> +		if (READ_ONCE(pps_gen->enabled))
->>   			pps_gen->info->enable(pps_gen, false);
->>   		WRITE_ONCE(pps_gen->info, NULL);
->>   		mutex_unlock(&pps_gen->info_lock);
->> @@ -253,9 +254,9 @@ static void pps_gen_unregister_cdev(struct pps_gen_device *pps_gen)
->>   	 * after this point, so stop it here for good.
->>   	 */
->>   	scoped_guard(mutex, &pps_gen->info_lock) {
->> -		if (pps_gen->enabled) {
->> +		if (READ_ONCE(pps_gen->enabled)) {
->>   			pps_gen->info->enable(pps_gen, false);
->> -			pps_gen->enabled = false;
->> +			WRITE_ONCE(pps_gen->enabled, false);
->>   		}
->>   		WRITE_ONCE(pps_gen->info, NULL);
->>   	}
->> diff --git a/drivers/pps/generators/pps_gen_tio.c b/drivers/pps/generators/pps_gen_tio.c
->> index 9e3142041269..00361a23ddda 100644
->> --- a/drivers/pps/generators/pps_gen_tio.c
->> +++ b/drivers/pps/generators/pps_gen_tio.c
->> @@ -5,193 +5,134 @@
->>    * Copyright (C) 2024 Intel Corporation
->>    */
->>   
->> -#include <linux/bitfield.h>
->> -#include <linux/bits.h>
->> -#include <linux/cleanup.h>
+>>   ccflags-$(CONFIG_PPS_DEBUG) := -DDEBUG
+>> diff --git a/drivers/pps/clients/pps_tio_client.c b/drivers/pps/clients/pps_tio_client.c
+>> new file mode 100644
+>> index 000000000000..d28fad4a0291
+>> --- /dev/null
+>> +++ b/drivers/pps/clients/pps_tio_client.c
+>> @@ -0,0 +1,298 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/*
+>> + * Intel Timed I/O PPS Capture Driver
+>> + *
+>> + * Copyright (C) 2026 Intel Corporation
+>> + */
+>> +
 >> +#include <linux/auxiliary_bus.h>
->>   #include <linux/container_of.h>
->>   #include <linux/device.h>
->>   #include <linux/hrtimer.h>
->> -#include <linux/io-64-nonatomic-hi-lo.h>
->>   #include <linux/module.h>
->> -#include <linux/mutex.h>
->> -#include <linux/platform_device.h>
->>   #include <linux/pps_gen_kernel.h>
->>   #include <linux/timekeeping.h>
->>   #include <linux/types.h>
->>   
->> -#include <asm/cpu_device_id.h>
->> -
->> -#define TIOCTL			0x00
->> -#define TIOCOMPV		0x10
->> -#define TIOEC			0x30
->> -
->> -/* Control Register */
->> -#define TIOCTL_EN			BIT(0)
->> -#define TIOCTL_DIR			BIT(1)
->> -#define TIOCTL_EP			GENMASK(3, 2)
->> -#define TIOCTL_EP_RISING_EDGE		FIELD_PREP(TIOCTL_EP, 0)
->> -#define TIOCTL_EP_FALLING_EDGE		FIELD_PREP(TIOCTL_EP, 1)
->> -#define TIOCTL_EP_TOGGLE_EDGE		FIELD_PREP(TIOCTL_EP, 2)
+>> +#include <linux/hrtimer.h>
+>> +#include <linux/module.h>
+>> +#include <linux/pps_kernel.h>
+>> +#include <linux/timekeeping.h>
+>> +
 >> +#include "../pps_tio.h"
->>   
->>   /* Safety time to set hrtimer early */
->> -#define SAFE_TIME_NS			(10 * NSEC_PER_MSEC)
->> +#define SAFE_TIME_NS		(10 * NSEC_PER_MSEC)
->>   
->> -#define MAGIC_CONST			(NSEC_PER_SEC - SAFE_TIME_NS)
->> -#define ART_HW_DELAY_CYCLES		2
->> +#define MAGIC_CONST		(NSEC_PER_SEC - SAFE_TIME_NS)
->> +#define ART_HW_DELAY_CYCLES	2
->>   
->> -struct pps_tio {
->> +struct pps_tio_generator {
+>> +
+>> +#define CAPTURE_INTERVAL_NS	(100 * NSEC_PER_MSEC)
+>> +
+>> +struct pps_tio_client {
 >> +	struct pps_tio *tio;
->>   	struct pps_gen_source_info gen_info;
->>   	struct pps_gen_device *pps_gen;
->>   	struct hrtimer timer;
->> -	void __iomem *base;
->>   	u32 prev_count;
->> -	struct mutex mutex;
->> -	spinlock_t lock;
->> -	struct device *dev;
+>> +	struct pps_device *pps;
+>> +	struct hrtimer timer;
+>> +	struct system_time_snapshot prev_snapshot;
+>> +	u64 capture_count;
 >> +	bool removing;
->>   };
->>   
->> -static inline u32 pps_tio_read(u32 offset, struct pps_tio *tio)
->> -{
->> -	return readl(tio->base + offset);
->> -}
->> -
->> -static inline void pps_ctl_write(u32 value, struct pps_tio *tio)
->> -{
->> -	writel(value, tio->base + TIOCTL);
->> -}
->> -
->> -/*
->> - * For COMPV register, It's safer to write
->> - * higher 32-bit followed by lower 32-bit
->> - */
->> -static inline void pps_compv_write(u64 value, struct pps_tio *tio)
->> -{
->> -	hi_lo_writeq(value, tio->base + TIOCOMPV);
->> -}
->> -
->> -static inline ktime_t first_event(struct pps_tio *tio)
->> +static inline ktime_t first_event(struct pps_tio_generator *gen)
->>   {
->>   	return ktime_set(ktime_get_real_seconds() + 1, MAGIC_CONST);
->>   }
->>   
->> -static u32 pps_tio_disable(struct pps_tio *tio)
->> -{
->> -	u32 ctrl;
->> -
->> -	ctrl = pps_tio_read(TIOCTL, tio);
->> -	pps_compv_write(0, tio);
->> -
->> -	ctrl &= ~TIOCTL_EN;
->> -	pps_ctl_write(ctrl, tio);
->> -	tio->pps_gen->enabled = false;
->> -	tio->prev_count = 0;
->> -	return ctrl;
->> -}
->> -
->> -static void pps_tio_enable(struct pps_tio *tio)
->> -{
->> -	u32 ctrl;
->> -
->> -	ctrl = pps_tio_read(TIOCTL, tio);
->> -	ctrl |= TIOCTL_EN;
->> -	pps_ctl_write(ctrl, tio);
->> -	tio->pps_gen->enabled = true;
->> -}
->> -
->> -static void pps_tio_direction_output(struct pps_tio *tio)
->> -{
->> -	u32 ctrl;
->> -
->> -	ctrl = pps_tio_disable(tio);
->> -
->> -	/*
->> -	 * We enable the device, be sure that the
->> -	 * 'compare' value is invalid
->> -	 */
->> -	pps_compv_write(0, tio);
->> -
->> -	ctrl &= ~(TIOCTL_DIR | TIOCTL_EP);
->> -	ctrl |= TIOCTL_EP_TOGGLE_EDGE;
->> -	pps_ctl_write(ctrl, tio);
->> -	pps_tio_enable(tio);
->> -}
->> -
->> -static bool pps_generate_next_pulse(ktime_t expires, struct pps_tio *tio)
->> +static bool pps_generate_next_pulse(ktime_t expires,
->> +				    struct pps_tio_generator *gen)
->>   {
->>   	u64 art;
->>   
->>   	if (!ktime_real_to_base_clock(expires, CSID_X86_ART, &art)) {
->> -		pps_tio_disable(tio);
->> +		pps_tio_disable(gen->tio);
->> +		WRITE_ONCE(gen->pps_gen->enabled, false);
->> +		gen->prev_count = 0;
->>   		return false;
->>   	}
->>   
->> -	pps_compv_write(art - ART_HW_DELAY_CYCLES, tio);
->> +	/* Write the COMPV upper 32 bits before the lower 32 bits. */
->> +	hi_lo_writeq(art - ART_HW_DELAY_CYCLES, gen->tio->base + TIOCOMPV);
->>   	return true;
->>   }
->>   
->> -static enum hrtimer_restart hrtimer_callback(struct hrtimer *timer)
->> +static enum hrtimer_restart pps_tio_gen_timer(struct hrtimer *timer)
->>   {
->> +	struct pps_tio_generator *gen = container_of(timer,
->> +						     struct pps_tio_generator, timer);
->> +	struct pps_tio *tio = gen->tio;
->>   	ktime_t expires, now;
->>   	u32 event_count;
->> -	struct pps_tio *tio = container_of(timer, struct pps_tio, timer);
->>   
->> -	guard(spinlock)(&tio->lock);
->> +	spin_lock(&tio->lock);
->> +	if (tio->state != TIO_GENERATING)
->> +		goto stop;
->>   
->> -	/*
->> -	 * Check if any event is missed.
->> -	 * If an event is missed, TIO will be disabled.
->> -	 */
->> -	event_count = pps_tio_read(TIOEC, tio);
->> -	if (tio->prev_count && tio->prev_count == event_count)
->> +	/* Disable TIO if the event count indicates a missed pulse. */
->> +	event_count = readl(tio->base + TIOEC);
->> +	if (gen->prev_count && gen->prev_count == event_count)
->>   		goto err;
->> -	tio->prev_count = event_count;
->> +	gen->prev_count = event_count;
->>   
->>   	expires = hrtimer_get_expires(timer);
->> -
->>   	now = ktime_get_real();
->>   	if (now - expires >= SAFE_TIME_NS)
->>   		goto err;
->>   
->> -	tio->pps_gen->enabled = pps_generate_next_pulse(expires + SAFE_TIME_NS, tio);
->> -	if (!tio->pps_gen->enabled)
->> +	if (!pps_generate_next_pulse(expires + SAFE_TIME_NS, gen)) {
->> +		spin_unlock(&tio->lock);
->>   		return HRTIMER_NORESTART;
+>> +};
+>> +
+>> +static int pps_tio_read_capture(struct pps_tio *tio, u64 *capture, u64 *count)
+>> +{
+>> +	u64 first_count, capture_count, next_count;
+>> +	u32 low, high;
+>> +	int retries;
+>> +
+>> +	for (retries = 0; retries < 3; retries++) {
+>> +		first_count = hi_lo_readq(tio->base + TIOECCV);
+>> +		low = readl(tio->base + TIOTCV);
+>> +		capture_count = hi_lo_readq(tio->base + TIOECCV);
+>> +		high = readl(tio->base + TIOTCV + sizeof(u32));
+>> +		readl(tio->base + TIOTCV);
+>> +		next_count = hi_lo_readq(tio->base + TIOECCV);
+>> +		if (first_count == capture_count && capture_count == next_count) {
+>> +			*capture = (u64)high << 32 | low;
+>> +			*count = capture_count;
+>> +			return 0;
+>> +		}
 >> +	}
->>   
->>   	hrtimer_forward(timer, now, NSEC_PER_SEC / 2);
+>> +	return -EAGAIN;
+>> +}
+>> +
+>> +static int pps_tio_capture_time(ktime_t *device,
+>> +				struct system_counterval_t *system, void *ctx)
+>> +{
+>> +	u64 cycles = *(u64 *)ctx;
+>> +
+>> +	*device = cycles;
+>> +	system->cycles = cycles;
+>> +	system->cs_id = CSID_X86_ART;
+>> +	return 0;
+>> +}
+>> +
+>> +static enum hrtimer_restart pps_tio_capture_timer(struct hrtimer *timer)
+>> +{
+>> +	struct pps_tio_client *client = container_of(timer, struct pps_tio_client, timer);
+>> +	struct system_device_crosststamp xts = { .clock_id = CLOCK_REALTIME };
+>> +	struct pps_tio *tio = client->tio;
+>> +	struct system_time_snapshot snapshot;
+>> +	struct pps_event_time event;
+>> +	u64 capture, count;
+>> +	int ret;
+>> +
+>> +	spin_lock(&tio->lock);
+>> +	if (tio->state != TIO_CAPTURING) {
+>> +		spin_unlock(&tio->lock);
+>> +		return HRTIMER_NORESTART;
+>> +	}
+>> +	ktime_get_snapshot_id(CLOCK_REALTIME, &snapshot);
+>> +	ret = pps_tio_read_capture(tio, &capture, &count);
+>> +	if (ret) {
+>> +		dev_warn_ratelimited(tio->dev, "capture changed while reading\n");
+>> +		goto restart;
+>> +	}
+>> +	if (count != client->capture_count) {
+>> +		if (count - client->capture_count > 1)
+>> +			dev_warn_ratelimited(tio->dev, "PPS capture events lost\n");
+>> +		ret = get_device_system_crosststamp(pps_tio_capture_time, &capture,
+>> +						    &client->prev_snapshot, &xts);
+>> +		if (!ret) {
+>> +			event.ts_real = ktime_to_timespec64(xts.sys_systime);
+>> +#ifdef CONFIG_NTP_PPS
+>> +			event.ts_raw = ktime_to_timespec64(xts.sys_monoraw);
+>> +#endif
+>> +			pps_event(client->pps, &event, tio->capture_falling ?
+>> +				  PPS_CAPTURECLEAR : PPS_CAPTUREASSERT, NULL);
+>> +		} else {
+>> +			dev_warn_ratelimited(tio->dev, "capture timestamp conversion failed: %d\n",
+>> +					     ret);
+>> +		}
+>> +	}
+>> +	client->capture_count = count;
+>> +	if (snapshot.valid)
+>> +		client->prev_snapshot = snapshot;
+>> +restart:
+>> +	hrtimer_forward_now(timer, ns_to_ktime(CAPTURE_INTERVAL_NS));
 >> +	spin_unlock(&tio->lock);
->>   	return HRTIMER_RESTART;
->>   
->>   err:
->>   	dev_err(tio->dev, "Event missed, Disabling Timed I/O");
->>   	pps_tio_disable(tio);
->> -	pps_gen_event(tio->pps_gen, PPS_GEN_EVENT_MISSEDPULSE, NULL);
->> +	gen->prev_count = 0;
->> +	WRITE_ONCE(gen->pps_gen->enabled, false);
->> +	pps_gen_event(gen->pps_gen, PPS_GEN_EVENT_MISSEDPULSE, NULL);
->> +stop:
->> +	spin_unlock(&tio->lock);
->>   	return HRTIMER_NORESTART;
->>   }
->>   
->>   static int pps_tio_gen_enable(struct pps_gen_device *pps_gen, bool enable)
->>   {
->> -	struct pps_tio *tio = container_of(pps_gen->info, struct pps_tio, gen_info);
->> +	struct pps_tio_generator *gen = container_of(pps_gen->info,
->> +						      struct pps_tio_generator,
->> +						      gen_info);
->> +	struct pps_tio *tio = gen->tio;
->>   	unsigned long flags;
->>   	int ret = 0;
->>   
->>   	mutex_lock(&tio->mutex);
->> +	if (tio->removing || gen->removing) {
+>> +	return HRTIMER_RESTART;
+>> +}
+>> +
+>> +static ssize_t capture_enable_show(struct device *dev,
+>> +				   struct device_attribute *attr, char *buf)
+>> +{
+>> +	struct pps_tio *tio = dev_get_drvdata(dev);
+>> +	unsigned long flags;
+>> +	bool enabled;
+>> +
+>> +	spin_lock_irqsave(&tio->lock, flags);
+>> +	enabled = tio->state == TIO_CAPTURING;
+>> +	spin_unlock_irqrestore(&tio->lock, flags);
+>> +	return sysfs_emit(buf, "%d\n", enabled);
+>> +}
+>> +
+>> +static ssize_t capture_enable_store(struct device *dev,
+>> +				    struct device_attribute *attr,
+>> +				    const char *buf, size_t count)
+>> +{
+>> +	struct pps_tio *tio = dev_get_drvdata(dev);
+>> +	struct pps_tio_client *client = tio->client;
+>> +	unsigned long flags;
+>> +	u64 capture;
+>> +	bool enable;
+>> +	int ret;
+>> +
+>> +	ret = kstrtobool(buf, &enable);
+>> +	if (ret)
+>> +		return ret;
+>> +	mutex_lock(&tio->mutex);
+>> +	if (tio->removing || client->removing) {
 >> +		ret = -ENODEV;
 >> +		goto out;
 >> +	}
->>   	if (!timekeeping_clocksource_has_base(CSID_X86_ART)) {
->> -		dev_err_once(tio->dev, "PPS cannot be used as clock is not related to ART");
->> +		dev_err_once(tio->dev,
->> +			     "PPS cannot be used as clock is not related to ART");
->>   		ret = -ENODEV;
->> -		goto out_mutex;
+>> +	if (enable && !timekeeping_clocksource_has_base(CSID_X86_ART)) {
+>> +		ret = -ENODEV;
 >> +		goto out;
->>   	}
->> -
->>   	if (!enable)
->> -		hrtimer_cancel(&tio->timer);
->> +		hrtimer_cancel(&gen->timer);
->>   
->>   	spin_lock_irqsave(&tio->lock, flags);
->> -	if (enable && !pps_gen->enabled) {
->> -		pps_tio_direction_output(tio);
->> -		hrtimer_start(&tio->timer, first_event(tio), HRTIMER_MODE_ABS);
->> -	} else if (!enable && pps_gen->enabled) {
->> +	if (enable && tio->state == TIO_IDLE) {
->> +		gen->pps_gen = pps_gen;
->> +		gen->prev_count = 0;
->> +		pps_tio_configure(tio, TIO_GENERATING);
->> +		WRITE_ONCE(pps_gen->enabled, true);
->> +		hrtimer_start(&gen->timer, first_event(gen), HRTIMER_MODE_ABS);
->> +	} else if (!enable && tio->state == TIO_GENERATING) {
->>   		pps_tio_disable(tio);
->> +		gen->prev_count = 0;
->> +		WRITE_ONCE(pps_gen->enabled, false);
->>   	}
->>   	spin_unlock_irqrestore(&tio->lock, flags);
->> -
->> -out_mutex:
->> +out:
->>   	mutex_unlock(&tio->mutex);
->>   	return ret;
->>   }
->> @@ -203,77 +144,63 @@ static int pps_tio_get_time(struct pps_gen_device *pps_gen,
->>   	return 0;
->>   }
->>   
->> -static int pps_gen_tio_probe(struct platform_device *pdev)
->> +static int pps_gen_tio_probe(struct auxiliary_device *aux,
->> +			     const struct auxiliary_device_id *id)
->>   {
->> -	struct device *dev = &pdev->dev;
->> -	struct pps_tio *tio;
->> -
->> -	if (!(cpu_feature_enabled(X86_FEATURE_TSC_KNOWN_FREQ) &&
->> -	      cpu_feature_enabled(X86_FEATURE_ART))) {
->> -		dev_warn(dev, "TSC/ART is not enabled");
->> -		return -ENODEV;
->> -	}
->> +	struct pps_tio_generator *gen;
->>   
->> -	tio = devm_kzalloc_obj(dev, *tio);
->> -	if (!tio)
->> +	gen = devm_kzalloc_obj(&aux->dev, *gen);
->> +	if (!gen)
->>   		return -ENOMEM;
->> -	mutex_init(&tio->mutex);
->> -
->> -	tio->gen_info.use_system_clock = true;
->> -	tio->gen_info.enable = pps_tio_gen_enable;
->> -	tio->gen_info.get_time = pps_tio_get_time;
->> -	tio->gen_info.owner = THIS_MODULE;
->> -
->> -	tio->pps_gen = pps_gen_register_source(&tio->gen_info);
->> -	if (IS_ERR(tio->pps_gen))
->> -		return PTR_ERR(tio->pps_gen);
->> -
->> -	tio->dev = dev;
->> -	tio->base = devm_platform_ioremap_resource(pdev, 0);
->> -	if (IS_ERR(tio->base))
->> -		return PTR_ERR(tio->base);
->> -
->> -	pps_tio_disable(tio);
->> -	hrtimer_setup(&tio->timer, hrtimer_callback, CLOCK_REALTIME,
->> +	gen->tio = dev_get_platdata(&aux->dev);
->> +	gen->gen_info.use_system_clock = true;
->> +	gen->gen_info.driver_manages_enabled = true;
->> +	gen->gen_info.enable = pps_tio_gen_enable;
->> +	gen->gen_info.get_time = pps_tio_get_time;
->> +	gen->gen_info.owner = THIS_MODULE;
->> +	gen->gen_info.parent = gen->tio->dev;
->> +	hrtimer_setup(&gen->timer, pps_tio_gen_timer, CLOCK_REALTIME,
->>   		      HRTIMER_MODE_ABS);
->> -	spin_lock_init(&tio->lock);
->> -	platform_set_drvdata(pdev, tio);
->> +	dev_set_drvdata(&aux->dev, gen);
->>   
->> +	gen->pps_gen = pps_gen_register_source(&gen->gen_info);
->> +	if (IS_ERR(gen->pps_gen))
->> +		return PTR_ERR(gen->pps_gen);
->>   	return 0;
->>   }
->>   
->> -static void pps_gen_tio_remove(struct platform_device *pdev)
->> +static void pps_gen_tio_remove(struct auxiliary_device *aux)
->>   {
->> -	struct pps_tio *tio = platform_get_drvdata(pdev);
->> +	struct pps_tio_generator *gen = dev_get_drvdata(&aux->dev);
->> +	struct pps_tio *tio = gen->tio;
->>   	unsigned long flags;
->>   
->>   	mutex_lock(&tio->mutex);
->> -	hrtimer_cancel(&tio->timer);
->> +	gen->removing = true;
->> +	hrtimer_cancel(&gen->timer);
->>   	spin_lock_irqsave(&tio->lock, flags);
->> -	pps_tio_disable(tio);
->> +	if (tio->state == TIO_GENERATING) {
+>> +	}
+>> +	if (!enable)
+>> +		hrtimer_cancel(&client->timer);
+>> +	spin_lock_irqsave(&tio->lock, flags);
+>> +	if (enable && tio->state == TIO_GENERATING) {
+>> +		ret = -EBUSY;
+>> +	} else if (enable && tio->state == TIO_IDLE) {
+>> +		ktime_get_snapshot_id(CLOCK_REALTIME, &client->prev_snapshot);
+>> +		if (!client->prev_snapshot.valid) {
+>> +			ret = -EAGAIN;
+>> +		} else {
+>> +			ret = pps_tio_read_capture(tio, &capture, &client->capture_count);
+>> +			if (!ret) {
+>> +				pps_tio_configure(tio, TIO_CAPTURING);
+>> +				hrtimer_start(&client->timer,
+>> +					      ns_to_ktime(CAPTURE_INTERVAL_NS),
+>> +					      HRTIMER_MODE_REL);
+>> +			}
+>> +		}
+>> +	} else if (!enable && tio->state == TIO_CAPTURING) {
 >> +		pps_tio_disable(tio);
->> +		WRITE_ONCE(gen->pps_gen->enabled, false);
 >> +	}
->>   	spin_unlock_irqrestore(&tio->lock, flags);
->>   	mutex_unlock(&tio->mutex);
->> -	pps_gen_unregister_source(tio->pps_gen);
->> +	pps_gen_unregister_source(gen->pps_gen);
->>   }
->>   
->> -static const struct acpi_device_id intel_pmc_tio_acpi_match[] = {
->> -	{ "INTC1021" },
->> -	{ "INTC1022" },
->> -	{ "INTC1023" },
->> -	{ "INTC1024" },
->> -	{}
->> +static const struct auxiliary_device_id pps_gen_tio_id[] = {
->> +	{ .name = "pps_tio.generator" },
->> +	{ }
->>   };
->> -MODULE_DEVICE_TABLE(acpi, intel_pmc_tio_acpi_match);
->> +MODULE_DEVICE_TABLE(auxiliary, pps_gen_tio_id);
->>   
->> -static struct platform_driver pps_gen_tio_driver = {
->> -	.probe          = pps_gen_tio_probe,
->> -	.remove         = pps_gen_tio_remove,
->> -	.driver         = {
->> -		.name                   = "intel-pps-gen-tio",
->> -		.acpi_match_table       = intel_pmc_tio_acpi_match,
->> -	},
->> +static struct auxiliary_driver pps_gen_tio_driver = {
->> +	.name = "generator",
->> +	.probe = pps_gen_tio_probe,
->> +	.remove = pps_gen_tio_remove,
->> +	.id_table = pps_gen_tio_id,
->>   };
->> -module_platform_driver(pps_gen_tio_driver);
->> +module_auxiliary_driver(pps_gen_tio_driver);
->>   
->>   MODULE_AUTHOR("Christopher Hall <christopher.s.hall@intel.com>");
->>   MODULE_AUTHOR("Lakshmi Sowjanya D <lakshmi.sowjanya.d@intel.com>");
->> @@ -282,3 +209,4 @@ MODULE_AUTHOR("Thejesh Reddy T R <thejesh.reddy.t.r@intel.com>");
->>   MODULE_AUTHOR("Subramanian Mohan <subramanian.mohan@intel.com>");
->>   MODULE_DESCRIPTION("Intel PMC Time-Aware IO Generator Driver");
->>   MODULE_LICENSE("GPL");
->> +MODULE_IMPORT_NS("PPS_TIO");
->> diff --git a/drivers/pps/generators/sysfs.c b/drivers/pps/generators/sysfs.c
->> index 43d833383fe9..ee82ff435f26 100644
->> --- a/drivers/pps/generators/sysfs.c
->> +++ b/drivers/pps/generators/sysfs.c
->> @@ -64,8 +64,8 @@ static ssize_t enable_store(struct device *dev, struct device_attribute *attr,
->>   	mutex_lock(&pps_gen->info_lock);
->>   	if (pps_gen->info) {
->>   		ret = pps_gen->info->enable(pps_gen, status);
->> -		if (!ret)
->> -			pps_gen->enabled = status;
->> +		if (!ret && !pps_gen->info->driver_manages_enabled)
->> +			WRITE_ONCE(pps_gen->enabled, status);
->>   	} else {
->>   		ret = -ENODEV;
->>   	}
->> diff --git a/drivers/pps/pps_tio.c b/drivers/pps/pps_tio.c
->> new file mode 100644
->> index 000000000000..6b2eda8de0f5
->> --- /dev/null
->> +++ b/drivers/pps/pps_tio.c
->> @@ -0,0 +1,155 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +/*
->> + * Intel Timed I/O PPS Hardware Driver
->> + *
->> + * Copyright (C) 2026 Intel Corporation
->> + */
->> +
->> +#include <linux/acpi.h>
->> +#include <linux/auxiliary_bus.h>
->> +#include <linux/idr.h>
->> +#include <linux/module.h>
->> +#include <linux/platform_device.h>
->> +
->> +#include <asm/cpu_device_id.h>
->> +
->> +#include "pps_tio.h"
->> +
->> +static DEFINE_IDA(pps_tio_ida);
->> +
->> +void pps_tio_disable(struct pps_tio *tio)
->> +{
->> +	u32 ctrl = readl(tio->base + TIOCTL);
->> +
->> +	hi_lo_writeq(0, tio->base + TIOCOMPV);
->> +	writel(ctrl & ~TIOCTL_EN, tio->base + TIOCTL);
->> +	tio->state = TIO_IDLE;
->> +}
->> +EXPORT_SYMBOL_NS_GPL(pps_tio_disable, "PPS_TIO");
->> +
->> +void pps_tio_configure(struct pps_tio *tio, enum tio_state state)
->> +{
->> +	u32 ctrl;
->> +
->> +	/* Clear the compare value before enabling the device. */
->> +	pps_tio_disable(tio);
->> +	ctrl = readl(tio->base + TIOCTL);
->> +	ctrl &= ~(TIOCTL_DIR | TIOCTL_EP);
->> +	ctrl |= TIOCTL_EP_TOGGLE_EDGE;
->> +	writel(ctrl, tio->base + TIOCTL);
->> +	writel(ctrl | TIOCTL_EN, tio->base + TIOCTL);
->> +	tio->state = state;
->> +}
->> +EXPORT_SYMBOL_NS_GPL(pps_tio_configure, "PPS_TIO");
->> +
->> +static void pps_tio_aux_release(struct device *dev)
->> +{
->> +	struct auxiliary_device *aux = container_of(dev, struct auxiliary_device, dev);
->> +
->> +	kfree(aux);
->> +}
->> +
->> +static struct auxiliary_device *pps_tio_add_aux(struct pps_tio *tio,
->> +						const char *name)
->> +{
->> +	struct auxiliary_device *aux;
->> +	int ret;
->> +
->> +	aux = kzalloc_obj(*aux);
->> +	if (!aux)
->> +		return ERR_PTR(-ENOMEM);
->> +
->> +	aux->name = name;
->> +	aux->id = tio->id;
->> +	aux->dev.parent = tio->dev;
->> +	aux->dev.platform_data = tio;
->> +	aux->dev.release = pps_tio_aux_release;
->> +	ret = auxiliary_device_init(aux);
->> +	if (ret) {
->> +		kfree(aux);
->> +		return ERR_PTR(ret);
->> +	}
->> +	ret = auxiliary_device_add(aux);
->> +	if (ret) {
->> +		auxiliary_device_uninit(aux);
->> +		return ERR_PTR(ret);
->> +	}
->> +	return aux;
->> +}
->> +
->> +static void pps_tio_del_aux(struct auxiliary_device *aux)
->> +{
->> +	auxiliary_device_delete(aux);
->> +	auxiliary_device_uninit(aux);
->> +}
->> +
->> +static int pps_tio_probe(struct platform_device *pdev)
->> +{
->> +	struct pps_tio *tio;
->> +	int ret;
->> +
->> +	if (!(cpu_feature_enabled(X86_FEATURE_TSC_KNOWN_FREQ) &&
->> +	      cpu_feature_enabled(X86_FEATURE_ART)))
->> +		return dev_err_probe(&pdev->dev, -ENODEV, "TSC/ART is not enabled\n");
->> +
->> +	tio = devm_kzalloc(&pdev->dev, sizeof(*tio), GFP_KERNEL);
->> +	if (!tio)
->> +		return -ENOMEM;
->> +	tio->dev = &pdev->dev;
->> +	tio->base = devm_platform_ioremap_resource(pdev, 0);
->> +	if (IS_ERR(tio->base))
->> +		return PTR_ERR(tio->base);
->> +	mutex_init(&tio->mutex);
->> +	spin_lock_init(&tio->lock);
->> +	platform_set_drvdata(pdev, tio);
->> +	pps_tio_disable(tio);
->> +
->> +	ret = ida_alloc(&pps_tio_ida, GFP_KERNEL);
->> +	if (ret < 0)
+>> +	spin_unlock_irqrestore(&tio->lock, flags);
+>> +out:
+>> +	mutex_unlock(&tio->mutex);
+>> +	if (ret)
 >> +		return ret;
->> +	tio->id = ret;
->> +	tio->generator = pps_tio_add_aux(tio, "generator");
->> +	if (IS_ERR(tio->generator)) {
->> +		ret = PTR_ERR(tio->generator);
->> +		goto free_id;
+>> +	return count;
+>> +}
+>> +static DEVICE_ATTR_RW(capture_enable);
+>> +
+>> +static ssize_t capture_edge_show(struct device *dev,
+>> +				 struct device_attribute *attr, char *buf)
+>> +{
+>> +	struct pps_tio *tio = dev_get_drvdata(dev);
+>> +	unsigned long flags;
+>> +	bool falling;
+>> +
+>> +	spin_lock_irqsave(&tio->lock, flags);
+>> +	falling = tio->capture_falling;
+>> +	spin_unlock_irqrestore(&tio->lock, flags);
+>> +	return sysfs_emit(buf, "%s\n", falling ? "falling" : "rising");
+>> +}
+>> +
+>> +static ssize_t capture_edge_store(struct device *dev,
+>> +				  struct device_attribute *attr,
+>> +				  const char *buf, size_t count)
+>> +{
+>> +	struct pps_tio *tio = dev_get_drvdata(dev);
+>> +	unsigned long flags;
+>> +	bool falling;
+>> +	int ret = 0;
+>> +
+>> +	if (sysfs_streq(buf, "rising"))
+>> +		falling = false;
+>> +	else if (sysfs_streq(buf, "falling"))
+>> +		falling = true;
+>> +	else
+>> +		return -EINVAL;
+>> +	mutex_lock(&tio->mutex);
+>> +	spin_lock_irqsave(&tio->lock, flags);
+>> +	if (tio->removing)
+>> +		ret = -ENODEV;
+>> +	else if (tio->state != TIO_IDLE)
+>> +		ret = -EBUSY;
+>> +	else
+>> +		tio->capture_falling = falling;
+>> +	spin_unlock_irqrestore(&tio->lock, flags);
+>> +	mutex_unlock(&tio->mutex);
+>> +	if (ret)
+>> +		return ret;
+>> +	return count;
+>> +}
+>> +static DEVICE_ATTR_RW(capture_edge);
+>> +
+>> +static struct attribute *pps_tio_attrs[] = {
+>> +	&dev_attr_capture_enable.attr,
+>> +	&dev_attr_capture_edge.attr,
+>> +	NULL,
+>> +};
+>> +
+>> +static const struct attribute_group pps_tio_group = {
+>> +	.attrs = pps_tio_attrs,
+>> +};
+>> +
+>> +static int pps_tio_client_probe(struct auxiliary_device *aux,
+>> +				const struct auxiliary_device_id *id)
+>> +{
+>> +	struct pps_tio *tio = dev_get_platdata(&aux->dev);
+>> +	struct pps_source_info info = {
+>> +		.name = "intel_tio",
+>> +		.mode = PPS_CAPTUREBOTH | PPS_CANWAIT | PPS_TSFMT_TSPEC,
+> 
+> Why PPS_CAPTUREBOTH, when the source reports one edge at a time?
+
+Good catch. It should be capturing one edge at the time. Will update 
+accordingly.
+
+Best Regards,
+KhaiWen
+> 
+>> +		.owner = THIS_MODULE,
+>> +		.dev = tio->dev,
+>> +	};
+>> +	struct pps_tio_client *client;
+>> +	int ret;
+>> +
+>> +	client = devm_kzalloc(&aux->dev, sizeof(*client), GFP_KERNEL);
+>> +	if (!client)
+>> +		return -ENOMEM;
+>> +	client->tio = tio;
+>> +	hrtimer_setup(&client->timer, pps_tio_capture_timer, CLOCK_MONOTONIC,
+>> +		      HRTIMER_MODE_REL);
+>> +	dev_set_drvdata(&aux->dev, client);
+>> +	client->pps = pps_register_source(&info, info.mode);
+>> +	if (IS_ERR(client->pps))
+>> +		return PTR_ERR(client->pps);
+>> +
+>> +	tio->client = client;
+>> +	ret = device_add_group(tio->dev, &pps_tio_group);
+>> +	if (ret) {
+>> +		tio->client = NULL;
+>> +		pps_unregister_source(client->pps);
+>> +		return ret;
 >> +	}
 >> +	return 0;
->> +
->> +free_id:
->> +	ida_free(&pps_tio_ida, tio->id);
->> +	return ret;
 >> +}
 >> +
->> +static void pps_tio_remove(struct platform_device *pdev)
+>> +static void pps_tio_client_remove(struct auxiliary_device *aux)
 >> +{
->> +	struct pps_tio *tio = platform_get_drvdata(pdev);
+>> +	struct pps_tio_client *client = dev_get_drvdata(&aux->dev);
+>> +	struct pps_tio *tio = client->tio;
+>> +	unsigned long flags;
 >> +
+>> +	device_remove_group(tio->dev, &pps_tio_group);
 >> +	mutex_lock(&tio->mutex);
->> +	tio->removing = true;
+>> +	client->removing = true;
+>> +	hrtimer_cancel(&client->timer);
+>> +	spin_lock_irqsave(&tio->lock, flags);
+>> +	if (tio->state == TIO_CAPTURING)
+>> +		pps_tio_disable(tio);
+>> +	spin_unlock_irqrestore(&tio->lock, flags);
+>> +	tio->client = NULL;
 >> +	mutex_unlock(&tio->mutex);
->> +	pps_tio_del_aux(tio->generator);
->> +	ida_free(&pps_tio_ida, tio->id);
+>> +	pps_unregister_source(client->pps);
 >> +}
 >> +
->> +static const struct acpi_device_id pps_tio_acpi_match[] = {
->> +	{ "INTC1021" },
->> +	{ "INTC1022" },
->> +	{ "INTC1023" },
->> +	{ "INTC1024" },
+>> +static const struct auxiliary_device_id pps_tio_client_ids[] = {
+>> +	{ .name = "pps_tio.client" },
 >> +	{ }
 >> +};
->> +MODULE_DEVICE_TABLE(acpi, pps_tio_acpi_match);
+>> +MODULE_DEVICE_TABLE(auxiliary, pps_tio_client_ids);
 >> +
->> +static struct platform_driver pps_tio_driver = {
->> +	.probe = pps_tio_probe,
->> +	.remove = pps_tio_remove,
->> +	.driver = {
->> +		.name = "intel-pps-gen-tio",
->> +		.acpi_match_table = pps_tio_acpi_match,
->> +	},
+>> +static struct auxiliary_driver pps_tio_client_driver = {
+>> +	.name = "client",
+>> +	.probe = pps_tio_client_probe,
+>> +	.remove = pps_tio_client_remove,
+>> +	.id_table = pps_tio_client_ids,
 >> +};
->> +module_platform_driver(pps_tio_driver);
+>> +module_auxiliary_driver(pps_tio_client_driver);
 >> +
+>> +MODULE_AUTHOR("Christopher Hall <christopher.s.hall@intel.com>");
 >> +MODULE_AUTHOR("Voon Weifeng <weifeng.voon@intel.com>");
->> +MODULE_DESCRIPTION("Intel Timed I/O PPS hardware driver");
+>> +MODULE_DESCRIPTION("Intel Timed I/O PPS client");
 >> +MODULE_LICENSE("GPL");
->> diff --git a/drivers/pps/pps_tio.h b/drivers/pps/pps_tio.h
->> new file mode 100644
->> index 000000000000..c078db8787b0
->> --- /dev/null
->> +++ b/drivers/pps/pps_tio.h
->> @@ -0,0 +1,47 @@
->> +/* SPDX-License-Identifier: GPL-2.0-only */
->> +/*
->> + * Intel Timed I/O PPS Shared Definitions
->> + *
->> + * Copyright (C) 2026 Intel Corporation
->> + */
->> +
->> +#ifndef _PPS_TIO_H
->> +#define _PPS_TIO_H
->> +
->> +#include <linux/auxiliary_bus.h>
->> +#include <linux/bitfield.h>
->> +#include <linux/bits.h>
->> +#include <linux/device.h>
->> +#include <linux/io-64-nonatomic-hi-lo.h>
->> +#include <linux/mutex.h>
->> +#include <linux/spinlock.h>
->> +
->> +#define TIOCTL			0x00
->> +#define TIOCOMPV		0x10
->> +#define TIOEC			0x30
->> +
->> +#define TIOCTL_EN		BIT(0)
->> +#define TIOCTL_DIR		BIT(1)
->> +#define TIOCTL_EP		GENMASK(3, 2)
->> +#define TIOCTL_EP_TOGGLE_EDGE	FIELD_PREP(TIOCTL_EP, 2)
->> +
->> +enum tio_state {
->> +	TIO_IDLE,
->> +	TIO_GENERATING,
->> +};
->> +
->> +struct pps_tio {
->> +	struct device *dev;
->> +	void __iomem *base;
->> +	struct mutex mutex;
->> +	spinlock_t lock;
->> +	enum tio_state state;
->> +	bool removing;
->> +	struct auxiliary_device *generator;
->> +	int id;
->> +};
->> +
->> +void pps_tio_disable(struct pps_tio *tio);
->> +void pps_tio_configure(struct pps_tio *tio, enum tio_state state);
->> +
->> +#endif
->> diff --git a/include/linux/pps_gen_kernel.h b/include/linux/pps_gen_kernel.h
->> index c4d22b1af118..3579ccb451f4 100644
->> --- a/include/linux/pps_gen_kernel.h
->> +++ b/include/linux/pps_gen_kernel.h
->> @@ -24,6 +24,7 @@ struct pps_gen_device;
->>   /**
->>    * struct pps_gen_source_info - the specific PPS generator info
->>    * @use_system_clock: true, if the system clock is used to generate pulses
->> + * @driver_manages_enabled: driver updates enabled on enable and state changes
->>    * @get_time: query the time stored into the generator clock
->>    * @enable: enable/disable the PPS pulses generation
->>    *
->> @@ -32,6 +33,7 @@ struct pps_gen_device;
->>    */
->>   struct pps_gen_source_info {
->>   	bool use_system_clock;
->> +	bool driver_manages_enabled;
+>> +MODULE_IMPORT_NS("PPS_TIO");
+>> diff --git a/drivers/pps/generators/pps_gen_tio.c b/drivers/pps/generators/pps_gen_tio.c
+>> index 00361a23ddda..659da70a3a84 100644
+>> --- a/drivers/pps/generators/pps_gen_tio.c
+>> +++ b/drivers/pps/generators/pps_gen_tio.c
+>> @@ -120,7 +120,9 @@ static int pps_tio_gen_enable(struct pps_gen_device *pps_gen, bool enable)
+>>   		hrtimer_cancel(&gen->timer);
 >>   
->>   	int (*get_time)(struct pps_gen_device *pps_gen,
->>   					struct timespec64 *time);
+>>   	spin_lock_irqsave(&tio->lock, flags);
+>> -	if (enable && tio->state == TIO_IDLE) {
+>> +	if (enable && tio->state == TIO_CAPTURING) {
+>> +		ret = -EBUSY;
+>> +	} else if (enable && tio->state == TIO_IDLE) {
+>>   		gen->pps_gen = pps_gen;
+>>   		gen->prev_count = 0;
+>>   		pps_tio_configure(tio, TIO_GENERATING);
+>> diff --git a/drivers/pps/pps_tio.c b/drivers/pps/pps_tio.c
+>> index 6b2eda8de0f5..c1ddd57a7005 100644
+>> --- a/drivers/pps/pps_tio.c
+>> +++ b/drivers/pps/pps_tio.c
+>> @@ -35,7 +35,11 @@ void pps_tio_configure(struct pps_tio *tio, enum tio_state state)
+>>   	pps_tio_disable(tio);
+>>   	ctrl = readl(tio->base + TIOCTL);
+>>   	ctrl &= ~(TIOCTL_DIR | TIOCTL_EP);
+>> -	ctrl |= TIOCTL_EP_TOGGLE_EDGE;
+>> +	if (state == TIO_GENERATING)
+>> +		ctrl |= TIOCTL_EP_TOGGLE_EDGE;
+>> +	else
+>> +		ctrl |= TIOCTL_DIR | (tio->capture_falling ? TIOCTL_EP_FALLING_EDGE :
+>> +							       TIOCTL_EP_RISING_EDGE);
+>>   	writel(ctrl, tio->base + TIOCTL);
+>>   	writel(ctrl | TIOCTL_EN, tio->base + TIOCTL);
+>>   	tio->state = state;
+>> @@ -113,8 +117,15 @@ static int pps_tio_probe(struct platform_device *pdev)
+>>   		ret = PTR_ERR(tio->generator);
+>>   		goto free_id;
+>>   	}
+>> +	tio->capture = pps_tio_add_aux(tio, "client");
+>> +	if (IS_ERR(tio->capture)) {
+>> +		ret = PTR_ERR(tio->capture);
+>> +		goto del_generator;
+>> +	}
+>>   	return 0;
+>>   
+>> +del_generator:
+>> +	pps_tio_del_aux(tio->generator);
+>>   free_id:
+>>   	ida_free(&pps_tio_ida, tio->id);
+>>   	return ret;
+>> @@ -127,6 +138,7 @@ static void pps_tio_remove(struct platform_device *pdev)
+>>   	mutex_lock(&tio->mutex);
+>>   	tio->removing = true;
+>>   	mutex_unlock(&tio->mutex);
+>> +	pps_tio_del_aux(tio->capture);
+>>   	pps_tio_del_aux(tio->generator);
+>>   	ida_free(&pps_tio_ida, tio->id);
+>>   }
+>> diff --git a/drivers/pps/pps_tio.h b/drivers/pps/pps_tio.h
+>> index c078db8787b0..3a68dd77c9b2 100644
+>> --- a/drivers/pps/pps_tio.h
+>> +++ b/drivers/pps/pps_tio.h
+>> @@ -18,18 +18,25 @@
+>>   
+>>   #define TIOCTL			0x00
+>>   #define TIOCOMPV		0x10
+>> +#define TIOTCV			0x20
+>> +#define TIOECCV			0x28
+>>   #define TIOEC			0x30
+>>   
+>>   #define TIOCTL_EN		BIT(0)
+>>   #define TIOCTL_DIR		BIT(1)
+>>   #define TIOCTL_EP		GENMASK(3, 2)
+>> +#define TIOCTL_EP_RISING_EDGE	FIELD_PREP(TIOCTL_EP, 0)
+>> +#define TIOCTL_EP_FALLING_EDGE	FIELD_PREP(TIOCTL_EP, 1)
+>>   #define TIOCTL_EP_TOGGLE_EDGE	FIELD_PREP(TIOCTL_EP, 2)
+>>   
+>>   enum tio_state {
+>>   	TIO_IDLE,
+>>   	TIO_GENERATING,
+>> +	TIO_CAPTURING,
+>>   };
+>>   
+>> +struct pps_tio_client;
+>> +
+>>   struct pps_tio {
+>>   	struct device *dev;
+>>   	void __iomem *base;
+>> @@ -37,7 +44,10 @@ struct pps_tio {
+>>   	spinlock_t lock;
+>>   	enum tio_state state;
+>>   	bool removing;
+>> +	bool capture_falling;
+>> +	struct pps_tio_client *client;
+>>   	struct auxiliary_device *generator;
+>> +	struct auxiliary_device *capture;
+>>   	int id;
+>>   };
+>>
 > 
 > Ciao,
 > 
