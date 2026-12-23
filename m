@@ -1,65 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046061;
-	b=ueMTavwxwAJ+D8FPEWYzDITi+RQRyPDg5hdeqQ3b73U+Kg67hLRLxSpnOAH+bye7T1SH
-	 ASYfgqWVr/bDGrXNIMbm9W0uXlKP9pwd7n1WVVBy54nHt1bR76K9/0IuWBU4jSfxROfzl
-	 x7sjC99jlTGqV8yMTWuE71ety9FOFVW1SpdKN1wyDfo5BwuKHtSeERPOJNRKHvbChtw0c
-	 65pJcENqAOTlhaYcan9IxA7JhmJogmBRIm/o4KdC7z8TqDZ+CB3yqqrQPldveQH/UwvP3
-	 1xcH1nUcZ0nnOsux7rnepaipEq/CTbrN0Cx2Ept1NVLxyXY9rhEl/X0vImXeskGquzg==
+	t=1798046661;
+	b=c7/Kv/O5La1Oi1G5c1RNVF5LZtTWq1Z9o2/k11PeW4bVv4hBezbPJvfjg9BtzeAR9Hdb
+	 /bQosQYKWGR5GxDR9RAXJGMn9Orxx+vaLDtDyc3crpBCe2A0he/zQEYjASJGeKdoT2G0m
+	 D5ccdD87xOpIH40piPr9As68QHHWJmYVpfo8p+O2YPE44CqG5ZIwIJG8/qjLMkOHB2+Vn
+	 UtNti+M1Z53Bvo7HR4tn8dEBaDkc8NLRxsTjlHno7LnLvyt44RWeaxxKl/7c1tB/4wbOs
+	 3toNK9Rcf+ZkjExNbbvXrZaLrGQIIaRXUma8Ffj2LZjBgPNYFEKjQPiVYS8mJpqU+tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046061;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Lxr/ivOz9EsHFvqTn3gHdl5ENf2527QxgE/31GpQ31Q=;
-	b=dRobabbPU3shj1wLZCnGhxj5UlL8paxsXFy3Q2/QSy/1clfWZyMnvw+AoGlWC0sWcsyu
-	 o2rkSV0soOT6vZkSPCH6kd85Ep90e3gC3Ot6vxPNISEky3xbr+DSMtJ6TwNeakr0FafDy
-	 gQOu+hr5TrgvS04zLNfNro8un1GOXHla2ROJCrPn8y0HMPpiRJ1DTPM0ETuslc/FjdKZa
-	 q6slVtHAPNacY39blAGGEsp8wY+FXkaxDKjah6cmRNbI3odMda3NJwxJLN3LsumCHHWYh
-	 Xn/prWP95sGs0BN9LT/ib074392bMrx7NzqiNEHwmVE0hzJ50VqxoK/obW0vz5IhRLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046661;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
+	b=1I6yUEg8XXO5p3uQtHV3JbSCdZMCIXoM8NZM+H2wPHzhwrVp2WefnWR6ySSlywpQcJ/K
+	 rkG4PFetqhqGnKQkEchHSPYP9aevWWh5E7FMpa3ZdtmjwYITFM+qsBWWvh37olspfFc5A
+	 0b21El/ZU7nH//9w9Et29Yuh6gdJvLYH2K8z6LAythoC2lSXdgi7Mqs75Pwu96wVERVgW
+	 Ha92zjOyzW+euphKACmFO6qsLHXyJNFDXfPucaaCDRykxqf+bEHiBc/+znjZGY5DGHEgk
+	 u+1dckpJBITj4ADnOplYfJPNG7bZuGcd+VmJ+UtVN9V+stjbrwO47cRvFtNYuXPts9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QInqOjvN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=p8ZIwtoB;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45285606A6A6;
-	Wed, 23 Dec 2026 17:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15E5606A31F
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 17:24:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C15E5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QInqOjvN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE07D1F000D9;
-	Wed, 23 Dec 2026 17:14:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798046060;
-	bh=Lxr/ivOz9EsHFvqTn3gHdl5ENf2527QxgE/31GpQ31Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QInqOjvNgvyM8/71iF4BwCIKykZigjvqcHh/9bRX3CQQzryUG1J4a1D64sqmdu1N9
-	 sA56bT7AvaaAYV8BLWQEGGAhZrn1E2V54YUcg+eD4+dyk7Q43j4B4AZ+83DOiaRt/C
-	 EVuq/rBjb9fn66OLh2/ZEURK4D+TQpq8gsA/K/aoKEyGFYYuAtrflVfFlTg/O22H1s
-	 Oz/18hy2iQiNV8Gx6/wUd0angV/Sp0ZBZoAN7+6IE5mJfHqnKGtUOJX0JjrMxlO3hb
-	 dvyiW1dpLpKpcTcyPJk7WmNVHG+klLq0Ue91pViXEgpqF8jIt5zIjUsGtmqwmuVLy3
-	 YigI5FXmR7Uqw==
-From: Pasha Tatashin <tatashin@kernel.org>
-To: akpm@linux-foundation.org,
-	corbet@lwn.net,
-	linux-api@vger.kernel.org,
-	pratyush@kernel.org,
-	rppt@kernel.org,
-	tatashin@kernel.org
-Cc: graf@amazon.com,
-	linux-doc@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=p8ZIwtoB
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso15519465e9.3
+        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 09:24:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1798046659; x=1798651459; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
+        b=p8ZIwtoB/LN7tt5ztoY+pJMA28VulmqalkMCz1PWnWXBlwBPjj/COL9wk6ge7Ydc/6
+         X1ZlIuCfXkkFCES3wJNdXBd1E2ty5Kr2QdQkLfqmROH43Rs/SPxKr4wqS5tZz8rjQ/dN
+         4eB0HX6oYQTa/+Vp4/bPetwuFRQl+5VkOGUH8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798046659; x=1798651459;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
+        b=PPSClBtWIak7wJGHX1nl87L4bNOdrpsbaTOe/j7D3mHB0DpIN1upChHFaoEIJD8f2m
+         3MAb0mgVizObyg5z1ubU8pdV+jZOh50HbKjXSqKMD7xO+WEU23nT69k3OlgpJ5Nnb36n
+         S5fcOgFteoWd3eqXXs0SKv50tIMdBz0KykvrdpKuiyfCV8UtZson5o2v1WiijitK2muB
+         PcWwcy+cxYtHyF+X+PxYHekTi9dQ+9PmagKY9KjQSEwOdMbhAH3cIrEkoRbyVO2EcQ6H
+         0A+qR4dqwqrJj9Gzagl9Z8rhuyT+a1kd8QokrSop0nk/M5DXPi9QHYvQOBxBmwpJQkJ8
+         rUpA==
+X-Forwarded-Encrypted: i=1; AL+hErE1edEhleTHVOPc5C1QJRj5f0jj3+6DNgEvcqPQL0q+gWORv8MLTRQj0qJeSMXJ2VJ+E9fcy3yOf40=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDGSflAMKOpmtTPgiCzQTeVb2KfegrCXYsJDTYFyFoRctBfqwT
+	6bfzeYhYG21ilRchdhmXnZauSg+kmtXueaMmC4ALmT8YllG7OIIqNzK3yqNUdOl9rVw=
+X-Gm-Gg: AZFdTZfpmyg3K/kFJJp2l+/9qipzxi8gknWjUrIqbbDvvQMKuEXbOu/Nq9lRcgsYDV1
+	zK4eTCI5CNnGSVS9Ej67OEsfaTziw+fQfK+y6LYksMi0mQ9blUj+mvA/cMP54ZyTo/gnpQRcG7M
+	zM98qLS77sb8zKtrX94JV6LatqGbyk29/n3DpbkoWTost54NoliR7KFJYaM9B9hYIfuSKac+OqC
+	alcl66Q6GoGLnOZ8WICfrcnxggBRiSdseGvL/iqFGibQJ6btnCZvk1Z2ayFI0gjN8Ps3ihRAAgn
+	ixG8rZd/pLMvxezzG8gbqBXQ7BQTZtkOiKZZemjQ++i8p4eSET7lo/fAzT8Jv2i2cN7NWFkOTVA
+	/MmQeEaoE3xYUAJeQM0q6P8JNmp+mxQYA51ilZy4pfQCoOZKgQBe0qL35Bitarw6nhYikG2ovxL
+	z9RdqzSF5w8di1ainrtVIMiUbGeaMd43uwNlPy1daTyipYeRFRdjEr4Oyuk2kad/DNwz5lesgkN
+	7dusDTM2mkHqNSlLGUtDe043hvvVsCBq5SWNL4fSV7uv2fFK9P2eodeSxkVdHrgVN01IFJ7SVhc
+	u8kMaXZUD2b6K6gu7DFC5lJsEaBI/QSyJH4AOpsipR8lMmKcyEHfgj7T+CRToN9irfUyZ+4nKMp
+	8eTFga9yl6z3gI0N2UwaZ5OfEAp/XflAX8b2Tc4WhUo0YdO2UrSlOKxU+rBzWeDmfkb1EH73q4H
+	Lj9eLl7aI/gJOW6mK3IqDzPCQKeDFMi0HzjkN0pNc3R+Tis6nSMw==
+X-Received: by 2002:a05:600c:310e:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bdcf8cc5f5mr127006355e9.19.1798046659210;
+        Wed, 23 Dec 2026 09:24:19 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-50-119-237.retail.telecomitalia.it. [79.50.119.237])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm10476614f8f.55.2026.12.23.09.24.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:24:18 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: michael@amarulasolutions.com,
+	linux-amarula@amarulasolutions.com,
 	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	liveupdate@lists.linux.dev,
-	rdunlap@infradead.org,
-	skhan@linuxfoundation.org
-Subject: [PATCH v7 3/6] liveupdate: luo_flb: serialize outgoing FLBs incrementally
-Date: Wed, 23 Dec 2026 12:13:57 -0500
-Message-ID: <20261223171414.2923988-4-tatashin@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261223171414.2923988-1-tatashin@kernel.org>
-References: <20261223171414.2923988-1-tatashin@kernel.org>
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Alexandre Hamamdjian <azkali.limited@gmail.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	=?UTF-8?q?Kamil=20Go=C5=82da?= <kamil.golda@protonmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Simon Budig <simon.budig@kernelconcepts.de>,
+	Yedaya Katsman <yedaya.ka@gmail.com>,
+	linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org
+Subject: [PATCH 0/3] Input: edt-ft5x06 - fix report_rate sysfs handling
+Date: Wed, 23 Dec 2026 18:23:57 +0100
+Message-ID: <20261223172403.8502-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,294 +108,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Currently, outgoing FLB metadata is written in a single pass by
-luo_flb_serialize() during liveupdate_reboot(). When sessions are
-serialized ahead of reboot, any FLBs their files depend on must also
-be serialized at that time so the outgoing KHO state stays consistent.
+The report_rate sysfs attribute is exposed on controllers without a
+report rate register and accepts out-of-range values on M06 and M12.
 
-Serialize each file's FLB dependencies in luo_session_commit_one()
-and drop the separate pass from liveupdate_reboot(). This keeps FLB
-counts unchanged if session preparation fails. Hold the registration
-rwsem for read once per nonempty session.
+This series hides the attribute where it is not supported, restores
+the range checks and documents the units used on each controller.
 
-Serialized files stay preserved until reboot, so their FLB handles
-remain valid. Cache each FLB's slot in the outgoing KHO array on first
-use. For subsequent files, increment the slot's count under the outgoing
-session header write lock without scanning the array or taking the FLB
-mutex again.
+The value exposed through sysfs is still the raw register value, so
+the ABI is unchanged.
 
-Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+Tested on i.MX6ULL and i.MX28 boards with the following controllers:
+- M06: values outside the 3-14 range are rejected
+- M12: attribute still available
+- M09 and generic FocalTech: attribute hidden
+
+
+Dario Binacchi (3):
+  Input: edt-ft5x06 - hide report_rate when not supported
+  Input: edt-ft5x06 - restore report_rate range checks
+  Input: edt-ft5x06 - document report_rate units
+
+ Documentation/input/devices/edt-ft5x06.rst |  6 ++++-
+ drivers/input/touchscreen/edt-ft5x06.c     | 27 ++++++++++++++++++++--
+ 2 files changed, 30 insertions(+), 3 deletions(-)
+
 ---
- include/linux/liveupdate.h       |  2 +
- kernel/liveupdate/luo_core.c     | 21 +++-----
- kernel/liveupdate/luo_file.c     | 19 +++++++
- kernel/liveupdate/luo_flb.c      | 91 +++++++++++++++++++-------------
- kernel/liveupdate/luo_internal.h |  9 +++-
- kernel/liveupdate/luo_session.c  |  8 +++
- 6 files changed, 97 insertions(+), 53 deletions(-)
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+branch: edt-ft5x06-report-rate
 
-diff --git a/include/linux/liveupdate.h b/include/linux/liveupdate.h
-index f01e9ab68d99..3837739d2d72 100644
---- a/include/linux/liveupdate.h
-+++ b/include/linux/liveupdate.h
-@@ -198,6 +198,7 @@ struct luo_flb_private_state {
-  *               (preserve/unpreserve) lifecycle.
-  * @incoming:    The runtime state for the post-reboot (retrieve/finish)
-  *               lifecycle.
-+ * @outgoing_ser: Cached KHO slot protected by the outgoing session header rwsem.
-  * @users:       With how many File-Handlers this FLB is registered.
-  * @initialized: true when private fields have been initialized.
-  */
-@@ -205,6 +206,7 @@ struct luo_flb_private {
- 	struct list_head list;
- 	struct luo_flb_private_state outgoing;
- 	struct luo_flb_private_state incoming;
-+	struct luo_flb_ser *outgoing_ser;
- 	int users;
- 	bool initialized;
- };
-diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
-index 34422b81beaf..d386bde87028 100644
---- a/kernel/liveupdate/luo_core.c
-+++ b/kernel/liveupdate/luo_core.c
-@@ -208,29 +208,20 @@ late_initcall(luo_late_startup);
- /* Public Functions */
- 
- /**
-- * liveupdate_reboot() - Kernel reboot notifier for live update final
-- * serialization.
-+ * liveupdate_reboot() - Prepare live update sessions for kexec.
-  *
-- * This function is invoked directly from the reboot() syscall pathway
-- * if kexec is in progress.
-+ * On failure, LUO undoes only the freezes performed during this reboot
-+ * attempt. Previously committed sessions are unaffected.
-  *
-- * If any callback fails, this function aborts KHO, undoes the freeze()
-- * callbacks, and returns an error.
-+ * Return: 0 on success or if live update is disabled, or a negative errno
-+ * to abort kexec.
-  */
- int liveupdate_reboot(void)
- {
--	int err;
--
- 	if (!liveupdate_enabled())
- 		return 0;
- 
--	err = luo_session_serialize();
--	if (err)
--		return err;
--
--	luo_flb_serialize();
--
--	return 0;
-+	return luo_session_serialize();
- }
- 
- /**
-diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
-index 7b8eab21e2b8..3efa0222e5ff 100644
---- a/kernel/liveupdate/luo_file.c
-+++ b/kernel/liveupdate/luo_file.c
-@@ -381,6 +381,25 @@ void luo_file_unpreserve_files(struct luo_file_set *file_set)
- 	kho_block_set_destroy(&file_set->block_set);
- }
- 
-+/**
-+ * luo_file_serialize_flbs - Serialize FLBs for all preserved files in a file_set.
-+ * @file_set: The file_set being serialized.
-+ *
-+ * Context: Caller holds the outgoing session header rwsem for write and
-+ *          the owning session's mutex.
-+ */
-+void luo_file_serialize_flbs(struct luo_file_set *file_set)
-+{
-+	struct luo_file *luo_file;
-+
-+	if (!file_set->count)
-+		return;
-+
-+	guard(rwsem_read)(&luo_register_rwlock);
-+	list_for_each_entry(luo_file, &file_set->files_list, list)
-+		luo_flb_file_serialize(luo_file->fh);
-+}
-+
- static int luo_file_freeze_one(struct luo_file_set *file_set,
- 			       struct luo_file *luo_file)
- {
-diff --git a/kernel/liveupdate/luo_flb.c b/kernel/liveupdate/luo_flb.c
-index cd715a7c1d99..01d8ceb65394 100644
---- a/kernel/liveupdate/luo_flb.c
-+++ b/kernel/liveupdate/luo_flb.c
-@@ -34,6 +34,10 @@
-  * This reference-counted approach ensures that shared state is saved exactly
-  * once and restored exactly once, regardless of how many files depend on it,
-  * and that its lifecycle is correctly managed across the kexec transition.
-+ *
-+ * LUO stores each FLB's handle in KHO once and counts the serialized files
-+ * that depend on it. These files stay preserved until reboot, so the handle
-+ * remains valid. Handlers may still update shared state under their own locks.
-  */
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-@@ -296,6 +300,56 @@ void luo_flb_file_unpreserve(struct liveupdate_file_handler *fh)
- 		liveupdate_flb_put_outgoing(iter->flb);
- }
- 
-+/**
-+ * luo_flb_file_serialize - Serialize FLB metadata for a preserved file's handler.
-+ * @fh: The file handler of the preserved file being serialized.
-+ *
-+ * Adds each FLB associated with @fh to the outgoing KHO FLB array on first
-+ * use, or increments its serialized file reference count by one.
-+ *
-+ * Lock hierarchy:
-+ *   luo_session_serialize_rwsem -> outgoing sh->rwsem -> session->mutex ->
-+ *   luo_register_rwlock -> private->outgoing.lock
-+ *
-+ * Context: Caller holds the outgoing session header rwsem for write and
-+ *          luo_register_rwlock for read. The write lock serializes updates
-+ *          to outgoing.header_ser, outgoing.ser[] and the cached slots.
-+ */
-+void luo_flb_file_serialize(struct liveupdate_file_handler *fh)
-+{
-+	struct luo_flb_header *out = &luo_flb_global.outgoing;
-+	struct list_head *flb_list = &ACCESS_PRIVATE(fh, flb_list);
-+	struct luo_flb_link *iter;
-+
-+	luo_session_assert_outgoing_write_locked();
-+	lockdep_assert_held_read(&luo_register_rwlock);
-+	list_for_each_entry(iter, flb_list, list) {
-+		struct luo_flb_private *private = luo_flb_get_private(iter->flb);
-+		struct luo_flb_ser *ser = private->outgoing_ser;
-+		u64 nr;
-+
-+		if (ser) {
-+			ser->count++;
-+			continue;
-+		}
-+
-+		guard(mutex)(&private->outgoing.lock);
-+		if (WARN_ON_ONCE(!refcount_read(&private->outgoing.count)))
-+			continue;
-+
-+		nr = out->header_ser->count;
-+		if (WARN_ON_ONCE(nr >= LUO_FLB_MAX))
-+			continue;
-+
-+		ser = &out->ser[nr];
-+		strscpy(ser->name, iter->flb->compatible, sizeof(ser->name));
-+		ser->data = private->outgoing.data;
-+		ser->count = 1;
-+		out->header_ser->count = nr + 1;
-+		private->outgoing_ser = ser;
-+	}
-+}
-+
- /**
-  * luo_flb_file_finish - Notifies FLBs that a dependent file has been finished.
-  * @fh: The file handler for the finished file.
-@@ -587,40 +641,3 @@ void __init luo_flb_setup_incoming(u64 flbs_pa)
- 	luo_flb_global.incoming.ser = (void *)(header_ser + 1);
- 	luo_flb_global.incoming.active = true;
- }
--
--/**
-- * luo_flb_serialize - Serializes all active FLB objects for KHO.
-- *
-- * This function is called from the reboot path. It iterates through all
-- * registered File-Lifecycle-Bound (FLB) objects. For each FLB that has been
-- * preserved (i.e., its reference count is greater than zero), it writes its
-- * metadata into the memory region designated for Kexec Handover.
-- *
-- * The serialized data includes the FLB's compatibility string, its opaque
-- * data handle, and the final reference count. This allows the new kernel to
-- * find the appropriate handler and reconstruct the FLB's state.
-- *
-- * Context: Called from liveupdate_reboot() just before kho_finalize().
-- */
--void luo_flb_serialize(void)
--{
--	struct luo_flb_header *fh = &luo_flb_global.outgoing;
--	struct liveupdate_flb *gflb;
--	int i = 0;
--
--	guard(rwsem_read)(&luo_register_rwlock);
--	list_private_for_each_entry(gflb, &luo_flb_global.list, private.list) {
--		struct luo_flb_private *private = luo_flb_get_private(gflb);
--		long count = refcount_read(&private->outgoing.count);
--
--		if (count > 0) {
--			strscpy(fh->ser[i].name, gflb->compatible,
--				sizeof(fh->ser[i].name));
--			fh->ser[i].data = private->outgoing.data;
--			fh->ser[i].count = count;
--			i++;
--		}
--	}
--
--	fh->header_ser->count = i;
--}
-diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_internal.h
-index afca10c473d4..9acc428d63e8 100644
---- a/kernel/liveupdate/luo_internal.h
-+++ b/kernel/liveupdate/luo_internal.h
-@@ -104,8 +104,15 @@ int __init luo_session_setup_incoming(u64 sessions_pa);
- int luo_session_serialize(void);
- int luo_session_deserialize(void);
- 
-+#ifdef CONFIG_LOCKDEP
-+void luo_session_assert_outgoing_write_locked(void);
-+#else
-+static inline void luo_session_assert_outgoing_write_locked(void) { }
-+#endif
-+
- int luo_preserve_file(struct luo_file_set *file_set, u64 token, int fd);
- void luo_file_unpreserve_files(struct luo_file_set *file_set);
-+void luo_file_serialize_flbs(struct luo_file_set *file_set);
- int luo_file_freeze(struct luo_file_set *file_set);
- void luo_file_unfreeze(struct luo_file_set *file_set);
- int luo_retrieve_file(struct luo_file_set *file_set, u64 token,
-@@ -118,11 +125,11 @@ void luo_file_set_destroy(struct luo_file_set *file_set);
- 
- int luo_flb_file_preserve(struct liveupdate_file_handler *fh);
- void luo_flb_file_unpreserve(struct liveupdate_file_handler *fh);
-+void luo_flb_file_serialize(struct liveupdate_file_handler *fh);
- void luo_flb_file_finish(struct liveupdate_file_handler *fh);
- void luo_flb_unregister_all(struct liveupdate_file_handler *fh);
- int __init luo_flb_setup_outgoing(u64 *flbs_pa);
- void __init luo_flb_setup_incoming(u64 flbs_pa);
--void luo_flb_serialize(void);
- 
- #ifdef CONFIG_LIVEUPDATE_TEST
- void liveupdate_test_register(struct liveupdate_file_handler *fh);
-diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
-index 24f5cfa2cd6f..0ad4d218d48f 100644
---- a/kernel/liveupdate/luo_session.c
-+++ b/kernel/liveupdate/luo_session.c
-@@ -207,6 +207,13 @@ static int luo_session_insert(struct luo_session_header *sh,
- 	return 0;
- }
- 
-+#ifdef CONFIG_LOCKDEP
-+void luo_session_assert_outgoing_write_locked(void)
-+{
-+	lockdep_assert_held_write(&luo_session_global.outgoing.rwsem);
-+}
-+#endif
-+
- /*
-  * If freezing fails, the slot remains reserved. The caller must restore
-  * sh->it and truncate the block set to the saved position.
-@@ -244,6 +251,7 @@ static void luo_session_commit_one(struct luo_session *session)
- 	lockdep_assert_held_write(&sh->rwsem);
- 	lockdep_assert_held(&session->mutex);
- 
-+	luo_file_serialize_flbs(&session->file_set);
- 	if (!*sh->sessions_pa)
- 		*sh->sessions_pa = kho_block_set_head_pa(&sh->block_set);
- 	session->serialized = true;
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.43.0
 
