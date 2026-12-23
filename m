@@ -1,72 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798015424;
-	b=BSHDjeO1lWKVv5M3gIKqFIc9aFgNq01iXoHGe333Yq+UeZYaapLjOwezfOVVVvb62vGK
-	 1+KsF2krF9PEDo3FonKMZlrD0IbmeFnrd4bBkH3DOyHT8aYGbqCwMCL+2MIs9CxuSrgoD
-	 HMMxs6MkWJpvupgFXwxJ8GO11+AS64IW/owbKzROuJc57n4fuWaM3gDkpzWMWh4TTkGqf
-	 OS/YEfI7cM674W8CvD6e3ma+bnXC7AbBg4XI/E1IOr9Qo13aBrJXKh3xEmamzRekk+9b0
-	 j9ctyNZbi3MMBpjBDrfc1Cny6WzbszTf2o3Ff0WBwy4yJujrcrMuYa37s9RYLBc7cLA==
+	t=1798016329;
+	b=ZSh6/1jSSnP3ZbEhzsxYn+WTmyardron9PafDa70KfZ4d9J/w8awO5hSsV1E79YtJduv
+	 gTzUH/kH0FPZ8ivR8s8U5UsRaEbxh1A4dVeDkCTsXjH35pf/PX7zio46WKuFatnL5YkAc
+	 Fwjf2DqAa+1cLntF7eYc+D99/NdAYuI/btZffkY0UVno0w9qenk1ZgJIPVrPaney0LbZx
+	 Or6b/gkk8P+oNZPYswa4k7iR9kUz5YcDmfrPss1e0ruOcZCO8v/9voDA24/xaxUAmXnc2
+	 Suxk65fG7AKm+mNBv/39e+aQYC1ow/eCOA5tbzrq6BxUJPSzWWyUjRc2T0sZ2zrgaIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798015424;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SO3xLKEtS81q0MIWKf6MWWiO1eMbHEzY6SukMORs+bE=;
-	b=MQ/n1EKEALN2Oa13is6EtftN4gEvZQLar4gR/RLpvIVfL4ZYyHyrKPyjwFxU7OZgvfjv
-	 RAuL0fupAiialBoqN0hbeki/HDnYwgK8k3hBKYstlIDRWgdSf6pr8MXPEMus2SJFJhFuF
-	 frjOh+YL4MxCj3h532/h8hLdrRNOxD/W87t4VSmzDm/veFq5lD9V9bJ8W4R7dbG8RBf2r
-	 5HVDbfmK5UpblwsPNRpTeQb03zrNuSw96M5b7te+A959pdq0Tz8tHZh4f1uxo2wcw5ndA
-	 voYTNF+p2Hd770ZGXSZsDrxWfbupFAPUhY2EMeJ9G4DKfukXBYkB8992UQ2oeg79tfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016329;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=9q8zGMAgeKqoOXOx8WWOj0wIWAc4QLKoX2F13GvRn88=;
+	b=kXBjoQndMeDdtmLuQ3dn/QdQdnJ/hLKoSrZSbxRkm9w5ApdOWpCRq1bSIhV8K214Thiy
+	 whSHQkKRG2P20k3mjo4njtXLvbxo23NvKRwWo2w0b3f7WVOyU1uxWRJBdXO8iA/uVYtjp
+	 AvDq+kqgRqwYmtgPQXk+6DAuYkCikDsjT9llGB1K8ek4pWIGoGjS0W0Z0OfrhgBdBiu6x
+	 TUk9GJdbRa3vHAY+rPGAAsIhYj0EYUzOahVFl23r16QOB1rFSuzTeho5r2IQdB+FKxXQC
+	 kjvVlTdDRxeromHyqTrnytuPaPawQjbl1uN4mYEqRn89nAh3TPlNVF//4CK0bi0IxDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Dh2nyRuW;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CppoUMbF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R1s4KlZT;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98678606A31A;
-	Wed, 23 Dec 2026 08:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98678606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36555606A336
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 08:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36555606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Dh2nyRuW
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CppoUMbF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R1s4KlZT
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7qUwr1631338
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 08:58:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=9q8zGMAgeKqoOXOx8WWOj0
+	wIWAc4QLKoX2F13GvRn88=; b=CppoUMbFcyQNTEUSI7ME4XweQRrCB9Vh75GF/Z
+	1Bdicl/72VMDZND1KNemSKM7PQWthTDRcMLw/qU4UHNM9HEnTxQca6QIhLJDByMO
+	PBv6wfrJLtPaTyFM5YOy2uz2vDTE4Gj3/Pyk6pMqpLMxmp2q1wXpxr0+VXzKxrag
+	nGsbqn7qYejpxiNWgfwlwzgQ0mH8GZA3eOe65vndrZy2dIfFwJnmv6ZZwEwDk+/5
+	9uSqit4t8TiRsPEQvmRg/0oVhMqXrHDNN6z2AblDJyv7sR5m//nYQvktgN3zSxgU
+	vf0TjrtqDJthTHJXdEzpTZvfrQAKMv1V1n8yMj+MGBkcGZfQ==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujb3bdc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 08:58:47 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f731a544d6so26790245ad.2
+        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 00:58:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798015424; x=1829551424;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=SO3xLKEtS81q0MIWKf6MWWiO1eMbHEzY6SukMORs+bE=;
-  b=Dh2nyRuWMWrxF2icDuSaFaY3ZP7FMeCwzknAN/kYH+bkdhSZc9xPxEp+
-   qF79PvaI8/OzroNY+BISjsAh1GnsocgCJZFVRTsOgGd89x7BDU5xbHWA4
-   owrt0jUsuTXCuRcMConfCK/etwJ5EvT/4fROadRF/QGDmylCyPD8ydz5e
-   Lgu1LSEZN6QXi+gMpddlOWQoSgCVN+UWZY1LsScGN3v3WtKudIda5Wkrb
-   ou6RQIOgxb5s8Kh7qfAPEii9IaVtG+CRtWGvElNuk0t1W2fxv5e0JqKtx
-   FciIHUNkMfSxCby0v6pdvw2ZWhw4kfxa0yLjnBPnxDmsQtrxarDqrd0GQ
-   Q==;
-X-CSE-ConnectionGUID: JANdiP+NR/qD3YR43KcA8Q==
-X-CSE-MsgGUID: gQoV4OyaR3KDdmFbQtA5SQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7056879"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7056879"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:43:32 -0800
-X-CSE-ConnectionGUID: agPNcUmFQ+CIS2nupoNb6A==
-X-CSE-MsgGUID: vv7H60BATHm3/HsbHc1lFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19796506"
-Received: from linux.intel.com ([10.54.29.200])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:43:31 -0800
-Received: from [10.107.18.217] (unknown [10.107.18.217])
-	by linux.intel.com (Postfix) with ESMTP id 656B820B8CEE;
-	Wed, 23 Dec 2026 00:43:28 -0800 (PST)
-Message-ID: <a82077b0-1da1-45a8-8b97-5ee9feffb720@linux.intel.com>
-Date: Wed, 23 Dec 2026 16:43:26 +0800
+        d=oss.qualcomm.com; s=google; t=1798016326; x=1798621126; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9q8zGMAgeKqoOXOx8WWOj0wIWAc4QLKoX2F13GvRn88=;
+        b=R1s4KlZTkETuq8sL0Wf/Rc6UsHdUnqRyHbhYQzL1fv8N3z7yH6TnN3JI0eoUQUcyF2
+         VJFwlHHRNL06nCT22krzmOXYTYM2dEprtL4hh2MWuN3PhWEffiKu5oVNYA9SBjtPsAar
+         cDjvE76icv1fmpTdSRfb2PeLujtvN+t93HfP9BUM0sDnHQh9Ku+ADou2wf9s1KF3RlbB
+         ytvURmG4FKonuTeHKtT4tRROQ1R7chrOVaCcC2RgMXocEwooDYnNbCf64LsFuYS30Szl
+         1JFboIiA1N2yAjY4oQKZ79meAFAqBDKi6hIsJK1Ff1FhXo19m2RLyyBFkJuEloGkvccs
+         Zjqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798016326; x=1798621126;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9q8zGMAgeKqoOXOx8WWOj0wIWAc4QLKoX2F13GvRn88=;
+        b=Ivf4DYL24aobNsmTrFMUG40+kgbyL8vDMlTBXNPd1TdO2lW73l1p7gq/YgzCAhE/KF
+         7BdTs7ryHg/PM7HBIuIqFEyQ1+/rAygG8Ctufcg+0GXZeSRQyuQ/tESE3QahLiffz9u/
+         2Xomd3T4KAPeSHye5YjF9yt72bQOxMeRZWEuB7qvc72xD3SE6PafJSi5v7gIiEjakJLR
+         UNUt9tXU46HhgfZxtbZhcfXps45vp70CxtGnAOxMrikS57EhNLTLIMfLCDu8NKF8zw9n
+         y2HyWINAVIE4wNQ5yveJY+BHe8pN5CNv6Khu6kLp+puOxwt3qou2kbktiWDZMUDRWzFH
+         SRLw==
+X-Forwarded-Encrypted: i=1; AL+hErHxhUglpCh0AEvLU4N9ROfIabJuA4uBX4N4XfX4tGf8oywlnJwWGbDeIPkAV2FHT6ncaG0WDKxfBYw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUwTsi9rmb0ZxuZLkULhS5QB9qWLwtECvBJ1VN0bYSN/EJ7lF/
+	sNFH5FtH6kadrlxwJB50vl0NPtf+tbOibl2HcalDfMWJTjj4VagkiDDcpdLJCNq9mHfSILv+21y
+	ae6/kgX7irJdL2RGAS6ZEaeAvX89bUeAQuLb9xFuNQnnwRuvGcHwsGmwElGRpJ4iL5XjNqYV6jw
+	==
+X-Gm-Gg: AZFdTZdB+XSydafB+VdZslfJNfOwEYq0yoBeyxi4ol48b5Z2XqjZHvYEBW+R1bKy9pU
+	uYf4i9yl5mtgZERqjFKFkjPu5VxTKLTrMIBXbW/RgNodcCEshHdw4DcPMTBlkHQXB7gVitH5Z7P
+	TsmQuJgjvb6O8FhOPvb+zBVEY4xgHyBBrQw0eTArB7StC1dZnZlwbxYmTEfTeZs78nBr3hAJMwa
+	Ecs9femNuGh73hFmUXbArr/xVmgaxPGKvDA1UuzXGpB6JBU7YIWynNn2DlUQSaxpne7/yZfWhV7
+	0SU5/cap9+Fw+ssEsrPSzrXvQjUhjZjdCnhn3D1DeixnctK1HDj0z3dmBw9TSDqJuD8AVlAy1hH
+	RECa8qfFbsZBR4peSSRp/UqW+x5ArKGH+JttUUC6xo19qkTXb+94dkiNtTwBqWuuZEKD+FMLQ9F
+	TS3XuSXclkYiT3V2UZANx5mkLb2AfILF70+HjhTT8BkApPwMEY3g==
+X-Received: by 2002:a17:902:d2c2:b0:2f7:158f:460 with SMTP id d9443c01a7336-2f772378353mr44448025ad.47.1798016325943;
+        Wed, 23 Dec 2026 00:58:45 -0800 (PST)
+X-Received: by 2002:a17:902:d2c2:b0:2f7:158f:460 with SMTP id d9443c01a7336-2f772378353mr44447645ad.47.1798016325398;
+        Wed, 23 Dec 2026 00:58:45 -0800 (PST)
+Received: from yushli-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm88882175ad.66.2026.12.23.00.58.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 00:58:45 -0800 (PST)
+From: Yushan Li <yushan.li@oss.qualcomm.com>
+Subject: [PATCH 0/9] Add Qualcomm dump table support
+Date: Wed, 23 Dec 2026 16:57:01 +0800
+Message-Id: <20261223-memory_dump-v1-0-d2c00c463ee4@oss.qualcomm.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -76,644 +116,225 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] pps: clients: add Intel TIO PPS capture
-To: Rodolfo Giometti <giometti@enneenne.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jonathan Corbet <corbet@lwn.net>
-Cc: Thomas Gleixner <tglx@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, david.zage@intel.com,
- weifeng.voon@intel.com, hong.aun.looi@intel.com,
- christopher.s.hall@intel.com, khai.wen.tan@intel.com,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
- <20261202172254.1188109-5-khai.wen.tan@linux.intel.com>
- <364ad34a-0785-4b84-85c1-9cc3a881cdb6@enneenne.com>
-Content-Language: en-US
-From: KhaiWenTan <khai.wen.tan@linux.intel.com>
-In-Reply-To: <364ad34a-0785-4b84-85c1-9cc3a881cdb6@enneenne.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAN+MK2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzMDS0NT3dzU3PyiyviU0twC3VQDQ2Nj8xQLQzNTAyWgjoKi1LTMCrBp0bG
+ 1tQC9rx21XQAAAA==
+X-Change-ID: 20260915-memory_dump-e01337d81650
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, Jie Gan <jie.gan@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+        Yushan Li <yushan.li@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798016319; l=7683;
+ i=yushan.li@oss.qualcomm.com; s=20260518; h=from:subject:message-id;
+ bh=D+BLG9rXqk2VDif/l1nJSP45LTKTUtV6/cPoOWfcP5k=;
+ b=Msq8QH8k5O8HWYKQD0gsxzrqD2kGgZ19c2789e0NgVwzowx3n7rdJaLCXIl3nL2W6JV/xQ1yS
+ RKEEojBTEjlAkBv3fihLAyrZzf3e5r34dJC3K74XQ18aMTKkpmLUEdb
+X-Developer-Key: i=yushan.li@oss.qualcomm.com; a=ed25519;
+ pk=GNPNDTyE7g8bLMhurnY05ASKFhtWcXHWQBt4AVdKb0I=
+X-Proofpoint-GUID: z2asKOKcfsi6HN41weCTW2nG3I-Romu9
+X-Proofpoint-ORIG-GUID: z2asKOKcfsi6HN41weCTW2nG3I-Romu9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMyBTYWx0ZWRfXyF7wVZvZruF8
+ yRClGcK/INZo5QVaeIP9AG/Fjw2mnacnYNUMUAGXMD8KLpfmV9CuJXQYGZ5kF88gvYvy+Bf6Y+N
+ bOhArsf/1tJUa2HL4p7qlg1eA2VnRUE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMyBTYWx0ZWRfX3efhbuQ2Nzgq
+ 04xt880pS5LNLUvyd4jBzvmgQ7fgvLazbpDIlRLqXJ317gBygcqbvhqtUXu5LeDDXX4CvBbPqPW
+ knTmSvp0NDKmj0FuR++strtZuaH5F0yierP3zpjVcx7JdqOSfZFoQl/P7SxxgIdTn4Lge2KZ0Qf
+ J0LISoFcw1cGKzeafoNH9AkmIxQafOCeG2F4xme1TqUTaUr0S0/F0XwMIj/GRwu4h2UpRdBDxIv
+ B34rW0NpGXqk0F5BenLnARJqOwl5q/9a4I2tl6nHilWiKtlm8WgQwfT8oQ47e124DNzMyrsyP9F
+ oB11FCnguMJ9finDHce0hy/9I1gdbSGLSdtIa5LgsPakoavg1gplg9gcgy+1+uqbPej3I+9swhh
+ gMCAPkousfnwcGpQ5wucDHpzJ1ozhD4BmD5ldRaDx5w3YVEP/Pm41mO6RyOUxchEpguhLrCBh1V
+ wl3heqqcRCEbnc88Fvg==
+X-Authority-Analysis: v=2.4 cv=KKrPn1Fo c=1 sm=1 tr=0 ts=6b2b8d47 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=P8U3gxMPCv0yUlewgj0A:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 clxscore=1011 malwarescore=0 suspectscore=0
+ impostorscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 phishscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612230033
 
-On 12/21/2026 5:29 PM, Rodolfo Giometti wrote:
-> On 02/12/2026 18:21, KhaiWenTan wrote:
->> From: Voon Weifeng <weifeng.voon@intel.com>
->>
->> Add an auxiliary PPS client for Intel Timed I/O hardware. The shared
->> TIO owner arbitrates the pin between capture and generation, so both
->> interfaces remain registered while only one role is active. Reject
->> requests to enable either role while the other owns the pin.
->>
->> Poll the latched event timestamp and event count, convert the ART
->> timestamp to system time, and report the selected rising or falling
->> edge. Warn about overwritten events and conversion failures. Read an
->> initial counter baseline and retry inconsistent capture reads.
->>
->> Keep capture disabled by default and document the per-device capture
->> enable and edge controls. The capture registers remain readable while
->> capture is disabled and retain their values when capture is enabled,
->> allowing the initial counter baseline to be read before enabling capture.
-> 
-> What is capture_enable for? A TIO pin is either a PPS source, used by
-> pps-gen, or a PPS receiver, used by a PPS client: that is a property of
-> the board. Couldn't the firmware say which one (e.g. as a device
-> property), so that only the matching driver is bound? Then capture
-> could start at probe, as for any other PPS client.
-> 
+On Qualcomm SoCs, the kernel can already enable download mode through
+the qcom_scm download_mode parameter, so that firmware captures the
+contents of DDR following a warm reset triggered by a system failure.
+Since the dump is captured by firmware, this mechanism does not rely
+on a kernel panic handler or a functioning kernel at crash time, making
+it useful for debugging failures even when the kernel can no longer
+execute normally.
 
-The TIO hardware supports runtime configuration of the same pin as 
-either a PPS generator or a PPS receiver, although both modes are 
-mutually exclusive.
+That dump does not contain state which never lives in DDR, such as CPU
+context, cache and TLB contents, trace buffer registers or PMIC and RPMh
+state. Firmware can capture such state, but it cannot capture every possible
+region unconditionally, as each one needs a preallocated destination buffer,
+and which regions are useful differs between platforms and with what is being
+debugged.
 
-The capture_enable attribute is intended to allow userspace to runtime 
-enable or disable PPS capture and release the pin for PPS generation 
-when capture is no longer required.
+This series enhances the existing ramdump mechanism by letting the kernel
+tell firmware which of these additional regions to capture and how large
+each one is. Without it, post-mortem analysis of a crash is limited to what
+is in DDR. With it, the saved per-CPU context and other hardware state can
+be examined together with the DDR dump.
 
-The TIO pin is exposed as a bidirectional interface, we would like to 
-preserve the flexibility to configure its role at runtime.
+Design
+------
+The regions to capture are given by the regions= parameter of the
+qcom_dump_table driver, as a list of <name>:<id>:<size> entries. On SoCs
+whose dump table entries are 56 bytes, each entry also carries an
+instance number, <name>:<id>:<size>:<instance>. The parameter can be set
+on the kernel command line or, as below, through bootconfig:
 
-Would it be acceptable to retain capture_enable to support such use cases?
+	kernel.qcom_dump_table.regions="c0-context:0x0:0x800",
+				       "etr-reg:0x100:0x1000"
 
->>
->> This builds on earlier Intel TIO work by Christopher Hall, Pandith N
->> and Subramanian Mohan.
->>
->> Co-developed-by: Christopher Hall <christopher.s.hall@intel.com>
->> Signed-off-by: Christopher Hall <christopher.s.hall@intel.com>
->> Signed-off-by: Voon Weifeng <weifeng.voon@intel.com>
->> Signed-off-by: KhaiWenTan <khai.wen.tan@linux.intel.com>
->> ---
->>   .../ABI/testing/sysfs-platform-intel-tio      |  24 ++
->>   Documentation/ABI/testing/sysfs-pps-gen-tio   |   1 +
->>   Documentation/driver-api/pps.rst              |  29 ++
->>   MAINTAINERS                                   |   1 +
->>   drivers/pps/clients/Kconfig                   |  10 +
->>   drivers/pps/clients/Makefile                  |   1 +
->>   drivers/pps/clients/pps_tio_client.c          | 298 ++++++++++++++++++
->>   drivers/pps/generators/pps_gen_tio.c          |   4 +-
->>   drivers/pps/pps_tio.c                         |  14 +-
->>   drivers/pps/pps_tio.h                         |  10 +
->>   10 files changed, 390 insertions(+), 2 deletions(-)
->>   create mode 100644 Documentation/ABI/testing/sysfs-platform-intel-tio
->>   create mode 100644 drivers/pps/clients/pps_tio_client.c
->>
->> diff --git a/Documentation/ABI/testing/sysfs-platform-intel-tio b/Documentation/ABI/testing/sysfs-platform-intel-tio
->> new file mode 100644
->> index 000000000000..64e910f1a2f8
->> --- /dev/null
->> +++ b/Documentation/ABI/testing/sysfs-platform-intel-tio
->> @@ -0,0 +1,24 @@
->> +What:		/sys/bus/platform/devices/INTC102[1-4]:*/capture_enable
->> +Date:		November 2026
->> +Contact:		"Tan Khai Wen" <khai.wen.tan@intel.com>
->> +Description:
->> +		Read or enable Intel Timed I/O PPS capture. This attribute is
->> +		present when the Intel TIO PPS client is bound.
->> +		It accepts a boolean value and reads back 0 or 1. Capture is
->> +		disabled initially.
->> +
->> +		Writing 1 fails with EBUSY while PPS generation is active, and
->> +		with ENODEV if the system clocksource is not based on ART.
->> +		It fails with EAGAIN if a system-time snapshot is unavailable
->> +		or the capture registers cannot be read consistently.
->> +		Disable capture before enabling PPS generation on the same pin.
->> +
->> +What:		/sys/bus/platform/devices/INTC102[1-4]:*/capture_edge
->> +Date:		November 2026
->> +Contact:		"Tan Khai Wen" <khai.wen.tan@intel.com>
->> +Description:
->> +		Select the edge captured by the Intel Timed I/O PPS source.
->> +		The accepted values are "rising" and "falling". The default is
->> +		"rising". Writes fail with EBUSY while capture or generation
->> +		is active. The rising edge is reported as PPS assert, and the
->> +		falling edge as PPS clear.
-> 
-> Why a new capture_edge attribute? In LinuxPPS which edge is on time is
-> a property of the board (see pps-gpio's assert-falling-edge), and it is
-> reported as an assert; choosing between assert and clear is already in
-> the RFC 2783 API, through PPS_SETPARAMS. With capture_edge set to
-> falling, the edge is reported as a clear event: a program that uses
-> only assert events would then see no pulses at all, and nothing would
-> tell it why.
-> 
+On probe, the driver:
 
-Thanks for the clarification. We will update the event reporting to 
-follow RFC 2783 and report the selected physical edge as a PPS assert 
-event, regardless of whether it is rising or falling. This ensures that 
-applications relying on assert events continue to receive timestamps in 
-either configuration.
+- allocates one DMA-coherent buffer large enough for all regions,
+- builds the two-level dump table that firmware expects: a base table
+  pointing to an apps table, whose entries each describe one region
+  as a struct qcom_dump_data header followed by its buffer,
+- shares the buffer with the secure world through a SHM bridge,
+- writes the base table's physical address and total size to two fixed
+  locations in SRAM, which are described in the devicetree.
 
-However, the TIO hardware supports runtime configuration of the physical 
-edge used for timestamping. We would therefore like to retain the 
-capture_edge attribute solely for configuring the hardware 
-edge-selection register, independently of the logical PPS event type.
+The kernel does not fill the regions. At crash time firmware reads the
+table, captures the registered regions into the buffer and the buffer
+ends up in the DDR dump.
 
-As PPS_SETPARAMS does not currently propagate the requested capture mode 
-to the underlying hardware, it cannot directly configure the physical 
-edge selection.
+Usage
+-----
+1. Build with CONFIG_QCOM_DUMP_TABLE=y or =m. The decoding tool resolves
+   the dump table layout from debug information, so CONFIG_DEBUG_INFO=y
+   and CONFIG_DEBUG_INFO_REDUCED=n are needed as well.
 
-What is your thought on this?
+2. Set the regions= parameter. Either put it on the kernel command line
+   as qcom_dump_table.regions=<regions>, or through bootconfig.
 
->> diff --git a/Documentation/ABI/testing/sysfs-pps-gen-tio b/Documentation/ABI/testing/sysfs-pps-gen-tio
->> index 3c34ff17a335..c1489b8fa708 100644
->> --- a/Documentation/ABI/testing/sysfs-pps-gen-tio
->> +++ b/Documentation/ABI/testing/sysfs-pps-gen-tio
->> @@ -4,3 +4,4 @@ KernelVersion:	6.15
->>   Contact:	Subramanian Mohan<subramanian.mohan@intel.com>
->>   Description:
->>   		Enable or disable PPS TIO generator output.
->> +		Enabling fails with EBUSY while PPS capture is active on the pin.
->> diff --git a/Documentation/driver-api/pps.rst b/Documentation/driver-api/pps.rst
->> index 598729f9cd27..f52fb669670b 100644
->> --- a/Documentation/driver-api/pps.rst
->> +++ b/Documentation/driver-api/pps.rst
->> @@ -309,3 +309,32 @@ Start generating PPS signal::
->>   Stop generating PPS signal::
->>   
->>           $echo 0 > /sys/class/pps-gen/pps-genx/enable
->> +
->> +Intel Timed I/O PPS capture
->> +---------------------------
->> +
->> +When CONFIG_PPS_CLIENT_TIO is enabled, the TIO client registers a PPS
->> +source. The hardware latches edges in the ART clock
->> +domain. The driver polls the capture register and converts each observed
->> +timestamp to system time. Capture is disabled initially.
->> +
->> +Generation and capture are mutually exclusive on each TIO pin. Stop the
->> +generator before enabling capture, and stop capture before enabling the
->> +generator. The platform device for a PPS source is available through the
->> +source's ``device`` symlink. To enable capture for ``pps0``::
->> +
->> +    $ echo 1 > /sys/class/pps/pps0/device/capture_enable
->> +
->> +To stop capture::
->> +
->> +    $ echo 0 > /sys/class/pps/pps0/device/capture_enable
->> +
->> +The captured edge defaults to rising and may be changed while the pin is
->> +idle::
->> +
->> +    $ echo falling > /sys/class/pps/pps0/device/capture_edge
->> +
->> +The hardware retains only the latest captured timestamp. Edges occurring
->> +between polls may therefore be lost. The driver reports a warning when the
->> +event counter indicates that this has happened, or when conversion to system
->> +time fails. Failed conversions are not reported as PPS events.
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 84cb98ef4c49..cd8bc2060a8e 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -22379,6 +22379,7 @@ M:	Rodolfo Giometti <giometti@enneenne.com>
->>   L:	linuxpps@ml.enneenne.com (subscribers-only)
->>   S:	Maintained
->>   W:	http://wiki.enneenne.com/index.php/LinuxPPS_support
->> +F:	Documentation/ABI/testing/sysfs-platform-intel-tio
->>   F:	Documentation/ABI/testing/sysfs-pps
->>   F:	Documentation/ABI/testing/sysfs-pps-gen
->>   F:	Documentation/ABI/testing/sysfs-pps-gen-tio
->> diff --git a/drivers/pps/clients/Kconfig b/drivers/pps/clients/Kconfig
->> index 4f3244e17aa1..24097e945b60 100644
->> --- a/drivers/pps/clients/Kconfig
->> +++ b/drivers/pps/clients/Kconfig
->> @@ -35,3 +35,13 @@ config PPS_CLIENT_GPIO
->>   	  GPIO. To be useful you must also register a platform device
->>   	  specifying the GPIO pin and other options, usually in your board
->>   	  setup.
->> +
->> +config PPS_CLIENT_TIO
->> +	tristate "Intel TIO PPS client"
->> +	depends on X86 && CPU_SUP_INTEL
->> +	select PPS_TIO
->> +	help
->> +	  Capture PPS edges using Intel Timed I/O. Capture is disabled
->> +	  initially and can be enabled using the platform device's
->> +	  capture_enable attribute. A pin cannot capture and generate
->> +	  PPS signals at the same time.
->> diff --git a/drivers/pps/clients/Makefile b/drivers/pps/clients/Makefile
->> index 7a3807e57832..eebb7b2f4550 100644
->> --- a/drivers/pps/clients/Makefile
->> +++ b/drivers/pps/clients/Makefile
->> @@ -7,5 +7,6 @@ obj-$(CONFIG_PPS_CLIENT_KTIMER)	+= pps-ktimer.o
->>   obj-$(CONFIG_PPS_CLIENT_LDISC)	+= pps-ldisc.o
->>   obj-$(CONFIG_PPS_CLIENT_PARPORT) += pps_parport.o
->>   obj-$(CONFIG_PPS_CLIENT_GPIO)	+= pps-gpio.o
->> +obj-$(CONFIG_PPS_CLIENT_TIO)	+= pps_tio_client.o
->>   
->>   ccflags-$(CONFIG_PPS_DEBUG) := -DDEBUG
->> diff --git a/drivers/pps/clients/pps_tio_client.c b/drivers/pps/clients/pps_tio_client.c
->> new file mode 100644
->> index 000000000000..d28fad4a0291
->> --- /dev/null
->> +++ b/drivers/pps/clients/pps_tio_client.c
->> @@ -0,0 +1,298 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +/*
->> + * Intel Timed I/O PPS Capture Driver
->> + *
->> + * Copyright (C) 2026 Intel Corporation
->> + */
->> +
->> +#include <linux/auxiliary_bus.h>
->> +#include <linux/hrtimer.h>
->> +#include <linux/module.h>
->> +#include <linux/pps_kernel.h>
->> +#include <linux/timekeeping.h>
->> +
->> +#include "../pps_tio.h"
->> +
->> +#define CAPTURE_INTERVAL_NS	(100 * NSEC_PER_MSEC)
->> +
->> +struct pps_tio_client {
->> +	struct pps_tio *tio;
->> +	struct pps_device *pps;
->> +	struct hrtimer timer;
->> +	struct system_time_snapshot prev_snapshot;
->> +	u64 capture_count;
->> +	bool removing;
->> +};
->> +
->> +static int pps_tio_read_capture(struct pps_tio *tio, u64 *capture, u64 *count)
->> +{
->> +	u64 first_count, capture_count, next_count;
->> +	u32 low, high;
->> +	int retries;
->> +
->> +	for (retries = 0; retries < 3; retries++) {
->> +		first_count = hi_lo_readq(tio->base + TIOECCV);
->> +		low = readl(tio->base + TIOTCV);
->> +		capture_count = hi_lo_readq(tio->base + TIOECCV);
->> +		high = readl(tio->base + TIOTCV + sizeof(u32));
->> +		readl(tio->base + TIOTCV);
->> +		next_count = hi_lo_readq(tio->base + TIOECCV);
->> +		if (first_count == capture_count && capture_count == next_count) {
->> +			*capture = (u64)high << 32 | low;
->> +			*count = capture_count;
->> +			return 0;
->> +		}
->> +	}
->> +	return -EAGAIN;
->> +}
->> +
->> +static int pps_tio_capture_time(ktime_t *device,
->> +				struct system_counterval_t *system, void *ctx)
->> +{
->> +	u64 cycles = *(u64 *)ctx;
->> +
->> +	*device = cycles;
->> +	system->cycles = cycles;
->> +	system->cs_id = CSID_X86_ART;
->> +	return 0;
->> +}
->> +
->> +static enum hrtimer_restart pps_tio_capture_timer(struct hrtimer *timer)
->> +{
->> +	struct pps_tio_client *client = container_of(timer, struct pps_tio_client, timer);
->> +	struct system_device_crosststamp xts = { .clock_id = CLOCK_REALTIME };
->> +	struct pps_tio *tio = client->tio;
->> +	struct system_time_snapshot snapshot;
->> +	struct pps_event_time event;
->> +	u64 capture, count;
->> +	int ret;
->> +
->> +	spin_lock(&tio->lock);
->> +	if (tio->state != TIO_CAPTURING) {
->> +		spin_unlock(&tio->lock);
->> +		return HRTIMER_NORESTART;
->> +	}
->> +	ktime_get_snapshot_id(CLOCK_REALTIME, &snapshot);
->> +	ret = pps_tio_read_capture(tio, &capture, &count);
->> +	if (ret) {
->> +		dev_warn_ratelimited(tio->dev, "capture changed while reading\n");
->> +		goto restart;
->> +	}
->> +	if (count != client->capture_count) {
->> +		if (count - client->capture_count > 1)
->> +			dev_warn_ratelimited(tio->dev, "PPS capture events lost\n");
->> +		ret = get_device_system_crosststamp(pps_tio_capture_time, &capture,
->> +						    &client->prev_snapshot, &xts);
->> +		if (!ret) {
->> +			event.ts_real = ktime_to_timespec64(xts.sys_systime);
->> +#ifdef CONFIG_NTP_PPS
->> +			event.ts_raw = ktime_to_timespec64(xts.sys_monoraw);
->> +#endif
->> +			pps_event(client->pps, &event, tio->capture_falling ?
->> +				  PPS_CAPTURECLEAR : PPS_CAPTUREASSERT, NULL);
->> +		} else {
->> +			dev_warn_ratelimited(tio->dev, "capture timestamp conversion failed: %d\n",
->> +					     ret);
->> +		}
->> +	}
->> +	client->capture_count = count;
->> +	if (snapshot.valid)
->> +		client->prev_snapshot = snapshot;
->> +restart:
->> +	hrtimer_forward_now(timer, ns_to_ktime(CAPTURE_INTERVAL_NS));
->> +	spin_unlock(&tio->lock);
->> +	return HRTIMER_RESTART;
->> +}
->> +
->> +static ssize_t capture_enable_show(struct device *dev,
->> +				   struct device_attribute *attr, char *buf)
->> +{
->> +	struct pps_tio *tio = dev_get_drvdata(dev);
->> +	unsigned long flags;
->> +	bool enabled;
->> +
->> +	spin_lock_irqsave(&tio->lock, flags);
->> +	enabled = tio->state == TIO_CAPTURING;
->> +	spin_unlock_irqrestore(&tio->lock, flags);
->> +	return sysfs_emit(buf, "%d\n", enabled);
->> +}
->> +
->> +static ssize_t capture_enable_store(struct device *dev,
->> +				    struct device_attribute *attr,
->> +				    const char *buf, size_t count)
->> +{
->> +	struct pps_tio *tio = dev_get_drvdata(dev);
->> +	struct pps_tio_client *client = tio->client;
->> +	unsigned long flags;
->> +	u64 capture;
->> +	bool enable;
->> +	int ret;
->> +
->> +	ret = kstrtobool(buf, &enable);
->> +	if (ret)
->> +		return ret;
->> +	mutex_lock(&tio->mutex);
->> +	if (tio->removing || client->removing) {
->> +		ret = -ENODEV;
->> +		goto out;
->> +	}
->> +	if (enable && !timekeeping_clocksource_has_base(CSID_X86_ART)) {
->> +		ret = -ENODEV;
->> +		goto out;
->> +	}
->> +	if (!enable)
->> +		hrtimer_cancel(&client->timer);
->> +	spin_lock_irqsave(&tio->lock, flags);
->> +	if (enable && tio->state == TIO_GENERATING) {
->> +		ret = -EBUSY;
->> +	} else if (enable && tio->state == TIO_IDLE) {
->> +		ktime_get_snapshot_id(CLOCK_REALTIME, &client->prev_snapshot);
->> +		if (!client->prev_snapshot.valid) {
->> +			ret = -EAGAIN;
->> +		} else {
->> +			ret = pps_tio_read_capture(tio, &capture, &client->capture_count);
->> +			if (!ret) {
->> +				pps_tio_configure(tio, TIO_CAPTURING);
->> +				hrtimer_start(&client->timer,
->> +					      ns_to_ktime(CAPTURE_INTERVAL_NS),
->> +					      HRTIMER_MODE_REL);
->> +			}
->> +		}
->> +	} else if (!enable && tio->state == TIO_CAPTURING) {
->> +		pps_tio_disable(tio);
->> +	}
->> +	spin_unlock_irqrestore(&tio->lock, flags);
->> +out:
->> +	mutex_unlock(&tio->mutex);
->> +	if (ret)
->> +		return ret;
->> +	return count;
->> +}
->> +static DEVICE_ATTR_RW(capture_enable);
->> +
->> +static ssize_t capture_edge_show(struct device *dev,
->> +				 struct device_attribute *attr, char *buf)
->> +{
->> +	struct pps_tio *tio = dev_get_drvdata(dev);
->> +	unsigned long flags;
->> +	bool falling;
->> +
->> +	spin_lock_irqsave(&tio->lock, flags);
->> +	falling = tio->capture_falling;
->> +	spin_unlock_irqrestore(&tio->lock, flags);
->> +	return sysfs_emit(buf, "%s\n", falling ? "falling" : "rising");
->> +}
->> +
->> +static ssize_t capture_edge_store(struct device *dev,
->> +				  struct device_attribute *attr,
->> +				  const char *buf, size_t count)
->> +{
->> +	struct pps_tio *tio = dev_get_drvdata(dev);
->> +	unsigned long flags;
->> +	bool falling;
->> +	int ret = 0;
->> +
->> +	if (sysfs_streq(buf, "rising"))
->> +		falling = false;
->> +	else if (sysfs_streq(buf, "falling"))
->> +		falling = true;
->> +	else
->> +		return -EINVAL;
->> +	mutex_lock(&tio->mutex);
->> +	spin_lock_irqsave(&tio->lock, flags);
->> +	if (tio->removing)
->> +		ret = -ENODEV;
->> +	else if (tio->state != TIO_IDLE)
->> +		ret = -EBUSY;
->> +	else
->> +		tio->capture_falling = falling;
->> +	spin_unlock_irqrestore(&tio->lock, flags);
->> +	mutex_unlock(&tio->mutex);
->> +	if (ret)
->> +		return ret;
->> +	return count;
->> +}
->> +static DEVICE_ATTR_RW(capture_edge);
->> +
->> +static struct attribute *pps_tio_attrs[] = {
->> +	&dev_attr_capture_enable.attr,
->> +	&dev_attr_capture_edge.attr,
->> +	NULL,
->> +};
->> +
->> +static const struct attribute_group pps_tio_group = {
->> +	.attrs = pps_tio_attrs,
->> +};
->> +
->> +static int pps_tio_client_probe(struct auxiliary_device *aux,
->> +				const struct auxiliary_device_id *id)
->> +{
->> +	struct pps_tio *tio = dev_get_platdata(&aux->dev);
->> +	struct pps_source_info info = {
->> +		.name = "intel_tio",
->> +		.mode = PPS_CAPTUREBOTH | PPS_CANWAIT | PPS_TSFMT_TSPEC,
-> 
-> Why PPS_CAPTUREBOTH, when the source reports one edge at a time?
+3. Enable download mode with qcom_scm.download_mode=1, make sure the
+   watchdog is enabled and set cma= large enough, as the dump buffer is
+   allocated from the default CMA.
 
-Good catch. It should be capturing one edge at the time. Will update 
-accordingly.
+4. After a crash, extract the dump with QDL [1]:
 
-Best Regards,
-KhaiWen
-> 
->> +		.owner = THIS_MODULE,
->> +		.dev = tio->dev,
->> +	};
->> +	struct pps_tio_client *client;
->> +	int ret;
->> +
->> +	client = devm_kzalloc(&aux->dev, sizeof(*client), GFP_KERNEL);
->> +	if (!client)
->> +		return -ENOMEM;
->> +	client->tio = tio;
->> +	hrtimer_setup(&client->timer, pps_tio_capture_timer, CLOCK_MONOTONIC,
->> +		      HRTIMER_MODE_REL);
->> +	dev_set_drvdata(&aux->dev, client);
->> +	client->pps = pps_register_source(&info, info.mode);
->> +	if (IS_ERR(client->pps))
->> +		return PTR_ERR(client->pps);
->> +
->> +	tio->client = client;
->> +	ret = device_add_group(tio->dev, &pps_tio_group);
->> +	if (ret) {
->> +		tio->client = NULL;
->> +		pps_unregister_source(client->pps);
->> +		return ret;
->> +	}
->> +	return 0;
->> +}
->> +
->> +static void pps_tio_client_remove(struct auxiliary_device *aux)
->> +{
->> +	struct pps_tio_client *client = dev_get_drvdata(&aux->dev);
->> +	struct pps_tio *tio = client->tio;
->> +	unsigned long flags;
->> +
->> +	device_remove_group(tio->dev, &pps_tio_group);
->> +	mutex_lock(&tio->mutex);
->> +	client->removing = true;
->> +	hrtimer_cancel(&client->timer);
->> +	spin_lock_irqsave(&tio->lock, flags);
->> +	if (tio->state == TIO_CAPTURING)
->> +		pps_tio_disable(tio);
->> +	spin_unlock_irqrestore(&tio->lock, flags);
->> +	tio->client = NULL;
->> +	mutex_unlock(&tio->mutex);
->> +	pps_unregister_source(client->pps);
->> +}
->> +
->> +static const struct auxiliary_device_id pps_tio_client_ids[] = {
->> +	{ .name = "pps_tio.client" },
->> +	{ }
->> +};
->> +MODULE_DEVICE_TABLE(auxiliary, pps_tio_client_ids);
->> +
->> +static struct auxiliary_driver pps_tio_client_driver = {
->> +	.name = "client",
->> +	.probe = pps_tio_client_probe,
->> +	.remove = pps_tio_client_remove,
->> +	.id_table = pps_tio_client_ids,
->> +};
->> +module_auxiliary_driver(pps_tio_client_driver);
->> +
->> +MODULE_AUTHOR("Christopher Hall <christopher.s.hall@intel.com>");
->> +MODULE_AUTHOR("Voon Weifeng <weifeng.voon@intel.com>");
->> +MODULE_DESCRIPTION("Intel Timed I/O PPS client");
->> +MODULE_LICENSE("GPL");
->> +MODULE_IMPORT_NS("PPS_TIO");
->> diff --git a/drivers/pps/generators/pps_gen_tio.c b/drivers/pps/generators/pps_gen_tio.c
->> index 00361a23ddda..659da70a3a84 100644
->> --- a/drivers/pps/generators/pps_gen_tio.c
->> +++ b/drivers/pps/generators/pps_gen_tio.c
->> @@ -120,7 +120,9 @@ static int pps_tio_gen_enable(struct pps_gen_device *pps_gen, bool enable)
->>   		hrtimer_cancel(&gen->timer);
->>   
->>   	spin_lock_irqsave(&tio->lock, flags);
->> -	if (enable && tio->state == TIO_IDLE) {
->> +	if (enable && tio->state == TIO_CAPTURING) {
->> +		ret = -EBUSY;
->> +	} else if (enable && tio->state == TIO_IDLE) {
->>   		gen->pps_gen = pps_gen;
->>   		gen->prev_count = 0;
->>   		pps_tio_configure(tio, TIO_GENERATING);
->> diff --git a/drivers/pps/pps_tio.c b/drivers/pps/pps_tio.c
->> index 6b2eda8de0f5..c1ddd57a7005 100644
->> --- a/drivers/pps/pps_tio.c
->> +++ b/drivers/pps/pps_tio.c
->> @@ -35,7 +35,11 @@ void pps_tio_configure(struct pps_tio *tio, enum tio_state state)
->>   	pps_tio_disable(tio);
->>   	ctrl = readl(tio->base + TIOCTL);
->>   	ctrl &= ~(TIOCTL_DIR | TIOCTL_EP);
->> -	ctrl |= TIOCTL_EP_TOGGLE_EDGE;
->> +	if (state == TIO_GENERATING)
->> +		ctrl |= TIOCTL_EP_TOGGLE_EDGE;
->> +	else
->> +		ctrl |= TIOCTL_DIR | (tio->capture_falling ? TIOCTL_EP_FALLING_EDGE :
->> +							       TIOCTL_EP_RISING_EDGE);
->>   	writel(ctrl, tio->base + TIOCTL);
->>   	writel(ctrl | TIOCTL_EN, tio->base + TIOCTL);
->>   	tio->state = state;
->> @@ -113,8 +117,15 @@ static int pps_tio_probe(struct platform_device *pdev)
->>   		ret = PTR_ERR(tio->generator);
->>   		goto free_id;
->>   	}
->> +	tio->capture = pps_tio_add_aux(tio, "client");
->> +	if (IS_ERR(tio->capture)) {
->> +		ret = PTR_ERR(tio->capture);
->> +		goto del_generator;
->> +	}
->>   	return 0;
->>   
->> +del_generator:
->> +	pps_tio_del_aux(tio->generator);
->>   free_id:
->>   	ida_free(&pps_tio_ida, tio->id);
->>   	return ret;
->> @@ -127,6 +138,7 @@ static void pps_tio_remove(struct platform_device *pdev)
->>   	mutex_lock(&tio->mutex);
->>   	tio->removing = true;
->>   	mutex_unlock(&tio->mutex);
->> +	pps_tio_del_aux(tio->capture);
->>   	pps_tio_del_aux(tio->generator);
->>   	ida_free(&pps_tio_ida, tio->id);
->>   }
->> diff --git a/drivers/pps/pps_tio.h b/drivers/pps/pps_tio.h
->> index c078db8787b0..3a68dd77c9b2 100644
->> --- a/drivers/pps/pps_tio.h
->> +++ b/drivers/pps/pps_tio.h
->> @@ -18,18 +18,25 @@
->>   
->>   #define TIOCTL			0x00
->>   #define TIOCOMPV		0x10
->> +#define TIOTCV			0x20
->> +#define TIOECCV			0x28
->>   #define TIOEC			0x30
->>   
->>   #define TIOCTL_EN		BIT(0)
->>   #define TIOCTL_DIR		BIT(1)
->>   #define TIOCTL_EP		GENMASK(3, 2)
->> +#define TIOCTL_EP_RISING_EDGE	FIELD_PREP(TIOCTL_EP, 0)
->> +#define TIOCTL_EP_FALLING_EDGE	FIELD_PREP(TIOCTL_EP, 1)
->>   #define TIOCTL_EP_TOGGLE_EDGE	FIELD_PREP(TIOCTL_EP, 2)
->>   
->>   enum tio_state {
->>   	TIO_IDLE,
->>   	TIO_GENERATING,
->> +	TIO_CAPTURING,
->>   };
->>   
->> +struct pps_tio_client;
->> +
->>   struct pps_tio {
->>   	struct device *dev;
->>   	void __iomem *base;
->> @@ -37,7 +44,10 @@ struct pps_tio {
->>   	spinlock_t lock;
->>   	enum tio_state state;
->>   	bool removing;
->> +	bool capture_falling;
->> +	struct pps_tio_client *client;
->>   	struct auxiliary_device *generator;
->> +	struct auxiliary_device *capture;
->>   	int id;
->>   };
->>
-> 
-> Ciao,
-> 
-> Rodolfo
-> 
+	qdl ramdump -o <ramdump_path>
+
+5. Decode it with the crash utility and the dbi plugin [2]. The upstream
+   plugin cannot parse the dump table of this driver yet, as the
+   structure and symbol names are still under discussion. It will be
+   updated once they are settled. The output below comes from a local
+   version of the plugin adapted to this driver.
+
+   The plugin currently supports decoding the dump table and CPU contexts.
+   Support for additional regions will follow once the kernel-side approach
+   has been discussed.
+
+   Start crash with the vmlinux of the crashed kernel. <ramdump_images>
+   is the comma-separated list of the files extracted in step 4, each
+   given as <file>@<physical_address>. The -m and --kaslr values
+   describe the memory layout of the crashed kernel.
+
+	crash <path-to>/vmlinux <ramdump_images> \
+	      -m kimage_voffset=<kimage_voffset> \
+	      -m vabits_actual=<va_bits> \
+	      -m phys_offset=<ddr_base> \
+	      --kaslr=<kaslr_offset>
+
+   If the driver is built as a module, load its symbols first, using the
+   unstripped qcom_dump_table.ko from the build tree:
+
+	crash> mod -s qcom_dump_table <path-to>/qcom_dump_table.ko
+
+   Then load the plugin and list the dump table entries:
+
+	crash> extend <path-to>/dbi.so
+	crash> dbi -a
+	Id   Dump_entry    version    magic         DataAddr   DataLen    Name
+	0    ...           20         42445953      ...        2048       c0-cont
+
+   Finally, print the call stack of each CPU recovered from its
+   saved context:
+
+	crash> dbi -s
+	Core0 
+	PC: <ffff8000813d5010>: __delay+0x58
+	LR: <ffff8000813d5014>: __delay+0x5c
+
+	PID: 298      TASK: ffff000098fca740  CPU/NUMA:    0/0    COMMAND: "sh"
+	#0 [ffff80008312bd80] (null) at 7df68000813d50b0
+	#1 [ffff80008312bd90] vpanic at ffff8000800e38bc
+	...
+
+[1] https://github.com/linux-msm/qdl
+[2] https://github.com/qualcomm/crash-plugins
+
+Dependencies
+------------
+This driver only builds and exposes the dump table; it does not capture
+or parse data itself. The implementation relies on:
+- Firmware's dump table ABI, including the dump table layout and the
+  fixed SRAM offsets used to publish the table location and size.
+- The TrustZone memory allocator's SHM bridge interface (part of
+  QCOM_SCM), which is used to share the dump buffer with firmware.
+
+Patch 1 adds the qcom,dump-table binding and allows it as a
+dump-table-sram subnode of qcom,imem.
+Patch 2 allows the dump-table subnode in the generic mmio-sram schema.
+Patch 3 adds the driver that allocates the dump buffer and populates
+the dump table from the regions= parameter.
+Patch 4 adds the dump-table-sram node to the lemans SRAM.
+Patch 5 adds the dump-table-sram node to the kaanapali SRAM.
+Patch 6 adds the dump-table-sram node to the kodiak SRAM.
+Patch 7 adds the dump-table-sram node to the shikra SRAM.
+Patch 8 adds the dump-table-sram node to the talos SRAM.
+Patch 9 adds the dump-table-sram node to the glymur SRAM.
+
+---
+Yushan Li (9):
+      dt-bindings: sram: qcom,imem: Add dump-table-sram subnode
+      dt-bindings: sram: Allow dump-table subnode in mmio-sram
+      firmware: qcom: Add dump table driver
+      arm64: dts: qcom: lemans: Add dump-table node to SRAM
+      arm64: dts: qcom: kaanapali: Add dump-table node to SRAM
+      arm64: dts: qcom: kodiak: Add dump-table node to SRAM
+      arm64: dts: qcom: shikra: Add dump-table node to SRAM
+      arm64: dts: qcom: talos: Add dump-table node to SRAM
+      arm64: dts: qcom: glymur: Add dump-table node to SRAM
+
+ Documentation/admin-guide/index.rst                |   1 +
+ Documentation/admin-guide/qcom-dump-table.rst      | 152 +++++
+ .../bindings/soc/qcom/qcom,dump-table.yaml         |  66 +++
+ .../devicetree/bindings/sram/qcom,imem.yaml        |  13 +
+ Documentation/devicetree/bindings/sram/sram.yaml   |  22 +-
+ MAINTAINERS                                        |   1 +
+ arch/arm64/boot/dts/qcom/glymur.dtsi               |   7 +
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi            |   7 +
+ arch/arm64/boot/dts/qcom/kodiak.dtsi               |   7 +
+ arch/arm64/boot/dts/qcom/lemans.dtsi               |   7 +
+ arch/arm64/boot/dts/qcom/shikra.dtsi               |   7 +
+ arch/arm64/boot/dts/qcom/talos.dtsi                |   7 +
+ drivers/firmware/qcom/Kconfig                      |  15 +
+ drivers/firmware/qcom/Makefile                     |   1 +
+ drivers/firmware/qcom/qcom_dump_table.c            | 635 +++++++++++++++++++++
+ include/linux/firmware/qcom/qcom_dump_table.h      |  89 +++
+ 16 files changed, 1036 insertions(+), 1 deletion(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20260915-memory_dump-e01337d81650
+
+Best regards,
+-- 
+Yushan Li <yushan.li@oss.qualcomm.com>
 
