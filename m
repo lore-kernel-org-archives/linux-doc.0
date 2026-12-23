@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997253;
-	b=waXz3bvrdItODPXIb7Il5upzuvMUCV3h94n1E93Btrw+3Yej9AuggzMvWldWH7AyiDYD
-	 yp8Vw5LYAIT1leT9i6ha8jrnZXaME2slo9I5j/fUjZSu6ecYSeMi72x+spgDmt3u0vATL
-	 EAdfJ3WXp+cktLN7r+2piz5G1tAQEXAF3EdyVCo5He7CiJoW05EvgMMVKIH8F9jl8k1M8
-	 Z6/m8xcstavqkOtnUB1OkAcXT30l0kJhHhdQ9HNCFl1QdSSYZDIoQLTikPWzzdWG5WIzs
-	 eciwmF7IPUJVxg+mTOULxIWtcrCDYQyTbcmhto4nBAoR0lZQm/E3wtrFeHTBEW2JuFA==
+	t=1797997262;
+	b=C9OV50XPCpTfvN4Aoqv3DfkPv5PM/orbUYLiTErTLxf632X2qND3Sm/lPfOayIbNhn1E
+	 EQRU6YKwPk30vZqeeJSQ7hVFfrArUy0Xan8h9eAviRkmfAaxXj3p/7nlhFe1a+fzUzhF3
+	 T84gGV+cL/ANIcFVSlpGljZjt2mqGh0dAFvFuJNiex0HHTAWbv9boBOKxIHtDo2T0J8bL
+	 3K06LRxPm//2gHax6RWDJFZmM4n+WIuQvUOE9i6tlv5F/c6fGmtQJc0VEM6tFsVK96y1B
+	 GxnT0T7a0pc2cJDO/uHj58V4Rx9A/gHsuPkMb0JGyxHKRGdxCTgY8HWm/v5UwHGSVqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997262;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xfmGM6dlWj6q8dN/MRiN8RV/v2hz1rhrVtK7qi2E2Ok=;
-	b=j3+bWRKty2cksh/d24iqiEBo1aNfUL6AGnoeODKCwl4ZJOGc6YY/fZnS5qRD4DJqsJPl
-	 7d7d3WGtmZpsY6QAvFuBzFUkurdBIhdxxb6UGd5DT3JH01zjlqC/d3mLLVmLohZPTYBHY
-	 O1s70DOQDrp8JKrzoXXKWd/nm77EVCj+h4m2AJG5XV7I/9hWHTcOV2D2V/uHoV1XZLccV
-	 /6tDLkE7IrxoXqp2V8GHAZ+5vpgEGNS9XXgtJtWj4amYHEa3M/vPRoyeN1KYQ1KbkDMIj
-	 UcGR8jtNRU49XqEInDjhJTwwXzhel6bZSYJu7kVoE3JeY8BJHZnU2e2jiqvxAAsl/XQ==
+	bh=Rd7ey+PC78Zx97Kg3aRHaOp6fFP7B3cAW9OOOQeBugI=;
+	b=JVrRJUgnTbfFgQfBe+4jt49EcDdu9SfwobWnyDzOjEg8HMA7K6A2Wey+z2SoScy06Q+v
+	 eHWvK434TScKhFzj1vAJpc6iUePX3ja50k9sQdze6yJecX65/RRcukc+LUvgl4ahjyv/H
+	 oP5UhLIHJBsQb0Q4x9RGWgqBJUJosLfMJpQL5cq9f462CaNvSj2KpR2d9VROiUk/aSq9U
+	 UJwcrJbUrMbsyjDIVegiU2bAJB+OiMLcD/ZTxu7TVpM16GvHbGYQQUS2gOQHwu7Z3GS/S
+	 ngQteAUKvtyBzvDBOea1ZFI8uvnBH2JSxew6F1omektYezLhlrCUqDJlPqYtOyQMMWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=EBqQeVwY;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Os3dq8TQ;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AB6606A31A
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 03:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10AB6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31595606A31A
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 03:41:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31595606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=EBqQeVwY
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so991232a91.3
-        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 19:40:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Os3dq8TQ
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so1216096b3a.0
+        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 19:41:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997252; x=1798602052; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1797997261; x=1798602061; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xfmGM6dlWj6q8dN/MRiN8RV/v2hz1rhrVtK7qi2E2Ok=;
-        b=EBqQeVwYVJKSC2z7AHmk6Alar+6knd+QDm602poZcAS1DhDGbkxLsEgiCzJI0tsI1S
-         H5b0nggr7FsDOS4I0twFL+s2BSDgf7uVDeBEiGDD95rtTAV6/Ypa1mgMNB0sF2f3n85U
-         b4ry9wbqKPlj7uu03hBYCumoyb6QIRzjrzIxPU6/T4OGQ1CWwBUjpkocqSwpFNPNHNLV
-         E3pBaXWFlLqXajQQiMwdYdS2EbBoXJT6RU7m9MGcDGqste+eJ0KpAHj+rwbY2pcUiuEg
-         KBclFxz6TvR+HE56J8zsPSzL648mBa7jnM3t4dDjEAYSSDpbskXOEZB5moNKGdLsH2qn
-         1GRQ==
+        bh=Rd7ey+PC78Zx97Kg3aRHaOp6fFP7B3cAW9OOOQeBugI=;
+        b=Os3dq8TQ4zrAJjLdczNtxX/BV0P4qIT5CZ4IsCPLQ1lydeRgkP4LDpm/nuFW6Cv+S2
+         O3+RcGl0FHXiuTpkhoYpoICjARxzIcb30QKTlxhtqx6b0mVT4sxjyyQsOhZJ3n1UoNzH
+         kHwjPHcYXjk+LQlgGX+Lpwh/hep2HMsGaDGjZPWhQcpnw+E84k+a8o3D04LCQXQpP/UE
+         dyc1jNKZRLm3VOFz3EQJYxnOAIdaoYIMVB/za1/PcH/j1TRnzqx/McGiLLxecgnCqkY3
+         8BVc6OKQ9zJrW8PBurtsHTIeAtLbTGDDVxpbBakorHm6juRT0zBkrC41B/aePa2pBXXj
+         7cmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997252; x=1798602052;
+        d=1e100.net; s=20260707; t=1797997261; x=1798602061;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xfmGM6dlWj6q8dN/MRiN8RV/v2hz1rhrVtK7qi2E2Ok=;
-        b=Q+0u6/e1RFvFtGET5pkFn4wxI2PntPofOIl2QSRtdc2x0J2JOOd093mMxFRJHFSX41
-         h2vQFXTptw7xk89+zcEEUsDWbTfenSYC91SPuVb9sHtGdhyYd+f25bxBe/Mi0DCk807k
-         +O6rklV0XMeiQLEu/TeIJwH5igQDbK7PytUffuFNw+vKsGUgb/idaTXdoUmaiYZUFXjW
-         5e2yPE3pRt5gX01hGqoRVD3D813TcavdZJrvxvbCHpMTlVDFdyLM2/8PZcNjMdKuMAwu
-         5f9wW1JGrFnekfzOntimah/eo/LiOa6oH2VIBEpoH5nYiBH2odxs1eu7TwujLusnWT3J
-         2BHw==
-X-Forwarded-Encrypted: i=1; AL+hErEELb8khBL27iIotf11k3v9vvp6DnUmesOcGBbJc34fA+Y6IStxI1Iky+YIRfOZm2rEATw57aH6nT8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFaZ88HzWVqEo1UN33kjz8REk9CiOHOK2+LYov/c5ejXuvxhrrH
-	w1Jkww62SGF0xAXSDbLq3af5ODobSt42Cw4290PSgmY6QGR/dyPzh7wphDDWulyuVKk=
-X-Gm-Gg: AZFdTZeM9kfGUvtQ2pc2qAy5jLxEpETxlShc/HP2+D9hIR1CKqlOyIjYH9b5x4YwYMw
-	/p39r37WnrFgXXXwaLJ7Q6V1rMqwNg5fJOSqaJdiqbHVA5+klSjdw1ycv6LadoCufu0Og3ISbl7
-	Lp9+F8rK+keJQbfPtPV3/tHHQTAIVQAfo/5LlZzPXyHUxh8qjHhQWVZ6nIpnu/l7H0+ZNDhRLte
-	z5ijaKgDIzgdkFTIQQDx2D4eUUZ2JZyWCqPUo8Hc0l0seydMS0b/b0/WAhq5kTKYlgF/amSIJPs
-	b4v74aEMvMu0PVg5eF6f4LI/OOSN2bz1czfZOBuoxyoLLHwvUj25mT8Kb28Nb04F+vZBjRF0ZxP
-	jZSwJKW+ri4P07G8Wz9UYVxrbYrCmFw7b4BJAXy2QI14P21aPP7JUDsMrwPcjMDklBkorIK1a7I
-	FBsdD6XivpNRBFMCCmPnxotlvysknqbSMD9CY4ChA/ry8sguJBcLa/wMPuCPWp+Pym51GpgkoJG
-	VZ+Zu3dHtvvbBoVZndsGtkdFq7FhGfyXsgIEs/sEZC07y+KKPubrEvIN5uKf01nVSPVWxRTT56p
-	GO+0h6s9mbTq6O053eK31Cxln+sY2PtFAuul5HfiTH8nEL4HUSxJwycd3wwdYijlTljtFKeQbXN
-	JHy4VSk+c4Fwr
-X-Received: by 2002:a17:90b:5109:b0:3bb:96bb:d146 with SMTP id 98e67ed59e1d1-3bbbbbd6d7cmr3775238a91.67.1797997252236;
-        Tue, 22 Dec 2026 19:40:52 -0800 (PST)
+        bh=Rd7ey+PC78Zx97Kg3aRHaOp6fFP7B3cAW9OOOQeBugI=;
+        b=kkRD0QvRkzr35n5IF2btvQ4vkKvI/lR4DDIcEgqTM1EBmJTdXJflapbThSnBWA9Zhu
+         yqsODIjvTkGcuEgVKCubdcWUSG2BhWNyEMDFAT8wHOhSVhwxIiNAVSfeQs5E8Bt9VzmK
+         C1frwrnwmna7955kXryoAsRS72w0wlGCRedg2yuZReVBk9ITUD2LAzgz8Ns8XrQZdKP5
+         GRUeC3BuKMnDerks4WjXNTuuiNT8Tly7F/QSYWnc3vySCfa2DH8tAF3hcA3rMs6OmwNq
+         7v4ly905CKcbsKC86Q+3Hg+GIg1+NaJg2Q8IqPmnTpFdV5bOt6KAh62BlNKsM4M50Zyu
+         kGGQ==
+X-Forwarded-Encrypted: i=1; AL+hErGWRuo0NYU6IE4eCjYUiPq41ORkqjZ3fO5kuGIPH45IvIJIrMALxGY5Ul3O1rYEfxW6Y8+DmojhrF4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFCH14fArjQ/yGjzdOHpi4TSfnzoAK7DmvAHjn175EkoZMkHxS
+	y1Mv/J32DzviRjd3FqDPCS8OH1wPwlPE/5gbXTzmNY7GUKQ3ca3Vu+SoTKVPqNF74Cs=
+X-Gm-Gg: AZFdTZeKiXFi7GShGj2CCpYFPI6MG/9eMQs7zqa5hFCjk6OscRC3Zc33VyPntWIUKlY
+	eB7ROct1BOiWhN92yhpt9uQ1Rh0TMnHdDc4n+QTjyH3NGv3rg67x3l4PeNqll43Xr0o+/pGRWll
+	aTvDIFkOUwWDsdbxItH2FMTdnQ2JdHRvd7uf6DZ9WgtSY+hjZlN0N7gyO6G0RXR75uV8gkIDIZs
+	+0AL/XXjrFBs9Ef/ApMyAESRrHWlygQ9N/PMM1WLoWfxc49T4xgQTsrSwMF4eZmuWfa1rUb7KH4
+	rp9p222zFT9qxrdCcs32xiFAxAR29GAbAyV2OIUjZoNEg4yGCeaoDFELKR0jJx5Mze+QiXRue8G
+	UvKJ4QT4hNP50/dlK1PjYpi3+L+3fQgoHvcopX+fp6Oqq9ObOUR6O7XLlk2Z49qJG6sIYQfFzKJ
+	qQHfhLm/5pkrySUnLu4bG40qdkSFETMYPLt1uWpRpMhzZIaRmvHkIAowe3axk8YD6iVB6gjZ0G6
+	IzxL5Afimbf7feyUeNoxgMJhLz8hR/37h+I+3jk443EYAi+xVInUG4V+EsrRKKlxynF2R3FGpWG
+	zAXxat7Awx9qvdVFcypIbXXa5qrdNkHAZ3WIMXekr6eAZibOb3W6YgUSMeR2w7ikMaims1z6wwi
+	EcHRYYnCyjAUA
+X-Received: by 2002:a05:6a00:18aa:b0:8f0:77d2:1bca with SMTP id d2e1a72fcca58-8f274dca1e1mr3786573b3a.23.1797997261441;
+        Tue, 22 Dec 2026 19:41:01 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.40.42
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.40.52
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:40:51 -0800 (PST)
+        Tue, 22 Dec 2026 19:41:01 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -107,9 +107,9 @@ Cc: Dave.Martin@arm.com,
 	linux-kselftest@vger.kernel.org,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 08/25] arm_mpam: Record MSC request PARTID limits and RIS entry counts
-Date: Wed, 23 Dec 2026 11:39:03 +0800
-Message-Id: <20261223033920.69380-9-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH v2 09/25] arm_mpam: Build policy scopes for shared PARTID mapping tables
+Date: Wed, 23 Dec 2026 11:39:04 +0800
+Message-Id: <20261223033920.69380-10-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
 References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
@@ -124,104 +124,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An MSC can accept more request PARTIDs than a narrowing RIS has entries.
-Record the limits separately so policy groups can use the larger request
-range and identity mappings fit the internal range.
+A request mapping on an MSC applies to all its narrowing RISs.
+Components linked by these mappings need a common internal index across
+their MSCs, so manage them as one policy scope.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- drivers/resctrl/mpam_devices.c  | 23 ++++++++++++++---------
- drivers/resctrl/mpam_internal.h |  5 +++++
- 2 files changed, 19 insertions(+), 9 deletions(-)
+ drivers/resctrl/mpam_devices.c  | 48 +++++++++++++++++++++++++++++++++
+ drivers/resctrl/mpam_internal.h |  3 +++
+ 2 files changed, 51 insertions(+)
 
 diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index 02ae535be..6daf19914 100644
+index 6daf19914..c94dfcc98 100644
 --- a/drivers/resctrl/mpam_devices.c
 +++ b/drivers/resctrl/mpam_devices.c
-@@ -1140,24 +1140,20 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
+@@ -2873,6 +2873,53 @@ static void mpam_enable_merge_features(struct list_head *all_classes_list)
  	}
+ }
  
- 	/*
--	 * RIS with PARTID narrowing don't have enough storage for one
--	 * configuration per PARTID. If these are in a class we could use,
--	 * reduce the supported partid_max to match the number of intpartid.
--	 * If the class is unknown, just ignore it.
-+	 * Record internal PARTID (physical) capacity for usable narrowing
-+	 * RIS. The MSC retains its separate request PARTID (logical) limit.
- 	 */
- 	if (FIELD_GET(MPAMF_IDR_HAS_PARTID_NRW, ris->idr) &&
- 	    class->type != MPAM_CLASS_UNKNOWN) {
--		u16 partid_max;
- 		u32 nrwidr;
- 
- 		err = mpam_read_partsel_reg(msc, PARTID_NRW_IDR, &nrwidr);
- 		if (err)
- 			return err;
- 
--		partid_max = FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX, nrwidr);
--
-+		ris->nr_intpartids =
-+			FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX, nrwidr) + 1;
- 		mpam_set_feature(mpam_feat_partid_nrw, props);
--		msc->partid_max = min(msc->partid_max, partid_max);
- 	}
- 
- 	return 0;
-@@ -1165,6 +1161,7 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
- 
- static int mpam_msc_hw_probe(struct mpam_msc *msc)
- {
-+	u16 intpartid_max = U16_MAX;
- 	int ret;
- 	u64 idr;
- 	u16 partid_max;
-@@ -1231,6 +1228,10 @@ static int mpam_msc_hw_probe(struct mpam_msc *msc)
- 			if (ret)
- 				return ret;
- 		}
++static struct mpam_component *mpam_partid_scope_root(struct mpam_component *comp)
++{
++	while (comp->partid_scope != comp)
++		comp = comp->partid_scope;
 +
-+		if (ris->nr_intpartids)
-+			intpartid_max = min_t(u16, intpartid_max,
-+					      ris->nr_intpartids - 1);
- 	}
++	return comp;
++}
++
++/*
++ * MPAMCFG_INTPARTID is shared by the narrowing RIS in an MSC. If a
++ * component uses more than one MSC, its mapping must agree in all of them.
++ * The resulting scope can therefore span more than one component and MSC.
++ */
++static void mpam_build_partid_scopes(struct list_head *classes,
++				     struct list_head *mscs)
++{
++	struct mpam_component *comp;
++	struct mpam_class *class;
++	struct mpam_msc *msc;
++
++	lockdep_assert_held(&mpam_list_lock);
++
++	list_for_each_entry(class, classes, classes_list)
++		list_for_each_entry(comp, &class->components, class_list)
++			comp->partid_scope = comp;
++
++	list_for_each_entry(msc, mscs, all_msc_list) {
++		struct mpam_component *scope = NULL;
++		struct mpam_msc_ris *ris;
++
++		list_for_each_entry(ris, &msc->ris, msc_list) {
++			if (!FIELD_GET(MPAMF_IDR_HAS_PARTID_NRW, ris->idr))
++				continue;
++
++			comp = mpam_partid_scope_root(ris->vmsc->comp);
++			if (scope)
++				comp->partid_scope = scope;
++			else
++				scope = comp;
++		}
++	}
++
++	list_for_each_entry(class, classes, classes_list)
++		list_for_each_entry(comp, &class->components, class_list)
++			comp->partid_scope = mpam_partid_scope_root(comp);
++}
++
+ static char *mpam_errcode_names[16] = {
+ 	[MPAM_ERRCODE_NONE]			= "No error",
+ 	[MPAM_ERRCODE_PARTID_SEL_RANGE]		= "PARTID_SEL_Range",
+@@ -3217,6 +3264,7 @@ static void mpam_enable_once(struct work_struct *work)
+ 	mutex_lock(&mpam_list_lock);
+ 	do {
+ 		mpam_enable_merge_features(&mpam_classes);
++		mpam_build_partid_scopes(&mpam_classes, &mpam_all_msc);
  
- 	/* Clear any stale errors */
-@@ -1239,7 +1240,11 @@ static int mpam_msc_hw_probe(struct mpam_msc *msc)
- 		return ret;
- 
- 	spin_lock(&partid_max_lock);
--	mpam_partid_max = min(mpam_partid_max, msc->partid_max);
-+	/*
-+	 * Legacy controls use the same number for the request PARTID
-+	 * (logical) and the internal PARTID (physical).
-+	 */
-+	mpam_partid_max = min3(mpam_partid_max, msc->partid_max, intpartid_max);
- 	mpam_pmg_max = min(mpam_pmg_max, msc->pmg_max);
- 	spin_unlock(&partid_max_lock);
- 
+ 		err = mpam_register_irqs();
+ 		if (err) {
 diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index 774df774a..c0f5f849a 100644
+index c0f5f849a..53de5d3ba 100644
 --- a/drivers/resctrl/mpam_internal.h
 +++ b/drivers/resctrl/mpam_internal.h
-@@ -93,6 +93,9 @@ struct mpam_msc {
- 	 */
- 	struct mutex		probe_lock;
- 	bool			probed;
-+	/*
-+	 * Maximum request PARTID (logical) accepted by the MSC and its RIS.
-+	 */
- 	u16			partid_max;
- 	u8			pmg_max;
- 	unsigned long		ris_idxs;
-@@ -412,6 +415,8 @@ struct mpam_vmsc {
- struct mpam_msc_ris {
- 	u8			ris_idx;
- 	u64			idr;
-+	/* Number of internal PARTIDs (physical) provided by narrowing. */
-+	u32			nr_intpartids;
- 	struct mpam_props	props;
- 	bool			in_reset_state;
+@@ -377,6 +377,9 @@ struct mpam_component {
+ 	/* mpam_vmsc in this component */
+ 	struct list_head	vmsc;
  
++	/* Representative of components coupled by PARTID narrowing. */
++	struct mpam_component	*partid_scope;
++
+ 	cpumask_t		affinity;
+ 
+ 	/*
 -- 
 2.39.2 (Apple Git-143)
 
