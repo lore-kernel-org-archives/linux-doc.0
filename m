@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022111;
-	b=z5id8SxhdwLtd9KnfClB+JxPukdn/FVFkra0nIoM/3YazyI0IXPWBAxWWOMHGuPZOZVO
-	 8ZZF9fG3RYzJIE4SxzqhVFPv+Qxz6rXbnnTh03H/Jimhq0lXseT/wlZ0tr5ytQhikkfJg
-	 Np8f7HC8gXtxWP8HTGcmsy2FrIATt7k8UD2WcWsg0HBZ9ZYTs5FwrjHwnQe3rPdJ2m8GO
-	 i/C4HT8nWhnovpZKAs3ISTXExUwxSi8nKbV51cU7TjR83JYFmIPfsmbhcKh4iQJkLyxqi
-	 a+qEG7HyGrPtq0Hc+t8XViILd8mECzXc5GEee0MjOK21nOxTVVRsj3RlcBPvUTnuS6w==
+	t=1798024865;
+	b=GK+Kd1X2CXHTsTStTu63lH9d5Mf+orXT6UiAE7fEO4GTYCfcNDKhD4Wi9Hdev91SFN0Y
+	 nSfSO4hJ6cEjpr9KqHzDHRmPrbV1CMAQZUn0PyPqcJjHIt4kTfMFQ9CxF43FRn5i9rlvr
+	 MszOO+GqnhZfl2BGktktu5bbIdbyxJ02LxqbQI3Vkx9Jde5dYtdr/Y+t6Z3fhc8U2yV0Y
+	 7aX6J/uahLsxJJwcoqZ5/SCltjfQHkSDvW1CXD1MvCcKGcVHhUWk+RGTxAl+mw8zSBS03
+	 Sky8Qi1udXJq/YVs4tpxp208atkrD7XQZPe72tuHyQUY3DrvcsEf7J04ctWerjk9D8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022111;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=orAQcVrwk8aNST/gsADWFYkFphjZ1vkaaGnkEt4ijlI=;
-	b=LAf/aJrMoqrHehSgpKUw6dHBwi2Baa81v9AdZkBKSfml6BmF5Oc82oeiAMK0hTMzw9vJ
-	 GKJ4s/LQgonr0HTrRZw+sOByUsOjnuFQ/r/Uih6jV42nbejrQt5jVDOjKVpmBUO7gmNQC
-	 nER1BY5x1+XDU0Ze7DNqebAZzqOGUNwJDLaBnauHf8enJR+l3T0+wGTrSz0lhZDxMnAzg
-	 D5Lc7JDfLTr8G6s19IAzFvDMaZMdZE6trwZ4S1uZ+TV0RxfY52xqBfUr/40efTwrNleyW
-	 /qx5jUfdSCpp+ENDM1ZuvoWji7fSdD0drtwR7CfRyIv4770qt5oE9rHNVhr6P9bGBjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024865;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Xt9KBkQw/hFvQwNQzB9HwBzS4oaQwIVLiCaMc6olx/Q=;
+	b=SdAT/etRnTX+PufpH50oZ2O2hkYzvgJlQKXM5yBCq8wxF4A+cs+SQ5xOAGG2UredLIO/
+	 n5cy/LpjAzJajlFBmRhhUZc5s3f4TYz0USlGrbuujgCvL26uWchJgwWlq3VRV6oYtA3i/
+	 uPlj4kR0v4H8WYdHT6cfwPDj4hQc7MS0gQj/lcNECm6WS/ZT7KNOJPOChzAd4yn0dqBZF
+	 zrPSvO7Q5yKCCRaZqHEiKQsQ6jVw8rlt1WzHd8lLqX6XwzZ69vx/ffrtFXQHa7J5JYDeA
+	 jbPwwLgg7jXmbnBRO3H8wet6DPvPdyRV3u7D9g78sApAIFtBrAkAluyUmyMAZLzbzxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU31ZIW8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yjK2Txf3;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E20606A333
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 10:35:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA5BB606A333
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 11:21:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA5BB606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU31ZIW8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3073D1F000E4
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 10:35:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798022111;
-	bh=orAQcVrwk8aNST/gsADWFYkFphjZ1vkaaGnkEt4ijlI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jU31ZIW84Lm/5NFeo4xN+6PpCQehieHrO8H/SYHyMBKBgHzMbyf2jTEOqhCCGczaZ
-	 z5BbELTQjhtiHd3wbEU5kZUdlX5KyEiLoW8Z3y5NH3my29VR/+8O9T51DKwwNhgi2Z
-	 sbjFfHfh7zsTgh9+ntLzbcMGIs22N5lR+YW/YrMpff4dbLytuhY5OkRAd64bwRH3uB
-	 JVOmARm4iz0dnfK35R7i4WHJRwW+cMQv+dQJsumIZAKThw+P5oiU8+JB3N9yrtUInU
-	 1cxOfFu9vFYMfW7leFSorOWFD2pQlHxnnOic16REHFxj/KMHq1aKXV64qbzcwUna2+
-	 Ohals9mROeEvQ==
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-91e7af9a67fso11526446d6.2
-        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 02:35:11 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH3u58qvHnqKrOB3OH9h9GIRosYZYZVLBDPsZ8wYs+1VaGHaMFDo0P540XB0XxTLCKIk8pHQG5zMCI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwQxRq3xjEwTRHi+ezjZsX01Pf9E8yS7jBumV94hNB4AF4IZDU
-	tS2D6h0Esk7sxjvWakUrzIvUEJeLPgXWOiUHeDCzHMIpowlNglD3ywrHZfhXNLFo7FuVWhEo+71
-	aAWcAQBePpZfm+A5pKXrpBywic22osQ0=
-X-Received: by 2002:a05:620a:4552:b0:94c:a370:37db with SMTP id
- af79cd13be357-9562e0f21famr876914685a.58.1798022109984; Wed, 23 Dec 2026
- 02:35:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yjK2Txf3
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ef23c94113so1405636f8f.1
+        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 03:21:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798024863; x=1798629663; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xt9KBkQw/hFvQwNQzB9HwBzS4oaQwIVLiCaMc6olx/Q=;
+        b=yjK2Txf35dsc541G5OIii7pzynEewCpt97RWPT4m0jaAA03n63BZB/ze4e+6ftVr/i
+         JPSj330BFPQw8m+VieeO3a0Q+e0Lr9hWEYiFtOpKS0fpYBvdWGT4TSq1nqng3d9Lq3UA
+         cpX+Baj5wTQSEKJSBaaYmsSVA4rEJYVX3WnnlPd5Qm2xV8kYD2t3skJSON6EAG0k+ucj
+         WV4/fEyKPnU5QfOz214dUflzr+wLDxsrtQeA/JEmjQ46HJIKs2qIDETMQADmrOlq2u8u
+         Q81g8VM25lwxevKBjM3R9IRtgGKQ+Z2QUxPjU/oaB1LApAbOXUlib0QprxG42Rk53CMJ
+         g2QA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798024863; x=1798629663;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xt9KBkQw/hFvQwNQzB9HwBzS4oaQwIVLiCaMc6olx/Q=;
+        b=IRix/RJv/E4phE0PuqMMCARuo6CxLYBjc0NLIdKfrqKD24P37nMTs29v/5tNA/NDmA
+         DWN8znNauU5JsUs7s/apU3P6OeBK4gfuKgqKwhOiZjkUDhKyv3i51KYnHdpmObkxLdQf
+         HW9DHxB+NrGhdlzAHoeylv4HKTgzTgsyGAHnClaFOdpmQ1tBtOB8IDY/h1z3zt7Irbf0
+         pqRw/p3TGHy6aOdS+DyFIlbrzyzFs1IPvRgdjZfOFqyq0Yd2p1WxNr4wIETTH9tmBlSZ
+         UMXcIneqqU8YfHsd1GVkgFw8EViSweJ9dofzEUER4oPKCx+mpmI7DVhU5xwXn5jQzjwy
+         Xi0A==
+X-Forwarded-Encrypted: i=1; AL+hErHxKE3XFsXOrUyumwUdEjnL296dQ7Nar8dGTnXjHeMUy/eoErIwY8xaVo7qflD27fQuGnkLQUkJcS8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEceHoqvlC5GTpPJeyfcsRxBKMOwzmUNcDegPzbx+aKJj+jEoqr
+	vS9A19CVPngcm8X1qAWiW310LvM5Xg2wXjor4KpMOdhBeehOYyZeQjwu
+X-Gm-Gg: AZFdTZfxCSdFPASd28NHuQx6sl86VRoRhgtH8U6IPh5bvI622bclsUFnO58UGLuJveS
+	5lKJi1iv2DWx25+ynWtcx0MXyYUaJb5jYwHbfzXsSXV0+Jnj3cyg9kna6MjJvRadNxrXGnZElg7
+	rTTZ20y4RNEYM0hEfhSZRaYE3FlEdAaBIbsCy7KfeZmJcbSzJbh848oIz9I2wQzVjvwHaWSPzTJ
+	N9YCH7092X+6VFoxbzfd1aRm1NToA5kx3PTuTLtFms1AhkmFPbBXkVDrQ7AXQf1aQrJUdgGZ/rK
+	30iTI2CeHzWKlWm02+nN2u6ZshOAUEsCuDsN6jKdB2sDTjeZLOyv5aAJ2PMC2OYM/PcBWO9KKd4
+	ePf6plCP0pMTM4aO8bD2vAxICs7CtLWk+7ci91PXlU3oYYG5LAgs5GtaV6K8+R9uAVcqja9OkAY
+	x8CintoiPwgHNxa4I+NCp8qt4QoEI4xYl7UHiP80e58M2CaEeFbLBqxHECH2WLGSgocpWwnPNiD
+	kzkgAYrGjwZRf2wg0I4l4evg5xXfRUG4PEosOec1XQWDyq4IscjGWLPJYAJXLZBs2YNqfGybr8d
+	6S1iMYyaVcbzqkvn60lhzpmqpTU2SZP+iOwQLEpzWlRfA4E5XQ==
+X-Received: by 2002:a05:6000:288f:b0:4f1:3e1b:1d67 with SMTP id ffacd0b85a97d-4f13e1b1ed5mr5181361f8f.21.1798024862984;
+        Wed, 23 Dec 2026 03:21:02 -0800 (PST)
+Received: from localhost ([2a01:599:10c:ecfb:f84:9f08:f260:ccfa])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4f134464036sm8873044f8f.10.2026.12.23.03.21.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 03:21:02 -0800 (PST)
+From: Jared Frazier <cscidev001@gmail.com>
+To: jic23@kernel.org
+Cc: Jared Frazier <cscidev001@gmail.com>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-iio@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] docs: iio: Link to the hwmon documentation
+Date: Wed, 23 Dec 2026 12:20:12 +0100
+Message-ID: <20261223112013.46640-1-cscidev001@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,98 +102,42 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
- <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
-In-Reply-To: <ayPzHjoPXMe8kEgT@KASONG-MC4>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 23 Dec 2026 18:34:58 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4zFXUzM2Y1y-eNYvRTBJYHmdoe2+g6+ukUXFm6Bnz3vxA@mail.gmail.com>
-X-Gm-Features: Aa3M54oonLZ5VdipZSLXr1l4holFpD842zqaZ_AffUUAXAJnH1oxlPxnTtLJgKg
-Message-ID: <CAGsJ_4zFXUzM2Y1y-eNYvRTBJYHmdoe2+g6+ukUXFm6Bnz3vxA@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
-To: Kairui Song <ryncsn@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Chuanhua Han <hanchuanhua802@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Chuanhua Han <hanchuanhua@xiaomi.com>, Suren Baghdasaryan <surenb@google.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Mike Rapoport <rppt@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
-	Jann Horn <jannh@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
-	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
-	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 12:25=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wro=
-te:
->
-> On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
-> > > Series layout> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > >
-> > >  1.   Preparation, no functional change: should_skip_vma() takes the
-> > >       VMA and the walk, so that the new walk can call it directly.
-> > >
-> > >  2.   Walk each mm under per-VMA locks instead of mmap_lock.
-> > >
-> > >  3.   Keep the PTE lock across a handoff at the PTE level, instead of
-> > >       dropping and retaking it for each VMA in the table.
-> > >
-> >
-> > There is a lot of hand-crafted VMA lookup+walking code in there that ma=
-kes me a
-> > bit uneasy.
-> >
-> > Does it really make sense that vmscan.c implements all that itself?
-> >
-> > I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
-> >
-> > From a quick glimpse this is open-coding too much in vmscan.c
-> >
-> > VMA (lock) maintainers, please have a look if/how it should be done cle=
-anly.
-> >
-> >
-> > Last but not least, it was raised in the past that we don't want to mak=
-e MGLRU
-> > ever more special. What's the plan here?
->
-> What I have in mind is, for the page table walking part, it can be
-> merged into the generic walker, and optimize the generic walker instead,
-> so others can benefit too, while de-bloating the code. I had a try locall=
-y
-> and it worked fine, with even better performance for some cases, while
-> removing the burden of re-implementing page table walking in vmscan.c
-> competely.
->
-> Once mentioned this somewhere but not every one reads every lore
-> discussion...
->
-> https://lore.kernel.org/all/CAMgjq7DzLFcznTqVaRneoN+qa9StPTvcBwHMdLM52Zbf=
-Z-ffEQ@mail.gmail.com/
->
-> But I think it better be done after the recent cross memcg promotion
-> from Barry and PUD filter from Baoquan, there will be a lot of conflicts
-> with them, and the implementation may have to change a bit after that
-> two series.
->
-> Also add Barry, Baoquan here, how do you think?
+Link both mentions of hwmon in the IIO introduction to the hardware
+monitoring documentation. Rewrap the paragraph to keep the source lines
+within 80 columns.
 
-Hi Kairui,
+I proposed the links and chose the final line breaks. I used an LLM to
+interpret the kernel's submission guidelines, suggest the Sphinx link
+syntax, and draft the commit message.
 
-From my side, feel free to post the RFC without taking cross-memcg
-aging into account for now. As for the PUD filter, I'd also like
-to hear Baoquan's thoughts on this.
+Assisted-by: LLM
+Signed-off-by: Jared Frazier <cscidev001@gmail.com>
+---
+ Documentation/driver-api/iio/intro.rst | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-How to sequence these patchsets is a separate issue, but I'd be
-really glad to see your patchset early to get a better understanding
-of the full picture.
+diff --git a/Documentation/driver-api/iio/intro.rst b/Documentation/driver-api/iio/intro.rst
+index 3653fbd57069..6787c3706e4e 100644
+--- a/Documentation/driver-api/iio/intro.rst
++++ b/Documentation/driver-api/iio/intro.rst
+@@ -7,10 +7,11 @@ Introduction
+ The main purpose of the Industrial I/O subsystem (IIO) is to provide support
+ for devices that in some sense perform either
+ analog-to-digital conversion (ADC) or digital-to-analog conversion (DAC)
+-or both. The aim is to fill the gap between the somewhat similar hwmon and
+-:doc:`input <../input>` subsystems. Hwmon is directed at low sample rate
+-sensors used to monitor and control the system itself, like fan speed control
+-or temperature measurement. :doc:`Input <../input>` is, as its name suggests,
++or both. The aim is to fill the gap between the somewhat similar
++:doc:`hwmon <../../hwmon/index>` and :doc:`input <../input>` subsystems.
++:doc:`Hwmon <../../hwmon/index>` is directed at low sample rate sensors used to
++monitor and control the system itself, like fan speed control or temperature
++measurement. :doc:`Input <../input>` is, as its name suggests,
+ focused on human interaction input devices (keyboard, mouse, touchscreen).
+ In some cases there is considerable overlap between these and IIO.
+ 
+-- 
+2.53.0
 
-Thanks,
-Barry
