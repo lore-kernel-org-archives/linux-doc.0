@@ -1,81 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798032617;
-	b=Wp7ZPDdgzBnfc/8Zw65t1JS3vMACsg+hMFOoUhJG/InLwcM9tnHGhBOjt8Ptt1zROejL
-	 b47jTNWQd+Rh7lVKbg5jEcipq1ocFLYPE1G6SMNTVYFdMs19b10KZGAsNHK6gMb9jYR8y
-	 ZhIMmZ2r3yVSX+iqeDqWPN172/CPBAgVC/TwT7XyKgyCT4NgdlG27Orh6E7JVX3wuyRxs
-	 Nk7DcLpALiu8JoPtw0bLUcFNp8b0xKIH3/cHUX73/+dGQGS1EvRkA4A7pT5hWPlEtBeZZ
-	 weZjbfV6MEbuEZbbTe21AeS/5lBDXMb4CQby0Wyvq9QF7DFSd0OAYvkQ59cvyRNlKaQ==
+	t=1798032984;
+	b=SGZy+Xu6l9ZqWz/hy6WbSzz9oiPwFNo7XqiMm7CCoGF8y4jmw0eJ/10JdYSJ/uEgKOnV
+	 BLg8tXkZPJHh943GzWE9Uli8GdxnVfd34hHp8gEWyEke2pktkfEpiyEOuBfdW+H0oi2JH
+	 J3RFrfjAmnmEXSgrtOJv/j6o5pEnfcxbFD/EItED2x8yBlrqvxjctMYY/2U1KeajK6F1n
+	 q9tzIFU+QmSIjPFy0WiueQut0C9Zb+nCn9IypLX6Ej4xqe8HmVLDkdcNHt2EJEP0pyWBE
+	 zu6HdLL3gHASygS0pwDPurN8OFrDFcLVWkqvSg4IgwL4FOeZNRYje8zGA7lLh6VovQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032617;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K4uL04jRCoxeACBLGkqf4Dfo6OOrkR6Me8gbhpk69yQ=;
-	b=P0hLYTewsR5Nlau2v4CnhBS1DKkKCe2TVqFDvMRqpMspJgIY6au9FTZnaan1uyRkgy6L
-	 Dt7rn5lEFfecQ15D+70U7v4DeeQA8QGTQEjWzEhixXOHtJnrcM1MRFn4st8I41PbVdhjn
-	 MEkThsc3kr8UkNskg9UCE61CFgeuAl7z41UIEuetD6D48GlCqPx3fL1Cw24KzP7zdAL/q
-	 t2v/e/rUYBxJ3KuDa7MPUo+QbsvG7iwS+dpRsC1jOjvQUbQtjovGUJ95URssI4D433FYc
-	 39J8aSVlUl2UIGpF8kcJOnUDFi2AIPZBnPxZdaEjRmaNNYuAvhcvfbVdEV7R3hnuO0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798032984;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=s6w46DgEDSDwIRH8ksmc4c0b4p3C8IcOH8cbrqy79pA=;
+	b=i7jm4/PbZrLxhHghnseBmbb4bDfRbn6eY3hEIoaR/ogYkNjmPSMnUtf0r9y8BpIE9cbr
+	 QsNKzwIHcbEGpu8tvsDztU43fyQNq9AdT5e/p6lfGWBjaCnpcijqbssjp9Hx9HTLREPYp
+	 a/v6hOah0vrqBLOSaJZT1wKCU1WhF163Yewq3PZ9wNGQZO9itzF09ITfvqcMSBK7F6OAh
+	 v4BzE6FxY4ID0hOxw1mrjPVlLD6TtGCwIm1uycrbv2UcBOE3HhjjVySDTFuWbTVeB0DDn
+	 eiT5sq6uuQxWjqnLHLrrSWb+gL2pPXksJAlOtqqoN09sGPKW24ZXbDg9t4b6oErp9Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TSYLbkkg;
-	arc=none smtp.remote-ip=203.205.221.173
-Received: from out203-205-221-173.mail.qq.com (out203-205-221-173.mail.qq.com [203.205.221.173])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f4USuLbS;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X8gKohLT;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3924606A333
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 13:30:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3924606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A674606A31F
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 13:36:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A674606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TSYLbkkg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798032614; bh=K4uL04jRCoxeACBLGkqf4Dfo6OOrkR6Me8gbhpk69yQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TSYLbkkgJ/h5f0P3SQWrwiNW4fQODYHadT2J8+I1HQGBfeW4JI8Z0nTU4Vra6euo9
-	 F0dOFg862RFbkFTNjr1GN45zYd+mtGu1DLvIbi+NLgBPIV6BQ44phjfLAMGjamD5/n
-	 ClavSVvpZSETJqAq+CFNjjPQzSKljvzExV3UKjt0=
-Received: from DESKTOP-FHCFD8R.localdomain ([61.185.212.140])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 773838B5; Wed, 23 Dec 2026 21:29:51 +0800
-X-QQ-mid: xmsmtpt1798032611tmila5ga1
-Message-ID: <tencent_7B10B83BF727CC2D9CFAE6090D32F723E907@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499uORGl5sYi9QS/bmHmCwCtrZy7XJbElfSPZCPwb/fEfEBaqBfrJD
-	 jze0fCF1owtu24GySKgoSTzMNCKthQKYy03b65GxUuLon7ddwRFE6J96cEv0PzCE2KKO1xLJQKH3
-	 ZF8pqyKAZkY2tKrH6dyRSpS9kqkktKxZZh4pK1hKyRFiFpRUTAj+Re1gQWo4HPMvJ4OzZHCGabXm
-	 LYwvqFDqTn9KYHGazn9zePdErJtlnU4fX+LDNWSwpWwFOgRwABD+BAH9QQLTTA1VsBOmIzEW/MbK
-	 j2ck2I8PJPtKYJfdRiPpfQBXSkuztP40i4AI57EKCiW0r50/e3K3fixxBMXPW9VP+IrWylGL7zCk
-	 AuL3DsE+P9lUyu5HYWBCQJbt7XP4Krc6m1EtUJ2BY3OknVtDUL3bDPGDQoDP887Qtv9E95lqoGIv
-	 QkTKHnXwYnbM7AjfLyJr4XB+QnXUyQbS55YNRQJJSR0XMtooouB1jHlyxM3bDs8kg53zHP8kNmml
-	 PS+SBGqQ0AXB0ep/22qNaWdrREGG5w0GwDt6Ov3ID7qxU8LBQchdQm9b7RM6J1ml8iVML2h0VwN3
-	 6iaKJiwwv7VVQjDR3ob6m+krkpMpLYjq+9rxy2dNCWa0vaiKUqpdcfHF4ZNghbqoPtax+DsDz1iq
-	 mgEw0jTD7XjXgswMfYn1NDkzZiNmTHm+nU1nohXNU+nWPvxg89KMb/rhkw7ZHhOITFkLisoWXzHz
-	 EenXXeymr/8En8ruA1olOI9dozdsXXq9+F8rtOGIXSbPORrzrkm6ebeFJz2TuRptsrZPL16O0DnB
-	 nOCiYB1LlsMxe5PYwCDHVAxLngipds74y7awIYIqyorZaWR34d6OthITri0RVwrc9p1+zJkPLZ0Z
-	 adxSAFzaAAmdlA0BJj8PfKNZ1PE07ESEfkvBQVrPbsmnTL+QIAvfP5GLcELylUajkFymN89fAEvD
-	 yls+vASIJ1Fy8kNYMukUVSEGhEvvQZmUIRZDB5qzN2LVww4jHAXqSi5fI5HZ7+L2kUYjcwGfr9cP
-	 eulMPoDgmXreoGWD4Hsrj89FCjtY0Wx6qenoC8bGIugmPuKUZUAhAd6yjTA8GGlr+DzRroub12I0
-	 UUukElXrHdV9TrZ8zMJcP3b3b7ZFz+z5aKwqlD/aQYNVCsgsHFwXJps6zQFQoZ9LSyHdTJ5LYBu+
-	 N/8T0=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Yi Dongquan <1050663363@qq.com>
-To: linux-doc@vger.kernel.org
-Cc: wy@wyuan.org,
-	alexs@kernel.org,
-	si.yanteng@linux.dev,
-	dzm91@hust.edu.cn,
-	corbet@lwn.net,
-	chao.liu@processmission.com
-Subject: [PATCH v5 4/4] docs/zh_CN: translate trusted and encrypted keys documentation
-Date: Wed, 23 Dec 2026 21:29:42 +0800
-X-OQ-MSGID: <20261223132942.23540-4-1050663363@qq.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f4USuLbS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X8gKohLT
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCaUrm2804125
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 13:36:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=s6w46DgEDSDwIRH8ksmc4c0b4p3C8IcOH8c
+	brqy79pA=; b=f4USuLbSclSqL27dDU+tR14KNWXF53ga3vRNJxOcJsCGSmuvV3r
+	AbYmdo/4xM6uzIML2lG5qXmgskXxx17O9JkROFevPUEdYiwdqKIEGb7cThQcJc/C
+	crnMU4Op/lOqB4uk0MQJo90DY1rpZLc3+6paUYJW+V+c10aLVrzln17vSO/J3nfM
+	exIlYA9EjZsW0G8F1HXHDWWCZaXSKpd5ED1n7yx1ojjFBbELzmnkkMJTPkq2iBmd
+	oL6cwIlZqLr4VD4MzMbkRgjPGd2F4GXlhEss/mvErM4Wq9DNaLSzYMOK7ZcRwqJp
+	VJaxF3JnoinYXcSo/j9VmSsw1jGuPVH5lXQ==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9st982f-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 13:36:22 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f55dc6138cso18345515ad.0
+        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 05:36:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798032981; x=1798637781; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s6w46DgEDSDwIRH8ksmc4c0b4p3C8IcOH8cbrqy79pA=;
+        b=X8gKohLTqZCdE8PQ23hZeHGBi02HpcqhHfVECggiORupBmkQOQu0zmheOXB2G3y0qc
+         OeV3CmOoZusLXhfdzB1QS7S7Cr7gtdTfFCdnWZhzyAIt0pWqBbNjo1Q4IzTSKfnG+7rC
+         dUvoFc26JnVk8cNO+aSZ8yDi4FgGc26ndeCZ7tcjvQxol0bA35ICoJ1lQUdr4g9tyIbj
+         VV+whHZx7nr2YcjhErgYzRGrUg6gXEGWbjSyFvysBkiWyzsw61iY4ykpa6l2xHfet6R+
+         QvmBG39VKXxhINp7rak8F6MMoW4vYdTL/3sjMxcPXaLwVNc15tPaRfPEV0F9XwNAoGIN
+         wqGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798032981; x=1798637781;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s6w46DgEDSDwIRH8ksmc4c0b4p3C8IcOH8cbrqy79pA=;
+        b=EPq/Hh5swEgRRfAzF5qvvY0dFTL5TRGNptGvirb6yD8PrPEgNoF3PruunvfDbORBVD
+         Zm+sbFFXzMV7Cnx8sJgC10d3qdt2C0HvgwJdC8qvyQbfdtazfL4vefyG5KHqYbxxjquA
+         vtRY93FkvAOnXpFP1W4d3XGhEDTVQG9GVzygchVYiknTarCWJFtn1KDOsRY44EIzACik
+         /ZzjfzFi7hj7nHuRJIdbMECsUhF1s0j2BFj+N/5mC0YvS9K/UcJ8cioQpS71BpcU3i26
+         1CkSSJwBx4TiBD/7SKeuGbyghmebhJenvmRQulYNEhMt0NOny57U+bwDPniL0a/7Qacj
+         2uFQ==
+X-Forwarded-Encrypted: i=1; AL+hErEEoewmtMv7guVeRXI3AqXswziv2yZVmUr8i9r+7JSpU0RFNEMC32fj3pl7rWyfcHOhVKYnhCo7MFo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdIo4e2pulW/2I5fqhgLcB29GAWu3alltsnySBQGwo9Gg1LdxF
+	p/P1yENzSmYNFPLExHiMDfeEERkXq21Uqio96PWS/cFaRBKmybA2mWaJOmL0YbQ0RHShVcRiBof
+	Y7Zn6I4LALXxonJxZcz/BpjUlf8c7eU1EXqmauuIln1VTIiUnAv2gUKpu2Ih6K8E=
+X-Gm-Gg: AZFdTZdaUmAaGszd2cufYKSFOJJY3MHzYUjErkNWaqCyTTVOxD2rrZaBWzmxu+3wxKe
+	dm8ZBHZpQuowxFOkBxBF94xUzU9vwNx2R87SHiZi0cEGofTdyBC1F3UWycXv2nnh/U6oRYJ4HfV
+	CpWDy5Esu85hHh7OcydU3dOthUKDhb0YRY6XLrFq56lUrdPXf3Kedj9gk5r7EgdMlKvFsqii5ri
+	96L1VQ7xRZJg/BdYvAmvNiPdtOFu5jeWFO+R59uPjLDwG5nPzhqqRByodsxDzHCD9Zn0CnRf6PN
+	BG+nP9RqDYseX9HVicGVjXQ4xWWRdIKmU4XX62oW5R3MyZZcEZKOJ0MSjmHWzGGJ3+RT2TRE1q4
+	kx/hJ+eCJUIZzNaQeuF7kgBx/aAwxIRBDr/5h2rcMzSOKYR6+ofV6dFUNtu82wgHVD9HouWSEfv
+	UYpgKeZhqnKNkewlc=
+X-Received: by 2002:a17:902:ec81:b0:2f7:5b57:b34e with SMTP id d9443c01a7336-2f77225aca7mr34080115ad.33.1798032981010;
+        Wed, 23 Dec 2026 05:36:21 -0800 (PST)
+X-Received: by 2002:a17:902:ec81:b0:2f7:5b57:b34e with SMTP id d9443c01a7336-2f77225aca7mr34079935ad.33.1798032980405;
+        Wed, 23 Dec 2026 05:36:20 -0800 (PST)
+Received: from hu-kshaikkh-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm73409325ad.12.2026.12.23.05.36.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:36:20 -0800 (PST)
+From: Khaja Hussain Shaik Khaji <khaja.khaji@oss.qualcomm.com>
+To: nathan@kernel.org, nsc@kernel.org, linux-kbuild@vger.kernel.org
+Cc: john@jmoon.dev, arnd@arndb.de, linux@weissschuh.net, corbet@lwn.net,
+        linux-doc@vger.kernel.org, kernel@oss.qualcomm.com,
+        khaja.khaji@oss.qualcomm.com
+Subject: [PATCH] check-uapi: compile newly exported UAPI headers
+Date: Wed, 23 Dec 2026 19:05:54 +0530
+Message-ID: <20261223133554.2463276-1-khaja.khaji@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <tencent_718370F09AD53412DC2FA403E012DCA13009@qq.com>
-References: <tencent_718370F09AD53412DC2FA403E012DCA13009@qq.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -85,638 +118,233 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1MiBTYWx0ZWRfX24uXRTGXoGc1
+ 0Lx0KIzHdFhCTq9bhFQKXCrHsn9HUBopErhCsxvppE95Z0JVvwQZSh6EaozkQHABRQw3QIJAus7
+ 5bZH830yCphnFb+08s9JLSkGVy4yQ/A=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1MiBTYWx0ZWRfXxY7/7mvvaagg
+ Oi4eTe9/FP12QijEXgjP8Ar+PLbrO/Krcjs/Sncqufh3zil0AUs9Gy+wM+IXiiD88Z8ZfhCm2HJ
+ QkI5TvEnqEr4QwaXnGBcU4Lkd26pojFprKPPo7/YxPh9MbIWQL/P2q1Yd4gPxDQb2gXPUmlgeFF
+ V5wAqIl9/1hlzksWZFVHMrXt0VwzmMtGG68JLLbzQGIRS+nM074GiahPbZx485IXsVXDHErq48p
+ 3sEmPqh4Vc5xGP/1+pAIa9OX/OjRPWopoea0SPGlcS+qgo5i1meuD0/EIzulgN4wPa9ok+0sn57
+ XB4/yQks76o0Ay2LlnVLjBnJTAJaDt1Xp+34KBdYyncO7XQnXxYgKTuCOM0ZvC+ozry3AKuouro
+ Jw4xrAH840PyJV3fCDwOv16+kZl4H4SKBGpCybf6W4N/gHmBmmoeczHB7gfxvxD9QczdJbxNaR2
+ VKPw+VgbwLLs+Do0okw==
+X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2bce56 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
+ a=WZwtTzK400fLpoR3wQUA:9 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-ORIG-GUID: E3wTnX9RmMsdcjN0LJ2Vijr-7IMhIn9y
+X-Proofpoint-GUID: E3wTnX9RmMsdcjN0LJ2Vijr-7IMhIn9y
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1011
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230052
 
-From: Yi Dongquan <2206114165@stu.xjtu.edu.cn>
+The UAPI checker takes its list of headers from the older revision.
+A newly exported header can pass without being compiled, then cause
+unrelated UAPI checks to fail once it is in the baseline.
 
-Translate Documentation/security/keys/trusted-encrypted.rst into Chinese.
+Check the union of the installed header lists. Compile new headers
+standalone and report compiler errors through the existing failure
+log. Keep ABI comparisons for headers present in both revisions and
+continue reporting removals.
 
-Update the security keys index.
+The reproducer adds an exported header that uses __u32 without
+including linux/types.h. Testing with GCC 13.3 and abidiff 2.4.0 on
+x86 and arm64 verified that the patched checker rejects the broken
+header and accepts it with the missing include added.
 
-Update the translation through commit 1d72a02d65a7
-("docs: trusted-encryped: add PKWM as a new trust source").
-
-Co-developed-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Yi Dongquan <2206114165@stu.xjtu.edu.cn>
+Signed-off-by: Khaja Hussain Shaik Khaji <khaja.khaji@oss.qualcomm.com>
 ---
- .../zh_CN/security/keys/index.rst             |   8 +-
- .../zh_CN/security/keys/trusted-encrypted.rst | 590 ++++++++++++++++++
- 2 files changed, 593 insertions(+), 5 deletions(-)
- create mode 100644 Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst
+ Documentation/dev-tools/checkuapi.rst | 23 ++++++++++++-----------
+ scripts/check-uapi.sh                 | 18 ++++++++++--------
+ 2 files changed, 22 insertions(+), 19 deletions(-)
 
-diff --git a/Documentation/translations/zh_CN/security/keys/index.rst b/Documentation/translations/zh_CN/security/keys/index.rst
-index e6fa2e582cb6ea2b8dd24c30eafdbf41f09e62ef..9201eed949a4f40d1991347245e3dfc602b5f01b 100644
---- a/Documentation/translations/zh_CN/security/keys/index.rst
-+++ b/Documentation/translations/zh_CN/security/keys/index.rst
-@@ -11,9 +11,7 @@
- .. toctree::
-    :maxdepth: 1
+diff --git a/Documentation/dev-tools/checkuapi.rst b/Documentation/dev-tools/checkuapi.rst
+index 9072f21..d5e65c4 100644
+--- a/Documentation/dev-tools/checkuapi.rst
++++ b/Documentation/dev-tools/checkuapi.rst
+@@ -6,7 +6,8 @@ UAPI Checker
  
-+   core
-    ecryptfs
--
--TODOLIST:
--* core
--* request-key
--* trusted-encrypted
-+   request-key
-+   trusted-encrypted
-diff --git a/Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst b/Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst
-new file mode 100644
-index 0000000000000000000000000000000000000000..0d3c82e5ba9be06d7f02c55310f1ccdd06950a86
---- /dev/null
-+++ b/Documentation/translations/zh_CN/security/keys/trusted-encrypted.rst
-@@ -0,0 +1,590 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. include:: ../../disclaimer-zh_CN.rst
-+
-+:Original: Documentation/security/keys/trusted-encrypted.rst
-+
-+==================
-+可信密钥和加密密钥
-+==================
-+
-+可信密钥（Trusted Keys）和加密密钥（Encrypted Keys）是内核密钥环服务中的
-+两种密钥类型。两者均为长度可变的对称密钥，密钥都在内核中创建；用户空间只能
-+查看、存储和加载加密后的密钥数据块。可信密钥依赖信任源提供额外保护，加密密钥
-+则可用于任何系统。为了方便使用，面向用户空间的数据块均以 ASCII 十六进制形式
-+显示和加载，并接受完整性校验。
-+
-+作为受保护密钥的可信密钥
-+========================
-+
-+将密钥以可信密钥形式保存在内核密钥环中时，需要区分：
-+
-+- 密钥数据块（key blob）：供用户空间存储、加载和查看的加密密钥数据。
-+- 密钥数据（key data）：系统内存中的明文密钥，仅供内核空间使用。
-+
-+尽管用户空间无法获取明文密钥数据，内核空间使用时，明文仍会出现在系统内存中。
-+若内核遭到入侵，或攻击者通过侧信道读取系统内存，密钥仍可能泄露。
-+
-+为了保护内核空间中的密钥，引入“受保护密钥”（protected keys）概念，作为
-+额外的保护层。受保护密钥的密钥数据使用密钥加密密钥（Key Encryption Key，
-+KEK）加密，并在信任源边界内解密。明文密钥绝不会暴露在外部系统内存中。因此，
-+任何使用受保护密钥执行的密码操作，都只能由生成密钥数据块的信任源完成。
-+
-+因此，即使受保护密钥的数据块泄露，攻击者也无法直接利用其中的密钥数据。
-+
-+当可信密钥作为受保护密钥使用时，信任源应能生成：
-+
-+- 供用户空间加载、存储和查看的密钥数据块。
-+
-+信任源
-+======
-+
-+信任源为可信密钥提供安全基础。本节列出当前支持的信任源及其安全注意事项。
-+一个信任源是否足够安全，取决于其实现的强度和正确性，也取决于具体用例的威胁
-+环境。内核既不了解所处环境，也没有衡量信任程度的指标，因此应由可信密钥的
-+使用者判断信任源是否足够安全。
-+
-+  * 存储信任根
-+
-+    (1) TPM（可信平台模块：硬件设备）
-+
-+        以永不离开 TPM 的存储根密钥（Storage Root Key，SRK）为根。TPM
-+        提供密码操作，以建立存储信任根。
-+
-+    (2) TEE（可信执行环境：基于 Arm TrustZone 的 OP-TEE）
-+
-+        以硬件唯一密钥（Hardware Unique Key，HUK）为根。该密钥通常烧录
-+        在片上熔丝中，仅 TEE 可以访问。
-+
-+    (3) CAAM（密码加速与保障模块：NXP SoC 上的 IP）
-+
-+        启用高保障启动（High Assurance Boot，HAB）且 CAAM 处于安全模式
-+        时，以 OTPMK 为信任根。OTPMK 是制造时为每个 SoC 随机生成并熔入其中、
-+        永不公开的 256 位密钥。否则会改用一个通用的固定测试密钥。
-+
-+    (4) DCP（数据协处理器：多种 i.MX SoC 的密码加速器）
-+
-+        以通常烧录在片上熔丝中、只能由 DCP 加密引擎访问的一次性可编程密钥
-+        （OTP）为根。DCP 提供两个可用作信任根的密钥：OTP 密钥和 UNIQUE
-+        密钥。默认使用 UNIQUE 密钥，也可通过模块参数 ``dcp_use_otp_key``
-+        选择 OTP 密钥。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        以每个 LPAR 独有的密钥为根；该密钥由系统范围内随机生成的 LPAR 根
-+        密钥派生。运行时，每个 LPAR 的密钥和 LPAR 根密钥都保存在虚拟机
-+        监控器管理的安全内存中；LPAR 根密钥还会持久保存在处理器 SEEPROM、
-+        经虚拟机监控器加密的 NVRAM 等安全位置。
-+
-+  * 执行隔离
-+
-+    (1) TPM
-+
-+        在隔离执行环境中运行固定的一组操作。
-+
-+    (2) TEE
-+
-+        在通过安全启动或可信启动过程验证的隔离执行环境中，运行可定制的一组
-+        操作。
-+
-+    (3) CAAM
-+
-+        在隔离执行环境中运行固定的一组操作。
-+
-+    (4) DCP
-+
-+        在隔离执行环境中运行固定的一组密码操作。这里只执行基本的数据块密钥
-+        加密；实际的密钥密封和解封在主处理器或内核空间中完成。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        在片上硬件密码加速单元 NX 中执行一组固定的密码操作。用于封装和解封的
-+        密钥由 PowerVM Platform KeyStore 管理：一份隔离副本保存在虚拟机
-+        监控器的安全内存中，一份持久副本保存在经虚拟机监控器加密的 NVRAM 中。
-+
-+  * 可选绑定到平台完整性状态
-+
-+    (1) TPM
-+
-+        密钥可以选择密封到指定的 PCR（完整性度量）值。只有 PCR 和数据块的
-+        完整性验证均匹配时，TPM 才会解封密钥。已加载的可信密钥可以使用新的
-+        （未来的）PCR 值更新，因此在更新内核和 initramfs 等情况下，可以轻松
-+        将密钥迁移到新的 PCR 值。同一个密钥可以在不同 PCR 值下保存多个数据
-+        块，因而能方便地支持多次启动。
-+
-+    (2) TEE
-+
-+        依赖安全启动或可信启动过程保障平台完整性，还可扩展使用基于 TEE 的
-+        度量启动过程。
-+
-+    (3) CAAM
-+
-+        依赖 NXP SoC 的高保障启动（HAB）机制保障平台完整性。
-+
-+    (4) DCP
-+
-+        依赖安全启动或可信启动过程（供应商称之为 HAB）保障平台完整性。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        依赖 IBM Power 系统的安全启动和可信启动过程保障平台完整性。
-+
-+  * 接口和 API
-+
-+    (1) TPM
-+
-+        TPM 具有文档完备的标准化接口和 API。
-+
-+    (2) TEE
-+
-+        TEE 具有文档完备的标准化客户端接口和 API。更多详情请参阅
-+        ``Documentation/driver-api/tee.rst``。
-+
-+    (3) CAAM
-+
-+        接口由芯片供应商定义。
-+
-+    (4) DCP
-+
-+        供应商专用 API，作为 ``drivers/crypto/mxs-dcp.c`` 中 DCP 密码驱动
-+        的一部分实现。
-+
-+    (5) PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+        Platform KeyStore 在 PAPR 文档中提供了完备的接口说明。请参阅
-+        ``Documentation/arch/powerpc/papr_hcalls.rst``。
-+
-+  * 威胁模型
-+
-+    使用特定信任源保护与安全相关的数据时，必须评估该信任源对给定用途的强度
-+    和适用性。
-+
-+
-+密钥生成
-+========
-+
-+可信密钥
-+--------
-+
-+新密钥由随机数创建，并使用存储密钥层次结构中的子密钥进行加密和解密。信任源
-+内部必须使用强访问控制策略保护对子密钥的加密和解密。所用随机数生成器随选定
-+的信任源而异：
-+
-+  * TPM：基于硬件设备的 RNG
-+
-+    密钥在 TPM 内生成。随机数的强度可能因设备制造商而异。
-+
-+  * TEE：基于 Arm TrustZone 的 OP-TEE RNG
-+
-+    RNG 可按平台需要定制。它既可以直接输出平台专用硬件 RNG 的结果，也可以
-+    使用由多个熵源播种、基于软件的 Fortuna CSPRNG。
-+
-+  * CAAM：内核 RNG
-+
-+    使用常规内核随机数生成器。要使用 CAAM HWRNG 为其播种，请启用
-+    ``CRYPTO_DEV_FSL_CAAM_RNG_API`` 并确保设备已被探测。
-+
-+  * DCP（数据协处理器：多种 i.MX SoC 的密码加速器）
-+
-+    DCP 硬件设备本身不提供专用 RNG 接口，因此使用内核默认 RNG。具有 DCP
-+    的 SoC（例如 i.MX6ULL）确实提供独立于 DCP 的专用硬件 RNG，可以启用它
-+    来支持内核 RNG。
-+
-+  * PKWM（PowerVM 密钥封装模块：IBM PowerVM + Platform KeyStore）
-+
-+    使用常规内核随机数生成器生成密钥。
-+
-+用户可以在内核命令行指定 ``trusted.rng=kernel``，强制以内核随机数池替代
-+原本使用的 RNG。
-+
-+加密密钥
-+--------
-+
-+加密密钥不依赖信任源，并且因为使用 AES 加密和解密而速度更快。新密钥可以由
-+内核生成的随机数或用户提供的已解密数据创建，并使用指定的“主”密钥进行加密和
-+解密。“主”密钥可以是可信密钥类型或用户密钥类型。加密密钥的主要缺点是：如果
-+它们不以可信密钥为根，其安全性不会高于用于加密它们的用户密钥。因此，应以尽
-+可能安全的方式加载主用户密钥，最好在启动早期完成。
-+
-+
-+用法
-+====
-+
-+可信密钥用法：TPM
-+-----------------
-+
-+TPM 1.2：默认情况下，可信密钥密封在 SRK 下，SRK 使用默认授权值（20 个值为
-+0 的字节）。可以在取得所有权时使用 TrouSerS 工具进行设置：
-+``tpm_takeownership -u -z``。
-+
-+TPM 2.0：用户必须先创建一个存储密钥并将其持久化，使该密钥在重启后仍可用。
-+可以使用以下命令完成。
-+
-+使用 IBM TSS 2 栈::
-+
-+  #> tsscreateprimary -hi o -st
-+  Handle 80000000
-+  #> tssevictcontrol -hi o -ho 80000000 -hp 81000001
-+
-+或使用 Intel TSS 2 栈::
-+
-+  #> tpm2_createprimary --hierarchy o -G rsa2048 -c key.ctxt
-+  [...]
-+  #> tpm2_evictcontrol -c key.ctxt 0x81000001
-+  persistentHandle: 0x81000001
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen [options]" ring
-+    keyctl add trusted name "load hex_blob [pcrlock=pcrnum]" ring
-+    keyctl update key "update [options]"
-+    keyctl print keyid
-+
-+    选项：
-+       keyhandle=    密封密钥句柄的 ASCII 十六进制值
-+                     TPM 1.2：默认为 0x40000000（SRK）
-+                     TPM 2.0：无默认值，每次都必须指定
-+       keyauth=      密封密钥的授权值，采用 ASCII 十六进制形式；
-+                     默认为 40 个 ASCII 字符 0
-+       blobauth=     密封数据的授权值，采用 ASCII 十六进制形式；
-+                     默认为 40 个 ASCII 字符 0
-+       pcrinfo=      PCR_INFO 或 PCR_INFO_LONG 的 ASCII 十六进制值；无默认值
-+       pcrlock=      要扩展以“锁定”数据块的 PCR 编号
-+       migratable=   0 或 1，表示是否允许用新的 PCR 值重新密封；
-+                     默认为 1，即允许重新密封
-+       hash=         哈希算法名称；TPM 1.x 只允许 sha1，TPM 2.x 允许
-+                     sha1、sha256、sha384、sha512 和 sm3-256
-+       policydigest= 授权策略摘要；须使用 hash= 指定的算法计算
-+       policyhandle= 授权策略会话的句柄；该会话须定义与密封密钥时
-+                     相同的策略，并使用相同的哈希算法
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式为标准
-+TPM_STORED_DATA。新密钥的密钥长度始终以字节为单位。可信密钥可以为
-+32--128 字节（256--1024 位）；上限是为了使其连同所有必需的结构和填充一起
-+容纳在 2048 位 SRK（RSA）密钥长度内。
-+
-+可信密钥用法：TEE
-+-----------------
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式取决于具体 TEE
-+设备实现。新密钥的密钥长度始终以字节为单位。可信密钥可以为 32--128 字节
-+（256--1024 位）。
-+
-+可信密钥用法：CAAM
-+------------------
-+
-+可信密钥用法::
-+
-+    keyctl add trusted name "new keylen" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式为 CAAM 专用格式。
-+新密钥的密钥长度始终以字节为单位。可信密钥可以为 32--128 字节
-+（256--1024 位）。
-+
-+可信密钥作为受保护密钥的用法::
-+
-+    keyctl add trusted name "new keylen pk [options]" ring
-+    keyctl add trusted name "load hex_blob [options]" ring
-+    keyctl print keyid
-+
-+    其中，pk 指示信任源生成受保护密钥。
-+
-+    选项：
-+       key_enc_algo =      CAAM 支持 ECB(2) 和 CCM(1) 加密算法
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式为 CAAM 专用格式。
-+新密钥的密钥长度始终以字节为单位。可信密钥可以为 32--128 字节
-+（256--1024 位）。
-+
-+可信密钥用法：DCP
-+-----------------
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式取决于此 DCP
-+密钥数据块实现。新密钥的密钥长度始终以字节为单位。可信密钥可以为
-+32--128 字节（256--1024 位）。
-+
-+可信密钥用法：PKWM
-+------------------
-+
-+用法::
-+
-+    keyctl add trusted name "new keylen [options]" ring
-+    keyctl add trusted name "load hex_blob" ring
-+    keyctl print keyid
-+
-+    选项：
-+       wrap_flags=   安全策略要求的 ASCII 十六进制值
-+                     0x00：不要求安全启动（默认）
-+                     0x01：要求安全启动处于审计或强制模式
-+                     0x02：要求安全启动处于强制模式
-+
-+``keyctl print`` 返回密封密钥的 ASCII 十六进制副本，其格式取决于 PKWM
-+密钥数据块实现。新密钥的密钥长度始终以字节为单位。可信密钥可以为
-+32--128 字节（256--1024 位）。
-+
-+加密密钥用法
-+------------
-+
-+加密密钥的已解密部分既可以包含简单的对称密钥，也可以包含更复杂的结构。复杂
-+结构的格式由应用程序定义，并通过 ``format`` 标识。
-+
-+用法::
-+
-+    keyctl add encrypted name "new [format] key-type:master-key-name keylen"
-+        ring
-+    keyctl add encrypted name "new [format] key-type:master-key-name keylen
-+        decrypted-data" ring
-+    keyctl add encrypted name "load hex_blob" ring
-+    keyctl update keyid "update key-type:master-key-name"
-+
-+其中::
-+
-+	format:= 'default | ecryptfs | enc32'
-+	key-type:= 'trusted' | 'user'
-+
-+可信密钥和加密密钥的使用示例
-+----------------------------
-+
-+创建并保存一个名为 ``kmk``、长度为 32 字节的可信密钥。
-+
-+注意：使用 TPM 2.0 和句柄为 0x81000001 的持久密钥时，应在引号内的语句后
-+附加 ``keyhandle=0x81000001``，例如
-+``new 32 keyhandle=0x81000001``。
-+
-+::
-+
-+    $ keyctl add trusted kmk "new 32" @u
-+    440502848
-+
-+    $ keyctl show
-+    Session Keyring
-+           -3 --alswrv    500   500  keyring: _ses
-+     97833714 --alswrv    500    -1   \_ keyring: _uid.500
-+    440502848 --alswrv    500   500       \_ trusted: kmk
-+
-+    $ keyctl print 440502848
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+    $ keyctl pipe 440502848 > kmk.blob
-+
-+从保存的数据块加载可信密钥::
-+
-+    $ keyctl add trusted kmk "load `cat kmk.blob`" @u
-+    268728824
-+
-+    $ keyctl print 268728824
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+创建并保存一个名为 ``kmk``、长度为 32 字节、作为受保护密钥的可信密钥。
-+
-+::
-+
-+    $ keyctl add trusted kmk "new 32 pk key_enc_algo=1" @u
-+    440502848
-+
-+    $ keyctl show
-+    Session Keyring
-+           -3 --alswrv    500   500  keyring: _ses
-+     97833714 --alswrv    500    -1   \_ keyring: _uid.500
-+    440502848 --alswrv    500   500       \_ trusted: kmk
-+
-+    $ keyctl print 440502848
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+    $ keyctl pipe 440502848 > kmk.blob
-+
-+从保存的数据块加载可信密钥::
-+
-+    $ keyctl add trusted kmk "load `cat kmk.blob` key_enc_algo=1" @u
-+    268728824
-+
-+    $ keyctl print 268728824
-+    0101000000000000000001005d01b7e3f4a6be5709930f3b70a743cbb42e0cc95e18e915
-+    3f60da455bbf1144ad12e4f92b452f966929f6105fd29ca28e4d4d5a031d068478bacb0b
-+    27351119f822911b0a11ba3d3498ba6a32e50dac7f32894dd890eb9ad578e4e292c83722
-+    a52e56a097e6a68b3f56f7a52ece0cdccba1eb62cad7d817f6dc58898b3ac15f36026fec
-+    d568bd4a706cb60bb37be6d8f1240661199d640b66fb0fe3b079f97f450b9ef9c22c6d5d
-+    dd379f0facd1cd020281dfa3c70ba21a3fa6fc2471dc6d13ecf8298b946f65345faa5ef0
-+    f1f8fff03ad0acb083725535636addb08d73dedb9832da198081e5deae84bfaf0409c22b
-+    e4a8aea2b607ec96931e6f4d4fe563ba
-+
-+在新的 PCR 值下重新密封（TPM 专用）可信密钥::
-+
-+    $ keyctl update 268728824 "update pcrinfo=`cat pcr.blob`"
-+    $ keyctl print 268728824
-+    010100000000002c0002800093c35a09b70fff26e7a98ae786c641e678ec6ffb6b46d805
-+    77c8a6377aed9d3219c6dfec4b23ffe3000001005d37d472ac8a44023fbb3d18583a4f73
-+    d3a076c0858f6f1dcaa39ea0f119911ff03f5406df4f7f27f41da8d7194f45c9f4e00f2e
-+    df449f266253aa3f52e55c53de147773e00f0f9aca86c64d94c95382265968c354c5eab4
-+    9638c5ae99c89de1e0997242edfb0b501744e11ff9762dfd951cffd93227cc513384e7e6
-+    e782c29435c7ec2edafaa2f4c1fe6e7a781b59549ff5296371b42133777dcc5b8b971610
-+    94bc67ede19e43ddb9dc2baacad374a36feaf0314d700af0a65c164b7082401740e489c9
-+    7ef6a24defe4846104209bf0c3eced7fa1a672ed5b125fc9d8cd88b476a658a4434644ef
-+    df8ae9a178e9f83ba9f08d10fa47e4226b98b0702f06b3b8
-+
-+
-+可信密钥的最初使用者是 EVM；EVM 在启动时需要一个高质量对称密钥，以 HMAC
-+保护文件元数据。使用可信密钥可以有力保证 EVM 密钥没有因用户层问题而失陷；
-+当它密封到平台完整性状态时，还能抵御启动攻击和离线攻击。使用上述可信密钥
-+``kmk`` 创建并保存加密密钥 ``evm``：
-+
-+选项 1：省略 ``format``::
-+
-+    $ keyctl add encrypted evm "new trusted:kmk 32" @u
-+    159771175
-+
-+选项 2：将 ``format`` 显式定义为 ``default``::
-+
-+    $ keyctl add encrypted evm "new default trusted:kmk 32" @u
-+    159771175
-+
-+    $ keyctl print 159771175
-+    default trusted:kmk 32 2375725ad57798846a9bbd240de8906f006e66c03af53b1b3
-+    82dbbc55be2a44616e4959430436dc4f2a7a9659aa60bb4652aeb2120f149ed197c564e0
-+    24717c64 5972dcb82ab2dde83376d82b2e3c09ffc
-+
-+    $ keyctl pipe 159771175 > evm.blob
-+
-+从保存的数据块加载加密密钥 ``evm``::
-+
-+    $ keyctl add encrypted evm "load `cat evm.blob`" @u
-+    831684262
-+
-+    $ keyctl print 831684262
-+    default trusted:kmk 32 2375725ad57798846a9bbd240de8906f006e66c03af53b1b3
-+    82dbbc55be2a44616e4959430436dc4f2a7a9659aa60bb4652aeb2120f149ed197c564e0
-+    24717c64 5972dcb82ab2dde83376d82b2e3c09ffc
-+
-+使用用户提供的已解密数据实例化加密密钥 ``evm``::
-+
-+    $ evmkey=$(dd if=/dev/urandom bs=1 count=32 | xxd -c32 -p)
-+    $ keyctl add encrypted evm "new default user:kmk 32 $evmkey" @u
-+    794890253
-+
-+    $ keyctl print 794890253
-+    default user:kmk 32 2375725ad57798846a9bbd240de8906f006e66c03af53b1b382d
-+    bbc55be2a44616e4959430436dc4f2a7a9659aa60bb4652aeb2120f149ed197c564e0247
-+    17c64 5972dcb82ab2dde83376d82b2e3c09ffc
-+
-+可信密钥和加密密钥预计还可用于磁盘和文件加密等场景。特别是，为了使用加密
-+密钥挂载 eCryptfs 文件系统，已经定义了新的 ``ecryptfs`` 格式。更多用法详情
-+请参阅 ``Documentation/security/keys/ecryptfs.rst``。
-+
-+另一个新格式 ``enc32`` 用于支持负载大小为 32 字节的加密密钥。它最初用于
-+nvdimm 安全，也可能扩展到其他需要 32 字节负载的用途。
-+
-+
-+TPM 2.0 ASN.1 密钥格式
-+----------------------
-+
-+TPM 2.0 ASN.1 密钥格式经过设计，即使以二进制形式也易于识别（修复了 TPM 1.2
-+ASN.1 格式中遇到的问题），并可扩展以支持可导入密钥和策略等新增功能::
-+
-+    TPMKey ::= SEQUENCE {
-+        type		OBJECT IDENTIFIER
-+        emptyAuth	[0] EXPLICIT BOOLEAN OPTIONAL
-+        parent		INTEGER
-+        pubkey		OCTET STRING
-+        privkey		OCTET STRING
-+    }
-+
-+``type`` 即使在二进制形式下也能区分密钥，因为该 OID 由 TCG 指定为唯一值，
-+会在密钥的偏移量 3 处形成可识别的二进制模式。目前可用的 OID 为::
-+
-+    2.23.133.10.1.3 TPM 可加载密钥：非对称密钥，通常为 RSA2048 或椭圆
-+                    曲线密钥，可通过 TPM2_Load() 操作加载。
-+
-+    2.23.133.10.1.4 TPM 可导入密钥：非对称密钥，通常为 RSA2048 或椭圆
-+                    曲线密钥，可通过 TPM2_Import() 操作导入。
-+
-+    2.23.133.10.1.5 TPM 密封数据：由 TPM 密封的不超过 128 字节的数据，
-+                    通常表示对称密钥，使用前必须先解封。
-+
-+可信密钥代码只使用 TPM 密封数据对应的 OID。
-+
-+如果密钥采用众所周知的空授权值 ``""``，则 ``emptyAuth`` 为 true。如果它为
-+false 或不存在，则密钥需要显式的授权短语。大多数用户空间使用者据此决定是否
-+提示输入密码。
-+
-+``parent`` 表示父密钥句柄，可以位于 0x81 MSO 空间，例如 RSA 主存储密钥的
-+0x81000001。用户空间程序还支持指定 0x40 MSO 空间中的主句柄。在这种情况下，
-+系统会使用 TCG 定义的模板即时生成椭圆曲线版本的主密钥，将其放入易失对象，
-+并用作父密钥。当前内核代码只支持 0x81 MSO 形式。
-+
-+``pubkey`` 是 TPM2B_PRIVATE 的二进制表示，不包含起始的 TPM2B 头；该头可
-+根据 ASN.1 八位字节字符串的长度重建。
-+
-+``privkey`` 是 TPM2B_PUBLIC 的二进制表示，不包含起始的 TPM2B 头；该头可
-+根据 ASN.1 八位字节字符串的长度重建。
-+
-+DCP 数据块格式
-+--------------
-+
-+数据协处理器（DCP）只能通过其 AES 加密引擎使用与硬件绑定的密钥，无法直接
-+密封或解封密钥。为了将 DCP 用作信任源，内核定义了一种数据块格式，使用
-+与硬件绑定的密钥来保护数据块中存储的密封密钥。
-+
-+每次使用 DCP 创建可信密钥时，内核都会随机生成一个 128 位的数据块加密密钥
-+（BEK）和一个 128 位的随机数（nonce），并用二者以 AES-128-GCM 模式加密
-+可信密钥的负载。
-+
-+DCP 的 AES 加密引擎使用与硬件绑定的密钥，以 AES-128-ECB 模式加密 BEK。
-+数据块的布局由 ``struct dcp_blob_fmt`` 定义：
-+
-+.. literalinclude:: ../../../../../security/keys/trusted-keys/trusted_dcp.c
-+   :language: c
-+   :start-at: struct dcp_blob_fmt {
-+   :end-at: } __packed;
-+
-+``fmt_version``
-+    格式版本，当前为 1。
-+
-+``blob_key``
-+    用设备的 OTP 或 UNIQUE 密钥加密后的 BEK。
-+
-+``nonce``
-+    加密负载时使用的随机数。
-+
-+``payload_len``
-+    负载明文的长度。
-+
-+``payload``
-+    用 BEK 加密后的负载，末尾附有长度为 ``DCP_BLOB_AUTHLEN`` 字节的
-+    GCM 认证标签。
-+
-+数据块的总长度为
-+``sizeof(struct dcp_blob_fmt) + payload_len + DCP_BLOB_AUTHLEN``。
+ The UAPI checker (``scripts/check-uapi.sh``) is a shell script which
+ checks UAPI header files for userspace backwards-compatibility across
+-the git tree.
++the git tree. It also checks that newly exported headers compile on
++their own.
+ 
+ Options
+ =======
+@@ -41,7 +42,7 @@ Environmental args::
+ Exit codes::
+ 
+     0) Success
+-    1) ABI difference detected
++    1) Header compatibility or compilation check failed
+     2) Prerequisite not met
+ 
+ Examples
+@@ -76,7 +77,7 @@ Now, let's use the script to validate::
+     Installing user-facing UAPI headers from dirty tree... OK
+     Installing user-facing UAPI headers from HEAD... OK
+     Checking changes to UAPI headers between HEAD and dirty tree...
+-    All 912 UAPI headers compatible with x86 appear to be backwards compatible
++    All 912 UAPI headers passed checks for x86
+ 
+ Let's add another change that *might* break userspace::
+ 
+@@ -111,7 +112,7 @@ The script will catch this::
+                 type size hasn't changed
+     ==================================================================================
+ 
+-    error - 1/912 UAPI headers compatible with x86 appear _not_ to be backwards compatible
++    error - 1/912 UAPI headers failed checks for x86
+ 
+ In this case, the script is reporting the type change because it could
+ break a userspace program that passes in a negative number. Now, let's
+@@ -124,7 +125,7 @@ in which the userspace backwards compatibility is ambiguous::
+     Installing user-facing UAPI headers from dirty tree... OK
+     Installing user-facing UAPI headers from HEAD... OK
+     Checking changes to UAPI headers between HEAD and dirty tree...
+-    All 912 UAPI headers compatible with x86 appear to be backwards compatible
++    All 912 UAPI headers passed checks for x86
+ 
+ Now, let's make a similar change that *will* break userspace::
+ 
+@@ -158,7 +159,7 @@ and the script will report the breakage even if you pass ``-i``::
+             '__u8 src_reg' offset changed from 12 to 8 (in bits) (by -4 bits)
+     ==================================================================================
+ 
+-    error - 1/912 UAPI headers compatible with x86 appear _not_ to be backwards compatible
++    error - 1/912 UAPI headers failed checks for x86
+ 
+ Let's commit the breaking change, then commit the innocuous change::
+ 
+@@ -175,7 +176,7 @@ Now, let's run the script again with no arguments::
+     Installing user-facing UAPI headers from HEAD... OK
+     Installing user-facing UAPI headers from HEAD^1... OK
+     Checking changes to UAPI headers between HEAD^1 and HEAD...
+-    All 912 UAPI headers compatible with x86 appear to be backwards compatible
++    All 912 UAPI headers passed checks for x86
+ 
+ It doesn't catch any breaking change because, by default, it only
+ compares ``HEAD`` to ``HEAD^1``. The breaking change was committed on
+@@ -251,7 +252,7 @@ set ``ARCH`` accordingly::
+             '__u16 __reserved[3]' offset changed from 80 to 112 (in bits) (by +32 bits)
+     =======================================================================================
+ 
+-    error - 1/884 UAPI headers compatible with arm64 appear _not_ to be backwards compatible
++    error - 1/884 UAPI headers failed checks for arm64
+ 
+ We can see with ``ARCH`` and ``CC`` set properly for the file, the ABI
+ change is reported properly. Also notice that the total number of UAPI
+@@ -333,7 +334,7 @@ the script::
+     Checking changes to UAPI headers between HEAD and dirty tree...
+     ==== UAPI header include/asm/termios.h was removed between HEAD and dirty tree ====
+ 
+-    error - 1/912 UAPI headers compatible with x86 appear _not_ to be backwards compatible
++    error - 1/912 UAPI headers failed checks for x86
+ 
+ Removing a UAPI header is considered a breaking change, and the script
+ will flag it as such.
+@@ -351,7 +352,7 @@ v6.0 and v6.1, you'd run::
+     Checking changes to UAPI headers between v6.0 and v6.1...
+ 
+     --- snip ---
+-    error - 37/907 UAPI headers compatible with x86 appear _not_ to be backwards compatible
++    error - 37/907 UAPI headers failed checks for x86
+ 
+ Note: Before v5.3, a header file needed by the script is not present,
+ so the script is unable to check changes before then.
+@@ -378,7 +379,7 @@ Sometimes drivers for very old hardware are removed, such as in this example::
+     Checking changes to UAPI headers between ba47652ba655^1 and ba47652ba655...
+     ==== UAPI header include/linux/meye.h was removed between ba47652ba655^1 and ba47652ba655 ====
+ 
+-    error - 1/910 UAPI headers compatible with x86 appear _not_ to be backwards compatible
++    error - 1/910 UAPI headers failed checks for x86
+ 
+ The script will always flag removals (even if they're intentional).
+ 
+diff --git a/scripts/check-uapi.sh b/scripts/check-uapi.sh
+index 93095a5..f229b0a 100755
+--- a/scripts/check-uapi.sh
++++ b/scripts/check-uapi.sh
+@@ -13,6 +13,7 @@ $name - check for UAPI header stability across Git commits
+ By default, the script will check to make sure the latest commit (or current
+ dirty changes) did not introduce ABI changes when compared to HEAD^1. You can
+ check against additional commit ranges with the -b and -p options.
++Newly exported headers are checked for standalone compilation.
+ 
+ The script will not check UAPI headers for architectures other than the one
+ defined in ARCH.
+@@ -40,7 +41,7 @@ Environmental args:
+ 
+ Exit codes:
+     $SUCCESS) Success
+-    $FAIL_ABI) ABI difference detected
++    $FAIL_ABI) Header compatibility or compilation check failed
+     $FAIL_PREREQ) Prerequisite not met
+ EOF
+ }
+@@ -247,8 +248,6 @@ check_uapi_files() {
+ 	set -o errexit
+ 
+ 	printf "Checking changes to UAPI headers between %s and %s...\n" "$past_ref" "${base_ref:-dirty tree}"
+-	# Loop over all UAPI headers that were installed by $past_ref (if they only exist on $base_ref,
+-	# there's no way they're broken and no way to compare anyway)
+ 	while read -r file; do
+ 		if [ "${#threads[@]}" -ge "$MAX_THREADS" ]; then
+ 			if wait "${threads[0]}"; then
+@@ -261,7 +260,7 @@ check_uapi_files() {
+ 
+ 		check_individual_file "$base_ref" "$past_ref" "$file" &
+ 		threads+=("$!")
+-	done < <(get_file_list "$past_ref")
++	done < <(LC_ALL=C sort -u <(get_file_list "$past_ref") <(get_file_list "$base_ref"))
+ 
+ 	for t in "${threads[@]}"; do
+ 		if wait "$t"; then
+@@ -285,14 +284,13 @@ check_uapi_files() {
+ 
+ 	total="$((passed + failed))"
+ 	if [ "$failed" -gt 0 ]; then
+-		eprintf "error - %d/%d UAPI headers compatible with %s appear _not_ to be backwards compatible\n" \
++		eprintf "error - %d/%d UAPI headers failed checks for %s\n" \
+ 			"$failed" "$total" "$ARCH"
+ 		if [ -n "$abi_error_log" ]; then
+ 			eprintf "Failure summary saved to %s\n" "$abi_error_log"
+ 		fi
+ 	else
+-		printf "All %d UAPI headers compatible with %s appear to be backwards compatible\n" \
+-			"$total" "$ARCH"
++		printf "All %d UAPI headers passed checks for %s\n" "$total" "$ARCH"
+ 	fi
+ 
+ 	return "$((failed != 0))"
+@@ -333,7 +331,7 @@ compare_abi() {
+ 	if ! do_compile "$(get_header_tree "$base_ref")/include" "$base_header" "${base_header}.bin" 2> "$log"; then
+ 		{
+ 			warn_str=$(printf "==== Could not compile version of UAPI header %s at %s ====\n" \
+-				"$file" "$base_ref")
++				"$file" "${base_ref:-dirty tree}")
+ 			printf "%s\n" "$warn_str"
+ 			cat "$log"
+ 			printf -- "=%.0s" $(seq 0 ${#warn_str})
+@@ -341,6 +339,10 @@ compare_abi() {
+ 		return 1
+ 	fi
+ 
++	if [ ! -f "$past_header" ]; then
++		return 0
++	fi
++
+ 	if ! do_compile "$(get_header_tree "$past_ref")/include" "$past_header" "${past_header}.bin" 2> "$log"; then
+ 		{
+ 			warn_str=$(printf "==== Could not compile version of UAPI header %s at %s ====\n" \
 
+base-commit: d21580729e8ba701bf03ba9471c9b1ee42023df3
