@@ -1,104 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993285;
-	b=AFtpV/cxyEvsc9MeKnUxWAFdoDyZIBvlSCk+LhWWvfm2k6FZru90VhQLEbT77TclKdtN
-	 B2W9Mszp75fZA7XtWMhhm1shOHhnzltCzx3G4jO3YDh5yY5auOn0BuTknsylxRBkc2Mxt
-	 0BSnFZT7OBk6RnUWrrpMIu+JPx6+7GLFg+5iQ3z+m5xiHX15F8BDIURaN9A1frUhX6g4u
-	 x7XNivAH0amGhZki3qbRn8L58eU2NnLx49chq1M57qebVPmOGaVMU2RzSLFurj/gftNv3
-	 KJk+ZdNrBNycFztCA1pLTNr2x0579LWPY6yZ4P/SJ2WuqSo+B8w/PuZ9cx4xJnYWuSg==
+	t=1797997179;
+	b=ERNUD9FuChakzaB4YfBIsaWMJ7Pd0Go0mOokAjsyUVbletVgOJ8/zzMIiRmZfmIYbL3V
+	 4dLR3MXRBLZHn8SM1tJcACRY2al/Kwi3OpeB8BfzLUoEzG3LEhWO8mykL7ugvi4Nx9PZf
+	 UVlqdFOncI9TI3B3EbIGs0UgTrzhM16t6KXejhu8qygnmqb7bk6bsJlzm6ieLOegmdAy4
+	 ISQm3t0hRaXxNR1c/8A4qsVssydILDEikqVOoxLvktdaY2wodQWrPuuA+mYTSlHaabzbO
+	 DUprpGoCZ+PNjVzMDK0vi0ZtuKdmFtUK2b+boj5XmkLDhHUGjACq4hY3Sfb34zLNo3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997179;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
-	b=lA7wxv/j2qjoq1d2e0ynJyqG6Ghvm/4AILLQQTu6dX1/CBHCehU3xKwBd5Tt1ENYEQmj
-	 ujVmsZjcTTywvs9eb43tInrMVryL33KOuGHCdoXFeLQhHYKj7/k9cb0vBy3YrTv3LgTNX
-	 HZR+/uze0uh2an57IDaCSSmIJ06onrIbxog1A8jkHEDTkaUyPhp9CuOvcW18ZXHUXf2lI
-	 U43IMjuwl9TX+KdjqRX8klVCginhwApAh7S8n4SvPTbHdyNQlIJsGmPJ6Dq+JpLvje9R/
-	 /pwKS5IsUt28GpgSiaXWk97hI5beU/XNdI1KXGHcWWRXw7Q9kmouw7kpMXyK6PFvPyQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=u2/qTk97+5LNIPUKP694nuQ3ASYxn5LSeEV6HtFTi7g=;
+	b=PTtwXKBVBBxXyJhRS50yKCvdebdzjSYFcAb2rkxxbvDU53koaRJss5aDqgKmuoW0xfSv
+	 VdFlR6qTxSmsRe2c47g9xQsTSUylXZNkc8QjtMI7A+JznhnPpqPM6a4529L2w7aSlqW1h
+	 zipRMejATjWVWazSsu2DlDwv2Rka9KeDutv1hVnDR9JXDFIP+uMImrIYhaQxOLa9lIXta
+	 sRD1ddW6peMFqa6S58NAmpUIVS5cZ7ZpUsDT37UsSX5WnnzmO1crAXDQoiQbfuNhx5iZR
+	 QyHGhOx9RJfuhuLlPXi+EmfM2HIsHDtfWC3G1oG1mCkR6SXaP7c0F3Q3Q5iWFUmWtRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVcaAKUT;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=W9R9oG9z;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C406E606A333
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 02:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C406E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72705606A33B
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 03:39:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72705606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVcaAKUT
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1068028c88.0
-        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 18:34:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=W9R9oG9z
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so987928b3a.1
+        for <linux-doc@vger.kernel.org>; Tue, 22 Dec 2026 19:39:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797993284; x=1798598084; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
-        b=GVcaAKUTiZS8pr4HmpjqzjLjFvf/kotXZLoBRjWIvcydFJGo8ceBxCGvrOrc69WFaf
-         FkjmoKPMcUasKIu3HFBJCQh79zx/us1BP5QYTdpuSRwcxGnjJFYTKtsfF4a4o4UthCIp
-         iga1Aq+yxhl5tOp5z4y2lSCDhXriywnVOFh6YVsWonCFowMIaUSgATy9BSD9Uq3Q3SU4
-         AAS1G/YejCcqQuBVYOo1jHMQWF0lDm4TBmLiE/yEsrUk4TonhmOnqNTkptoiMSAiiBEb
-         Lrmq7jJPSj9YYKHRhuJLmBzaWW4XrdFbiqYbUiluSBqSU7h0f5/Rydnqrvzn9NVcZIlY
-         1J7A==
+        d=bytedance.com; s=google; t=1797997178; x=1798601978; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=u2/qTk97+5LNIPUKP694nuQ3ASYxn5LSeEV6HtFTi7g=;
+        b=W9R9oG9zdEjMoLtc15SMFdy0sh2qvluHNqU2ytxgUX9pLGBiKumZhMOGKSAUUZ2tNq
+         x22U0e9LFvHIQ7XhkJKf/6202h7ocT57FVM20UPJegr5Y2pjnOpg3smbvqvrjH3Yisil
+         h5EVb8ohJgZeAtUcWAV6FJ+8EaYpPhWmJENNAA+HY+av7LQdTXc4ToVxiJBysr6rTAHi
+         +qO5KLu0x5E43CRhnZEMEk2l5FgtRDDRouUfV7kH8vlwjccy/8NjhCPR9xtf9+qXj1+5
+         B9vaWTBGQluOmzTocGDmi3uXzFhgrCCebKlUx9nApHng7fPie6YUb68AP2Ein/u0n4ma
+         navw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797993284; x=1798598084;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
-        b=PKRo6Miw1VfrRgrTrRUaXzCPw1VszDuP9eGHftRaQ+VHOxc6RWh8Bt1P5sE+QxEx3M
-         se/n4ThkxAcTTlkIcfvacPCiW8NcATBJLhO+NQQfBQs2X0do6tvGvgNNchVd/u1zoo8e
-         7F33Vk41G77jP1z1M23q51OD/KEQ+KA39b+s9E7Q25J14FDljNlhqZtXzKDEIhV6QQlt
-         qfaQLz9dhQx0dWbLAYSprk2R1TykHOeJIZmTLSuoo9qqmmod4P6WZoGGBFRnTcDgAvGO
-         Ia0iWV/ild+X0DiCxZheZ3SVBo9xdQYwTB2GX0Y3ax/hU/43FqjN0lJ4Mwn8WzM9nrh0
-         jcAA==
-X-Forwarded-Encrypted: i=1; AL+hErHuuCmsANsq59Kn/ZHVw/++4m2oaW+IdJyQ17MK6CMFvkU/VhzaOuZE5KyI1G4aiFRreoHm9PSrR7E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWW7TAR645LuArdf4xSZ55hRzxo8WtRcvaxYujULbku/2FtSl2
-	luljoJcpYCyDTPUArKLP8SfW/EGPcOra8ncZK51pqC7emPuEKHTQOYA6
-X-Gm-Gg: AZFdTZf9idUkEXjpH4GedXS41Y6wH8A+plSG0o8eWYibVRbb3AFg+VdcpgvR0jkTiXO
-	wFBjhDrMLANkP4UTVGWwUSuSpgXeLpKHjX7BALXEB64ReoB2iiPEBOafw33frFnfYNx+X9cdzWJ
-	+wXu8J6iFSZ6T46mm3yyz8xLV+bg5zMV5qi6USduhdO3brHvKzcX+gth4eNrwL1IdD7/xb9dhIL
-	cOUcmEqn/C+1pu6zVFPRckUENer9MCn0Pkb4JDrownztlZMi62qTOioCq+LOyAddYTmYp17nZfJ
-	U7fhz7h80qVwpbR3NO0wZL9yp8rVMI7TaEYb5CyBZya0Nzw+ajiWp80II+nJELHcFh2Umxnfjyr
-	1tQNy7aaJRT9ac8XvZsQvL11qu2qNI3Kx5PXXYDWLZk7ubKRZUaVUPJPTebb4+33gFxsXLJhMgy
-	D2oiYoMgLwVgWItS3gWat1EEitXyd6VB9YhPQr6BW+lEJPqwqgmpFW12jWEuCsjXeBxnFlmd8YD
-	+HHL7LROaZfKzb4548FGm8PWNr7mHA6jns9BZY7YhhK4dWXb4/S0niyOm1nGM9UCc0NzMXsbtdn
-	9aYNWqat42Fy3j3wrdSLnskHQJODSZw1YSDVu8bq/HDz65AfB13KOAawEel3Xi4FY5Ac5AoAXXY
-	nUbbG3QivkdKQtaRSFHVG5ac3qhOkC4J4gZxHjQ==
-X-Received: by 2002:a05:701a:cbe2:10b0:1b6:195b:e76d with SMTP id a92af1059eb24-1c9b8b31cfdmr3756668c88.22.1797993283821;
-        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:805a:cc78:fd7f:8838])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm37463208c88.7.2026.12.22.18.34.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:34:40 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: yogo.0917.sabu@gmail.com
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Russell King <linux@armlinux.org.uk>, Arnd Bergmann <arnd@arndb.de>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Linus Walleij <linusw@kernel.org>, 
-	Drew Fustini <fustini@kernel.org>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, linux-mmc@vger.kernel.org, 
-	linux-doc@vger.kernel.org, soc@lists.linux.dev
-Subject: Re: [PATCH RFC v4 08/13] Input: add polled SiRF AT550 resistive
- touchscreen driver
-Message-ID: <aysx1MHm8LKg3Md3@google.com>
-References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
- <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
+        d=1e100.net; s=20260707; t=1797997178; x=1798601978;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u2/qTk97+5LNIPUKP694nuQ3ASYxn5LSeEV6HtFTi7g=;
+        b=mXfKvpXpLjyIs+y6EMbp7ma2agZZvlhFBkHY4/ujLTxWP8vWCj3ERRGxsNkRKF/AsA
+         3+mJGAN2/tr4SnkDjim2xiTSCumcLF2U30FBifHbPcTNqodVprEKlVX1pyIWZTKKMGWf
+         Izs8jnZSVHO1M1Yv8Uzj5Mg3FHpUbgSZhgKo78+QsBVat/r64NnTeYbILxDs6r2Qdo6N
+         Behk/5o+M1yMFVOi5zvxZEI0RSaVhs88Jhj4u1DUwV3vXM3hkCw06loaaLKWTND1kX6b
+         vln7omLz8F5KmMJr8T9TwmuepzL1PGaxVAt5CqgvmCVhR4uGzGGINzTSNeRdVM6MgjuY
+         6QAA==
+X-Forwarded-Encrypted: i=1; AL+hErEsZ/1NDZDW5/K1LrgCyU5Sud2NWdakGOf6IaiKC9Xkz9cjDZKSv3Uy/cPIVPo0mqH39Ts0d7gq7N8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiRLy/z+LsUH6WS6HQt2IaVUMZAuail/AzMjGqgSvrnRkLY5L/
+	ha1F4UaqBiJiewHQeClyA+EDUCdx/izak3rjVWLjgS99sj1Z1JaMkxLua3lq802dO0M=
+X-Gm-Gg: AZFdTZd9AF8RuubSgw+uOIxs8zChPu5jwyHLnbYrlF30OXRn5RA4YD0sUdPqSSDjGJ4
+	GfuhWfdK2nqU8BrJ767UkR5OEmuo24+NZMfuhXP2Em6czJWltj2lJcIdzwQfdUgmAuSo8zeCoCt
+	kiUrrcK7oraBQRDJCB67OSnieQZbUvTDYlogcN0AV7joJevm25c5rIv0YKJUtdYHPNExXEfJYgu
+	k35aapo7+CDLqnmYzBvzgAnhbgFE5v2jMNCePgQizo5Czp24SnHI6r4sCe2zXyk7TGCVYV7SmhP
+	YqJYEIz/LkJwZplf2QUx8zI18jhx9MBhcBrAwB1m256I3mVpqMYVEIOrHLkwXbxZD7WrdKrmnZ0
+	qLHt2BAFUsAGijnr4Ysk4qlCL8agxPwawkMb6jGOQTQF5Kz2F5jlzP16VIF/es2BrGm44PWonBe
+	+fhCpCag8DBoW1bi9u67cuJWCUdbr+Ly6aILOBM0ZVPfwz77tljjPRRIXB1qF4bcLP7ev4+Fr0e
+	dPbwQlDA4SAFhDWKN3PxryAGbsYKIhfT8M8eGcJmDzBUJB4sJJAteG0ItJiDcxsqJxpATfdyIT/
+	AFZyJJd2RtV5mAwlinqPaJLM4xGscZ+Qqb7Q/KCdoE7RG8a2toLLLHblS+JzQ6BQNaaZeO2/XlJ
+	QpZsOE+BGz8qm6ZUDRAsjBU2MnpeBRkP80A==
+X-Received: by 2002:a05:6a00:2190:b0:89e:37b0:d1bc with SMTP id d2e1a72fcca58-8f274e02541mr3651300b3a.28.1797997177668;
+        Tue, 22 Dec 2026 19:39:37 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.39.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 19:39:37 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: tony.luck@intel.com,
+	reinette.chatre@intel.com,
+	ben.horgan@arm.com,
+	james.morse@arm.com
+Cc: Dave.Martin@arm.com,
+	babu.moger@amd.com,
+	fustini@kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	fenghuay@nvidia.com,
+	shuah@kernel.org,
+	skhan@linuxfoundation.org,
+	corbet@lwn.net,
+	rdunlap@infradead.org,
+	brendan.higgins@linux.dev,
+	david@davidgow.net,
+	raemoar63@gmail.com,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org
+Subject: [RFC PATCH v2 00/25] resctrl: Introduce named allocation policies
+Date: Wed, 23 Dec 2026 11:38:55 +0800
+Message-Id: <20261223033920.69380-1-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -108,178 +119,161 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Yuugo,
+This series lets resctrl control groups select named allocation policies.
+Multiple groups can use the same resource settings while retaining
+independent task and CPU assignments and monitoring.
 
-On Sun, Dec 20, 2026 at 04:02:38PM +0900, Yuugo Yoneda via B4 Relay wrote:
-> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
-> 
-> Add a polled input driver for the SiRF AT550 resistive touchscreen
-> controller reporting raw ABS_X, ABS_Y, and BTN_TOUCH events.
-> 
-> Preserve firmware settling configuration, explicitly stop acquisition on
-> close before clearing pending interrupts, reject streaming or AUX mode
-> at probe, and rely on standard touchscreen properties with affine
-> calibration handled in userspace.
+Motivation
+----------
 
-This looks mostly good. Just a few nits + what Sashiko reported.
+Resctrl normally uses the same ID to identify a control group and index
+its hardware allocation settings. Consider an MPAM controller that
+accepts 256 request PARTIDs and has 32 internal entries. Giving each
+group its own entry limits the number of groups to 32, even when several
+groups need identical settings. PARTID narrowing lets those groups
+retain distinct request IDs and share an internal entry.
 
-> @@ -119,3 +119,5 @@ obj-$(CONFIG_TOUCHSCREEN_IQS5XX)	+= iqs5xx.o
->  obj-$(CONFIG_TOUCHSCREEN_IQS7211)	+= iqs7211.o
->  obj-$(CONFIG_TOUCHSCREEN_ZINITIX)	+= zinitix.o
->  obj-$(CONFIG_TOUCHSCREEN_HIMAX_HX83112B)	+= himax_hx83112b.o
-> +
-> +obj-$(CONFIG_TOUCHSCREEN_AT550) += at550-ts.o
+From RFC v1 to v2
+-----------------
 
-Why empty line?
+RFC v1 separated group IDs from hardware entries. A group could use a
+private entry on a controller it configured and the default entry on
+another controller. Each explicit allocation still used a private
+entry on the affected controller. [1]
 
-Also this file is supposed to be sorted alphabetically. I know we did
-not do that for the last few additions but it would be nice to move this
-driver up closer to the beginning of the list.
+Ben Horgan pointed out that allocating an entry on a write to the
+existing schemata file could make that write fail when entries ran out.
+He proposed exposing the settings separately and letting users choose
+which groups share them. V2 introduces an opt-in interface for that
+choice. [2]
 
-> diff --git a/drivers/input/touchscreen/at550-ts.c b/drivers/input/touchscreen/at550-ts.c
-> new file mode 100644
-> index 000000000..80cd28047
-> --- /dev/null
-> +++ b/drivers/input/touchscreen/at550-ts.c
-> @@ -0,0 +1,123 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/* SiRF AT550 coordinate acquisition. Layout cross-checked with AT551 draft. */
-> +#include <linux/bits.h>
-> +#include <linux/input.h>
-> +#include <linux/input/touchscreen.h>
-> +#include <linux/io.h>
-> +#include <linux/module.h>
-> +#include <linux/platform_device.h>
-> +
-> +#define AT550_CTRL1 0x00
-> +#define AT550_CTRL2 0x04
-> +#define AT550_INTR 0x08
-> +#define AT550_COORD 0x0c
-> +#define AT550_STREAM 0x44
-> +#define AT550_DOWN BIT(31)
-> +#define AT550_VALID (BIT(29) | BIT(30))
+[1] https://lore.kernel.org/all/20261130022929.71748-1-cuiyunhui@bytedance.com/
+[2] https://lore.kernel.org/all/e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com/
 
-Please aling values with tabs.
+Named allocation policies
+-------------------------
 
-> +
-> +struct at550_ts {
-> +	void __iomem *base;
-> +	struct touchscreen_properties prop;
-> +	u32 ctrl1;
-> +	u32 ctrl2;
-> +};
-> +
-> +static void at550_ts_poll(struct input_dev *input)
-> +{
-> +	struct at550_ts *ts = input_get_drvdata(input);
-> +	u32 data = readl(ts->base + AT550_COORD);
-> +
-> +	if (!(data & AT550_DOWN)) {
-> +		input_report_key(input, BTN_TOUCH, 0);
-> +		input_sync(input);
-> +		return;
-> +	}
-> +	if ((data & AT550_VALID) != AT550_VALID)
-> +		return;
-> +	touchscreen_report_pos(input, &ts->prop, data & GENMASK(11, 0),
-> +			       (data >> 12) & GENMASK(11, 0), false);
+The -o policy mount option exposes named policies under policies/ and
+groups that select them under policy_groups/. A policy uses the
+existing schemata format. A group can select several policies, with each
+resource and domain pair specified by at most one selected policy.
 
-I think FIELD_GET() will work nicely here.
+    /sys/fs/resctrl (-o policy)
+    |
+    +-- policies/
+    |   +-- cache/schemata           L3:1=f;2=f
+    |   `-- bandwidth/schemata       MB:0=60
+    |
+    +-- policy_groups/
+    |   +-- g1/policy                cache bandwidth
+    |   `-- g2/policy                cache
+    |
+    `-- ordinary/schemata            per-group settings
 
-> +	input_report_key(input, BTN_TOUCH, 1);
-> +	input_sync(input);
-> +}
-> +
-> +static int at550_ts_open(struct input_dev *input)
-> +{
-> +	struct at550_ts *ts = input_get_drvdata(input);
-> +
-> +	/* Polling keeps the interrupt sources disabled. Preserve CE settling. */
-> +	writel(ts->ctrl2 | GENMASK(15, 14), ts->base + AT550_CTRL2);
-> +	writel((ts->ctrl1 & GENMASK(7, 4)) | BIT(11) | BIT(10),
-> +	       ts->base + AT550_CTRL1);
-> +	writel(3, ts->base + AT550_INTR);
-> +
-> +	return 0;
-> +}
-> +
-> +static void at550_ts_close(struct input_dev *input)
-> +{
-> +	struct at550_ts *ts = input_get_drvdata(input);
-> +
-> +	writel(ts->ctrl1 & GENMASK(7, 4), ts->base + AT550_CTRL1);
-> +	writel(ts->ctrl2 & ~GENMASK(15, 14), ts->base + AT550_CTRL2);
-> +	writel(3, ts->base + AT550_INTR);
-> +}
-> +
-> +static int at550_ts_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct at550_ts *ts;
-> +	struct input_dev *input;
-> +	int error;
-> +
-> +	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
-> +	if (!ts)
-> +		return -ENOMEM;
+Editing cache updates both groups. Editing bandwidth updates only g1.
+Omitted settings use the defaults. A group can clear its selection by
+writing "default" to its policy file.
 
-Please spare a few empty lines to separate logical blocks.
+Ordinary groups continue to configure their own allocations through
+schemata. Selecting policies or editing a policy in use can return
+ENOSPC if the operation requires a free hardware entry.
 
-> +	ts->base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(ts->base))
-> +		return PTR_ERR(ts->base);
-> +	ts->ctrl1 = readl(ts->base + AT550_CTRL1);
-> +	ts->ctrl2 = readl(ts->base + AT550_CTRL2);
-> +	if ((ts->ctrl1 & ~0xffffU) || (ts->ctrl2 & ~0xc2ffU) ||
-> +	    readl(ts->base + AT550_STREAM))
-> +		return dev_err_probe(dev, -ENODEV, "unexpected TSC state\n");
-> +	input = devm_input_allocate_device(dev);
-> +	if (!input)
-> +		return -ENOMEM;
-> +	input->name = "SiRF AT550 touchscreen";
-> +	input->id.bustype = BUS_HOST;
-> +	input->open = at550_ts_open;
-> +	input->close = at550_ts_close;
-> +	input_set_drvdata(input, ts);
-> +	input_set_capability(input, EV_KEY, BTN_TOUCH);
-> +	input_set_abs_params(input, ABS_X, 0, 4095, 2, 0);
-> +	input_set_abs_params(input, ABS_Y, 0, 4095, 2, 0);
-> +	touchscreen_parse_properties(input, false, &ts->prop);
-> +	error = input_setup_polling(input, at550_ts_poll);
-> +	if (error)
-> +		return error;
-> +	input_set_poll_interval(input, 10);
-> +
-> +	error = input_register_device(input);
-> +	if (error)
-> +		return error;
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct of_device_id at550_ts_of_match[] = {
-> +	{ .compatible = "sirf,at550-ts" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, at550_ts_of_match);
-> +
-> +static struct platform_driver at550_ts_driver = {
-> +	.probe = at550_ts_probe,
-> +	.driver = {
-> +		.name = "at550-ts",
-> +		.of_match_table = at550_ts_of_match,
-> +	},
-> +};
-> +module_platform_driver(at550_ts_driver);
-> +
-> +MODULE_DESCRIPTION("SiRF AT550 resistive touchscreen");
-> +MODULE_LICENSE("GPL");
+Architecture support
+--------------------
 
-Thanks.
+On hardware with direct indexing, each group gets its effective
+settings at its own CLOSID.
 
+On Arm MPAM, an MSC shares its request-to-internal PARTID mapping table
+across its narrowing RISs. A resource component can span multiple
+MSCs, which must use the same internal index for that component. The
+driver groups the linked components and MSCs into a policy scope.
+Each scope selects its internal index independently.
+
+The diagram follows g1's request PARTID across the two L3 domains in
+the example. MSC A and MSC B use entry 7 in scope A. MSC C uses entry 5
+in scope B.
+
+                       g1 (request PARTID 32)
+                                    |
+                   +----------------+----------------+
+                   v                                 v
+    + - - - - - - - - - - - - - - +   + - - - - - - - - - - - - - - +
+    : Scope A (L3 domain 1)       :   : Scope B (L3 domain 2)       :
+    : MSC A   32 -> 7             :   : MSC C   32 -> 5             :
+    :   +-- RIS 0                 :   :   `-- RIS 0                 :
+    :   `-- RIS 1                 :   :                             :
+    : MSC B   32 -> 7             :   :                             :
+    :   `-- RIS 0                 :   :                             :
+    + - - - - - - - - - - - - - - +   + - - - - - - - - - - - - - - +
+
+Where g1 and g2 have identical effective settings within a scope,
+their request PARTIDs can select the same entry. Editing their shared
+cache policy can update both groups' mappings. The driver prepares
+the entries and saves the affected mappings before changing them.
+It verifies the writes before publishing the new bindings and attempts
+to restore the previous mappings if a write fails.
+
+RISC-V CBQRI controllers with RCID mapping could use the same resctrl
+interface in a follow-up.
+
+Reviews and feedback are welcome.
+
+Yunhui Cui (25):
+  resctrl: Prepare CLOSID selection for policy groups
+  resctrl: Introduce named allocation policies
+  resctrl: Extend the CLOSID range for policy groups
+  resctrl: Allow groups to select multiple named policies
+  resctrl: Support named policies on direct-indexed hardware
+  resctrl: Enable named policies with -o policy
+  resctrl: Report errors when group allocation reads fail
+  arm_mpam: Record MSC request PARTID limits and RIS entry counts
+  arm_mpam: Build policy scopes for shared PARTID mapping tables
+  arm_mpam: Use the smallest internal PARTID count in each scope
+  arm_mpam: Set the request PARTID limit for policy groups
+  arm_mpam: Add a per-scope allocator for policy entries
+  arm_mpam: Bind a request PARTID to a policy entry
+  arm_mpam: Write policy settings to internal PARTID entries
+  arm_mpam: Unbind a request PARTID from a policy entry
+  arm_mpam: Reset and restore policy state on MSC hotplug
+  arm_mpam: Map one request PARTID across multiple policy scopes
+  arm_mpam: Read and write allocation settings using the mapped PARTID
+  arm_mpam: Reuse entries with matching policy settings
+  arm_mpam: Map multiple request PARTIDs in one update
+  arm_mpam: Wire up named resctrl allocation policies
+  Documentation: resctrl: Document named allocation policies
+  selftests: resctrl: Add a test for combining named policies
+  resctrl: Add KUnit tests for named policies
+  arm_mpam: Add KUnit tests for policy entries and PARTID mappings
+
+ Documentation/filesystems/resctrl.rst         |   58 +
+ drivers/resctrl/mpam_devices.c                | 1422 +++++++++++++++--
+ drivers/resctrl/mpam_internal.h               |   65 +
+ drivers/resctrl/mpam_resctrl.c                |  478 +++++-
+ drivers/resctrl/test_mpam_devices.c           |  898 +++++++++++
+ fs/resctrl/.kunitconfig                       |    7 +
+ fs/resctrl/Kconfig                            |   12 +
+ fs/resctrl/Makefile                           |    2 +-
+ fs/resctrl/ctrlmondata.c                      |   45 +-
+ fs/resctrl/internal.h                         |   32 +-
+ fs/resctrl/monitor.c                          |   28 +-
+ fs/resctrl/policy.c                           |  976 +++++++++++
+ fs/resctrl/policy_test.c                      |  865 ++++++++++
+ fs/resctrl/rdtgroup.c                         |  172 +-
+ include/linux/resctrl.h                       |   42 +
+ tools/testing/selftests/resctrl/policy_test.c |  301 ++++
+ tools/testing/selftests/resctrl/resctrl.h     |    6 +-
+ .../testing/selftests/resctrl/resctrl_tests.c |   16 +-
+ tools/testing/selftests/resctrl/resctrlfs.c   |   49 +-
+ 19 files changed, 5171 insertions(+), 303 deletions(-)
+ create mode 100644 fs/resctrl/.kunitconfig
+ create mode 100644 fs/resctrl/policy.c
+ create mode 100644 fs/resctrl/policy_test.c
+ create mode 100644 tools/testing/selftests/resctrl/policy_test.c
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
 -- 
-Dmitry
+2.39.2 (Apple Git-143)
+
