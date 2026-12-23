@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042107;
-	b=QmHAMOdlD+TZXpI0iO42cmFeX4S7Qx41IMB5VZ4L8p1Xp9hfDkoxg8BzvGX40MOEGw2Z
-	 4giaAGcOdfo7r3jmwau7llSEFOseul+uqouLUvb/BFLR9wmBdIQI+YDL4vcJ+1gd3Khu1
-	 fAmq1BHdxarQ21TPwr85/aBgSnIjQVESDGVyoN1ADSPt6S2Q/4QKluAwQSn8WCVLiBSbu
-	 Z/AYjkjeDLSrgsFxdmY/+/V+NNl0yzOVpHl95emsq2THQhvUgJnXWVmLIZQ9wowqy4W5e
-	 Gi5aOQbqXGLQY5Tpb1m8xJspAsmqkn1qZLYyNyrkil1W+6oZ7ADHkVI5HGL5azw/OIw==
+	t=1798042108;
+	b=pFNpgXeWqBCOKou8newEqOO5FjRpgnNy94dGQyiMjudR5p8jiCM4uMXTO+ICYMaTIdN4
+	 ekGb5hpovtQpTL3Q7CJtHd9V0rfXLNLcR612B/4YNCDl1TH5MsVmX+VWSK80NWwAGOdZo
+	 H6I1eLaHNKECE7WIrV2JGelC7bEi1RHnu4tGiuJjh16TfsmkQhfgqLDGcrbg8538vLVHl
+	 xbFd3wPvaSfZbPuYkB3Xy5rAulHy56Kk1s758O0sE/cMmK1FUtd06m527z2fpznVekOcc
+	 lgWA0ZxbhJ0kcOJvuTEkEfp20bp8r8XN0gDnMXtTxqcnY27swYn9OVlqRTZw0lUwuoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042108;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=tpWmVK8j7NWAu47Dt+msz4OHaiC+9tEBAfVBmIxmRic=;
-	b=47r/gG6uh059Bcd9A3bCiuMGCppkW7UM/HpK1E0BAAdIbclgencw6PwHS//9IkdUDd5Q
-	 p8Z6/jndx9rfS3rxzT1Ad1EmIeIioulSQ457OW9YMAtHMONT8W2UujmYFKOBzw5kZ4CbP
-	 7VDx0XGzyuqgtgpl2SO7VdRXgbjmQ8vaT0O2qv8OSJmUR1ecrEbeTrVovJEYBtN7t2CZ2
-	 4IRevJOn9ieDsUbS7T8CDsmIdJmNMXVih+eQSZFEE2fCbXcIswomjmu6OEkKnKA5gem1V
-	 tI5t3X702GkkDGYx9gETCHAcBApfWgyDlrFgAxwnwcV7pN9i34lRCLQYAcZwsoRGW5A==
+	bh=OHQ8pb62uN79FPWnGG7lCrMREz0jyMGhzqFrQ4Z1pN4=;
+	b=uvwG9S5OpM1xtz2uyRSheuWB489sb/GNTnXe46zg576cx57LZXiZETwfWjcwyfKhubfP
+	 C7fR9aL3fV2zsuwFDBTRrcM0taAA/uGhGTbbVDTnqquxU5BoFWNIOsyEwHl223/buL1eU
+	 VIT7HEiG5luvIwSKommJha877/u1+xPAKQeo0/7WSblIf9Dyu5/TQ0hBjwNhU1S+kx7a3
+	 YctRYOZx8tH0GCL7kbTcXdldfRPL8Xsl5GopqyJkIgjBVFLtXtt1g7WVs+Qw5vMyHcTH/
+	 rM0AZ357HkQIcur7np1RX/0e6yAm48PkyBikr+LN7Cdg8v12py8H3Osij2DmvQMBWXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=enneenne.com;
 	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=NmBr2eMJ;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=bmnGKftg;
 	arc=none smtp.remote-ip=62.149.158.147
 Received: from smtpweb147.aruba.it (smtpweb147.aruba.it [62.149.158.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8C0606A683
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 16:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF8C0606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3152606A334
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 16:08:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3152606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=NmBr2eMJ
+	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=bmnGKftg
 Received: from [192.168.0.184] ([151.47.158.112])
 	by Aruba SMTP with ESMTPSA
-	id gOt3xeDp7hnl0gOt7xtnLS; Wed, 23 Dec 2026 17:08:26 +0100
+	id gOsvxeDjnhnl0gOsvxtnEB; Wed, 23 Dec 2026 17:08:14 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798042106; bh=keZ9UQHssZNWngs2sVC1qvFaewtUnMigeqC1ygQ/oeQ=;
+	t=1798042094; bh=vtC7BJJ/Ni86DI9ihVoMJ/jwuNYYdk6XTYcvcEQSssc=;
 	h=Date:MIME-Version:Subject:To:From:Content-Type;
-	b=NmBr2eMJLTzUHgGYsRXdFM0cR0pZvIToWWu+zW8HIicVqvoYbYu2+sO0IfXMQpwvo
-	 NTl86B16zsYBsgmfvIEni/7/MCegBb1MDCi3pvdY2L/0HGYQeap2Kh18puaNt3s4TG
-	 +B9zMXn4GNAcMJNYr8kxGiwp7vdQtuDc6nH0PqcYMcB8SydTrIK1/dlIP3mXjEz+w7
-	 IeZgc/Tw4ys1VyXgWM3ckmHz2VYlb2/fVn64ayik1AWDOEtMDJ9VGGbBWN3Y+3JeQ3
-	 g40Lze7FabaeNwvZJNiDskpeGGOXBdl67FQAKs3gjCK5NR+MF4vZFfKkVN1rBy0Va+
-	 p+J1MZzN18+zA==
-Message-ID: <bb9dbbf0-73c0-44b5-b42c-b520b7720f51@enneenne.com>
-Date: Wed, 23 Dec 2026 17:08:25 +0100
+	b=bmnGKftgyF3yXqyuRCKWcObcpJQHiUCSABda5EDE65+72iNxKGqFKIULLRWSvg2BR
+	 ERo+SLLNkPWEQ/JNiLdDBZQ/0slY9VLlcZVh23C76d8W86RuHIxYz5q/nCuOExajTB
+	 35w/jUxINK5ldr0v5suhhqU+4giP9rIcwLftGFIMhXky+gtdLZqXq41l2P6tOlmSqZ
+	 5ygVQHzjPJMLvt2yZ1teSHRiwBaNouXBnyBnf19+TbkXgF1qDj2kX4hZWGd3jAVb/4
+	 9N3GUmLNKDPIoCLpX1P7qeUtYk0e+N11IcDUoTbIEiX4NwrD5YQR3uJdhrJkHzsjVU
+	 4mo87MLb6Sgfg==
+Message-ID: <f2fc5ad5-4094-4ebd-8e95-b6973b38976e@enneenne.com>
+Date: Wed, 23 Dec 2026 17:08:12 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -57,7 +57,7 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] pps: clients: add Intel TIO PPS capture
+Subject: Re: [PATCH 0/4] pps: add Intel Timed I/O PPS input support
 Content-Language: en-US
 To: KhaiWenTan <khai.wen.tan@linux.intel.com>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -68,45 +68,28 @@ Cc: Thomas Gleixner <tglx@kernel.org>,
  christopher.s.hall@intel.com, khai.wen.tan@intel.com,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
 References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
- <20261202172254.1188109-5-khai.wen.tan@linux.intel.com>
- <364ad34a-0785-4b84-85c1-9cc3a881cdb6@enneenne.com>
- <a82077b0-1da1-45a8-8b97-5ee9feffb720@linux.intel.com>
+ <d1d3cb39-2b06-40c2-806e-149b27501a2f@enneenne.com>
+ <6bd89f14-2c40-498c-b38a-770adc7da86f@linux.intel.com>
 From: Rodolfo Giometti <giometti@enneenne.com>
-In-Reply-To: <a82077b0-1da1-45a8-8b97-5ee9feffb720@linux.intel.com>
+In-Reply-To: <6bd89f14-2c40-498c-b38a-770adc7da86f@linux.intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfExawDYMypWcpuO364MdyGKiVUC2CHlL/0T5IpzraRySVfBDKw7mdWpjOt5faSzofJkqZ6T6/uqoApI7Ku/BF7ZlactB+nlV5jAPkTyfBXaxsIGhXzM6
- pEMxfJqtA+k/NFCLoKnsAeDWuRsgVVWr4YeW4MdeTsE7eTWKKo1sSQEbC7xgNIiCvdVN7DE458go19DjydE3I9I6ybJtvNwrqSU0T6Ck6cTpIN1hGdmHqHrQ
- as5O9koLk28wux2wXapNeTz27OGCtdzy10UzCnUoCnZFNmSKkj7s3/vZiLBWezsxmdZuoxpbnqzNyXv51QCX97sum/Fyn6K23GlCAFy+dsQnxmy6to7x+pOO
- 9gGTkR3tfCsAtbUd5/RKu1Dr2bv6lceD69HTATfb+lLd7kCZpJa20y1xe0GDIJudHrNbEFW1OroneaI8YvAC5JRWOORqoQ7CLvak4XGPfd58D0r76csfWj7Y
- sbordzEb7KJrmaZ7Qkh4wgFubtEEIqSROgXML4PG3jhWxVox1vnA3P2fUHLi7kZo98Pjnf/3TWS/PdIlv1ya9rKk+GINpQPz6VPeAiu1YIZngj5k3BifaF2Z
- UDqLrSVPlQfrhSz+RFSSBvu6
+X-CMAE-Envelope: MS4xfLyUHGgqJrnB2RJTIYuTajjWYCZBNh12w0c9ROyhptg3VjLGugS46HjOdcqu12S6a45i4C1FBuaJ/gP2vzh0b1BNLJtVL4b+O1w5s2cQrmaivQ5NarUO
+ qalZNc9ZovXlVffxSENPkd7FlPOFRbCM/53JjezyfQVmNe5OvB5TYeZkqINZvHDEPq/cwZVpfnlit83l3UAnM3ZhdSo/DHq/bitRrB2NGwjbV/IlhztdqvnG
+ 2a8pFjijumCICKO01BMVQEwBaHUTJwKUZgYaJw6D1I3V9ti2lfWsl6vx5IqFeVcTESSTzDbotzov9skK69P7gV04u3PQ6+rkWYHXRqfDwm65hqtynZW0SWhK
+ V70wSydFEl5bZuS0MdwbUbUTHAKhRgYToY1dXN7wLZPB4+giOmorxpaF1lQWrgTQc3QK6g9GNT4LCDdbtl8X6g+xZoD0DCM9cwwLojFCYZ93nTVelDyL/D8L
+ DvNBctvayBWCPREADFfuSuXXHUWKCNIS+mXrBasnAwM03NjJYKhcUjW82DGNd7nTl6nNvhzWOgCfM5rytJLxZJnhYFxO/SFv+nhbZKrN4r1j7HaCb1jLwKvt
+ xC55JUnX6DvFhK/IU3lgT1a/
 
-On 23/12/2026 09:43, KhaiWenTan wrote:
-> The TIO pin is exposed as a bidirectional interface, we would like to preserve the flexibility to configure its role at runtime.
+On 23/12/2026 09:42, KhaiWenTan wrote:
+> However, patches 3/4 and 4/4 depend on the changes introduced in patch 1/4. Splitting the fixes into a separate series would therefore introduce a dependency between the two series.
 > 
-> Would it be acceptable to retain capture_enable to support such use cases?
-
-Do you have a real use case for this? The role depends on what is wired
-to the pin: if it is a GPS, wouldn't enabling the generator put two
-outputs one against the other?
-
-I'd prefer the role from the firmware, with the generator as default so
-nothing changes on current systems. And if somebody needs to swap it at
-runtime, wouldn't unbinding one driver and binding the other be enough,
-without a new attribute?
-
-[snip]
-
-> However, the TIO hardware supports runtime configuration of the physical edge used for timestamping. We would therefore like to retain the capture_edge attribute solely for configuring the hardware edge-selection register, independently of the logical PPS event type.
+> To simplify dependency management and allow the entire series to be reviewed and tested together, we would prefer to keep the fixes at the beginning of this series and add Cc: stable@vger.kernel.org to the applicable patches.
 > 
-> As PPS_SETPARAMS does not currently propagate the requested capture mode to the underlying hardware, it cannot directly configure the physical edge selection.
-> 
-> What is your thought on this?
+> Would this approach be acceptable, or would you prefer us to submit the fixes separately and base the capture series on top of them?
 
-You are right about PPS_SETPARAMS, but the edge is still a property of
-the board: can't you read assert-falling-edge at probe with
-device_property_read_bool(), as pps-gpio does?
+I'd prefer the fixes in a separate series, so they can go in without
+waiting for 3/4 and 4/4, and the capture series based on top of them.
 
 Ciao,
 
