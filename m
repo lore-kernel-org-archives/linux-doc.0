@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042885;
-	b=uLKqyVrinRpK9NeixSe4Q4DXiDXoXZ+UNtxHm7uIbI0kj9xSynNDE3EVQDNVFjx3FIZC
-	 eoOh6ZmoviS16c4jSO+koAtWD6IGyQb8an0IYjpRAxKpKOqTgyR+h8d11+tAErdIeBUHa
-	 L9tVJZeKp1gybg0za6cqjAA7vqzl41Ah4xgB9fNjavVpte16DSuexe5YiIIkgLmSAjYSU
-	 eFwyHHQqIGkeTONSnNQZCk4MQgHlHRYdJ3xr4WMhwEkYBeoScV3ZuJXc893563bYLn7e1
-	 2rFlDVb4Sixr/MwFrT4DwoQLsh8qFKVlgsxLErT+4h3r8y3YVXp/8kEWGmuHOrRkHew==
+	t=1798046057;
+	b=SwAgThQglEd+QmlqzO2hb1/vN0C3w21maLd6KFrKf/jFNPVqR6EKYgN2xZw5yceiyXzM
+	 80BTE+CFT60XCSIOstJsBsXC6AjldNgAyO5yw3gBhGYlpk22wU0sdHDIsfaejvKcJemON
+	 WtAoCbRkpauY4gdzPXb2Onue26IsCQ11HLx//CpYMKepXKLzd174Vx5B3dsliAYOiLntn
+	 QcQp0FITVX6cE/S6DTD9jQWNBOB7Q+uA1lGSy8+B2vcox/N4UlUFtWGNSXprB4NgzuMdW
+	 IAFgbtzn9JgUb3BOnvZsgDHCKBBV0+XPpSdYx4L6XqgoelPvkEuaLTRi08n4LGf8IIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042885;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ibKoacmzGSb6yFDvBNTUqP87lpPuRi6x/lq4B8tRvnA=;
-	b=4FQQ1+ZwQTv7TizCZrSlWpTJh8iKTXfsmSxV0jK58OKMsOLngtIhtKANvuzqfBfD8MI4
-	 g7VeVT+fAjZ3AbLBQIY9wQpfWuSIf9O+Q2YfTSaIJUToUgx96/mDKcDfwom7Husf2pKvK
-	 Saozkame1sEZCYcsDf2dQh80LXZYTR7fGCGnwh9xiLQhhMrF7MnqRHNNt1rVyOolrgZuq
-	 3nUgJQQ5VefpnSKRCtpk61MpLcNJhjHjJyy985826GInx2+KiZTE0jUmvrwAHbXhXmGAy
-	 XpXaFbm4ExV2SfQaMeNfOx95i+74DREGb2GyiRURwqJ04U46VT478pxG8RuElfefA/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046057;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=61JtZi2NoanzeoBPqAMhAAdw59ycLK0Q3+F1oEaEe48=;
+	b=Jx/ilh428kDQ2OKKNeXZ7aPgBMZ4nZu3BLdafUgkZ60brKXn//jO9Vjc1HkiLhcisreX
+	 UZ10SQGd9+mz4anNGKdKYMFhDd6grKE1QSvOO6xTaGhPX2Y+Qh5QFKk9hvLg5d1mYJ0He
+	 vcbG1lyfA/nkt6zOnSKdkNOPpO4M4ZhJmj/AUm1lBfbbAzhq1XV4G4luauhs9smXdRc+E
+	 0OIXRMiDdO0yejNmKVl2suzrZXIWn8+2XWC4d4jOJe7F1hu+dwhzYAI13cXQlZwGy2dFh
+	 JW6aXRt9rbflwGcFf/fZ4M66e84k3fRxAMWTyizBY5pfjUBLxkEbU37tJ6VjiTj2Exw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HYeAKcyA;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn3FIuLM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2A6606A31A;
-	Wed, 23 Dec 2026 16:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE2A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7167E606A31A;
+	Wed, 23 Dec 2026 17:14:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HYeAKcyA
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=ibKoacmzGSb6yFDvBNTUqP87lpPuRi6x/lq4B8tRvnA=; b=HYeAKcyATPqSpdQd8XYmj/VKR7
-	QCPykzcRKKHagUVLdRAq0PtcM4sxH5iSkwhCTT+CEteIVP1yEhr0KJNeUMxgfjJq4zwPlsj8bE7/d
-	3Rg7d2G9NK+CwaizaqOb5Mkv1PKQVXt1AxV05eEyOgcu6Vx4hJ8PqfvuwEXOQ2BgZjQnHuXDzMWMC
-	ntFUCxvXn+pqqRgi5fJ3JFvx2UN8q7Oueh2aSSswvSudp4x077IeNYdRaM4qYD5Y6rQnp9ruKToEw
-	N0OXQ+R9pJZ3VsuloVVvhA/UCLibu23kB+X3kbvoCooVZIQFOtMYElCR1BTY6NydOuCRV1nmirOI8
-	mVBt3Z0Q==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgP5Z-0000000DnTY-2Xl7;
-	Wed, 23 Dec 2026 16:21:17 +0000
-Message-ID: <454cbbdb-b198-4617-b1bf-bb073d47dc05@infradead.org>
-Date: Wed, 23 Dec 2026 08:21:16 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn3FIuLM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53AEE1F000D9;
+	Wed, 23 Dec 2026 17:14:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798046057;
+	bh=61JtZi2NoanzeoBPqAMhAAdw59ycLK0Q3+F1oEaEe48=;
+	h=From:To:Cc:Subject:Date;
+	b=Rn3FIuLMs/bHx82lYHbxAIOxrFmWMKeDlimOQ+J5MR+Fl0yrawBz423aaHPY1XAbA
+	 U2CeUbcPQNyFySyYURatvMvIrUgcZqgoha73PICsEAgITuh2rK9rLfHMeuY8oCuTOg
+	 5N4XOiKX29TIumPILcVqG/0OymJJ3ms33389b36bLuxysBhnHioefmAWbDJljK7C6T
+	 LwDRaQ4ltvfYKD2bXkw/rRYH08DA3/WEgL7qYWkfYQqN9IhQo5Sza43LPzPBJqj/nB
+	 qZWTdq9Fg6ygUGdwSo+vzE4X3/xXNCx0X7ZpzTmyekKFH9HYX5RXJQOr1boksZtUpX
+	 M6g/w3nGw7X7A==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: akpm@linux-foundation.org,
+	corbet@lwn.net,
+	linux-api@vger.kernel.org,
+	pratyush@kernel.org,
+	rppt@kernel.org,
+	tatashin@kernel.org
+Cc: graf@amazon.com,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	liveupdate@lists.linux.dev,
+	rdunlap@infradead.org,
+	skhan@linuxfoundation.org
+Subject: [PATCH v7 0/6] liveupdate: Add LIVEUPDATE_SESSION_FREEZE ioctl
+Date: Wed, 23 Dec 2026 12:13:54 -0500
+Message-ID: <20261223171414.2923988-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,55 +67,67 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] docs: iio: Link to the hwmon documentation
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Jared Frazier <cscidev001@gmail.com>
-Cc: jic23@kernel.org, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, linux-iio@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261223112013.46640-1-cscidev001@gmail.com>
- <ayvvhHYsyznUUvFB@ashevche-desk.local>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <ayvvhHYsyznUUvFB@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+
+LUO freezes sessions serially during kexec. This series adds
+LIVEUPDATE_SESSION_FREEZE so workloads can freeze their sessions in
+parallel as they pause before reboot, reducing blackout time.
+
+By default, a frozen session remains tied to its FD. Closing the last
+FD rolls back the freeze and releases the preserved files. Keeping it
+open lets LUO skip the freeze callbacks at kexec.
+
+Userspace can set LIVEUPDATE_SESSION_FREEZE_COMMIT on the initial freeze
+or on a later call. LUO then serializes the session and its FLB
+dependencies immediately, allowing the owner to close the FD and exit.
+
+Commit is irreversible. If the update is aborted, LUO retains committed
+sessions for the next KHO-enabled kexec. To allow rollback, freeze all
+sessions before committing any of them.
+
+Changelog:
+v7:
+- Defer lazy kho_block linking to kho-ro (Mike).
+- Reuse the outgoing session rwsem for FLB serialization (Mike).
+  Cache each FLB slot and take the registration lock once per session.
+- Allow COMMIT after freeze and propagate serialization errors (Mike).
+- Drop the unnecessary copyout to avoid -EFAULT after commit.
+- At kexec, reserve slots and freeze files before committing any more
+  sessions. Restore the iterator and block counts on failure.
+- Clarify commit lifetime, rollback and concurrent file access (Mike).
+- Test both COMMIT paths only in VMs and report actual return values.
+- Verify that COMMIT preserves the memfd position captured by FREEZE.
+
+Link: https://lore.kernel.org/all/20261118212845.2855249-1-pasha.tatashin@soleen.com/ # v6
+
+Pasha Tatashin (6):
+  liveupdate: Move file_set_ser handling to luo_session_serialize()
+  liveupdate: luo_session: support incremental session serialization
+  liveupdate: luo_flb: serialize outgoing FLBs incrementally
+  liveupdate: Add LIVEUPDATE_SESSION_FREEZE ioctl to freeze sessions
+    early
+  selftests: liveupdate: Add unit tests for LIVEUPDATE_SESSION_FREEZE
+  selftests: liveupdate: Test LIVEUPDATE_SESSION_FREEZE across kexec
+
+ Documentation/userspace-api/liveupdate.rst    |   9 +
+ include/linux/kho/block.h                     |   2 +-
+ include/linux/liveupdate.h                    |   6 +-
+ include/uapi/linux/liveupdate.h               |  47 +++-
+ kernel/liveupdate/kho_block.c                 |  27 +--
+ kernel/liveupdate/luo_core.c                  |  21 +-
+ kernel/liveupdate/luo_file.c                  | 121 +++++-----
+ kernel/liveupdate/luo_flb.c                   |  91 ++++----
+ kernel/liveupdate/luo_internal.h              |  21 +-
+ kernel/liveupdate/luo_session.c               | 207 ++++++++++++++----
+ mm/memfd_luo.c                                |   5 +-
+ .../liveupdate/lib/include/libliveupdate.h    |   1 +
+ .../selftests/liveupdate/lib/lu_utils.c       |  13 ++
+ .../testing/selftests/liveupdate/liveupdate.c |  48 ++++
+ .../selftests/liveupdate/luo_multi_session.c  | 150 ++++++++++++-
+ 15 files changed, 571 insertions(+), 198 deletions(-)
 
 
-
-On 12/23/26 7:57 AM, Andy Shevchenko wrote:
-> On Wed, Dec 23, 2026 at 12:20:12PM +0100, Jared Frazier wrote:
->> Link both mentions of hwmon in the IIO introduction to the hardware
->> monitoring documentation. Rewrap the paragraph to keep the source lines
->> within 80 columns.
->>
->> I proposed the links and chose the final line breaks. I used an LLM to
->> interpret the kernel's submission guidelines, suggest the Sphinx link
->> syntax, and draft the commit message.
-> 
-> Move this paragraph to the comment block after '---' line below.
-> 
->> Assisted-by: LLM
-> 
-> No tag is required.
-> 
->> Signed-off-by: Jared Frazier <cscidev001@gmail.com>
-> 
-> ...
-> 
->> +:doc:`hwmon <../../hwmon/index>` and :doc:`input <../input>` subsystems.
->> +:doc:`Hwmon <../../hwmon/index>` is directed at low sample rate sensors used to
->> +monitor and control the system itself, like fan speed control or temperature
->> +measurement. :doc:`Input <../input>` is, as its name suggests,
-> 
-> Wouldn't be better to use full pathnames as other documentation files do, like
-> Documentation/hwmon/index.rst?
-
-Yes, please. automarkup will pull the titles into the generated output.
-
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
 -- 
-~Randy
+2.98.0.rc2.307.g244b56dba8-goog
 
