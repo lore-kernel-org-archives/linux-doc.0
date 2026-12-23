@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036875;
-	b=0CXzerndMYauU2rpriDFRUxUlwroD2bpNBBLtq5RWmHaZ+5+52C3yOJ1M8FoaqxWssqz
-	 /whcd2fsWIKj4iKZ20FCu6SxpJVWJLaNmYK08Kb05Plq5EulZc6fVcAz35heGhHTnTFug
-	 RdavUG9XwSrlN68pZyK9AcS1BGYmDPPsEYq9rPZ5ZOIm+QlwMSZPY3bif+RccKshBk6QZ
-	 z5IfaG9GykSrPJ5lfZw3aLlYQWPYdaoJFTRU0P72Kk/m+3aFL01+N7LH0u+3lHkjm2hRY
-	 EvzgE13U9IWPVFUGsKNW+JLCyEz+/ON2Amxe0GtkHm9gJ+9wx3lOVQ31IV0yS1AUfnA==
+	t=1798040940;
+	b=CJR9OZfTlHCgAHT944XBkFwz8bFaxystYLsO20BHTQVhNcrF636+YdZHtT5II1RqzDwZ
+	 y7MZ8Ry48SmGvPXwEFPpaTRYhjRjkHVQSkPKvbmkgZp4BR1lis2tvgOedvYbgYHtiDef7
+	 Ml9V81ooxgrVWM8jNtvSaCKmhAMR4UgbimA2u1HElzi+D9JKXCrMsX7wSs9epwhtN5pfK
+	 Z51JFK1XtB3i3k/qWifXq6Clxiil7e7oBeLUaWP+n2aZhYk8954Nxe+EQTh/3OfdCu3Py
+	 ZvMcfYkiMFx6Wo8fsDv9ynfBxzh4/H4nxS5ys8pPlFuMPvb+quLxilWtMK++tFzq/ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036875;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Q3sHD0EwGMDh9nHQBMrQNFrcuDUk1+A5aoxOBE++I/k=;
-	b=AihDNvC6bWwNptKnJRbxnAueuEkWVXAK6CaeEqEBAyjOtCxDz7W/Ad0IO0WYxwOCkjeC
-	 e+UUNHBV2HCMLlIPZq8MZBpkU/HZz2rY1x9opm+14I12YAExy9iKdKi5dCUExtY+ERw6E
-	 veLl0mHc1X2XCPE8mdJ5FLEEhJBCABz7aOwKwvIrkGU/uXoTfOWC9T0sg0v6jAWOH3VQM
-	 a2ArXjSocHl9DYPBzl7ehhGhaaWq6NoUBp1mv/Dat8jKQwf/ZLbgaesiwg4s1Kc0xNh49
-	 W91dIDYNDlxAWnmDIm7qF4ISfTvw7jvyw5qkkpBfKuNSlGoHwRDBALt1LfDVOoKCMqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798040940;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=regBQhwUqfrVaUSuBAKCc5kKWjmN0igLtPiObzBRTF4=;
+	b=hylQeEVYCvn9BDdN/owJB8/DU/jMJWJB7oTYu/hh/oq4A/u5WD6Ni0ItHDqzD/o+xAqr
+	 Gstzq3wgGDfhWkmfcemK5doilDZqavBcgRR0PGZLbgLQjHVNTpFeEYCDmGI+ILsWb9FT6
+	 sj2d7fSUYl6NCaEVIDNw4dI+eWsk0t7RidC0iBS3pmzs3XukOfiXJhS3zEEpMoD4t+afz
+	 LiBZaLkIw1yxYnV38Suxso6XI6IxHhhoY46CW7NLrtHdKfSefJOU7LKqK4J5J4qYtckVI
+	 WLsX5Jppm2+7iPkMYSsJLOOB/Fmec5A7GW+PQaI/F1A33KkRGF3eQa0UVznXcEwqrZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQSx1wEr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnTmxnWr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F094606A31A;
-	Wed, 23 Dec 2026 14:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B70A606A31A;
+	Wed, 23 Dec 2026 15:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQSx1wEr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9AA31F000D9;
-	Wed, 23 Dec 2026 14:41:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnTmxnWr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8035C1F000D9;
+	Wed, 23 Dec 2026 15:48:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036874;
-	bh=Q3sHD0EwGMDh9nHQBMrQNFrcuDUk1+A5aoxOBE++I/k=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=eQSx1wEr2IE1/zJPiWBQDMuRNXJb35GM0jx15Krkec11VykB1GeFo6Bvmt6NUKiRz
-	 A8dmM4ZueHM3ksTCKF2wIcexhN/JDEGHJIat8/WBR206HxFwibhHGlNVHu73znWg5u
-	 vRUVA4f1kLEKpeoDFlu3SRRZzs2bcJNd7ohXxTQDdRMsxaHarn6M6zksZ2ugCOvyrs
-	 fHcL6vuC5bJ5QE2dtBnu4mmSnu9OEc4j/mMibRigI/OH+EiR9Bz1G+aWUrBVCGTRbP
-	 Rky3a898eCedoS4X6hxKR4hdgh8or+YdfxOHTaZ/H9NCWZc75gx1TVoFXzvz6qMDSb
-	 GJAVUAP1w7z8g==
-Message-ID: <3a296aa8-8dde-44d8-8914-9db51efeb270@kernel.org>
-Date: Wed, 23 Dec 2026 15:41:08 +0100
+	s=k20260515; t=1798040940;
+	bh=regBQhwUqfrVaUSuBAKCc5kKWjmN0igLtPiObzBRTF4=;
+	h=From:To:Cc:Subject:Date;
+	b=VnTmxnWrFX9LUkk9bIOY9mRSDXYATfb9q/NK34D+Xss5OENZuYH+eABdjD8TufWkb
+	 gS/EiIx3lEfp4l3OOetHhLrndyRCyDeauQRzQ1HI1/O2W1HY26RVPpN+5rlzuppBP9
+	 NsEuTvaRtkRqJ2vbKpg+ECBJua3HEmrbKXye1RyeK6Oyy2X1S4jvovyAaS3z1Te66m
+	 W+YsVq9GMG7nhAqAbPb/i/UBQPGnjZdwhiJt1LVcZKOzesE1XTTpqIw7PJ9bHnXDRl
+	 Xakk2Y9C/DSrEgQhUetd8tHoKGpeic66BjZ6B/SPG/AMs6lOR/YW7SGXNw6dAe7GU/
+	 xkQdin+PC6hUQ==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: corbet@lwn.net,
+	linux-kernel@vger.kernel.org,
+	liveupdate@lists.linux.dev,
+	pratyush@kernel.org,
+	rppt@kernel.org,
+	tatashin@kernel.org
+Cc: linux-doc@vger.kernel.org,
+	rdunlap@infradead.org,
+	skhan@linuxfoundation.org
+Subject: [PATCH] docs: ioctl: update the liveupdate ioctl range and contact
+Date: Wed, 23 Dec 2026 10:48:57 -0500
+Message-ID: <20261223154857.2321076-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -51,71 +62,35 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] sched: Replace nr_pinned offset hack with a dedicated
- per-CPU counter
-From: Vincent Mailhol <mailhol@kernel.org>
-To: Qiurong Fang <fangqiurong@kylinos.cn>, Ingo Molnar <mingo@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>,
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
- linux-kbuild@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- linux-doc@vger.kernel.org, Luis Augenstein <luis.augenstein@tngtech.com>,
- Maximilian Huber <maximilian.huber@tngtech.com>, linux-kernel@vger.kernel.org
-References: <20261216100618.853347-1-fangqiurong@kylinos.cn>
- <c3aa06df-22e2-4f41-81d4-c8322e479d50@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=mailhol@kernel.org; keydata=
- xjMEZluomRYJKwYBBAHaRw8BAQdAf+/PnQvy9LCWNSJLbhc+AOUsR2cNVonvxhDk/KcW7FvN
- JFZpbmNlbnQgTWFpbGhvbCA8bWFpbGhvbEBrZXJuZWwub3JnPsKZBBMWCgBBAhsDBQsJCAcC
- AiICBhUKCQgLAgQWAgMBAh4HAheAFiEE7Y9wBXTmfyDldOjiq1/riG27mcIFAmrTM8wFCR1O
- HxcACgkQq1/riG27mcJ2KAEAhG19xBSkjiA9dtatvq2WJnGaes4SUmY+LSn7dh1Lf7YBAIwB
- lsMMmigMTk3Qgwymg1nT+Z8z1Owc/TGtRlo4ZcwMzjgEZx4y8xIKKwYBBAGXVQEFAQEHQJrb
- YZzu0JG5w8gxE6EtQe6LmxKMqP6EyR33sA+BR9pLAwEIB8J+BBgWCgAmAhsMFiEE7Y9wBXTm
- fyDldOjiq1/riG27mcIFAmrTNKcFCRUFdT0ACgkQq1/riG27mcLEVwD/VmnQtTf6yhowaIFj
- AjUtwiyQz9ja4NRu9GOvz/pb2L8A/3QcADR0dcxADGsmOiBpN2M9KI7nqdNIq3VPM/3/5fcB
-In-Reply-To: <c3aa06df-22e2-4f41-81d4-c8322e479d50@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 at 19:25, Vincent Mailhol wrote:
-> On 16/12/2026 at 11:06, Qiurong Fang wrote:
->> From: fangqiurong <fangqiurong@kylinos.cn>
->>
->> migrate_disable()/migrate_enable() are inline in include/linux/sched.h
->> but update rq->nr_pinned through a generated offset constant because
->> struct rq is incomplete there. Replace it with a per-CPU variable
->> rq_nr_pinned. The runqueue address is no longer computed;
->> CONFIG_DEBUG_PREEMPT adds a __this_cpu_preempt_check() call, and runtime
->> behaviour is unchanged.
->>
->> This removes rq-offsets.c, its Kbuild rule, the generated include and the
->> remaining references in the kbuild docs and SBOM script; the missing-syscalls
->> rule now depends on $(offsets-file) instead of $(rq-offsets-file).
+The ioctl registry lists only 0x00-0x0f for liveupdate, but session
+file descriptors use the same type (0xba) with commands starting at
+0x40. Extend the existing range through 0x4f to cover both interfaces.
 
-Meanwhile, commit 7e9b69c59428 ("kbuild: make rq-offsets-file an
-explicit preparation dependency") added a new dependencies to
-rq-offsets-file in the Kbuild at the root of the project.
+List the Live Update Group and its mailing list as the contact instead
+of an individual maintainer.
 
-You now need a to add an additional:
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+---
+ Documentation/userspace-api/ioctl/ioctl-number.rst | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  sed -i "s/rq-offsets-file/offsets-file/g" Kbuild
+diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+index dbe462040999..cd931b113cd9 100644
+--- a/Documentation/userspace-api/ioctl/ioctl-number.rst
++++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+@@ -385,8 +385,8 @@ Code  Seq#    Include File                                             Comments
+ 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
+ 0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
+                                                                        <mailto:linux-hyperv@vger.kernel.org>
+-0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
+-                                                                       <mailto:pasha.tatashin@soleen.com>
++0xBA  00-4F  uapi/linux/liveupdate.h                                   Live Update Group
++                                                                       <mailto:liveupdate@lists.linux.dev>
+ 0xC0  00-0F  linux/usb/iowarrior.h
+ 0xCA  00-0F  uapi/misc/cxl.h                                           Dead since 6.15
+ 0xCA  10-2F  uapi/misc/ocxl.h
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-to your patch.
-
->> Signed-off-by: fangqiurong <fangqiurong@kylinos.cn>
-> 
-> Thanks for this v2!
-> 
-> Reviewed-by: Vincent Mailhol <mailhol@kernel.org>
-
-(you can keep the Reviewed-by tag if you send a v3).
-
-
-Yours sincerely,
-Vincent Mailhol
