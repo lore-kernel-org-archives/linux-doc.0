@@ -1,55 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798069325;
-	b=JSAPUmWVxoc1pHqCY2q6eaydvitIQaUgsw4Sy84jbPRvC6F7qLe1gzJEWIyr1eC19Q8F
-	 ale0b2zDzf4IZUh0xo/d0gOqhIt7ga5jibWQBrtHZ3A6wIbQkCrxy0CWUILtW3KtMtclM
-	 pzpYEL3hHW4At2BYrEn2mAIYOY9EKoqd2+eiBaeoCy5JrHIcHF+qSTHAPJCJLqNX+Mj7M
-	 g2zrgaaYKA092GHAOZvrMoze3h6aLx80Law1YYzdkd+NzHb9qvvv90pX88V+b8PHgjvaC
-	 53l60PxPajj+GdQnYVTLcDcHFnOMcbWM0OGYokZ7sEk0AjAGISVc14qx0FWqIubJAaA==
+	t=1798069754;
+	b=IrDSCpBBl8u6Xgmz+UEe8i31igkSie9mJW7Q3rY9GK3tYF8nO8C1jjgTGluva/8OcZIN
+	 2F6/4MRsiwLtkGWTy4EE9izHR0IBOCuKuJ09LksAxK64NgXpZoZ29sbaxkC9jjurxsJLW
+	 uzFzLmRA3U29pi8IpAUCbeXu5a4/S/U7L/6K3JuPa48owt9Ffqy40Zpem+t9wAeHHHgPj
+	 qdZWygp6D2MCvDjHFpMh1NSvdOWVph97Nu8n+o/nTeyI04HbWN7oBDSWdrEfSov1emIHJ
+	 V84ZRjxw9ou0PyhM2La2rwb+7dnltXms1ja6Sgyv7oJYxMSvyhMn+ZbRun1WbahnGMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798069325;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XKT+eZpJnT1uK2guzSMfDnE/C7oAVm+oHqeLkPfRzYM=;
-	b=a8XG45kKKFdS1OfoDDNb2g1+51t0Zo0cCAuqsQTGjogab5qVSN48FfKFZlvNuu3NNYws
-	 t2pykeG646qFXM1uC1ycfem9wotnKisQv/3DQF4IAh2V1jmcIa/Zn+HcZbRbUkcsFwHVo
-	 AaWknobr3nhF7/+oiSVUP+KBxTxD2IbMXoOIxKTK6YhkpZlQTLxl8m4orqW0tJ5iXul0v
-	 +ElwKwHt4osAn6O6gU4C2tP/BWL18AKSm2wsr5ZGNGWqx/sh71yDdy7IQ7cq9IqvhhlkR
-	 Bgcbw2oK/QnmADoDt4dioik/u75DFSSE8qVh7llJfP37lxIKCEWgEfXOo5wVTSLGEEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798069754;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OkLhBgfbdzrCDnhjIS3DvGKi7mWN2JlVxKp73IzM4Ew=;
+	b=1dGOLLZwaJe5sTouU14+/od+R7KlvA1Y1gRHoztQMSY/S4gLc+Smp6mlC6iTtelWh86T
+	 YW/mjv2XT3DzCBh+eqQ4t5OTDWL0Z5xC9Fwi5DkHvT4blgHvLDpWXW3cOiqVHQGp2jNyG
+	 VIb3CjKPSLUveUJEycMg0e116jrn8CAPOX3PE/93iDXHk1vLHHNh0PDI2XpUUigzdcn4k
+	 Ba+aLuZk9lW0bDqi6Af3YiwKiO0LFWMCDp4/TniNOAcxIWadnZPaM09cEyWghnlAkrdvk
+	 rCdPlyB3zje4KBNR2CO3lzje3jmM34q1oMxHSAG+mqeqc0Y6ZW1XCc/1BymJDCW28sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSn6r2lb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=WIDz4zl1;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D5A606A339
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 23:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB8D606A31A;
+	Wed, 23 Dec 2026 23:49:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AB8D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSn6r2lb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51FC1F000DE
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 23:42:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798069324;
-	bh=XKT+eZpJnT1uK2guzSMfDnE/C7oAVm+oHqeLkPfRzYM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FSn6r2lb/ijJ8C56CJGSfj9uaoeFRbT5ctqs+YqtYb0WPEN5A2wgKrVbqWaow4M/H
-	 ZWvStQyLOqV8CLRwwteMckCXNhz4V6VzVRJwaPwaC/b49nbOB1JWJFqKHkXZiYy7Xy
-	 5YbeHAvZieCoOKTeHzjndl6uYjVLqkXo3ZyZCMidloUOOghqzb5JyNm5o9qLzHkvYC
-	 AksZeDvBcDuwn/rtFkrjBfi3WtUUMillooZoiuqR4vjIy3Y6BqfPc/tE6iYtexn3v1
-	 mVD0YAB/NKE3nMcjL/LTOVoQRM58+pNMR0aj6gf9PEbNfWelapWwnXrnVEeYtX4wg5
-	 HSetJbMAcp8Xg==
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-952e8420bdbso218500685a.2
-        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 15:42:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGlfrsTSWUPopGflArWlMxv0qVW7baQo+ZfYfpT+bPcCGpm46hnT2IlBYNNR4xuTa1iMbbH77zEgdo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+Ej1f16eQDeBB/70jDAzKu38Ofw9rOgTRPItHo+fdCeRDD+hi
-	RsVolUs9gufEKlPvCPYGaNfP38otUlYFqTA0SgusdlRDnZUvsoTNxmENikPNSV7bTQj2zQ8sqZy
-	6QkCUhDg5WeAIRBDLWBhWHP7l0VbSIl8=
-X-Received: by 2002:a05:620a:40cf:b0:94e:160d:f4f with SMTP id
- af79cd13be357-9562c5d0eabmr1324744785a.31.1798069323915; Wed, 23 Dec 2026
- 15:42:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=WIDz4zl1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:From:Reply-To; bh=OkLhBgfbdzrCDnhjIS3DvGKi7mWN2JlVxKp73IzM4Ew=;
+	t=1798069753; x=2113429753; b=WIDz4zl1dXErYP8aF6R/Go44YgHvRn3oF7ExTXCI005tKhG
+	/SK9BL82qpvbQKdsRP6vf5d4dKkVwqoPBg+nfZVR+m/83//wYtlmebqW+2brovzAK3Vfrq16nO0fn
+	/M0nkT8MJJSOwy1DRZwXlApSa1w6LiUTF7HUaxgBn7QJRzkzCPqTLwCDzIQP2p0AE81Wp3+0vhzqv
+	tSbzhL1I7ch8uHhZXs3mkLaIjLVsIrDcHpMMDtpsSmyha+4U+7c11mrEWrgQKpCIa78DZd/By06la
+	kP1SaI4OdP5o9JPx4Wox06WNFjYG0XrgGYpXda78TvsLaeZ++2U4cf7W5YNFD83w==;
+Received: from [177.62.247.34] (helo=localhost)
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <gpiccoli@igalia.com>)
+	id 1xgW4s-00000009dtZ-3rbf;
+	Thu, 24 Dec 2026 00:49:03 +0100
+From: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+To: linux-trace-kernel@vger.kernel.org
+Cc: rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	kernel@gpiccoli.net,
+	kernel-dev@igalia.com,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	Mauricio Faria de Oliveira <mfo@igalia.com>
+Subject: [PATCH] tracing: Add panic event trigger
+Date: Wed, 23 Dec 2026 20:48:35 -0300
+Message-ID: <20261223234849.118957-1-gpiccoli@igalia.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,93 +73,168 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
- <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
- <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com> <CAD0eUrZVEPfJ3sfyP3Oy=p8_d8w3txCMoodZ9a9R45wsZHbnrA@mail.gmail.com>
-In-Reply-To: <CAD0eUrZVEPfJ3sfyP3Oy=p8_d8w3txCMoodZ9a9R45wsZHbnrA@mail.gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Thu, 24 Dec 2026 07:41:52 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4z41WvGm-pjAKqeK4YLmycsuh=qaHpi8vBdAQX5r28FSg@mail.gmail.com>
-X-Gm-Features: Aa3M54qkPgLUe8wGJRtVQSTXkixFwZNm-IjOJXLtLPX_WnhcFIzthOzfNCDEW0A
-Message-ID: <CAGsJ_4z41WvGm-pjAKqeK4YLmycsuh=qaHpi8vBdAQX5r28FSg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
-To: Chuanhua Han <hanchuanhua802@gmail.com>
-Cc: Suren Baghdasaryan <surenb@google.com>, Kairui Song <ryncsn@gmail.com>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Chuanhua Han <hanchuanhua@xiaomi.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
-	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
-	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 8:40=E2=80=AFPM Chuanhua Han <hanchuanhua802@gmail.=
-com> wrote:
->
-[...]
->
-> >
-> > Another detail that seems very fragile in this series is walking the
-> > VMA tree while dropping mm_users. AFAIK we never walk the VMA tree
-> > this way anywhere else and I think that conceptually doing this is
-> > wrong. You explain why it is safe today with regards to exit_mmap()
-> > path but this sounds like a side-effect of the current implementation
-> > and could easily break.
->
-> I don't want to keep relying on that ordering in exit_mmap() either.
-> mm_users was dropped early because of commit d14514c66cb9 ("mm/vmscan:
-> prevent MGLRU reclaim from pinning address space"): a walker preempted
-> in the middle of an mm shouldn't hold up exit_mmap() of a killed
-> process, and pinning mm_users for a whole round brings that back. The
-> current way avoids it by keeping the tree alive through a locked VMA,
-> but Sashiko already found a data race there: exit_mmap() clears
-> MT_FLAGS_USE_RCU in mt_clear_in_rcu() before free_pgtables() waits for
-> walk->locked_vma, so a later RCU lookup can race on mm->mm_mt.ma_flags.
->
-> Both ways have a cost. I'd rather not go back to pinning mm_users for
-> the whole round, so if there is another way to keep the tree valid,
-> that would be better. Otherwise, would pinning it for the round be
-> acceptable? I'll rework this once we agree.
+Event triggers let an action run when a trace event fires, gated by an
+optional filter on the event's fields - for example, there is the action
+"stacktrace" to show the call trace of such event. Being able to panic on
+a trigger is very useful to stop the system at the exact moment some
+filter-expressed (and potentially rare) condition occurs, so that the
+state can be captured by a kdump or pstore, for example. This can be
+useful as a form of soft watchdog, helpful when working with remote
+systems - just set the panic trigger at points where odd failures might
+occur, and if the conditions ever occur, system panics and not only have
+the panic data collected, but automatically reboots as well, if that is
+configured by the remote operator.
 
-I guess we could do two things here:
+Add a new "panic" trigger command that calls panic() when the (optionally
+filtered) event fires - example:
+  # echo 'f foo%return ret=$retval' >> dynamic_events
+  # echo 'panic if ret == 0' > events/fprobes/foo__exit/trigger
 
-1. Pin mm_users for each round rather than the entire mm walk.
-2. Check if the mm is going away while scanning PTEs and stop aging
-   early.
+It is registered as a post trigger, so the triggering event is committed
+to the ring buffer before the panic happens. The command reuses the
+generic trigger helpers and, like the other simple commands, is limited
+to a single instance per triggering event. It can also be armed at boot
+time via the "trace_trigger=" kernel parameter (for events that exist at
+boot) or via boot-time tracing (bootconfig) for dynamic probe events.
 
-We already do something similar in reclaim:
+Suggested-by: Mauricio Faria de Oliveira <mfo@igalia.com>
+Tested-by: Mauricio Faria de Oliveira <mfo@igalia.com>
+Signed-off-by: Guilherme G. Piccoli <gpiccoli@igalia.com>
+---
+ Documentation/trace/events.rst      | 45 +++++++++++++++++++++++++++++
+ include/linux/trace_events.h        |  1 +
+ kernel/trace/trace_events_trigger.c | 41 ++++++++++++++++++++++++++
+ 3 files changed, 87 insertions(+)
 
-https://lore.kernel.org/all/20240710083641.546-1-justinjiang@vivo.com/
+diff --git a/Documentation/trace/events.rst b/Documentation/trace/events.rst
+index 88a9099f1688..ba1db9f5bc32 100644
+--- a/Documentation/trace/events.rst
++++ b/Documentation/trace/events.rst
+@@ -604,6 +604,51 @@ The following commands are supported:
+   Note that there can be only one traceon or traceoff trigger per
+   triggering event.
+ 
++- panic
++
++  This command causes a kernel panic whenever the triggering event
++  occurs, as if panic() had been called at that point. It is meant to
++  catch a rare condition, expressed as a filter, and stop the machine
++  exactly when it happens so the state can be captured by kdump or a
++  pstore, for example. A typical use is a return probe on a function
++  that only occasionally fails, combined with a filter on its ret value.
++
++  This is a "post" trigger: the triggering event is committed to the ring
++  buffer before the panic, so it is present in any trace dumped on panic
++  (see ftrace_dump_on_oops in Documentation/trace/ftrace.rst).
++
++  The following command panics the kernel when a kmalloc request happens
++  with a size >= 64K::
++
++	  # echo 'panic if bytes_req >= 65536' > \
++		/sys/kernel/tracing/events/kmem/kmalloc/trigger
++
++  To remove the above command::
++
++	  # echo '!panic if bytes_req >= 65536' > \
++		/sys/kernel/tracing/events/kmem/kmalloc/trigger
++
++  The panic trigger can also be armed at boot. For an event that already
++  exists at boot time, use the "trace_trigger=" kernel command-line
++  parameter::
++
++	  trace_trigger="sched_switch.panic if prev_pid == 0"
++
++  For a dynamic event (kprobe/fprobe) the probe does not exist yet when
++  boot triggers are applied, so "trace_trigger=" alone is not enough; use
++  boot-time tracing (bootconfig) to create the probe and attach the action
++  together. This needs CONFIG_BOOTTIME_TRACING and CONFIG_HIST_TRIGGERS::
++
++	  ftrace.event.fprobes.myprobe {
++		  probes  = "some_func%return ret=$retval"
++		  actions = "panic if ret == 0"
++		  enable
++	  }
++
++  See Documentation/trace/boottime-trace.rst for details.
++
++  Note that there can be only one panic trigger per triggering event.
++
+ - hist
+ 
+   This command aggregates event hits into a hash table keyed on one or
+diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
+index 3c684bd9b4bc..1b69cc095894 100644
+--- a/include/linux/trace_events.h
++++ b/include/linux/trace_events.h
+@@ -737,6 +737,7 @@ enum event_trigger_type {
+ 	ETT_EVENT_HIST		= (1 << 4),
+ 	ETT_HIST_ENABLE		= (1 << 5),
+ 	ETT_EVENT_EPROBE	= (1 << 6),
++	ETT_PANIC		= (1 << 7),
+ };
+ 
+ extern int filter_match_preds(struct event_filter *filter, void *rec);
+diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
+index 96203ba72ab9..ad96a49909ae 100644
+--- a/kernel/trace/trace_events_trigger.c
++++ b/kernel/trace/trace_events_trigger.c
+@@ -1662,6 +1662,46 @@ static __init int register_trigger_stacktrace_cmd(void)
+ static __init int register_trigger_stacktrace_cmd(void) { return 0; }
+ #endif /* CONFIG_STACKTRACE */
+ 
++static void
++panic_trigger(struct event_trigger_data *data,
++	      struct trace_buffer *buffer, void *rec,
++	      struct ring_buffer_event *event)
++{
++	panic("event trigger\n");
++}
++
++static int
++panic_trigger_print(struct seq_file *m, struct event_trigger_data *data)
++{
++	return event_trigger_print("panic", m, (void *)data->count,
++				   data->filter_str);
++}
++
++static struct event_command trigger_panic_cmd = {
++	.name			= "panic",
++	.trigger_type		= ETT_PANIC,
++	.flags			= EVENT_CMD_FL_POST_TRIGGER,
++	.parse			= event_trigger_parse,
++	.reg			= register_trigger,
++	.unreg			= unregister_trigger,
++	.set_filter		= set_trigger_filter,
++	.trigger		= panic_trigger,
++	.count_func		= event_trigger_count,
++	.print			= panic_trigger_print,
++	.init			= event_trigger_init,
++	.free			= event_trigger_free,
++};
++
++static __init int register_trigger_panic_cmd(void)
++{
++	int ret;
++
++	ret = register_event_command(&trigger_panic_cmd);
++	WARN_ON(ret < 0);
++
++	return ret;
++}
++
+ static __init void unregister_trigger_traceon_traceoff_cmds(void)
+ {
+ 	unregister_event_command(&trigger_traceon_cmd);
+@@ -1994,6 +2034,7 @@ __init int register_trigger_cmds(void)
+ 	register_trigger_traceon_traceoff_cmds();
+ 	register_trigger_snapshot_cmd();
+ 	register_trigger_stacktrace_cmd();
++	register_trigger_panic_cmd();
+ 	register_trigger_enable_disable_cmds();
+ 	register_trigger_hist_enable_disable_cmds();
+ 	register_trigger_hist_cmd();
+-- 
+2.50.1
 
-It checks mm_users and check_stable_address_space() to avoid
-reclaiming anon folios that are about to be freed.
-
-MMF_UNSTABLE is set quite late in __oom_reap_task_mm().
-Since false positives are fine for aging, can we check
-SIGNAL_GROUP_EXIT instead, like we do in __task_will_free_mem()?
-
-Something like this, with RCU held and mm_users pinned:
-
-static bool mm_likely_exiting(struct mm_struct *mm)
-{
-#ifdef CONFIG_MEMCG
-    struct task_struct *task =3D rcu_dereference(mm->owner);
-
-    if (!task || (READ_ONCE(task->signal->flags) & SIGNAL_GROUP_EXIT))
-        return true;
-#endif
-    return atomic_read(&mm->mm_users) =3D=3D 1;
-}
-
-Thanks,
-Barry
