@@ -1,99 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052921;
-	b=oMTkkZ9lmAtm85XykN6VMhn913eCBLgwC3dAvhSzCyCEu/TfL9aYYfbltUaATg1X8kxA
-	 dj0UJBInsCUu5GwNI3T3fF+5LdoltuW2DIW5fqnCYqUuxKccz1tbzy66cu64BWOHIKtkG
-	 0KNdUM/iNqOQL2P+dnv7viXOQjCWWmFH2UcUIRPhZ+3HNrHH/yqhZF2nk2bMNDw9EKqVk
-	 Ys/nK4JfQmf6gW/A7QmY9ELUG5LzViLZirb2wE2KnRZYoiDRPvcqn5GHAKMqz8ANNeh8s
-	 eM/oGW6e6pxJsaJzaTjYiYAMFy6iL/ntwo8Od9EMGVM55lnA+bAaLvwvWXWqgybr28A==
+	t=1798053246;
+	b=yjA3I1VjCO2AdUBcrrw5hpxrK9tTZfpz1mFY6qBuS0eODPnAW0W/rWr+LJirRMVRKYgM
+	 vEmWcLOecKf6mBplYI7dBrvRUN7/2ADJUlRvLNd7KWpylEaFZFwtB4M71D5xWJPp4TdvA
+	 lmo2cz9Lg7eKNDBu0FPrBegWp2gHr0gDjrecRlp8s6yQht+nQM9gtt9ZwProrn+jrj3Ty
+	 zv8szZWIBB01mBB2ECGRlM5oqAmUHSmRV8Cf2mHA95LelPVb9dwlwNxW4yP24Iehva3Fd
+	 GPduuB9tWJb7J0R6y4wnCA897KMsh8EN6OJCLRZO2dXQ3318bMZtR+F9EuDbA1FuTXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798053246;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HK0fin5RrICFFXt6PW8ntMpFDXFm+D4SQ7wUKmF7jPw=;
-	b=s9rZo0Y8gqJuECMzUuigO+YQiRwhqkDOC6FcRVkxUHzxgepcO47JMUMe+5Sbb0y5RUui
-	 wKEoCGv9ZuP3zZEjVUG5gnu0x/dkdxELvqcV85bb/ddZmDFNpCav3//+PokT/idCNl+Wp
-	 t6nTZvQPVP7Xmljkb/1RSJcz/NIcZ4oynjOdp0yFrQNTT9SPRY5Q7dFMvmiTdXion8yUV
-	 GBr6aijm6OhNwWcuNq4HcCBdtvrdmjzPFsHE+TdwuyMp/1S+Pb3bqc5HztTRU+P+GAai6
-	 VmoIT/rUKmEGCUXobyztOzwsay2aMB/kBL947D2xC+lgSbvRjSJAeMPotDFIlf22UcA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=9Vs9zQec8UE3hTDA1gT2Bas0wOeZEMK5+lNcoiCiTK0=;
+	b=b2K4AQHCJBz2p5P2PbBxQu/a6qpJRod8/DBo3F3NyT5D+ox0km0joNHNSIIN4d7dHJBJ
+	 1NeRkhmOIPTmwk+4YaEidvfM/mN66OrC/AKqGNJHdpHvoqVNPXz5/7EsKQ3Nxa1u6M0cu
+	 3c4jDjR2Trj3Y4vzRbpXqkWbKYa7tXoBhtyU4wOotBYBwBSxWeBS3XgkkJ6fZO5MdLlYs
+	 ik5gWPMcnsYx7SU2+73u1ZChW0OgishbboqQdWGIWjLlhCFFZTfNe+hz88UOj4jDFrkD0
+	 fjC4MrZjJJKirzYhLEW+DANNnYhlyV6fO7FboFjlQ15QsyXaxsKQdp8D8jIGfFdHMTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xyd2VZPh;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M8RrPInX;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B14606A31A
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 19:08:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B14606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E48606A680
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 19:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17E48606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xyd2VZPh
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efb90d8790so1444156f8f.0
-        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 11:08:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M8RrPInX
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33713e5e6daso2917141eec.0
+        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 11:14:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798052919; x=1798657719; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HK0fin5RrICFFXt6PW8ntMpFDXFm+D4SQ7wUKmF7jPw=;
-        b=Xyd2VZPhQxUtQ4vH61a7U3lA6V94yU0VYunNhme+QHKk8apBfkrYwoPBYpM41zpDwV
-         PhROj8U7fme4xsZhY1FOl7XsaF0/DzS1t4oHmCLfF+zMy8W/4sY9D8wB7sa3HFR/cezX
-         00IVK2mMckbl0N15nqMMBaTsLMK3IFsEfPpnIaoc9PGeCuPctRE5BJ8rdrgZPvLCVyCu
-         ud8T/9bhRIObkGJms1TW+3zoShZP6nRMPoHf+T374uIdr/hiNjjJZwyV7CBgee4Ywidq
-         d3aacFilZkENftXU+FYhreiZF3QU1CCE46uQqPlU65OqDLWFcRIwtviKhICpCasWN23j
-         2MtA==
+        d=google.com; s=20260707; t=1798053245; x=1798658045; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9Vs9zQec8UE3hTDA1gT2Bas0wOeZEMK5+lNcoiCiTK0=;
+        b=M8RrPInX4Z5eZzMCZBko1xjq15V5PD7GGKG1gyLS+rjGKMLY87AjLjBbl9JzmGIf62
+         X13rGqzJIZ7WG1dAUkmYfF9x5um8e2IV2reONALk/vIvX6+OqM/pOA06ADDhXQnWCoDq
+         JXc56DigSXYHKNkkkgZymoPEEvwMwHdvzSiEbxs2F4L615ozQumtBhWMJfR1VhF1ByuV
+         aqQ6brxMZYkW6Rzdn1WXglJSdw3H9K6oKxaKsD1Tw2LMkI4O4y6hLvMRI8Jv0rPJohHa
+         pSPvNMOb8jWwRfQ+JY5e7W0xKJJ+6R+pPN9ebfhCJc4bBeXgv9sgPFGK21qvCMMroQjn
+         YxPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798052919; x=1798657719;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798053245; x=1798658045;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HK0fin5RrICFFXt6PW8ntMpFDXFm+D4SQ7wUKmF7jPw=;
-        b=kBUYO6o9QsribgHatgr56Gn8Bluzx9tZGMWu50xAMsoDQS9w1zxeBa/6GfyyJsb/m8
-         v9/TjLyKbgVrA4bipVO1QLxXFJ53IOcn0/vMHlgOA5o4diQfACQyJiEexiFlXHT4AXzf
-         MtlwBsVJW4jSEY6CfiaryoAqhv6NbFzkvAC6toD0dZmTld+z3HNsp+5xS1LaXcZvmRNf
-         EIk/PNQLqV4n0wV/gOgpOlNUH17XpVhDNnCzJYU2x41WNzdUreBWyDKApq2uU5ExQxgt
-         kvL/I3GPHuw4lQGavwNJo1LtSDWrAmFAKX9RbNQ0jK+0hzZgRaaCnpKrAlRzU7+JRPQ8
-         6pNw==
-X-Forwarded-Encrypted: i=1; AL+hErF37vtvCDWWAhkYtNeZ0XBJL7AyGtqJaLQJH1MkRWX2zfl5n2A41TVEkHryqpykX3MKkWfIEU5SOWw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGowvC0PPFR27dNrWV+7BTX2cPTalXr8UBAQ0brK3EnYQ651een
-	TBlzUveDQaOJyySCaDg3g/fVE5JlsjzDs8Yb0Z46IsOC+TLvQkywyyT2
-X-Gm-Gg: AZFdTZcwK5UXGekytM+OJA7T7ifJU5txy1cRbC72cwN2EZTYjejg+1jwuqXRDS0hKZy
-	SqSIAVURQrlHYJp7V4+rv1IocKQAtcHdUFW823uMd/YgRbczDesPmn/10p8kSvBpyqn8eiDaKPd
-	PNEGA56qca1R4ABQ3kBkgiePq80eDn4gbecUYjhcHH8sYqniwiEEB8l7yzOUPOkaUuCF4ioJEHj
-	qyQRbhx1kNaRizxBM2nPtReRIcRBK4CnGtxBhwICghXbNU3HYxI60h4klcTu85JDQOu4Z71XpcQ
-	B63V8Q9o2gMTW0/iPCUa4F1JjVt3gxrd3XojNCNRj0y8I2fmQff72JJ5FB2Ci99YaAQ4wlTLdWs
-	/aILhcC+8dDTf0immHrVKHWfXfyyxQEV1UAV8sbgvPYhqA33ayrhcDLUlzlxvJME+9MlmmDu4/E
-	pvcFIKW2kdfYwdQ4QQlJuDNtgw9YgcG530ic/JibL+bEZbEvDFG5AfVewVIUA+U79VdnLQxEqFd
-	nYX08Xockzm+WnKbxxNKmL8phO5gghnQxoevqbLZW43AjV89sP2De1bCu4boG3c32lerV6BpqTl
-	BHfHwJoaPKCbXPMwdMSIudsGF11IjDSgKR7wpOg3BEUVepjCsMtXAuElrw4Vx84DM0nSVYckqlu
-	nw0GVkZwG4jWJQ1ORNtybezDuzDdRPYTG
-X-Received: by 2002:a5d:6608:0:b0:4a6:bc53:246b with SMTP id ffacd0b85a97d-4f00dc052a4mr9954546f8f.30.1798052919009;
-        Wed, 23 Dec 2026 11:08:39 -0800 (PST)
-Received: from lorenzcoder.home (217-149-162-234.nat.highway.telekom.at. [217.149.162.234])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e47cc58sm7632121f8f.36.2026.12.23.11.08.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 11:08:38 -0800 (PST)
-From: Lorenz Barta <lorenz.b.barta@gmail.com>
-To: Thomas Zimmermann <tzimmermann@suse.de>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>
-Cc: David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-doc@vger.kernel.org,
-	Lorenz Barta <lorenz.b.barta@gmail.com>
-Subject: [PATCH] Documentation/gpu: todo: remove completed drm_simple_display_pipe item
-Date: Wed, 23 Dec 2026 20:08:34 +0100
-Message-ID: <20261223190834.102319-1-lorenz.b.barta@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        bh=9Vs9zQec8UE3hTDA1gT2Bas0wOeZEMK5+lNcoiCiTK0=;
+        b=ihFG8bxU34BOj9CuECcMIzL37h8ZAgSWDnHqNaRzGbKe/6wLe695xz0wKKQO1ZUn5l
+         X/8+cK2EqzCwkrrQtFlCbzIg0zO7buq//4W2BqnitWT4x/fWTBD9hdMVRrGcxqPW5iBz
+         +pB4wVWfp6nyMqe6/3UYPW3bxhKllz4YlOvfWNGznpbyDRLQqteMQRhc4RUUTn1jvbp0
+         2h2hIA7xEx8FyHfEfox2VoEW4kIScx2Ttp+QNAbyOQtbIw9l8pFmWzzWqsB0/noozQDa
+         mN2KNESu1PjL6O2dtFYRXUZjfCt6FKGfP5ag/Hyf1WHMJf/31KzNSxm7DgKaNkHfiLg8
+         aPXA==
+X-Forwarded-Encrypted: i=1; AL+hErEonJ5yyn2dGk3omZBIkHwKgbeahQNE9nG2C/LlvZa4/d6Bnwt56fpdcwEBu6IQlk4mP3T15mtU2DA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7usCaSVCn3shswQoRQrnmQJb8GiOp57OUe0j/PIjYGFwhVr2m
+	jm60c1q+P6bBkh+z1A+Sv1nlbFT0v7MzNJDpXOTM59mTAgI0heBTNsyLKR7kuuPqqEorCkqw0pj
+	9ZMYu25n1qnae9tHOaA==
+X-Received: from dyrv48.prod.google.com ([2002:a05:7300:8ab0:b0:38a:dca6:1ac6])
+ (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:693c:2211:10b0:375:7be3:1bbd with SMTP id 5a478bee46e88-38b27915680mr5746441eec.23.1798053244745;
+ Wed, 23 Dec 2026 11:14:04 -0800 (PST)
+Date: Wed, 23 Dec 2026 11:14:04 -0800
+In-Reply-To: <ayi7wEk7gUHQGZx7@infradead.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -102,48 +77,47 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261217170850.3003141-1-penghuang@google.com>
+ <20261217170850.3003141-2-penghuang@google.com> <ayi7wEk7gUHQGZx7@infradead.org>
+Message-ID: <20261223191404.518457-2-penghuang@google.com>
+Subject: Re: [RFC PATCH v3 1/6] locking/rwsem: Track held rwsems per task
+From: Peng Huang <penghuang@google.com>
+To: Christoph Hellwig <hch@infradead.org>
+Cc: Peng Huang <penghuang@google.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, linux-btrfs@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, linux-doc@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-All DRM drivers have been converted away from
+On Sun, Dec 20, 2026 at 09:40:16PM -0800, Christoph Hellwig wrote:
+> The disown/own API looks good, but it probably should be split into
+> a separate prep patch, with conversions to it right after.
+>
+> And from grepping for rwsem_acquire_read there seems to be a few
+> other candidates.
 
-struct drm_simple_display_pipe to regular atomic helpers. Remove the
+Hi Christoph,
 
-completed TODO entry.
+Sounds good, I'll split rwsem_disown_read()/rwsem_own_read() into a
+standalone prep patch with the conversions right after it in v4.
 
-Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
----
- Documentation/gpu/todo.rst | 17 -----------------
- 1 file changed, 17 deletions(-)
+I checked the other rwsem_acquire_read() and rwsem_release() callers in
+the tree: the rwsem_acquire_read() sites are all on synthetic lockdep
+maps or non-rw_semaphore locks (blk-core, tty_ldsem, jbd2, kernfs,
+ocfs2, percpu-rwsem, zsmalloc), while rwsem_release() turns up one more
+real rw_semaphore user in kernel/bpf/mmap_unlock_work.h (which defers
+mmap_read_unlock_non_owner() to irq_work). Converting that one to
+rwsem_disown_read() as well will also let me drop the irqs_disabled()
+check on the trylock path.
 
-diff --git a/Documentation/gpu/todo.rst b/Documentation/gpu/todo.rst
-index a437ae5c71..e6d36f8da0 100644
---- a/Documentation/gpu/todo.rst
-+++ b/Documentation/gpu/todo.rst
-@@ -29,23 +29,6 @@ refactorings already and are an expert in the specific area
- Subsystem-wide refactorings
- ===========================
- 
--Replace struct drm_simple_display_pipe with regular atomic helpers
--------------------------------------------------------------------
--
--The data type struct drm_simple_display_pipe and its helpers were supposed
--to simplify driver development. Instead they only added an intermediate layer
--between atomic modesetting and the DRM driver.
--
--There are still drivers that use drm_simple_display_pipe. The task here is to
--convert them to use regular atomic helpers. Search for a driver that calls
--drm_simple_display_pipe_init() and inline all helpers from drm_simple_kms_helper.c
--into the driver, such that no simple-KMS interfaces are required. Please also
--rename all inlined functions according to driver conventions.
--
--Contact: Thomas Zimmermann, respective driver maintainer
--
--Level: Easy
--
- Remove custom dumb_map_offset implementations
- ---------------------------------------------
- 
--- 
-2.53.0
-
+Thanks,
+Peng
