@@ -1,67 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034855;
-	b=Lfl1YJDOjh8w8qMfxya+b10Ry+rFytqpszzvM4U3Kz0g6+wMnUTFtYAYAS8Whu1ke53G
-	 xzeGzAYbMwvfYCIyvKf8hqQt+96qBmFaGwJZKugkFTXId41YtDDlXV3CZbVpQw+Taw+by
-	 VkenGWxAsPVToxhuXKXYwpKWoilZ9vSqJnw7+Urn8STekzNTUYSVdgHJVWSTx6+swRUYg
-	 Gkrkwgiy+Xbc67h+XjlFvqDdPasRrY88bk1DbC5ZkYJx2G7Sk/7FzaKi/mLkBBDuu27MS
-	 aTc++dg2uNU9ViwjOGu1mJqr8BK9qUNhP5+eAEkJ4qCQ4RRZpd+5Qc7anwxLCZgjZcw==
+	t=1798035277;
+	b=ckCaDTiAmFPQAbMVSp1JrbsF4HJz9ZpJpvA2gZvcfRtYPBrlpXa7xj+3gkOyNQr3AZ2X
+	 pyQ3HNzv+OVxpfDMTpICB+HqcPdfF4v/ZwIIvXNTfUpmAt5FU1si/gGVA9+49/TcR9tih
+	 oO8u+hjPbusrE3uOmZxLUrtIy11fD7avdf2yQ3x+G9nX3L3FdikkZf78qfOLpEvhcMlej
+	 Fyt8H76FzNRAPy9NTnTS1sRe4c79DkotaQF+gn/rusd2TJlEINwlMTqBOkBGZkBxyggef
+	 er0hfUTzYVmO8SJRKC96FrOLtduz2ipavhBJzWAaQhrqtvyI9EwEHFJQ6ObWTSQ0zvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034855;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=CX67Ads8PYeBrucSeGgg2husPoCUuR28GLAdLwTEUeo=;
-	b=nMxUUKEPIFe7upUR5nT7/DspGwSmMXs7xU1isJYJOASHV5cfqfsYtMIxXC6VgfZ1Z/6/
-	 eQPT0RvS8Sh7EQ/SOrrOtImFVIxWLN9HPl0roqv82b694ugRj7emnJxSiOzSaXEXU42yI
-	 PlzOfK8R/TZcOqcFw4kZVOS1Z9eQ+FMxjhp/pdxZWJfTwbHeNy7cMC4oMiN0YCBQwG+uJ
-	 Pm+HCgIGf9zva0yOd/QuApFbnnts+ZxY4X4fgc4UvlKCjztUH9zSgSu9BvYl/nNNq82in
-	 upUhAj3uJM6x6UAdgoM639YiS9jPfIaAfJyuaPVaXrJw40KVKEaVJHBVwn/UpqaZgOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035277;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=wqlO69TuWSLAnwXuK1PPuRulnQ1A40X05UXTYIyETps=;
+	b=zFr0PghYJO5zEx+lQfqB6bS1dKEFNWnvpMSCTfSYNXPias6x44DL/EN1CXR4kzSL4gld
+	 XiubWY5x22qRf+UwBGP4jA3Kb08wgWs8Kwgl71whNWX8dR113ZdaEIRYLiwOPRLjpbdWV
+	 F69Fie2vp83T8kQu18y0Ne7H7rwteEsXhnhW+bYADjp2eCeV8E1DlraxdwLc0yptL3ei2
+	 q5E5Wx0ZSsF/4mvmZwk/54vPo2ziaMgVO5ikbNFibhn1VMu5TMubYhwz6BSfy6V2XJ0S2
+	 VEDIG7cFQzVsAKPev6FglHe3Vz6X2qeYh++XcX6lpieQA51x4AyJbM9VbUmcuzXXmlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZRIk2n0P;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jDPAPE1z;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77331606A337
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 14:07:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77331606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5A7606A31F;
+	Wed, 23 Dec 2026 14:14:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B5A7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZRIk2n0P
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798034853;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=CX67Ads8PYeBrucSeGgg2husPoCUuR28GLAdLwTEUeo=;
-	b=ZRIk2n0P1jyp4fE9GuSKm2ZkUqj090IrVxBObcqVCgvT1SguzHlSSsUnRkF6DfeMeKCIUV
-	j5JPV+i9Ft9B+/t4akT9OCC1M3mZjd+IqtqJvjmLqLupdb1zQKdeZg672Ynpli5biGSIMs
-	d0FjCQYoxERRc0nIaGy1UKNTv9E+Pg4=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-290-3NSdVPXRNgiQdnoFAmyAAA-1; Wed,
- 23 Dec 2026 14:07:29 +0000
-X-MC-Unique: 3NSdVPXRNgiQdnoFAmyAAA-1
-X-Mimecast-MFC-AGG-ID: 3NSdVPXRNgiQdnoFAmyAAA_1798034846
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 618EC1956050;
-	Wed, 23 Dec 2026 14:07:25 +0000 (UTC)
-Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9374830002D3;
-	Wed, 23 Dec 2026 14:07:18 +0000 (UTC)
-Message-ID: <9705c314-cb72-4ec2-97a9-b72b13adf889@redhat.com>
-Date: Wed, 23 Dec 2026 15:07:17 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jDPAPE1z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798035276; x=1829571276;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=wqlO69TuWSLAnwXuK1PPuRulnQ1A40X05UXTYIyETps=;
+  b=jDPAPE1zeT/PwrGjRLIjTd8m4me50VKAVHDLwLRfikOSVsK8SsYrq6TX
+   lgO7y2WUU1DLgbX5RodMWylIwELfGavrHyG0mtuLSuMSjRsI+UT606BtL
+   hJ5nHpdSDQzhyaAuwQQvY0FQY412p+0G/vjJr1SFz3zy4IYOJ4iKxC8Q4
+   E4gfANkx8ewZ8i5S9O8drHZ8OWQXFgUAFELwCkg7Ck6P9cdIa4PoXupHK
+   OuWgZIqMEDWDrwhdvBlYkdT6y4HSRAOHNyKAO6DVg/RoSkkhlVgKl+swI
+   KiW+9I+YOufAHgQMETjv9DwyDMqgN7bIZ3CZX+ouS8oV4n97T3pkczVFF
+   Q==;
+X-CSE-ConnectionGUID: uziHzHZnSLeQJzuXy6ruUA==
+X-CSE-MsgGUID: GD3MqhccTCGuUYYFbdRcyw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7071014"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7071014"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:14:35 -0800
+X-CSE-ConnectionGUID: tMFqS5wpQl21ZAwzMh5loQ==
+X-CSE-MsgGUID: p656A9ihSK+cRBaqld1IOA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="16465065"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa001.fm.intel.com with ESMTP; 23 Dec 2026 06:14:30 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgN6p-000000001Kh-22Np;
+	Wed, 23 Dec 2026 14:14:27 +0000
+Date: Wed, 23 Dec 2026 15:14:06 +0100
+From: kernel test robot <lkp@intel.com>
+To: Kai-Heng Feng <kaihengf@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Bjorn Helgaas <helgaas@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"H. Peter Anvin" <hpa@zytor.com>, Rob Herring <robh@kernel.org>,
+	Jon Mason <mason@myri.com>, Jesse Barnes <jbarnes@virtuousgeek.org>,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	mochs@nvidia.com, Kai-Heng Feng <kaihengf@nvidia.com>
+Subject: Re: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
+Message-ID: <20261223150321.UueM8jxd-lkp@intel.com>
+References: <20261222081254.35582-4-kaihengf@nvidia.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -71,141 +99,59 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
- as pin links
-To: Vadim Fedorenko <vadim.fedorenko@linux.dev>,
- "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Donald Hunter <donald.hunter@gmail.com>,
- "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
- Richard Cochran <richardcochran@gmail.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
- Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
- Karol Kolacinski <karol.kolacinski@intel.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- "Oros, Petr" <poros@redhat.com>
-References: <20261126203231.934632-1-ivecera@redhat.com>
- <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
- <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
- <SA1PR11MB69680E0717A4E49279E3BCFA9B542@SA1PR11MB6968.namprd11.prod.outlook.com>
- <c466170b-6e42-4d1f-a7a5-b3133ac1321d@redhat.com>
- <MW4PR11MB69845D846C389478C2AF50549B5E2@MW4PR11MB6984.namprd11.prod.outlook.com>
- <004a5254-5711-44d4-b982-85c425492eeb@redhat.com>
- <2a064c11-d929-4c9e-ae79-12ae00fb084b@redhat.com>
- <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
-Content-Language: en-US
-From: Ivan Vecera <ivecera@redhat.com>
-Autocrypt: addr=ivecera@redhat.com; keydata=
- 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
-In-Reply-To: <3ab00796-b913-42b4-8897-d55e6061abe9@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222081254.35582-4-kaihengf@nvidia.com>
 
-On 12/22/26 16:22, Vadim Fedorenko wrote:
-> I haven't had enough time to look into all the details, but in general,
-> 'linked-pin' will express physical topology of the board - connection between
-> ASIC and DPLLs through muxes, right?
+Hi Kai-Heng,
 
-Right, with one detail: the muxes are not on the board, they are in
-the ASIC. A linked pin is a wire on the board between pins of two
-devices, for example the RCLK0 output of the E825 and the REF1P input
-of the zl3073x, or the OUT3 output of the zl3073x and the SyncE TX
-reference input of each E825 PF. The driver takes the wire from its
-firmware node, so user space cannot add, change or remove a link, and
-a link has no state.
+kernel test robot noticed the following build warnings:
 
- > And user-space will be able to discover> muxes through this *fixed* objects, 
-right?
+[auto build test WARNING on pci/for-linus]
+[also build test WARNING on v7.4]
+[cannot apply to pci/next linus/master next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Yes, from both ends. From the netdev: rtnetlink reports the port pin
-of the netdev, and the port pin lists both muxes as its parent
-devices. From the zl3073x: REF1P reports RCLK0 as its linked pin, and
-RCLK0 is the output pin of the mux that drives it. A link is reported
-while both of its pins are registered. The muxes and their pins exist
-while ice drives the adapter, also without zl3073x.
+url:    https://github.com/intel-lab-lkp/linux/commits/Kai-Heng-Feng/PCI-Verify-MRRS-programming-and-retry-smaller-values/20261222-161252
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git for-linus
+patch link:    https://lore.kernel.org/r/20261222081254.35582-4-kaihengf%40nvidia.com
+patch subject: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
+config: hexagon-randconfig-2200-20261222 (https://download.01.org/0day-ci/archive/20261223/20261223150321.UueM8jxd-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223150321.UueM8jxd-lkp@intel.com/reproduce)
 
-On the GNR-D it looks like this ([..] is a DPLL device, the rest are
-pins, === is a link):
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223150321.UueM8jxd-lkp@intel.com/
 
-                ice                    |    zl3073x
-                                       |
-    eno1np0 --+--> [mux 0] --> RCLK0 ===== REF1P --+--> [EEC]
-    eno1np1 --+                        |           |
-    ...       |                        |           |
-    eno2np3 --+--> [mux 1] --> RCLK1 ===== REF1N --+--> [PPS]
+All warnings (new ones prefixed by >>):
 
- > How will this muxes limit the pins> that is possible to connect with each 
-other? I'm lost here actually...
+   In file included from drivers/pci/of.c:20:
+>> drivers/pci/pci.h:135:10: warning: declaration of 'enum pcie_bus_config_types' will not be visible outside of this function [-Wvisibility]
+     135 |                          enum pcie_bus_config_types mode);
+         |                               ^
+   drivers/pci/pci.h:137:16: warning: declaration of 'enum pcie_bus_config_types' will not be visible outside of this function [-Wvisibility]
+     137 |                                       enum pcie_bus_config_types mode);
+         |                                            ^
+   2 warnings generated.
 
-A mux does not connect pins with each other, it selects one of its
-inputs, like a DPLL device in manual mode. Its inputs are the port
-pins of the adapter, as the hardware can route any port to either
-output, and its only output pin is RCLK0 or RCLK1. Setting the state
-of a port pin on mux 0 to connected routes that port to RCLK0 and
-disconnects the port routed there before. User space can set the state
-of a pin only on the devices the pin is registered with, so the choice
-is limited to what ice registered: the ports of the adapter, on mux 0
-or mux 1. Which pins are linked is given by the firmware, not by the
-muxes.
 
-> PS. I'm going to be with limit access to email till next year, may not respond
-> quickly. We can continue discussion after holidays
+vim +135 drivers/pci/pci.h
 
-No hurry, enjoy the holidays. ;-)
+   131	
+   132	int pcie_read_mps(struct pci_dev *dev);
+   133	int pcie_mrrs_limit(struct pci_dev *dev, int rq, bool bus_locked);
+   134	int pcie_set_readrq_mode(struct pci_dev *dev, int rq,
+ > 135				 enum pcie_bus_config_types mode);
+   136	void pcie_bus_configure_settings_mode(struct pci_bus *bus,
+   137					      enum pcie_bus_config_types mode);
+   138	int pcie_program_mrrs(struct pci_dev *dev, int limit);
+   139	
 
-Thanks,
-Ivan
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
