@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022058;
-	b=D4RtmKKj+YOkdfHHI9N9Cm8stB63wNWeU8YtjqwVzoxTJmY/4ZZRoI75CBoUcf0zCXCh
-	 MO1QgpJpomNRX0houa+VwN6WrLPn5ZkEesDiJeLv8dSwrBuXCA4AfspuoZTqIZq74RHGR
-	 Nj/0hrsAuD7wBUhheQqm0zwjwDhd99EwFkV8gJwgqDmeCzv17Kxw6+0M6329h7gco2y4O
-	 +c+DK/QhiYGPBvuhfLcP76153yDIRv8pWzCeKCQWs/QBlASYW89wyH8ejtQxZwGS8xlrz
-	 hPzJPzpkHyPQUhsJOy4YgEXTK70NuDuRV5q12wEHCzxgKGH8VeO2oHLQXzYJJr+WyIA==
+	t=1798022111;
+	b=z5id8SxhdwLtd9KnfClB+JxPukdn/FVFkra0nIoM/3YazyI0IXPWBAxWWOMHGuPZOZVO
+	 8ZZF9fG3RYzJIE4SxzqhVFPv+Qxz6rXbnnTh03H/Jimhq0lXseT/wlZ0tr5ytQhikkfJg
+	 Np8f7HC8gXtxWP8HTGcmsy2FrIATt7k8UD2WcWsg0HBZ9ZYTs5FwrjHwnQe3rPdJ2m8GO
+	 i/C4HT8nWhnovpZKAs3ISTXExUwxSi8nKbV51cU7TjR83JYFmIPfsmbhcKh4iQJkLyxqi
+	 a+qEG7HyGrPtq0Hc+t8XViILd8mECzXc5GEee0MjOK21nOxTVVRsj3RlcBPvUTnuS6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022058;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uHEvG6PCvMMjp0DO8JbHmmcaLuR+yU8S0E2jE7TqDJk=;
-	b=auyhsU5qn7fIGmnzC+HMYHMJDFGf0ZnLdI6RFDvCULEsuMbXXUhkt/lv3dLr8BF2yP+R
-	 cHNlUMfO1fUDCkhYBnChWI0jAbDboc6VvcdZPD/vrcRyQdgkO+2RYO0Ih3SfAKgaAdL+0
-	 v1FFGQBYkGl/zXwyxPArqRFbeG1ok6V6h0yHBvJiuCvMSL0YeZ89ntRibBftOeIfGmb0c
-	 JeS9aL2tVpmtuPOTxBoknyN/jAK8OEid3ZBuAtRJgjA+mtcf0o+5F2qdHjOM/0/sMv3vK
-	 zDWdBKcAM3FE64jQmqndug3hGwqTSKVvNA3ZBY7zlTTNd/VV1oLdWrt6OFEZJdT+BKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022111;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=orAQcVrwk8aNST/gsADWFYkFphjZ1vkaaGnkEt4ijlI=;
+	b=LAf/aJrMoqrHehSgpKUw6dHBwi2Baa81v9AdZkBKSfml6BmF5Oc82oeiAMK0hTMzw9vJ
+	 GKJ4s/LQgonr0HTrRZw+sOByUsOjnuFQ/r/Uih6jV42nbejrQt5jVDOjKVpmBUO7gmNQC
+	 nER1BY5x1+XDU0Ze7DNqebAZzqOGUNwJDLaBnauHf8enJR+l3T0+wGTrSz0lhZDxMnAzg
+	 D5Lc7JDfLTr8G6s19IAzFvDMaZMdZE6trwZ4S1uZ+TV0RxfY52xqBfUr/40efTwrNleyW
+	 /qx5jUfdSCpp+ENDM1ZuvoWji7fSdD0drtwR7CfRyIv4770qt5oE9rHNVhr6P9bGBjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=d2MwgcwG;
-	arc=none smtp.remote-ip=95.215.58.244
-Received: from mta1.migadu.com (out-244.mta1.migadu.com [95.215.58.244])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU31ZIW8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51876606A31A
-	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 10:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51876606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E20606A333
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 10:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=d2MwgcwG
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TJNi0xJclABfdl6NJ/mdwopi6J99OxLCZ5mbqPF90K0=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798022055; v=1; x=1798626855;
- b=d2MwgcwG85UlbaUf4SSPXmogHi6+3gEpgeDUjSYdepIOvcJkITd5xUldB0xHrgrfYAbH7Ccy
- goH49RI8/q/tZnolv6AU63Jfmyo2RCebwldOj6bgRlN999v1r121G2bKyDZMHc8RUmkA0hPkrwZ
- SWoKN/EHwVkE9mio3DwP9zS2eQDdHkGNB02Zsieu533NaHsa8H7T+7r7jXRftoYVfZfUNvkWwCP
- 7NVWjHbBfRIniPOrhqF3Bg5IcGJIhnAmyRprO0xn8WUcsKK940K6nKTkVkxTc8wn+KqXZvCCnQI
- qA8dSnV4vt8J624XqhNbVVcmgEn5nNS53+Fxg0oS6tnaQ==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ac5aa2d9f7b3530a;
-	Wed, 23 Dec 2026 10:34:14 +0000
-X-Mizu-Trace-ID: ac5aa2d9f7b3530a
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 23 Dec 2026 18:34:00 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Yi Dongquan <1050663363@qq.com>
-Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn,
-	corbet@lwn.net, linux-doc@vger.kernel.org,
-	chao.liu@processmission.com
-Subject: Re: [PATCH v3 1/4] docs/zh_CN: add eCryptfs encrypted keys
- translation
-Message-ID: <ayujmAYqqqFGT1pb@wyuan.org>
-References: <tencent_C81D77666924384E773C4C6F1CBD664C0D07@qq.com>
- <tencent_7F1F61FEE2D0369B6A64B9DF48C3C3EDBB0A@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU31ZIW8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3073D1F000E4
+	for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 10:35:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798022111;
+	bh=orAQcVrwk8aNST/gsADWFYkFphjZ1vkaaGnkEt4ijlI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jU31ZIW84Lm/5NFeo4xN+6PpCQehieHrO8H/SYHyMBKBgHzMbyf2jTEOqhCCGczaZ
+	 z5BbELTQjhtiHd3wbEU5kZUdlX5KyEiLoW8Z3y5NH3my29VR/+8O9T51DKwwNhgi2Z
+	 sbjFfHfh7zsTgh9+ntLzbcMGIs22N5lR+YW/YrMpff4dbLytuhY5OkRAd64bwRH3uB
+	 JVOmARm4iz0dnfK35R7i4WHJRwW+cMQv+dQJsumIZAKThw+P5oiU8+JB3N9yrtUInU
+	 1cxOfFu9vFYMfW7leFSorOWFD2pQlHxnnOic16REHFxj/KMHq1aKXV64qbzcwUna2+
+	 Ohals9mROeEvQ==
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-91e7af9a67fso11526446d6.2
+        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 02:35:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH3u58qvHnqKrOB3OH9h9GIRosYZYZVLBDPsZ8wYs+1VaGHaMFDo0P540XB0XxTLCKIk8pHQG5zMCI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwQxRq3xjEwTRHi+ezjZsX01Pf9E8yS7jBumV94hNB4AF4IZDU
+	tS2D6h0Esk7sxjvWakUrzIvUEJeLPgXWOiUHeDCzHMIpowlNglD3ywrHZfhXNLFo7FuVWhEo+71
+	aAWcAQBePpZfm+A5pKXrpBywic22osQ0=
+X-Received: by 2002:a05:620a:4552:b0:94c:a370:37db with SMTP id
+ af79cd13be357-9562e0f21famr876914685a.58.1798022109984; Wed, 23 Dec 2026
+ 02:35:09 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,50 +59,98 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_7F1F61FEE2D0369B6A64B9DF48C3C3EDBB0A@qq.com>
+References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
+ <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
+In-Reply-To: <ayPzHjoPXMe8kEgT@KASONG-MC4>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 23 Dec 2026 18:34:58 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zFXUzM2Y1y-eNYvRTBJYHmdoe2+g6+ukUXFm6Bnz3vxA@mail.gmail.com>
+X-Gm-Features: Aa3M54oonLZ5VdipZSLXr1l4holFpD842zqaZ_AffUUAXAJnH1oxlPxnTtLJgKg
+Message-ID: <CAGsJ_4zFXUzM2Y1y-eNYvRTBJYHmdoe2+g6+ukUXFm6Bnz3vxA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
+To: Kairui Song <ryncsn@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Chuanhua Han <hanchuanhua802@gmail.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>, Suren Baghdasaryan <surenb@google.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Mike Rapoport <rppt@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
+	Jann Horn <jannh@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
+	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
+	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 22, 2026 at 04:48:52PM +0800, Yi Dongquan wrote:
-> From: Yi Dongquan <2206114165@stu.xjtu.edu.cn>
-> 
-> Translate Documentation/security/keys/ecryptfs.rst into Chinese.
-> Add it to the security keys index.
-> 
-> Update the translation through commit ff348763775e
-> ("doc: Fix acronym "FEKEK" in ecryptfs").
+On Wed, Dec 23, 2026 at 12:25=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wro=
+te:
+>
+> On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
+> > > Series layout> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > >
+> > >  1.   Preparation, no functional change: should_skip_vma() takes the
+> > >       VMA and the walk, so that the new walk can call it directly.
+> > >
+> > >  2.   Walk each mm under per-VMA locks instead of mmap_lock.
+> > >
+> > >  3.   Keep the PTE lock across a handoff at the PTE level, instead of
+> > >       dropping and retaking it for each VMA in the table.
+> > >
+> >
+> > There is a lot of hand-crafted VMA lookup+walking code in there that ma=
+kes me a
+> > bit uneasy.
+> >
+> > Does it really make sense that vmscan.c implements all that itself?
+> >
+> > I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
+> >
+> > From a quick glimpse this is open-coding too much in vmscan.c
+> >
+> > VMA (lock) maintainers, please have a look if/how it should be done cle=
+anly.
+> >
+> >
+> > Last but not least, it was raised in the past that we don't want to mak=
+e MGLRU
+> > ever more special. What's the plan here?
+>
+> What I have in mind is, for the page table walking part, it can be
+> merged into the generic walker, and optimize the generic walker instead,
+> so others can benefit too, while de-bloating the code. I had a try locall=
+y
+> and it worked fine, with even better performance for some cases, while
+> removing the burden of re-implementing page table walking in vmscan.c
+> competely.
+>
+> Once mentioned this somewhere but not every one reads every lore
+> discussion...
+>
+> https://lore.kernel.org/all/CAMgjq7DzLFcznTqVaRneoN+qa9StPTvcBwHMdLM52Zbf=
+Z-ffEQ@mail.gmail.com/
+>
+> But I think it better be done after the recent cross memcg promotion
+> from Barry and PUD filter from Baoquan, there will be a lot of conflicts
+> with them, and the implementation may have to change a bit after that
+> two series.
+>
+> Also add Barry, Baoquan here, how do you think?
 
-Why there's no "Update the ..." in 2-4/4?
+Hi Kairui,
 
-> OpenAI Codex was used to prepare an initial translation draft.
-> The submitter reviewed and revised it and verified the HTML build.
+From my side, feel free to post the RFC without taking cross-memcg
+aging into account for now. As for the PUD filter, I'd also like
+to hear Baoquan's thoughts on this.
 
-Out of curiosity, are you consciously wrote this paragraph here, or?
+How to sequence these patchsets is a separate issue, but I'd be
+really glad to see your patchset early to get a better understanding
+of the full picture.
 
-I suspect agents will wrote the disclosure because of:
-
-https://docs.kernel.org/process/generated-content.html#guidelines
-
-while in practice we tend to like to see them being under three-dashes
-and/or in the cover letter.
-
-The disclosure is appreciated but I guess we don't want to see them in
-formal changelogs, so put it in the cover letter is enough here for me.
-
-* Only for the documentation system.
-
-I guess we should update our how-to about this.
-
-> Co-developed-by: Chao Liu <chao.liu@processmission.com>
-> Signed-off-by: Chao Liu <chao.liu@processmission.com>
-> Signed-off-by: Yi Dongquan <2206114165@stu.xjtu.edu.cn>
-> ---
-
-i.e. put it here.
-
-Thanks.
-
->  .../zh_CN/security/keys/ecryptfs.rst          | 76 +++++++++++++++++++
->  .../zh_CN/security/keys/index.rst             |  2 +-
->  2 files changed, 77 insertions(+), 1 deletion(-)
->  create mode 100644 Documentation/translations/zh_CN/security/keys/ecryptfs.rst
+Thanks,
+Barry
