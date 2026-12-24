@@ -1,55 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798080839;
-	b=H3LKBDYy0zXs2EyhZbJ1iBH5Fn/L+6zmX05gHi7EIvCSLxmfX6zQBnNyw8mEmtd4sJqY
-	 FzeWCf4ApOZqAn8XzNIGl+RMrsMHFBfgaPfHMWYsUm2+JcQGzChi4hEWnz88WtXnapM81
-	 d9T2wxKmLILv9fMaYC1y4udxEjZuiixByvZ++u+Mo45iWZKZjMRd/tFajhuxuhJXhe0VE
-	 9QBy1yL+qtAD1F+X9UT7Tail4A8nDePT9A1WeHwHSbB1Amt8RR4cMGfw+887xplSLES4V
-	 22jHpHfcZ1UkPJZBz4gtlqePSP+oKGWWREeAvPcimHSxEFTJUE7XvjPS5JfbuNUsx9g==
+	t=1798082814;
+	b=BrlNNsqKLAwaTIv3OdPRbYp2TAbu36XL/elNbPycsthxJtoInE0bom7VZX+vSMkjr3tl
+	 /Y4trtdDrz7PB67gz8KbmDQkL5ldW87i+HQjhDj5Li3WNpUwDZ9Aeiqw4HD1Y9adRrtSe
+	 FD7HO9DYNwaPyNGUNkPw97LPdqjk/4dl+ia3DcD2gFMMisuxfVsKY0mIQs8f5rY/QIrt8
+	 aHSRTgYC6OscC1hW1xP6hl1o+m7egfBqxUYz2xjywH/3S9nJg+FutIowCRU0VSm5vB3Sn
+	 M7qbzegjhyBjizIkuDN2CsMkrCKvvC4LwWVabFvtGdmdytV3iM34CNCSFVyDyEN2nLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080839;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mLCc1OMv/+kBIIRH0tDfP0lVaB8WBV1oK0HQPl5exkQ=;
-	b=UX3Mba2msEih/sPX1RdIIs+Xctr4tzMTFb0ViDd9jx4ndK87dDZVqhAzLpAqSiLG7pg8
-	 oIQjNDb/gs9fl9znVfoPn5W3W7btFl3ILlI4iLrgNzhYVq/4XWjHmD0wKzj+YZRQaDaiZ
-	 KRBicr23jDuRQw5yVf4KdltSehez8XEV1Iw0aekfpoE88tWH9ZT6yHWXQV6cyWcMcLfO5
-	 4273UHx2rZFEXb+BFBFNXZ7g4ph0wSqzXL+TA5TvAUUUCe1QU+BmrCVbK1zo2YGrZtzHT
-	 4bU3K1Nb6dBRq1VGDZcDMWMEAAJzs+2MLfePqTQWifQm5dSrzuM0dV4w2waiXPB4/ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082814;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=v4z81A0VRhIjiHvKJfDSqJlP2SHBAhJHgecsU+CvACE=;
+	b=LMXpsSOPTsxq/4aEGg631eI2xYhODNZ/jhJZCAAwTf9Pnnm5pJG2BTdj90fQ5ebxHCNc
+	 mBBTSDz+4Zjd8U57TrcXOnMHxnRAcUzpXxMHqVj1ZEEq250088TONu/r82y//6dYOAQIg
+	 4KtSxkDQYVGKrqH0EjCMZB+KfNoDZWV6GJzi4xTOzcmt/ZVUKlq0arS+vn8uaLFMfK9DK
+	 1j6lCOz2ByKAVJ5eC1IxAm1LaPTEiS2eGunTBZEw4xljtv29n5khGCae73EkwSuk4qxei
+	 X0Vj85Exz0vD9yYUIzrZsYCQVZO9BdCwMn9+wTr/Iy1uTYpTPlP7Wpod4o45CP5Ny3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGddU9Kf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=yeah.net;
+	spf=pass smtp.mailfrom=yeah.net;
+	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=Wt2NXubG;
+	arc=none smtp.remote-ip=220.197.32.17
+Received: from mail-m16.yeah.net (mail-m16.yeah.net [220.197.32.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA765606A31F
-	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 02:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EED93606A31A;
+	Thu, 24 Dec 2026 03:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EED93606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGddU9Kf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2EF1F000DE
-	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 02:53:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798080839;
-	bh=mLCc1OMv/+kBIIRH0tDfP0lVaB8WBV1oK0HQPl5exkQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nGddU9KfVyoaBwRXQmsngzxn6yqz4iJgZ1dJTNAfG5JMepTCdhR/qjxSd4YhHTj5U
-	 dyzBjyw+TKMZbWDxZMPAIdnCywjE48vpaeku1f6qj0r1WrasTeCWXSfwv2VQU+bEcP
-	 DCMm25xDVPlw10iXpp323PN1lkHJI/+fpMlzDVRf1VBfAAEaJyoFRm3x9IJ5N61jXV
-	 j9KAphc8A8jKa7QW0JrkouX4lFatoICQV1XkWO8nhpqYGmR9khpAoafqVmTDAowVbg
-	 /FojSxKQ8/DlqxwRMF0OJstGEM2spy8/IsENodc3zGBQVCtxsFtO98v9VDfur0nj8S
-	 Z4JHOOLHN5ijw==
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-95284f2cf2aso221052885a.1
-        for <linux-doc@vger.kernel.org>; Wed, 23 Dec 2026 18:53:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH+6JILS49dq6U/SZ7DAld74m47MCmwzTX+s0BkbOcsj3VMGEm7f/ne1ubWL+dG4EvNOS6OxrLhtUo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGR7e8LfMG58OvQEF4DDP4NwCliFabOGAyvasbicprZlp1qo379
-	JNwdOyYrvuWM1AEYNwVw5d/1lo1sZK8iWuT05LYirYZZc03osvNTn3gRgGtGAdYOwTSUhrhWWsD
-	SxsFXCYXJ87fp/iSer64NqNZbu58c+uk=
-X-Received: by 2002:a05:620a:4623:b0:94a:4944:dbfd with SMTP id
- af79cd13be357-9562c5d205emr1539802585a.43.1798080838531; Wed, 23 Dec 2026
- 18:53:58 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=Wt2NXubG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=v4
+	z81A0VRhIjiHvKJfDSqJlP2SHBAhJHgecsU+CvACE=; b=Wt2NXubGZ74uDnMxsG
+	JgDNMfTGmcLame87wHcsQjldu6Bk9tyvsRv6URVI8S+h0ojofBV6SplBKAY1vdlW
+	baBStBXwR3iIAWm+5LhewSmKfPqBsFGaBzF2SkENM482xpLg2mChKydNAOlfvLtE
+	tlyDHDWLGo7sbz0hubAJIrnoQ=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with UTF8SMTPA id Ms8vCgDnX3e6kCxrPHM1Bw--.20173S2;
+	Thu, 24 Dec 2026 11:25:47 +0800 (CST)
+From: wenswang@yeah.net
+To: linux@roeck-us.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	ythsu0511@gmail.com
+Cc: linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Wensheng Wang <wenswang@yeah.net>
+Subject: [PATCH v4 0/3] hwmon: Fix mpq8785 issue and add support for MPS mpq8746
+Date: Thu, 24 Dec 2026 11:25:42 +0800
+Message-Id: <20261224032542.1906112-1-wenswang@yeah.net>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,164 +68,41 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
- <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
- <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com>
- <CAD0eUrZVEPfJ3sfyP3Oy=p8_d8w3txCMoodZ9a9R45wsZHbnrA@mail.gmail.com>
- <CAGsJ_4z41WvGm-pjAKqeK4YLmycsuh=qaHpi8vBdAQX5r28FSg@mail.gmail.com> <CAJuCfpHiLkNK6-SpmK4d8REef9Txj+1apzGGXcF2ONu-Q9VMSg@mail.gmail.com>
-In-Reply-To: <CAJuCfpHiLkNK6-SpmK4d8REef9Txj+1apzGGXcF2ONu-Q9VMSg@mail.gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Thu, 24 Dec 2026 10:53:47 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4zyMcy2Hw4gpKyFp1KHxNGQt0qeuTJyCx6xjDWmaKd+tg@mail.gmail.com>
-X-Gm-Features: Aa3M54pKBkyRkGCBTKeblK_yY09bUEaWTMntQexDTGCU42kC1otqIHP_L0myssI
-Message-ID: <CAGsJ_4zyMcy2Hw4gpKyFp1KHxNGQt0qeuTJyCx6xjDWmaKd+tg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: Chuanhua Han <hanchuanhua802@gmail.com>, Kairui Song <ryncsn@gmail.com>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Chuanhua Han <hanchuanhua@xiaomi.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
-	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
-	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Ms8vCgDnX3e6kCxrPHM1Bw--.20173S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Jry7Xr45XrWkWr1xJFyfCrg_yoW3KrgE9F
+	4xJry7Ja4jv3W5Zas3ta1xJ3yYyFW8K3s7G3WIyrs7Ar1fXr45Grn5AwnxW3W5AFW3tw15
+	XFZ5u3s5C3ZFgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
+X-CM-SenderInfo: 5zhq24xdqjq5hhdkh0dhw/1tbiIBs43GsskLsI1AAA3v
 
-On Thu, Dec 24, 2026 at 7:59=E2=80=AFAM Suren Baghdasaryan <surenb@google.c=
-om> wrote:
->
-> On Wed, Dec 23, 2026 at 3:42=E2=80=AFPM Barry Song <baohua@kernel.org> wr=
-ote:
-> >
-> > On Wed, Dec 23, 2026 at 8:40=E2=80=AFPM Chuanhua Han <hanchuanhua802@gm=
-ail.com> wrote:
-> > >
-> > [...]
-> > >
-> > > >
-> > > > Another detail that seems very fragile in this series is walking th=
-e
-> > > > VMA tree while dropping mm_users. AFAIK we never walk the VMA tree
-> > > > this way anywhere else and I think that conceptually doing this is
-> > > > wrong. You explain why it is safe today with regards to exit_mmap()
-> > > > path but this sounds like a side-effect of the current implementati=
-on
-> > > > and could easily break.
-> > >
-> > > I don't want to keep relying on that ordering in exit_mmap() either.
-> > > mm_users was dropped early because of commit d14514c66cb9 ("mm/vmscan=
-:
-> > > prevent MGLRU reclaim from pinning address space"): a walker preempte=
-d
-> > > in the middle of an mm shouldn't hold up exit_mmap() of a killed
-> > > process, and pinning mm_users for a whole round brings that back. The
-> > > current way avoids it by keeping the tree alive through a locked VMA,
-> > > but Sashiko already found a data race there: exit_mmap() clears
-> > > MT_FLAGS_USE_RCU in mt_clear_in_rcu() before free_pgtables() waits fo=
-r
-> > > walk->locked_vma, so a later RCU lookup can race on mm->mm_mt.ma_flag=
-s.
-> > >
-> > > Both ways have a cost. I'd rather not go back to pinning mm_users for
-> > > the whole round, so if there is another way to keep the tree valid,
-> > > that would be better. Otherwise, would pinning it for the round be
-> > > acceptable? I'll rework this once we agree.
-> >
-> > I guess we could do two things here:
-> >
-> > 1. Pin mm_users for each round rather than the entire mm walk.
-> > 2. Check if the mm is going away while scanning PTEs and stop aging
-> >    early.
-> >
-> > We already do something similar in reclaim:
-> >
-> > https://lore.kernel.org/all/20240710083641.546-1-justinjiang@vivo.com/
-> >
-> > It checks mm_users and check_stable_address_space() to avoid
-> > reclaiming anon folios that are about to be freed.
-> >
-> > MMF_UNSTABLE is set quite late in __oom_reap_task_mm().
->
-> Why do you think it's late? MMF_UNSTABLE is set at the beginning of
-> __oom_reap_task_mm(), before walking the VMA tree and zapping VMA
-> ranges. So, effectively before the address space is freed. What did I
-> miss?
->
+From: Wensheng Wang <wenswang@yeah.net>
 
-I meant late relative to when the process is killed or starts
-exiting, not when its address space is freed.
+Add mpq8746 driver in hwmon and add dt-bindings for it.
+Fix mpq8785 telemetry and fault limit issue.
 
-There can be a window between sending SIGKILL and calling
-process_mrelease() in the LMKD case. Also, a process exiting
-normally or killed by a regular SIGKILL may never go through
-__oom_reap_task_mm() at all.
+v3 -> v4:
+	  1. Add mps,mpq8746 to allOf block in mps,mpq8785.yaml
+    2. Remove useless sysfs in mpq8785.rst
+    3. Fix data overflow issue when writing a negtive limit value
+    4. Add mpq8746 to mpq8785.rst
 
-I was thinking that the aging walker could detect these cases and
-drop its mm_users reference as early as possible, though latency
-may not be as critical here as in the LMKD case.
+v2 -> v3:
+	  Fix mpq8785 telemetry and fault limit issue
 
-Also your commit d14514c66cb97 says:
+v1 -> v2:
+	  Add support for mpq8746 in mpq8785.c
 
-"
-This also prevents mm reapers
-    (both in-kernel oom-reaper and userspace process_mrelease()) from doing
-    their job during MGLRU scan because they check task_will_free_mem() whi=
-ch
-    will yield negative result due to the elevated mm->mm_users.
-"
+Wensheng Wang (3):
+  dt-bindings: hwmon: Add MPS mpq8746
+  hwmon: (pmbus/mpq8785) Fix MPQ8785 telemetry and fault limit issue
+  hwmon: (pmbus/mpq8785) Add support for MPQ8746
 
-But is that really the case? We can still return true after the
-for_each_process() loop below, can't we?
+ .../bindings/hwmon/pmbus/mps,mpq8785.yaml     |   2 +
+ Documentation/hwmon/mpq8785.rst               |   5 +-
+ drivers/hwmon/pmbus/mpq8785.c                 | 107 +++++++++++++++++-
+ 3 files changed, 109 insertions(+), 5 deletions(-)
 
-        if (atomic_read(&mm->mm_users) <=3D 1)
-                return true;
+-- 
+2.25.1
 
-        /*
-         * Make sure that all tasks which share the mm with the given tasks
-         * are dying as well to make sure that a) nobody pins its mm and
-         * b) the task is also reapable by the oom reaper.
-         */
-        rcu_read_lock();
-        for_each_process(p) {
-                if (!process_shares_mm(p, mm))
-                        continue;
-                if (same_thread_group(task, p))
-                        continue;
-                ret =3D __task_will_free_mem(p);
-                if (!ret)
-                        break;
-        }
-        rcu_read_unlock();
-
-
-I disabled the fast path below and found that process_mrelease()
-still works after sending SIGKILL:
-
-@@ -881,8 +882,10 @@ static bool task_will_free_mem(struct task_struct *tas=
-k)
-        if (mm_flags_test(MMF_OOM_SKIP, mm))
-                return false;
-
-+#if 0
-        if (atomic_read(&mm->mm_users) <=3D 1)
-                return true;
-+#endif
-
-        /*
-         * Make sure that all tasks which share the mm with the given tasks
-
-So if check_stable_address_space(mm) covers most of the cases we
-care about in production, I'd be more than happy to go with the
-simpler solution.
-
-Thanks,
-Barry
