@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102732;
-	b=Pzy5YUMOpS2gpiMCkW7B4qlV2BMY8Lk127XKveixTELFwKB6bgOvXEDiumtdZgHmIyqB
-	 u6Kp3yRWByRUVuMU6DLCHjVBKCiibqPwn6Lw1W/mvZwwG+Pq2Qzfc9P4RRjMHL5f6kbZ1
-	 4YsUByfn89qGQvBZtdT9KL8AAOST0gONT/xDkKl0hc5fIzfKp0jAH39AyJ859Il5McZBZ
-	 uWNo4bKrwQ1ZNOjAwAnvYIgg+xcJ1kF6/FoOI1gmPTGi1yxmKu1KsarxampV3xopvGXi0
-	 Yc1D62k5cgjS3OxEL8LdvWmWpRhBfdAa1D11tz+uW/+/0JoX+mzd4/zeKiVD+EC2TtQ==
+	t=1798102733;
+	b=GW7q4fj0ESH/DFutxwYmNiV3NXPVXFr2IoDZZzWPfytpjN2tOSM11RpM4zYBIQbbAEcZ
+	 ipdzaKiOgRT1mtL9gxZsuCRhjC/DFA8SBHJZQ4I7wQK6xpjTJZyMTWyoZMDbPv6QYneKh
+	 xFqrYX3Fu+Ocq9sfscybWV0aiqDHyRv5oVEI/g0e6IsLbPpIKztSYUuaytui0EDBkGLtN
+	 0Ndg9/oaC/41k1UyVTWjEVeGBJ7UNPVTOcFoCMdRn9bCaxXGZcfKTo3zDs8BNa0WrhvF+
+	 SLQ/DqQuauMFJ7KuXCF5rwrjoLhSh/nzV4XQ3xYGLZ9U+9kBlwq/KKuhGZZod5hrC4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102733;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=jhFBlAZVXkWdclReQ8ObhXCZpdYfVkHGvZzE3AsRTDI=;
-	b=GDtdnbCkPf1lHP/ZLOO9H+8BWuZ51/p/immNiq97On9x5H6RPW2oCyeejm5/0hSXgqfh
-	 S2aDmXkxo37LCJxuiyVx2OZ7bsb8EdkqsFKLmfjEnthNUPqTQsY6w+KELGHmHzqm5cvBg
-	 b87KQ75nmanOA3h4MwY0LWa6QFEPDfWWRwx7Vy3WcSDeLlcr57mZaoCzyNaYljotwOr7c
-	 fsHrWx4fq4Oz765eQ1WwIzjBvjgFsVE9AB8rGoFJYs2VFIR0MxDWypMEQZHWsBvlo1ECV
-	 Y2OZZbr7Odd03flHsHp6ZBTAEBDrj3yk0uWShAeGtdlN9ahkn7Xoz5BJE1X5ve6216w==
+	bh=hd33WFq6ReLQ0FpgNln0zPuJPwCv6ccTiok35jBbfbg=;
+	b=hji/u71jARJC698KCD4T0/DiOvhhQsfeC+r9oMzOCAEF+sZorwo+iXdmaJ4eOrN0ptYF
+	 R5+nOnKwBI5pMOxGigb6rbZdA1E8nok/z9tfmWfOaF9a017U1AI1OKMGKhPxaPZNE+U4O
+	 PDEdX2p+vyG6RnXEyvLzyqAoXnu7FvjhfIDhTiPLUOOHv2wtVGlOsgHkv6lYHa/F3K94x
+	 DXYoluORqsZIr6rcP9dULBdya1PL7lnhUMfnRqpg+8d6ONrNgZTOB9Z/fMrB1Rz3sC2+W
+	 IdSylqeuzTXlJx/Xmty5mrr+VA93mCUiMggVM/U+w6czcoQqd9ot79X80xdNUANoSaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sifive.com;
 	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=Tauzb2a1;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=CqM3MxlB;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BC8606A333
-	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 08:58:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93BC8606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321AE606A33A
+	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 08:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 321AE606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=Tauzb2a1
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38d01d7e090so1931009eec.1
-        for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 00:58:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=CqM3MxlB
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38d03109f4cso170928eec.0
+        for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 00:58:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=sifive.com; s=google; t=1798102731; x=1798707531; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jhFBlAZVXkWdclReQ8ObhXCZpdYfVkHGvZzE3AsRTDI=;
-        b=Tauzb2a1HZA79ZgazGCya3GziDn7fhwkm3qGncQoWSOBbeNg3lRkH9kjBUT9hYa2Dc
-         DDif4zIVyj70Km0vbrwLtrDmP9vl4KpOZLukWaTaWFfYGahUJ7/a5SKWzxyKNTIeeWJl
-         eW3Q2YPWSZp/PzY+Ft61Opsu1Lur1dO82sT049qhLqoocA74gbUCb2VqMLRtHp17zVE9
-         5MzCbejjZR5/AZzZiCAKZ+gp17q8HuUQmswLxhPcJO/vsq+SV30VLKZHpVtmyhSbskK4
-         /8oYR8gvpJfLf/+hsBxiNMoJN6SWF7yTGCWhM4OIczf/nL0k3BfggyDDA4nlHbPzlN8v
-         m0zg==
+        bh=hd33WFq6ReLQ0FpgNln0zPuJPwCv6ccTiok35jBbfbg=;
+        b=CqM3MxlBoH/VNJlezQHuh+9uZo4b6Qw9tdrIEJiRrC4Y+V6+12bCPrUAPNwterTKFO
+         K5+FyleY7xBfv3dOxSDAtq2QWEPgQ4GSPaURCm3XNaGUaP/mVPbL1isRXGYLxsVjamjA
+         A2N27c0GCPJANBX8JdpgX/aw+qMZyFk81i7Ii8Y5B3mzWuCAS0cH7Vx/cT0IbY9SzXPp
+         oig9QvgY5/aRrrMwd0ZnZ8WaI5y9iJVORcXxEgOwlVvSlrJXWaFsBzW/9ab28rJfEwOD
+         B5W2c15Rf2g//vydurmOoUHr/V2fCbJ3MXm5CivvJQhGcrQLOmfhoBd5TInbV82Z5uh8
+         e5AQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798102731; x=1798707531;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jhFBlAZVXkWdclReQ8ObhXCZpdYfVkHGvZzE3AsRTDI=;
-        b=WpA0n9CYsZ8iu4husenOZ8mjFP1FRnS2AzWhReMPk699OK2Pbj/6snRUI9phR6O+oA
-         176dybkMSyhX4K4eJyLAillWL2nz5pnxhMEkWltf5DOj6eWK1PogVEJKqHunJDnhFoG1
-         s7zW4XuOM1bmRHuF/xD8bA4A/wmB3kfiFMqFKWMsFe4vDpAGPvxncOpCEvQ5PUSF1/56
-         uGUxaISG6LQVbX1pLkt1tiT5EfrbQAgamhtS7uVAZV+8KG+Lfu32M1w7tNNIKf9cUC7W
-         ia07qjrRSYBCifIusA4aF52Io1g5Tr4CxvJZNNp7PUKmRtCB59mDW2YR3c/6x9CA6jEK
-         ZfiA==
-X-Forwarded-Encrypted: i=1; AL+hErE9FX3rvGRhttF2TQPCC8w9DDaNrUE1jxr98DPnbTBUhyL1VVDo95b9srt1xGYGIQtNfyRKK3h7YX0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGit6tN15dfHjhKRunQXjvUXeoLwFxUYvxcFkNEfuAs3eBciwBn
-	46EyEMdPXhr3zY8ogkbrIdCP1wFjHDSzXJ9C40L2CN9Alxz6IQRegcUW/iJsHaksgow=
-X-Gm-Gg: AZFdTZde02u1AYo+cp2cUDu9Tgx1mAGmFwwZJAFa38UP/w2X2dX1hGwNX5vNYFAdVi2
-	MXpiLzPnVgkpYT6Xg3/TafEVMjQgtdIozBehbIlZ8gmsbuO5eqld1Vh4gVUOMXV+/DSYObiHENw
-	8rK4v4BL3JmuLZx+D6NgaQOkam1bIai7pEJXYwinA3uTO0hbe8UkgoXCm0MhUbni3ZFlCfC4yoV
-	qm+LBPIeGeErzBjaQu7eTcOe21weWKlKnadk3TE1qHHjBdasYJ5KIiUhMyVL7hD2VPguCJYn6ED
-	EJ+oe/FX7Qr8zmpCAPmsuGRUwT0TWmDxxhbUybVNZNjuxr7hBuLuUQsXy58OIBt+f2H0fbPzH0f
-	IKvzFkwGvuK5BIvCoSkQCDq9tpayVO/2rbNSs1t2pntPi63APMe2+qkfQLOigbAe65Deyweu4Tm
-	2OvYIhUPOxL6NWGKsJk8WDTaSZPt1ZAhXBZYrY1BgT0JSFS4S8bCYeC7Jiblepkr7fkBZwbbcI1
-	nhWk3SdnmUId4Zp+Jb7bVSp9XIk9AJTSY/CGDs74WACVaROHzqE55aQWBPS1sToV8OUQ+yQ7XuG
-	+x3TeYGw94YQARAGXMXBn48MLXna6pdRTdCuEccNvioTCINUWYnCMl86bkiZBzFWHTM=
-X-Received: by 2002:a05:7300:fd13:b0:38a:b66c:f8ef with SMTP id 5a478bee46e88-38b181e8bbbmr14377773eec.2.1798102730601;
-        Thu, 24 Dec 2026 00:58:50 -0800 (PST)
+        bh=hd33WFq6ReLQ0FpgNln0zPuJPwCv6ccTiok35jBbfbg=;
+        b=rZsjRqyv9caYGOQnWp4cXhPudGnl4HrNFAXhMyKRZCTKB0Mkl2/UiL3XlfcaS/bHBY
+         bVu+BE5PV22K4w5NNmdukVAUySZD/0/bl6A3d/0gmnv/nYOzP7udhHbn5jN//qDf7tCi
+         QVVRrRkOqLwrO8m/ED4HLJ1Tq7KaOmoEl+kB2u1sOqy8whiQw+Wx5P2b1kkPa3BDa25w
+         k3rAgkQk8KyTT1Ak1f1sqmLmoVxeY2sSL2YVftOvMfYKL5dQf/0966LZhYYRlInRe0s4
+         MTCFQk7ZowQM27qRNDe0wnrwlQY0sL48tCwAm1eROx3gP6ukzRB9ovFvFHx6lvWxQS9+
+         RptQ==
+X-Forwarded-Encrypted: i=1; AL+hErFfgS6sgBGeCRWQuBTbKguvCLDVDEDYrPeFH5Cq6eZT3IoKyBoo1+D9FncnuCGPD9mLFrdFpFDily8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSmy4OtbImGAH9GPzTPgQ3e1dZv8j5fS1JjXQlHBpxcj5a6PJw
+	zoPTOyKFBLTCBugyMb0TieUAJlNalqVR1KlIfiCkNegD9TN/z8CZgyM+YjZwODAmub0=
+X-Gm-Gg: AZFdTZdmoH4x0vQYjvC/3p3Ln3kQP8N1dz3XmJYl6YqDW64kDqBekrs5d7mcX5ijmvM
+	M0UPidf/kLwAvxOm2NySipM4DOFOxxWEdbS+tVknxfJZaF+zncNEklKJjtO4MGIAFZTUaAkk1GA
+	ndQ58NLomfpJctAnSSkOA984dUk74i8iutWZcAhdH0jGhgzNrgr8T9nzaqvRso/QHU9mWe3zb8A
+	Nc1wR3pHqFVh39ZX+2+EcNLf8q+DTYytrOD5hqTWfZSlu2F3gcSA7273iQNKrJH8lsCMLRxpDp2
+	J3xnPflJdyMVhEGXp/mXdWNYQdNED+guipJvToi1K98CcEMYltH2CihTlTgGdMFGPwMgo2am0Tv
+	rNJLCEsTD6w/YtCSFSHvqgDQHlB7kU3ernkKnANQWcCo8dJQc2E6gDoH0yyw75FYsdT3qBXOnZY
+	JdINSy82tBK4dFZNUGYzPcdMIsx7YsNMtaLBZEsrGEPaCPfX6UrpV11lNLY1a6ZrQIuQ6cfghRV
+	5P/cSv7p8Qyu7X92dBrRvs+FRjimsauF6sAK2Dwgiacf3LWCP6DU7sxm9XZDDl1GrL0bwowQ7jK
+	TV60Qsil4z+MaQdbfKh6qpgYQhvJbPbYw4G0cuQkm1dx0HPBUEoDy2KgYu5A5Gsjw8iPGEg/nJf
+	kTdL8JETIBmOM
+X-Received: by 2002:a05:7301:6589:b0:38a:cc6b:bba4 with SMTP id 5a478bee46e88-38b277e5eeemr12209458eec.26.1798102731328;
+        Thu, 24 Dec 2026 00:58:51 -0800 (PST)
 Received: from sw07.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm49602768eec.18.2026.12.24.00.58.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm49602768eec.18.2026.12.24.00.58.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:58:50 -0800 (PST)
+        Thu, 24 Dec 2026 00:58:51 -0800 (PST)
 From: Nylon Chen <nylon.chen@sifive.com>
-Date: Thu, 24 Dec 2026 00:58:45 -0800
-Subject: [PATCH v3 1/3] riscv: traps: Add support for vector misalignment
- handler
+Date: Thu, 24 Dec 2026 00:58:46 -0800
+Subject: [PATCH v3 2/3] riscv: hwprobe: Report emulated misaligned vector
+ accesses
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -95,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-riscv-vector-misaligned-v3-1-ccfa4e10bff0@sifive.com>
+Message-Id: <20261224-riscv-vector-misaligned-v3-2-ccfa4e10bff0@sifive.com>
 References: <20261224-riscv-vector-misaligned-v3-0-ccfa4e10bff0@sifive.com>
 In-Reply-To: <20261224-riscv-vector-misaligned-v3-0-ccfa4e10bff0@sifive.com>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -108,600 +109,89 @@ Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
  David Laight <david.laight.linux@gmail.com>, 
  Nylon Chen <nylon.chen@sifive.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798102729; l=19633;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798102729; l=3616;
  i=nylon.chen@sifive.com; s=20260310; h=from:subject:message-id;
- bh=pQAHWmrnGJxfO/xsZThk4hCVqMb2+VgilXpG5FK+6xU=;
- b=Dlv5+za+fH8Tva1XmUK0/kGLMO0MGcX3xKIb6cmBYasi1DxqPBgyMcz4HLOQqAUI+xbMy+/dt
- rvj/mMnpimIB9T2217Epc6uY2Ax6mPepSmA4iYS15pgRpCzqMEM4PYy
+ bh=POaXYXQVc0DAuxi/Y2rNsmKqKnlsTPXrSlXZN69huq0=;
+ b=pR5ze4FMaRQ2gbxG5p4kJVq4sD6bo8R4F7KS+tScyIIh0EZnT3loaLx/9+gR0Z050iJ6EyA01
+ 3v86rllPVaIDceg3IKhtu+jj9lXftJ945/WZKvUCu/h6KwGKjd7cepv
 X-Developer-Key: i=nylon.chen@sifive.com; a=ed25519;
  pk=+xtFLLbXfGd50d5UhR9oBzLTh+JLft7T60t3u7YMZPI=
 
-If the hardware does not support misaligned vector accesses and the
-firmware delegates the exception, tasks performing such accesses are
-killed with SIGBUS, while scalar accesses are emulated by the kernel.
+RISCV_HWPROBE_MISALIGNED_VECTOR_UNSUPPORTED is documented as generating a
+misaligned address fault. This is not the case if the kernel emulates the
+accesses, but userspace should still be able to tell that they are
+extremely slow and avoid them.
 
-Add RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS to emulate all forms of
-misaligned vector loads and stores issued by userspace. It is disabled by
-default because the emulation is extremely slow, and it is independent of
-the option probing the access speed.
-
-Misaligned vector accesses issued by the kernel are not emulated, they
-are bugs. The only kernel trap still handled is the one deliberately
-caused by check_vector_unaligned_access_emulated().
-
-The emulation works on the user's vector state saved in memory, without
-holding the vector context, as accessing user memory may sleep. The
-instruction may have changed since the trap, so all register accesses are
-bounds checked.
-
-As for scalar accesses, honor PR_UNALIGN_SIGBUS and the unaligned-trap
-sysctl, and count PERF_COUNT_SW_ALIGNMENT_FAULTS.
-
-With the new option, the per-CPU vector_misaligned_access is also used
-when the access speed is selected at build time. Make hwprobe fall back to
-the selected speed for CPUs which do not trap, as it did before.
+Add RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED, with the same value and
+meaning as its scalar counterpart, and report it if the accesses trap and
+RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS is enabled.
 
 Signed-off-by: Nylon Chen <nylon.chen@sifive.com>
 ---
- arch/riscv/Kconfig                     |  27 ++-
- arch/riscv/include/asm/vector.h        |   2 +
- arch/riscv/kernel/Makefile             |   1 +
- arch/riscv/kernel/sys_hwprobe.c        |  25 ++-
- arch/riscv/kernel/traps_misaligned.c   |  75 ++++++--
- arch/riscv/kernel/traps_v_misaligned.c | 318 +++++++++++++++++++++++++++++++++
- 6 files changed, 420 insertions(+), 28 deletions(-)
+ Documentation/arch/riscv/hwprobe.rst  | 4 ++++
+ arch/riscv/Kconfig                    | 4 +++-
+ arch/riscv/include/uapi/asm/hwprobe.h | 1 +
+ arch/riscv/kernel/sys_hwprobe.c       | 5 +++++
+ 4 files changed, 13 insertions(+), 1 deletion(-)
 
+diff --git a/Documentation/arch/riscv/hwprobe.rst b/Documentation/arch/riscv/hwprobe.rst
+index 8454a6ae6fd1..3e63286c1cc8 100644
+--- a/Documentation/arch/riscv/hwprobe.rst
++++ b/Documentation/arch/riscv/hwprobe.rst
+@@ -338,6 +338,10 @@ The following keys are defined:
+   * :c:macro:`RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN`: The performance of misaligned
+     vector accesses is unknown.
+ 
++  * :c:macro:`RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED`: Misaligned vector
++    accesses from userspace trap and are emulated by the kernel. These accesses
++    are always extremely slow.
++
+   * :c:macro:`RISCV_HWPROBE_MISALIGNED_VECTOR_SLOW`: 32-bit misaligned accesses using vector
+     registers are slower than the equivalent quantity of byte accesses via vector registers.
+     Misaligned accesses may be supported directly in hardware, or trapped and emulated by software.
 diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index e7891a2a89da..bf3711f575df 100644
+index bf3711f575df..3327c301dd9d 100644
 --- a/arch/riscv/Kconfig
 +++ b/arch/riscv/Kconfig
-@@ -968,11 +968,13 @@ config RISCV_SBI_FWFT_DELEGATE_MISALIGNED
- 	  kernel emulation of these accesses to firmware emulation.
+@@ -1083,7 +1083,9 @@ config RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS
+ 	  task. Only accesses from userspace are emulated; misaligned vector
+ 	  accesses made by the kernel itself are never fixed up.
  
- 	  Unfortunately, Linux's emulation is still incomplete. Namely, it
--	  currently does not handle vector instructions and KVM guest accesses.
--	  On platforms where these accesses would have been handled by firmware,
--	  enabling this causes unexpected kernel oopses, userspaces crashes and
--	  KVM guest crashes. If you are sure that these are not a problem for
--	  your platform, you can say Y here, which may improve performance.
-+	  currently does not handle KVM guest accesses, and handles vector
-+	  instructions only when they are issued by userspace and
-+	  RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS is enabled. On platforms
-+	  where these accesses would have been handled by firmware, enabling
-+	  this causes unexpected kernel oopses, userspaces crashes and KVM
-+	  guest crashes. If you are sure that these are not a problem for your
-+	  platform, you can say Y here, which may improve performance.
+-	  Emulation is extremely slow, userspace should not rely on it.
++	  Emulation is extremely slow. Userspace should not rely on it and
++	  can use the hwprobe vector misaligned performance key to detect it
++	  and avoid misaligned vector accesses.
  
- 	  Saying N here will not worsen emulation support for unaligned accesses
- 	  even in the case where the firmware also has incomplete support. It
-@@ -1070,6 +1072,21 @@ config RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
+ 	  If you don't know what to do here, say N.
  
- endchoice
- 
-+config RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS
-+	bool "Emulate vector unaligned access where system support is missing"
-+	depends on RISCV_ISA_V
-+	select RISCV_VECTOR_MISALIGNED
-+	help
-+	  If misaligned vector loads and stores issued by userspace trap into
-+	  the kernel because neither the hardware nor the firmware handles
-+	  them, emulate them in software instead of sending SIGBUS to the
-+	  task. Only accesses from userspace are emulated; misaligned vector
-+	  accesses made by the kernel itself are never fixed up.
-+
-+	  Emulation is extremely slow, userspace should not rely on it.
-+
-+	  If you don't know what to do here, say N.
-+
- source "arch/riscv/Kconfig.vendor"
- 
- endmenu # "Platform type"
-diff --git a/arch/riscv/include/asm/vector.h b/arch/riscv/include/asm/vector.h
-index cd09f32e1ea3..e72589416eaa 100644
---- a/arch/riscv/include/asm/vector.h
-+++ b/arch/riscv/include/asm/vector.h
-@@ -51,6 +51,8 @@ void put_cpu_vector_context(void);
- void riscv_v_thread_free(struct task_struct *tsk);
- void __init riscv_v_setup_ctx_cache(void);
- void riscv_v_thread_alloc(struct task_struct *tsk);
-+int misaligned_v_ld_emulator(struct pt_regs *regs, unsigned long insn);
-+int misaligned_v_st_emulator(struct pt_regs *regs, unsigned long insn);
- void __init update_regset_vector_info(unsigned long size);
- 
- static inline u32 riscv_v_flags(void)
-diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
-index f54c336bf547..01615ae21742 100644
---- a/arch/riscv/kernel/Makefile
-+++ b/arch/riscv/kernel/Makefile
-@@ -76,6 +76,7 @@ obj-$(CONFIG_MMU) += vdso.o vdso/
- obj-$(CONFIG_RISCV_USER_CFI) += vdso_cfi/
- 
- obj-$(CONFIG_RISCV_MISALIGNED)	+= traps_misaligned.o
-+obj-$(CONFIG_RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS)	+= traps_v_misaligned.o
- obj-$(CONFIG_RISCV_MISALIGNED)	+= unaligned_access_speed.o
- obj-$(CONFIG_RISCV_PROBE_UNALIGNED_ACCESS)		+= copy-unaligned.o
- obj-$(CONFIG_RISCV_PROBE_VECTOR_UNALIGNED_ACCESS)	+= vec-copy-unaligned.o
+diff --git a/arch/riscv/include/uapi/asm/hwprobe.h b/arch/riscv/include/uapi/asm/hwprobe.h
+index 9a121ee3b436..dddb9b28a1ba 100644
+--- a/arch/riscv/include/uapi/asm/hwprobe.h
++++ b/arch/riscv/include/uapi/asm/hwprobe.h
+@@ -107,6 +107,7 @@ struct riscv_hwprobe {
+ #define		RISCV_HWPROBE_MISALIGNED_SCALAR_UNSUPPORTED	4
+ #define RISCV_HWPROBE_KEY_MISALIGNED_VECTOR_PERF	10
+ #define		RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN		0
++#define		RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED	1
+ #define		RISCV_HWPROBE_MISALIGNED_VECTOR_SLOW		2
+ #define		RISCV_HWPROBE_MISALIGNED_VECTOR_FAST		3
+ #define		RISCV_HWPROBE_MISALIGNED_VECTOR_UNSUPPORTED	4
 diff --git a/arch/riscv/kernel/sys_hwprobe.c b/arch/riscv/kernel/sys_hwprobe.c
-index cd7cf272e6e1..b95daf7af362 100644
+index b95daf7af362..e1df074c0e49 100644
 --- a/arch/riscv/kernel/sys_hwprobe.c
 +++ b/arch/riscv/kernel/sys_hwprobe.c
-@@ -259,6 +259,18 @@ static u64 hwprobe_misaligned(const struct cpumask *cpus)
- }
- #endif
+@@ -296,6 +296,11 @@ static u64 hwprobe_vec_misaligned(const struct cpumask *cpus)
+ 	if (perf == -1ULL)
+ 		return RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN;
  
-+/* Speed selected at build time, for CPUs whose speed was not measured. */
-+static u64 hwprobe_vec_misaligned_default(void)
-+{
-+	if (IS_ENABLED(CONFIG_RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS))
-+		return RISCV_HWPROBE_MISALIGNED_VECTOR_FAST;
++	/* The accesses trap, but the kernel emulates them for userspace. */
++	if (IS_ENABLED(CONFIG_RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS) &&
++	    has_vector() && perf == RISCV_HWPROBE_MISALIGNED_VECTOR_UNSUPPORTED)
++		return RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED;
 +
-+	if (IS_ENABLED(CONFIG_RISCV_SLOW_VECTOR_UNALIGNED_ACCESS))
-+		return RISCV_HWPROBE_MISALIGNED_VECTOR_SLOW;
-+
-+	return RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN;
-+}
-+
- #ifdef CONFIG_RISCV_VECTOR_MISALIGNED
- static u64 hwprobe_vec_misaligned(const struct cpumask *cpus)
- {
-@@ -267,7 +279,10 @@ static u64 hwprobe_vec_misaligned(const struct cpumask *cpus)
- 
- 	/* Return if supported or not even if speed wasn't probed */
- 	for_each_cpu(cpu, cpus) {
--		int this_perf = per_cpu(vector_misaligned_access, cpu);
-+		u64 this_perf = per_cpu(vector_misaligned_access, cpu);
-+
-+		if (this_perf == RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN)
-+			this_perf = hwprobe_vec_misaligned_default();
- 
- 		if (perf == -1ULL)
- 			perf = this_perf;
-@@ -286,13 +301,7 @@ static u64 hwprobe_vec_misaligned(const struct cpumask *cpus)
- #else
- static u64 hwprobe_vec_misaligned(const struct cpumask *cpus)
- {
--	if (IS_ENABLED(CONFIG_RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS))
--		return RISCV_HWPROBE_MISALIGNED_VECTOR_FAST;
--
--	if (IS_ENABLED(CONFIG_RISCV_SLOW_VECTOR_UNALIGNED_ACCESS))
--		return RISCV_HWPROBE_MISALIGNED_VECTOR_SLOW;
--
--	return RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN;
-+	return hwprobe_vec_misaligned_default();
- }
- #endif
- 
-diff --git a/arch/riscv/kernel/traps_misaligned.c b/arch/riscv/kernel/traps_misaligned.c
-index 6e8ae6c66322..656c44ac2436 100644
---- a/arch/riscv/kernel/traps_misaligned.c
-+++ b/arch/riscv/kernel/traps_misaligned.c
-@@ -191,27 +191,61 @@ union reg_data {
- int unaligned_enabled __read_mostly = 1;	/* Enabled by default */
- 
- #ifdef CONFIG_RISCV_VECTOR_MISALIGNED
--static int handle_vector_misaligned_load(struct pt_regs *regs)
-+/*
-+ * check_vector_unaligned_access_emulated() deliberately issues a misaligned
-+ * vector load from the kernel while the state of this CPU is still UNKNOWN.
-+ * Record that the access trapped and skip the instruction.
-+ */
-+static bool handle_vector_misaligned_probe(struct pt_regs *regs, unsigned long insn)
- {
--	unsigned long epc = regs->epc;
--	unsigned long insn;
-+	long *mas_ptr = this_cpu_ptr(&vector_misaligned_access);
- 
--	if (get_insn(regs, epc, &insn))
--		return -1;
-+	if (*mas_ptr != RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN)
-+		return false;
-+
-+	*mas_ptr = RISCV_HWPROBE_MISALIGNED_VECTOR_UNSUPPORTED;
-+	regs->epc += INSN_LEN(insn);
- 
--	/* Only return 0 when in check_vector_unaligned_access_emulated */
--	if (*this_cpu_ptr(&vector_misaligned_access) == RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN) {
--		*this_cpu_ptr(&vector_misaligned_access) = RISCV_HWPROBE_MISALIGNED_VECTOR_UNSUPPORTED;
--		regs->epc = epc + INSN_LEN(insn);
-+	return true;
-+}
-+
-+/* Only misaligned vector accesses from userspace are emulated. */
-+static bool vector_misaligned_can_emulate(struct pt_regs *regs)
-+{
-+	return IS_ENABLED(CONFIG_RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS) &&
-+	       has_vector() && user_mode(regs) && unaligned_enabled &&
-+	       !(current->thread.align_ctl & PR_UNALIGN_SIGBUS);
-+}
-+
-+static int handle_vector_misaligned_load(struct pt_regs *regs, unsigned long insn)
-+{
-+	if (!user_mode(regs) && handle_vector_misaligned_probe(regs, insn))
- 		return 0;
--	}
- 
--	/* If vector instruction we don't emulate it yet */
--	regs->epc = epc;
--	return -1;
-+	perf_sw_event(PERF_COUNT_SW_ALIGNMENT_FAULTS, 1, regs, regs->badaddr);
-+
-+	if (!vector_misaligned_can_emulate(regs))
-+		return -1;
-+
-+	return misaligned_v_ld_emulator(regs, insn);
-+}
-+
-+static int handle_vector_misaligned_store(struct pt_regs *regs, unsigned long insn)
-+{
-+	perf_sw_event(PERF_COUNT_SW_ALIGNMENT_FAULTS, 1, regs, regs->badaddr);
-+
-+	if (!vector_misaligned_can_emulate(regs))
-+		return -1;
-+
-+	return misaligned_v_st_emulator(regs, insn);
+ 	return perf;
  }
  #else
--static int handle_vector_misaligned_load(struct pt_regs *regs)
-+static int handle_vector_misaligned_load(struct pt_regs *regs, unsigned long insn)
-+{
-+	return -1;
-+}
-+
-+static int handle_vector_misaligned_store(struct pt_regs *regs, unsigned long insn)
- {
- 	return -1;
- }
-@@ -434,7 +468,7 @@ int handle_misaligned_load(struct pt_regs *regs)
- 			return -1;
- 
- 		if (insn_is_vector(insn))
--			return handle_vector_misaligned_load(regs);
-+			return handle_vector_misaligned_load(regs, insn);
- 	}
- 
- 	if (IS_ENABLED(CONFIG_RISCV_SCALAR_MISALIGNED))
-@@ -445,6 +479,17 @@ int handle_misaligned_load(struct pt_regs *regs)
- 
- int handle_misaligned_store(struct pt_regs *regs)
- {
-+	unsigned long epc = regs->epc;
-+	unsigned long insn;
-+
-+	if (IS_ENABLED(CONFIG_RISCV_VECTOR_MISALIGNED)) {
-+		if (get_insn(regs, epc, &insn))
-+			return -1;
-+
-+		if (insn_is_vector(insn))
-+			return handle_vector_misaligned_store(regs, insn);
-+	}
-+
- 	if (IS_ENABLED(CONFIG_RISCV_SCALAR_MISALIGNED))
- 		return handle_scalar_misaligned_store(regs);
- 
-diff --git a/arch/riscv/kernel/traps_v_misaligned.c b/arch/riscv/kernel/traps_v_misaligned.c
-new file mode 100644
-index 000000000000..85e6eb3c90c9
---- /dev/null
-+++ b/arch/riscv/kernel/traps_v_misaligned.c
-@@ -0,0 +1,318 @@
-+// SPDX-License-Identifier: BSD-2-Clause
-+/*
-+ *
-+ * Copyright (c) 2025 SiFive Inc.
-+ *
-+ * Authors:
-+ *   Nylon Chen <nylon.chen@sifive.com>
-+ *   Zong Li <zong.li@sifive.com>
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/errno.h>
-+#include <linux/log2.h>
-+#include <linux/sched.h>
-+#include <linux/string.h>
-+#include <linux/uaccess.h>
-+
-+#include <asm/csr.h>
-+#include <asm/insn.h>
-+#include <asm/ptrace.h>
-+#include <asm/vector.h>
-+
-+/* Fields of the vector load/store instructions */
-+#define V_VD(insn)		RV_X(insn, 7, 5)
-+#define V_WIDTH(insn)		RV_X(insn, 12, 3)
-+#define V_RS1(insn)		RV_X(insn, 15, 5)
-+#define V_RS2(insn)		RV_X(insn, 20, 5)
-+#define V_VS2(insn)		RV_X(insn, 20, 5)
-+#define V_UMOP(insn)		RV_X(insn, 20, 5)
-+#define V_VM(insn)		RV_X(insn, 25, 1)
-+#define V_MOP(insn)		RV_X(insn, 26, 2)
-+#define V_MEW(insn)		RV_X(insn, 28, 1)
-+#define V_NF(insn)		RV_X(insn, 29, 3)
-+
-+#define V_MOP_UNIT_STRIDE	0
-+#define V_MOP_INDEXED_UNORDERED	1
-+#define V_MOP_STRIDED		2
-+#define V_MOP_INDEXED_ORDERED	3
-+
-+/* lumop/sumop, only for V_MOP_UNIT_STRIDE */
-+#define V_UMOP_NORMAL		0
-+#define V_UMOP_WHOLE_REG	8
-+#define V_UMOP_FAULT_ONLY_FIRST	16
-+
-+/*
-+ * VLEN_MAX defines the maximum vector length supported by the emulator.
-+ * The mask array size must be at least VLEN_MAX / 8 bytes to hold v0 mask.
-+ * Current hardware implementations typically have VLEN of 128-1024 bits.
-+ * We use 4096 bits (512 bytes) as a reasonable upper bound that covers
-+ * known implementations while keeping stack usage manageable.
-+ */
-+#define VLEN_MAX 4096
-+
-+struct v_ldst {
-+	ulong base;		/* rs1 */
-+	ulong stride;		/* bytes between elements, unless indexed */
-+	ulong vl;		/* number of elements */
-+	ulong vlenb;
-+	ulong vd;		/* first data register */
-+	ulong vs2;		/* first index register, if indexed */
-+	ulong len;		/* bytes per data element */
-+	ulong index_len;	/* bytes per index element, if indexed */
-+	ulong nf;		/* fields per segment */
-+	ulong emul;		/* registers per field */
-+	bool indexed;
-+	bool fault_only_first;
-+	bool masked;
-+	u8 mask[VLEN_MAX / 8];
-+};
-+
-+/* The slot of x0 in pt_regs holds epc, so x0 must be special-cased. */
-+static ulong get_gpr(struct pt_regs *regs, ulong reg)
-+{
-+	return reg ? ((ulong *)regs)[reg] : 0;
-+}
-+
-+/*
-+ * save_user_vstate - Move the user's vector state from hardware to memory.
-+ *
-+ * The emulators only work on the saved state, which is loaded back to hardware
-+ * on return to userspace. Do not hold on to the vector context meanwhile, as
-+ * accessing user memory may sleep.
-+ */
-+static void save_user_vstate(struct pt_regs *regs)
-+{
-+	get_cpu_vector_context();
-+	riscv_v_vstate_save(&current->thread.vstate, regs);
-+	riscv_v_vstate_set_restore(current, regs);
-+	put_cpu_vector_context();
-+}
-+
-+/*
-+ * vreg_ptr - Locate bytes of a vector register in the saved user context.
-+ *
-+ * Registers are accessed in current->thread.vstate.datap, see
-+ * save_user_vstate().
-+ *
-+ * The instruction is read back from user memory after the trap, so it may not
-+ * be the one the hardware decoded. Never trust it to stay within v0-v31.
-+ */
-+static u8 *vreg_ptr(ulong vlenb, ulong which, ulong pos, ulong size)
-+{
-+	u8 *vdata = current->thread.vstate.datap;
-+	ulong offset = which * vlenb + pos;
-+
-+	if (!vdata || offset + size > 32 * vlenb)
-+		return NULL;
-+
-+	return vdata + offset;
-+}
-+
-+/* set_vreg - Write bytes into a vector register at a specific position. */
-+static bool set_vreg(ulong vlenb, ulong which, ulong pos, ulong size,
-+		     const u8 *bytes)
-+{
-+	u8 *reg = vreg_ptr(vlenb, which, pos, size);
-+
-+	if (!reg)
-+		return false;
-+
-+	memcpy(reg, bytes, size);
-+	return true;
-+}
-+
-+/* get_vreg - Read bytes from a vector register at a specific position. */
-+static bool get_vreg(ulong vlenb, ulong which, ulong pos, ulong size, void *bytes)
-+{
-+	const u8 *reg = vreg_ptr(vlenb, which, pos, size);
-+
-+	if (!reg)
-+		return false;
-+
-+	memcpy(bytes, reg, size);
-+	return true;
-+}
-+
-+/*
-+ * decode_v_ldst - Decode a vector load/store and fetch its operands.
-+ *
-+ * Return false if @insn is not a valid vector memory access with major opcode
-+ * @opcode, or cannot be emulated.
-+ */
-+static bool decode_v_ldst(struct pt_regs *regs, ulong insn, ulong opcode,
-+			  struct v_ldst *op)
-+{
-+	struct __riscv_v_ext_state *vstate = &current->thread.vstate;
-+	ulong vsew = FIELD_GET(VTYPE_VSEW, vstate->vtype);
-+	ulong vlmul = FIELD_GET(VTYPE_VLMUL, vstate->vtype);
-+	ulong eew = V_WIDTH(insn) & 3;		/* log2 of the encoded bytes */
-+
-+	if ((insn & __INSN_OPCODE_MASK) != opcode || V_MEW(insn))
-+		return false;
-+
-+	/* Elements are at most 64 bits, the callers size their buffers for that */
-+	if (vsew > 3)
-+		return false;
-+
-+	op->base = get_gpr(regs, V_RS1(insn));
-+	op->vl = vstate->vl;
-+	op->vlenb = vstate->vlenb;
-+	op->vd = V_VD(insn);
-+	op->vs2 = V_VS2(insn);
-+	op->len = 1UL << eew;
-+	op->nf = V_NF(insn) + 1;
-+	op->masked = !V_VM(insn);
-+	op->indexed = false;
-+	op->fault_only_first = false;
-+
-+	/* EMUL = EEW / SEW * LMUL, a fractional EMUL takes a full register */
-+	vlmul = (vlmul + eew - vsew) & 7;
-+
-+	switch (V_MOP(insn)) {
-+	case V_MOP_UNIT_STRIDE:
-+		switch (V_UMOP(insn)) {
-+		case V_UMOP_NORMAL:
-+			break;
-+		case V_UMOP_FAULT_ONLY_FIRST:
-+			if (opcode != RVV_OPCODE_VL)
-+				return false;
-+			op->fault_only_first = true;
-+			break;
-+		case V_UMOP_WHOLE_REG:
-+			/* nf is the number of registers, vl is ignored */
-+			if (op->masked || !is_power_of_2(op->nf))
-+				return false;
-+			op->vl = (op->nf * op->vlenb) >> eew;
-+			op->nf = 1;
-+			break;
-+		default:
-+			return false;
-+		}
-+		op->stride = op->nf * op->len;
-+		break;
-+	case V_MOP_STRIDED:
-+		op->stride = get_gpr(regs, V_RS2(insn));
-+		break;
-+	case V_MOP_INDEXED_UNORDERED:
-+	case V_MOP_INDEXED_ORDERED:
-+		/* The encoded width is that of the index, data uses SEW and LMUL */
-+		op->indexed = true;
-+		op->index_len = op->len;
-+		op->len = 1UL << vsew;
-+		vlmul = FIELD_GET(VTYPE_VLMUL, vstate->vtype);
-+		break;
-+	}
-+
-+	op->emul = vlmul & 4 ? 1 : 1UL << vlmul;
-+
-+	/* No instruction operates on more than 8 * vlenb elements. */
-+	if (op->vlenb > sizeof(op->mask) || op->vl > 8 * op->vlenb)
-+		return false;
-+
-+	return !op->masked || get_vreg(op->vlenb, 0, 0, op->vlenb, op->mask);
-+}
-+
-+static bool element_is_active(const struct v_ldst *op, ulong i)
-+{
-+	return !op->masked || ((op->mask[i / 8] >> (i % 8)) & 1);
-+}
-+
-+static bool element_addr(const struct v_ldst *op, ulong i, ulong *addr)
-+{
-+	u64 index = 0;
-+
-+	if (!op->indexed) {
-+		*addr = op->base + i * op->stride;
-+		return true;
-+	}
-+
-+	if (!get_vreg(op->vlenb, op->vs2, i * op->index_len, op->index_len, &index))
-+		return false;
-+
-+	*addr = op->base + index;
-+	return true;
-+}
-+
-+int misaligned_v_ld_emulator(struct pt_regs *regs, unsigned long insn)
-+{
-+	struct __riscv_v_ext_state *vstate = &current->thread.vstate;
-+	u8 bytes[8 * sizeof(u64)];
-+	struct v_ldst op;
-+	ulong addr;
-+
-+	save_user_vstate(regs);
-+
-+	if (!decode_v_ldst(regs, insn, RVV_OPCODE_VL, &op))
-+		return -EINVAL;
-+
-+	for (ulong i = vstate->vstart; i < op.vl; i++) {
-+		if (!element_is_active(&op, i))
-+			continue;
-+
-+		if (!element_addr(&op, i, &addr))
-+			return -EINVAL;
-+
-+		vstate->vstart = i;
-+
-+		if (copy_from_user(bytes, (u8 __user *)addr, op.nf * op.len)) {
-+			/*
-+			 * Past element 0, a fault-only-first load trims vl to
-+			 * the elements loaded so far instead of raising the
-+			 * fault.
-+			 */
-+			if (!op.fault_only_first || i == 0)
-+				return -EFAULT;
-+			vstate->vl = i;
-+			break;
-+		}
-+
-+		for (ulong seg = 0; seg < op.nf; seg++) {
-+			if (!set_vreg(op.vlenb, op.vd + seg * op.emul, i * op.len,
-+				      op.len, &bytes[seg * op.len]))
-+				return -EINVAL;
-+		}
-+	}
-+
-+	vstate->vstart = 0;
-+	regs->epc += INSN_LEN(insn);
-+
-+	return 0;
-+}
-+
-+int misaligned_v_st_emulator(struct pt_regs *regs, unsigned long insn)
-+{
-+	struct __riscv_v_ext_state *vstate = &current->thread.vstate;
-+	u8 bytes[8 * sizeof(u64)];
-+	struct v_ldst op;
-+	ulong addr;
-+
-+	save_user_vstate(regs);
-+
-+	if (!decode_v_ldst(regs, insn, RVV_OPCODE_VS, &op))
-+		return -EINVAL;
-+
-+	for (ulong i = vstate->vstart; i < op.vl; i++) {
-+		if (!element_is_active(&op, i))
-+			continue;
-+
-+		if (!element_addr(&op, i, &addr))
-+			return -EINVAL;
-+
-+		for (ulong seg = 0; seg < op.nf; seg++) {
-+			if (!get_vreg(op.vlenb, op.vd + seg * op.emul, i * op.len,
-+				      op.len, &bytes[seg * op.len]))
-+				return -EINVAL;
-+		}
-+
-+		vstate->vstart = i;
-+
-+		if (copy_to_user((u8 __user *)addr, bytes, op.nf * op.len))
-+			return -EFAULT;
-+	}
-+
-+	vstate->vstart = 0;
-+	regs->epc += INSN_LEN(insn);
-+
-+	return 0;
-+}
 
 -- 
 2.43.7
