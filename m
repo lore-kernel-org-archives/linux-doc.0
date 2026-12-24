@@ -1,68 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798082875;
-	b=1CH11xm994Aj4A2mdT0GcleYZPEPjvhvWhVofmBNKzT6KQsyyahsS1+E6JNaReL4KCPd
-	 kIqcKauXdiWkbpLfRjGoGg3ArY6vWCU7a3Z7Ka32YM4nZwY4PVKFZ/k6/ngNG0RWlt7Rh
-	 nPBfbwppdsf1YXKxmJhq2KC0xnQEHX2OOzkAYVWZ6GnK3AIOzGgoJS7jVrH994hKh91rP
-	 5u9vNGns6ritoXyx0wWoJ8Eught0JG2RInd5ROr541PHXyDpmDv1d87q6MoQJpEY8KRRI
-	 4VUQp2WqSfGVz5n1m1/xlYLFQ+rqA9/AVuyXWdZ7jXu63mYvkfhdEp72aFbZA48iZeA==
+	t=1798088473;
+	b=KBpYLCRq8cvHwUA/VHosaxYhYbj6i3WLJbAYaEEySbKWj574XgvH2Wvlp3RgJLZ02BI2
+	 K92fDJD1ZTpunxKmOYHEJ857sbJ1TgHXn5hwIeWs2+Zr7h+qafmOklzXT5AZGnDAYNFt1
+	 OmKN63pqj2V70QgpvJzCAEB2vEXQ7vGQ5xvWKmt5DEDbuWTBx5T782U7OaiC1hHW3lMi7
+	 9Jlzr8WcjTf9LduXfVlxNbWFdHgXwfG3Kpl0WxrDbnkPnHxCsikWVNYEXOZnbsJGZQC86
+	 o7zcXKEwSev1vXO/Eup4eV1QnwnJ9WPiHaJyr3yKRWoPghYXSVC5PzhHLYc8w92y8bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082875;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=0rWXpx7AqEoV0aEeVHXItCftOddcCLO7U4CH/xho2CQ=;
-	b=ie5VYZoTrnrD9pCOCEhvxYERYRr1DWbRfYRosWSxT3grkXs/bFNl5ohE4TzOgDi1jrIr
-	 B+DeI6jsfGaUxfg6dS0ccgaSrUz3r4IDP2ccS0yBePFZt6Fu5dMAIIHcRJQB8B6goh+zU
-	 s7Z3uhJe24s1sACGN35zAyHM8d4H3+gD3YhQ0IYrwAI1/bQMRKA9zV/NUJgW++JRO4bCQ
-	 t7cxSybe9t6ewvCMtWmof3OGAsGws5spPfYHWf9NjAnBC2sq02AA2HKArBgGkP0QvrPvz
-	 7CrL6Nhj5UADiR2gTUpR2xTuKgAUiYzpVBearumRmsUNP3exKHevp9O3xwqOp/qwJoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798088473;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CeqxGYi6TOGXIu0R/eplosKRFRLsNgsVq98Z43MkAfE=;
+	b=Zpgj45XFxa6L8D/SuK+unN68mvJuuEAL4WxxgB35mG9DEWTOdGQsZCpVKi9722ficZWU
+	 CpmVNaOeSA6CqwtSsJmGBIyQONlFwPw4od7fS3Rr/vWVRoO/kmse+gOXqdcdNbySx8I1S
+	 RlERvTFc9cursViWU694GiIChDj+d4VI4J0mEL2wM3Cggny+PexAuey4gta4RWHS7m5Cg
+	 eXFtrADr+ZogM9/Wqbk9934MXPRpQZTdohfbpKxFbkR9aN1/HyEnwtFJJ90JXXh1I1U7q
+	 9j57YBFz15+CLH7bsVlacvoyyv21L55y+9fbS0OF6uZbVM7gY150LTHQ2PmepVfLoFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yeah.net;
-	spf=pass smtp.mailfrom=yeah.net;
-	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b="STf6/QQ8";
-	arc=none smtp.remote-ip=220.197.32.19
-Received: from mail-m16.yeah.net (mail-m16.yeah.net [220.197.32.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Ti30avik;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2830606A31F;
-	Thu, 24 Dec 2026 03:27:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2830606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF32606A31A;
+	Thu, 24 Dec 2026 05:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF32606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=STf6/QQ8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=0r
-	WXpx7AqEoV0aEeVHXItCftOddcCLO7U4CH/xho2CQ=; b=STf6/QQ8wtiYVNWCFL
-	k3SDLf1OgTbR+Biy5fgIlZbaFo8xhSV+fQ1/NDLC3bOstw6/W/2Ccat/d5fB3WvZ
-	tdwGf6N4T5QbTKerX13pTSXthgQyagZ+zRui09ddzVFUZg/0ktm4OLL8PxbydysO
-	L5syYHcplp9HTErZIuzybqdAM=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with UTF8SMTPA id Ms8vCgD3X9X9kCxru3Y1Bw--.28440S3;
-	Thu, 24 Dec 2026 11:26:56 +0800 (CST)
-From: wenswang@yeah.net
-To: linux@roeck-us.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	ythsu0511@gmail.com
-Cc: linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Wensheng Wang <wenswang@yeah.net>
-Subject: [PATCH v4 2/3] hwmon: (pmbus/mpq8785) Fix MPQ8785 telemetry and fault limit issue
-Date: Thu, 24 Dec 2026 11:26:50 +0800
-Message-Id: <20261224032651.1906296-2-wenswang@yeah.net>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261224032651.1906296-1-wenswang@yeah.net>
-References: <20261224032542.1906112-1-wenswang@yeah.net>
- <20261224032651.1906296-1-wenswang@yeah.net>
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Ti30avik
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=CeqxGYi6TOGXIu0R/eplosKRFRLsNgsVq98Z43MkAfE=;
+  b=Ti30avik8hnjUhfmYQuo/W3gEBYspsv9IBahyu8IBkx3GJgsYJfK/cO2
+   Yg8q2uIgC3CZlRyzULI0qShaVCMrfKfy2HEa+/Uqts3Zkg62tpuW0XAX/
+   GpHoKwRGAlG8OLQ/k/D0RGrecNujCdDiHVRm4W7qWHBZQEs4i2/1eXSAl
+   s=;
+X-CSE-ConnectionGUID: tPzG1h73RSGMLIHvbG/Pig==
+X-CSE-MsgGUID: Zu8zta3lSNOllwpgLGBBEQ==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,123,1794870000"; 
+   d="scan'208";a="311812315"
+Received: from nr-lil-536.grid5000.fr (HELO gros-107.nancy.grid5000.fr) ([194.254.60.35])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 06:01:08 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: juri.lelli@redhat.com,
+	longman@redhat.com
+Cc: linux-kernel@vger.kernel.org,
+	Keisuke Nishimura <keisuke.nishimura@inria.fr>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	cgroups@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH v2] docs: Clarify RT/DL behavior with isolated cpuset partitions
+Date: Thu, 24 Dec 2026 05:59:48 +0100
+Message-Id: <20261224045948.33720-1-keisuke.nishimura@inria.fr>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,175 +75,76 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:Ms8vCgD3X9X9kCxru3Y1Bw--.28440S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAr18ZFW8CF1rWw1kCry8Krg_yoWruFy7p3
-	yrCrW3tr17tF17W39FkFs3ZFn8Zw1xJwsFyFZFk3Wru3W7CryrZFy2gF9IvF17GryYka1r
-	Ww47ZayDuF1ayrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRUUUUUUUUU=
-X-CM-SenderInfo: 5zhq24xdqjq5hhdkh0dhw/1tbiNQFK7msskQFMkwAA3Y
 
-From: Wensheng Wang <wenswang@yeah.net>
+The cgroup-v2 document says that the CPUs in an isolated partition are
+without any load balancing from the scheduler. However, this is only
+true for fair tasks; RT and DL tasks are still moved among the CPUs of
+the partition.
 
-The mpq8785 vin_ov/iout_oc resolution is different from
-vin/iout telemetry, vin_ov/iout_oc need to be handled
-separately. And for registers not supported by the MPQ8785,
-the driver should return-EINVAL directly.
+The deadline document suggests using a restricted root domain to pin a
+deadline task, but does not mention the restriction on isolated
+partitions. All the isolated CPUs belong to def_root_domain, so the
+affinity of a deadline task needs to include all of them when admission
+control is enabled. With two isolated partitions, no deadline task can
+be created in them.
 
-Fixes: f20b4a931130 ("hwmon: Add driver for MPS MPQ8785 Synchronous Step-Down Converter")
-Signed-off-by: Wensheng Wang <wenswang@yeah.net>
+Update both documents.
+
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 ---
-v3 -> v4:
-    1. Remove useless sysfs in mpq8785.rst
-    2. Fix data overflow issue when writing a negtive limit value
+v1: https://lore.kernel.org/all/20261207144347.294504-1-keisuke.nishimura@inria.fr/
 
-v2 -> v3:
-	Fix mpq8785 telemetry and fault limit issue
+Changes in v2:
+- Mention deadline tasks in cgroup-v2.rst (Juri, Sashiko)
+- Clarify when the affinity restriction applies (Juri, Sashiko)
+- Keep the RT description, as confirmed by Juri (Waiman)
+---
+ Documentation/admin-guide/cgroup-v2.rst    | 12 +++++++-----
+ Documentation/scheduler/sched-deadline.rst |  8 ++++++++
+ 2 files changed, 15 insertions(+), 5 deletions(-)
 
- Documentation/hwmon/mpq8785.rst |   4 --
- drivers/hwmon/pmbus/mpq8785.c   | 101 ++++++++++++++++++++++++++++++++
- 2 files changed, 101 insertions(+), 4 deletions(-)
-
-diff --git a/Documentation/hwmon/mpq8785.rst b/Documentation/hwmon/mpq8785.rst
-index 198d5dfd7c30..bd522f262b4a 100644
---- a/Documentation/hwmon/mpq8785.rst
-+++ b/Documentation/hwmon/mpq8785.rst
-@@ -66,10 +66,6 @@ for input voltage:
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 99f19dd26f1d..407fef0f1963 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2786,11 +2786,13 @@ Cpuset Interface Files
+ 	determined by the value of its "cpuset.cpus.exclusive.effective".
  
- **in1_max_alarm**
+ 	When set to "isolated", the CPUs in that partition will be in
+-	an isolated state without any load balancing from the scheduler
+-	and excluded from the unbound workqueues.  Tasks placed in such
+-	a partition with multiple CPUs should be carefully distributed
+-	and bound to each of the individual CPUs for optimal performance.
+-	The boot CPU (CPU 0) cannot be used in an isolated partition.
++	an isolated state without load balancing of fair tasks from the
++	scheduler and excluded from the unbound workqueues. Fair tasks placed in
++	such a partition with multiple CPUs should be carefully distributed and
++	bound to each of the individual CPUs for optimal performance.  Realtime
++	and deadline tasks can still migrate among the CPUs of the partition if
++	their affinity allows it. The boot CPU (CPU 0) cannot be used in an
++	isolated partition.
  
--**in1_min**
--
--**in1_min_alarm**
--
- **in1_crit**
+ 	A partition root ("root" or "isolated") can be in one of the
+ 	two possible states - valid or invalid.  An invalid partition
+diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/scheduler/sched-deadline.rst
+index 9019b66f6a5b..990bf456792a 100644
+--- a/Documentation/scheduler/sched-deadline.rst
++++ b/Documentation/scheduler/sched-deadline.rst
+@@ -722,6 +722,14 @@ Deadline Task Scheduling
+    echo $$ > deadline_group/cgroup.procs
+    chrt --sched-runtime 100000 --sched-period 200000 --deadline 0 yes > /dev/null
  
- **in1_crit_alarm**
-diff --git a/drivers/hwmon/pmbus/mpq8785.c b/drivers/hwmon/pmbus/mpq8785.c
-index bbde55028290..002df320a371 100644
---- a/drivers/hwmon/pmbus/mpq8785.c
-+++ b/drivers/hwmon/pmbus/mpq8785.c
-@@ -12,6 +12,9 @@
++ To pin a deadline task to a CPU, use a "root" partition as shown above. Since
++ all the CPUs in "isolated" partitions, CPUs isolated with ``isolcpus=``, and
++ offline CPUs belong to the same default root domain (def_root_domain), the
++ affinity of a deadline task in an "isolated" partition needs to include all of
++ them when admission control is enabled. For example, if two isolated partitions
++ are created, no deadline task can be created in them, because the affinity of a
++ task in a partition cannot include the CPUs of the other partition.
++
+ 6. Future plans
+ ===============
  
- #define MPM82504_READ_TEMPERATURE_1_SIGN_POS	9
- 
-+#define MPQ8785_VIN_OV_UNIT	8
-+#define MPQ8785_IOUT_OC_UNIT	16
-+
- enum chips { mpm3695, mpm3695_25, mpm82504, mpq8785 };
- 
- static u16 voltage_scale_loop_max_val[] = {
-@@ -88,6 +91,102 @@ static int mpm82504_read_word_data(struct i2c_client *client, int page,
- 	return sign_extend32(ret, MPM82504_READ_TEMPERATURE_1_SIGN_POS) & 0xffff;
- }
- 
-+static int mpq8785_read_word_data(struct i2c_client *client, int page,
-+				  int phase, int reg)
-+{
-+	int ret;
-+
-+	switch (reg) {
-+	case PMBUS_VIN_OV_FAULT_LIMIT:
-+	case PMBUS_VIN_OV_WARN_LIMIT:
-+		/*
-+		 * The resolution of PMBUS_VIN_OV_FAULT_LIMIT and PMBUS_VIN_OV_WARN_LIMIT
-+		 * is 200 mV per LSB, which is 8 times that of PMBUS_READ_VIN (25 mV per LSB).
-+		 */
-+		ret = pmbus_read_word_data(client, page, phase, reg);
-+		if (ret < 0)
-+			return ret;
-+
-+		ret = (ret & GENMASK(6, 0)) * MPQ8785_VIN_OV_UNIT;
-+		break;
-+	case PMBUS_IOUT_OC_FAULT_LIMIT:
-+	case PMBUS_IOUT_OC_WARN_LIMIT:
-+		/*
-+		 * The resolution of PMBUS_IOUT_OC_FAULT_LIMIT and PMBUS_IOUT_OC_WARN_LIMIT
-+		 * is 1A per LSB, which is 16 times that of PMBUS_READ_IOUT (62.5 mA per LSB).
-+		 */
-+		ret = pmbus_read_word_data(client, page, phase, reg);
-+		if (ret < 0)
-+			return ret;
-+
-+		ret = (ret & GENMASK(9, 0)) * MPQ8785_IOUT_OC_UNIT;
-+		break;
-+	case PMBUS_STATUS_WORD:
-+	case PMBUS_READ_VIN:
-+	case PMBUS_READ_IOUT:
-+	case PMBUS_READ_VOUT:
-+	case PMBUS_READ_TEMPERATURE_1:
-+	case PMBUS_OT_FAULT_LIMIT:
-+	case PMBUS_OT_WARN_LIMIT:
-+		/*
-+		 * These registers are not explicitly handled by the driver,
-+		 * as a result, return -ENODATA directly.
-+		 */
-+		ret = -ENODATA;
-+		break;
-+	default:
-+		/*
-+		 * The MPQ8785 do not support other telemetry and limit
-+		 * value reading, so, return -EINVAL directly.
-+		 */
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	return ret;
-+}
-+
-+static int mpq8785_write_word_data(struct i2c_client *client, int page, int reg,
-+				   u16 word)
-+{
-+	int ret;
-+
-+	switch (reg) {
-+	case PMBUS_VIN_OV_FAULT_LIMIT:
-+	case PMBUS_VIN_OV_WARN_LIMIT:
-+		ret = pmbus_write_word_data(client, page, reg,
-+					    clamp_val(DIV_ROUND_CLOSEST((s16)word,
-+									MPQ8785_VIN_OV_UNIT),
-+									0, 0x7F));
-+		break;
-+	case PMBUS_IOUT_OC_FAULT_LIMIT:
-+	case PMBUS_IOUT_OC_WARN_LIMIT:
-+		ret = pmbus_write_word_data(client, page, reg,
-+					    clamp_val(DIV_ROUND_CLOSEST((s16)word,
-+									MPQ8785_IOUT_OC_UNIT),
-+									0, 0x3FF));
-+		break;
-+	case PMBUS_SMBALERT_MASK:
-+	case PMBUS_OT_FAULT_LIMIT:
-+	case PMBUS_OT_WARN_LIMIT:
-+		/*
-+		 * These registers are not explicitly handled by the driver,
-+		 * as a result, return -ENODATA directly.
-+		 */
-+		ret = -ENODATA;
-+		break;
-+	default:
-+		/*
-+		 * The MPQ8785 do not support other limit value configuration,
-+		 * so, return -EINVAL directly.
-+		 */
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	return ret;
-+}
-+
- static struct pmbus_driver_info mpq8785_info = {
- 	.pages = 1,
- 	.format[PSC_VOLTAGE_IN] = direct,
-@@ -157,6 +256,8 @@ static int mpq8785_probe(struct i2c_client *client)
- 	case mpq8785:
- 		info->identify = mpq8785_identify;
- 		info->read_byte_data = mpq8785_read_byte_data;
-+		info->read_word_data = mpq8785_read_word_data;
-+		info->write_word_data = mpq8785_write_word_data;
- 		break;
- 	default:
- 		return -ENODEV;
 -- 
-2.25.1
+2.34.1
 
