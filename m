@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102733;
-	b=GW7q4fj0ESH/DFutxwYmNiV3NXPVXFr2IoDZZzWPfytpjN2tOSM11RpM4zYBIQbbAEcZ
-	 ipdzaKiOgRT1mtL9gxZsuCRhjC/DFA8SBHJZQ4I7wQK6xpjTJZyMTWyoZMDbPv6QYneKh
-	 xFqrYX3Fu+Ocq9sfscybWV0aiqDHyRv5oVEI/g0e6IsLbPpIKztSYUuaytui0EDBkGLtN
-	 0Ndg9/oaC/41k1UyVTWjEVeGBJ7UNPVTOcFoCMdRn9bCaxXGZcfKTo3zDs8BNa0WrhvF+
-	 SLQ/DqQuauMFJ7KuXCF5rwrjoLhSh/nzV4XQ3xYGLZ9U+9kBlwq/KKuhGZZod5hrC4A==
+	t=1798102734;
+	b=GcOXoulnO0Z9gU+nGvqcvWEnuXnYW2yaOn2uqxEs0J7RJvZNL42/hRgvP9TSMUtQ5ttC
+	 Ie7YTkhQEzBH1q7DryS2T4W6EMUU/rc0B8/xJq9f/F/lyMHd8o2/UdMpPupMc3zM6d1Ax
+	 XoE10HyAVAwktd2QauH/1sFy144RModYMYqvUKy0FgNGrrb+zKV83bY0S9nXBuA+WoCgX
+	 F6UGBAmdsSg2JPvNUgcLvWn1an/wHW9q7uKfsJyzaccxI2mj0vD30nP2ENzbRJ1zhKvvZ
+	 Xfmi/hs4rAcrB0dRD7bDruAhu7dgG6MJKO/fpugFffMtyJEWyxx+Ejm1TbAc02py6ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=hd33WFq6ReLQ0FpgNln0zPuJPwCv6ccTiok35jBbfbg=;
-	b=hji/u71jARJC698KCD4T0/DiOvhhQsfeC+r9oMzOCAEF+sZorwo+iXdmaJ4eOrN0ptYF
-	 R5+nOnKwBI5pMOxGigb6rbZdA1E8nok/z9tfmWfOaF9a017U1AI1OKMGKhPxaPZNE+U4O
-	 PDEdX2p+vyG6RnXEyvLzyqAoXnu7FvjhfIDhTiPLUOOHv2wtVGlOsgHkv6lYHa/F3K94x
-	 DXYoluORqsZIr6rcP9dULBdya1PL7lnhUMfnRqpg+8d6ONrNgZTOB9Z/fMrB1Rz3sC2+W
-	 IdSylqeuzTXlJx/Xmty5mrr+VA93mCUiMggVM/U+w6czcoQqd9ot79X80xdNUANoSaA==
+	bh=sDe//nsRadxgb9SIOYqcjRlUOr7hR1Bm9h12p/Rx0Ns=;
+	b=Au8z9ZH/bIrBKcDRGhb5zElR3PsW1/Agnnx7LiQsMFUMPV0KlrxTb3c+AWrpTuMjTIpQ
+	 pcZ+Fmic1yaJc6tIyZhV/pf/WYyyHTDQTomFwqzb2igj4XUzWexWHENmaewgrX+abdIv7
+	 3Ub3MybkII9H6fN09U3LY0HbTJiuwo0PYDXnKFEQUZPE/gqXAEq9NZvESVaEVXCbzdpHI
+	 8agHkcciRROgmdX3mwwnrEe+1vdpr/FqdGokScw1USnN1/5Tox0bQPqLjBvEabYeacvgA
+	 adR1fnC5hf5O/247O4e8zeNkPQ3lNoFERjpZvup70P0x7QaEpnnT7uOZ5PT2QpiCEzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sifive.com;
 	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=CqM3MxlB;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=LzLJqw5j;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321AE606A33A
-	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 08:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 321AE606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D68606A68C
+	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 08:58:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D68606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=CqM3MxlB
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38d03109f4cso170928eec.0
-        for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 00:58:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=LzLJqw5j
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a456f1491so167093eec.1
+        for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 00:58:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1798102731; x=1798707531; darn=vger.kernel.org;
+        d=sifive.com; s=google; t=1798102732; x=1798707532; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hd33WFq6ReLQ0FpgNln0zPuJPwCv6ccTiok35jBbfbg=;
-        b=CqM3MxlBoH/VNJlezQHuh+9uZo4b6Qw9tdrIEJiRrC4Y+V6+12bCPrUAPNwterTKFO
-         K5+FyleY7xBfv3dOxSDAtq2QWEPgQ4GSPaURCm3XNaGUaP/mVPbL1isRXGYLxsVjamjA
-         A2N27c0GCPJANBX8JdpgX/aw+qMZyFk81i7Ii8Y5B3mzWuCAS0cH7Vx/cT0IbY9SzXPp
-         oig9QvgY5/aRrrMwd0ZnZ8WaI5y9iJVORcXxEgOwlVvSlrJXWaFsBzW/9ab28rJfEwOD
-         B5W2c15Rf2g//vydurmOoUHr/V2fCbJ3MXm5CivvJQhGcrQLOmfhoBd5TInbV82Z5uh8
-         e5AQ==
+        bh=sDe//nsRadxgb9SIOYqcjRlUOr7hR1Bm9h12p/Rx0Ns=;
+        b=LzLJqw5jjO/LhEv0mOiopmE72D3NqSzL1RLkzn/iVPTL9VBkLyt+a7OKU5m419FseJ
+         vPpTW9lDdEsAUKvnsHXw/4CeH18KB4CtDrZjfTHJG6wGfmKhGx9MZxKJlLCSw6pLYC1C
+         1V5G2Ch4kgF6pOu844C0qzGdX1rSSIdFGbItjvCv/I6pK5s5nSD3l1oZlgnDG927Wc4o
+         WAHtx3l8MTXPFNekf7fSHdvNhcxuI+jFpKCUikWaXaC3j9VeG+Z3WA/HF0fGfsn/+AD3
+         QxjkfINvHIeZnWB9gMMx0PAMdakwU4nUYBDpJUNeVDxhbEZ5hjoTM6LNUe+1W0ClRMMh
+         H5iQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798102731; x=1798707531;
+        d=1e100.net; s=20260707; t=1798102732; x=1798707532;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hd33WFq6ReLQ0FpgNln0zPuJPwCv6ccTiok35jBbfbg=;
-        b=rZsjRqyv9caYGOQnWp4cXhPudGnl4HrNFAXhMyKRZCTKB0Mkl2/UiL3XlfcaS/bHBY
-         bVu+BE5PV22K4w5NNmdukVAUySZD/0/bl6A3d/0gmnv/nYOzP7udhHbn5jN//qDf7tCi
-         QVVRrRkOqLwrO8m/ED4HLJ1Tq7KaOmoEl+kB2u1sOqy8whiQw+Wx5P2b1kkPa3BDa25w
-         k3rAgkQk8KyTT1Ak1f1sqmLmoVxeY2sSL2YVftOvMfYKL5dQf/0966LZhYYRlInRe0s4
-         MTCFQk7ZowQM27qRNDe0wnrwlQY0sL48tCwAm1eROx3gP6ukzRB9ovFvFHx6lvWxQS9+
-         RptQ==
-X-Forwarded-Encrypted: i=1; AL+hErFfgS6sgBGeCRWQuBTbKguvCLDVDEDYrPeFH5Cq6eZT3IoKyBoo1+D9FncnuCGPD9mLFrdFpFDily8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSmy4OtbImGAH9GPzTPgQ3e1dZv8j5fS1JjXQlHBpxcj5a6PJw
-	zoPTOyKFBLTCBugyMb0TieUAJlNalqVR1KlIfiCkNegD9TN/z8CZgyM+YjZwODAmub0=
-X-Gm-Gg: AZFdTZdmoH4x0vQYjvC/3p3Ln3kQP8N1dz3XmJYl6YqDW64kDqBekrs5d7mcX5ijmvM
-	M0UPidf/kLwAvxOm2NySipM4DOFOxxWEdbS+tVknxfJZaF+zncNEklKJjtO4MGIAFZTUaAkk1GA
-	ndQ58NLomfpJctAnSSkOA984dUk74i8iutWZcAhdH0jGhgzNrgr8T9nzaqvRso/QHU9mWe3zb8A
-	Nc1wR3pHqFVh39ZX+2+EcNLf8q+DTYytrOD5hqTWfZSlu2F3gcSA7273iQNKrJH8lsCMLRxpDp2
-	J3xnPflJdyMVhEGXp/mXdWNYQdNED+guipJvToi1K98CcEMYltH2CihTlTgGdMFGPwMgo2am0Tv
-	rNJLCEsTD6w/YtCSFSHvqgDQHlB7kU3ernkKnANQWcCo8dJQc2E6gDoH0yyw75FYsdT3qBXOnZY
-	JdINSy82tBK4dFZNUGYzPcdMIsx7YsNMtaLBZEsrGEPaCPfX6UrpV11lNLY1a6ZrQIuQ6cfghRV
-	5P/cSv7p8Qyu7X92dBrRvs+FRjimsauF6sAK2Dwgiacf3LWCP6DU7sxm9XZDDl1GrL0bwowQ7jK
-	TV60Qsil4z+MaQdbfKh6qpgYQhvJbPbYw4G0cuQkm1dx0HPBUEoDy2KgYu5A5Gsjw8iPGEg/nJf
-	kTdL8JETIBmOM
-X-Received: by 2002:a05:7301:6589:b0:38a:cc6b:bba4 with SMTP id 5a478bee46e88-38b277e5eeemr12209458eec.26.1798102731328;
-        Thu, 24 Dec 2026 00:58:51 -0800 (PST)
+        bh=sDe//nsRadxgb9SIOYqcjRlUOr7hR1Bm9h12p/Rx0Ns=;
+        b=mqIO4+SLsMmIr5BIGylM4KTvsdQnTLselelM2+3/MCqgPtdwqG1/n9/lt+9geLZTJU
+         VUy17YTfbo7DNHqGevxBGJ9Lcq3QUtBD3hn3nRq4C76CUY44Dz42lcQFTe56L/VTgVMy
+         CbargIAouUYw7r7Jske8sQPuCszp+bHf0OhIZ+bFuAg3w1g85L403r0dJJ4sKvwFiZzE
+         a/XdU45Y+72d/xpBn1L+ymZckB/OhDG7UeUyP0rqdkAd1jCV+JxL8Uq3gMz+CPuIc9HJ
+         pVjJGWjJYeiW891A5ZW4T8lTNLiZ9b6XXapYSbd/sf+cBCv6BdD82MhS78jcznKh2LY8
+         vDgg==
+X-Forwarded-Encrypted: i=1; AL+hErHrFTCT6qKloJNMOgPPBKa+WyUlhjUAl2lnfh9mfn5m6RVtqvvrUx/Xu+ruTHbIKAzlspJrrmxnqDg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7kD89v/Fj6cph65eSJqiR7gGvMw+DVhZkHCHw8l1fIaUurqHK
+	ajnj/nAze6PYgNQ8BpZGu60uedLQSGypcIfzkWYiyVU5nP5Gv7uH5XB1QibvSC5YAeA=
+X-Gm-Gg: AZFdTZfFI525lozCAr5rlk0X86+2ZxytrudaVvcW2cNPSpOLcJ4dwyLzr1nBrJHLPgF
+	DNgm0GVJ/+3jLUDsz4OQJJprBvU5AeMw5IWBH59pdBK15noFzYfIdhGLvLleVbaW5esgKgBpvTq
+	AXmbMfyNR01NlTdMVjdYFLUntRnDOpoOLa5r8mBUN159Em7rqKD7l0CkhWGwYzhxBgusaz0ioJf
+	nSRydO0l1NgvRe2fioPbX2QbD9sgHurCUTboa798fbGJl/mX4LDT14aLejLO5BHO0S+8KUoQwd4
+	3/ST2731Lof8I1/7ExKj9+ORiGkWfAzVnlwukIeptDxBGe2y4f0EfAT8ZsorVUS0w5lTUVAQ6so
+	O+UJlWxGVEmeYZk+jgE/2JsP50ibD0+SRDrG0Y0fc1kmKH47mLsgbrm2NBMRI6zfoiG9TGPGtds
+	wWcuGteRfN2HDI1nx72IAyFk6LQUDnZ8bEyZG4srjfcsFbxzogaYAItvfXADHeLLc2sDM6EBpjg
+	sQ5AhcQC0IsCbgf4WvL6/Dsd8OoyX8mofAO8D6nBT32AYDnm+bNT4hafyz+YM9fJKV3yBxlqMhV
+	IDr+fd/IIwlnPvk8RrKhMHiCRdjsvCkVaIa1vbqA1UVIGKwdPt541oiGwJhIQ3FmOck=
+X-Received: by 2002:a05:7300:e686:b0:382:61d0:f375 with SMTP id 5a478bee46e88-38b18205cbfmr12429696eec.7.1798102732128;
+        Thu, 24 Dec 2026 00:58:52 -0800 (PST)
 Received: from sw07.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm49602768eec.18.2026.12.24.00.58.50
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm49602768eec.18.2026.12.24.00.58.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 24 Dec 2026 00:58:51 -0800 (PST)
 From: Nylon Chen <nylon.chen@sifive.com>
-Date: Thu, 24 Dec 2026 00:58:46 -0800
-Subject: [PATCH v3 2/3] riscv: hwprobe: Report emulated misaligned vector
- accesses
+Date: Thu, 24 Dec 2026 00:58:47 -0800
+Subject: [PATCH v3 3/3] selftests/riscv: Add vector misaligned load/store
+ tests
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -96,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-riscv-vector-misaligned-v3-2-ccfa4e10bff0@sifive.com>
+Message-Id: <20261224-riscv-vector-misaligned-v3-3-ccfa4e10bff0@sifive.com>
 References: <20261224-riscv-vector-misaligned-v3-0-ccfa4e10bff0@sifive.com>
 In-Reply-To: <20261224-riscv-vector-misaligned-v3-0-ccfa4e10bff0@sifive.com>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -109,89 +108,1052 @@ Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
  David Laight <david.laight.linux@gmail.com>, 
  Nylon Chen <nylon.chen@sifive.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798102729; l=3616;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798102729; l=40497;
  i=nylon.chen@sifive.com; s=20260310; h=from:subject:message-id;
- bh=POaXYXQVc0DAuxi/Y2rNsmKqKnlsTPXrSlXZN69huq0=;
- b=pR5ze4FMaRQ2gbxG5p4kJVq4sD6bo8R4F7KS+tScyIIh0EZnT3loaLx/9+gR0Z050iJ6EyA01
- 3v86rllPVaIDceg3IKhtu+jj9lXftJ945/WZKvUCu/h6KwGKjd7cepv
+ bh=yqR1ewYokyyYGX7l4Isu5nOMEoBTnCGZSROpkiCZH3A=;
+ b=wOKH8J+BcsOye4xxNN0gKupd5Dh8IE5cMzaMe06jh76FeUxaFl4obO+vnfXH3/AHyEWGZ8ndm
+ rrOxjXHfEvpDDjquJpONgYR+6X0GLe+NSzXjGK+uG+cpLMlGTSG8r5L
 X-Developer-Key: i=nylon.chen@sifive.com; a=ed25519;
  pk=+xtFLLbXfGd50d5UhR9oBzLTh+JLft7T60t3u7YMZPI=
 
-RISCV_HWPROBE_MISALIGNED_VECTOR_UNSUPPORTED is documented as generating a
-misaligned address fault. This is not the case if the kernel emulates the
-accesses, but userspace should still be able to tell that they are
-extremely slow and avoid them.
+Add a test for misaligned vector loads and stores, covering:
+- Unit-stride and strided load/store, including x0 as stride
+- Indexed ordered and unordered load/store, including 8-bit indexes
+- Fault-only-first loads, including trimming of vl
+- Whole register load/store
+- Segment load/store (unit-stride, strided, indexed)
+- Masked load/store
+- vstart being reset after an access which trapped with a non-zero vstart
+- Accesses crossing into a page which is not populated yet
 
-Add RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED, with the same value and
-meaning as its scalar counterpart, and report it if the accesses trap and
-RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS is enabled.
+The test is skipped unless hwprobe reports that misaligned vector accesses
+work, either natively or through emulation. Only the inline assembly is
+built with V, so that it can also be skipped on systems lacking V.
 
 Signed-off-by: Nylon Chen <nylon.chen@sifive.com>
 ---
- Documentation/arch/riscv/hwprobe.rst  | 4 ++++
- arch/riscv/Kconfig                    | 4 +++-
- arch/riscv/include/uapi/asm/hwprobe.h | 1 +
- arch/riscv/kernel/sys_hwprobe.c       | 5 +++++
- 4 files changed, 13 insertions(+), 1 deletion(-)
+ tools/testing/selftests/riscv/vector/.gitignore    |   1 +
+ tools/testing/selftests/riscv/vector/Makefile      |   5 +-
+ .../testing/selftests/riscv/vector/v_misaligned.c  | 424 ++++++++++++++++
+ .../testing/selftests/riscv/vector/v_misaligned.h  | 550 +++++++++++++++++++++
+ 4 files changed, 979 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/arch/riscv/hwprobe.rst b/Documentation/arch/riscv/hwprobe.rst
-index 8454a6ae6fd1..3e63286c1cc8 100644
---- a/Documentation/arch/riscv/hwprobe.rst
-+++ b/Documentation/arch/riscv/hwprobe.rst
-@@ -338,6 +338,10 @@ The following keys are defined:
-   * :c:macro:`RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN`: The performance of misaligned
-     vector accesses is unknown.
+diff --git a/tools/testing/selftests/riscv/vector/.gitignore b/tools/testing/selftests/riscv/vector/.gitignore
+index 40a82baf364f..167d30010f49 100644
+--- a/tools/testing/selftests/riscv/vector/.gitignore
++++ b/tools/testing/selftests/riscv/vector/.gitignore
+@@ -4,3 +4,4 @@ v_initval
+ v_exec_initval_nolibc
+ vstate_ptrace
+ validate_v_ptrace
++v_misaligned
+diff --git a/tools/testing/selftests/riscv/vector/Makefile b/tools/testing/selftests/riscv/vector/Makefile
+index 0ed09b69dd8a..ed6960e6ce6c 100644
+--- a/tools/testing/selftests/riscv/vector/Makefile
++++ b/tools/testing/selftests/riscv/vector/Makefile
+@@ -3,7 +3,7 @@
+ # Originally tools/testing/arm64/abi/Makefile
  
-+  * :c:macro:`RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED`: Misaligned vector
-+    accesses from userspace trap and are emulated by the kernel. These accesses
-+    are always extremely slow.
+ TEST_GEN_PROGS := v_initval vstate_prctl vstate_ptrace validate_v_ptrace \
+-		  v_uaccess_stress
++		  v_uaccess_stress v_misaligned
+ TEST_GEN_PROGS_EXTENDED := vstate_exec_nolibc v_exec_initval_nolibc
+ TEST_GEN_LIBS := v_helpers.c sys_hwprobe.c
+ 
+@@ -40,4 +40,7 @@ $(OUTPUT)/validate_v_ptrace: validate_v_ptrace.c $(OUTPUT)/sys_hwprobe.o $(OUTPU
+ $(OUTPUT)/v_uaccess_stress: v_uaccess_stress.c
+ 	$(CC) -static -o $@ $(CFLAGS) $(LDFLAGS) $^
+ 
++$(OUTPUT)/v_misaligned: v_misaligned.c $(OUTPUT)/sys_hwprobe.o
++	$(CC) -static -o $@ $(CFLAGS) $(LDFLAGS) -march=rv64gc -mabi=lp64d $^
 +
-   * :c:macro:`RISCV_HWPROBE_MISALIGNED_VECTOR_SLOW`: 32-bit misaligned accesses using vector
-     registers are slower than the equivalent quantity of byte accesses via vector registers.
-     Misaligned accesses may be supported directly in hardware, or trapped and emulated by software.
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index bf3711f575df..3327c301dd9d 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -1083,7 +1083,9 @@ config RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS
- 	  task. Only accesses from userspace are emulated; misaligned vector
- 	  accesses made by the kernel itself are never fixed up.
- 
--	  Emulation is extremely slow, userspace should not rely on it.
-+	  Emulation is extremely slow. Userspace should not rely on it and
-+	  can use the hwprobe vector misaligned performance key to detect it
-+	  and avoid misaligned vector accesses.
- 
- 	  If you don't know what to do here, say N.
- 
-diff --git a/arch/riscv/include/uapi/asm/hwprobe.h b/arch/riscv/include/uapi/asm/hwprobe.h
-index 9a121ee3b436..dddb9b28a1ba 100644
---- a/arch/riscv/include/uapi/asm/hwprobe.h
-+++ b/arch/riscv/include/uapi/asm/hwprobe.h
-@@ -107,6 +107,7 @@ struct riscv_hwprobe {
- #define		RISCV_HWPROBE_MISALIGNED_SCALAR_UNSUPPORTED	4
- #define RISCV_HWPROBE_KEY_MISALIGNED_VECTOR_PERF	10
- #define		RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN		0
-+#define		RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED	1
- #define		RISCV_HWPROBE_MISALIGNED_VECTOR_SLOW		2
- #define		RISCV_HWPROBE_MISALIGNED_VECTOR_FAST		3
- #define		RISCV_HWPROBE_MISALIGNED_VECTOR_UNSUPPORTED	4
-diff --git a/arch/riscv/kernel/sys_hwprobe.c b/arch/riscv/kernel/sys_hwprobe.c
-index b95daf7af362..e1df074c0e49 100644
---- a/arch/riscv/kernel/sys_hwprobe.c
-+++ b/arch/riscv/kernel/sys_hwprobe.c
-@@ -296,6 +296,11 @@ static u64 hwprobe_vec_misaligned(const struct cpumask *cpus)
- 	if (perf == -1ULL)
- 		return RISCV_HWPROBE_MISALIGNED_VECTOR_UNKNOWN;
- 
-+	/* The accesses trap, but the kernel emulates them for userspace. */
-+	if (IS_ENABLED(CONFIG_RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS) &&
-+	    has_vector() && perf == RISCV_HWPROBE_MISALIGNED_VECTOR_UNSUPPORTED)
-+		return RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED;
+ EXTRA_CLEAN += $(TEST_GEN_OBJ)
+diff --git a/tools/testing/selftests/riscv/vector/v_misaligned.c b/tools/testing/selftests/riscv/vector/v_misaligned.c
+new file mode 100644
+index 000000000000..1f42cca6d4a1
+--- /dev/null
++++ b/tools/testing/selftests/riscv/vector/v_misaligned.c
+@@ -0,0 +1,424 @@
++// SPDX-License-Identifier: BSD-2-Clause
++/*
++ * Copyright (c) 2025 SiFive Inc.
++ *
++ * Authors:
++ *   Nylon Chen <nylon.chen@sifive.com>
++ *   Zong Li <zong.li@sifive.com>
++ */
 +
- 	return perf;
- }
- #else
++#include <setjmp.h>
++#include <signal.h>
++#include <sys/mman.h>
++#include <unistd.h>
++
++#include "v_misaligned.h"
++#include "../hwprobe/hwprobe.h"
++
++#ifndef RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED
++#define RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED	1
++#endif
++
++/*
++ * Misaligned vector accesses only work if they are either handled by the
++ * hardware (SLOW/FAST) or emulated by the kernel (EMULATED). Otherwise they
++ * raise SIGBUS, which is the expected behavior and not something to test.
++ */
++static bool vector_misaligned_works(void)
++{
++	struct riscv_hwprobe pair = {
++		.key = RISCV_HWPROBE_KEY_MISALIGNED_VECTOR_PERF,
++	};
++
++	if (riscv_hwprobe(&pair, 1, 0, NULL, 0) || pair.key < 0)
++		return false;
++
++	return pair.value == RISCV_HWPROBE_MISALIGNED_VECTOR_EMULATED ||
++	       pair.value == RISCV_HWPROBE_MISALIGNED_VECTOR_SLOW ||
++	       pair.value == RISCV_HWPROBE_MISALIGNED_VECTOR_FAST;
++}
++
++/* Strided load/store tests (16/32/64-bit) */
++DEFINE_STRIDED_TEST(16, uint16_t, 0x1234, 0x1111, 2)
++DEFINE_STRIDED_TEST(32, uint32_t, 0x12345678, 0x11111111, 4)
++DEFINE_STRIDED_TEST(64, uint64_t, 0x1234567890abcdefULL, 0x1111111111111111ULL, 8)
++
++/* Unit-stride load/store tests (16/32/64-bit) */
++DEFINE_UNIT_STRIDE_TEST(16, uint16_t, 0x1234, 0x1111)
++DEFINE_UNIT_STRIDE_TEST(32, uint32_t, 0x12345678, 0x11111111)
++DEFINE_UNIT_STRIDE_TEST(64, uint64_t, 0x1234567890abcdefULL, 0x1111111111111111ULL)
++
++/* Indexed ordered load/store tests (16/32/64-bit) */
++DEFINE_INDEXED_ORDERED_TEST(16, uint16_t, 0x1234, 0x1111, 2)
++DEFINE_INDEXED_ORDERED_TEST(32, uint32_t, 0x12345678, 0x11111111, 4)
++DEFINE_INDEXED_ORDERED_TEST(64, uint64_t, 0x1234567890abcdefULL, 0x1111111111111111ULL, 8)
++
++/* Indexed unordered load/store tests (16/32/64-bit) */
++DEFINE_INDEXED_UNORDERED_TEST(16, uint16_t, 0x1234, 0x1111, 2)
++DEFINE_INDEXED_UNORDERED_TEST(32, uint32_t, 0x12345678, 0x11111111, 4)
++DEFINE_INDEXED_UNORDERED_TEST(64, uint64_t, 0x1234567890abcdefULL, 0x1111111111111111ULL, 8)
++
++/* Fault-only-first load tests (16/32/64-bit) */
++DEFINE_FAULT_ONLY_FIRST_TEST(16, uint16_t, 0x1234, 0x1111)
++DEFINE_FAULT_ONLY_FIRST_TEST(32, uint32_t, 0x12345678, 0x11111111)
++DEFINE_FAULT_ONLY_FIRST_TEST(64, uint64_t, 0x1234567890abcdefULL, 0x1111111111111111ULL)
++
++/* Whole register load/store tests (16/32/64-bit) */
++DEFINE_WHOLE_REG_TEST(16, uint16_t)
++DEFINE_WHOLE_REG_TEST(32, uint32_t)
++DEFINE_WHOLE_REG_TEST(64, uint64_t)
++
++/* Strided segment load/store tests (eew x nf combinations) */
++DEFINE_STRIDED_SEGMENT_TEST(16, 2)
++DEFINE_STRIDED_SEGMENT_TEST(16, 4)
++DEFINE_STRIDED_SEGMENT_TEST(16, 8)
++DEFINE_STRIDED_SEGMENT_TEST(32, 2)
++DEFINE_STRIDED_SEGMENT_TEST(32, 4)
++DEFINE_STRIDED_SEGMENT_TEST(32, 8)
++DEFINE_STRIDED_SEGMENT_TEST(64, 2)
++DEFINE_STRIDED_SEGMENT_TEST(64, 4)
++DEFINE_STRIDED_SEGMENT_TEST(64, 8)
++
++/* Unit-stride segment load/store tests (eew x nf combinations) */
++DEFINE_UNIT_STRIDE_SEGMENT_TEST(16, 2)
++DEFINE_UNIT_STRIDE_SEGMENT_TEST(16, 4)
++DEFINE_UNIT_STRIDE_SEGMENT_TEST(16, 8)
++DEFINE_UNIT_STRIDE_SEGMENT_TEST(32, 2)
++DEFINE_UNIT_STRIDE_SEGMENT_TEST(32, 4)
++DEFINE_UNIT_STRIDE_SEGMENT_TEST(32, 8)
++DEFINE_UNIT_STRIDE_SEGMENT_TEST(64, 2)
++DEFINE_UNIT_STRIDE_SEGMENT_TEST(64, 4)
++DEFINE_UNIT_STRIDE_SEGMENT_TEST(64, 8)
++
++/* Indexed unordered segment load/store tests (eew x nf combinations) */
++DEFINE_INDEXED_UNORDERED_SEGMENT_TEST(16, 2, uint16_t)
++DEFINE_INDEXED_UNORDERED_SEGMENT_TEST(16, 4, uint16_t)
++DEFINE_INDEXED_UNORDERED_SEGMENT_TEST(16, 8, uint16_t)
++DEFINE_INDEXED_UNORDERED_SEGMENT_TEST(32, 2, uint32_t)
++DEFINE_INDEXED_UNORDERED_SEGMENT_TEST(32, 4, uint32_t)
++DEFINE_INDEXED_UNORDERED_SEGMENT_TEST(32, 8, uint32_t)
++DEFINE_INDEXED_UNORDERED_SEGMENT_TEST(64, 2, uint64_t)
++DEFINE_INDEXED_UNORDERED_SEGMENT_TEST(64, 4, uint64_t)
++DEFINE_INDEXED_UNORDERED_SEGMENT_TEST(64, 8, uint64_t)
++
++/* Indexed ordered segment load/store tests (eew x nf combinations) */
++DEFINE_INDEXED_ORDERED_SEGMENT_TEST(16, 2, uint16_t)
++DEFINE_INDEXED_ORDERED_SEGMENT_TEST(16, 4, uint16_t)
++DEFINE_INDEXED_ORDERED_SEGMENT_TEST(16, 8, uint16_t)
++DEFINE_INDEXED_ORDERED_SEGMENT_TEST(32, 2, uint32_t)
++DEFINE_INDEXED_ORDERED_SEGMENT_TEST(32, 4, uint32_t)
++DEFINE_INDEXED_ORDERED_SEGMENT_TEST(32, 8, uint32_t)
++DEFINE_INDEXED_ORDERED_SEGMENT_TEST(64, 2, uint64_t)
++DEFINE_INDEXED_ORDERED_SEGMENT_TEST(64, 4, uint64_t)
++DEFINE_INDEXED_ORDERED_SEGMENT_TEST(64, 8, uint64_t)
++
++/* Strided accesses with x0 as stride: all elements use the same address */
++#define DEFINE_ZERO_STRIDE_TEST(bits, type)					\
++static void test_zero_stride_##bits(void)					\
++{										\
++	uint8_t src[sizeof(type) + OFFSET], dst[sizeof(type) + OFFSET];		\
++	type elem[4];								\
++	bool ok = true;								\
++										\
++	for (size_t i = 0; i < sizeof(src); i++)				\
++		src[i] = i + 1;							\
++	memset(dst, 0, sizeof(dst));						\
++	asm volatile(V_PUSH "vsetivli zero, 4, e" #bits ", m2, ta, ma\n\t"	\
++		     "vlse" #bits ".v v2, (%0), zero\n\t"			\
++		     "vse" #bits ".v v2, (%1)\n\t"				\
++		     "vsse" #bits ".v v2, (%2), zero\n\t" V_POP			\
++		     :								\
++		     : "r"(src + OFFSET), "r"(elem), "r"(dst + OFFSET)		\
++		     : "memory");						\
++	for (int i = 0; i < 4; i++)						\
++		ok &= !memcmp(&elem[i], src + OFFSET, sizeof(type));		\
++	ok &= !memcmp(dst + OFFSET, src + OFFSET, sizeof(type));		\
++	ksft_test_result(ok, "zero_stride " #bits "\n");			\
++}
++
++DEFINE_ZERO_STRIDE_TEST(16, uint16_t)
++DEFINE_ZERO_STRIDE_TEST(32, uint32_t)
++DEFINE_ZERO_STRIDE_TEST(64, uint64_t)
++
++/* 8-bit indexes with wider data: only the data is misaligned */
++#define DEFINE_INDEX8_TEST(bits, type)						\
++static void test_index8_##bits(void)						\
++{										\
++	static const uint8_t index[4] = { 16, 0, 24, 8 };			\
++	uint8_t src[32 + OFFSET], dst[32 + OFFSET];				\
++	type elem[4];								\
++	bool ok = true;								\
++										\
++	for (size_t i = 0; i < sizeof(src); i++)				\
++		src[i] = i + 1;							\
++	memset(dst, 0, sizeof(dst));						\
++	asm volatile(V_PUSH "vsetivli zero, 4, e8, mf4, ta, ma\n\t"		\
++		     "vle8.v v1, (%3)\n\t"					\
++		     "vsetivli zero, 4, e" #bits ", m2, ta, ma\n\t"		\
++		     "vluxei8.v v2, (%0), v1\n\t"				\
++		     "vse" #bits ".v v2, (%1)\n\t"				\
++		     "vsuxei8.v v2, (%2), v1\n\t" V_POP				\
++		     :								\
++		     : "r"(src + OFFSET), "r"(elem), "r"(dst + OFFSET),		\
++		       "r"(index)						\
++		     : "memory");						\
++	for (int i = 0; i < 4; i++) {						\
++		ok &= !memcmp(&elem[i], src + OFFSET + index[i], sizeof(type));	\
++		ok &= !memcmp(dst + OFFSET + index[i],				\
++			      src + OFFSET + index[i], sizeof(type));		\
++	}									\
++	ksft_test_result(ok, "index8 " #bits "\n");				\
++}
++
++DEFINE_INDEX8_TEST(16, uint16_t)
++DEFINE_INDEX8_TEST(32, uint32_t)
++DEFINE_INDEX8_TEST(64, uint64_t)
++
++/* Inactive elements must be left alone, in registers and in memory */
++static void test_masked(void)
++{
++	const uint8_t mask = 0xa;	/* elements 1 and 3 */
++	const uint32_t old[4] = { 1, 2, 3, 4 };
++	uint8_t src[16 + OFFSET], dst[16 + OFFSET], want[16 + OFFSET];
++	uint32_t elem[4], want_elem[4];
++
++	for (size_t i = 0; i < sizeof(src); i++)
++		src[i] = i + 0x10;
++	memset(dst, 0xff, sizeof(dst));
++	memset(want, 0xff, sizeof(want));
++	memcpy(want_elem, old, sizeof(old));
++	for (int i = 1; i < 4; i += 2) {
++		memcpy(&want_elem[i], src + OFFSET + i * 4, 4);
++		memcpy(want + OFFSET + i * 4, src + OFFSET + i * 4, 4);
++	}
++
++	asm volatile(V_PUSH "vsetivli zero, 4, e32, m1, ta, mu\n\t"
++		     "vlm.v v0, (%3)\n\t"
++		     "vle32.v v1, (%4)\n\t"
++		     "vle32.v v1, (%0), v0.t\n\t"
++		     "vse32.v v1, (%1)\n\t"
++		     "vse32.v v1, (%2), v0.t\n\t" V_POP
++		     :
++		     : "r"(src + OFFSET), "r"(elem), "r"(dst + OFFSET),
++		       "r"(&mask), "r"(old)
++		     : "memory");
++	ksft_test_result(!memcmp(elem, want_elem, sizeof(elem)) &&
++			 !memcmp(dst, want, sizeof(dst)), "masked\n");
++}
++
++/*
++ * Only elements 2 and 3 are misaligned, so the access may trap with a non-zero
++ * vstart. It must be zero again once the instruction has completed.
++ */
++static void test_vstart_reset(void)
++{
++	static const uint32_t index[4] = { 0, 4, 9, 13 };
++	static uint64_t buf[4];
++	unsigned long vstart_load, vstart_store;
++
++	asm volatile(V_PUSH "vsetivli zero, 4, e32, m1, ta, ma\n\t"
++		     "vle32.v v2, (%3)\n\t"
++		     "vluxei32.v v1, (%2), v2\n\t"
++		     "csrr %0, vstart\n\t"
++		     "csrw vstart, zero\n\t"
++		     "vsuxei32.v v1, (%2), v2\n\t"
++		     "csrr %1, vstart\n\t"
++		     "csrw vstart, zero\n\t" V_POP
++		     : "=&r"(vstart_load), "=&r"(vstart_store)
++		     : "r"(buf), "r"(index)
++		     : "memory");
++	ksft_test_result(!vstart_load && !vstart_store, "vstart reset\n");
++}
++
++/* Element 2 crosses into an inaccessible page: vl must be trimmed */
++static void test_fault_only_first_trim(void)
++{
++	size_t page = sysconf(_SC_PAGESIZE);
++	unsigned long vl;
++	uint32_t elem[4];
++	uint8_t *buf, *src;
++
++	buf = mmap(NULL, 2 * page, PROT_READ | PROT_WRITE,
++		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (buf == MAP_FAILED || mprotect(buf + page, page, PROT_NONE)) {
++		ksft_test_result_fail("fault_only_first trim: mmap failed\n");
++		return;
++	}
++
++	src = buf + page - 9;
++	for (int i = 0; i < 9; i++)
++		src[i] = i + 1;
++
++	asm volatile(V_PUSH "vsetivli zero, 4, e32, m1, ta, ma\n\t"
++		     "vle32ff.v v1, (%1)\n\t"
++		     "csrr %0, vl\n\t"
++		     "vse32.v v1, (%2)\n\t" V_POP
++		     : "=&r"(vl)
++		     : "r"(src), "r"(elem)
++		     : "memory");
++	/* Implementations may trim vl further, but not to zero */
++	ksft_test_result(vl >= 1 && vl <= 2 && !memcmp(elem, src, vl * 4),
++			 "fault_only_first trim\n");
++	munmap(buf, 2 * page);
++}
++
++/* The access crosses into a valid page that is not populated yet */
++static void test_unpopulated_page(void)
++{
++	size_t page = sysconf(_SC_PAGESIZE);
++	uint8_t want[16] = {}, elem[16];
++	uint8_t *buf, *addr;
++	bool ok;
++
++	buf = mmap(NULL, 2 * page, PROT_READ | PROT_WRITE,
++		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (buf == MAP_FAILED) {
++		ksft_test_result_fail("unpopulated page: mmap failed\n");
++		return;
++	}
++
++	addr = buf + page - 7;
++	memset(addr, 0x5a, 7);
++	memset(want, 0x5a, 7);
++	asm volatile(V_PUSH "vsetivli zero, 4, e32, m1, ta, ma\n\t"
++		     "vle32.v v1, (%0)\n\t"
++		     "vse32.v v1, (%1)\n\t" V_POP
++		     :
++		     : "r"(addr), "r"(elem)
++		     : "memory");
++	ok = !memcmp(elem, want, sizeof(want));
++
++	ok &= !madvise(buf + page, page, MADV_DONTNEED);
++	memset(want, 0xa5, sizeof(want));
++	asm volatile(V_PUSH "vsetivli zero, 4, e32, m1, ta, ma\n\t"
++		     "vle32.v v1, (%1)\n\t"
++		     "vse32.v v1, (%0)\n\t" V_POP
++		     :
++		     : "r"(addr), "r"(want)
++		     : "memory");
++	ok &= !memcmp(addr, want, sizeof(want));
++	ksft_test_result(ok, "unpopulated page\n");
++	munmap(buf, 2 * page);
++}
++
++static sigjmp_buf test_env;
++
++static void signal_handler(int sig)
++{
++	siglongjmp(test_env, sig);
++}
++
++/* Each test reports one result. Turn unexpected signals into a failure. */
++#define RUN_TEST(fn, ...)						\
++do {									\
++	int sig = sigsetjmp(test_env, 1);				\
++									\
++	if (sig)							\
++		ksft_test_result_fail("%s: %s\n", #fn, strsignal(sig));	\
++	else								\
++		fn(__VA_ARGS__);					\
++} while (0)
++
++int main(void)
++{
++	ksft_print_header();
++
++	if (!vector_misaligned_works())
++		ksft_exit_skip("misaligned vector accesses are not supported or emulated\n");
++
++	ksft_set_plan(64);
++
++	signal(SIGBUS, signal_handler);
++	signal(SIGSEGV, signal_handler);
++	signal(SIGILL, signal_handler);
++
++	int VLEN = csr_read(CSR_VLENB);
++	int VEC_LEN = VLEN / 8;
++
++	/* stride */
++	RUN_TEST(test_misaligned_strided_load_store_16, VEC_LEN);
++	RUN_TEST(test_misaligned_strided_load_store_32, VEC_LEN);
++	RUN_TEST(test_misaligned_strided_load_store_64, VEC_LEN);
++
++	/* unit-stride  */
++	RUN_TEST(test_misaligned_unit_stride_load_store_16, VEC_LEN);
++	RUN_TEST(test_misaligned_unit_stride_load_store_32, VEC_LEN);
++	RUN_TEST(test_misaligned_unit_stride_load_store_64, VEC_LEN);
++
++	/* indexed_ordered  */
++	RUN_TEST(test_indexed_ordered_load_store_16, VEC_LEN);
++	RUN_TEST(test_indexed_ordered_load_store_32, VEC_LEN);
++	RUN_TEST(test_indexed_ordered_load_store_64, VEC_LEN);
++
++	/* indexed_unordered  */
++	RUN_TEST(test_indexed_unordered_load_store_16, VEC_LEN);
++	RUN_TEST(test_indexed_unordered_load_store_32, VEC_LEN);
++	RUN_TEST(test_indexed_unordered_load_store_64, VEC_LEN);
++
++	/* fault_only_first */
++	RUN_TEST(test_fault_only_first_load_16_misaligned, VEC_LEN);
++	RUN_TEST(test_fault_only_first_load_32_misaligned, VEC_LEN);
++	RUN_TEST(test_fault_only_first_load_64_misaligned, VEC_LEN);
++
++	/* whole_reg  */
++	RUN_TEST(whole_reg_16, VLEN);
++	RUN_TEST(whole_reg_32, VLEN);
++	RUN_TEST(whole_reg_64, VLEN);
++
++	/* unit-stride segment */
++	RUN_TEST(test_misaligned_unit_stride_segment_load_store_16_2, VEC_LEN);
++	RUN_TEST(test_misaligned_unit_stride_segment_load_store_16_4, VEC_LEN);
++	RUN_TEST(test_misaligned_unit_stride_segment_load_store_16_8, VEC_LEN);
++	RUN_TEST(test_misaligned_unit_stride_segment_load_store_32_2, VEC_LEN);
++	RUN_TEST(test_misaligned_unit_stride_segment_load_store_32_4, VEC_LEN);
++	RUN_TEST(test_misaligned_unit_stride_segment_load_store_32_8, VEC_LEN);
++	RUN_TEST(test_misaligned_unit_stride_segment_load_store_64_2, VEC_LEN);
++	RUN_TEST(test_misaligned_unit_stride_segment_load_store_64_4, VEC_LEN);
++	RUN_TEST(test_misaligned_unit_stride_segment_load_store_64_8, VEC_LEN);
++
++	/* strided segment */
++	RUN_TEST(test_misaligned_strided_segment_load_store_16_2, VEC_LEN);
++	RUN_TEST(test_misaligned_strided_segment_load_store_16_4, VEC_LEN);
++	RUN_TEST(test_misaligned_strided_segment_load_store_16_8, VEC_LEN);
++	RUN_TEST(test_misaligned_strided_segment_load_store_32_2, VEC_LEN);
++	RUN_TEST(test_misaligned_strided_segment_load_store_32_4, VEC_LEN);
++	RUN_TEST(test_misaligned_strided_segment_load_store_32_8, VEC_LEN);
++	RUN_TEST(test_misaligned_strided_segment_load_store_64_2, VEC_LEN);
++	RUN_TEST(test_misaligned_strided_segment_load_store_64_4, VEC_LEN);
++	RUN_TEST(test_misaligned_strided_segment_load_store_64_8, VEC_LEN);
++
++	/* indexed unordered segment */
++	RUN_TEST(test_misaligned_indexed_unordered_segment_load_store_16_2, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_unordered_segment_load_store_16_4, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_unordered_segment_load_store_16_8, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_unordered_segment_load_store_32_2, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_unordered_segment_load_store_32_4, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_unordered_segment_load_store_32_8, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_unordered_segment_load_store_64_2, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_unordered_segment_load_store_64_4, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_unordered_segment_load_store_64_8, VEC_LEN);
++
++	/* indexed ordered segment */
++	RUN_TEST(test_misaligned_indexed_ordered_segment_load_store_16_2, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_ordered_segment_load_store_16_4, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_ordered_segment_load_store_16_8, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_ordered_segment_load_store_32_2, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_ordered_segment_load_store_32_4, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_ordered_segment_load_store_32_8, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_ordered_segment_load_store_64_2, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_ordered_segment_load_store_64_4, VEC_LEN);
++	RUN_TEST(test_misaligned_indexed_ordered_segment_load_store_64_8, VEC_LEN);
++
++	RUN_TEST(test_zero_stride_16);
++	RUN_TEST(test_zero_stride_32);
++	RUN_TEST(test_zero_stride_64);
++	RUN_TEST(test_index8_16);
++	RUN_TEST(test_index8_32);
++	RUN_TEST(test_index8_64);
++	RUN_TEST(test_masked);
++	RUN_TEST(test_vstart_reset);
++	RUN_TEST(test_fault_only_first_trim);
++	RUN_TEST(test_unpopulated_page);
++
++	ksft_finished();
++}
+diff --git a/tools/testing/selftests/riscv/vector/v_misaligned.h b/tools/testing/selftests/riscv/vector/v_misaligned.h
+new file mode 100644
+index 000000000000..c144fc4ad05e
+--- /dev/null
++++ b/tools/testing/selftests/riscv/vector/v_misaligned.h
+@@ -0,0 +1,550 @@
++/* SPDX-License-Identifier: BSD-2-Clause
++ *
++ * Copyright (c) 2025 SiFive Inc.
++ *
++ * Authors:
++ *   Nylon Chen <nylon.chen@sifive.com>
++ *   Zong Li <zong.li@sifive.com>
++ */
++
++#ifndef _V_MISALIGNED_H
++#define _V_MISALIGNED_H
++
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <stdint.h>
++#include "../../kselftest.h"
++
++#define __ASM_STR(x)	#x
++
++#define CSR_VSTART	0x8
++#define CSR_VLENB	0xc22
++
++#define OFFSET		1
++
++/*
++ * Only the inline assembly may contain vector instructions. The rest is built
++ * without V, so that the test can be skipped on systems lacking it, and so that
++ * the compiler never uses the vector registers.
++ */
++#define V_PUSH		".option push\n\t.option arch, +v\n\t"
++#define V_POP		".option pop\n\t"
++
++#define csr_read(csr)						\
++({								\
++	register unsigned long __v;				\
++	__asm__ __volatile__("csrr %0, " __ASM_STR(csr)		\
++		: "=r" (__v)					\
++		:						\
++		: "memory");					\
++	__v;							\
++})
++
++#define csr_write(csr, val)					\
++({								\
++	unsigned long __v = (unsigned long)(val);		\
++	__asm__ __volatile__("csrw " __ASM_STR(csr) ", %0"	\
++		:						\
++		: "rK" (__v)					\
++		: "memory");					\
++})
++
++static inline int check_result(const void *expected, const void *actual,
++			       size_t element_size, size_t vec_len)
++{
++	const uint8_t *expected_bytes = (const uint8_t *)expected;
++	const uint8_t *actual_bytes = (const uint8_t *)actual;
++
++	for (size_t i = 0; i < vec_len; i++) {
++		for (size_t j = 0; j < element_size; j++) {
++			if (expected_bytes[i * element_size + j] !=
++			    actual_bytes[i * element_size + j]) {
++				fprintf(stderr,
++					"Error: Expected 0x%02x, got 0x%02x at byte %zu of element %zu\n",
++					expected_bytes[i * element_size + j],
++					actual_bytes[i * element_size + j], j, i);
++				return 0;
++			}
++		}
++	}
++	return 1;
++}
++
++/*
++ * Macro to define strided load/store test functions
++ */
++#define DEFINE_STRIDED_TEST(bits, type, init_val, fill_val, stride_val)		\
++void test_misaligned_strided_load_store_##bits(int VEC_LEN)			\
++{										\
++	ksft_print_msg("start\n");						\
++	type *src_vec = (type *)calloc(VEC_LEN + OFFSET, sizeof(type));		\
++	type *dst_vec = (type *)calloc(VEC_LEN + OFFSET, sizeof(type));		\
++	if (!src_vec || !dst_vec) {						\
++		ksft_test_result_fail("memory allocation failed\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		return;								\
++	}									\
++	for (size_t i = 0; i < VEC_LEN; i++) {					\
++		src_vec[i] = (init_val) + (i * (fill_val));			\
++		dst_vec[i] = (type)-1;						\
++	}									\
++	type *misaligned_load_addr = (type *)((uint8_t *)src_vec + OFFSET);	\
++	type *misaligned_store_addr = (type *)((uint8_t *)dst_vec + OFFSET);	\
++	asm volatile(V_PUSH "vsetvli zero, %0, e" #bits ", m1\n\t"		\
++		     "vlse" #bits ".v v1, (%1), %3\n\t"				\
++		     "vsse" #bits ".v v1, (%2), %3\n\t" V_POP			\
++		     :								\
++		     : "r"(VEC_LEN), "r"(misaligned_load_addr),			\
++		       "r"(misaligned_store_addr), "r"(stride_val)		\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  sizeof(type), VEC_LEN)) {				\
++		ksft_test_result_fail("strided " #bits " fail\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		return;								\
++	}									\
++	ksft_test_result_pass("strided " #bits " pass\n");			\
++	free(src_vec);								\
++	free(dst_vec);								\
++}
++
++/*
++ * Macro to define unit-stride load/store test functions
++ */
++#define DEFINE_UNIT_STRIDE_TEST(bits, type, init_val, fill_val)			\
++void test_misaligned_unit_stride_load_store_##bits(int VEC_LEN)			\
++{										\
++	ksft_print_msg("start\n");						\
++	type *src_vec = (type *)calloc(VEC_LEN + OFFSET, sizeof(type));		\
++	type *dst_vec = (type *)calloc(VEC_LEN + OFFSET, sizeof(type));		\
++	if (!src_vec || !dst_vec) {						\
++		ksft_test_result_fail("memory allocation failed\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		return;								\
++	}									\
++	for (size_t i = 0; i < VEC_LEN; i++) {					\
++		src_vec[i + OFFSET] = (init_val) + (i * (fill_val));		\
++		dst_vec[i + OFFSET] = (type)-1;					\
++	}									\
++	type *misaligned_load_addr = (type *)((uint8_t *)src_vec + OFFSET);	\
++	type *misaligned_store_addr = (type *)((uint8_t *)dst_vec + OFFSET);	\
++	asm volatile(V_PUSH "vsetvli zero, %0, e" #bits ", m1\n\t"		\
++		     "vle" #bits ".v v1, (%1)\n\t"				\
++		     "vse" #bits ".v v1, (%2)\n\t" V_POP			\
++		     :								\
++		     : "r"(VEC_LEN), "r"(misaligned_load_addr),			\
++		       "r"(misaligned_store_addr)				\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  sizeof(type), VEC_LEN)) {				\
++		ksft_test_result_fail("unit_stride " #bits " fail\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		return;								\
++	}									\
++	ksft_test_result_pass("unit_stride " #bits " pass\n");			\
++	free(src_vec);								\
++	free(dst_vec);								\
++}
++
++/*
++ * Macro to define indexed ordered load/store test functions
++ */
++#define DEFINE_INDEXED_ORDERED_TEST(bits, type, init_val, fill_val, idx_mul)	\
++void test_indexed_ordered_load_store_##bits(int VEC_LEN)			\
++{										\
++	ksft_print_msg("start\n");						\
++	type *src_vec = (type *)calloc(VEC_LEN + OFFSET, sizeof(type));		\
++	type *dst_vec = (type *)calloc(VEC_LEN + OFFSET, sizeof(type));		\
++	type *index_vec = (type *)calloc(VEC_LEN, sizeof(type));		\
++	if (!src_vec || !dst_vec || !index_vec) {				\
++		ksft_test_result_fail("memory allocation failed\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		free(index_vec);						\
++		return;								\
++	}									\
++	for (size_t i = 0; i < VEC_LEN; i++) {					\
++		src_vec[i] = (init_val) + (i * (fill_val));			\
++		dst_vec[i] = (type)-1;						\
++		index_vec[i] = i * (idx_mul);					\
++	}									\
++	type *misaligned_load_addr = (type *)((uint8_t *)src_vec + OFFSET);	\
++	type *misaligned_store_addr = (type *)((uint8_t *)dst_vec + OFFSET);	\
++	asm volatile(V_PUSH "vsetvli zero, %0, e" #bits ", m1\n\t"		\
++		     "vle" #bits ".v v2, (%3)\n\t"				\
++		     "vloxei" #bits ".v v1, (%1), v2\n\t"			\
++		     "vsoxei" #bits ".v v1, (%2), v2\n\t" V_POP			\
++		     :								\
++		     : "r"(VEC_LEN), "r"(misaligned_load_addr),			\
++		       "r"(misaligned_store_addr), "r"(index_vec)		\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  sizeof(type), VEC_LEN)) {				\
++		ksft_test_result_fail("indexed_ordered " #bits " fail\n");	\
++		free(src_vec);							\
++		free(dst_vec);							\
++		free(index_vec);						\
++		return;								\
++	}									\
++	ksft_test_result_pass("indexed_ordered " #bits " pass\n");		\
++	free(src_vec);								\
++	free(dst_vec);								\
++	free(index_vec);							\
++}
++
++
++/*
++ * Macro to define indexed unordered load/store test functions
++ */
++#define DEFINE_INDEXED_UNORDERED_TEST(bits, type, init_val, fill_val, idx_mul)	\
++void test_indexed_unordered_load_store_##bits(int VEC_LEN)			\
++{										\
++	ksft_print_msg("start\n");						\
++	type *src_vec = (type *)calloc(VEC_LEN + OFFSET, sizeof(type));		\
++	type *dst_vec = (type *)calloc(VEC_LEN + OFFSET, sizeof(type));		\
++	type *index_vec = (type *)calloc(VEC_LEN, sizeof(type));		\
++	if (!src_vec || !dst_vec || !index_vec) {				\
++		ksft_test_result_fail("memory allocation failed\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		free(index_vec);						\
++		return;								\
++	}									\
++	for (size_t i = 0; i < VEC_LEN; i++) {					\
++		src_vec[i] = (init_val) + (i * (fill_val));			\
++		dst_vec[i] = (type)-1;						\
++		index_vec[i] = i * (idx_mul);					\
++	}									\
++	type *misaligned_load_addr = (type *)((uint8_t *)src_vec + OFFSET);	\
++	type *misaligned_store_addr = (type *)((uint8_t *)dst_vec + OFFSET);	\
++	asm volatile(V_PUSH "vsetvli zero, %0, e" #bits ", m1\n\t"		\
++		     "vle" #bits ".v v2, (%3)\n\t"				\
++		     "vluxei" #bits ".v v1, (%1), v2\n\t"			\
++		     "vsuxei" #bits ".v v1, (%2), v2\n\t" V_POP			\
++		     :								\
++		     : "r"(VEC_LEN), "r"(misaligned_load_addr),			\
++		       "r"(misaligned_store_addr), "r"(index_vec)		\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  sizeof(type), VEC_LEN)) {				\
++		ksft_test_result_fail("indexed_unordered " #bits " fail\n");	\
++		free(src_vec);							\
++		free(dst_vec);							\
++		free(index_vec);						\
++		return;								\
++	}									\
++	ksft_test_result_pass("indexed_unordered " #bits " pass\n");		\
++	free(src_vec);								\
++	free(dst_vec);								\
++	free(index_vec);							\
++}
++
++/*
++ * Macro to define fault-only-first load test functions
++ */
++#define DEFINE_FAULT_ONLY_FIRST_TEST(bits, type, init_val, fill_val)		\
++void test_fault_only_first_load_##bits##_misaligned(int VEC_LEN)		\
++{										\
++	ksft_print_msg("start\n");						\
++	type *src_vec = (type *)calloc(VEC_LEN + OFFSET, sizeof(type));		\
++	type *dst_vec = (type *)calloc(VEC_LEN + OFFSET, sizeof(type));		\
++	if (!src_vec || !dst_vec) {						\
++		ksft_test_result_fail("memory allocation failed\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		return;								\
++	}									\
++	for (size_t i = 0; i < VEC_LEN; i++) {					\
++		src_vec[i + OFFSET] = (init_val) + (i * (fill_val));		\
++		dst_vec[i + OFFSET] = (type)-1;					\
++	}									\
++	type *misaligned_load_addr = (type *)((uint8_t *)src_vec + OFFSET);	\
++	type *misaligned_store_addr = (type *)((uint8_t *)dst_vec + OFFSET);	\
++	asm volatile(V_PUSH "vsetvli zero, %0, e" #bits ", m1\n\t"		\
++		     "vle" #bits "ff.v v1, (%1)\n\t"				\
++		     "vse" #bits ".v v1, (%2)\n\t" V_POP			\
++		     :								\
++		     : "r"(VEC_LEN), "r"(misaligned_load_addr),			\
++		       "r"(misaligned_store_addr)				\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  sizeof(type), VEC_LEN)) {				\
++		ksft_test_result_fail("fault_only_first " #bits " fail\n");	\
++		free(src_vec);							\
++		free(dst_vec);							\
++		return;								\
++	}									\
++	ksft_test_result_pass("fault_only_first " #bits " pass\n");		\
++	free(src_vec);								\
++	free(dst_vec);								\
++}
++
++/*
++ * Macro to define unit-stride segment load/store test functions
++ */
++#define DEFINE_UNIT_STRIDE_SEGMENT_TEST(bits, nf_val)				\
++void test_misaligned_unit_stride_segment_load_store_##bits##_##nf_val(int VEC_LEN) \
++{										\
++	ksft_print_msg("start\n");						\
++	size_t eew = bits;							\
++	size_t nf = nf_val;							\
++	size_t element_size = eew / 8;						\
++	size_t total_size = VEC_LEN * nf * element_size;			\
++	uint8_t *src_vec = (uint8_t *)calloc(total_size + OFFSET, 1);		\
++	uint8_t *dst_vec = (uint8_t *)calloc(total_size + OFFSET, 1);		\
++	if (!src_vec || !dst_vec) {						\
++		ksft_test_result_fail("memory allocation failed\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		return;								\
++	}									\
++	for (size_t i = 0; i < total_size; i++) {				\
++		src_vec[i + OFFSET] = (uint8_t)(i + 1);				\
++		dst_vec[i + OFFSET] = 0xff;					\
++	}									\
++	uint8_t *misaligned_load_addr = src_vec + OFFSET;			\
++	uint8_t *misaligned_store_addr = dst_vec + OFFSET;			\
++	asm volatile(V_PUSH "vsetvli zero, %0, e" #bits ", m1\n\t"		\
++		     "vlseg" #nf_val "e" #bits ".v v8, (%1)\n\t"			\
++		     "vsseg" #nf_val "e" #bits ".v v8, (%2)\n\t" V_POP		\
++		     :								\
++		     : "r"(VEC_LEN), "r"(misaligned_load_addr),			\
++		       "r"(misaligned_store_addr)				\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  element_size, VEC_LEN * nf)) {			\
++		ksft_test_result_fail("unit_stride_segment " #bits "_" #nf_val " fail\n"); \
++		free(src_vec);							\
++		free(dst_vec);							\
++		return;								\
++	}									\
++	ksft_test_result_pass("unit_stride_segment " #bits "_" #nf_val " pass\n"); \
++	free(src_vec);								\
++	free(dst_vec);								\
++}
++
++/*
++ * Macro to define strided segment load/store test functions
++ */
++#define DEFINE_STRIDED_SEGMENT_TEST(bits, nf_val)				\
++void test_misaligned_strided_segment_load_store_##bits##_##nf_val(int VEC_LEN)	\
++{										\
++	ksft_print_msg("start\n");						\
++	size_t eew = bits;							\
++	size_t nf = nf_val;							\
++	size_t element_size = eew / 8;						\
++	size_t total_size = VEC_LEN * nf * element_size;			\
++	uint8_t *src_vec = (uint8_t *)calloc(total_size + OFFSET, 1);		\
++	uint8_t *dst_vec = (uint8_t *)calloc(total_size + OFFSET, 1);		\
++	if (!src_vec || !dst_vec) {						\
++		ksft_test_result_fail("memory allocation failed\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		return;								\
++	}									\
++	for (size_t i = 0; i < total_size; i++) {				\
++		src_vec[i + OFFSET] = (uint8_t)(i + 1);				\
++		dst_vec[i + OFFSET] = 0xff;					\
++	}									\
++	uint8_t *misaligned_load_addr = src_vec + OFFSET;			\
++	uint8_t *misaligned_store_addr = dst_vec + OFFSET;			\
++	size_t stride = nf * element_size;					\
++	asm volatile(V_PUSH "vsetvli zero, %0, e" #bits ", m1\n\t"		\
++		     "vlsseg" #nf_val "e" #bits ".v v8, (%1), %2\n\t"		\
++		     "vssseg" #nf_val "e" #bits ".v v8, (%3), %2\n\t" V_POP	\
++		     :								\
++		     : "r"(VEC_LEN), "r"(misaligned_load_addr),			\
++		       "r"(stride), "r"(misaligned_store_addr)			\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  element_size, VEC_LEN * nf)) {			\
++		ksft_test_result_fail("strided_segment " #bits "_" #nf_val " fail\n"); \
++		free(src_vec);							\
++		free(dst_vec);							\
++		return;								\
++	}									\
++	ksft_test_result_pass("strided_segment " #bits "_" #nf_val " pass\n"); \
++	free(src_vec);								\
++	free(dst_vec);								\
++}
++
++
++/*
++ * Macro to define indexed unordered segment load/store test functions
++ */
++#define DEFINE_INDEXED_UNORDERED_SEGMENT_TEST(bits, nf_val, idx_type)		\
++void test_misaligned_indexed_unordered_segment_load_store_##bits##_##nf_val(int VEC_LEN) \
++{										\
++	ksft_print_msg("start\n");						\
++	size_t eew = bits;							\
++	size_t nf = nf_val;							\
++	size_t element_size = eew / 8;						\
++	size_t total_size = VEC_LEN * nf * element_size;			\
++	uint8_t *src_vec = (uint8_t *)calloc(total_size + OFFSET, 1);		\
++	uint8_t *dst_vec = (uint8_t *)calloc(total_size + OFFSET, 1);		\
++	idx_type *index_vec = (idx_type *)calloc(VEC_LEN, sizeof(idx_type));	\
++	if (!src_vec || !dst_vec || !index_vec) {				\
++		ksft_test_result_fail("memory allocation failed\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		free(index_vec);						\
++		return;								\
++	}									\
++	for (size_t i = 0; i < total_size; i++) {				\
++		src_vec[i + OFFSET] = (uint8_t)(i + 1);				\
++		dst_vec[i + OFFSET] = 0xff;					\
++	}									\
++	for (size_t i = 0; i < VEC_LEN; i++)					\
++		index_vec[i] = i * nf * element_size;				\
++	uint8_t *misaligned_load_addr = src_vec + OFFSET;			\
++	uint8_t *misaligned_store_addr = dst_vec + OFFSET;			\
++	asm volatile(V_PUSH "vsetvli zero, %0, e" #bits ", m1\n\t"		\
++		     "vle" #bits ".v v16, (%3)\n\t"				\
++		     "vluxseg" #nf_val "ei" #bits ".v v8, (%1), v16\n\t"		\
++		     "vsuxseg" #nf_val "ei" #bits ".v v8, (%2), v16\n\t" V_POP	\
++		     :								\
++		     : "r"(VEC_LEN), "r"(misaligned_load_addr),			\
++		       "r"(misaligned_store_addr), "r"(index_vec)		\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  element_size, VEC_LEN * nf)) {			\
++		ksft_test_result_fail("indexed_unordered_segment " #bits "_" #nf_val " fail\n"); \
++		free(src_vec);							\
++		free(dst_vec);							\
++		free(index_vec);						\
++		return;								\
++	}									\
++	ksft_test_result_pass("indexed_unordered_segment " #bits "_" #nf_val " pass\n"); \
++	free(src_vec);								\
++	free(dst_vec);								\
++	free(index_vec);							\
++}
++
++/*
++ * Macro to define indexed ordered segment load/store test functions
++ */
++#define DEFINE_INDEXED_ORDERED_SEGMENT_TEST(bits, nf_val, idx_type)		\
++void test_misaligned_indexed_ordered_segment_load_store_##bits##_##nf_val(int VEC_LEN) \
++{										\
++	ksft_print_msg("start\n");						\
++	size_t eew = bits;							\
++	size_t nf = nf_val;							\
++	size_t element_size = eew / 8;						\
++	size_t total_size = VEC_LEN * nf * element_size;			\
++	uint8_t *src_vec = (uint8_t *)calloc(total_size + OFFSET, 1);		\
++	uint8_t *dst_vec = (uint8_t *)calloc(total_size + OFFSET, 1);		\
++	idx_type *index_vec = (idx_type *)calloc(VEC_LEN, sizeof(idx_type));	\
++	if (!src_vec || !dst_vec || !index_vec) {				\
++		ksft_test_result_fail("memory allocation failed\n");		\
++		free(src_vec);							\
++		free(dst_vec);							\
++		free(index_vec);						\
++		return;								\
++	}									\
++	for (size_t i = 0; i < total_size; i++) {				\
++		src_vec[i + OFFSET] = (uint8_t)(i + 1);				\
++		dst_vec[i + OFFSET] = 0xff;					\
++	}									\
++	for (size_t i = 0; i < VEC_LEN; i++)					\
++		index_vec[i] = i * nf * element_size;				\
++	uint8_t *misaligned_load_addr = src_vec + OFFSET;			\
++	uint8_t *misaligned_store_addr = dst_vec + OFFSET;			\
++	asm volatile(V_PUSH "vsetvli zero, %0, e" #bits ", m1\n\t"		\
++		     "vle" #bits ".v v16, (%3)\n\t"				\
++		     "vloxseg" #nf_val "ei" #bits ".v v8, (%1), v16\n\t"		\
++		     "vsoxseg" #nf_val "ei" #bits ".v v8, (%2), v16\n\t" V_POP	\
++		     :								\
++		     : "r"(VEC_LEN), "r"(misaligned_load_addr),			\
++		       "r"(misaligned_store_addr), "r"(index_vec)		\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  element_size, VEC_LEN * nf)) {			\
++		ksft_test_result_fail("indexed_ordered_segment " #bits "_" #nf_val " fail\n"); \
++		free(src_vec);							\
++		free(dst_vec);							\
++		free(index_vec);						\
++		return;								\
++	}									\
++	ksft_test_result_pass("indexed_ordered_segment " #bits "_" #nf_val " pass\n"); \
++	free(src_vec);								\
++	free(dst_vec);								\
++	free(index_vec);							\
++}
++
++/*
++ * Macro to define whole register load/store test functions
++ */
++#define DEFINE_WHOLE_REG_TEST(bits, type)					\
++void whole_reg_##bits(int VLEN)							\
++{										\
++	type *src = (type *)calloc(8 * VLEN + OFFSET, sizeof(type));		\
++	type *dst = (type *)calloc(8 * VLEN + OFFSET, sizeof(type));		\
++	if (!src || !dst) {							\
++		ksft_test_result_fail("whole_reg " #bits " memory alloc fail\n"); \
++		free(src);							\
++		free(dst);							\
++		return;								\
++	}									\
++	for (int i = 0; i < VLEN; i++)						\
++		src[i] = i;							\
++	type *misaligned_load_addr = (type *)((uint8_t *)src + OFFSET);		\
++	type *misaligned_store_addr = (type *)((uint8_t *)dst + OFFSET);	\
++	asm volatile(V_PUSH "vl1re" #bits ".v v1, (%0)\n\t"			\
++		     "vs1r.v v1, (%1)\n\t" V_POP				\
++		     :								\
++		     : "r"(misaligned_load_addr), "r"(misaligned_store_addr)	\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  sizeof(type), VLEN / 8 / 2)) {			\
++		ksft_test_result_fail("whole_reg " #bits " vl1re fail\n");	\
++		free(src);							\
++		free(dst);							\
++		return;								\
++	}									\
++	asm volatile(V_PUSH "vl2re" #bits ".v v2, (%0)\n\t"			\
++		     "vs2r.v v2, (%1)\n\t" V_POP				\
++		     :								\
++		     : "r"(misaligned_load_addr), "r"(misaligned_store_addr)	\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  sizeof(type), VLEN / 8)) {				\
++		ksft_test_result_fail("whole_reg " #bits " vl2re fail\n");	\
++		free(src);							\
++		free(dst);							\
++		return;								\
++	}									\
++	asm volatile(V_PUSH "vl4re" #bits ".v v4, (%0)\n\t"			\
++		     "vs4r.v v4, (%1)\n\t" V_POP				\
++		     :								\
++		     : "r"(misaligned_load_addr), "r"(misaligned_store_addr)	\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  sizeof(type), VLEN / 4)) {				\
++		ksft_test_result_fail("whole_reg " #bits " vl4re fail\n");	\
++		free(src);							\
++		free(dst);							\
++		return;								\
++	}									\
++	asm volatile(V_PUSH "vl8re" #bits ".v v8, (%0)\n\t"			\
++		     "vs8r.v v8, (%1)\n\t" V_POP				\
++		     :								\
++		     : "r"(misaligned_load_addr), "r"(misaligned_store_addr)	\
++		     : "memory");						\
++	if (!check_result(misaligned_load_addr, misaligned_store_addr,		\
++			  sizeof(type), VLEN / 2)) {				\
++		ksft_test_result_fail("whole_reg " #bits " vl8re fail\n");	\
++		free(src);							\
++		free(dst);							\
++		return;								\
++	}									\
++	ksft_test_result_pass("whole_reg " #bits " pass\n");			\
++	free(src);								\
++	free(dst);								\
++}
++
++#endif /* _V_MISALIGNED_H */
 
 -- 
 2.43.7
