@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119304;
-	b=mbyVjFMqoE3dXKg/I4/xqz50Qb7CMFHmtrBObRyiQwNcnAlng0LE1bYD3SZ+WRMpFvFE
-	 2rrm+F//hG2HgwKyJpj5sW7Brny2bn70GuqzWxQ+73levye0+Z4onBQ7Hp1EYSh1Pfes+
-	 jpQ+6aqxBoZ8Ej0tUs5Jvc1OGn+BVjivW5meQ9VMhQ12Vw/5ZW19GrlO8s9mXubE+jehT
-	 /d8xIWe7a1NDTshdHyIzdImMRkByGJO28dUL0YTFGKjpoSmfDz/1f1eqSzTmc05ZiZOHx
-	 QOMNi1Uugwtq0WX5KHI6X1DEhTlbHowXGjEofNdV5bfu8T1OVDWGyzRlNSZLQW4olMg==
+	t=1798120209;
+	b=ge6xn0MFNRiI6lotkeX/7munTQ+m7DbKS1azHGZNYqQLEooXn9dPdZdZ3V1G0aX6h5MW
+	 pNXUrnsTvUETc0YOFppWFiHVwRnnzCD5eGhsD+M9REQ5kF69t5D2isoDHIB6JWdiJkv3J
+	 SQbaMNKiEvEGIUoV6slSJXjmUq+s6QNVV6AQ9xmK0VEqFh46CbYPsYHTXkOBPBGTWyMbE
+	 b9CP0Xg6B0nsmwehiX8u15vGUbgnYW40Gysy8w8B6Zu51loZCFk+UFGbCzoiJO44gIlal
+	 mNeA9/7/KpkmnOH0ekqXJQsxnvKILhn5k1TLJXiC2CP+YkKOX5Sm47y3mDQcnfuu85w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119304;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=4L9KOlANj8ugbmDmypcFDhGNOH2bW0gx8akPTivLczA=;
-	b=XHYQ+K9Gm7ud99tohZSaAkWMUiShqPoLxL9qDQ/HTR6TJaBagoLksEMvvYwitHsps0B9
-	 qb6c9AUZsJUmENHNYyBasynbYC+4bdZ1SRvAEh42TdcXMzvr+DGwJ6cGa/FddhEn/8hEu
-	 ODMvEIfiKXPDYdg8c/u1TI4mgJ0ma7cAoKi0MGjLRpi9IbzdynzihwifHdEyBfcWkQh5n
-	 Uwhk3v9tW8LeyNI4vXoqH+7/12lZ+IlGczDuW3QG7gLwlo7tNM/CLWZaX4s/k/IoduWt7
-	 n9DZs8kNmsfUOa6szNFyDR70IsjgzMVSd5z5mU1i+JuUSsAZ+YAdkkDBwDw6zBT9m4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798120209;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=fyQQEeS+0vk+dYL6dm+jdTtfNRzW7qetErl/v8bZ9LM=;
+	b=Lg09Gbp3JImcqqkixLQmLurNJNT6+62mZog7G62cbJJc++IHE/9NXOuE4lhHjE8GeQ9W
+	 S/u2uOblbfqtGvkeedpK5epDvQBkts+lExgxTKuIm00G6IrXTxX9H+ayi/dmfBq7MRhwF
+	 xJLKLYqjuv+vmAFV7OYUClt8mURgxAxn9LDdpwCNelbMxRCqYP4nrxrurKdRvM+RN2gCV
+	 LtEhrXzK4NUEaPvbdmOLwq0o3FZPU+dttAaOgAYKhXtY3c1G3uUFS8Egb6busoCr1bXds
+	 g/xwWDhvABXGC/slxq2zq9NqF6b/tQnJFuTD1CS5yzuJJe1lJJi4JBFeiIJHjwfNsrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DkDRo2DQ;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=paragon-software.com;
+	spf=pass smtp.mailfrom=paragon-software.com;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=D+PGTESW;
+	arc=none smtp.remote-ip=35.157.23.187
+Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CF0606A683
-	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 13:35:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4CF0606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D44606A31F;
+	Thu, 24 Dec 2026 13:50:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D44606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DkDRo2DQ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id C65791A1BE2;
-	Thu, 24 Dec 2026 13:35:01 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8D81B604ED;
-	Thu, 24 Dec 2026 13:35:01 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2EB57103C1A89;
-	Thu, 24 Dec 2026 14:34:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798119299; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=4L9KOlANj8ugbmDmypcFDhGNOH2bW0gx8akPTivLczA=;
-	b=DkDRo2DQHbC2Vztpb7Ol8U82IMGSFAmiYTS7gp1D+M5502bmeecr6rbHnBKeWVubzrC67s
-	oLdsepjqTGaCnZ9wTjUYPHUs+AWpj//3JtVeh8i6pYuI7u6Xay6y/DhsyaTfJLNbQbF7Cx
-	FvYUUQi8QU9Lygq9s+tboUbPofVOtxWo7JMKgSsh6SaB7e05/ixjjLc7tmBTHBzIpAUwhT
-	LAOnUQa9riPgcbIpjmH6YobM1vHV92XrA49DZuqi4Ng/JwlCw40u/mygqlPLM3pZzH7oo/
-	vgqF7Z7Zd3KlAYo7NtJZA/RTg6FRMKQIarqcCM1HjdVDLNwAc/YvNZBD5hWOow==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
-  Jerome Brunet <jbrunet+clk@baylibre.com>,  James Hogan
- <jhogan@kernel.org>,  Mike Turquette <mturquette@linaro.org>,  Michael
- Turquette <mturquette@baylibre.com>,  Krzysztof Kozlowski
- <krzk@kernel.org>,  Marek Szyprowski <m.szyprowski@samsung.com>,  Ulf
- Hansson <ulfh@kernel.org>,  Sergio Paracuellos
- <sergio.paracuellos@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,  Neil
- Armstrong <neil.armstrong@linaro.org>,  Kevin Hilman
- <khilman@baylibre.com>,  Martin Blumenstingl
- <martin.blumenstingl@googlemail.com>,  Jonathan Corbet <corbet@lwn.net>,
-  Shuah Khan <skhan@linuxfoundation.org>,  Randy Dunlap
- <rdunlap@infradead.org>,  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-  linux-clk@vger.kernel.org,  linux-kernel@vger.kernel.org,  Stephen Boyd
- <sboyd@codeaurora.org>,  linux-arm-kernel@lists.infradead.org,
-  linux-rockchip@lists.infradead.org,  linux-amlogic@lists.infradead.org,
-  linux-doc@vger.kernel.org
-Subject: Re: [PATCH 2/9] clk: only set req_rate when a consumer asks for a rate
-In-Reply-To: <20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
-	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:08 +0100")
-References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
-	<20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 24 Dec 2026 14:34:47 +0100
-Message-ID: <87sdzm4xag.fsf@bootlin.com>
+	dkim=pass (1024-bit key) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=D+PGTESW
+Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id 38CEC1D06;
+	Thu, 24 Dec 2026 13:50:43 +0000 (UTC)
+Authentication-Results: relayaws-01.paragon-software.com;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=D+PGTESW;
+	dkim-atps=neutral
+Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id DF1462182;
+	Thu, 24 Dec 2026 13:50:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=paragon-software.com; s=mail; t=1798120206;
+	bh=fyQQEeS+0vk+dYL6dm+jdTtfNRzW7qetErl/v8bZ9LM=;
+	h=Date:Subject:To:CC:References:From:In-Reply-To;
+	b=D+PGTESWYbzHR5u1YNsxspBsZWM5apzVuGPb7DdkNakrGabWCbwzrL8svHwQn9Bo/
+	 pvyks8co2dxLqnY9fPNlk1sK2/RbCbjdiu6AMR3lm+UYJAvIWf5z7RtbnK+yYyR8Kh
+	 dhff8dg0mS4p/afWEMSPQ9cj7CZBkf3EWCibvji8=
+Received: from [192.168.80.128] (172.30.20.168) by
+ vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.7; Thu, 24 Dec 2026 16:50:05 +0300
+Message-ID: <4cf6092c-2b02-44b6-be14-8d6b12c7ff02@paragon-software.com>
+Date: Thu, 24 Dec 2026 14:50:03 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,62 +64,185 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs3: do not trust setuid and device nodes from WSL
+ metadata
+To: <aljojobypls@gmail.com>
+CC: <ntfs3@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>
+References: <CAPNiJxAHw90Ndv_NoEi5PeqO4mRnw9S9vx-es3F0NNt2nbV2cw@mail.gmail.com>
+Content-Language: en-US
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+In-Reply-To: <CAPNiJxAHw90Ndv_NoEi5PeqO4mRnw9S9vx-es3F0NNt2nbV2cw@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
+ vdlg-exch-02.paragon-software.com (172.30.1.105)
+
+On 10/2/26 08:36, aljojobypls@gmail.com wrote:
+
+> ntfs_get_wsl_perm() copies $LXMOD over the inode mode, including the
+> file type, setuid, setgid and the sticky bit, and $LXDEV supplies a
+> device number. Those attributes are stored on the volume.
+>
+> A crafted NTFS image can therefore present a setuid-root binary or a
+> device node. cp -a and rsync -a copy that mode onto a normal Linux
+> filesystem. The nosuid,nodev flags on the ntfs3 mount do not travel
+> with the copy.
+>
+> Keep the stored owner and the rwx bits. Keep the file type already
+> derived from the MFT, and drop setuid, setgid, the sticky bit and
+> device nodes. -o permissions restores the previous behavior for a
+> volume the operator trusts, such as a WSL disk that really contains
+> setuid binaries.
+>
+> Fixes: be71b5cba2e6 ("fs/ntfs3: Add attrib operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Aljo Joby <aljojobypls@gmail.com>
+> ---
+>   Documentation/filesystems/ntfs3.rst |  9 ++++++++
+>   fs/ntfs3/ntfs_fs.h                  |  1 +
+>   fs/ntfs3/super.c                    |  7 ++++++
+>   fs/ntfs3/xattr.c                    | 35 +++++++++++++++++++++++------
+>   4 files changed, 45 insertions(+), 7 deletions(-)
+>
+> diff --git a/Documentation/filesystems/ntfs3.rst
+> b/Documentation/filesystems/ntfs3.rst
+> index 2b86a9b3a..260f73228 100644
+> --- a/Documentation/filesystems/ntfs3.rst
+> +++ b/Documentation/filesystems/ntfs3.rst
+> @@ -109,6 +109,15 @@ this table marked with no it means default is
+> without **no**.
+>          Kernel. Not to be confused with NTFS ACLs. The option specified as acl
+>          enables support for POSIX ACLs.
+>
+> +   * - permissions
+> +     - Trust the WSL metadata stored in \$LXUID, \$LXGID, \$LXMOD and \$LXDEV.
+> +       This includes the owner, setuid, setgid, the sticky bit and device
+> +       nodes. Without this option the driver still applies the stored owner
+> +       and the rwx bits, but it keeps the file type it read from the MFT and
+> +       drops setuid, setgid, the sticky bit and device nodes. Mount a volume
+> +       with this option only when you trust it, for example a WSL disk that
+> +       legitimately contains setuid binaries.
+> +
+>   Todo list
+>   =========
+>   - Full journaling support over JBD. Currently journal replaying is supported
+> diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
+> index 5811d89d6..267d980f7 100644
+> --- a/fs/ntfs3/ntfs_fs.h
+> +++ b/fs/ntfs3/ntfs_fs.h
+> @@ -111,6 +111,7 @@ struct ntfs_mount_options {
+>          unsigned nocase : 1; /* case insensitive. */
+>          unsigned delalloc : 1; /* delay allocation. */
+>          unsigned ads : 1; /* ads support. */
+> +       unsigned permissions : 1; /* Trust on-disk WSL uid, mode, devices. */
+>   };
+>
+>   /* Special value to unpack and deallocate. */
+> diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
+> index f4a42a0c7..863126e87 100644
+> --- a/fs/ntfs3/super.c
+> +++ b/fs/ntfs3/super.c
+> @@ -275,6 +275,7 @@ enum Opt {
+>          Opt_delalloc_bool,
+>          Opt_ads,
+>          Opt_ads_bool,
+> +       Opt_permissions,
+>          Opt_err,
+>   };
+>
+> @@ -303,6 +304,7 @@ static const struct fs_parameter_spec
+> ntfs_fs_parameters[] = {
+>          fsparam_bool("delalloc",        Opt_delalloc_bool),
+>          fsparam_flag("ads",             Opt_ads),
+>          fsparam_bool("ads",             Opt_ads_bool),
+> +       fsparam_flag("permissions",     Opt_permissions),
+>          {}
+>   };
+>   // clang-format on
+> @@ -432,6 +434,9 @@ static int ntfs_fs_parse_param(struct fs_context *fc,
+>          case Opt_ads_bool:
+>                  opts->ads = result.boolean;
+>                  break;
+> +       case Opt_permissions:
+> +               opts->permissions = 1;
+> +               break;
+>          default:
+>                  /* Should not be here unless we forget add case. */
+>                  return -EINVAL;
+> @@ -805,6 +810,8 @@ static int ntfs_show_options(struct seq_file *m,
+> struct dentry *root)
+>                  seq_puts(m, ",delalloc");
+>          if (opts->ads)
+>                  seq_puts(m, ",ads");
+> +       if (opts->permissions)
+> +               seq_puts(m, ",permissions");
+>
+>          return 0;
+>   }
+> diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
+> index 594ef6860..5db154513 100644
+> --- a/fs/ntfs3/xattr.c
+> +++ b/fs/ntfs3/xattr.c
+> @@ -1036,6 +1036,8 @@ void ntfs_get_wsl_perm(struct inode *inode)
+>   {
+>          size_t sz;
+>          __le32 value[3];
+> +       struct ntfs_sb_info *sbi = inode->i_sb->s_fs_info;
+> +       umode_t disk_mode, type;
+>
+>          if (ntfs_get_ea(inode, "$LXUID", sizeof("$LXUID") - 1, &value[0],
+>                          sizeof(value[0]), &sz) == sizeof(value[0]) &&
+> @@ -1043,15 +1045,34 @@ void ntfs_get_wsl_perm(struct inode *inode)
+>                          sizeof(value[1]), &sz) == sizeof(value[1]) &&
+>              ntfs_get_ea(inode, "$LXMOD", sizeof("$LXMOD") - 1, &value[2],
+>                          sizeof(value[2]), &sz) == sizeof(value[2])) {
+> -               i_uid_write(inode, (uid_t)le32_to_cpu(value[0]));
+> -               i_gid_write(inode, (gid_t)le32_to_cpu(value[1]));
+> -               inode->i_mode = le32_to_cpu(value[2]);
+> +               disk_mode = le32_to_cpu(value[2]);
+>
+> -               if (ntfs_get_ea(inode, "$LXDEV", sizeof("$LXDEV") - 1,
+> -                               &value[0], sizeof(value),
+> -                               &sz) == sizeof(value[0])) {
+> -                       inode->i_rdev = le32_to_cpu(value[0]);
+> +               /*
+> +                * $LXUID/$LXGID/$LXMOD/$LXDEV are stored on the volume.
+> +                * A crafted image can claim to be a setuid-root binary or
+> +                * a device node. Those bits are copied onto a trusted
+> +                * filesystem by cp -a and rsync -a, even when this mount
+> +                * itself is nosuid,nodev. Trust them only with -o permissions.
+> +                */
+> +               if (sbi->options->permissions) {
+> +                       i_uid_write(inode, (uid_t)le32_to_cpu(value[0]));
+> +                       i_gid_write(inode, (gid_t)le32_to_cpu(value[1]));
+> +                       inode->i_mode = disk_mode;
+> +
+> +                       if (S_ISCHR(disk_mode) || S_ISBLK(disk_mode)) {
+> +                               if (ntfs_get_ea(inode, "$LXDEV",
+> +                                               sizeof("$LXDEV") - 1, &value[0],
+> +                                               sizeof(value[0]),
+> +                                               &sz) == sizeof(value[0]))
+> +                                       inode->i_rdev = le32_to_cpu(value[0]);
+> +                       }
+> +                       return;
+>                  }
+> +
+> +               i_uid_write(inode, (uid_t)le32_to_cpu(value[0]));
+> +               i_gid_write(inode, (gid_t)le32_to_cpu(value[1]));
+> +               type = inode->i_mode & S_IFMT;
+> +               inode->i_mode = type | (disk_mode & 0777);
+>          }
+>   }
+>
+> --
+> 2.53.0
 
 Hello,
 
-On 18/12/2026 at 20:05:08 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
+Your patch is applied, thank you.
 
-> req_rate is the rate that a range change aims for. It must be the last
-> rate that a consumer requested. Currently, this is not always true:
->
-> - At registration, req_rate gets the current rate of the clock. A
->   topology change also writes the current rate to req_rate. Thus a
->   range change can move a clock back to an old rate that no consumer
->   requested.
-> - clk_set_rate_range() records the clamped rate as a request. When the
->   range becomes wider again, the clock does not return to the rate that
->   the consumer requested.
-> - clk_set_rate() returns early if the clock already runs at the
->   requested rate. It does not record the request, and an older request
->   stays in place.
->
-> Record req_rate only when a consumer requests a rate: clk_set_rate(),
-> clk_set_rate_exclusive() and debugfs. A value of zero means that there
-> is no request. In this case, a range change aims for the current rate.
->
-> A topology change now drops the request of the clocks that it moves.
-> This replaces the fix-up done at orphan adoption.
+Regards,
+Konstantin
 
- Nice.
-
-> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
-> ---
->  drivers/clk/clk.c      | 55 +++++++++++++++---------------
->  drivers/clk/clk_test.c | 90 ++++++++++++++++++++++++++++++++++++++++++++++++++
->  2 files changed, 117 insertions(+), 28 deletions(-)
->
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 4feffd45244c..c8ab47762194 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
-> @@ -79,9 +79,9 @@ struct clk_parent_map {
->   * @num_parents:       Number of possible parents.
->   * @new_parent_index:  Index of the new parent during parent change operations.
->   * @rate:              Current cached clock rate (Hz).
-> - * @req_rate:          The last rate requested by a call to clk_set_rate(). It's
-> - *                     initialized to clk_core->rate. It's also updated to
-> - *                     clk_core->rate every time the clock is reparented, and
-> + * @req_rate:          The last rate requested by a call to clk_set_rate(), or
-> + *                     zero when there is none. The request is dropped every
-> + *                     time the clock or one of its parents is reparented, and
-
-I don't know how precise we want to be here, but while I understand what
-you mean, I believe we do not want to reset req_rate when reparenting is
-taking place during a clk_set_rate(). Maybe we could add something like
-"(except during clk_set_rate())".
-
-Regardless of this, it's a good step forward.
-
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
