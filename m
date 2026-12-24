@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109161;
-	b=5ICDvp+hY7nDw/Yfp55oRvgpE3ra8BVwgh6DuQIF8drkYO6rpu7oWT0NrqwnGHRf5t5Y
-	 GgnWLczkWUVytsPXPxGFFkfYKOZyLdSntUk4WE6brNNVff3au//qUOJdopLsPK1C3RrnZ
-	 HgdKUqbv6yvR7cffVuSVW49IfXMDwM3u2/8PkkocW1WeWH5gDsJgRtPr6/jIc0LeNsKL4
-	 oUDXB7MKuXdFKW0u8CfVV8R9qWvpJwsxGscWrdHeao5Kk+7pN033yTMuSGoZvX9NOKASV
-	 MJwxdBDfS8mWbiVNripMY0QO3t5+14Q3ITK3pfX501Bhbbxj00mWrVqm93tsN1zB9aQ==
+	t=1798109333;
+	b=zOiqgll/qiKtiI0LlXgLO+WOdKj/OcB8wgSk67x9PoVW+aCtpZ0KfGlMm9Vhk2vBP1lc
+	 RhB0Fiv1mADi3NFU2cyM3tHtAo8QQajr13l+LMGa4PItXjf1JVhche7LNKJL99d3AsqFr
+	 HVIUB3owycPInaHZb1r6x6FqBjfYSaLa/wHKP/t/Kju29d61FsK/FHGfl1Rt+FTyKlHoZ
+	 K99cAO0imfsd7By9kwMFHzkBuDIBYg7CXQHW/OOgYlG7Sb+C41+KpMNE2xA206miElIzZ
+	 dAiFK4umcUWzab9NeNzGW/mJGlIz8TT1Rs6NrAsNerr32Z1cjO4W0odcmJD8w+1ITOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109333;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A4Nhm1lMimM8ZKuuWJIRTP2qXoOqXRFJZ5vnSW/f3ZI=;
-	b=aIjky4VJQssRrFbMOtXZHPhZcL87YZHUlmsHXayMaIbyOGiQtq82JdqeRYmKHBwUVPH6
-	 ilyCoVHW6zKa8eIN1xKpWj6/kKKMtmiM8S/2X7+H1jx0d5tKZSwStiywULv4NJwmOlVyd
-	 Z2HvoFgf++GGg1KT34dqYgEfsHSMoAtKCIaWM5RRM1r1My46CHzkiyxpSGFWPkAuQl7P+
-	 p2WPC+01fmwibTC3jyIO+J1eqw4O76O4z6AnIRhjEvTLgg3TRdkwGiySw34clDWFGdI6+
-	 No+XvNquLo/TkQdt+6XOEtzuDjmZrDHgPDoXWNtQneQ5gPvuXyqdpcFOKL7+A4Rjq8g==
+	bh=0fDzG9V3qiKJy9VK3iutKGh08ABg8cIk+8xcb5PCTAs=;
+	b=yY/evZKgD8K3zgU9qVEDQJSVj/x5gVwj155QxCQsb4KkMFDfCv+YY+6UUbJJudOGczP0
+	 hR6wwFnLCtKVjPEvj91hWmGpAVV5cGnMEZL/Lbu7yqTmPBga24fIN0Jn1G9bH+k12zPhF
+	 cz+dzNlaF8WZlHZKr7zIlLS8qjkwMCLBx1YGyXOg7GLvaUpxCZudTOEGftMwyw1LOWMlT
+	 iDZs93gNXimU3EeJbRcNU9p68E23nr8gF0sr0+nUkfzXareOjDp5nKAK53ivfxe3IgRDs
+	 Q1YhAV+O5FUO8csW4np9bkEGlP7va43QvHKpzhgL1jESF4q0+Ya+XTdB8vJ4/cr4KRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmvIx0zL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OG4oQhhP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA598606A31F;
-	Thu, 24 Dec 2026 10:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5477606A31F;
+	Thu, 24 Dec 2026 10:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmvIx0zL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE0B61F000DA;
-	Thu, 24 Dec 2026 10:46:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OG4oQhhP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BACB1F000D9;
+	Thu, 24 Dec 2026 10:48:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109161;
-	bh=A4Nhm1lMimM8ZKuuWJIRTP2qXoOqXRFJZ5vnSW/f3ZI=;
+	s=k20260515; t=1798109333;
+	bh=0fDzG9V3qiKJy9VK3iutKGh08ABg8cIk+8xcb5PCTAs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZmvIx0zLox8b3gZ+00REX2+jpjEVGeeedN3h5P81Zwl6A+r2Aiw7rTxvn5MFHSjUN
-	 K+B0rQ/3J46HNNu7IseUHwu9Vy1OSe24BvBCbN20jf9Z75JZeXEaDjhkWHeHvdM+c5
-	 imQrxOyBKp42SGzKY3isHrLZvc2/zfHDbGiAN1WK0I9AwzfWD0sBl4vlTxZu6umWm1
-	 MNP1C3rMnOG5xyfuTcgnkFeaHW5lBu1nfhekAVmAHhhZ2L4BaSfZDBhlkQysY53Oam
-	 z1fBDthDh/ETzBitp20I1chHYB1sX4B19GhcAgJzFcOzBgN9pwBnCVLOf1v2QwVOuZ
-	 Q56MCwA9rk4ow==
-Date: Thu, 24 Dec 2026 11:45:58 +0100
+	b=OG4oQhhP1/4XsfuLw+ObupWfcNpD8xJqT5+8zCfL+MuZqwddYRSmlnJadIp9PcPs4
+	 gvx5+a/wqjOE7UYmz3GWYJko8nMI7rz7dZZqaivkCuZZMFpm44Ox6Yaago3mNYfYgW
+	 elTLtVP/TPzJLp+S409IP9PE8WFHCVS0e3FWa5o22gCt4p0DrivJw1xr2b854bXX5s
+	 3MAFB+9DbuA4ZT39DLRteAsGzUYcEET/JJhH9p47yhAuzyQ9u809diTY8OinZi0qa9
+	 1toCQSmeMeryNnPOTBPwDGAsYHGJgMuwtrp+ZC4a+jhQm3EmG+W3NktIVv8AOO+sIq
+	 eTt7B2rxgjHiQ==
+Date: Thu, 24 Dec 2026 11:48:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yushan Li <yushan.li@oss.qualcomm.com>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -48,11 +48,10 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	Jonathan Corbet <corbet@lwn.net>, Jie Gan <jie.gan@oss.qualcomm.com>, 
 	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 1/9] dt-bindings: sram: qcom,imem: Add dump-table-sram
- subnode
-Message-ID: <20261224-majestic-hospitable-turtle-cceafb@quoll>
+Subject: Re: [PATCH 3/9] firmware: qcom: Add dump table driver
+Message-ID: <20261224-sassy-idealistic-unicorn-bebc4c@quoll>
 References: <20261223-memory_dump-v1-0-d2c00c463ee4@oss.qualcomm.com>
- <20261223-memory_dump-v1-1-d2c00c463ee4@oss.qualcomm.com>
+ <20261223-memory_dump-v1-3-d2c00c463ee4@oss.qualcomm.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -64,82 +63,201 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261223-memory_dump-v1-1-d2c00c463ee4@oss.qualcomm.com>
+In-Reply-To: <20261223-memory_dump-v1-3-d2c00c463ee4@oss.qualcomm.com>
 
-On Wed, Dec 23, 2026 at 04:57:02PM +0800, Yushan Li wrote:
-> After a crash that ends in a warm reset, the Qualcomm firmware
-> locates the dump table through two words kept in always-on SRAM:
-> the physical address of the table and its total size. Their offsets
-> depend on the SoC's SRAM layout.
-> 
-> Add a qcom,dump-table binding describing these two locations as the
-> "reg" entries (table base address, then total size), and allow it as
-> a dump-table-sram@<offset> subnode of qcom,imem.
-> 
-> The firmware parses dump table entries in one of two layouts, 48 or
-> 56 bytes per entry, depending on the SoC. Express this with a generic
-> fallback compatible, qcom,dump-table-48 or qcom,dump-table-56, behind
-> the SoC-specific one.
-> 
-> Co-developed-by: Jie Gan <jie.gan@oss.qualcomm.com>
-> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
-> Signed-off-by: Yushan Li <yushan.li@oss.qualcomm.com>
-> ---
->  .../bindings/soc/qcom/qcom,dump-table.yaml         | 66 ++++++++++++++++++++++
->  .../devicetree/bindings/sram/qcom,imem.yaml        | 13 +++++
->  2 files changed, 79 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml
-> new file mode 100644
-> index 000000000000..78d8a4ceffd0
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml
-> @@ -0,0 +1,66 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/soc/qcom/qcom,dump-table.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+On Wed, Dec 23, 2026 at 04:57:04PM +0800, Yushan Li wrote:
+> +static struct platform_device *qcom_dump_pdev;
 > +
-> +title: Qualcomm dump table IMEM region
-> +
-> +maintainers:
-> +  - Jie Gan <jie.gan@oss.qualcomm.com>
-> +  - Yushan Li <yushan.li@oss.qualcomm.com>
-> +
-> +description:
-> +  Region in Qualcomm IMEM used to expose the location of the dump table and
-> +  its total size to firmware after a crash. The fallback compatible tells
-> +  which entry layout the firmware parses, 48 or 56 bytes per entry.
-> +
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - items:
-> +          - enum:
-> +              - qcom,eliza-dump-table
-> +              - qcom,hamoa-dump-table
-> +              - qcom,kaanapali-dump-table
-> +              - qcom,kodiak-dump-table
-> +              - qcom,lemans-dump-table
+> +static char qcom_dump_regions[QCOM_DUMP_REGIONS_BUF_SIZE];
 
-There is no such soc compatible upstream.
+Do not create singletons.
 
-> +              - qcom,monaco-dump-table
-> +              - qcom,shikra-dump-table
-> +              - qcom,sm8750-dump-table
-> +              - qcom,talos-dump-table
-> +          - const: qcom,dump-table-48
-> +      - items:
-> +          - enum:
-> +              - qcom,glymur-dump-table
-> +              - qcom,nord-dump-table
-> +          - const: qcom,dump-table-56
 > +
+> +/*
+> + * The parameters may be given more than once, which is how bootconfig renders
+> + * an array, and each value may itself be a comma-separated list. Collect all
+> + * of them in one static buffer: for a built-in driver this runs before the
+> + * allocators are up.
+> + */
+> +static int qcom_dump_regions_set(const char *val, const struct kernel_param *kp)
+> +{
+> +	size_t len = strlen(qcom_dump_regions);
+> +
+> +	if (!val || !*val) {
+> +		pr_warn("empty regions value ignored\n");
+> +		return 0;
+> +	}
+> +
+> +	if (len + strlen(val) + 2 > sizeof(qcom_dump_regions)) {
+> +		pr_warn("regions buffer full, ignoring \"%s\"\n", val);
+> +		return 0;
+> +	}
+> +
+> +	if (len)
+> +		qcom_dump_regions[len++] = ',';
+> +	strscpy(qcom_dump_regions + len, val, sizeof(qcom_dump_regions) - len);
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct kernel_param_ops qcom_dump_regions_ops = {
+> +	.set = qcom_dump_regions_set,
+> +};
+> +module_param_cb(regions, &qcom_dump_regions_ops, NULL, 0);
+> +MODULE_PARM_DESC(regions, "Comma-separated dump regions: <name>:<id>:<size>[:<instance>] (instance requires 56-byte entries)");
+> +
+> +/**
+> + * qcom_dump_parse_region() - Parse one region spec.
+> + * @spec: Region spec to parse, modified in place.
+> + * @has_instance: Whether the entry layout carries an instance id.
+> + * @region: Region to fill in.
+> + *
+> + * Return: 0 on success or a negative error code if the region is invalid.
+> + */
+> +static int __init qcom_dump_parse_region(char *spec, bool has_instance,
+> +					 struct qcom_dump_region *region)
+> +{
+> +	char *name = strsep(&spec, ":");
+> +	char *id = strsep(&spec, ":");
+> +	char *size = strsep(&spec, ":");
+> +	char *instance = strsep(&spec, ":");
+> +
+> +	/* A leftover spec means there are more fields than expected */
+> +	if (!name || !*name || !id || !size || spec || has_instance != !!instance) {
+> +		pr_warn("malformed region, expected %s, skipping\n",
+> +			has_instance ? "<name>:<id>:<size>:<instance>" :
+> +			"<name>:<id>:<size>");
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (strlen(name) >= sizeof(region->name)) {
+> +		pr_warn("region name '%s' too long, skipping\n", name);
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (kstrtou32(id, 0, &region->id)) {
+> +		pr_warn("invalid id for '%s', skipping\n", name);
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (kstrtou32(size, 0, &region->size) || !region->size) {
+> +		pr_warn("invalid size for '%s', skipping\n", name);
+> +		return -EINVAL;
+> +	}
+> +
+> +	region->instance = 0;
+> +	if (has_instance && kstrtou64(instance, 0, &region->instance)) {
+> +		pr_warn("invalid instance for '%s', skipping\n", name);
+> +		return -EINVAL;
+> +	}
+> +
+> +	strscpy(region->name, name, sizeof(region->name));
+> +
+> +	return 0;
+> +}
+> +
+> +static bool __init qcom_dump_region_is_dup(const struct qcom_dump_pdata *pdata,
+> +					   const struct qcom_dump_region *region,
+> +					   bool has_instance)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < pdata->num_regions; i++) {
+> +		if (pdata->regions[i].id != region->id)
+> +			continue;
+> +
+> +		if (has_instance) {
+> +			if (pdata->regions[i].instance != region->instance)
+> +				continue;
+> +			pr_warn("id 0x%x instance %llu of '%s' already used by '%s', skipping\n",
+> +				region->id, region->instance, region->name,
+> +				pdata->regions[i].name);
+> +		} else {
+> +			pr_warn("id 0x%x of '%s' already used by '%s', skipping\n",
+> +				region->id, region->name, pdata->regions[i].name);
+> +		}
+> +		return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +static int __init qcom_dump_init(void)
+> +{
+> +	const struct of_device_id *match;
+> +	const struct qcom_dump_layout *layout;
+> +	struct device_node *np;
+> +	struct qcom_dump_region region;
+> +	struct qcom_dump_pdata *pdata __free(kfree) = NULL;
+> +	char *p = qcom_dump_regions;
+> +	char *spec;
+> +	const char *c;
+> +	unsigned int num = 1;
+> +	int ret;
+> +
+> +	if (!*qcom_dump_regions)
+> +		return -ENODEV;
+> +
+> +	np = of_find_matching_node_and_match(NULL, qcom_dump_of_match, &match);
+> +	if (!np) {
+> +		pr_warn("regions are set but no IMEM dump-table node found\n");
+> +		return -ENODEV;
+> +	}
+> +	layout = match->data;
+> +	of_node_put(np);
+> +
+> +	for (c = qcom_dump_regions; *c; c++)
+> +		if (*c == ',')
+> +			num++;
+> +
+> +	pdata = kzalloc(struct_size(pdata, regions,
+> +				    min_t(unsigned int, num, QCOM_DUMP_MAX_ENTRIES)),
+> +				    GFP_KERNEL);
+> +	if (!pdata)
+> +		return -ENOMEM;
+> +
+> +	pdata->has_instance = layout->has_instance;
+> +
+> +	while ((spec = strsep(&p, ","))) {
+> +		if (!*spec)
+> +			continue;
+> +
+> +		if (pdata->num_regions >= QCOM_DUMP_MAX_ENTRIES) {
+> +			pr_warn("entries exceed limit %d, ignoring the rest\n",
+> +				QCOM_DUMP_MAX_ENTRIES);
+> +			break;
+> +		}
+> +
+> +		if (qcom_dump_parse_region(spec, layout->has_instance, &region))
+> +			continue;
+> +		if (qcom_dump_region_is_dup(pdata, &region, layout->has_instance))
+> +			continue;
+> +
+> +		pdata->regions[pdata->num_regions++] = region;
+> +	}
+> +
+> +	if (!pdata->num_regions)
+> +		return -ENODEV;
+> +
+> +	ret = platform_driver_register(&qcom_dump_driver);
+> +	if (ret)
+> +		return ret;
+> +
+> +	qcom_dump_pdev = platform_device_register_data(NULL, "qcom_dump_table",
+> +						       PLATFORM_DEVID_NONE, pdata,
+> +						       struct_size(pdata, regions,
+> +								   pdata->num_regions));
+> +	if (IS_ERR(qcom_dump_pdev)) {
+> +		platform_driver_unregister(&qcom_dump_driver);
+> +		return PTR_ERR(qcom_dump_pdev);
+> +	}
+> +
+> +	return 0;
+> +}
+> +module_init(qcom_dump_init);
 
-Parent device - so IMEM - defines the layout, thus nothing like this is
-needed.
-
+No to another init code doing bunch of stuff in init, instead of using
+standard driver infrastructure.
 
 Best regards,
 Krzysztof
