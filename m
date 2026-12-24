@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108821;
-	b=rzJtPQPXjIbpNF71RYp8AfE+LaEEN+pcDQ+aygP/wVJLNMPiBde1ctGV10eOOHgmqMW4
-	 cPi4VE3JLFbzNXhwose9KemDQaIPQmvAwLHgP62fj/nGOx3IiQgPNj213JAOebpdikKR+
-	 mo0u7jXdJKQMpU8HOg9m0RpQaSXB4hx3rO2eu8wv5mFPVk2JSpUGuePr8Oi5j5MJNsWV4
-	 O0cAhG4ywBpCik10oCYkdrB7RT5bftWetfEUPoFV5AUepK8Z3A8UlbhXq8FnzKubpOlab
-	 4RJbWdhrkRuLhjqJf04+SQM8Fj6Gnrb9SD+U0iC85rGX/I+GMB+GfB+q2Q059v5cerQ==
+	t=1798109161;
+	b=5ICDvp+hY7nDw/Yfp55oRvgpE3ra8BVwgh6DuQIF8drkYO6rpu7oWT0NrqwnGHRf5t5Y
+	 GgnWLczkWUVytsPXPxGFFkfYKOZyLdSntUk4WE6brNNVff3au//qUOJdopLsPK1C3RrnZ
+	 HgdKUqbv6yvR7cffVuSVW49IfXMDwM3u2/8PkkocW1WeWH5gDsJgRtPr6/jIc0LeNsKL4
+	 oUDXB7MKuXdFKW0u8CfVV8R9qWvpJwsxGscWrdHeao5Kk+7pN033yTMuSGoZvX9NOKASV
+	 MJwxdBDfS8mWbiVNripMY0QO3t5+14Q3ITK3pfX501Bhbbxj00mWrVqm93tsN1zB9aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109161;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+AYVZqzQTTtJT8ScpxJ07fpgXSs2Z8/8HlRo+UWqJ7I=;
-	b=rTpE2O0cV9LOSNZR2LoXu9pGmgASfwwspFCSFbV3t9tLNh+6vS7Fc385XNu7kTuPmNv5
-	 rGOhDchEUyfGSqEH+o9IpwrOuNMkIagU2Wnl+/W0MDfoA8xxOOWxjlWINkrlbxlPd+u2o
-	 xIjlvmkUVtVYa+6F4jjpRdVxBxp4b9ZxzpUVrQaU4GxR4glelQHuFd7Ph3jJYdO8TsrAa
-	 75fyRV8nfTkVKYUWpo5hTLZ9LnDRw27BQx9lRA61ZxpU0iJ2fTAkNNFRwvypY8Xnv0C8z
-	 7gAuNozVlAEYi3wpGlzptNkBVriiTxYQNzOXO4qyH0PDZ9eUkVqSqUzaXZg1XY0BUgw==
+	bh=A4Nhm1lMimM8ZKuuWJIRTP2qXoOqXRFJZ5vnSW/f3ZI=;
+	b=aIjky4VJQssRrFbMOtXZHPhZcL87YZHUlmsHXayMaIbyOGiQtq82JdqeRYmKHBwUVPH6
+	 ilyCoVHW6zKa8eIN1xKpWj6/kKKMtmiM8S/2X7+H1jx0d5tKZSwStiywULv4NJwmOlVyd
+	 Z2HvoFgf++GGg1KT34dqYgEfsHSMoAtKCIaWM5RRM1r1My46CHzkiyxpSGFWPkAuQl7P+
+	 p2WPC+01fmwibTC3jyIO+J1eqw4O76O4z6AnIRhjEvTLgg3TRdkwGiySw34clDWFGdI6+
+	 No+XvNquLo/TkQdt+6XOEtzuDjmZrDHgPDoXWNtQneQ5gPvuXyqdpcFOKL7+A4Rjq8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFAdWGMg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmvIx0zL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE65E606A31A;
-	Thu, 24 Dec 2026 10:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA598606A31F;
+	Thu, 24 Dec 2026 10:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFAdWGMg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFE151F000D9;
-	Thu, 24 Dec 2026 10:40:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmvIx0zL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE0B61F000DA;
+	Thu, 24 Dec 2026 10:46:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798108821;
-	bh=+AYVZqzQTTtJT8ScpxJ07fpgXSs2Z8/8HlRo+UWqJ7I=;
+	s=k20260515; t=1798109161;
+	bh=A4Nhm1lMimM8ZKuuWJIRTP2qXoOqXRFJZ5vnSW/f3ZI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nFAdWGMgCzn8VVAwyk8M3qm1PX7d53+aH5hn52GhYrAdwVGLsPo3Mjt0qr2mVbyVV
-	 0sd9kPEKZBN0W9XJaUywv41Hs/MV4KBg7jAefXpBpJDCfI+3UZt0vhJUhOrcKQB4Eo
-	 SYn4vCi65B00MOAvvzjAQj8gSWyoSLLKApJooUQJ1hsS/jIeIyufuCFyg/U+eCg0YZ
-	 xL4ziiWxjCtaLjXjR7hYlV8pD8z/eaHN47K4PKhbOCs9uz1K9uvGf6a0ydPJqb37ui
-	 mV7/wnF9fodO7x88pUE8Gph1pzxHPeDw0jNKkao73PYzte68Bqwclw4E6Ejogbu6fk
-	 viIuMK+AJ4JNw==
-Date: Thu, 24 Dec 2026 12:40:16 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: corbet@lwn.net, linux-kernel@vger.kernel.org,
-	liveupdate@lists.linux.dev, pratyush@kernel.org,
-	linux-doc@vger.kernel.org, rdunlap@infradead.org,
-	skhan@linuxfoundation.org
-Subject: Re: [PATCH] docs: ioctl: update the liveupdate ioctl range and
- contact
-Message-ID: <ayz2kKwLSr2wAsoQ@kernel.org>
-References: <20261223154857.2321076-1-tatashin@kernel.org>
+	b=ZmvIx0zLox8b3gZ+00REX2+jpjEVGeeedN3h5P81Zwl6A+r2Aiw7rTxvn5MFHSjUN
+	 K+B0rQ/3J46HNNu7IseUHwu9Vy1OSe24BvBCbN20jf9Z75JZeXEaDjhkWHeHvdM+c5
+	 imQrxOyBKp42SGzKY3isHrLZvc2/zfHDbGiAN1WK0I9AwzfWD0sBl4vlTxZu6umWm1
+	 MNP1C3rMnOG5xyfuTcgnkFeaHW5lBu1nfhekAVmAHhhZ2L4BaSfZDBhlkQysY53Oam
+	 z1fBDthDh/ETzBitp20I1chHYB1sX4B19GhcAgJzFcOzBgN9pwBnCVLOf1v2QwVOuZ
+	 Q56MCwA9rk4ow==
+Date: Thu, 24 Dec 2026 11:45:58 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yushan Li <yushan.li@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Jie Gan <jie.gan@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 1/9] dt-bindings: sram: qcom,imem: Add dump-table-sram
+ subnode
+Message-ID: <20261224-majestic-hospitable-turtle-cceafb@quoll>
+References: <20261223-memory_dump-v1-0-d2c00c463ee4@oss.qualcomm.com>
+ <20261223-memory_dump-v1-1-d2c00c463ee4@oss.qualcomm.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,26 +62,85 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261223154857.2321076-1-tatashin@kernel.org>
+In-Reply-To: <20261223-memory_dump-v1-1-d2c00c463ee4@oss.qualcomm.com>
 
-On Wed, Dec 23, 2026 at 10:48:57AM -0500, Pasha Tatashin wrote:
-> The ioctl registry lists only 0x00-0x0f for liveupdate, but session
-> file descriptors use the same type (0xba) with commands starting at
-> 0x40. Extend the existing range through 0x4f to cover both interfaces.
+On Wed, Dec 23, 2026 at 04:57:02PM +0800, Yushan Li wrote:
+> After a crash that ends in a warm reset, the Qualcomm firmware
+> locates the dump table through two words kept in always-on SRAM:
+> the physical address of the table and its total size. Their offsets
+> depend on the SoC's SRAM layout.
 > 
-> List the Live Update Group and its mailing list as the contact instead
-> of an individual maintainer.
+> Add a qcom,dump-table binding describing these two locations as the
+> "reg" entries (table base address, then total size), and allow it as
+> a dump-table-sram@<offset> subnode of qcom,imem.
 > 
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-
-I queued it for 7.6.
-
+> The firmware parses dump table entries in one of two layouts, 48 or
+> 56 bytes per entry, depending on the SoC. Express this with a generic
+> fallback compatible, qcom,dump-table-48 or qcom,dump-table-56, behind
+> the SoC-specific one.
+> 
+> Co-developed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> Signed-off-by: Yushan Li <yushan.li@oss.qualcomm.com>
 > ---
->  Documentation/userspace-api/ioctl/ioctl-number.rst | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  .../bindings/soc/qcom/qcom,dump-table.yaml         | 66 ++++++++++++++++++++++
+>  .../devicetree/bindings/sram/qcom,imem.yaml        | 13 +++++
+>  2 files changed, 79 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml
+> new file mode 100644
+> index 000000000000..78d8a4ceffd0
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml
+> @@ -0,0 +1,66 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/soc/qcom/qcom,dump-table.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm dump table IMEM region
+> +
+> +maintainers:
+> +  - Jie Gan <jie.gan@oss.qualcomm.com>
+> +  - Yushan Li <yushan.li@oss.qualcomm.com>
+> +
+> +description:
+> +  Region in Qualcomm IMEM used to expose the location of the dump table and
+> +  its total size to firmware after a crash. The fallback compatible tells
+> +  which entry layout the firmware parses, 48 or 56 bytes per entry.
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - items:
+> +          - enum:
+> +              - qcom,eliza-dump-table
+> +              - qcom,hamoa-dump-table
+> +              - qcom,kaanapali-dump-table
+> +              - qcom,kodiak-dump-table
+> +              - qcom,lemans-dump-table
 
--- 
-Sincerely yours,
-Mike.
+There is no such soc compatible upstream.
+
+> +              - qcom,monaco-dump-table
+> +              - qcom,shikra-dump-table
+> +              - qcom,sm8750-dump-table
+> +              - qcom,talos-dump-table
+> +          - const: qcom,dump-table-48
+> +      - items:
+> +          - enum:
+> +              - qcom,glymur-dump-table
+> +              - qcom,nord-dump-table
+> +          - const: qcom,dump-table-56
+> +
+
+Parent device - so IMEM - defines the layout, thus nothing like this is
+needed.
+
+
+Best regards,
+Krzysztof
+
