@@ -1,97 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798148077;
-	b=XbUMOSDOcuO1XMf/Dok/+IR0zTVsTTogf1oTuaAhoMjGj+AQ7i2evnyabR0bcsP9h40K
-	 94i/WWXaz1FWIzswriBtg106Y6GnBS/tCHk6uulroUp4eoys7ak49oXho42gPu2tOAUmb
-	 smidpnPftS7u7ia2Jq35CgivyKhQZPn1FYRVIlWppXTWH5Dlj0HEKzcP2VpktCTCQLdLU
-	 6BWYtpfvZVz+kYUiUwC3XIVWxYV2xZWzdVQK66Fe2XiAY/lv5J0A5mP34KVsrhro1lUOK
-	 R70Wa09n2M6ThvfjNKlMQoDuC5K7U9MBtNh2VIspLL0O5HRjXHJ/HyPiOnVev2aHgGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798148077;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=D+OBC4d5Bc7bYiqgBcGt+kWy31wTpQTWVCovjNBygK4=;
-	b=N8M26n22AwbQx0Mn48VDbZZ/aFrq3vQRmArTuMP6K8am1djo3ZFe2LwHkuQh7TOhPjMF
-	 9QwB27qaQXPF2gWQ9/QWer1l/+YMByKzvG2CXpb0kEnXYD5kmxwMRs9uxi8S2qKb9vKRz
-	 D8BY6hNQ9cL9Z6hE4sWDG01551buQr/SnmO61i5dkSrMUCRszIYIyMUIwTQORbDMIEZAl
-	 k+bdY99sMdS4TazK3XkvOVEd2lkq9qQEMkOsyMO5du7lj6CCu2s2X3CLL5HWWWUHmTk/S
-	 8i7luX1IXlh77wNShOxAt1SEBuyqad/L3iN11Vc6tRWoNkf9KqJi8br1166GxtpfJpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mm3wlkZX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798150897;
+	b=RAao8TCEGGrqqLFgNMAI7Fdg+FPm4A8+hAORbL5/GUw6+hVmNYxhayfuoDlOEiF7uxpl
+	 jHaM+aiuPlJ5m1MYT0hYRFKT6WaIeZw0y3+JpVpH++LbUGQDpcqvT0Egi1QrTGnx3vbPH
+	 X1l+UlEJJ17hOy1HSXo8sDOTcGHbsjiYypLBV6DLJ7mjAuatvyH/JNYvPyJwyN3iJyFxS
+	 HLAL5YITkmYCEIy56/NvLNQgTrravKM3C1mahDMeNpUbAqxlWXUBUkneV3CmChNQZVmLV
+	 sJDYsnIuAj71gd5eVYRRCt/+HzlJqxL1BFUKuZ7YzqubEN0fTsrD7LhcP9hn8IUg+0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798150897;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vAWzPzWOhIBoFaEYkX+95CFidtC4c+ei3Uc27qlE6Tw=;
+	b=EEIFrIqG3YO/p5p2Q92nL4YWfNcJSDH94hKI8pXApzyfzSNYYONIjCaRp6HyEdJdgFT4
+	 7JeIPy8jBSEMxzNnI+fGLW1LxILqquWUkX0l/XghpX4CL0GRI1YPuXCF0gEqlgzL/mj+n
+	 tPUNoePih1C7zItTN7sF60xfcZlqn8ZDhs4KjY0PA3CY76VQhZtYgjWfKSASKMEUQCFL3
+	 KqSoJxDL7fzK6E1/GKhMtoQ7KIkfndoG/EwILyJ6QTBUKsQTKHf2ZfxOX5oswTjl7iuRr
+	 RnP+scatodQVf5161PELhuP57vwxG/PtYYFRs7pWrT1q0VwzvYDWonTN0A31cOAWSPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=NV5ANrYI;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38324606A33F
-	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 21:34:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38324606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1E3606A31F;
+	Thu, 24 Dec 2026 22:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C1E3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mm3wlkZX
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c59da68672dso482236266b.3
-        for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 13:34:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798148075; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FN6UQdGbP/PXgZYRfZBi3UaYd2wH77enmvUuw50baZYRd9mAGKhWIYW1pWCDz285Zo
-         Q2DdLt4PLIWvYGWdZrUscJwjVWQnUQuuK22jh4Gb44Vjqos44tunaUV0bHAPSxBH8Wmw
-         XQRiHKz3iHNv6P8cEf4rvSf3pw/zZs9xANjdAwpGjm0/FiDKKdIcoC61I5AF7oanPRtr
-         Jd72AU9162Ar83D7wCNrwEbUmy+MOVVxSk0ZAc0wwEnEE0PBSpXiWYgnkHhXQFLXA/4I
-         EzGKJteQwEH+lzFKu2qDDMgiByNFuBRjn2H+q9EKpGo1RHSXU0vJn+ARjItJSAKicl5G
-         mugw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=D+OBC4d5Bc7bYiqgBcGt+kWy31wTpQTWVCovjNBygK4=;
-        fh=ZbonjbzJJsFV/lWPP+WlMJ1nkxs7eEVT2jwfomzjfAY=;
-        b=EtoqEHlMXB6V8Bv7bdmUcdhrL4dGVIS99/2KVMWTHub9i9YErv3B0zozYIgDz96lFk
-         q++PKPGuZcSFVuzyaqo8Pthb2yiZwT57ls/B+m2RMq+kY15zsjvHF/izCeu71WDcGm6q
-         ll54cVzidVD/lWYXJ71w8qWXbGZbV8rtg+DSJslvtWg35Rshbb+DxM6dShBJ6drQbKc5
-         HO3ntVOexAYQD/e95SKDw2N6lF17DGKez0VETTb6HiVgaUL1WqxeKH2v752oWB2rW/E3
-         3U+DHW5zQf9U5Nxb4eQgUiYG6TWYtBTRDCtPn/s2PSGYENPeM/Y6jMwjXpi6sOy0koZ8
-         jKNw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798148075; x=1798752875; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=D+OBC4d5Bc7bYiqgBcGt+kWy31wTpQTWVCovjNBygK4=;
-        b=mm3wlkZXlOqejE4yPDV9COCZQgTTfSzLEIygSbh+FKb4IcxQMxvNC3mejWDmbMIupZ
-         5ecQO/bAMzWENgWxoh0Yf9gv6UzdSXxl9Vlprj4cZqVkn+qSTcWx0ERxl0uZUo6jMzJL
-         pPuDMGeKyr3HbZiCvIU39nD2h6n9jNWQO+jCFm8kX0d997Oxb/iX2y7XkHFwoiWYeSDP
-         /kZy8oplE2PcwOmG7IODZEmD/Pt7F3j1mHH1Mb1vxKCJWnKJeo0qpQZLXWKmTWhP7RZX
-         Qw+GTKfYoyzyCWrQYzoMOckR6fU40CUPUsLSWGcMapBaKwJCuRw2Ocddkoczu1LSJ7rg
-         GE0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798148075; x=1798752875;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D+OBC4d5Bc7bYiqgBcGt+kWy31wTpQTWVCovjNBygK4=;
-        b=zVZYGOTFkLSLRHgTalraRbWLiVQed5npajS3EUdnS5JWeeM2vT7JE1zHHXNzUYo9cR
-         tGPOz5tSlMhC37igvMko0AllerAMGrTn3DKYjpg60xHbEPIzvmrIwGy/5mdS9hzRUl+W
-         Y4+ZzoqXJ89a92PBQTf5YYm1Pzkk0HM/0vAzlYRwZc0MYo8GWOZud2xfBQk38lGJhrTH
-         cufu5K6LP2mbtjpqM/HOK7bn1ewndxduxfjJuFv5UYNispBHaJmGmgWhOIC82eTlbesp
-         GRnl6Rm0vLhqN2Hch2xEcAXNkSjJ6P+xSJ+gAulzVS3ul3AmrkDSiWLiJXj7PVkZy9hM
-         dFCg==
-X-Gm-Message-State: AB4q+uGDy+ZurAnSsFm17+GBJRQ9exWt6YWCc2Q+P2o2OBlJ3x7bOPJR
-	kvT3253L8Z4Tsw9QCmezvVbIq6NMuO2Zhan+aL1Lmz1o4PGQzojySC1ywtC0GtBQwrHz4in74F1
-	Ny7Vw9MiOvuwF4hNChXj0jTdeuKNOaOUUvA==
-X-Gm-Gg: AZFdTZeasquAUnBBkw72Lfn+mYnRzKbfKdmVBRUKDzP8SJUYOpW9AZF9S0NeY5Q3w+6
-	3tPpbmLb7FmZeRRT7EML3Q3D0wIImAZzXcw8o6VYr/PgcONOxE90wptCfyVolluLr2hHuZEKoo7
-	RhYHMBOmm7rVovZqIhlDGIuDGJ9ELR35nQiM117RTHYg+jAD7W/ZPV9zRlBBmeq0Q0eQiVtUJHH
-	lzzzEVy6yeK5wYkArcdX3RMCFp5NbGWcsWzagNqy7sZBML7dWIF4GEWvqBWnciwDK/q1e/TY3se
-	NNMk9a2XQJZb4+LhoKfdtEt4JX1l1sMOBzH9p+9PwyeN5h3KmSEopJA2VOK5+bt9hco2qrlwPjJ
-	LB1MrOgWfKmCH0ZGjZU0WlFbqZgLRdNlRmX7g5TpUqhr3KRbSJ2vIATDJCg==
-X-Received: by 2002:a17:907:7baa:b0:c56:4f24:7459 with SMTP id
- a640c23a62f3a-c59ea80ec90mr613568966b.25.1798148075573; Thu, 24 Dec 2026
- 13:34:35 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 24 Dec 2026 16:34:34 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=NV5ANrYI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1798150893; bh=hbZrKy64BasNO8VZQAq0C6Aj48TULrxPGCB1Pw0gHe0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NV5ANrYIjTbF/UdgEXk/7vjadrRtD4in+1xq3t9sT5cSOfMbKUZzZZ4Sk+iR29yFg
+	 okCtVBNQAhbbv1Rgtfw4kyeBSbI3hVTbbQsfOkpZaPRMtT7869SVbUkwn88d5U1/+5
+	 aQNl3yF4nGPgz6PIkyNYbYejAMgH5xj/dsOEmXx/pAuwYh/ofct8mHWeZ48XpkeYxk
+	 Yvigsu4RbCnHv/IhvrXpKLoP/eto+5T1L2l3KMSnO0m4ZvDUCq6wI74RbXHFpIAg8u
+	 tktwTlmQfaRkPvQnIbw2ey1UQsMZ2jpAHOgTACnpoFH2OVujlEHsSmeKt416elnLOf
+	 Jeh2D2r+9LF2A==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 006E410F6; Thu, 24 Dec 2026 16:21:32 -0600 (CST)
+Date: Thu, 24 Dec 2026 16:21:32 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <ay2a7POv4chOaMaX@hallyn.com>
+References: <ay0pS3yYavthp5cS@hallyn.com>
+ <65693068-2855-426E-A753-792475DBB970@amacapital.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -101,32 +84,39 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Rajkaran Yadav <yadavrajkaran854@gmail.com>
-Date: Thu, 24 Dec 2026 16:34:34 -0500
-X-Gm-Features: Aa3M54oFmvmGTjRQflwaa8ZdDMrg10g1xDrmz5HOYDgOvSD1fyO9VJ66Fka9cOA
-Message-ID: <CAPVSTghhLyAJEitg_M4oSpUXtL_FAZ84RZ-DuxPsjDJ1AhGdBA@mail.gmail.com>
-Subject: Interest in Linux Kernel Documentation and Open Source Contributions
-To: linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <65693068-2855-426E-A753-792475DBB970@amacapital.net>
 
-Dear Linux Documentation Maintainers,
+On Thu, Dec 24, 2026 at 02:44:36PM -0600, Andy Lutomirski wrote:
+> >> In any case, I'm not actually advocating that Linux fully implement my
+> >> dream, although I think it would be nice.  But I am trying to argue
+> >> that no_new_privs=1 is a bit like my dream, and this sort of
+> >> interpretation of no_new_privs=1 is fully compatible with running a
+> >> container that has no_new_privs=0 inside.  And Linux could spell that
+> >> CLONE_CLEAR_NNP | CLONE_NEWUSER.
+> > 
+> > I'm not a big NNP user, but I'd have two comments,
+> > 
+> > 1. If you do CLONE_CLEAR_NNP | CLONE_NEWUSER, then you should not be
+> >   allowed to map uid 0 into the container, right?
+> 
+> Do we need a special rule here?  If you’re already uid 0 or CAP_SETUID, you can map outer 0.  If you’re uid 1000, you can call it 0 inside, but it’s still uid 1000 to the outside world.
 
-My name is Rajkaran Yadav, a Computer Science undergraduate and active
-open-source contributor with experience contributing to projects
-including OpenTelemetry, Prometheus, Podman, and Elasticsearch.
+I don't know whether we need a special rule, we just need to make sure
+it's not a way to escape intended NNP, through some tricky use of
+newuidmap or a request to some service that grants subuid ranges.
 
-Daniel Pereira recommended that I contact this mailing list regarding
-opportunities to contribute to Linux kernel documentation in my native
-language, Hindi.
-
-I am interested in contributing to documentation translation,
-technical improvements, and kernel development. I would appreciate
-guidance on suitable issues, contribution requirements, and potential
-mentorship opportunities.
-
-GitHub: https://github.com/Rajkaran-122
-
-Thank you for your time and guidance.
-
-Best regards,
-Rajkaran Yadav
+> If you have NNP set outside, you can’t run newuidmap directly, but you are welcome to ask another service to do it for you, and that service need to have its own policy.
+> 
+> > 2. If people use NNP with the expectation that it prevent exercising
+> >   less-trusted kernel code, then I guess this would not be ok unless
+> >   the new user namespace continues to have no capabilities.  If that's
+> >   not the case, then that's no problem.
+> 
+> I don’t think anything changes here. NNP has never prevented anyone from acquiring a capability inside a userns they create.  This isn’t elevation-on-exec; it’s just the built-in behavior of CLONE_NEWUSER and of ns_capable.  If you know of a juice kernel bug in iptables, you can exploit it from an unprivileged context using just clone or unshare and socket without calling execve at all.
+> 
+> (We should really consider a way to tell the init-ns module loader user code when a request originates from a cgroup and/or userns so that the loader can choose to deny it.)
+> 
+> There’s a whole extra thread with ideas like “epriv” and “cap_userns” to improve this situation (in respect to API, not specifically modules), but I think it’s largely orthogonal.
