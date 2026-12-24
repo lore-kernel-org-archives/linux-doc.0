@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102289;
-	b=S25HiPhe3PDVcowMv0bfUlfGe8t9TTx8PJhdB9EDtEy1fI1FF+PrIC7YLy0CXhxVVSCg
-	 hkzgeszdv8XNNfMAz7IHFWoaJo0NptcrhSZSQxnDTMgQbpigO5k7pZeOXOgsRHPVmFavk
-	 3jspQfGPjb0FNF+kpAzVUa+x0sa8g2DOqKvClSHAq+4mHKg89dQXVpXkakh0dxU/AGD3h
-	 S0YkmO5uIEYpgVdIggPyK+0lwEMWPUCWNFk0T4SSuApzF5viI4pQch9gwcth2lZ2dC1/v
-	 yheCB4bG5A1ohhzbT6GQjIoI7v6+9ajRqIvHvs9Ba9iInOHbmfZci9W1TLCoFiqnBrw==
+	t=1798102731;
+	b=4JMfhZh3IU2TppKDb2g6OlZ+rKRvHWOFAOxHv/wvfz52GLZs1wnQuZMyR4aSCcWnU8X8
+	 VWwBMItDGRCESXVxxBUQXYpBfO804b9eOl7J4MG8L+mFyQR5GU2G0BhynsC7IOY+4FnfR
+	 4iTZAhp6RlESI76vLn9/mMjtIt/UAeVVnFhBsrMnyLdwa4ygdgMjfHX7upX1LZgVlL37V
+	 kJjkK1yuo/M2oPlR9bzRSbUhjQCnk3cW2kGYFRXb5SOuWlpWW1wgcgML9HVb4qMU64Enl
+	 5alAZMUbqr1wCkKukxgBcT7ibL+kYvuTjeFzJKiJ7wrBx0UQqtSKZIreOS3ry+Op6pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102289;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=mKSyuEUMqTlJF9A5Vr6ESDsWhUY0HISbASoQOqUGbNA=;
-	b=qiztC0t5QFGjue1SthKGAMvUYUanODXExOLSco7/GrpfPPwizvIaqmasyAIaKlnO6bdM
-	 dIe8c35ExsC9fa6rgMIwyDCRiHS/9A9hO7TIZbpSEFNbSwPrepXEkbEFPAElQwLyV61Yu
-	 5kyrgFm9kh3mDCikRhpgIEn1/FByuPu/0NewX8QrCJti2hOOdpOD1ZFozbvMOgPxQCEJb
-	 cJznF5eJv2ZodDMC1lt/U/xCoR53Lrartzmi0uH4BQB9fqwFgUfED2sZ1rhvgpYHIa2KZ
-	 gtKDroK1cVB3F4qmAaeSDbeGwrFYNd8SGVU2nzcabFxgR+GHzX4IgeA44IHB3x238ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102731;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=hIyTetOK/3Hjz2CiMDenH9zDnFNcGBQD/nR5NNwqtf0=;
+	b=FDaIJeQve5aw9WzSnilbzuBxr1qnOIx4nPS6TEr0kMb4GoPe+7pO17kFYCF8RV+0SNCB
+	 KX04JE7eAtB5kunALAg75FWZVcZHX382UY2H7+hD4M1Uap1CRE9LK+ePZUuO0NKEyURc7
+	 gOiqdJIGSf8auEFvc5MD4U94VNF/eotrFf5qz/4yLW1MP2QzdQGZGUk5PK//S6q84HBCB
+	 Rb5jLpE5tt0yI2jAmzSydAHGARj2t1QlhY3zZz1Rdev1CvXNIJ5IRcW60hdi0BbjR0C4r
+	 3YE2eUBKY/POLYeL5LDwB8oSpkDCSPLZ6CnOlGpTrxC8MTZToUJOj3a6iRGJBk1JRNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=ODrU5CwG;
-	arc=none smtp.remote-ip=91.218.175.229
-Received: from out-229.mta0.migadu.com (out-229.mta0.migadu.com [91.218.175.229])
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=lsEX68xX;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E086F606A31F
-	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 08:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E086F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B937C606A320
+	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 08:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B937C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=ODrU5CwG
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gFkCfCpj2k6tlopnlIJVGZriIsH4hu4QVWNw3JHKHfI=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798102285; v=1; x=1798707085;
- b=ODrU5CwG1bZmZaGb+78SR4IKT2xiyvTKjffcLG6jAZ4QY9jllkfyvZ5c2MQBWM3EXIJJetny
- LnvGFsTxkmZbayzeLbMhBAm5Mb8YPCa5K5dZrwzL95DYUKWhMRD9z5NDLPU3qkmtSjIeaHg7Fjs
- auEmTqs0htT5/I+eyzJ+tU+0MecaYTXu2V/iI2EhaTv3PxABMEF1EqgOeCa11A1MGdFqV++dKIj
- /9CTl/LkXGU2nFD0hn4bfrnKBjRqcJFyuwhFqvamr2q2z4wM9x95BVXkGTArnF+cPe+8uYU671/
- K8mWHvJA298KSGHWFmegrq0GG6MmUF/oglN2y1G9XRLHg==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 13240805d6e8afd6;
-	Thu, 24 Dec 2026 08:51:25 +0000
-X-Mizu-Trace-ID: 13240805d6e8afd6
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 24 Dec 2026 16:51:16 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: linux-doc@vger.kernel.org
-Cc: Alex Shi <alexs@kernel.org>, Dongliang Mu <dzm91@hust.edu.cn>,
-	Yanteng Si <si.yanteng@linux.dev>,
-	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
-Subject: What's cooking in Chinese docs (Dec 2026, #02)
-Message-ID: <ayzdBPxpY47UYPM0@wyuan.org>
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=lsEX68xX
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38adbe81e8dso3359584eec.1
+        for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 00:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1798102730; x=1798707530; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hIyTetOK/3Hjz2CiMDenH9zDnFNcGBQD/nR5NNwqtf0=;
+        b=lsEX68xX8iZFjxEbDbWaNxF/2P06c3zSo/JgIBRa4bbgSYzMI63E8ToZWS25qc0ARq
+         EfEGHL1+2zDaehlJcN9JJ6LDYIV1pfD6XRN2oF+jEiLRE4/T16yxDgLldn7YXhfhhA03
+         q3A2KC7z3rTJmfkjOzPZ3wYAcSCRouzcBpFRZQlSb++FYesc7/9159oRyYVeMT0urQK3
+         MfrMwApRTGRJM7p22I1fCGQpovmrg9GFiJpKZJ4ysZB549pvZwaGK/kv+I0BttNql5Sm
+         /r3Ixztkk51/9P6pPo/iGEMemngb0Dq8+y4/BcMJx8PcaLSqU9qJ8COKTqaXpV5+2hkA
+         p79w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798102730; x=1798707530;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hIyTetOK/3Hjz2CiMDenH9zDnFNcGBQD/nR5NNwqtf0=;
+        b=Hp0qD44Vug1lEd8RwwftIvQwXPCe2tXJtJpdWrhjDmV8dZHnfp3W6LMa50Az0QNT1A
+         kmqRMHr+QIJlBEqIA85nD6OxNZOPzvzRiaVU2lf0/0YE4DUDEr9YSvKe4LLko66Yxwqo
+         aRi8g87w3erTTX95s74ch8lk2vdHAiMdoxTl8M0Qh6K0DjMT1Fa6g79c2w4cNoa6eTzv
+         3b2mzUAyOXUdmk7A/21btHjUfaR08K3KLBzbNFYmxiRmi6Dz8sVvk/L2E+F2yYKY+NEo
+         QWFax+a/bpOSg3FYpDtdEO6sLwENsEu40L05RbKHaiTJ/jXBiWiykK2hmQr7ADfwcUoO
+         zjNg==
+X-Forwarded-Encrypted: i=1; AL+hErF7BaFG4aba3xEpxtcPAFtJ3Ch5ol0hN9jFC53B7/eZWKcC1pV99wVDERSuf7WE4QdkxkUKpZ7Vogg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHjbQpP2S/CZSDQ3NbpQQoLIvHETk1AytGZx0RWA0d7w3Vo5u6
+	zspFqRpAooWlY+CTv3e6KaxZlevKnBG2vPyxPn03azTS2vKTYSuYoSU2M+0TsWO2SJA=
+X-Gm-Gg: AZFdTZdAos844WXFrCK72mrJWN+XFkuHCAf3aWBCl4RQwCWMDyYk6juHnDUPDB/iBAc
+	PmvM+5YsMvZaXAs4Qj9P1mLUqivqZkvwTCQFlZUsNLjPpyVvdk7WnPVAnAIO6rGJhpqWbFkYx4v
+	eVQNXT6VDJ8Y0Ns/PJFmmRmKZorPj4DWuXrtyZc/T783Q+pnmRUMqLtHoHKHieSlUS2jDaO8zIX
+	tWwJGRN7YeVHRI2eDjSENpnJ2wMJJ5gzwEMQYmVl7uhHUIC8c2hEE+5yWd4kmiUuZgcUyLEXa+f
+	JlOruoyM6UBw2i66wtGL35o1YM/K6HGO603/TbEKVYXAO70OL9ejWzSaeUQg1PXwpof8UOQjtp4
+	4wdT0hZ8NKhH/uk/xFwkTnAIsHv+7kzzGEndextFjVSDjt/SCsbi4hErmhtB4iZCHMwNy5IQWKR
+	X714mIU10rpcuFybFT2PtW+S2uMRkerNuaKDH3ZnkKrnRdKSyYCX89vAOrAYSomuAVd3LYm3dwV
+	t3bAHSkzXCC4bdn5rNOzHHwjh4FG8bmHo/SDfQC9J/vdx5LxsfXeSj7gbdulGpd/ITQBUGmNd95
+	/eFIju9yBjK4bppXvS3n5DvT1mF2JrH72FYn7StXl7mgrn1/jbORuOpGLaIGNEtQwRGQ8yzAoD4
+	Nbm6NGHmcoGbU
+X-Received: by 2002:a05:7300:5b83:b0:36e:b3e6:ebe7 with SMTP id 5a478bee46e88-38b2787add3mr11142547eec.26.1798102729752;
+        Thu, 24 Dec 2026 00:58:49 -0800 (PST)
+Received: from sw07.internal.sifive.com ([4.53.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm49602768eec.18.2026.12.24.00.58.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:58:49 -0800 (PST)
+From: Nylon Chen <nylon.chen@sifive.com>
+Subject: [PATCH v3 0/3] riscv: Add support for vector misaligned load/store
+Date: Thu, 24 Dec 2026 00:58:44 -0800
+Message-Id: <20261224-riscv-vector-misaligned-v3-0-ccfa4e10bff0@sifive.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -65,227 +93,116 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMTeLGsC/3XNTQ6CMBCG4auQrq3pDxRx5T2MC2gHGKNgOtpoC
+ He3RRe6YPklM887MQKPQGyfTcxDQMJxiENvMmb7euiAo4ubKaGMlKLiHskGHsDeR8+vSPUFuwE
+ cL/Ky1O1O2No0LH7fPLT4XOTj6bPp0ZzjX+LSRY8UjdeSDjLdfSvSrFaC5IIbm7vYqUTRlAfCF
+ gNs7XhlKRPUL1SuQypCQhrtqlxHTP5B8zy/AWj83CQaAQAA
+X-Change-ID: 20261109-riscv-vector-misaligned-54773f80ca6b
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+ David Laight <david.laight.linux@gmail.com>, 
+ Nylon Chen <nylon.chen@sifive.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798102729; l=4254;
+ i=nylon.chen@sifive.com; s=20260310; h=from:subject:message-id;
+ bh=BSuv1yHNY0kT6oEQr07I0gQSCpRqKm8nfo5fA4PJ/Rc=;
+ b=IZgzm/WW9qfhBTPXUCb71J82shCIEoeLnGNAmbNStaEtITBRRfvoC4rfaGshWE6ir7Tj47ywV
+ Bcr4CVDXyAqBOs0X3j8S0cAKwozSdBDAcQPYTPZFPI1mhtkE7fnhnw4
+X-Developer-Key: i=nylon.chen@sifive.com; a=ed25519;
+ pk=+xtFLLbXfGd50d5UhR9oBzLTh+JLft7T60t3u7YMZPI=
 
-Here are the topics for Chinese docs waiting to be merged.
+If the hardware does not support misaligned vector accesses and the
+firmware delegates the exception to S-mode instead of emulating the
+access, Linux has no fallback and the task receives SIGBUS. This series
+adds an opt-in emulation of misaligned vector loads and stores issued by
+userspace.
 
-Copies of the source code to Chinese documentation development tree live
-in here:
+Patch 1 adds the emulation behind a new Kconfig option, which is disabled
+by default and separate from the speed probing. Misaligned vector accesses
+issued by the kernel itself are not emulated.
 
-    git://git.kernel.org/pub/scm/linux/kernel/git/alexs/linux.git
-    https://git.kernel.org/pub/scm/linux/kernel/git/alexs/linux.git
-    https://kernel.googlesource.com/pub/scm/linux/kernel/git/alexs/linux.git
+Patch 2 lets hwprobe report that the accesses are emulated, so that
+userspace can find out why they are slow and avoid them. It adds a new
+UAPI value and can be dropped without affecting the emulation, but then
+patch 3 skips its tests on systems relying on the emulation.
 
-Mirrors:
+Patch 3 adds a kselftest.
 
-    https://mirrors.hust.edu.cn/git/kernel-doc-zh.git
-    https://mirror.nju.edu.cn/git/kernel-doc-zh.git (experimental)
+Known limitations:
+- PR_SET_UNALIGN is available only if scalar misaligned accesses are
+  emulated on all CPUs. PR_UNALIGN_SIGBUS is honored for vector accesses
+  in that case. Should its availability be generalized?
+- Documentation/arch/riscv/uabi.rst still states that misaligned vector
+  accesses are only supported with Zicclsm.
+- M-mode/no-MMU kernels have only been build tested.
 
-Please report any mirror instability to linux-doc@vger.kernel.org
+Tested on QEMU only, not on real hardware: with Zicclsm disabled, so that
+misaligned vector accesses trap, and enabled; with VLEN 128, 256 and 1024;
+with and without RISCV_ISA_V_PREEMPTIVE; and with KASAN.
 
-Happy holidays!
+Signed-off-by: Nylon Chen <nylon.chen@sifive.com>
+---
+Changes in v3:
+- Only emulate accesses from userspace, drop the kernel mode emulation
+  (David).
+- Add RISCV_EMULATED_VECTOR_UNALIGNED_ACCESS, disabled by default and
+  separate from the speed probing.
+- Honor PR_UNALIGN_SIGBUS and the unaligned-trap sysctl, and count
+  alignment faults for perf.
+- Report the emulation through hwprobe (new patch).
+- Decode the instruction fields instead of matching every encoding. This
+  fixes indexed accesses with 8-bit indexes.
+- Fix strided accesses using x0 as stride.
+- Reset vstart after emulating an instruction, and update vl when a
+  fault-only-first load is trimmed.
+- Fix out-of-bounds accesses to the saved vector registers if the
+  instruction is modified after the trap.
+- Do not access user memory in atomic context, which caused spurious
+  SIGBUS without RISCV_ISA_V_PREEMPTIVE.
+- selftests: Skip if misaligned accesses do not work, survive unexpected
+  signals, and cover the issues above.
+- Link to v2: https://patch.msgid.link/20261117-riscv-vector-misaligned-v2-0-0163d9430ca1@sifive.com
 
--------------------------------------------------------------------
-[Cooking]
+Changes in v2:
+- Fix riscv-allnoconfig build failure reported by the kernel test
+  robot: build traps_v_misaligned.o under CONFIG_RISCV_VECTOR_MISALIGNED
+  instead of CONFIG_RISCV_MISALIGNED, since the former already depends
+  on CONFIG_RISCV_ISA_V, which declares the kernel_vector_begin()/
+  kernel_vector_end()/riscv_v_enable()/riscv_v_disable() helpers the
+  file uses.
+- Link to v1: https://patch.msgid.link/20261116-riscv-vector-misaligned-v1-0-6c4d0ca905b7@sifive.com
 
-* Chenjia Lv 2026-12-23
-  [PATCH] docs/zh_CN: sync mm/ksm.rst with upstream
+---
+Nylon Chen (3):
+      riscv: traps: Add support for vector misalignment handler
+      riscv: hwprobe: Report emulated misaligned vector accesses
+      selftests/riscv: Add vector misaligned load/store tests
 
-  Needs review.
-  source: <20261223140435.15195-1-lvchenjia@163.com>
+ Documentation/arch/riscv/hwprobe.rst               |   4 +
+ arch/riscv/Kconfig                                 |  29 +-
+ arch/riscv/include/asm/vector.h                    |   2 +
+ arch/riscv/include/uapi/asm/hwprobe.h              |   1 +
+ arch/riscv/kernel/Makefile                         |   1 +
+ arch/riscv/kernel/sys_hwprobe.c                    |  30 +-
+ arch/riscv/kernel/traps_misaligned.c               |  75 ++-
+ arch/riscv/kernel/traps_v_misaligned.c             | 318 ++++++++++++
+ tools/testing/selftests/riscv/vector/.gitignore    |   1 +
+ tools/testing/selftests/riscv/vector/Makefile      |   5 +-
+ .../testing/selftests/riscv/vector/v_misaligned.c  | 424 ++++++++++++++++
+ .../testing/selftests/riscv/vector/v_misaligned.h  | 550 +++++++++++++++++++++
+ 12 files changed, 1411 insertions(+), 29 deletions(-)
+---
+base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+change-id: 20261109-riscv-vector-misaligned-54773f80ca6b
 
+Best regards,
+-- 
+Nylon Chen <nylon.chen@sifive.com>
 
-* Yi Dongquan 2026-12-23
-  [PATCH v5 0/4] docs/zh_CN: translate key management documentation
-  [PATCH v5 1/4] docs/zh_CN: add eCryptfs encrypted keys translation
-  [PATCH v5 2/4] docs/zh_CN: translate keys core documentation
-  [PATCH v5 3/4] docs/zh_CN: translate key request documentation
-  [PATCH v5 4/4] docs/zh_CN: translate trusted and encrypted keys documentation
-
-  Needs review.
-  source: <tencent_718370F09AD53412DC2FA403E012DCA13009@qq.com>
-
-
-* Yikun Wei 2026-12-19
-  [PATCH v6 0/4] docs/zh_CN: Add four process translations
-  [PATCH v6 1/4] docs/zh_CN: Add contribution maturity model translation
-  [PATCH v6 2/4] docs/zh_CN: Add deprecated translation
-  [PATCH v6 3/4] docs/zh_CN: Add backporting translation
-  [PATCH v6 4/4] docs/zh_CN: Add botching-up-ioctls translation
-
-  Waiting for response. && Excepting a reroll.
-  source: <20261219053319.6-1-YikunWei@126.com>
-
-
-* Xiongwei Song 2026-12-18
-  [PATCH v5 0/2] Add RCU docs Chinese translation
-  [PATCH v5 1/2] docs/zh_CN: Add RCU/index.rst translation
-  [PATCH v5 2/2] docs/zh_CN: Add RCU/whatisRCU.rst Chinese translation
-
-  Needs review.
-  source: <20261218132107.5357-1-xiongwei.song@linux.dev>
-
-
-* Wu Ming Yi 2026-12-18
-  [PATCH] docs/zh_CN: add real-time core-api translation
-
-  Waiting for response.
-  cf. <ayUB7F-dQZSdnJ2x@wyuan.org>
-  source: <tencent_6A0C3F5F1675105A0D451A7C4A3F6A964108@qq.com>
-
-
-* Ronghan Yu 2026-12-17
-  [PATCH v2 0/2] docs/zh_CN: translate perf security and LSM BPF docs
-  [PATCH v2 1/2] docs/zh_CN: translate admin-guide/perf-security.rst
-  [PATCH v2 2/2] docs/zh_CN: translate bpf/prog_lsm.rst
-
-  Thread broken.
-
-  Waiting for response.
-  source: <tencent_A38B491C4C139399835835E0F2FBC8BA0807@qq.com> #[1/2]
-
-
-* Zhao Zhengzhuo 2026-12-09
-  [PATCH v2] zh_CN/mm: fix a typo in memory-model.rst
-
-  Reviewed by Dongliang Mu and Weijie Yuan.
-  source: <78B5A9319679B446+20261209014913.1253574-1-zhaozhengzhuo@uniontech.com>
-
-
-* Yaoze Wang (Yunyun) 2026-12-06
-  [PATCH v2] docs/zh_CN: Add i3c Chinese translation
-
-  Can not be applied.
-
-  Needs review.
-  source: <20261206132736.31-1-wangyaoze999@gmail.com>
-
-
-* Yiming Wang 2026-12-05
-  [PATCH] docs/zh_CN: Add locking/pi-futex Chinese translation
-
-  Needs review.
-  source: <20261205215929.97891-1-yiming050305@gmail.com>
-
-
-* Shixiao Shi 2026-12-05
-  [PATCH] docs/zh_CN: update parse-headers usage and example
-
-  Waiting for response.
-  cf. <ax1tAMdVjB1TLT52@wyuan.org>
-  source: <20261205153211.12748-1-shixiaoshi@shixiaoshi0417.com>
-
-
-* Zixin Wang 2026-11-28
-  [PATCH v3] docs/zh_CN: Add core-api/irq managed_irq Chinese translation
-
-  Reviewed by Dongliang Mu.
-  source: <20261128091723.983803-1-w1355457260@gmail.com>
-
-
-* Chen-Yu Yeh 2026-11-23
-  [PATCH v2 00/25] docs/zh_TW: process: resync translations with the English originals
-  [PATCH v2 01/25] docs/zh_TW: process: sync 1.Intro.rst with the English original
-  [PATCH v2 02/25] docs/zh_TW: process: sync 2.Process.rst with the English original
-  [PATCH v2 03/25] docs/zh_TW: process: sync 4.Coding.rst with the English original
-  [PATCH v2 04/25] docs/zh_TW: process: sync 5.Posting.rst with the English original
-  [PATCH v2 05/25] docs/zh_TW: process: sync 6.Followthrough.rst with the English original
-  [PATCH v2 06/25] docs/zh_TW: process: sync 7.AdvancedTopics.rst with the English original
-  [PATCH v2 07/25] docs/zh_TW: process: sync 8.Conclusion.rst with the English original
-  [PATCH v2 08/25] docs/zh_TW: process: sync code-of-conduct-interpretation.rst with the English original
-  [PATCH v2 09/25] docs/zh_TW: process: sync code-of-conduct.rst with the English original
-  [PATCH v2 10/25] docs/zh_TW: process: sync gdb-kernel-debugging.rst with the English original
-  [PATCH v2 11/25] docs/zh_TW: process: sync development-process.rst with the English original
-  [PATCH v2 12/25] docs/zh_TW: process: sync email-clients.rst with the English original
-  [PATCH v2 13/25] docs/zh_TW: process: sync kernel-driver-statement.rst with the English original
-  [PATCH v2 14/25] docs/zh_TW: process: sync kernel-enforcement-statement.rst with the English original
-  [PATCH v2 15/25] docs/zh_TW: process: sync management-style.rst with the English original
-  [PATCH v2 16/25] docs/zh_TW: process: sync security-bugs.rst with the English original
-  [PATCH v2 17/25] docs/zh_TW: process: sync volatile-considered-harmful.rst with the English original
-  [PATCH v2 18/25] docs/zh_TW: process: sync 3.Early-stage.rst with the English original
-  [PATCH v2 19/25] docs/zh_TW: process: sync coding-style.rst with the English original
-  [PATCH v2 20/25] docs/zh_TW: process: sync embargoed-hardware-issues.rst with the English original
-  [PATCH v2 21/25] docs/zh_TW: process: sync howto.rst with the English original
-  [PATCH v2 22/25] docs/zh_TW: process: sync license-rules.rst with the English original
-  [PATCH v2 23/25] docs/zh_TW: process: sync stable-api-nonsense.rst with the English original
-  [PATCH v2 24/25] docs/zh_TW: process: sync submit-checklist.rst with the English original
-  [PATCH v2 25/25] docs/zh_TW: process: sync submitting-patches.rst with the English original
-
-  Will be replaced by a merged series.
-  source: <20261123110217.170025-1-chenyou910331@gmail.com>
-
-
-* Chen-Yu Yeh 2026-11-23
-  [PATCH v2 00/13] docs/zh_TW: process: add translations of 13 documents
-  [PATCH v2 01/13] docs/zh_TW: process: add researcher-guidelines.rst translation
-  [PATCH v2 02/13] docs/zh_TW: process: add cve.rst translation
-  [PATCH v2 03/13] docs/zh_TW: process: add applying-patches.rst translation
-  [PATCH v2 04/13] docs/zh_TW: process: add maintainer-pgp-guide.rst translation
-  [PATCH v2 05/13] docs/zh_TW: process: add changes.rst translation
-  [PATCH v2 06/13] docs/zh_TW: process: add handling-regressions.rst translation
-  [PATCH v2 07/13] docs/zh_TW: process: add deprecated.rst translation
-  [PATCH v2 08/13] docs/zh_TW: process: add kernel-docs.rst translation
-  [PATCH v2 09/13] docs/zh_TW: process: add maintainer-handbooks.rst translation
-  [PATCH v2 10/13] docs/zh_TW: process: add contribution-maturity-model.rst translation
-  [PATCH v2 11/13] docs/zh_TW: process: add conclave.rst translation
-  [PATCH v2 12/13] docs/zh_TW: process: add threat-model.rst translation
-  [PATCH v2 13/13] docs/zh_TW: process: add maintainers.rst translation
-
-  Will be replaced by a merged series.
-  source: <20261123110637.172045-1-chenyou910331@gmail.com>
-
-
-* Yan Zhu 2026-11-15
-  [PATCH 00/10] <cover.1781105672.git.zhuyan2015@qq.com>
-   # Msgid of 00/10 is changed
-  [PATCH 00/10] docs/zh_CN: add LSM admin-guide Chinese translation
-                https://lore.kernel.org/linux-doc/tencent_5E314704B7770A972FCB82AC81BB91A39307@qq.com/
-  [PATCH 01/10] docs/zh_CN: add LSM/index Chinese translation
-  [PATCH 02/10] docs/zh_CN: add LSM/apparmor Chinese translation
-  [PATCH 03/10] docs/zh_CN: add LSM/LoadPin Chinese translation
-  [PATCH 04/10] docs/zh_CN: add LSM/SELinux Chinese translation
-  [PATCH 05/10] docs/zh_CN: add LSM/Smack Chinese translation
-  [PATCH 06/10] docs/zh_CN: add LSM/tomoyo Chinese translation
-  [PATCH 07/10] docs/zh_CN: add LSM/Yama Chinese translation
-  [PATCH 08/10] docs/zh_CN: add LSM/SafeSetID Chinese translation
-  [PATCH 09/10] docs/zh_CN: add LSM/ipe Chinese translation
-  [PATCH 10/10] docs/zh_CN: add LSM/landlock Chinese translation
-
-  This series should be marked as v2 while it didn't,
-  and the thread is broken.
-
-  Waiting for response. && Expecting a reroll.
-  cf. <axKPO99n2n4Y6XxS@wyuan.org>
-  source: <tencent_EF8DF9217CBE27B90C58FE6419DF3D1EC50A@qq.com> # 01/10
-
--------------------------------------------------------------------
-[Stalled]
-
-Some of these topics were listed here as soon as they appeared on
-linux-doc. Some have seen little progress since the last round of
-review. In other cases, the authors have rarely replied to review
-comments.
-
-These topics will be dropped from the queue soon unless otherwise
-noted.
-
-* Jiaming Ouyang 2026-10-28
-  [PATCH v4] docs/zh_CN: add Chinese translation for usb/ohci.rst
-
-  Waiting for response for too long, stalled.
-  cf. <fcabf691-cca4-477d-b387-e50467a41408@hust.edu.cn>
-  source: <20261028072643.32250-1-jiamingouyang13@gmail.com>
-
-
-* Yikun Wei 2026-10-20
-  [PATCH v3 0/5] docs/zh_CN: add fault-injection Chinese translations
-  [PATCH v3 1/5] docs/zh_CN: add fault-injection index Chinese translation
-  [PATCH v3 2/5] docs/zh_CN: add fault-injection Chinese translation
-  [PATCH v3 3/5] docs/zh_CN: add notifier-error-inject Chinese translation
-  [PATCH v3 4/5] docs/zh_CN: add nvme-fault-injection Chinese translation
-  [PATCH v3 5/5] docs/zh_CN: add provoke-crashes
-
-  Waiting for response for too long, stalled.
-  cf. <6baba360-6ee2-4195-91e4-d22c97d3c146@hust.edu.cn>
-  source: <SI2PPFCA6543649A166AABA54D11A931F7DDD672@SI2PPFCA6543649.apcprd04.prod.outlook.com>
