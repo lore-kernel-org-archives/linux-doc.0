@@ -1,59 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115278;
-	b=YFyi+MGG7M6x61d2xhcYczU7tVosdS7un5JvLGrzAQVCNc6XgcP+cKt2gO3Wt6GNKskX
-	 R57AdRB4fenHX+K9t8NVnj3gCn4IenWq2b96Fp3h5FTPMoHwitBsPp+tYP3UZGM/ShKsf
-	 maXLp9LJAZiBJoSRw0AYk8Prw6TSQUwtCDu648qDDUdgaHkuIGxzs9++x89CxExXCdYHu
-	 XP0maAn0JS8t6wa5flmwd/m2sb171HlxU6Z3jJ0xhVIm5Yu3wleeQCopKpl3t4bYu1h3u
-	 cY/qO+DVXMFP++ecYk/2dH21S8rC1sa5nd6ktUB99EMFs+UOX1OSEVDFzp5qdSH5+CA==
+	t=1798116111;
+	b=imHvJSGLTE6g2W+fir2N7Xg0mrlf5Q71jaLKuYWm4l5MEYLDCIOaZ7KnnpM27GUHOhXx
+	 /kxTfalSwNFNXuHEniKdUVYxLU65eeLudjZpboWSAI+IJP//Zl4agXXizC+6LGXMReieh
+	 97pulf2dp/QvJTKtiPQ82oPHxtYTj6hMEccGj16a+4EasnFmvitKDvM33lpxWHBpp85ct
+	 C8kVfUPK8Afi6MMdRE0aMBh4KMsqmEZMYHpMSZWsN8alrq+nr2sNq/AqPsL5QJoDcpy0z
+	 k8FMxXNgkxwfIclgm67bewHl7D7oJdpWxuklUDJBGt+5V6R6e5htxexJXFo9K/Ta23w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115278;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3UZ82aDg9cnABDF6sQG6NUAt085RAUE5nz7W56CU1Aw=;
-	b=p8wMganIV8c9A3n2JBSXYoytilSzx5fVxkzsdaSs8G2J2xXJLaNlFe1DmMNvIgnGI9Nl
-	 cnWK1XbCuo/qzPuw05agOj6KIGZ7XIZCMYqq6srMm71x96ABHbZF6hhT2adm7wmm1v9SJ
-	 2jHeLUphmk7+4VuvLQD5+le7/0rtiku+KAA2Qao1nXodV6c+BuXs7IVoVzE7BHaGHVFTW
-	 3fGGOaKhxOacobTfeqa/Q+61187UJOuePXqoCcqVlbOy+OIbo/EdctUb0wrnMLPsFLhH4
-	 lXtPL1o/SUC67thTEl/5B7pOB82hLXHr9+CIeOhjDS2SUDX4e53mXX2kFI244LnbRfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116111;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=ih97kxpo3FOVKhIlTlHbCjTSPSfYIVug4lu5Oqt1Z6A=;
+	b=AtS7UA1noGVhdq779GPWNFq4RIheqMB29Vrx5GE5ep5O9DRaDSf5DCVJ+EwLzNZo6ZBG
+	 AAtwHi263AcR5AaoISFlADht9riC0/8zgyuOa4+Foz1OOdit5IePKeJY3UN1+ZmQhmr3h
+	 0qdWYrgM17jaFlhQDFR5zlYrxVKJIiT5BWjZ9ByDYhhuxwwsgeGn0aGhrmdlhJp3GOfm0
+	 02wdNpGQFnN9ughc/5+pZIyEv6guNwxLh8cFveaLqctMOsqkiEP5nvkdvHoesAK2vfL0v
+	 zfvHwg71fK0c4NW5IyzdqWu/yv5UGurQrAqGKrxHMI7Jz3lvIeXbCWxkuwgEogEvoHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnPBTNC9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SSMy0G8c;
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8AB03606A31A;
-	Thu, 24 Dec 2026 12:27:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB974606A334;
+	Thu, 24 Dec 2026 12:41:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB974606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnPBTNC9
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8FF491F000D9;
-	Thu, 24 Dec 2026 12:27:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115278;
-	bh=3UZ82aDg9cnABDF6sQG6NUAt085RAUE5nz7W56CU1Aw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UnPBTNC9FfNTacIN++dzqorBv3HumyLgIcawnUM7uIY+fIQhJrc+hx780w36tQthG
-	 ioq0ka4UmBktHDFC5hskmPvPSvvQDMsW34T3Y6aFCQiolyiEt0+SBOGm4QZi4rkuDk
-	 4RVCahdwOR22IJtZiaSVX9BD1CiO06Lnq2nFXExtni0pBU0uatlyCjsrMbNlcWWa+d
-	 fhSP1M+xjExf7fcCgNmkV8nDEzYOMmJLfE9gFXNorFQBVmP16wco0hKXkGD5roMNU/
-	 +6veOWH0GTjM2vZENow4iHcYIRv1Qp1q8LdFSCUoEDUuoEiUL5rhg4Sux/LCoicLIC
-	 tWczSqagkbCWw==
-Date: Thu, 24 Dec 2026 14:27:54 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-integrity@vger.kernel.org
-Cc: David Howells <dhowells@redhat.com>, Eric Biggers <ebiggers@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Stefan Berger <stefanb@linux.ibm.com>, linux-doc@vger.kernel.org,
-	linux-efi@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	x86@kernel.org
-Subject: Re: [PATCH v4 00/10] tpm: vtpm_proxy: vTPM proxy driver refurbishment
-Message-ID: <ay0PyrDg-mtS-eJM@kernel.org>
-References: <20261224122500.2024904-1-jarkko@kernel.org>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SSMy0G8c
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=ih97kxpo3FOVKhIlTlHbCjTSPSfYIVug4lu5Oqt1Z6A=;
+	b=SSMy0G8coq2sQVC5KZKg5EbyvsZXrt+Qmh/Yb1ybD5IJoeSgvmT6cahKYltsTsykgXDMfWsjZ
+	Tv8xoZOUPYEE1WWEGTrTvq084fs1bEPjFeXVqmmh5s+DixC230sPqrp44rR+Z8kcKHZ2iqnHPr0
+	+VHLEui0VEtka6/aBM6aNzc=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jw7js1WnJzmV7q;
+	Thu, 24 Dec 2026 20:40:01 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 7FF0D40561;
+	Thu, 24 Dec 2026 20:41:45 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
+ 2026 20:41:44 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
+	<fenghuay@nvidia.com>, <catalin.marinas@arm.com>, <will@kernel.org>,
+	<mark.rutland@arm.com>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <tony.luck@intel.com>, <Dave.Martin@arm.com>,
+	<babu.moger@amd.com>, <fustini@kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<hpa@zytor.com>, <gshan@redhat.com>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-doc@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [RFC PATCH 1/4] fs/resctrl: Reject an empty event_filter configuration
+Date: Thu, 24 Dec 2026 20:41:59 +0800
+Message-ID: <20261224124202.2712922-2-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261224124202.2712922-1-ruanjinjie@huawei.com>
+References: <20261224124202.2712922-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -63,25 +77,43 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224122500.2024904-1-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-On Thu, Dec 24, 2026 at 02:24:50PM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
-> 
-> The first part contains only fixes to functional and performance
-> regressions. The second part demonstrated one possible solution for
-> initializing tpm_vtpm_proxy at boot time.
-> 
-> While developing a RISC-V SoC, which at FPGA preproduction phase,a TPM can
-> run sometimes in machine mode, hosted by OpenSBI. Firmware uses then the
-> Physical Memory Protection (PMP) registers to keep kernel away from
-> accessing the TPM's private memory.
+The event_filter file in mbm_event mode accepts a comma-separated list of
+memory transactions. An empty input contains no transaction.
 
-Sorry for the extra noise. My laptop battery literally died in the
-middle of git send-email.
+resctrl_parse_mem_transactions() returns success with evt_cfg 0 when no
+transaction is parsed. On x86 this programs bw_type 0, which selects no
+transaction type. On MPAM the selected filter maps to RWBW 0b00, which
+counts both directions while event_filter reads back empty.
 
-Br, Jarkko
+Return -EINVAL when no memory transaction is parsed. A counter that
+should stop counting is unassigned through mbm_L3_assignments.
+
+Fixes: f9ae5913d47c ("fs/resctrl: Provide interface to update the event configurations")
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ fs/resctrl/monitor.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+index b9336464cc53..2b5615bf488a 100644
+--- a/fs/resctrl/monitor.c
++++ b/fs/resctrl/monitor.c
+@@ -1395,6 +1395,10 @@ static int resctrl_parse_mem_transactions(char *tok, u32 *val)
+ 
+ next_config:
+ 	if (!tok || tok[0] == '\0') {
++		if (!temp_val) {
++			rdt_last_cmd_puts("No memory transaction configured\n");
++			return -EINVAL;
++		}
+ 		*val = temp_val;
+ 		return 0;
+ 	}
+-- 
+2.34.1
 
