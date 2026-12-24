@@ -1,72 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798118924;
-	b=5YxfA8uggJ378hvsJBoInoFsr08UYbnCo5vA5tIwc2zAz4uSkBlwHpt4KILt1RezKlsz
-	 bzG6Yne5TFVyc20iuyy8GNiYn4lWLhazY9lH+i30jMBaWBAEJZqtZRGyC2vG8EoTHjdvg
-	 IgvMHIUOT15IPMW2bj6pcEDbH8ahlmFK6LW6epOguDxkBA1DhbihXRZcsX2km3+6Kdk0P
-	 t281RRnv3Kej5ay7V9RlN/Svu9dwW1m2Deti84XqV5eYMgS/PeojmHVox2m+7OHFEJmZ5
-	 0yrM6+jvEJm/ZLcZrGs0C85LSgUS1AchwOg5fxW85LpFBefEeso+q7Enpb+C09OWcnw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118924;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=sfQma5UE4c2MMVgpJe6MraW/mWnXR5BydhvQIOeinYo=;
-	b=VLMPC+POJrqidl/I8Lb1CCvCRQvXyTki0fdFEtIgxDh97v6OVK5lfJZH3NFCuUXKt3Fi
-	 lBltwiHdecLERo1NSYtR1XNKTANdc2OWWqMpC2divElHeb3VRTzAB1SmCTdhlFVT9fggf
-	 iRfSaj3kieRa4p5c8o5/Jl8jDo1JgyGxxmhx1nbXD2oW+0Ns0adaeFmu8UoNcYOk2y0w+
-	 Diw3HFp5JdQT91k5NsncjMxFq5KggRq8k0bfpxqtvqa0nZ564w/7/lzuVLZlDItpNA4Sr
-	 KMutJdkq98t1X27LM1LHaQfjMcRrEr7MkpB0uQXYg619HnNfv3iiAkupAHzudCJXF2Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=e1rkd0VL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798119304;
+	b=mbyVjFMqoE3dXKg/I4/xqz50Qb7CMFHmtrBObRyiQwNcnAlng0LE1bYD3SZ+WRMpFvFE
+	 2rrm+F//hG2HgwKyJpj5sW7Brny2bn70GuqzWxQ+73levye0+Z4onBQ7Hp1EYSh1Pfes+
+	 jpQ+6aqxBoZ8Ej0tUs5Jvc1OGn+BVjivW5meQ9VMhQ12Vw/5ZW19GrlO8s9mXubE+jehT
+	 /d8xIWe7a1NDTshdHyIzdImMRkByGJO28dUL0YTFGKjpoSmfDz/1f1eqSzTmc05ZiZOHx
+	 QOMNi1Uugwtq0WX5KHI6X1DEhTlbHowXGjEofNdV5bfu8T1OVDWGyzRlNSZLQW4olMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119304;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=4L9KOlANj8ugbmDmypcFDhGNOH2bW0gx8akPTivLczA=;
+	b=XHYQ+K9Gm7ud99tohZSaAkWMUiShqPoLxL9qDQ/HTR6TJaBagoLksEMvvYwitHsps0B9
+	 qb6c9AUZsJUmENHNYyBasynbYC+4bdZ1SRvAEh42TdcXMzvr+DGwJ6cGa/FddhEn/8hEu
+	 ODMvEIfiKXPDYdg8c/u1TI4mgJ0ma7cAoKi0MGjLRpi9IbzdynzihwifHdEyBfcWkQh5n
+	 Uwhk3v9tW8LeyNI4vXoqH+7/12lZ+IlGczDuW3QG7gLwlo7tNM/CLWZaX4s/k/IoduWt7
+	 n9DZs8kNmsfUOa6szNFyDR70IsjgzMVSd5z5mU1i+JuUSsAZ+YAdkkDBwDw6zBT9m4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DkDRo2DQ;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B710606A31A;
-	Thu, 24 Dec 2026 13:28:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B710606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CF0606A683
+	for <linux-doc@vger.kernel.org>; Thu, 24 Dec 2026 13:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4CF0606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=e1rkd0VL
-ARC-Seal: i=1; a=rsa-sha256; t=1798118889; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=baeUOZvAoCDujVq4EcSV5aay852DVuzEhPov8awG8ujSZOFAMkvVSaQEJffQkEJuQSloUHOQusrXCu7WcmIGOu7Q4A5tsBDJu3cSFypnZ4QTEqWFsyBp9Ibu8AttyNrz/mjdurldHAdWYjiBu2Ni6JyPgkpAqW9mrD0E0fBppaA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798118889; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=sfQma5UE4c2MMVgpJe6MraW/mWnXR5BydhvQIOeinYo=; 
-	b=Kc4ogrVfPq/B/6NCA9URpzFHdqS4X4rzRjYhX4epSbWp6c59aSdh/hEoEru0cOwmUFSxPZFRjwkPl7C//bHXhpE2PgkgwbBKWx3AFRr0PyaG1VHdGl6SbMaOY/HC0mRKfI7KB3840PNy9FhLz4DHzG8UrzFVqvithFQ5e7FmfIA=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=e1rkd0VL3PmIxcTWIr+uaWLaNq3F3eQGr0njnZzqFhJJKXojqGpyTm1jzlC51efvq5V9YJn9y8auUnmTJUcZuCnmMZmCxQXr3T2ut6vDO5mA9fjfzh1JOIsSdpl9vSuDhkcc50pOoQN6n4+Z8Z0p4sZ+0oRmSlK0sSirjjlkZKeD5omVv63lXle5NDzU50T4BpvdE0MGh9m6+x+fBFavE5yFt/Ax7CJ+I1atn5e9huPcWZQ5QuBX12t+meDvHrkPCjL0G5OhSLlO8hO1HCmnNQJk6JO9oIkTznODaZXK/PCoESbGs6lNCOu09LVD2C4ts44MYxpBd4681jk8Bff3yg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=sfQma5UE4c2MMVgpJe6MraW/mWnXR5BydhvQIOeinYo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798118887886107.14115801966398;
-	Thu, 24 Dec 2026 05:28:07 -0800 (PST)
-Message-ID: <05c248d2cc50c62b05949e610983aed4341a1b55.camel@rong.moe>
-Subject: Re: [PATCH v2 0/6] platform/x86: lenovo-wmi-other: Improve fan
- reporting and add simulated PWM control
-From: Rong Zhang <i@rong.moe>
-To: Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"	
- <derekjohn.clark@gmail.com>, Vladyslav Karpenko
- <karpenkovladyslav227@gmail.com>,  Hans de Goede <hansg@kernel.org>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	platform-driver-x86@vger.kernel.org, Armin Wolf <W_Armin@gmx.de>, Jonathan
- Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy
- Dunlap	 <rdunlap@infradead.org>, Gabriele <rocchiagabriele@proton.me>, 
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- stable@vger.kernel.org
-In-Reply-To: <20261223231824.15580-1-punnaysharma805@gmail.com>
-References: <20261218-lwmi-fan-pwm-v2-0-f2546bdfa010@rong.moe>
-	 <20261223231824.15580-1-punnaysharma805@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 24 Dec 2026 21:22:40 +0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DkDRo2DQ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id C65791A1BE2;
+	Thu, 24 Dec 2026 13:35:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8D81B604ED;
+	Thu, 24 Dec 2026 13:35:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2EB57103C1A89;
+	Thu, 24 Dec 2026 14:34:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798119299; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=4L9KOlANj8ugbmDmypcFDhGNOH2bW0gx8akPTivLczA=;
+	b=DkDRo2DQHbC2Vztpb7Ol8U82IMGSFAmiYTS7gp1D+M5502bmeecr6rbHnBKeWVubzrC67s
+	oLdsepjqTGaCnZ9wTjUYPHUs+AWpj//3JtVeh8i6pYuI7u6Xay6y/DhsyaTfJLNbQbF7Cx
+	FvYUUQi8QU9Lygq9s+tboUbPofVOtxWo7JMKgSsh6SaB7e05/ixjjLc7tmBTHBzIpAUwhT
+	LAOnUQa9riPgcbIpjmH6YobM1vHV92XrA49DZuqi4Ng/JwlCw40u/mygqlPLM3pZzH7oo/
+	vgqF7Z7Zd3KlAYo7NtJZA/RTg6FRMKQIarqcCM1HjdVDLNwAc/YvNZBD5hWOow==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
+  Jerome Brunet <jbrunet+clk@baylibre.com>,  James Hogan
+ <jhogan@kernel.org>,  Mike Turquette <mturquette@linaro.org>,  Michael
+ Turquette <mturquette@baylibre.com>,  Krzysztof Kozlowski
+ <krzk@kernel.org>,  Marek Szyprowski <m.szyprowski@samsung.com>,  Ulf
+ Hansson <ulfh@kernel.org>,  Sergio Paracuellos
+ <sergio.paracuellos@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,  Neil
+ Armstrong <neil.armstrong@linaro.org>,  Kevin Hilman
+ <khilman@baylibre.com>,  Martin Blumenstingl
+ <martin.blumenstingl@googlemail.com>,  Jonathan Corbet <corbet@lwn.net>,
+  Shuah Khan <skhan@linuxfoundation.org>,  Randy Dunlap
+ <rdunlap@infradead.org>,  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+  linux-clk@vger.kernel.org,  linux-kernel@vger.kernel.org,  Stephen Boyd
+ <sboyd@codeaurora.org>,  linux-arm-kernel@lists.infradead.org,
+  linux-rockchip@lists.infradead.org,  linux-amlogic@lists.infradead.org,
+  linux-doc@vger.kernel.org
+Subject: Re: [PATCH 2/9] clk: only set req_rate when a consumer asks for a rate
+In-Reply-To: <20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
+	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:08 +0100")
+References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
+	<20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 24 Dec 2026 14:34:47 +0100
+Message-ID: <87sdzm4xag.fsf@bootlin.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -76,162 +84,62 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Punnay,
+Hello,
 
-On Thu, 2026-12-24 at 04:48 +0530, Punnay Sharma wrote:
-> Hi Rong,
->=20
-> On Fri, 2026-12-18 at 03:11 +0800, Rong Zhang wrote:
-> > This series fixes these problems and adds simulated pwmX/pwmX_enable
-> > channels, so that standard userspace fan control tools can drive the
-> > fans. pwmX is linearly mapped onto the fan's RPM range, and pwmX_enable
-> > provides the usual full-speed/manual/auto modes.
->=20
-> I tested v2 on my Lenovo LOQ 15IRX10 (83JE, BIOS R3CN44WW), and it
-> works:
->=20
-> Tested-by: Punnay Sharma <punnaysharma805@gmail.com> # Lenovo LOQ 15IRX10
+On 18/12/2026 at 20:05:08 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
 
-Thanks for testing.
+> req_rate is the rate that a range change aims for. It must be the last
+> rate that a consumer requested. Currently, this is not always true:
+>
+> - At registration, req_rate gets the current rate of the clock. A
+>   topology change also writes the current rate to req_rate. Thus a
+>   range change can move a clock back to an old rate that no consumer
+>   requested.
+> - clk_set_rate_range() records the clamped rate as a request. When the
+>   range becomes wider again, the clock does not return to the rate that
+>   the consumer requested.
+> - clk_set_rate() returns early if the clock already runs at the
+>   requested rate. It does not record the request, and an older request
+>   stays in place.
+>
+> Record req_rate only when a consumer requests a rate: clk_set_rate(),
+> clk_set_rate_exclusive() and debugfs. A value of zero means that there
+> is no request. In this case, a range change aims for the current rate.
+>
+> A topology change now drops the request of the clocks that it moves.
+> This replaces the fix-up done at orphan adoption.
 
->=20
-> The test kernel was your v2 on its base commit, merged with v7.4, includi=
-ng
-> my fan curve patches, Vladyslav's Fan Full Speed patch and a few local
-> test changes on top. KASAN was enabled and reported nothing. The laptop
-> has two fans and Fan Test Data, and it was on AC power.
->=20
-> - Patch 1: gpu_nv_cpu_boost shows up now, with a current_value of 0. It
->   is hidden on my Fedora 7.3.8 kernel.
-> - Patch 2: the firmware reports a valid range, 1900-5400 RPM for both
->   fans, so the new checks didn't trigger. Writing 1800 or 5500 to
->   fanX_target returns -EINVAL.
-> - Patch 3: I couldn't trigger the new check, as the firmware never
->   returned an invalid RPM.
-> - Patch 4: with a local test option that ignores Fan Test Data, only
->   fanX_input and fanX_div were left for both fans + pwm1_enable from
->   Vladyslav's patch.
-> - Patches 5 and 6: fanX_target =3D 3000 gives 3000 RPM, pwmX =3D 0 gives
->   1900 and pwmX =3D 128 gives 3600. pwmX_enable accepts 0, 1 and 2 and
->   works as documented.
->=20
-> I noticed 2 things in the behavior of the EC:
->=20
-> - pwmX_enable =3D 0 sets fanX_target to 5400, but both fans settled at
->   4600 RPM. I only tried this in balanced mode.
+ Nice.
 
-This should be OK. fanX_target and fanX_input are not guaranteed to be
-consistent from day 1.
+> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+> ---
+>  drivers/clk/clk.c      | 55 +++++++++++++++---------------
+>  drivers/clk/clk_test.c | 90 ++++++++++++++++++++++++++++++++++++++++++++++++++
+>  2 files changed, 117 insertions(+), 28 deletions(-)
+>
+> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+> index 4feffd45244c..c8ab47762194 100644
+> --- a/drivers/clk/clk.c
+> +++ b/drivers/clk/clk.c
+> @@ -79,9 +79,9 @@ struct clk_parent_map {
+>   * @num_parents:       Number of possible parents.
+>   * @new_parent_index:  Index of the new parent during parent change operations.
+>   * @rate:              Current cached clock rate (Hz).
+> - * @req_rate:          The last rate requested by a call to clk_set_rate(). It's
+> - *                     initialized to clk_core->rate. It's also updated to
+> - *                     clk_core->rate every time the clock is reparented, and
+> + * @req_rate:          The last rate requested by a call to clk_set_rate(), or
+> + *                     zero when there is none. The request is dropped every
+> + *                     time the clock or one of its parents is reparented, and
 
-> - When the EC has to slow the fans down, for example after writing 2 to
->   pwmX_enable, both fans can read 0 RPM for 5 to 24 s before they reach
->   the new speed.
+I don't know how precise we want to be here, but while I understand what
+you mean, I believe we do not want to reset req_rate when reparenting is
+taking place during a clk_set_rate(). Maybe we could add something like
+"(except during clk_set_rate())".
 
-My device also has the same behavior. I assume setting the fans to auto
-mode also resets the EC's state machine and hysteresis.
+Regardless of this, it's a good step forward.
 
->=20
-> One more thing, about suspend. In lwmi_om_fan_info_init() you wrote this
-> comment:
->=20
->   Note that S0ix (s2idle) preserves the RPM target, so we don't need
->   suspend/resume callbacks. This behavior has not been tested on S3-
->   capable devices, but I doubt if such devices even have this interface.
->=20
-> My laptop is one of these devices. It has this interface, and it uses S3
-> for suspend by default (/sys/power/mem_sleep reads "s2idle [deep]").
->=20
-> So if the EC forgets the RPM target during S3, fanX_target and
-> pwmX_enable would still show the old values after resume. I can't test
-> this myself: on my Fedora 44, the screen stays black after a suspend
-> until I force a reboot. I suspect the NVIDIA driver, but I prefer not to
-> mess with my sleep settings. Maybe someone else with S3 can try it.
-
-Noted. I'd prefer to ignore the case for the time being until someone
-submits a bug report.
-
->=20
-> I also checked the fan speed setter in the 47 ACPI dumps I collected
-> [1], and some firmware does things that lenovo-wmi-other doesn't expect.
-> I tested the 2nd point and the R3CN44WW part of the 4th point on my
-> laptop, the rest is from the ACPI tables. The first 3 points are about
-> code that is already in mainline, but pwmX and pwmX_enable use it as
-> well.
->=20
-> 1. On T2CN33WW (it has Fan Test Data), SetFeatureValue() for both fans
->    sends the command to the EC and then returns the speed field of
->    fan 1, not 0 or 1:
->=20
->        ^^PCI0.LPC0.EC0.ERCD (Local0)
->        Return (^^PCI0.LPC0.EC0.FA1S)
->=20
->    So while fan 1 is turning, lwmi_om_fan_get_set() returns -EIO
->    although the command was sent, and last_target keeps its old value.
->    No other dump with Fan Test Data returns anything but 0 or 1.
-
-Hmm, I'd prefer to introduce a quirk table entry, as I don't want to
-loosen the return value check on other models.
-
-If your read-only fan curve series will add a quirk table for *other*
-reasons, you can add one for T2CN33WW in a dedicated commit. Otherwise,
-I'd prefer to defer to your write support series afterward, at which
-point a quirk table seems to be essential anyway.
-
->=20
-> 2. On R3CN44WW and R8CN25WW, writing 0 (auto) to fanX_target sends the
->    same command for fan 1 and fan 2, without a fan number. On my laptop
->    this releases both fans: with both at 3000 RPM, I wrote 0 to one of
->    them, and both went back to auto. fanX_target of the other fan still
->    read 3000, and its pwmX_enable 1.
-
-Ditto.
-
->=20
-> 3. Only with expose_all_fans=3D1 and relax_fan_constraint=3D1: some
->    firmware without Fan Test Data doesn't divide the RPM by 100 and
->    keeps only the low byte. 1100 arrives as 76, and 2560 as 0. I found
->    this on NSCN37WW, NMCN28WW, NMCN29WW, NZCN28WW, NRCN25WW, NXCN19WW
->    and the Legion Go S (QCCN16WW, QCCN17WW). The comment about fanY_div
->    in lwmi_om_hwmon_read() says that the WMI method divides the value.
-
-It's OK. The comment simply describes the expected behavior on well-
-implemented firmware, not a conclusion. OTOH, relax_fan_constraint=3D1
-writes raw values to firmware for two reasons:
-
-- to debug faulty firmware easily
-- to stop the fan even if FAN_TEST_DATA disallows
-
->=20
-> 4. Patch 2 says that writing 1 to 99 to fanX_target stops the fan, while
->    0 means auto. On 14 of the 16 dumps with Fan Test Data, the firmware
->    sends the same bytes to the EC for 1 as for 0. Only R3CN44WW and
->    R8CN25WW have a separate command for auto.=C2=A0
->=20
-
-And mine.
-
-> Today this only matters
->    with relax_fan_constraint=3D1, as no minimum in these dumps is below
->    1500 RPM.
-
-Exactly. We only care about the default behavior, i.e., expose_all_fans=3D0
-and relax_fan_constraint=3D0.=C2=A0Any other setup is only meant for debug
-purposes or niche use cases, and thus unsupported. As long as the default
-setup does not expose the faulty behavior, we can safely ignore it.
-
->=20
-> I don't think any of these has to block your series.
-
-Agreed.
-
-Thanks,
-Rong
-
->=20
-> [1] https://punnay299.github.io/lenovo-fans/
->=20
-> Thanks,
-> Punnay
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
