@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798215440;
-	b=BnhaeFSOXvGCmihRR07y2iRh+qjkHWkeUy/fkLia12bZ3t1Bj6OCdITDkCPnIuepzsRH
-	 F+ZdxIV5kQPFyq7CpHh4ZiViXe0qWU3P2jfdEr2Ay1dRjQhDxKcq7OZNXpABPn8LI+bS3
-	 JwQFG+Ss2mZ2m59xfk21vaRxsNJN9B3MvQ1zjCuEcKVlepwbhENDdYH+O5oYLxje1Uc3h
-	 7m3cJalhcwgNieyFEaYqoJUZtN7dZqCXWF3ZwuZXJ13YK1WaQPp3WTEKuL2KLP/fVTCbD
-	 9mP5xyMxBZqw5l/3Y505O6Si05vO64QdWIKfeIY0txEMOf0mj292F4hiZ6e8prwWM4g==
+	t=1798215600;
+	b=gohVFzbogEewbcasJgScX2gpM5RlBusrTkc7a6GMIoO55D063zedgnICu2baAuLRH5IW
+	 6C6DfjrmsCrRmZlzcCZlAW7yyc32FSOXcojiQ+sI+fBYb3+bXrI6Ev4qdInjhARorUBrW
+	 Cdmrl9j18Sj0x3Eae5/PoRbWOGlKawLIheJbNu4/dC77BlcXaKF668jw6QwsQeiXWFmXj
+	 1b77vn5zvy0ali8Y/4kuufWdFy2OGvvlwLRwLi5+4jZx4Crtx36Y5U8VsltJYrmcr14zH
+	 XJ3FsIfFh6g3XzFqQFGuPuejMe1CE6yitWmxKJ5dcsfGxq7vD60H0V5eEODy9QrLqdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798215440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798215600;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=w6gf5y2Nd2epk8emsi5w7VPbZphCfvtLWNdZcLrqk90=;
-	b=REuq0eYf6WEmzGAtBF6d3qweuWY4Oo+bVK2IhVzIZna4tGW8yZjgGoew7lgZ6OH/r4aH
-	 AzDNFogzMpeFh8nf7UzwXO7EdYa+lRjWNq+jiuyqkmNdHMCyJDl47aBMTyhZiiSNDVJ1a
-	 b9WaC3qMVNnXlwV1VssttfaTvnaM/GuAU6JjDZJKNa0AztUPp4R8vTdx6w+9oVFqitdbM
-	 KGfxPf1XXrSLBgrSDRnD+aaY1fniBG1COKyIWWyNaXRCxnjLZ8YNaiOqe3Z5tNBopdtiP
-	 402Vw8OBLhmPmeCRDZw98yqSASSLPzGNqNG2wgGV624k9KHbxuBuV9yuNSGiHPy20hA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KH4c5NYF69AVCtW6Gjx9orpKDUcs19Hr7dgh4PGajvA=;
+	b=Dl6UqAX7KC+7LLolH0pKAfVL8iCqoT4H0XqAQFzCVr7gTysUqTTlt09i4vckQjw+mzmw
+	 XIdoLGr1DDyyEwXGWEENg0p5hDnhqJHvWrEgycQqZpI73xnNolqyf6z8Y9OkvUM0uFB9t
+	 6g3NkokyXrce5iVhYQ8kr0sOgBuVYeF79zBFxQ7i5vpk07D0b4Yg+CtbcsSMFO/8xqSbq
+	 cYuEzY0trSVVRMpdnPoBF6OcqkkuKJcRaJqzqWLQzIcJXomuZSiID7Kl7OjivQiTQiOeN
+	 cnKs7CaC+0mB9bwoFBc6uZctrKnBrSPTw22FKLbU15OPDUfdkHtF2drUE6fTUQDg4sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wyuan.org;
 	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=q5SfiEGC;
-	arc=none smtp.remote-ip=95.215.58.167
-Received: from out-167.mta1.migadu.com (out-167.mta1.migadu.com [95.215.58.167])
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=uiuoAdPW;
+	arc=none smtp.remote-ip=95.215.58.181
+Received: from out-181.mta1.migadu.com (out-181.mta1.migadu.com [95.215.58.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 846A4606A31A
-	for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 16:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 846A4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2FD606A31A
+	for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 16:19:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C2FD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=q5SfiEGC
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=uiuoAdPW
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AIiSdG/CcrADt9XZWHoM/h9tw7NB545t4CPSFEE2sLs=;
+DKIM-Signature: a=rsa-sha256; bh=gOckgP4xMqROr9IVsAkqQSa/8deQH8VOeDVJMRPSswM=;
  c=simple/simple; d=wyuan.org;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798215437; v=1; x=1798820237;
- b=q5SfiEGCh9JUU7De64TVLA2/E4mskvq4vXakYYq48ALcv0lc3uDTRS/HBS4Pr4SHMEd5mVVg
- nSCAuNrH4tXyDamkAyiVOUNbtU2EcKbp23qYwB+mRLcikRacTsaeI0WR2+QnXZXbG7T2pj7Kt1k
- 3DffhV86qU++T1DO60IWxdEsePVzW9OpD5ajvmaTe6eclJga07gGeJKyvip34FDaYDWh5PTbfSS
- IBqMcOrAe8g0NlZTTcKRjyZF2Qc7rogtbtHaeVQu0+42i/KoppouYbWtK6AJkmtB78ctglgeHAh
- fb24mFjVcba2Obea7QI1TqVfDPLYegNYfrogVIHrZNyAg==
+ t=1798215597; v=1; x=1798820397;
+ b=uiuoAdPWJuf6X5dyYOWoTA3bDvO5KhmlJelnkcQcYX1BlynVZI4h2VkcKXlNKyOMIRMG5kz2
+ reVFhuZdyHujWi3CEF4DK0AFpHUmNamgTg0A01hk1gAZ/CpyCLZZ9N7Ll97BaI9jKGoEWvsZbRx
+ zo4AnbqO/yke7afYwmKYCZmSwZAs7u6U8dmxFwAZ9w0GC+9cYJ80m6N2HB84D7gWNYs2LdgYYGN
+ ig7TJpmWDTzCC1dcVc9kCIsXSMADRR/6RcFiNkHHXsHyED57F8P4ZWB5NDwPOiTA5vsU+rqpRd0
+ +cTSrSekYCCSaPOSGYpjMWkLLIDTH6WtBpktOd898/Gag==
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ce8ee64440264309;
-	Fri, 25 Dec 2026 16:17:17 +0000
-X-Mizu-Trace-ID: ce8ee64440264309
+Received: by smtp.migadu.com with ESMTPS id 218db86d5d43d256;
+	Fri, 25 Dec 2026 16:19:57 +0000
+X-Mizu-Trace-ID: 218db86d5d43d256
 X-Migadu-Flow: FLOW_OUT
-Date: Sat, 26 Dec 2026 00:17:08 +0800
+Date: Sat, 26 Dec 2026 00:19:54 +0800
 From: Weijie Yuan <wy@wyuan.org>
 To: YikunWei <YikunWei@126.com>
 Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn,
 	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v6 1/4] docs/zh_CN: Add contribution maturity model
- translation
-Message-ID: <ay6XBCI7ZDIK3da2@wyuan.org>
-References: <20261219053319.6-2-YikunWei@126.com>
- <ayiy3b3K30XZov9B@wyuan.org>
- <20261225113443.19-1-YikunWei@126.com>
+Subject: Re: [PATCH v7 2/4] docs/zh_CN: Add deprecated translation
+Message-ID: <ay6XqlZJNt3vqsCC@wyuan.org>
+References: <20261219053319.6-1-YikunWei@126.com>
+ <20261225113426.6-1-YikunWei@126.com>
+ <20261225113426.6-3-YikunWei@126.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -69,21 +67,29 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261225113443.19-1-YikunWei@126.com>
+In-Reply-To: <20261225113426.6-3-YikunWei@126.com>
 
-On Fri, Dec 25, 2026 at 07:34:43PM +0800, YikunWei wrote:
+On Fri, Dec 25, 2026 at 07:34:24PM +0800, YikunWei wrote:
 > From: Yikun Wei <YikunWei@126.com>
 > 
-> Hi Weijie,
+> Translate Documentation/process/deprecated.rst into Chinese.
 > 
-> Good catch: "conclusions" should be "结论", not "共识". Fixed in v7.
+> Update translations/zh_CN/process/index.rst to reference the new
+> translation and drop the item from the TODOLIST.
 > 
-> I did not carry the v6 Reviewed-by onto the changed 1/4 patch; please
-> re-confirm when you have a look at v7.
+> Update the translation through commit 079a028d6327 ("string: Remove strncpy() from the kernel")
+> Signed-off-by: Yikun Wei <YikunWei@126.com>
 
-Ah, that's totally okay for me. No big difference there, but thanks for
-being cautious. I'll comment there.
+There should be a blank line between "Update ..." and "Signed-off-by".
+And don't forget to properly wrap the line "Update ...", I think our
+script can handle it.
 
+Thanks.
+
+> ---
+>  .../translations/zh_CN/process/deprecated.rst | 355 ++++++++++++++++++
+>  .../translations/zh_CN/process/index.rst      |   6 +-
+>  2 files changed, 360 insertions(+), 1 deletion(-)
+>  create mode 100644 Documentation/translations/zh_CN/process/deprecated.rst
