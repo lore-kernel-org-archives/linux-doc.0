@@ -1,64 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.111.35.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798215889;
-	b=BHy9YtRjH1h7aUaPu4PwB1R6VCTCGsnd/Q9fRE1tUjcEhHjxsUXgZnzXOzshRFjGszNn
-	 3H86e1mG7yzZxiXdJQK99CFi4SzJivprAdrRjYu657yjawTTMlho2cZ5/8AxKcMskO6bu
-	 GIXmP06Qpw6MuW5KEWtV1TOvtvd+UYiGlAFH+pdc2QzNam2J/hBwX85MMhUkg03fkAmhs
-	 1quhnL4lz6pa437SvP2Nb1H7GWtCwoIvIJt2DnBxhT13ETgU5503OnnxvOmKH0V6XlloF
-	 lfgq2PQnhmsebzbakA9KoVCROyzgoqo9dpBRbOW6CBu0lPNOAEHzSOf+dUprKgenWnA==
+	t=1798217716;
+	b=SDzadDAO+KDrlnTOdO9n42tdvQGwIBem9UmXWFkNTOMm+ydkiT2vT0xDAhdnvANhMyKx
+	 1Tf/y71nTMy2Nng9t3WAynK4ceCOVvUCVZReFYNw5GLAHAyVe4A0NjQWuWDgGj6FcDAgH
+	 vxNMdc9RcI6fPEx8O40MNrXngN5iSsX035ewbGyAzemfhc0vqQDlonFYF0sabGfeKUTYF
+	 jl3AxNSd2rvdiK+QvaPDHtA2br8aBfx3UV3lpopq9bmqIkWF8/rqbsbQ/s4mJTds627jf
+	 iMMwGm1kYJf2tmL38gpwt772LiBIqZ5DZZEB586OR1geuVyTvXL0IVly538SiSetQGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798215889;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EfFfd/XBdnkky/4C5njDJ8P9LStZaAfe1yZ30aZ5qz0=;
-	b=EzwZBwhQkAW7PU78Z3uVfv+OlPRhZwcgAtjXneh4tTDkVuo20KgA95Ps1x95vAH70vYJ
-	 +D1751yC/7TjBz5So/Z0iazl7F9qQELJAsM5pOBuMQEVp1FFn1I0z3WYTg6Frt4CNXVLH
-	 vsCX7bsh8xZVOcQWeQ8ZBcXCW/p6p7qfJ7fFHW6DdELxwGlssIupLcokon8MepSvF/s8y
-	 DqUrQLm6HnGirr/pwvu/ur06Nxd3Moau1K641lnTrl6Wroqhw3HjcQrb2KFIJhP8TyD7h
-	 Sreip9kM2ykSmQ66j/PoG89lF6YBmcN4MUGwzfnQuSK71eAx34kpV6SOeBi1uUki88w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217716;
+	h=DMARC-Filter:X-Originating-IP:Received:DKIM-Signature:X-Session-ID:
+	 X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+cSnBlb/xnWMM8cynyVE1+yPjr9hCNFzpe9Cj8wAfmQ=;
+	b=XY03kFgmKF5aP/fanfh2bn9XbZHhqWTGugnZZyqSHFahRo1dMMDaZKsQt/fe1abuiSzc
+	 +DcFn6gUAa2NvQVVGUBSppbCYYRdVVJjxAZllytzoLawKUSy5PsObNPbGVSCU3Dql/Sbk
+	 vc+4RiQzDsfXhmvPtoIe1p2Efl/93PBwwAV0NCMU7cOjFUC4SrVlrEOHlpGViVWxhCWwf
+	 utTe9ZOpJbr8wBhpz74l/mUcTde+RN1blp6whTyN9igsRGrqoyeEEf9XdX8kmkLPbA780
+	 CXV2zdI7QrD1nbKlp1BccSZLVDK7qvKmjwY0QgRIcoGs5a2PwrironQraBURcegszcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=OaDMvqaF;
-	arc=none smtp.remote-ip=91.218.175.8
-Received: from out-8.mta0.migadu.com (out-8.mta0.migadu.com [91.218.175.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=naver.com;
+	spf=pass smtp.mailfrom=naver.com;
+	dkim=pass header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=crdIGFvT;
+	arc=none smtp.remote-ip=114.111.35.100
+Received: from cvsmtppost02.nm.naver.com (cvsmtppost02.nm.naver.com [114.111.35.100])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F03606A33C
-	for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 16:24:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92F03606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAEC4606A31A
+	for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 16:55:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAEC4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=naver.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=naver.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=OaDMvqaF
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oMW9bYEDn6HUqVPBRY+IrSi0KKPaZ/AA45fLtCty/gM=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798215885; v=1; x=1798820685;
- b=OaDMvqaFPG85QTWnZ/mbcdTDbmf2L7lXwZ0pNJdAieoYsbYG6e3fy9iQ59Q0NjdtcEhOSpP8
- SLsvxZAynxnszz6jRB9rBl5TME8PrFb4q2hqazU/LmorMTvmLeHUnsgiYhSMzaHCju/rO/oycWZ
- q+Qgm2ZWNEOgssjkulaMAexq6BzJtiqgHwDRBAES7H1bYEPkRMGeX4Qj/Q8V5I7MwMib2X2oNeD
- fbq2/rCW4K2SyhEcrElfzCOrCBYSJkYOAYuMsO+jfTQsQ1HrY0J+niq+mULwiZkDyTd5fdwD+sv
- 7BF9W7PH2Xu0vVRXCESO9Cerx/iOmXiDhiOHckhAdhUuw==
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a5205db1dec68ead;
-	Fri, 25 Dec 2026 16:24:45 +0000
-X-Mizu-Trace-ID: a5205db1dec68ead
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 26 Dec 2026 00:24:36 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: YikunWei <YikunWei@126.com>
-Cc: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn,
+	dkim=pass (2048-bit key, unprotected) header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=crdIGFvT
+Received: from nv1m-hmac-real-3 ([10.174.201.121])
+  by cvsmtppost02.nm.naver.com with ESMTP id tGeC6M3GRVC4qpR6gdALpA
+  for <linux-doc@vger.kernel.org>;
+  Fri, 25 Dec 2026 16:55:08 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208;
+	t=1798217708; bh=e9KvNxPay/4Y8hS61Pt14DXxKx52bmM37ag8KaBrASU=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=crdIGFvTuzzm3u/+LLwpB9Jjhguw3++OBQg4xFld+jRNzfzjgJ26QjjD85y14nrXV
+	 uMIGIfw6NAGDtKvkV+6Lqn7ehDGRPPXwYSkSjAqrrWGGd4OcmZFQvpDHncvGiTckmx
+	 wP2i3HWH4qQwynqOwxKfoU/QzEF3o7hvIVqGV6Jd1sn7AHYGjOPTaVXV2yTfbq5RBj
+	 7zRcqGU/lqJD8NMzT5FsDFWxqk0ny8m92qzdat9oz5SSPrvq/YdihvyebzYz1NEuRE
+	 ytYl8FYEiVgUKEhCPhCkGRIzn40oeGw4jVn7s9brFTIIZRpDpblFoxoTtKqFxcS/at
+	 TzTx2oSym6G0A==
+X-Session-ID: ChqNl+uJTJWhMWr1QchbzQ
+X-Works-Send-Opt: OfFZW408jHmqKBFnM639FBmmjAkYKxKdKxMdFqKlFXwkx0eFjAJYKg==
+X-Works-Smtp-Source: YdbwKo2lFqJZ+HmXKAbX+6E=
+Received: from localhost.localdomain ([203.234.98.244])
+  by cvnsmtp007.nm.naver.com with ESMTP id ChqNl+uJTJWhMWr1QchbzQ
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 25 Dec 2026 16:55:07 -0000
+From: Benjamin Jin <jinrudals135@naver.com>
+To: alexander.deucher@amd.com,
+	christian.koenig@amd.com
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v7 2/4] docs/zh_CN: Add deprecated translation
-Message-ID: <ay6YxMQ7_7GXo5bq@wyuan.org>
-References: <20261219053319.6-1-YikunWei@126.com>
- <20261225113426.6-1-YikunWei@126.com>
- <20261225113426.6-3-YikunWei@126.com>
- <ay6XqlZJNt3vqsCC@wyuan.org>
+Subject: [PATCH] docs: amdgpu: fix typo in UALink documentation
+Date: Sat, 26 Dec 2026 01:54:16 +0900
+Message-ID: <20261225165448.16254-1-jinrudals135@naver.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -68,32 +75,26 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ay6XqlZJNt3vqsCC@wyuan.org>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 26, 2026 at 12:19:57AM +0800, Weijie Yuan wrote:
-> On Fri, Dec 25, 2026 at 07:34:24PM +0800, YikunWei wrote:
-> > From: Yikun Wei <YikunWei@126.com>
-> > 
-> > Translate Documentation/process/deprecated.rst into Chinese.
-> > 
-> > Update translations/zh_CN/process/index.rst to reference the new
-> > translation and drop the item from the TODOLIST.
-> > 
-> > Update the translation through commit 079a028d6327 ("string: Remove strncpy() from the kernel")
-> > Signed-off-by: Yikun Wei <YikunWei@126.com>
-> 
-> There should be a blank line between "Update ..." and "Signed-off-by".
-> And don't forget to properly wrap the line "Update ...", I think our
-> script can handle it.
+Fix a spelling error in the device-to-device communication description.
 
-The same applies to 3/4 and 4/4, but don't have to rush to respin.
+Signed-off-by: Benjamin Jin <jinrudals135@naver.com>
+---
+ Documentation/gpu/amdgpu/ualink.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> Thanks.
-> 
-> > ---
-> >  .../translations/zh_CN/process/deprecated.rst | 355 ++++++++++++++++++
-> >  .../translations/zh_CN/process/index.rst      |   6 +-
-> >  2 files changed, 360 insertions(+), 1 deletion(-)
-> >  create mode 100644 Documentation/translations/zh_CN/process/deprecated.rst
+diff --git a/Documentation/gpu/amdgpu/ualink.rst b/Documentation/gpu/amdgpu/ualink.rst
+index e15c8621e5a1..9419deeaecda 100644
+--- a/Documentation/gpu/amdgpu/ualink.rst
++++ b/Documentation/gpu/amdgpu/ualink.rst
+@@ -71,5 +71,5 @@ when necessary.
+ Device to Device Communications
+ ===============================
+ 
+-Devices communicate via a protocol implemented in firmware.  Mesages sent to a
++Devices communicate via a protocol implemented in firmware.  Messages sent to a
+ remote node generate an interrupt on that node for servicing.
+-- 
+2.43.0
+
