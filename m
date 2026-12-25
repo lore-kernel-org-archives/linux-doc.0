@@ -1,71 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.111.35.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217716;
-	b=SDzadDAO+KDrlnTOdO9n42tdvQGwIBem9UmXWFkNTOMm+ydkiT2vT0xDAhdnvANhMyKx
-	 1Tf/y71nTMy2Nng9t3WAynK4ceCOVvUCVZReFYNw5GLAHAyVe4A0NjQWuWDgGj6FcDAgH
-	 vxNMdc9RcI6fPEx8O40MNrXngN5iSsX035ewbGyAzemfhc0vqQDlonFYF0sabGfeKUTYF
-	 jl3AxNSd2rvdiK+QvaPDHtA2br8aBfx3UV3lpopq9bmqIkWF8/rqbsbQ/s4mJTds627jf
-	 iMMwGm1kYJf2tmL38gpwt772LiBIqZ5DZZEB586OR1geuVyTvXL0IVly538SiSetQGw==
+	t=1798218327;
+	b=qBat7lanq61qGpLjCbFYTdGQZjAGAqe6QX48Dzr24FIJ6eY/YAYpCSlzudYhw73+CwBG
+	 s4xil9mKLdeQqA4NdYTNr0iX2Bdp0ngVlbdia+LQ1puotszGUnGvDWpa8AQ/Ici+mD17w
+	 JHY+AT/N8pCDG/NX3kMcpnhk8tJm+pHCZfr/P1QeVwoons6zB0ltDoq5JiA73OfjnORXc
+	 ArCoz6God3qyaXhE/xs6hQa2eyIvxDK3/eSjs3vcRYpPDFLsIbP8d/QGbncWLA1EOudwD
+	 GO+mRQBJWl1R7jcBtyaD4JEyAbMPmaCBskaxhQM9O8SVquT8zKqO1UvuG20ryyfHpUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217716;
-	h=DMARC-Filter:X-Originating-IP:Received:DKIM-Signature:X-Session-ID:
-	 X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+cSnBlb/xnWMM8cynyVE1+yPjr9hCNFzpe9Cj8wAfmQ=;
-	b=XY03kFgmKF5aP/fanfh2bn9XbZHhqWTGugnZZyqSHFahRo1dMMDaZKsQt/fe1abuiSzc
-	 +DcFn6gUAa2NvQVVGUBSppbCYYRdVVJjxAZllytzoLawKUSy5PsObNPbGVSCU3Dql/Sbk
-	 vc+4RiQzDsfXhmvPtoIe1p2Efl/93PBwwAV0NCMU7cOjFUC4SrVlrEOHlpGViVWxhCWwf
-	 utTe9ZOpJbr8wBhpz74l/mUcTde+RN1blp6whTyN9igsRGrqoyeEEf9XdX8kmkLPbA780
-	 CXV2zdI7QrD1nbKlp1BccSZLVDK7qvKmjwY0QgRIcoGs5a2PwrironQraBURcegszcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798218327;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=PLqN7FgeXGPKxIEOJaZHObiwq69AaNEEvnTpSusaz68=;
+	b=LSkfCkPD/BdttEsjD2gdKJfThljmKhvoHDY7vLOedznhPFh4eVNXmPNKnveSOZZVZ+5g
+	 qnVCs0Bdm4FfKG4cjNXeElU2hjf43NGweps/vu95xn5zCIUz16Rhqjj7tjGMcOwtWY5tg
+	 p3d04hTIhmwgRX15Dk64d/E3W73MfyyarW5S/1kRtRlPf8jIbiMUI/pGMj646ofnMOtHO
+	 dEYZy49/lUnkfSdol4AffqvpeHgdDvLb5OJe9PYTpEHamidDxcWXnH0YGuqT7YDzCcsX2
+	 +ooSs8ofN3yud0gwhEpZC8Lh17T9ZR0AMC99Fp5dW37aETEI2tGZoj1QFhKpdfTTlDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=naver.com;
-	spf=pass smtp.mailfrom=naver.com;
-	dkim=pass header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=crdIGFvT;
-	arc=none smtp.remote-ip=114.111.35.100
-Received: from cvsmtppost02.nm.naver.com (cvsmtppost02.nm.naver.com [114.111.35.100])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Be9TS0Av;
+	arc=none smtp.remote-ip=209.85.160.199
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAEC4606A31A
-	for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 16:55:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAEC4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=naver.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=naver.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68AC8606A322
+	for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 17:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68AC8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=crdIGFvT
-Received: from nv1m-hmac-real-3 ([10.174.201.121])
-  by cvsmtppost02.nm.naver.com with ESMTP id tGeC6M3GRVC4qpR6gdALpA
-  for <linux-doc@vger.kernel.org>;
-  Fri, 25 Dec 2026 16:55:08 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208;
-	t=1798217708; bh=e9KvNxPay/4Y8hS61Pt14DXxKx52bmM37ag8KaBrASU=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=crdIGFvTuzzm3u/+LLwpB9Jjhguw3++OBQg4xFld+jRNzfzjgJ26QjjD85y14nrXV
-	 uMIGIfw6NAGDtKvkV+6Lqn7ehDGRPPXwYSkSjAqrrWGGd4OcmZFQvpDHncvGiTckmx
-	 wP2i3HWH4qQwynqOwxKfoU/QzEF3o7hvIVqGV6Jd1sn7AHYGjOPTaVXV2yTfbq5RBj
-	 7zRcqGU/lqJD8NMzT5FsDFWxqk0ny8m92qzdat9oz5SSPrvq/YdihvyebzYz1NEuRE
-	 ytYl8FYEiVgUKEhCPhCkGRIzn40oeGw4jVn7s9brFTIIZRpDpblFoxoTtKqFxcS/at
-	 TzTx2oSym6G0A==
-X-Session-ID: ChqNl+uJTJWhMWr1QchbzQ
-X-Works-Send-Opt: OfFZW408jHmqKBFnM639FBmmjAkYKxKdKxMdFqKlFXwkx0eFjAJYKg==
-X-Works-Smtp-Source: YdbwKo2lFqJZ+HmXKAbX+6E=
-Received: from localhost.localdomain ([203.234.98.244])
-  by cvnsmtp007.nm.naver.com with ESMTP id ChqNl+uJTJWhMWr1QchbzQ
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 25 Dec 2026 16:55:07 -0000
-From: Benjamin Jin <jinrudals135@naver.com>
-To: alexander.deucher@amd.com,
-	christian.koenig@amd.com
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-doc@vger.kernel.org
-Subject: [PATCH] docs: amdgpu: fix typo in UALink documentation
-Date: Sat, 26 Dec 2026 01:54:16 +0900
-Message-ID: <20261225165448.16254-1-jinrudals135@naver.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Be9TS0Av
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-5621f3d78a3so12111881cf.1
+        for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 09:05:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798218326; x=1798823126; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PLqN7FgeXGPKxIEOJaZHObiwq69AaNEEvnTpSusaz68=;
+        b=Be9TS0Av1qpbygGYhNgsQLZkmTezK/BLgmbruvGxNrulZJWIO+E2iQvwlCnwXJjROH
+         bNFoy0+yrhF9BCA+FfhNtfWk1SIKn9kEVXVrzd6qoCeE8uNHh/zWsG40El0sBSPduPpC
+         DjPyWour0hDqG86x/la6ZW2yWxoSoio5tzKxd5cY9JB6U21cF6eevuMx7pd3F+ke2zxa
+         VZCH0+GDjvy8bryCbGVqKPH7vBfUOyuusMdPnb2BLn17hrSzLQem+Fz/2XeWqnY5P7z7
+         UtVS3Nj/W38asScHh/7NBWZJHbG4Lamni0GpFnvJrV2wgcV+kSilZ2SrMnn+GhBKSlTi
+         o5Gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798218326; x=1798823126;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PLqN7FgeXGPKxIEOJaZHObiwq69AaNEEvnTpSusaz68=;
+        b=IPIB2zJxf63uFBVI51aoh7KhiMy85WhT99+BXI2LeJyy2rIcXjUFT6aGa9ldvm/itF
+         zM04wYASXSyVkTNiAoQz6NtMGd8HqH9sB9XTSNoGISdeN0pqTcoL1sak1Mn0FXiWdGTM
+         UYeT0tMJmwuw3PJ3Zzm94W9F2MSvwY7yDuXyIWpp4MYWBzrOGZ+WGSGOrIk5BbaLv5yn
+         oTh3rRqhO0XfT0yPOVZVfCvarDiONFy91BwyiZwI5mSdngx4KVcQR3RqbRBHufJ55qxy
+         yg3ZZfdvrCB2Yb9gPRJ9eXrrTAPyHfajRQbxXWZ8DXRgHTN/anuwkClfiF/1VBXzHY/Z
+         n7LA==
+X-Forwarded-Encrypted: i=1; AL+hErHwk/PEdsl+/kNWT2uxU1Mblnt9zpKkbB8unce6PT2sgYwvaZ9QnIZLBJVuPFsLyZkDFQ5KYjzd5to=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlCu1o43PmsnI9If21CYiTOtAL3+xKTQdvRTB6lwm3VpdqD6Dv
+	z0wIl7k97MMd5qwEiDMXICyAGeUi1RVyth9DH13XvqOJXuh2wMwm2qY4xZ0DnNcmh+7L9SvYXUS
+	eXmpdhzRULg==
+X-Received: from qtri2.prod.google.com ([2002:ac8:7642:0:b0:560:7697:c7ee])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5f4d:0:b0:533:3bd5:b6e0
+ with SMTP id d75a77b69052e-5608f49dcb3mr204128881cf.59.1798218325941; Fri, 25
+ Dec 2026 09:05:25 -0800 (PST)
+Date: Fri, 25 Dec 2026 12:05:25 -0500
+In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -74,27 +77,47 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
+Message-ID: <willemb.16757a26cb7c@google.com>
+Subject: Re: [PATCH RFC net-next 00/10] Add support for software timestamping
+ using auxiliary clocks
+From: Willem de Bruijn <willemb@google.com>
+To: Christopher S M Hall <christopher.s.hall@intel.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, John Stultz <jstultz@google.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Miroslav Lichvar <mlichvar@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Jason Xing <kerneljasonxing@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
+	Geliang Tang <geliang@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev, 
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	Christopher S M Hall <christopher.s.hall@intel.com>
+Content-Type: text/plain; charset="utf-8"
 
-Fix a spelling error in the device-to-device communication description.
+Christopher S M Hall wrote:
+> Please provide feedback on the proposed socket interface and
+> timestamp implementation. The patchset adds support for
+> software timestamping using auxiliary clocks. The primary users
+> are time synchronization daemons like PTP4L or Chrony.
+> 
+> POSIX auxiliary clocks (CLOCK_AUX0..CLOCK_AUX7) allow user space to
+> maintain independent time bases. AUX clocks are unrelated to
+> CLOCK_REALTIME and use an independent timekeeper.  Auxiliary
+> time-bases are typically used with PTP and propagated using a
+> non-default (!=0) PTP/gPTP domain.  The PHC interface currently
+> supports AUX clocks with hardware timestamping, but software
+> timestamping with AUX clocks is not supported.  The standard API for
+> software timestamps generated via SO_TIMESTAMPING, SO_TIMESTAMP[NS],
+> SIOCGSTAMP[NS], and PF_PACKET rings support CLOCK_REALTIME only.
+> 
+> This series adds SOF_TIMESTAMPING_BIND_CLOCKID and struct
+> so_timestamping_clockid to bind a socket's software timestamps to
+> CLOCK_REALTIME or one of CLOCK_AUX0..CLOCK_AUX7:
 
-Signed-off-by: Benjamin Jin <jinrudals135@naver.com>
----
- Documentation/gpu/amdgpu/ualink.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/Documentation/gpu/amdgpu/ualink.rst b/Documentation/gpu/amdgpu/ualink.rst
-index e15c8621e5a1..9419deeaecda 100644
---- a/Documentation/gpu/amdgpu/ualink.rst
-+++ b/Documentation/gpu/amdgpu/ualink.rst
-@@ -71,5 +71,5 @@ when necessary.
- Device to Device Communications
- ===============================
- 
--Devices communicate via a protocol implemented in firmware.  Mesages sent to a
-+Devices communicate via a protocol implemented in firmware.  Messages sent to a
- remote node generate an interrupt on that node for servicing.
--- 
-2.43.0
-
+Very initial high level question, can you give more context on the
+justification: what problem is this series aiming to solve?
