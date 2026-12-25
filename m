@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798176369;
-	b=D2JDJwiPt50arOErKazDVcrdhCDcPZLqoJDfAEkbXxOOpvja90xIfthd39m8aRdg6Mcs
-	 Xjb8sZqPBdcAZj9brBL8ce+07+HAgKyMAcLCJDMHZwjEVLh1zwyKJeLPpIu+hN3bMQgIc
-	 J8HxUabvIVHvXXgX7BHC3jLFTOnOWUE/vln7ws9dsjSLrwlff9wu8FR7qukkLvTvM45dV
-	 R4MW1cHiZw1myqfHBwO0yW/HEgdVfc8Q/ocbiH2esKc5jQm+0HU762153hjSczJpueOOg
-	 aDA2ckD+61Wi8HjGuXwEU9l/8WOKP57+ZTTQCjn6oajs004LwrZig3NgM5iIct5fR7w==
+	t=1798176372;
+	b=ZWbeD9ZqJJpK6OUkrniQK1ssGVL/IXpfVd8V9I0ugM03YdHA8R+J/hvVAzG0gpinNach
+	 URCQ/1tAyhfPeMjxaj6Tfuj5BR0Xzrbi7XJ0ZfoBbfRUFia2EUhQxnqvIAVwuRtVELUAJ
+	 pmll4DgRn3+LlhrUCxtDZNQQhJTvPluE/sxlo0+rg2UmbqMBXTRMiAbpq713eFAk8wEqM
+	 GNOPdiAtWe4xUpnu5RDlIR4yrNmqgi9rzTsNrtzhM+OOmOpETLh1j5Kpf6F5DxHQp5oQU
+	 A69jTm9fZOmprEJthK4tk3HFpeGoWNZt8cAh7p+4gQ0NaVJLSfZLYW/R2p+pJoqorKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798176369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798176372;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=4wKUbt3AxwEBJfDNBWv3UfZi8XYQIEOQOVzsWVkfVH8=;
-	b=zTWHGwyHD2E7JSx8VZ9EisoxUUT1+EokMFfh54bG9xlOUMyxa0ktO0+DTAwDg7Evu0Y0
-	 CVqIZ/ztlv3iwpnuj+0YIyAd++v2m0A4Cw4OYwRaBecHeUWSloeEB+2i5PCJijiHsyDjD
-	 ztLBlwkXs/qUis7vVi0q2jEdWk4MpfVqF3JN8DtRfB1foPg61IZuIhVH3FRAnQuwZLJz0
-	 iP19m25PyRzVAc67qY+aQ7SlTVbCHXEODsh93e+ZF7k20C9ffTaYc5TBEkUhLDEL4wgOA
-	 1F1Ch1Y/3DKQg8CijDr1FGhhBZMYhZvkFmd87LOoddlKNvwbxdExF8+gsc/QnWty7YQ==
+	bh=ylxoZgycKvSLi+XG11RtUFXNrVz+Ce0AVINxZ5XHAJU=;
+	b=sO8b3zmONq3PWJQBD5xB8YWP3j1I3a//XftJaB+hX43L0DkYc3LX8140fJL8Vmlz9e9Y
+	 3HWjLHpnXRCQspXO+/LcFbWM8RT3nqD3Rg3MbDZD5lKVZImbthFPar4kWHMJWwF241FKr
+	 vQX6W87pjjLFdGYbfh0YGwzt2gz+apbGGAYJXIBrxj/xOzHavAz+mT/5EMv1XLicLxZlr
+	 6uLgswgXAHBkU2UKNhpKwVUtF+hQuB9PQrX7hN+m45BvdCmtffCKe8P4ba4LxiOAm3p+F
+	 llrL2RJvi5JTIZAVnwy0plQI5QHa3EmMh+lvpzcILACl1TvN+v+ljrF3XLs1l24CQaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=St+CYw+H;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nK+MEupS;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA1560A2604;
-	Fri, 25 Dec 2026 05:26:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA1560A2604
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EB060A3816;
+	Fri, 25 Dec 2026 05:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57EB060A3816
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=St+CYw+H
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nK+MEupS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798176370; x=1829712370;
+  t=1798176373; x=1829712373;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=4wKUbt3AxwEBJfDNBWv3UfZi8XYQIEOQOVzsWVkfVH8=;
-  b=St+CYw+H07PezePpUH28BQ9qZfbsOMmmLU53V3ZNVZ8mMLGzcircIA2t
-   g47wYzU9wFIMEZgFOLDWRrBNkcimKd812PGHhD/YrdlT4C6bokL9QOdwR
-   x9NwpyjwQ+1/8eGoRH52DhL6l5IaFebAVvAq7LP3BBHib8i5ZMNUNjfp4
-   Gpc1MJRrSag+Ne+0iJPitWy4sRxel9TW5uZ2DPro2L7eUOoLH5K8rZ2PC
-   tuQoV6fJI10gn/wr7MHt6PR88HYyP141pc1QxFrzcWReItd8aFVjspV6O
-   yO8+uz/9nLT+A47rZ4XJaW+jXG4mIgBIz5W7dzX7QHOeTpGQBJrHtruYz
-   Q==;
-X-CSE-ConnectionGUID: cyfsgq0LTQGKDMVYcwtCng==
-X-CSE-MsgGUID: mVCsV5tFTnuOIU/QSWYwmg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7134020"
+  bh=ylxoZgycKvSLi+XG11RtUFXNrVz+Ce0AVINxZ5XHAJU=;
+  b=nK+MEupS/X7KDiw4kNaHEYhQDu/U5qBjlKYxyflcOr57VVmsUmioV/Md
+   R5gmePHlmj09O3RKY7rTHFCVQxUX3Ty0WMu3Q0eykWCBLpyP2EpV8lnHj
+   2zMCcmh7eM8ynnCdkJyFBH7jEuGfz55ztOd1OO2sGoRWUaYDdIrCDSdCZ
+   SdWUWTLc1tAXsfyUvX9Z3bJ9eYZsQNzUPV9pB+JoTffCl1huKhhbkrgyO
+   LHO3LNFUIjsOwBjoCIqyhkAVgtM6KfyKpXgbT5RK8hGDQUJ9jHFoTKJu+
+   3YOq/b8xQO3P+GM64u2vm/XvdjiDxpfY6DL8dAWB/QirXjIp3AwvTirm+
+   A==;
+X-CSE-ConnectionGUID: bjnaelXTRmu9b+oULo9Q4g==
+X-CSE-MsgGUID: 3auE0p4eQ4+pfAoBQ4HolQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7134064"
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7134020"
+   d="scan'208";a="7134064"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:09 -0800
-X-CSE-ConnectionGUID: 1NurwJgbTCmSrAbm9uBYNA==
-X-CSE-MsgGUID: eunb4CINRte/r/RInN7dPA==
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:12 -0800
+X-CSE-ConnectionGUID: rMPjx8NWQq2DKq8BULL9hA==
+X-CSE-MsgGUID: Uo9BGkCVRaamwsgyKBLSPw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="21324305"
+   d="scan'208";a="21324329"
 Received: from timelab-spr11.jf.intel.com ([10.166.4.187])
-  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:08 -0800
+  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:11 -0800
 From: Christopher S M Hall <christopher.s.hall@intel.com>
-Date: Fri, 25 Dec 2026 05:12:34 +0000
-Subject: [PATCH RFC net-next 05/10] net: sock: Centralize netstamp static
- key accounting
+Date: Fri, 25 Dec 2026 05:12:38 +0000
+Subject: [PATCH RFC net-next 09/10] docs: net: Document
+ SOF_TIMESTAMPING_BIND_CLOCKID
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -76,7 +76,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-auxclock_v3_netnext-v1-5-c90526c21bd4@intel.com>
+Message-Id: <20261225-auxclock_v3_netnext-v1-9-c90526c21bd4@intel.com>
 References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
 To: "David S. Miller" <davem@davemloft.net>, 
@@ -97,110 +97,96 @@ Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
  Christopher S M Hall <christopher.s.hall@intel.com>
 X-Mailer: b4 0.15.2
 
-Factor out sock_wants_netstamp() and sock_update_netstamp() to track
-whether a socket requires the global CLOCK_REALTIME ingress timestamp
-key (netstamp_needed_key) across sock_enable_timestamp(),
-sock_disable_timestamp(), sock_set_timestamping(), and sk_clone().
+Document SOF_TIMESTAMPING_BIND_CLOCKID and struct
+so_timestamping_clockid in Documentation/networking/timestamping.rst,
+covering supported clocks, socket types, error conditions, receive
+counter conversion, transmit and fallback semantics, and interaction
+with SO_TIMESTAMP[NS] and SIOCGSTAMP[NS].
 
-No functional change intended; this prepares for sockets bound to an
-explicit clock ID to opt out of netstamp_needed_key.
+Also document bound-clock behavior for PACKET_MMAP RX_RING, TX_RING, and
+TPACKET_V3 block headers in Documentation/networking/packet_mmap.rst.
 
 Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
 ---
- net/core/sock.c | 46 +++++++++++++++++++++++++++-------------------
- 1 file changed, 27 insertions(+), 19 deletions(-)
+ Documentation/networking/packet_mmap.rst  | 13 ++++++++++
+ Documentation/networking/timestamping.rst | 40 +++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+)
 
-diff --git a/net/core/sock.c b/net/core/sock.c
-index 810345ebb359..8136b4921a85 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -477,13 +477,29 @@ static bool sock_needs_netstamp(const struct sock *sk)
- 	}
- }
+diff --git a/Documentation/networking/packet_mmap.rst b/Documentation/networking/packet_mmap.rst
+index 02370786e77b..f451db93ac5f 100644
+--- a/Documentation/networking/packet_mmap.rst
++++ b/Documentation/networking/packet_mmap.rst
+@@ -1052,6 +1052,19 @@ RX_RING, if neither is set (i.e. PACKET_TIMESTAMP is not set), then a
+ software fallback was invoked *within* PF_PACKET's processing code (less
+ precise).
  
-+static bool sock_wants_netstamp(const struct sock *sk)
-+{
-+	return sock_needs_netstamp(sk) &&
-+	       (sk->sk_flags & SK_FLAGS_TIMESTAMP);
-+}
++If the socket is bound to a clock with SOF_TIMESTAMPING_BIND_CLOCKID (see
++Documentation/networking/timestamping.rst), the RX_RING timestamps are in
++that clock. If receive timestamps are requested (SOF_TIMESTAMPING_RX_SOFTWARE
++or SO_TIMESTAMP[NS]), they are converted from the time the packet entered the
++kernel; otherwise the software fallback reads the bound clock. A packet whose
++timestamp cannot be converted has zero in tp_sec and tp_{n,u}sec and no
++TP_STATUS_TS_* bit. TPACKET_V3 block timestamps use the
++clock bound when the block is opened, so set the option before the ring is
++created. A TX_RING frame gets a software timestamp in the bound clock if the
++driver calls skb_tx_timestamp(), SOF_TIMESTAMPING_TX_SOFTWARE is set without
++SOF_TIMESTAMPING_OPT_TSONLY and PACKET_TIMESTAMP includes
++SOF_TIMESTAMPING_SOFTWARE.
 +
-+static void sock_update_netstamp(const struct sock *sk, bool had)
-+{
-+	bool wants = sock_wants_netstamp(sk);
+ Getting timestamps for the TX_RING works as follows: i) fill the ring frames,
+ ii) call sendto() e.g. in blocking mode, iii) wait for status of relevant
+ frames to be updated resp. the frame handed over to the application, iv) walk
+diff --git a/Documentation/networking/timestamping.rst b/Documentation/networking/timestamping.rst
+index 2162c4f2b28a..73d265082e4a 100644
+--- a/Documentation/networking/timestamping.rst
++++ b/Documentation/networking/timestamping.rst
+@@ -306,6 +306,46 @@ SOF_TIMESTAMPING_OPT_RX_FILTER:
+   dependent on other sockets. This flag isolates the socket for more
+   deterministic behavior.
+ 
++SOF_TIMESTAMPING_BIND_CLOCKID:
++  Report the software timestamps of the socket in the clock selected by
++  the bind_clockid field instead of CLOCK_REALTIME. The clock is
++  CLOCK_REALTIME or one of CLOCK_AUX0 to CLOCK_AUX7. The flag requires
++  SOF_TIMESTAMPING_RX_SOFTWARE or SOF_TIMESTAMPING_TX_SOFTWARE and the
++  option has to be passed as a full struct so_timestamping_clockid::
 +
-+	if (wants && !had)
-+		net_enable_timestamp();
-+	else if (had && !wants)
-+		net_disable_timestamp();
-+}
++    struct so_timestamping_clockid tsc = {
++            .flags = SOF_TIMESTAMPING_RX_SOFTWARE |
++                     SOF_TIMESTAMPING_TX_SOFTWARE |
++                     SOF_TIMESTAMPING_SOFTWARE |
++                     SOF_TIMESTAMPING_BIND_CLOCKID,
++            .bind_clockid = CLOCK_AUX0,
++    };
++    err = setsockopt(fd, SOL_SOCKET, SO_TIMESTAMPING, &tsc, sizeof(tsc));
 +
- static void sock_disable_timestamp(struct sock *sk, unsigned long flags)
- {
- 	if (sk->sk_flags & flags) {
-+		bool had = sock_wants_netstamp(sk);
++  The call fails with EINVAL if the clock is neither CLOCK_REALTIME nor
++  an AUX clock, with ENODEV if the AUX clock is not valid and with
++  EOPNOTSUPP if the current clocksource cannot be converted or the
++  socket is not a TCP, UDP, MPTCP or raw socket over AF_INET or
++  AF_INET6, or an AF_PACKET socket.
 +
- 		sk->sk_flags &= ~flags;
--		if (sock_needs_netstamp(sk) &&
--		    !(sk->sk_flags & SK_FLAGS_TIMESTAMP))
--			net_disable_timestamp();
-+		sock_update_netstamp(sk, had);
- 	}
- }
- 
-@@ -868,6 +884,7 @@ static int sock_timestamping_bind_phc(struct sock *sk, int phc_index)
- int sock_set_timestamping(struct sock *sk, int optname,
- 			  struct so_timestamping timestamping)
- {
-+	bool netstamp_old = sock_wants_netstamp(sk);
- 	int val = timestamping.flags;
- 	int ret;
- 
-@@ -907,12 +924,10 @@ int sock_set_timestamping(struct sock *sk, int optname,
- 	sock_valbool_flag(sk, SOCK_TSTAMP_NEW, optname == SO_TIMESTAMPING_NEW);
- 	sock_valbool_flag(sk, SOCK_TIMESTAMPING_ANY, !!(val & TSFLAGS_ANY));
- 
--	if (val & SOF_TIMESTAMPING_RX_SOFTWARE)
--		sock_enable_timestamp(sk,
--				      SOCK_TIMESTAMPING_RX_SOFTWARE);
--	else
--		sock_disable_timestamp(sk,
--				       (1UL << SOCK_TIMESTAMPING_RX_SOFTWARE));
-+	sock_valbool_flag(sk, SOCK_TIMESTAMPING_RX_SOFTWARE,
-+			  val & SOF_TIMESTAMPING_RX_SOFTWARE);
-+	sock_update_netstamp(sk, netstamp_old);
++  Receive timestamps are the clocksource counter captured when the
++  packet entered the kernel, converted into the bound clock when the
++  packet is queued to the socket. Transmit timestamps are read from the
++  bound clock when they are generated. A timestamp that was taken but
++  cannot be converted, for example because the clock became invalid or
++  the system clocksource changed in between, is not reported. Where the
++  stack fills in a missing timestamp of an unbound socket with the
++  current CLOCK_REALTIME (SO_TIMESTAMP[NS], SIOCGSTAMP[NS] and the
++  PF_PACKET RX_RING), a bound socket gets the current time of the bound
++  clock instead. The stack never falls back to another clock.
 +
- 	return 0;
- }
- 
-@@ -2577,7 +2592,7 @@ struct sock *sk_clone(const struct sock *sk, const gfp_t priority,
- 
- 	RCU_INIT_POINTER(newsk->sk_reuseport_cb, NULL);
- 
--	if (sock_needs_netstamp(sk) && newsk->sk_flags & SK_FLAGS_TIMESTAMP)
-+	if (sock_wants_netstamp(newsk))
- 		net_enable_timestamp();
- 
- 	rcu_read_lock();
-@@ -4051,17 +4066,10 @@ EXPORT_SYMBOL(sock_gettstamp);
- void sock_enable_timestamp(struct sock *sk, enum sock_flags flag)
- {
- 	if (!sock_flag(sk, flag)) {
--		unsigned long previous_flags = sk->sk_flags;
-+		bool had = sock_wants_netstamp(sk);
- 
- 		sock_set_flag(sk, flag);
--		/*
--		 * we just set one of the two flags which require net
--		 * time stamping, but time stamping might have been on
--		 * already because of the other one
--		 */
--		if (sock_needs_netstamp(sk) &&
--		    !(previous_flags & SK_FLAGS_TIMESTAMP))
--			net_enable_timestamp();
-+		sock_update_netstamp(sk, had);
- 	}
- }
- 
++  Like SOF_TIMESTAMPING_RX_SOFTWARE, SO_TIMESTAMP[NS] and SIOCGSTAMP[NS]
++  request receive timestamps of a bound socket in the bound clock. They
++  fail with ENODEV or EOPNOTSUPP under the same conditions as the bind.
++  getsockopt(SO_TIMESTAMPING) returns bind_clockid if the flag is set
++  and the buffer is large enough. Hardware timestamps are not
++  affected.
++
+ New applications are encouraged to pass SOF_TIMESTAMPING_OPT_ID to
+ disambiguate timestamps and SOF_TIMESTAMPING_OPT_TSONLY to operate
+ regardless of the setting of sysctl net.core.tstamp_allow_data.
 
 -- 
 2.34.1
