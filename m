@@ -1,112 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278599;
-	b=uoPsbyFrGlgRQhgtp0YIMKqKMXkgxAT7fPTf0i2nkz2CUctEwKBSfVDUSkikg6Ahmjln
-	 8JyO42u44AT4oHL1eAkWzFhoQpFP2z/mkMm/7pCMnHaPkpqZvRMGWr8f/wCupUTDNaNjH
-	 vRktMutNSfC4emx4LuLnG4lVgBWqyFs47YMUQ4JZp2fdVYkQy09mKxtyUmPLAWaXp476e
-	 i1usaQB+agavbF7YiBEF49w0B4/1qJQ8gtSju/xMBVziJlmG9QRsd6dvaZMF5Ga1OVMzZ
-	 5pi9SULXRMo1D89uJasOlSIzUR+Pjcxj95nmDcm5TpmfWogdHSNh4u8ehAFGHnvHEWg==
+	t=1798280215;
+	b=5MqDUOgNwbtqG2tdAyF6fYiUoWmLEQ3SZaobrcyNiUoNflC1/nJHmUzfqqyF+Tzn18ue
+	 Csza81OhhmSVMjQnnd1r8KegAR97hRj26DYML7mSum654bAqHPRwcVfXykAfk3aYGzNBo
+	 mUmfj76ZbLMgDu7F8QK4kUtNzgqu0Q0aoJU13q/mUD2lC32y5pmufO6hHcTieLB996uqK
+	 ndNCTDzAh5W5WY+q7FzDmVryN6w4Sk+ckL4VoiQvDY0tk9ZletIxJ2KJmUdgAohj/HJ5h
+	 GKhhVh7r4W3hEu/S1Ii56zx8GmFvwMAzDjeP1mzTW502VYDisTCMH800m57m4NY/tUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278599;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dbCaL3Ec5zEirmLjzzGx7khvrSl7qZN0P28jNs3FM7c=;
-	b=wnQ3s2fAwGavTghPx2gYfQYKQTXe2U3zCiFeNmYMTTzAv5h2Qjzi37vyi4AKj77eKVq+
-	 LJGB5d5fW6WC7zGza3l961fVREa5ntU6cs+aU3dPsPUzsRJERTG5JeBLsjNQn6lKoo1m4
-	 rzeH1Ma1c7bd+yM2NC/3O21hbGdJHMNrY/DNpaSOInPOxYCX8a7ECqpQK46CxoWj1kyJ3
-	 T+mm+Db0WJ72y3+J8HJpe/68xJU75Viont6ENnhXiZd7VoHxt4+fkaDqiTCSvTP9Z0g1F
-	 U4ooUF2PqX/oh2+vQItpG4EWzyjV0/1qGSRSDy284wvt6CKSfJxyEJO4mAxSqSa9Zuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798280215;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=0M4PcKJOEc1tmjE/pidvNerRkzA/mJFnzn4YHoRtRZ0=;
+	b=frx8sPp5AJ+3NJLIEBxVjR4HVtgDxfWKLSkusBj6C6Rt8OSWc70pFtvQwE9LkGAFWeZs
+	 aGQDjJrIiQdvr7kV9ipEbuaWhifVehjb18Y2s9T8plW6jxHzJeLZI67L9PeWLLayr4d6R
+	 GGXF/eijv+tPpY0Q3gVOV8bblDEzuyVgWBKECsjA9oSIaY7vIZFO2UBE+PsxSx1HbwuJy
+	 L8D0RHbJdyqXmxx2+pYiuA3urdZimeDzV98ofLnVmfDUWd54cRz3kRuGc3P1AmBOCDl/k
+	 HtVY5OLM6VRmxdaLajpgCJLU23kGJrRq5+7dSp0+Y39U1t9buz+hKuD2m2iWi9ZBleQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T37+wA7l;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UxCv4YgO;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC1A606A322
-	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 09:49:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DC1A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04FD606A31A;
+	Sat, 26 Dec 2026 10:16:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F04FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T37+wA7l
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso27797955ad.1
-        for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 01:49:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798278598; x=1798883398; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dbCaL3Ec5zEirmLjzzGx7khvrSl7qZN0P28jNs3FM7c=;
-        b=T37+wA7lntF0igqTCV3HGbqIJmBCC/nnV9kXhU9Q0q4SkI8r4b2SOt0cnc9Y68MKPe
-         YS3MhJKy0gU1q9qpLsla9VXzn3A72wzlt0Wo6FRhloBh3fQlyn+yEEpruGiobpjpSPG2
-         ZfcKclGVe62XPPI6V/AlapmIeu5arkX1P0Q0NJWzcBM2z1rV8GFqII/eKQuzkutAya0m
-         YkVHXIChAfNzmu42I/0j93xM+se6ucu+JPcWs0J7P2KvaOh3DbpictQlJsvAg98NFIFG
-         WZ5rhq1Youd7XlWL0dDyZw2mrfNVdg280E50pLdAfvnkbrCQ27VIPEgwNWKTPq9Svi+h
-         leLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798278598; x=1798883398;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dbCaL3Ec5zEirmLjzzGx7khvrSl7qZN0P28jNs3FM7c=;
-        b=OvPKxON92stADDofryipPnw41KQbzV34QY24doM1sf77+IBsZzhNIwNBFLOGuLlKZ7
-         7rBd8gBszn/e4xu8qqPXy7ePmIgircIwxMhjrtwHufaEiLQeADhJ50CUSdys4w2GEr7z
-         9oo9oHQo/sOlVrP14tYHqQ94Sz4lTkRL54fuflK11ElcV+VzLAgdVHnG/4gAhhy29x+v
-         ZynxLVXku9WUyUF8+Pxgnp7u94R1++faePURaWPn3U+ecBBU57OjdJLuevjfa2MKZxKN
-         LsHsa3zeYRFn7zzRINUzyurzhgiR1MLf8K6QoiEaAI3eC61D7bKoD8JjHdqRtmhgtZiE
-         7vJw==
-X-Forwarded-Encrypted: i=1; AL+hErGz2QxHpbzh/yH3OhrBKtem/UqzkBVkR6JQstEh1A+bmzZFwdOSAA/TMwhXxzqI8KbSQYZIPgCu9AI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE80NFUi1QoUO+6GuCo6M6Va2yh/6DvQGMxdxTnWcbN/8p2nRIs
-	irsv4xI6JZqBtK5TtOx3QIB36aGHA7s3giLzgX/K3N3ZnHuTmcQ2rSFT
-X-Gm-Gg: AZFdTZflZuRbSoAauRNNwBSf0dasVkZ7pXVJQa7Q0dd83KD7nYUIbBxxB4bYa9IQeWB
-	A/iR5ruHaUgays9c2PMCxBHTC950mzG8IbAyEPbPxhZ51UomnzJsKO7EbaaBGq1frSWCbffyJ2q
-	uvPSBTS60xXYKq9AHOmJ5OEjDHdYj5uAXYdv316cANYqiMep5g9Ozxrbx5NGqn8I2s1XzGOE13u
-	Yn43NwsvJwLMfrHDV1sTTInzB097cCRZgO1kRxCGNyEi2NyMGJaVJlSk9g2qKHAjEBHf/GOnXZK
-	S4XQmva48mon94V6cgBPK2ilOslUUj4+CWN/ikH/ejYomXp4dWKVEj3vMM1yfwYpM+JJReNENZ1
-	pwGkB2CAUtS+pn3YlcQlmPR3jGJ+ozS5wYdKX+/qFISyhJKr2rbf+gTlxwmuGEJyterJrzsMeQa
-	G/YXG7c79ehjd2A9elBGnJ23Dcq1SkhCTIKZQM8qNFYoYvuOsRoiwchFzVS5xI54o5Q5KPJuDpz
-	v4xN3LbhGxewpdl1ifeI/eydFapegAmuy+XQUCzHajWD3DXgkFt8aoe6bc1SgNPnX3DBL+mWc2j
-	MZ4QuhjAOhq/b5vSZd3FyRE5L3ZNROqNlPqYuC/sissBH4NEAgWSECDhsq2pbZfe3qU70mXuV5k
-	KX3qLE+qJ1llAHG8K7/horCvHSDzjARgA8lvjiT3QqVcJ/qmIOGQRIZhBCbedYfeE
-X-Received: by 2002:a17:903:3787:b0:2f0:22fe:65e5 with SMTP id d9443c01a7336-2f772385b1dmr154582575ad.60.1798278598193;
-        Sat, 26 Dec 2026 01:49:58 -0800 (PST)
-Received: from kernel.. ([185.220.238.42])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afe41d3sm108568085ad.41.2026.12.26.01.49.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 01:49:56 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: "Paul E . McKenney" <paulmck@kernel.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Joel Fernandes <jfern@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH v3 17/17] rcutorture: Document directed SRCU NMI tests
-Date: Sat, 26 Dec 2026 17:48:05 +0800
-Message-ID: <20261226094805.1081268-15-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261226091355.1070781-1-kunwu.chan@gmail.com>
-References: <20261226091355.1070781-1-kunwu.chan@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UxCv4YgO
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=0M4PcKJOEc1tmjE/pidvNerRkzA/mJFnzn4YHoRtRZ0=;
+	b=UxCv4YgONdqMqvIbstsA0GXjVO9gfp1VFbkkGKZ2ngdwe5o+T69xoxESgEiQV7xonRI9E5IPN
+	Tu5B7hZ4KI0dHlLRDyUzMNI4G3Yuw9DqzxGjOLHzx7mwuyyG3zjFLgFIJap+VIndhJ+zJV1EkoS
+	iN8dWPlQmoCZJNmZYO+3dyM=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jxJPx6J5Pz12LCc;
+	Sat, 26 Dec 2026 18:15:17 +0800 (CST)
+Received: from dggpemr200017.china.huawei.com (unknown [7.185.36.233])
+	by mail.maildlp.com (Postfix) with ESMTPS id 98AAB4058C;
+	Sat, 26 Dec 2026 18:16:49 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr200017.china.huawei.com (7.185.36.233) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sat, 26 Dec 2026 18:16:49 +0800
+Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sat, 26 Dec 2026 18:16:47 +0800
+From: Fan Gong <gongfan1@huawei.com>
+To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
+	<tengpeisen@huawei.com>, Mingfa Kang <kangmingfa1@huawei.com>,
+	<netdev@vger.kernel.org>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, Ioana Ciornei <ioana.ciornei@nxp.com>, "Maxime
+ Chevallier" <maxime.chevallier@bootlin.com>, Mohsin Bashir
+	<mohsin.bashr@gmail.com>, Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>, Larysa Zaremba
+	<larysa.zaremba@intel.com>, Vadim Fedorenko <vadim.fedorenko@linux.dev>
+CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
+	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
+Subject: [PATCH net-next v02 0/3] net: hinic3: Fix resource leak on close and port state locking
+Date: Sat, 26 Dec 2026 18:15:17 +0800
+Message-ID: <cover.1798280541.git.gongfan1@huawei.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -117,87 +82,75 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 
-Describe the idle and loaded workloads and the reader-flavor matrix.
-Explain how the writer chooses its burst length and how to interpret
-ver and wgps. In the atomic tests, NMI readers use the plain atomic
-API. Keep task readers enabled to exercise the irqsave variant.
-Describe how to disable PROVE_RCU for the FAST runs.
+hinic3_open() allocates the NIC I/O resources through
+hinic3_init_nicio_res() and hinic3_setup_num_qps(): the CI table, the
+SQ/RQ doorbell addresses and the per-queue MSI-X entry array.
+hinic3_close() only releases the channel resources, so every open/close
+cycle leaks these allocations and the per-queue MSI-X vectors are never
+returned to the per-function vector pool.
 
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
----
-Changes in v2
-  - Document randomized bursts and what wgps counts.
-  - Explain how to configure the FAST runs and exercise atomic irqsave
-    with task readers.
+We found this while testing network namespace isolation: repeatedly
+moving the interface into and out of a namespace takes it down, and
+bringing it up again in the new namespace allocates its MSI-X vectors
+from the per-function vector pool again.  After four consecutive cycles
+hinic3_alloc_irqs() could no longer find a free MSI-X vector in
+hwdev->cfg_mgmt->irq_info and the open failed with "Failed to alloc
+irqs" (followed by "Can not get enough irqs, adjust num_qps to ...").
+That pointed at the per-queue MSI-X vectors being released only on the
+open error path and never from hinic3_close().
 
- Documentation/RCU/torture.rst | 54 +++++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+Patch 1 fixes the leak.  Patches 2 and 3 are follow-up cleanups made
+while modifying the close path: patch 2 moves the port_state_mutex
+locking from hinic3_maybe_set_port_state() to its callers so the vport
+helpers can be reused by a caller that already holds the lock, and
+patch 3 corrects the txrxqs allocation failure message.
 
-diff --git a/Documentation/RCU/torture.rst b/Documentation/RCU/torture.rst
-index f2e522be74395..e3b49e5527999 100644
---- a/Documentation/RCU/torture.rst
-+++ b/Documentation/RCU/torture.rst
-@@ -352,6 +352,60 @@ console log for close-call analysis.
- Observe fastpath hits separately.  To check autonomous callback
- progress, observe completion before the cleanup barrier.
- 
-+When the writer selects the synchronous expedited operation and
-+``rcutorture.gp_exp_burst=N`` is positive, it randomly chooses from one
-+to N wait operations for that iteration.  ``ver`` counts completed writer
-+iterations.
-+``wgps`` advances once per completed ``do_rtws_sync()`` operation, so it
-+can advance while ``ver`` stays fixed during a burst.  Choose a statistics
-+interval that accommodates stutter and slow readers.
-+
-+An idle-biased NMI reader run can add the following boot arguments to the
-+ordinary expedited example::
-+
-+    rcutorture.gp_exp_burst=64 rcutorture.nreaders=0
-+    rcutorture.nfakewriters=0 rcutorture.n_up_down=0
-+    rcutorture.read_exit_burst=0 rcutorture.fwd_progress=0
-+    rcutorture.irqreader=0 rcutorture.stutter=0 rcutorture.n_barrier_cbs=0
-+
-+Keep a loaded run with task readers and callbacks enabled.  Test reader
-+flavors separately.  The atomic cases exercise a separate updater.
-+
-+.. list-table:: Directed SRCU NMI coverage
-+   :header-rows: 1
-+
-+   * - Case
-+     - Configuration and workload
-+     - NMI checker mode
-+   * - Ordinary expedited
-+     - Flavor 0x2; SMALL and BIG; NEED_SRCU_NMI_SAFE disabled and enabled
-+     - both
-+   * - FAST fallback
-+     - Flavor 0x4; PROVE_RCU disabled; synchronous expedited updates
-+     - both
-+   * - FAST_UPDOWN fallback
-+     - Flavor 0x8; PROVE_RCU disabled; NMI readers unsupported
-+     - calls
-+   * - Atomic regression
-+     - Flavor 0x10; atomic_irqsave=0 and 1; both counter implementations
-+     - readers
-+   * - Tiny atomic regression
-+     - SRCU-T; flavor 0x10; atomic_irqsave=1; PREEMPTION enabled
-+     - readers
-+
-+For the atomic cases, keep task readers enabled to exercise the irqsave
-+variant.  NMI readers always use the plain atomic API, so a ``readers``
-+PASS establishes coverage of that API only.
-+
-+For Tree SRCU on x86, toggle ``CONFIG_FORCE_NEED_SRCU_NMI_SAFE`` to
-+exercise ``this_cpu_inc()`` and atomic increments.  Verify
-+``CONFIG_NEED_SRCU_NMI_SAFE`` in the built configuration.
-+
-+For the FAST and FAST_UPDOWN runs, add ``CONFIG_PROVE_LOCKING=n`` to
-+SRCU-P's ``--kconfig`` argument and check that ``CONFIG_PROVE_RCU`` is
-+disabled in the built ``.config``.  These readers have a different
-+ordering contract and fall back to the worker.
-+
- For the PMU-off control, rerun kvm.sh with ``-cpu host,pmu=off`` and a
- fresh ``--datestamp``.  If torture reports SUCCESS, expect a zero-count
- summary and SKIP from the coverage checker.
+The ci_vaddr_base guard in hinic3_free_nicio_res() and the
+hinic3_free_db_addr() checks are defensive hardening from code review,
+not something the namespace test triggers.
+
+Testing:
+* Tested on hinic3 hardware.
+* Reproduced by repeatedly moving the interface between network
+  namespaces: each move takes the interface down and bringing it up
+  again allocates its MSI-X vectors from the per-function vector pool.
+  Before this fix the pool runs out after four consecutive cycles and
+  the open fails with "Failed to alloc irqs".  With the fix, the network
+  namespace isolation test runs for a long time without an interrupt
+  allocation failure.
+* The network namespace isolation test case has been added to the
+  pre-send test suite.
+
+v02:
+* Check db_base against the doorbell base and the doorbell area count
+  before narrowing the index to u32, so an out-of-range address cannot
+  wrap and clear a valid doorbell slot, and drop the WARN_ON_ONCE().
+* Hold port_state_mutex only around hinic3_vport_down() in hinic3_close(),
+  matching hinic3_open() and the field comment, and add
+  lockdep_assert_held() to hinic3_set_port_state().(AI Review)
+* Describe the actual lock scope in the patch 2 commit message and note
+  that hinic3_open() and hinic3_close() remain the only callers that take
+  the lock today.
+
+V01: https://lore.kernel.org/netdev/cover.1797868220.git.gongfan1@huawei.com/
+
+Fan Gong (3):
+  hinic3: Fix resource leak on close
+  hinic3: Protect vport up/down with port_state_mutex
+  hinic3: Fix txrxqs allocation failure message
+
+ .../net/ethernet/huawei/hinic3/hinic3_hwif.c  | 12 ++++++++--
+ .../net/ethernet/huawei/hinic3/hinic3_main.c  |  2 +-
+ .../huawei/hinic3/hinic3_netdev_ops.c         | 22 ++++++++++++-------
+ .../ethernet/huawei/hinic3/hinic3_nic_io.c    |  7 ++++++
+ 4 files changed, 32 insertions(+), 11 deletions(-)
+
+
+base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
 -- 
 2.43.0
+
