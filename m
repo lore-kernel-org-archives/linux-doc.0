@@ -1,87 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798234645;
-	b=Jb0FS+NTO/Knwn2n0jQUKZzocCQz6V77+JzN51GMmwWiVRyk62BFTenque8C7WydZMki
-	 rX7YfDl9VLDW5XYmSrzGTlcMpdb9HHshUs/NE9pJ8/KBB8ZVXFghwpQLoet4h4hL+pEho
-	 GpmOvlGjpHXDl8bvr7cVfB7DtW1TUKNyrZGzJh/L1k9aHKjUJjuZjyc5DD3htiaLUAMfh
-	 tch72JIm6w558ALpHZQ84QDefRL6J3YophWNX8Q6YtszncfLKLaa39xBDKKernBww3DNX
-	 r2eUQ78bG5NXzJJyWMQ3KAWguXCEcpaanBMK6H/wUY3io0xvSy1pGj7eQiWFIXChKXw==
+	t=1798259663;
+	b=nCzvkywNd2KBR8X7RpXoJpq/vhB2tMGnKhIHU+EXdJst+WcWDZdxMzPxf9OJ/pUQfjfW
+	 t1VGp0Szolt4kRfDb6zpUlSwFU+j/qcCoU4KWUkABYqJ5G3FD8GG6PZG8sF6slUOLvHuX
+	 eqzg3oKcTETVFUG+ILFPEU7tWxKcGFKSbMqPsByrNTlnDH8wngINTLGq/9qxvxnp3636J
+	 D+5f+6j6XMs+2KqhdSi3UYHnyKEhy2YkokQ6v35pkLgVAqNHmXliEWN210kKH7pdHgsf5
+	 /RZ/Dmb6ULY7cA0yFN4iGvJLYLEroIFGP/bMXsQeBAm3OAupqregIwDMKWHqu+4Sidg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798234645;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=B+DOWlvOIMPWI3qRWNAi+PYEz2LEO7teQnuHAjtFT80=;
-	b=B2IXukRNgL9euq68RIHWluBG5vz1JgZsumZVTtsZVHACZt287mCS6i8pBFk2ljpRlE9+
-	 DDRK0hHRnyzjK0ccZ3n0zd3IkC8isE9NG5UFS+f819FyynGKaFzakx+Ie9dNnCzaTbl3P
-	 GQ1JdnCROvdOPl/+SW8mUJMSWczZSvw4t9TReWVQp8HHE475fTUdlBF2rJmQh/tT+EEEh
-	 On4NUhzd5i/TgrWH4p5Odijnf5DFNSF2LYE7l8j5z+WxOOhZcHur1OGNVBQ2eOWQ1jbys
-	 3vX/J8G9OHBr1O7/pmptzPKtFk4Q9E9is2qEOcpBTnbENmPUGb9duvLJN9asXh0gvRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798259663;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:Subject:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ATX+WA+Idh4AhyJQdNlGG1aD4IXEwt1/BPkT/hqJ6FM=;
+	b=wChy0eCWDgoUSVSrsSXONnxmHPZa4UT6cilrqNDO3Do5e0tGSo+dN1KwKYAZ8LcWWopc
+	 gA3iYta6FGOu78BLdVcS4eZCBK+z7xsL0dOHsq+Um6EOyLK9eLPiaZ7A5LgkE7lKqJTai
+	 D8xXZuf+cVge0W0JrANR5Q797aORIpWkYN14/XdKqIpZj8DeUcJdlV2IP1bg5973j9anc
+	 k2/KJqb/lEXvCdnUkp19SFdvCjWMQD6XNa0JA23vdcYQDdkUxYc0Uc8zmy4qsrdr9X0kE
+	 Rwfyg5a1C7wLfbLT0dDRMbobUd/tptHYsqLFKasR+q+yKFlosp76HDDKgnJzpJL5geQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tailscale.com;
-	spf=pass smtp.mailfrom=tailscale.com;
-	dkim=pass header.d=tailscale.com header.i=@tailscale.com header.a=rsa-sha256 header.s=google header.b=dPBnzrBA;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=astolfo.dev;
+	spf=pass smtp.mailfrom=astolfo.dev;
+	dkim=pass header.d=astolfo.dev header.i=@astolfo.dev header.a=rsa-sha256 header.s=fm1 header.b=Mt+7BdDJ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QD2jrx2M;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FDB606A322
-	for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 21:37:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3FDB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tailscale.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tailscale.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1587606A31A
+	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 04:34:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1587606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=astolfo.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astolfo.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tailscale.com header.i=@tailscale.com header.a=rsa-sha256 header.s=google header.b=dPBnzrBA
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so1525432a12.1
-        for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 13:37:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tailscale.com; s=google; t=1798234644; x=1798839444; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=B+DOWlvOIMPWI3qRWNAi+PYEz2LEO7teQnuHAjtFT80=;
-        b=dPBnzrBA+2BN2GIYUk5oxi0h8IfaX+rJ7GKI0meWrqra9D2rsxTGmehh9bNt7k3nsp
-         S3u9bbIo2Rj5IxKus2s95n1d5VbsSkgHjFR824mzwOUNcoJjhbA1Lw8SnG07VE3o/du8
-         sVS1A/qDgPkKxpOt9wWjFixozEyvcf3qXFKWG6i2OaP9yPJ36mmvNQy/KIf6BHYifVVn
-         OFUwP8HRKXEKcJCWSTeZ3FBIpphx36tBUqjck+MfDBatLovUAFBfOiOAX7unb/xYHAhH
-         kBfknJPcjXrYlIxtZDGsvCBhwJJzZzJU53lGPIHjWJwcm1F1aQtDUujbKgjhnek2xr2/
-         wWig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798234644; x=1798839444;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B+DOWlvOIMPWI3qRWNAi+PYEz2LEO7teQnuHAjtFT80=;
-        b=wrI7IABX5CE+PUFoKVkSkmCTCmh1CcpWZmsruETx+c0LAush3TfrspLwZ2nmhQ94eL
-         2LdLpsS11tPWI9virBTRGsOgDEyMTchoac61lsc7lJryuC+MTJ9Q0Nq+Zd572uwreHcl
-         VcmuQQ4qYl6wlDpUQr6aO1rYysQFc+qgUVqXSpivwEU9WmwsP3D7HU2xojQMJeaMiFat
-         ToOwlXqu6xXVZ1oP/pQUxLE/r1z477SOYLcqDGnG3PAW2d/7DOSk5gk9EW+xQFqtjt9R
-         c27DbNTjobW5PgKscFAlyP2pM3Dl+iMWGor5YfkvOfGMb1N+FPkK4omYGfDxIpPxq11o
-         67EA==
-X-Forwarded-Encrypted: i=1; AL+hErHlmWVwGV/hOitl6la26M4s8amwEPXAuR369kKc9e0FXFKgirVWyzrsX1uhRm2ez2tZsTKnhDarr0M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvW9aq1aIs2oU+YtpR2kywjzRcQHOnZcNGxbFV8Raf7LR7CQop
-	jZANuNoJWK+2umM/e9fX891aiJLzrhxew/ByABLabyODORwyuSFTyHLXkYRLJAkzCe4=
-X-Gm-Gg: AZFdTZexHyAOyR6QUK2mdyvtojjtj5y/aFUisp4FisZFQxxVx285uDD4yeq7IxeJxi4
-	+xhJ/PCm5g8tQBYCptezOROizLPbbCkKAFZL3AEi14Ch7Hc/WJEB1cFNsrsz6nCMa9rXzlCTlVY
-	myOPXXLCkDUSFHAdQE/OgHxph5PNWY85BzFXi7axDO6LSc3wrgbt3LfXgmpOr5SobQ/4/t3MPOF
-	csK6MltnXqEs56AZh8yfqOlkaNK53fOT2jMHU4Q2vHkc7I6nxnu9WrXyOMZneXbQIhH1JfNAR6D
-	nRPwozoAQ5iwtDEH717nGiBg5HTt3DIpk8cnlGqXzL5Ry6qql9Cpr2cMZtNhW/rdzlVseyQDLsS
-	0GKz+bBfsE2yjvkx9puVslOfJFH7oELnevKNpPrDDLgLsuZUJZJCsSOEokMlR+QaTwoBSjqXw3K
-	n02CZB+xM2sbptNWmxPJq67w52xx4JmalPzqeA7kUpKAEHKrMTAliUWjgcepu5Rq9UF+VYTQo8C
-	UR976UZBPhJb+flgF9vQ7popGlQj2WRkWj6Ex5X5qszsi/t+I9HY8M6nuHVNLDua41zyYFEVK8U
-	UkAHYfa0WfT/Ktj9Gjp5SvGE4aXE/Pe73bwA/nK28jRYs5wPL2EVHpZ4uLKMByElzUhxwCJo8L6
-	MDF2grj8ezr4oN21HOCs+Wp8PyvhVCApapuMiNCM=
-X-Received: by 2002:a17:90b:35d1:b0:3bb:ca6b:1d74 with SMTP id 98e67ed59e1d1-3bbca6b2668mr9032427a91.35.1798234643702;
-        Fri, 25 Dec 2026 13:37:23 -0800 (PST)
-Received: from smtpclient.apple ([2602:d1:b4cf:c100:e520:4061:4381:a774])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm13716719a91.4.2026.12.25.13.37.22
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 25 Dec 2026 13:37:23 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=astolfo.dev header.i=@astolfo.dev header.a=rsa-sha256 header.s=fm1 header.b=Mt+7BdDJ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QD2jrx2M
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id A42D4140013C
+	for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 23:34:20 -0500 (EST)
+Received: from phl-imap-17 ([10.202.2.105])
+  by phl-compute-04.internal (MEProxy); Fri, 25 Dec 2026 23:34:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astolfo.dev; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1798259660; x=1798346060; bh=AT
+	X+WA+Idh4AhyJQdNlGG1aD4IXEwt1/BPkT/hqJ6FM=; b=Mt+7BdDJnwH8qqYZXZ
+	nk7H5Ppd1/hTpUfeKm1uHdpMqTFVLxmhqva7PRIg7qX+RQeQT9YrxXGFJJLNf37J
+	Cr8b6VgfSXGfVo9Uhbg/RHFC7DFa/BZk0IQUbyrUeKc1VCJvR6NEyCth+Y3FHWL6
+	WSisDMlHsY9BeeNlUUKT3hJQ8o+ZflWeHuudPLI1VuZ7WFnnV7+Te1FMSzwrO6/7
+	ycYNQB0puR/bGG9F2L6qQzWptl8PQazLXsCId+dcEg0+GS/TXjMAFL70ZjaQiO9S
+	687+7NzOJGw3cXN0Mt5G0GPeRSRZOHeASwC3shdW1CPzzdIsp15keDxk/Tdl6nhe
+	OfmQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1798259660; x=1798346060; bh=ATX+WA+Idh4AhyJQdNlGG1aD4IXE
+	wt1/BPkT/hqJ6FM=; b=QD2jrx2Mh8oAqQdwj0IJZBMT/HN8jRon3wPWGssH7gEh
+	rTUMFnPNyo64mtJtmxdoGfy0uvDc9rMR9Kmk7risxzLabf+TKZNv5UupfKQ3lPVM
+	IlMxOrjrLI5OOn2+oX9e4uT3RnDlQGKd2H0kBcCVBWgwfzEzYr2BBRIknyTzBhcU
+	NGd4oZMUki6SYwwETwaw9CZ8YzanmYKEE+NUab4wQoZf0gdiRmrPzTM+O8Szw7rw
+	ncXZDLCCfnCfpJZEd+YnxHYm0gnMWv+pGoRI3WW3cIS4dDCAweG6clVJ6e2QskHI
+	1CJ8gk2OXbaECGIY2G1WKAWdEk4uI5tBWxFSntrsgQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=astolfo.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798259660; d=astolfo.dev;
+	mf=PGdpdEBhc3RvbGZvLmRldj4=;
+	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:EY5JGrqLOwlK1m5stnfRUZKEwVSkohY2qTgdzGT3xErcBX1
+	w64i/hY203bmobh8movi9VBkIIzeYt8vTjQXNBXT0RUSdgycCDgbjIW7Ow3qV26N
+	UCO96TAGqW3P5DV9bv/8lb3+dnBBfNog4PLvXdIxvQxoFB7e3cZ6WkeKY99UZrJv
+	QBpz8rErIeNsUIXwrU6h7ZuPEf91vDXTf8cCu8O5TMRYvMItU5ybQ9ai8MbdsvTQ
+	6pi/VtFHT8IANXS3SYoiBLO30r5W24U7urc4lhZtPMQpGyPB5uqIBOnZLrWM7B2L
+	xeEt2hQfr3NT9Jw0mPLkNVjFgA3AAwEZ53qH9Yg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:LdUIfg/zJYurY/3fmZPXP9VSD/hI3pCpQAuXpAzKflI=:kLg4JhBTHRPlQRt5MLejVzBLyDe+LmvoRciG0TaS1CI=;
+X-ME-Sender: <xms:y0Mva9TidPY6voMVUH5iDyJxlf8FiMuLdvsYU5Vel4lbw5RPlCqDaA>
+    <xme:y0MvaxngjcKOyo47DnA97JfbQWNOb6Okv96yWp60GrvblgFeyR58ZBoUPn2hTIa2L
+    2YHznX9wTz2-sQOzVVUW9EfQvgQUoACBpRlIx0ZvhJVJrFCl7NhSFAW>
+X-ME-Proxy-Cause: dmFkZTFNrTLJIJAHKwaQ2TUS8NYJFdBuNDq1G7mU5qliYJkaMysTmLDod3eTmyiKAFzK8y
+    nvOtV4Hg+ocFWwt9SQFgjk4IVRkqu/XvtZUhExFOS0I8V7l4U3Pf6qxnhgPXPLBGKOf880
+    kSUtus7iClaazfrYPvlZKOFu0fwBACYLWoAiddsOmh6WN7YLdUlTRmyQWlbuxeqh5Du5xY
+    NLZuQdpBLG8mOYVjv2h0G4uKv3yRW4nyCs4tEfRuxv7+tcm2w2E2IbmqG6Oeh+efAabaut
+    iH+e8r0GtuPCRLHXqLRRivH+3jfBfSt10/NlWldxjs8sN/pXHElF7bdX4rkOvRgQNZ2QdV
+    yUzV96zGBpaI7szLoMp1uM1gczSIpwO0G/J5ABRm37kQ//MQ1tP1lqbwt5xhBwoIfOx2IW
+    7X0T/V+XV4K+mWWJaUZsFZVb5CaNcQgHE6HVR7mzygKoHyo4dP+dydkDzkUMbKzP9acgxp
+    B4UWO6x0Q1ADo8zNlkDIy2aQplENNr9ftJ5UN7IAB0aCKAtBqa2BPnLzXxOLHstRTS6uid
+    BOkPsVVlq+pSza4Wf+NUv+p89OqCGqTPIwzfqrcczs9gaQHE7V2WqHpY3syimiDtS8DmmS
+    fUvEqkzqfiKiAT0PCHVJAScfZ5FulvYHcAfJtk0vqmhlfZUnP0KQLSUubZZg
+X-ME-Proxy: <xmx:y0Mva02wwJFiHwGblirbtnF89yJoPOv_jMak3XXfcQdu9DMRkuJ2FA>
+    <xmx:y0Mva3RP3jxr5GneVgw0pIiHyQz-ihaOmU2cjL5zdiJ6Hqs9c5AzUQ>
+    <xmx:y0Mva4fOdAajcdZAbb5Ba5S1AaA3AqXixEsci37lDpxT5uP9tDfHmQ>
+    <xmx:y0Mva4e_NYrNf1h2pvP9EqA5xlkhfdo8HO8KJ_C5s69BZxMtXysS_g>
+    <xmx:zEMva8Da9CqivjEG5SB7CShwBG_OnmULTd6PZRNHWISwVhlfHj3tpN3n>
+Feedback-ID: i353e4863:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 6E46CC40071; Fri, 25 Dec 2026 23:34:19 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -90,360 +113,113 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.4\))
-Subject: Re: [PATCH v2 00/40] nitro_enclaves: Add support for Nitro Sandboxes
-From: Brad Fitzpatrick <bradfitz@tailscale.com>
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-Date: Fri, 25 Dec 2026 13:37:12 -0800
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Arnd Bergmann <arnd@arndb.de>,
- The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>,
- linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org,
- iommu@lists.linux.dev,
- Paolo Bonzini <pbonzini@redhat.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- diapop@amazon.com,
- mancio@amazon.com,
- mknaust@amazon.com,
- nh-open-source@amazon.com,
- kvm@vger.kernel.org,
- virtualization@lists.linux.dev,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <4B8DDBBF-D36F-4489-B5B3-D46AF2D6C7AD@tailscale.com>
-References: <cover.1797062402.git.graf@amazon.com>
-To: Alexander Graf <graf@amazon.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.4)
+MIME-Version: 1.0
+Date: Fri, 25 Dec 2026 23:33:05 -0500
+From: Astolfo <git@astolfo.dev>
+To: linux-mm@kvack.org
+Cc: akpm@linux-foundation.org, vbabka@kernel.org, hannes@cmpxchg.org,
+ nat@pixelcluster.dev, arunpravin.paneerselvam@amd.com, corbet@lwn.net,
+ dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org
+Message-Id: <110961a5-bc9e-4be2-bed2-10c3d8895a23@app.fastmail.com>
+Subject: [RFC PATCH] mm: include shrinkable GPU pool pages in MemAvailable
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+When a GPU workload releases its buffers, TTM can keep the backing
+pages in a pool for reuse. The pool shrinker can return these pages
+to the page allocator under memory pressure.
 
-Exciting stuff! We hacked up our internal VMM used for CI jobs to use
-this (instead of nested virt on m8i instances) for a dozen different
-OSes and we're loving the speed-up by avoiding nested virt.
+The kernel reports these pages as GPUReclaim in /proc/meminfo. They
+are outside both the file LRUs and KReclaimable, so si_mem_available()
+misses them. On systems with integrated graphics, the pool can hold a
+substantial fraction of system RAM.
 
-Some feedback: (much of it was found by an AI agent, and I tried to
-remove 90% of its useless and awkward wording, but some likely
-survived, sorry)
+Include NR_GPU_RECLAIM in the reclaimable kernel memory estimate
+before applying the existing low-watermark discount. This leaves
+GPUActive out of the estimate and keeps the reclaim policy unchanged.
+Update the description of MemAvailable in the proc documentation.
 
-1) NE_ALLOC_MEMORY zeroes everything twice, and serially (6/40)
+This change depends on fixing TTM's DMA pool accounting first. Stale
+GPUReclaim charges could otherwise inflate the estimate.
 
-On a kernel with CONFIG_INIT_ON_ALLOC_DEFAULT_ON=3Dy (the Ubuntu config =
-we
-used), cma_alloc() -> alloc_contig_frozen_range() ->
-split_free_frozen_pages() -> post_alloc_hook() has already cleared the
-pages. ne_alloc_memory_ioctl() then clears them again with
-ne_walk_run(ne_zero_span). The comment about residual data from earlier
-movable use is only true when init_on_alloc is off.
+Codex helped investigate the discrepancy, wrote the reproducer and
+drafted the patch, changelog and validation harness.
 
-The first clear also serializes. It runs inside cma_alloc() under
-cma->alloc_mutex (and under ne_contig_search_mutex). With cma=3D or
-numa_cma=3D there is one area per node, so every enclave allocation on =
-the
-host queues behind whichever one is currently being cleared.
+Link: https://lore.kernel.org/r/20261008-ttm-gpu-stats-dma-v1-1-8660b659fe52@proton.me
+Signed-off-by: Astolfo <git@astolfo.dev>
+---
+I observed that reported memory usage remained high after a local
+LLM inference process exited. On inspecting /proc/meminfo, I found
+that GPUReclaim accounted for much of the apparent usage.
 
-On a 24 GiB CI runner VM on an m8i.4xlarge (nokaslr cma=3D32G),
-NE_ALLOC_MEMORY(SHARED, nid 0) takes:
+To test whether applications could use those pages, I filled and
+released Vulkan buffers on an Intel Arc B390 running Fedora's
+unmodified 7.3.11-300.fc45.x86_64 kernel. After three seconds, I
+began allocating anonymous memory in increments, touching each page
+and retaining all allocations until the end of the test. I did not
+invoke drop_caches.
 
-                                       1 ioctl  16 threads
-  init_on_alloc=3D1, v2 as posted         4.44 s     2.48 s  (0.185 =
-s/GiB)
-  init_on_alloc=3D0, v2 as posted         2.25 s     0.45 s  (0.019 =
-s/GiB)
+The following measurements are in MiB, rounded down.
 
-We also measured the split directly on an m5.2xlarge (6 GiB, cma=3D8G) =
-by
-rebuilding the series with two runtime knobs on top:
- - zero_skip_inited skips the driver's clear when post_alloc_hook() did
-   it: want_init_on_alloc(GFP_KERNEL) && !want_init_on_free().
- - zero_workers clears an allocation's runs with N system_unbound_wq
-   workers.
+  Stage                      MemAvailable  GPUActive  GPUReclaim
+  Before GPU allocation             26347        947          50
+  GPU buffers filled                13020      14273          21
+  GPU buffers released              13069        933       13347
+  21504 MiB of CPU memory held       4897        696           0
+  CPU memory released               26441        483          23
 
-                                        1 ioctl  6 threads
-  init_on_alloc=3D1, v2 as posted       1.83-1.99s    1.09s  (0.32 =
-s/GiB)
-  init_on_alloc=3D1, skip 2nd clear         0.93s    0.93s  (0.16 s/GiB)
-  init_on_alloc=3D1, 2nd clear 8 wkrs       1.18s    1.09s
-  init_on_alloc=3D0, v2 as posted           0.92s    0.27s
-  init_on_alloc=3D0, clear on 4 wkrs    0.26-0.33s    0.25s  (0.05 =
-s/GiB)
-  init_on_alloc=3D0, clear on 8 wkrs        0.28s    0.24s
+The process touched more memory than MemAvailable reported just
+after the GPU buffers were freed. Sampled swap usage stayed below
+1 MiB. A safety stop ended the run before the planned allocation
+target, by which point GPUReclaim had fallen below 1 MiB.
 
-Some takeaways (both self-contained in ne_misc_dev.c, no mm/ changes):
- - Skipping the driver's redundant second clear when
-   want_init_on_alloc(GFP_KERNEL) && !want_init_on_free() is a one-line
-   predicate and halves the cost on init_on_alloc=3D1 kernels (the
-   remaining clear is post_alloc_hook()'s under cma->alloc_mutex).
- - When init_on_alloc is off (upstream defconfig, or sandbox hosts
-   booted with init_on_alloc=3D0), cma_alloc() itself is essentially =
-free
-   and all of the cost is the driver's clear outside the locks. Clearing
-   across system_unbound_wq workers lets a single NE_ALLOC_MEMORY ioctl
-   hit memory bandwidth (~53 GB/s on m8i DDR5, 0.45 s for 24 GiB) and
-   return one fd without VMMs having to split allocations across threads
-   and stitch mappings with MAP_FIXED.
+Is there a particular reason why NR_GPU_RECLAIM is currently
+excluded from si_mem_available()? Are there any concerns with
+including it alongside other reclaimable kernel memory?
 
-It shows up directly in VM startup time: on m8i.4xlarge, a 14-vCPU /
-24 GiB Linux guest goes from about 5 seconds to 1 second until the
-guest is up and running.
+Please keep me on Cc, as I am not subscribed to the lists.
 
-2) Device config: 64 bytes, and no driver writes
+Thank you for your consideration.
 
-max_config_size is 64 (NE_GET_CAPS, and the device_config[64] array in
-ne_add_device_args, 24/40). virtio-input's config is 136 bytes and
-depends on the driver writing select/subsel and then reading back the
-union. The hypervisor serves a static config and doesn't forward config
-writes, so neither Linux nor Windows virtio-input drivers can
-initialize. NE_UPDATE_DEVICE_CONFIG (39/40) covers device -> driver
-updates only. Could the UAPI leave room for a config-write
-notification: an eventfd bound like the info notify index, plus a way
-to read the written bytes and answer? That way the parent can emulate
-devices whose config is request/response, and a larger max_config_size
-would fit virtio-input and other devices with bigger config spaces.
-We'd like keyboard/tablet input for interactive desktop guests
-(virtio-gpu already works), which is what's driving this.
+Best regards,
+Astolfo
 
-3) Hypervisor behavior that shows up as guest bugs
+ Documentation/filesystems/proc.rst | 4 ++--
+ mm/show_mem.c                      | 3 ++-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-These aren't driver issues, but a VMM author hits them through this
-interface, and documenting them in ne_overview.rst (or relaxing them on
-the hypervisor side where easy) would help:
+diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+index 7d5d3763d..06182ef28 100644
+--- a/Documentation/filesystems/proc.rst
++++ b/Documentation/filesystems/proc.rst
+@@ -1130,8 +1130,8 @@ MemFree
+ MemAvailable
+               An estimate of how much memory is available for starting new
+               applications, without swapping. Calculated from MemFree,
+-              SReclaimable, the size of the file LRU lists, and the low
+-              watermarks in each zone.
++              KReclaimable, GPUReclaim, the size of the file LRU lists,
++              and the low watermarks in each zone.
+               The estimate takes into account that the system needs some
+               page cache to function well, and that not all reclaimable
+               slab will be reclaimable, due to items being in use. The
+diff --git a/mm/show_mem.c b/mm/show_mem.c
+index ae85ff955..98239387a 100644
+--- a/mm/show_mem.c
++++ b/mm/show_mem.c
+@@ -64,7 +64,8 @@ long si_mem_available(void)
+ 	 * low watermark.
+ 	 */
+ 	reclaimable = global_node_page_state_pages(NR_SLAB_RECLAIMABLE_B) +
+-		global_node_page_state(NR_KERNEL_MISC_RECLAIMABLE);
++		global_node_page_state(NR_KERNEL_MISC_RECLAIMABLE) +
++		global_node_page_state(NR_GPU_RECLAIM);
+ 	reclaimable -= min(reclaimable / 2, wmark_low);
+ 	available += reclaimable;
+ 
 
- - 8-byte MMIO writes to virtio_pci_common_cfg (queue_desc, queue_avail,
-   queue_used) terminate the sandbox. Virtio 1.0 section 4.1.3.1 permits
-   64-bit accesses to 64-bit le64 fields; some of our guest OSes issue
-   64-bit MOVQ stores there and die until patched to use two 32-bit
-   writes.
- - Every NE_ADD_DEVICE function reports PCI class 07:80:00
-   (Communication controller) regardless of its Virtio device ID. Guests
-   whose boot-disk or network scan filters by PCI base class (0x01 /
-   0x02) before driver attach skip virtio-blk/scsi/net.
- - Each queue raises a fixed MSI-X entry (the ne_vq_info msix_entry),
-   whatever the guest writes to queue_msix_vector. Guests that share one
-   vector across queues (such as OpenBSD) lose interrupts. On Windows,
-   virtio-win caps virtio-serial at 2 MSI-X messages, and host->guest
-   data never arrives; we suspect the same cause.
- - Writing queue_select >=3D num_queues doesn't yield queue_size 0; the
-   previous queue stays selected. Drivers that probe for the number of
-   queues end up overwriting a real queue's ring addresses.
- - The legacy 8259 doesn't deliver interrupts. That's fine for UEFI
-   guests, but an OS that uses it before switching to the IOAPIC gets no
-   clock.
- - hypervisor_matched_flags reports 0x3fc0 here, i.e. bits 10 and 12 as
-   well, which the UAPI doesn't name.
-
-4) Smaller things
-
- - Guest RAM hot-add: NE_ADD_MEMORY_REGION is init-state only. For
-   hibernated guests, resume requires the original RAM size, so being
-   able to add RAM later would let one image serve several VM shapes.
-   We understand this is likely a hypervisor feature first.
- - Mapping a SHARED allocation 2 MiB-aligned is left to the VMM (we
-   reserve and trim). A sentence in the docs on whether alignment =
-matters
-   for the mapping, as opposed to the allocation, would save the next =
-VMM
-   author a round trip.
-
-In any case, we're loving this new AWS feature. Thanks!
-
-Tested-by: Brad Fitzpatrick <bradfitz@tailscale.com>
-
-Brad
-
-
-> On Dec 16, 2026, at 1:54=E2=80=AFAM, Alexander Graf <graf@amazon.com> =
-wrote:
->=20
-> Nitro Sandboxes [1] are a new EC2 feature that build on top of the
-> technical foundations of Nitro Enclaves - an EC2 feature that allows
-> you to spawn a virtio-vsock-only VM sibling constructed out of =
-resources
-> donated by the VM you execute in.
->=20
-> Nitro Sandboxes build on that concept and the same hypervisor =
-interface,
-> but add the ability to implement virtio devices in the parent, run =
-vCPUs
-> oversubscribed, add device hotplug support and allow to spawn a =
-sandbox
-> without attestation, but shared memory. They also boot a full EC2-like =
-VM
-> that runs with a UEFI stack and executes the EIF-wrapped kernel as =
-UEFI
-> executable.
->=20
-> In combination, Nitro Sandboxes provide a way to create a confidential
-> compute VM for almost all workloads, but without the biggest gaps that
-> other confidential compute offerings have: The parent has no timing
-> control and the parent also has no control over the base device model,
-> such as timers, PCIe, UART, etc. All base devices are implemented in
-> Nitro.
->=20
-> This series adds parent-side support for Nitro Sandboxes to the
-> nitro_enclaves driver.
->=20
-> This supports adds a few non-obvious technical foundations:
->=20
-> guest_memfd like CMA allocator - With Nitro Enclaves, memory came from
-> hugetlbfs and user space maintained visibility into it. That led to a
-> few problems. With this new enablement, we add a guest_memfd like
-> allocator that seeds from CMA, allows the parent to seed the EIF =
-before
-> hand-over and then loses any mechanism to access donated memory. =
-Thanks
-> to CMA, it also provides much larger contiguous chunks than 2M huge =
-pages.
->=20
-> Virtio notifications - To implement virtio in the parent, we need to
-> handle notifications in both directions. Parent to sandbox goes =
-through
-> a BAR write; sandbox to parent through multiplexed IRQs. We provide
-> eventfd support in both directions, which also enables vhost support.
->=20
-> NUMA - With Nitro Sandboxes, NUMA became a first class citizen and all
-> APIs now support NUMA targeting.
->=20
-> Memory Donations - Every sandbox requires hypervisor memory. To allow
-> for a larger scale of sandboxes you can run, we add a way to donate
-> memory from the parent to the hypervisor. The user visible effect of
-> that is that there is a slot limit sysfs file which you can increase.
-> On write, we allocate physically contiguous CMA memory and donate it.
->=20
-> This series depends on v3 of "nitro_enclaves: Fix enclave release, =
-command
-> retries and the CPU pool", which I posted earlier at
-> https://lore.kernel.org/r/cover.1797062400.git.graf@amazon.com
->=20
-> I used Kiro, an AI coding assistant running Claude Opus and GPT =
-models,
-> to draft the initial code and patch descritptions.
->=20
-> I validated all new functionality on x86_64 and arm64 as well as =
-ensured
-> that Nitro Enclaves are still fully functional after this patch =
-series.
->=20
-> [1] =
-https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandb=
-oxes.html
->=20
-> Alex
->=20
-> Changes in v2:
->=20
->  - Rebase onto v7.4-rc6
->  - Allow NE_ALLOC_MEMORY on a running enclave
->  - Say "flags" instead of "flag word" in the uapi header
->  - Rebase onto the reworked CPU pool fixes (Sashiko)
->  - Say the slot pool granule size in the donation patch
->  - Charge NE_ALLOC_MEMORY to the user instead of to the mm
->  - Copy from user space before taking a lock the event worker waits =
-for
->  - Show slot_pool only on a device with a slot pool, and make limit =
-root
->    only
->  - Refuse NE_SET_INFO_PAGE, NE_ADD_DEVICE and NE_UPDATE_DEVICE_CONFIG =
-on a
->    slot without NE_ENCLAVE_PCIE_MODE
->=20
-> v1: https://lore.kernel.org/r/cover.1794300002.git.graf@amazon.com
->=20
-> Alexander Graf (40):
->  nitro_enclaves: Allow the CPU pool to span NUMA nodes
->  nitro_enclaves: Add NE_ADD_ANY_VCPU
->  nitro_enclaves: Expose CPU pool state under sysfs
->  nitro_enclaves: Document multi-NUMA CPU pools
->  dma-contiguous: add dma_get_numa_cma_area() accessor
->  nitro_enclaves: Add NE_ALLOC_MEMORY ioctl
->  nitro_enclaves: Add NE_MEMORY_SHARED
->  nitro_enclaves: Add NE_ADD_MEMORY_REGION
->  nitro_enclaves: Document the memory pool
->  nitro_enclaves: Add NE_CREATE_VM2 with a launch flag word
->  nitro_enclaves: Add NE_ENCLAVE_PCIE_MODE launch flag
->  nitro_enclaves: Name the device's error codes in the UAPI header
->  nitro_enclaves: Log a reached device limit at info level
->  nitro_enclaves: Add NE_SET_INFO_PAGE
->  nitro_enclaves: Document the info page in the memory pool
->  nitro_enclaves: Turn the command reply into a per-command union
->  nitro_enclaves: Add the slot pool donation commands
->  nitro_enclaves: Donate memory for the slot pool
->  nitro_enclaves: Add the slot pool growth commands
->  nitro_enclaves: Add a helper to grow the slot pool
->  nitro_enclaves: Document the slot pool
->  nitro_enclaves: Expose slot pool state under sysfs
->  nitro_enclaves: Add the device add command
->  nitro_enclaves: Add NE_ADD_DEVICE
->  nitro_enclaves: Read the interrupt multiplexer geometry at probe
->  nitro_enclaves: Donate a bitmap page per multiplexed vector
->  nitro_enclaves: Dispatch multiplexed interrupts to per-queue bindings
->  nitro_enclaves: Add NE_SET_NOTIFY_EVENTFD
->  nitro_enclaves: Report the device's info notification
->  nitro_enclaves: Count multiplexed interrupts under debugfs
->  nitro_enclaves: Map the doorbell window at probe
->  nitro_enclaves: Add NE_SET_VRING_CALL
->  nitro_enclaves: Assert the layout of the ioctl argument structs
->  nitro_enclaves: Pass on the Nitro Sandbox launch flags
->  nitro_enclaves: Add NE_ENCLAVE_DIRECT_MODE
->  nitro_enclaves: Add NE_ENCLAVE_PCIE_HOTPLUG_MODE
->  nitro_enclaves: Add NE_ENCLAVE_CPU_OVERCOMMIT_MODE
->  nitro_enclaves: Add NE_GET_CAPS
->  nitro_enclaves: Add NE_UPDATE_DEVICE_CONFIG
->  nitro_enclaves: Document the driver side of Nitro Sandboxes
->=20
-> .../sysfs-devices-virtual-misc-nitro_enclaves |  235 +
-> Documentation/virt/ne_overview.rst            |  256 +-
-> MAINTAINERS                                   |    1 +
-> drivers/virt/nitro_enclaves/Kconfig           |    3 +
-> drivers/virt/nitro_enclaves/ne_misc_dev.c     | 5071 +++++++++++++++--
-> drivers/virt/nitro_enclaves/ne_misc_dev.h     |  206 +-
-> .../virt/nitro_enclaves/ne_misc_dev_test.c    |   22 +
-> drivers/virt/nitro_enclaves/ne_pci_dev.c      | 1600 +++++-
-> drivers/virt/nitro_enclaves/ne_pci_dev.h      |  599 +-
-> include/linux/dma-map-ops.h                   |    7 +
-> include/linux/sched/user.h                    |    2 +-
-> include/uapi/linux/nitro_enclaves.h           | 1184 +++-
-> kernel/dma/contiguous.c                       |   36 +
-> samples/nitro_enclaves/ne_ioctl_sample.c      |   10 +-
-> 14 files changed, 8546 insertions(+), 686 deletions(-)
-> create mode 100644 =
-Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
->=20
->=20
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> prerequisite-patch-id: 258b8c18168db49aacbda5156e33978b539666ab
-> prerequisite-patch-id: 542b3d78fda912095b75a49becd1b93109befdbc
-> prerequisite-patch-id: d7dba80cf6cdbf80d26679dffff1d65cfb3792ac
-> prerequisite-patch-id: 318368e966c1925652b7976948f435d42b87c72f
-> prerequisite-patch-id: eb35b5d713e7f50f6d1d02310c9afe10b1628fc6
-> prerequisite-patch-id: 39a95bffd55d3e0bd5a182da5693a56feb3458de
-> prerequisite-patch-id: 3e5dd7616829c0abbb67e96bb0a85e70d2ffa595
-> prerequisite-patch-id: 759b5920f842d70e675770608d9088639c10559e
-> prerequisite-patch-id: 99c6606e7b7703701a4eb6f3143d5594e148ec62
-> prerequisite-patch-id: 9ddb5b971ed5bc15b8d3299b2d8a1be6a02e8263
-> prerequisite-patch-id: e9cc48b0a3df828a115fbca1614cb9e0db1739ea
-> prerequisite-patch-id: cd88e7e7f3fc9f53d05c980425b3a4495bf2a4be
-> prerequisite-patch-id: a0c3a56907acac2297c800209faa2849a8df0e48
-> prerequisite-patch-id: 5b5b5f137ac6385c24e6fe7e4a3a0aafe2194e19
-> prerequisite-patch-id: ddda591788e29d6e811920b733ff00e7064bb806
-> prerequisite-patch-id: b94dfc8bb1039740d88a30535445bb7b3dd1fe74
-> prerequisite-patch-id: 35f5f0582930d62f9976cfc2dbb093e98d99b632
-> prerequisite-patch-id: 883f545a287b207705785ae2b7043dc17c6b83ab
-> prerequisite-patch-id: 9085d4b799e82556e746b9804f2cb6330edc6953
-> prerequisite-patch-id: ea86014bb784ac8a8e69a1ccc60cbbcbdb412f13
-> prerequisite-patch-id: 63dff43da52934a6e6f5e65c3e235a7114b6b4dc
-> prerequisite-patch-id: 6474ee2f62b79962a32f166348518d172cfcb938
-> prerequisite-patch-id: f53ee22764b5f13708cacd3e48a59a82d71a270c
-> --=20
-> 2.47.1
->=20
-
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+prerequisite-patch-id: 57400b0d37cb4c4e455b89a9631d79f5b0e9a9da
+-- 
+2.98.0
