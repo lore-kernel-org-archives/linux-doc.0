@@ -1,57 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798289043;
-	b=Chql2EHYgt/yg1uDkyAtkdysMDMVgzZ9FnIkjNdUIezEcUrzgxpWHtykRb+0dF47rtXS
-	 2ZzU+Z5X8pd8AugBDlabwknQkBfB52SO5KuXECxMU9UZAagNgzZ2bIaPBFWTRSA9MaEi7
-	 I8UmYc2IERW+Fd6GN95GECc6b9kfGpobiwVFBvohDqmuaT5TeYTpTDNf+SWvfdWyALHQ6
-	 nyc2AXxDBPUe27/1fBQONKJF+dWiCCZD/eVbaTrr69yLIa3J4YQA/ixJ1+d5vccQoXizU
-	 klpF25aYMLlr/2zT5jbk8KHT9GSo4BOhM83hBIb6y8XfCAfaHHaF7miw2v59oGXr4JQ==
+	t=1798291330;
+	b=IW8DyYDBmQt0SJAeA3FBdjwQeHdueSZuY5QGVTCH+BTNe1isaHWd5cQgDi6HYXWgdTfk
+	 fPE4EmyRtblLlqCItju1j0RcE5t3nXx4erL45yGoYfSMl2HznmRKxYmnqbVgnfOdcuEz6
+	 66z7aE6aU5lREnXlhWE3kx6DFzuNVAlvHD7KDeG2396FQlU3ZkBfLbTU5m6O1bi1YwGAO
+	 nkPTExkYazLXjrFlbEDnweJs/Q0NlOssB4NZVFHANq1jpzkdGIAVMLnaKR+W7wCluswi4
+	 gr0kLyziA0UARxm8isjl37v9wjqwJTbVwxG5F+u1PYSxsawxa44jGv6uBt0wi0iJIHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798289043;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=6Y3Xas1k/lrea19V+tu8dfdaCEa0MDMbedh7Vn35eaE=;
-	b=RwRgBNDcyt61xIDY+EVK4JbB0oOcqX7hWQ6wGwHD5z6//qFD0aBAq87nxnB7rEJJCGHu
-	 G5Y5x8xN7snXKL0ZQ58fyn6giETCUMpFkAfu8vbb9nIg0xVHWpugNnRQsxx8SXyBhr+76
-	 CFZNmSS51c3ADqnai9IX+yqoYsUk1AOgYb4At0rHDNUkNlAMvObF0D2vqv0X2TZ26mlqa
-	 M0Y2paiV4xvFNrYLyVZKcs2MiPtQ/m2oEYRquUjbHT7pHDW30F9R2lGtckjlbXXnZe07q
-	 A3AAJ56euq7WUPOoJeJfoo+EJ2/f+5MQm49yCQhTepN2WVGswUUy1SUrzeNnd+mn4jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291330;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=w3sLCv/5HyQkx9ECFPmWYCFJ0auln3hhZ+Ae5q4bEd0=;
+	b=s7cADcWNIiEFfQtMCX2HBzYezh2wthPAe797oJu+eW12ug0LXbKtnElqM9kcKy2omB+v
+	 2yKhrvGDmFEOQamZLVf8X6fDl/fKbWwVY1cHToBnVWY7yidADxZqDNZjehPzNfvIAIVOj
+	 tBUiaFDwuDhd2afRnEJ+qFZ0eWgNRdTwdmc70qvMFbrnWpsVHdiGqVcXUIcykg2BN0CE4
+	 gPgakbMiA6eOCKrD3qJB1PyLXxPBFzubK3jvQetarRvVEwaIg2R6i3uXxuovkh+tjca+C
+	 U1jzOG9X27SVYbbW+BNEuIksEiFHD51I3/VvomYsdEaa+L7Ab8v8PcRu5Zy5j9up4Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schn.dev;
-	spf=pass smtp.mailfrom=em1293540.schn.dev;
-	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=DiIoU8uU;
-	arc=none smtp.remote-ip=158.120.83.102
-Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=sebastiandrazsky.com;
+	spf=pass smtp.mailfrom=sebastiandrazsky.com;
+	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=AkXoEwsT;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19811606A31A
-	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 12:44:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19811606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schn.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0426E606A320
+	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 13:22:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0426E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=DiIoU8uU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
- i=@schn.dev; q=dns/txt; s=s1293540; t=1798289035; h=from : subject :
- to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=6Y3Xas1k/lrea19V+tu8dfdaCEa0MDMbedh7Vn35eaE=;
- b=DiIoU8uUh4gvW9v0n2x87PxO7XxQJuW5OdHO6VPTZokppuUeZF44Xc6q0rfwgt/XEj1/V
- GzYdT6JbDG6cdJ+M1vxaArBTzGIewq6DHOWPjmbvuS4QRu0Yo9GDkkXIjlcWW3f8X82kzUJ
- /uWVxG2wESaB3oemCkyUFpTuhSpeW23AkOQHutN8ljfAnTZddJTggZOXNP9sWasmm9n4PL/
- TVxEGbQwgvedPd7dH4IE4NhWheLbU6RVEgwxi5lR5np6drEHN2ehpcrqnNyI9FfALSSz7x5
- 5sZvsHLY0ebOoFWv1JD5vmanXOKhvLzwUxGbKxpR9nrUVLiFylt0LCn223yA==
-Received: from [10.47.251.38] (helo=[192.168.0.67])
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <sofia@schn.dev>)
-	id 1xhR7m-FnQW0hPrBNN-dhoO;
-	Sat, 26 Dec 2026 12:43:51 +0000
-From: Sofia Schneider <sofia@schn.dev>
-Date: Sat, 26 Dec 2026 09:43:36 -0300
-Subject: [PATCH] hwmon: Add Corsair iCUE LINK System Hub driver
+	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=AkXoEwsT
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso39977275e9.1
+        for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 05:22:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sebastiandrazsky.com; s=google; t=1798291328; x=1798896128; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w3sLCv/5HyQkx9ECFPmWYCFJ0auln3hhZ+Ae5q4bEd0=;
+        b=AkXoEwsTS+RjdLVVxM/117d8hDwtPkLRB9FRKaNuGBeHimEih36I/X32W2OyddJziw
+         av4BUsP25mSIUSt02Vq/tTQ/pPi0w4Es3NER/QWIsdwHZVtZxnGZwQNd+lB7UKYp+TBO
+         cl2ceVgL6QqOyK44m52vvxHoqXoHP9NtyW0NLLl/8JN3Ic+HzT4qZgUQ0b6Z7ylMiDzx
+         JRPuT49/XGjW17lkQ11p5K7tMVIcGzFjTzV/0gAfUHPtO9VzHq6sq+hI9uqqrlabTqcw
+         I5Csudu47S8KaIynBKYm0uM/5gscVMmFzwHpnRcZM8jj4FESH4UuHnfUuJn2VNB4thQY
+         X9Bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798291328; x=1798896128;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w3sLCv/5HyQkx9ECFPmWYCFJ0auln3hhZ+Ae5q4bEd0=;
+        b=R9D7ebDJ9KMe9IMxlYgikWQTtzl+qNOPkvujMAwcL2JZfEuOIf/HFcI60EY8uNy3ek
+         bDu7zx2kWr4cRF+GYqn60KXnX5Gc0ebpiuIVV4WUBMNFEq7AaBGcIC0UXMxXHZE+Iz9b
+         j5RHq05tAniUpQa/Rv3YNTaHwU5HQnY3UZLLznPIGfhQ/mLjXUZPGcGXtikW30ZfVkEH
+         nfh/NqqCxtMFa8VNbduk/ciNT5WFwc2nYUVV+ZN03/loeLVrm0d7Z4eLtik1dLdqty+l
+         AS2sjOW8k4DVIHSVU2DHeo9uwy7Y+8NBN92DMe+Oi1jIRa4uJD10kwstI5c377LrQ2fS
+         rr5A==
+X-Forwarded-Encrypted: i=1; AL+hErFGX86UCIOT6kiz5Qdvvw1N6BvQToB6xFcKGmn5LOQnEDDWlB/vBm+xbSxBNpkUH9Yh+LzOnRdH4rA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyAJTGVBuMCC0CTAe6X0jKSJthAmr1Xj9u5vWmJ4qD40EGkrra
+	VnxzjAJ7d6NkH2mkjbgyvTP+SmLYCg8+YhRQAGiF7IhMszqNzH+5ZylNd5cvdesmCWnn
+X-Gm-Gg: AZFdTZfLllRq87E95KyYqfjp1qnGmrg2NxTwhuItG4RL6qLTr5cV9Jtk7oX+zqUwHSN
+	BijW4X9LQIWIOuWgnde1nhdkLQ+oVdmjUOc2zQyHjJ/tE16jYK+HZDOO9O02jgUr+dPAkzkx6cK
+	OiRu2/pTi0C8W8UqLDhTKAyr2/hlhFWzrnu5teAjMyj+NAVs7BiVqruo1uG9EIFhPQoUaRIpirN
+	Tv9MZLu10nw6nGP1nET//0cbM2OqpreXSWNAErlxgqaCERx0LjH9p9E4l9ZkUnn1jktJ1uK5FBf
+	mV6gA8uHv2R8epTN86bqufTUbpTUfq2QNHWqUdS+8kWordy1Sc3U19wjMTcWiSqI1yVE2m6kM5O
+	7NcJpnauMn0mDpm5m2C6vI6+/oK47C0YGER0FdG7IxrM2kbUuUsbBAqq5Xxlt/a7bZ3l3VkTC4c
+	V5sxbQWWolwUrGQ7creiuNGwwsG2AJ1JP5LMM9StI7mYZNpeR/MJ64ahxbeHcFIRGZXpZKvb9k7
+	xyPdOPCaTXzCfZlIw9PjEQS6IDUcBtKIYh/460c7i/mNiyXQ9CfNcz2nocLlLQ0mJjBsTk5JJ+C
+	1ImkCvK4d3f5wwTMblXESmlwAuxeHLkNRtlUdxytYjRIUbVqVNn9QvfHqiY5rV3EfmncM5Lg3sR
+	EgRnhCFjXkVFZelPfKk3zL0nhGAWovP/FPkPgZmNVmpLy0gtGXNiZTAAgviU0fgu76CMENEhoGH
+	XUIyPNgi1S6wYBSFhAWUvF6A1bjdhi3rCRSFUa5+UZ7OJ6JrZE0R5cHV2liYBPND09MiTKbQCcy
+	o+LsRA44dYbryFD11Ln1CmjxvmZXY4yXFkk+F1yjE6SiyrE
+X-Received: by 2002:a05:600c:34cc:b0:4bd:bed9:22bf with SMTP id 5b1f17b1804b1-4bdcf8c0d29mr225932775e9.16.1798291328233;
+        Sat, 26 Dec 2026 05:22:08 -0800 (PST)
+Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm399397625e9.4.2026.12.26.05.22.06
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 26 Dec 2026 05:22:07 -0800 (PST)
+From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	Sebastian Drazsky <sebastian@sebastiandrazsky.com>,
+	linux-doc@vger.kernel.org
+Subject: [PATCH bpf-next v2 15/15] bpf, docs: Describe the length of the packet in the equations
+Date: Sat, 26 Dec 2026 14:21:26 +0100
+Message-ID: <20261226132126.95296-16-sebastian@sebastiandrazsky.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261226132126.95296-1-sebastian@sebastiandrazsky.com>
+References: <20261226132126.95296-1-sebastian@sebastiandrazsky.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -61,1438 +111,231 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-corsair-icue-link-v1-1-c79d274f3424@schn.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgNtkKJeRRy0Rg1KlRRFkN7d4
- viG/1+IrMIR2uIF5VuiHCHDlgX4dQgLo0zZQIacJXLoD42DKIq/GHcJG9YjNyN5ZypjIXen8iz
- P/+z6lD5JRjzUYwAAAA==
-X-Change-ID: 20261226-corsair-icue-link-8be9b2c60401
-To: Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Sofia Schneider <sofia@schn.dev>
-X-Mailer: b4 0.14.3
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1293540m:1293540aeMqBQq:1293540sxrsM8ac-q
-X-smtpcorp-track: hg7Hq9t5aRwY.Yjb8Nj0rhxHt.AolwDgL3rds
+Content-Transfer-Encoding: 8bit
 
-Add a hwmon driver for the Corsair iCUE LINK System Hub (USB 1b1c:0c3f),
-a daisy-chained HID controller for iCUE LINK fans, pumps, and liquid
-cooling blocks.
+Document pkt_len, the search for a bound and its limits, 32-bit jumps on
+packet pointers, and what the verifier still cannot prove.
 
-The driver enumerates subdevices connected to the hub at probe time,
-probes their fan and temperature capabilities dynamically, and exposes
-them through the standard hwmon interface:
-- fan*_input and fan*_label for connected fans and pumps
-- temp*_input and temp*_label for connected temperature sensors
-- pwm* and pwm*_enable (0 = full speed, 1 = manual, 2 = automatic
-  hardware curve)
-
-A periodic keepalive worker refreshes software mode while any channel is
-under manual/full control, as the hub otherwise reverts to its hardware
-curve after ~40 seconds of USB inactivity. The driver also handles
-firmware v2.5+ continuation packets and system suspend/resume.
-
-Tested on a Corsair iCUE LINK System Hub (firmware 4.1.656).
-
-Assisted-by: LLM
-Signed-off-by: Sofia Schneider <sofia@schn.dev>
+Signed-off-by: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 ---
- Documentation/hwmon/corsair-icue-link.rst |   72 ++
- Documentation/hwmon/index.rst             |    1 +
- MAINTAINERS                               |    7 +
- drivers/hwmon/Kconfig                     |   10 +
- drivers/hwmon/Makefile                    |    1 +
- drivers/hwmon/corsair-icue-link.c         | 1232 +++++++++++++++++++++++++++++
- 6 files changed, 1323 insertions(+)
+ Documentation/bpf/verifier.rst | 167 +++++++++++++++++++++++++++++++--
+ 1 file changed, 159 insertions(+), 8 deletions(-)
 
-diff --git a/Documentation/hwmon/corsair-icue-link.rst b/Documentation/hwmon/corsair-icue-link.rst
-new file mode 100644
-index 000000000000..17c22d554a97
---- /dev/null
-+++ b/Documentation/hwmon/corsair-icue-link.rst
-@@ -0,0 +1,72 @@
-+.. SPDX-License-Identifier: GPL-2.0-or-later
-+
-+Kernel driver corsair-icue-link
-+===============================
-+
-+Supported devices:
-+
-+* Corsair iCUE LINK System Hub (USB 1b1c:0c3f)
-+
-+Author: Sofia Schneider <sofia@schn.dev>
-+
-+Description
-+-----------
-+
-+This driver implements hardware monitoring and fan/pump speed control for the
-+Corsair iCUE LINK System Hub, a USB HID controller that manages daisy-chained
-+iCUE LINK cooling and lighting subdevices over Corsair's single-cable LINK bus.
-+
-+The hub supports up to 14 connected subdevices on older firmware, and up to 24
-+subdevices on firmware v2.5 and later (using continuation packets). Connected
-+subdevices can include fans (QX, LX, RX series), AIO liquid coolers (H100i,
-+H115i, H150i, H170i, TITAN series), pumps/reservoirs (XD5, XD6), water blocks
-+(XC7, XG3), VRM cooler modules, Commander Duo channels, and HXi SHIFT PSUs.
-+
-+Subdevice sensor capabilities (temperature, RPM, and PWM control) are detected
-+dynamically at probe time, so unlisted or future iCUE LINK subdevices still
-+expose their sensors using a generic label. RGB lighting and LCD control are
-+left to userspace tools via ``hidraw``.
-+
-+Usage Notes
-+-----------
-+
-+The hub is auto-detected over USB HID and supports multiple hubs simultaneously.
-+
-+Connected LINK subdevices and their sensor capabilities are enumerated once
-+during driver probe. Corsair does not support hot-plugging subdevices on the
-+LINK bus, so if subdevices are added or removed while the hub is powered on,
-+reload the module (or reconnect the hub) to re-enumerate them.
-+
-+The driver exposes ``hidraw`` so userspace tools can still communicate with the
-+hub (e.g. for RGB or LCD control). Responses are filtered by command echo byte
-+to ignore unrelated replies, though concurrent ``hidraw`` access using the same
-+endpoint commands can still conflict with this driver.
-+
-+By default, all PWM channels start in hardware curve mode (``pwm*_enable = 2``).
-+Because the hub silently reverts from software mode back to hardware mode after
-+roughly 40 seconds of USB inactivity, the driver runs a periodic keepalive
-+worker whenever at least one channel is in full-speed (``0``) or manual (``1``)
-+mode. When all channels are in automatic mode, the worker is stopped. On driver
-+removal, the hub is returned to hardware mode.
-+
-+Sysfs entries
-+-------------
-+
-+======================= ========================================================
-+temp[1-24]_input        Temperature of the subdevice on this channel (in
-+                        millidegrees Celsius). Only visible if the subdevice
-+                        reports temperature.
-+temp[1-24]_label        Model name of the subdevice on this channel.
-+fan[1-24]_input         Fan or pump speed (in RPM). Only visible if the
-+                        subdevice reports speed.
-+fan[1-24]_label         Model name of the subdevice on this channel.
-+pwm[1-24]               Fan or pump speed duty cycle (0-255, scaled to 0-100%).
-+                        Writable only when ``pwm[1-24]_enable`` is set to 1.
-+                        Reading reports the last value set by the driver
-+                        (0 until written).
-+pwm[1-24]_enable        PWM control mode:
-+
-+                        * 0: full speed (100% duty cycle)
-+                        * 1: manual PWM control via ``pwm[1-24]``
-+                        * 2: automatic / hardware curve mode (default)
-+======================= ========================================================
-diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
-index 99bd26660693..21502a0b0da3 100644
---- a/Documentation/hwmon/index.rst
-+++ b/Documentation/hwmon/index.rst
-@@ -61,6 +61,7 @@ Hardware Monitoring Kernel Drivers
-    chipcap2
-    coretemp
-    corsair-cpro
-+   corsair-icue-link
-    corsair-psu
-    cros_ec_hwmon
-    crps
-diff --git a/MAINTAINERS b/MAINTAINERS
-index eb2a17a8997e..c076150f1821 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6910,6 +6910,13 @@ L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- F:	drivers/hwmon/corsair-cpro.c
+diff --git a/Documentation/bpf/verifier.rst b/Documentation/bpf/verifier.rst
+index d6af2f6308..9ba08a6b6d 100644
+--- a/Documentation/bpf/verifier.rst
++++ b/Documentation/bpf/verifier.rst
+@@ -92,7 +92,8 @@ A frame has the registers r0 - r10 and the stack::
+    +- equations:  r2 = 4 * r1, ...
  
-+CORSAIR-ICUE-LINK HARDWARE MONITOR DRIVER
-+M:	Sofia Schneider <sofia@schn.dev>
-+L:	linux-hwmon@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/hwmon/corsair-icue-link.rst
-+F:	drivers/hwmon/corsair-icue-link.c
-+
- CORSAIR-PSU HARDWARE MONITOR DRIVER
- M:	Wilken Gottwalt <wilken.gottwalt@posteo.net>
- L:	linux-hwmon@vger.kernel.org
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 2513ad19b0f5..5da60dc29d04 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -551,6 +551,16 @@ config SENSORS_CORSAIR_CPRO
- 	  This driver can also be built as a module. If so, the module
- 	  will be called corsair-cpro.
+ An *xreg* is a register or an 8-byte stack slot. Most of the verifier does not
+-care which one it is. `Loops`_ adds one more kind.
++care which one it is. `Loops`_ and `A packet has a length`_ add one more kind
++each.
  
-+config SENSORS_CORSAIR_ICUE_LINK
-+	tristate "Corsair iCUE LINK System Hub controller"
-+	depends on HID
-+	help
-+	  If you say yes here you get support for the Corsair iCUE LINK
-+	  System Hub controller.
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called corsair-icue-link.
-+
- config SENSORS_CORSAIR_PSU
- 	tristate "Corsair PSU HID controller"
- 	depends on HID
-diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
-index eb63a0a3fe20..c8407bad02f8 100644
---- a/drivers/hwmon/Makefile
-+++ b/drivers/hwmon/Makefile
-@@ -68,6 +68,7 @@ obj-$(CONFIG_SENSORS_CGBC)	+= cgbc-hwmon.o
- obj-$(CONFIG_SENSORS_CHIPCAP2) += chipcap2.o
- obj-$(CONFIG_SENSORS_CORETEMP)	+= coretemp.o
- obj-$(CONFIG_SENSORS_CORSAIR_CPRO) += corsair-cpro.o
-+obj-$(CONFIG_SENSORS_CORSAIR_ICUE_LINK) += corsair-icue-link.o
- obj-$(CONFIG_SENSORS_CORSAIR_PSU) += corsair-psu.o
- obj-$(CONFIG_SENSORS_CROS_EC)	+= cros_ec_hwmon.o
- obj-$(CONFIG_SENSORS_DA9052_ADC)+= da9052-hwmon.o
-diff --git a/drivers/hwmon/corsair-icue-link.c b/drivers/hwmon/corsair-icue-link.c
-new file mode 100644
-index 000000000000..e934edde43e4
---- /dev/null
-+++ b/drivers/hwmon/corsair-icue-link.c
-@@ -0,0 +1,1232 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * corsair-icue-link.c - Linux hwmon driver for Corsair iCUE LINK System Hub
-+ *
-+ * Copyright (c) 2026 Sofia Schneider <sofia@schn.dev>
-+ *
-+ * Communicates with the hub using 513-byte HID output reports and 512-byte
-+ * HID input reports (no numbered Report IDs). The driver connects with
-+ * HID_CONNECT_HIDRAW so userspace tools can still control RGB/LCD features,
-+ * though concurrent hidraw access can interleave reports.
-+ */
-+
-+#include <linux/bits.h>
-+#include <linux/completion.h>
-+#include <linux/device.h>
-+#include <linux/hid.h>
-+#include <linux/hwmon.h>
-+#include <linux/jiffies.h>
-+#include <linux/math.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/pm.h>
-+#include <linux/spinlock.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+#include <linux/unaligned.h>
-+#include <linux/workqueue.h>
-+
-+#define USB_VENDOR_ID_CORSAIR                   0x1b1c
-+#define USB_PRODUCT_ID_CORSAIR_ICUE_LINK        0x0c3f
-+
-+#define MAX_SUBDEVICES          24
-+#define CMD_TIMEOUT_MS          1000
-+#define KEEPALIVE_INTERVAL_MS   15000
-+#define HEADER_SIZE     3
-+#define IN_BUFFER_SIZE  512
-+#define OUT_BUFFER_SIZE (IN_BUFFER_SIZE + 1)
-+#define MAX_WRITE_SIZE  (7 + (4 * MAX_SUBDEVICES))
-+
-+#define ENDPOINT_ID_GET_SPEED           0x17
-+#define ENDPOINT_ID_SET_SPEED           0x18
-+#define ENDPOINT_ID_GET_TEMP            0x21
-+#define ENDPOINT_ID_GET_SUBDEVICES      0x36
-+
-+#define DATA_TYPE_GET_SPEED             0x25
-+#define DATA_TYPE_SET_SPEED             0x07
-+#define DATA_TYPE_GET_TEMP              0x10
-+#define DATA_TYPE_GET_SUBDEVICES        0x21
-+
-+struct cmd {
-+	const u8 *bytes;
-+	u8 len;
-+};
-+
-+#define DEFINE_CMD(...) { .bytes = (const u8[]){ __VA_ARGS__ }, \
-+			  .len = sizeof((const u8[]){ __VA_ARGS__ }) }
-+
-+/*
-+ * Hub HID packet layout:
-+ * - Output (513 bytes): [0]=0x00 (Report ID), [1]=0x00, [2]=0x01, [3..]=cmd + payload
-+ * - Input  (512 bytes): [0..1]=0x00, [2]=cmd echo, [3]=status (0x00=ok, 0x03=wrong mode),
-+ *                       [4..5]=data type (for endpoint reads), [6..]=payload
-+ *
-+ * Endpoint transactions follow: ENTER_SW_MODE -> CLOSE -> OPEN -> READ/WRITE -> CLOSE.
-+ * Closing before opening clears any stale endpoint handle left open by another client.
-+ */
-+static const struct cmd CMD_ENTER_HW_MODE       = DEFINE_CMD(0x01, 0x03, 0x00, 0x01);
-+static const struct cmd CMD_ENTER_SW_MODE       = DEFINE_CMD(0x01, 0x03, 0x00, 0x02);
-+static const struct cmd CMD_GET_FIRMWARE        = DEFINE_CMD(0x02, 0x13);
-+static const struct cmd CMD_CLOSE_ENDPOINT      = DEFINE_CMD(0x05, 0x01, 0x01);
-+static const struct cmd CMD_OPEN_ENDPOINT       = DEFINE_CMD(0x0d, 0x01);
-+static const struct cmd CMD_WRITE_ENDPOINT      = DEFINE_CMD(0x06, 0x01);
-+static const struct cmd CMD_READ_ENDPOINT       = DEFINE_CMD(0x08, 0x01);
-+
-+#define CAP_TEMP        BIT(0)
-+#define CAP_SPEED       BIT(1)
-+#define CAP_PWM         BIT(2)
-+
-+struct subdev_info {
-+	const u8 id;
-+	const u8 model;
-+	const char *name;
-+};
-+
-+struct subdev {
-+	const char *name;
-+	int temperature;
-+	u16 rpm;
-+	u8 channel;
-+	u8 caps;
-+	u8 pwm_value;
-+	u8 pwm_enable;
-+	bool pwm_set;
-+	bool rpm_valid;
-+	bool temp_valid;
-+};
-+
-+static const struct subdev_info subdevice_info_list[] = {
-+	{ .id = 0x01, .model = 0x00, .name = "iCUE LINK QX RGB" },
-+	{ .id = 0x02, .model = 0x00, .name = "iCUE LINK LX RGB" },
-+	{ .id = 0x03, .model = 0x00, .name = "iCUE LINK RX RGB MAX" },
-+	{ .id = 0x13, .model = 0x00, .name = "iCUE LINK RX" },
-+	{ .id = 0x0f, .model = 0x00, .name = "iCUE LINK RX RGB" },
-+	{ .id = 0x04, .model = 0x00, .name = "iCUE LINK RX MAX" },
-+	{ .id = 0x07, .model = 0x02, .name = "iCUE LINK H150i" },
-+	{ .id = 0x07, .model = 0x05, .name = "iCUE LINK H150i" },
-+	{ .id = 0x07, .model = 0x01, .name = "iCUE LINK H115i" },
-+	{ .id = 0x07, .model = 0x03, .name = "iCUE LINK H170i" },
-+	{ .id = 0x07, .model = 0x00, .name = "iCUE LINK H100i" },
-+	{ .id = 0x07, .model = 0x04, .name = "iCUE LINK H100i" },
-+	{ .id = 0x09, .model = 0x00, .name = "iCUE LINK XC7 ELITE" },
-+	{ .id = 0x09, .model = 0x01, .name = "iCUE LINK XC7 ELITE" },
-+	{ .id = 0x0a, .model = 0x00, .name = "iCUE LINK XG3 HYBRID" },
-+	{ .id = 0x0c, .model = 0x00, .name = "iCUE LINK XD5 ELITE" },
-+	{ .id = 0x0c, .model = 0x01, .name = "iCUE LINK XD5 ELITE" },
-+	{ .id = 0x19, .model = 0x00, .name = "iCUE LINK XD6 ELITE" },
-+	{ .id = 0x19, .model = 0x01, .name = "iCUE LINK XD6 ELITE" },
-+	{ .id = 0x10, .model = 0x00, .name = "VRM Cooler Module" },
-+	{ .id = 0x11, .model = 0x00, .name = "iCUE LINK TITAN 240" },
-+	{ .id = 0x11, .model = 0x04, .name = "iCUE LINK TITAN 240" },
-+	{ .id = 0x11, .model = 0x02, .name = "iCUE LINK TITAN 360" },
-+	{ .id = 0x11, .model = 0x05, .name = "iCUE LINK TITAN 360" },
-+	{ .id = 0x11, .model = 0x01, .name = "iCUE LINK TITAN 280" },
-+	{ .id = 0x11, .model = 0x03, .name = "iCUE LINK TITAN 420" },
-+	{ .id = 0x1b, .model = 0x00, .name = "iCUE COMMANDER DUO" },
-+	{ .id = 0x0b, .model = 0x00, .name = "iCUE LINK HX1000i" },
-+	{ .id = 0x0b, .model = 0x01, .name = "iCUE LINK HX1200i" },
-+	{ .id = 0x0b, .model = 0x02, .name = "iCUE LINK HX1500i" },
-+	{ .id = 0x1a, .model = 0x01, .name = "iCUE LINK GENERIC AIO PUMP" },
-+	{ .id = 0x1a, .model = 0x00, .name = "iCUE LINK FANS" },
-+};
-+
-+struct icue_link_device {
-+	struct hid_device *hdev;
-+	struct device *hwmon_dev;
-+
-+	struct completion wait_input;
-+	/* Protects wait_input, in_buffer, and expected_cmd */
-+	spinlock_t wait_input_lock;
-+
-+	/* Serializes USB HID command transactions and subdevice state */
-+	struct mutex mutex;
-+	struct delayed_work keepalive_work;
-+	u8 *out_buffer;
-+	u8 *in_buffer;
-+	u8 expected_cmd;
-+
-+	struct subdev subdevice_list[MAX_SUBDEVICES];
-+	u8 subdevice_count;
-+	u8 firmware_ver[4];
-+	bool suspended;
-+
-+	u64 last_read_temperature;      /* In jiffies */
-+	u64 last_read_speed;            /* In jiffies */
-+};
-+
-+static int icue_link_send_command(struct icue_link_device *drvdata, const struct cmd *cmd, u8 *data,
-+				  size_t data_len, u8 *input, size_t input_len)
-+{
-+	int ret;
-+
-+	if (data_len > OUT_BUFFER_SIZE - HEADER_SIZE - cmd->len || input_len > IN_BUFFER_SIZE)
-+		return -EINVAL;
-+
-+	memset(drvdata->out_buffer, 0x00, OUT_BUFFER_SIZE);
-+
-+	drvdata->out_buffer[2] = 0x01;
-+	memcpy(drvdata->out_buffer + HEADER_SIZE, cmd->bytes, cmd->len);
-+	if (data)
-+		memcpy(drvdata->out_buffer + HEADER_SIZE + cmd->len, data, data_len);
-+
-+	/*
-+	 * Disable interrupts to stop raw_event from interrupting mid-reinit.
-+	 * Reinit is needed since hidraw can trigger raw_event and mark the completion as done.
-+	 */
-+	spin_lock_irq(&drvdata->wait_input_lock);
-+	drvdata->expected_cmd = cmd->bytes[0];
-+	reinit_completion(&drvdata->wait_input);
-+	spin_unlock_irq(&drvdata->wait_input_lock);
-+
-+	ret = hid_hw_output_report(drvdata->hdev, drvdata->out_buffer, OUT_BUFFER_SIZE);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (!wait_for_completion_timeout(&drvdata->wait_input, msecs_to_jiffies(CMD_TIMEOUT_MS)))
-+		return -ETIMEDOUT;
-+
-+	spin_lock_irq(&drvdata->wait_input_lock);
-+	if (drvdata->in_buffer[2] != cmd->bytes[0] || drvdata->in_buffer[3] != 0x00) {
-+		ret = -EPROTO;
-+		goto unlock_spin;
-+	}
-+	if (input)
-+		memcpy(input, drvdata->in_buffer, input_len);
-+	ret = 0;
-+
-+unlock_spin:
-+	spin_unlock_irq(&drvdata->wait_input_lock);
-+
-+	return ret;
-+}
-+
-+static int icue_link_read_endpoint(struct icue_link_device *drvdata, u8 *buf, size_t len,
-+				   u8 endpoint_id, bool continuation)
-+{
-+	size_t expected_len = continuation ? IN_BUFFER_SIZE * 2 : IN_BUFFER_SIZE;
-+	int close_ret, ret;
-+	u8 type;
-+
-+	if (len < expected_len)
-+		return -EINVAL;
-+
-+	switch (endpoint_id) {
-+	case ENDPOINT_ID_GET_SPEED:
-+		type = DATA_TYPE_GET_SPEED;
-+		break;
-+	case ENDPOINT_ID_GET_TEMP:
-+		type = DATA_TYPE_GET_TEMP;
-+		break;
-+	case ENDPOINT_ID_GET_SUBDEVICES:
-+		type = DATA_TYPE_GET_SUBDEVICES;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * The hub silently drops back to hardware mode after ~40s of USB inactivity,
-+	 * and endpoint reads fail in hardware mode, so ensure software mode first.
-+	 */
-+	ret = icue_link_send_command(drvdata, &CMD_ENTER_SW_MODE, NULL, 0, NULL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = icue_link_send_command(drvdata, &CMD_CLOSE_ENDPOINT, &endpoint_id, 1, NULL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = icue_link_send_command(drvdata, &CMD_OPEN_ENDPOINT, &endpoint_id, 1, NULL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = icue_link_send_command(drvdata, &CMD_READ_ENDPOINT, NULL, 0, buf, IN_BUFFER_SIZE);
-+	if (ret)
-+		goto close_endpoint;
-+
-+	if (buf[4] != type || buf[5] != 0x00) {
-+		ret = -EPROTO;
-+		goto close_endpoint;
-+	}
-+
-+	if (continuation) {
-+		ret = icue_link_send_command(drvdata, &CMD_READ_ENDPOINT, NULL, 0,
-+					     buf + IN_BUFFER_SIZE, IN_BUFFER_SIZE);
-+		if (ret)
-+			goto close_endpoint;
-+	}
-+
-+close_endpoint:
-+	close_ret = icue_link_send_command(drvdata, &CMD_CLOSE_ENDPOINT, &endpoint_id, 1, NULL, 0);
-+
-+	return ret ? ret : close_ret;
-+}
-+
-+static int icue_link_write_endpoint(struct icue_link_device *drvdata, u8 *buf, size_t len,
-+				    u8 endpoint_id)
-+{
-+	int close_ret, ret;
-+
-+	ret = icue_link_send_command(drvdata, &CMD_ENTER_SW_MODE, NULL, 0, NULL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = icue_link_send_command(drvdata, &CMD_CLOSE_ENDPOINT, &endpoint_id, 1, NULL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = icue_link_send_command(drvdata, &CMD_OPEN_ENDPOINT, &endpoint_id, 1, NULL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = icue_link_send_command(drvdata, &CMD_WRITE_ENDPOINT, buf, len, NULL, 0);
-+
-+	close_ret = icue_link_send_command(drvdata, &CMD_CLOSE_ENDPOINT, &endpoint_id, 1, NULL, 0);
-+
-+	return ret ? ret : close_ret;
-+}
-+
-+static int icue_link_enter_hw_mode(struct icue_link_device *drvdata)
-+{
-+	int ret;
-+
-+	ret = icue_link_send_command(drvdata, &CMD_ENTER_HW_MODE, NULL, 0, NULL, 0);
-+	if (ret)
-+		hid_notice(drvdata->hdev, "Failed to enter hardware mode. %d\n", ret);
-+
-+	return ret;
-+}
-+
-+static int icue_link_get_fw_version(struct icue_link_device *drvdata)
-+{
-+	int ret;
-+	u8 buf[8] = { 0 };
-+
-+	ret = icue_link_send_command(drvdata, &CMD_GET_FIRMWARE, NULL, 0, buf, sizeof(buf));
-+	if (ret) {
-+		hid_notice(drvdata->hdev, "Failed to read firmware version.\n");
-+		return ret;
-+	}
-+
-+	memcpy(drvdata->firmware_ver, buf + 4, 4);
-+
-+	return 0;
-+}
-+
-+static const char *icue_link_match_subdevice_name(u8 id, u8 model)
-+{
-+	for (int i = 0; i < ARRAY_SIZE(subdevice_info_list); i++)
-+		if (subdevice_info_list[i].id == id && subdevice_info_list[i].model == model)
-+			return subdevice_info_list[i].name;
-+
-+	return "iCUE LINK Subdevice";
-+}
-+
-+/*
-+ * Speed and temperature payload format:
-+ * - buf[6]: total 3-byte slot count, including the hub itself at slot 0
-+ * - buf[7 + channel * 3]: [0]=status (0x00=available), [1..2]=le16 value
-+ *   (RPM for speed; signed 0.1 degC for temperature)
-+ */
-+static int icue_link_parse_speed(struct icue_link_device *drvdata)
-+{
-+	u8 buf[IN_BUFFER_SIZE] = { 0 };
-+	u8 count;
-+	int ret;
-+
-+	ret = icue_link_read_endpoint(drvdata, buf, IN_BUFFER_SIZE, ENDPOINT_ID_GET_SPEED, false);
-+	if (ret) {
-+		hid_err(drvdata->hdev, "Failed to read subdevice speed.\n");
-+		return ret;
-+	}
-+
-+	drvdata->last_read_speed = get_jiffies_64();
-+
-+	count = min_t(u8, buf[6], (IN_BUFFER_SIZE - 7) / 3);
-+	for (u8 chan = 0; chan < drvdata->subdevice_count; chan++) {
-+		struct subdev *subdev = &drvdata->subdevice_list[chan];
-+		u8 *data;
-+
-+		if (subdev->channel >= count) {
-+			subdev->rpm_valid = false;
-+			continue;
-+		}
-+
-+		data = buf + 7 + subdev->channel * 3;
-+		if (data[0] != 0x00) {
-+			subdev->rpm_valid = false;
-+			continue;
-+		}
-+
-+		subdev->rpm = get_unaligned_le16(data + 1);
-+		subdev->rpm_valid = true;
-+	}
-+
-+	return 0;
-+}
-+
-+static int icue_link_parse_temperature(struct icue_link_device *drvdata)
-+{
-+	u8 buf[IN_BUFFER_SIZE] = { 0 };
-+	u8 count;
-+	int ret;
-+
-+	ret = icue_link_read_endpoint(drvdata, buf, IN_BUFFER_SIZE, ENDPOINT_ID_GET_TEMP, false);
-+	if (ret) {
-+		hid_err(drvdata->hdev, "Failed to read subdevice temperature.\n");
-+		return ret;
-+	}
-+
-+	drvdata->last_read_temperature = get_jiffies_64();
-+
-+	count = min_t(u8, buf[6], (IN_BUFFER_SIZE - 7) / 3);
-+	for (u8 chan = 0; chan < drvdata->subdevice_count; chan++) {
-+		struct subdev *subdev = &drvdata->subdevice_list[chan];
-+		u8 *data;
-+
-+		if (subdev->channel >= count) {
-+			subdev->temp_valid = false;
-+			continue;
-+		}
-+
-+		data = buf + 7 + subdev->channel * 3;
-+		if (data[0] != 0x00) {
-+			subdev->temp_valid = false;
-+			continue;
-+		}
-+
-+		subdev->temperature = (s16)get_unaligned_le16(data + 1) * 100;
-+		subdev->temp_valid = true;
-+	}
-+
-+	return 0;
-+}
-+
-+static int icue_link_parse_subdevices(struct icue_link_device *drvdata)
-+{
-+	u8 *buf;
-+	u8 channels;
-+	int ret;
-+
-+	mutex_lock(&drvdata->mutex);
-+
-+	u8 *fw_ver = drvdata->firmware_ver;
-+	/* Firmware v2.5 and above supports a continuation packet, raising max subdevices to 24 */
-+	bool continuation = (fw_ver[0] == 2 && fw_ver[1] >= 5) || fw_ver[0] >= 3;
-+	size_t len = continuation ? IN_BUFFER_SIZE * 2 : IN_BUFFER_SIZE;
-+
-+	buf = kzalloc(len, GFP_KERNEL);
-+	if (!buf) {
-+		ret = -ENOMEM;
-+		goto unlock_mutex;
-+	}
-+
-+	ret = icue_link_read_endpoint(drvdata, buf, len, ENDPOINT_ID_GET_SUBDEVICES, continuation);
-+	if (ret)
-+		goto unlock_mutex;
-+
-+	if (continuation)
-+		memmove(buf + IN_BUFFER_SIZE, buf + IN_BUFFER_SIZE + 4, IN_BUFFER_SIZE - 4);
-+
-+	/*
-+	 * Byte 6 is the highest occupied channel index
-+	 * Channels start at 0x01, since 0x00 is the hub itself
-+	 */
-+	channels = buf[6];
-+	size_t valid_len = continuation ? (IN_BUFFER_SIZE * 2 - 4) : IN_BUFFER_SIZE;
-+	u8 *end = buf + valid_len;
-+	u8 *data = buf + 7;
-+
-+	/*
-+	 * Each occupied channel entry starts with an 8-byte header:
-+	 * [2]=device id, [3]=model, [7]=ASCII device ID length (0 if empty),
-+	 * followed by id_len bytes of ASCII device ID.
-+	 */
-+	for (int chan = 1; chan <= channels && drvdata->subdevice_count < MAX_SUBDEVICES; chan++) {
-+		if (end - data < 8) {
-+			ret = -EPROTO;
-+			goto unlock_mutex;
-+		}
-+
-+		u8 id_len = data[7];
-+
-+		if (id_len == 0x00) {
-+			data += 8;
-+			continue;
-+		}
-+
-+		/*
-+		 * Hub firmware can drop a byte across the 512-byte continuation
-+		 * boundary, leaving the ASCII device ID shorter than id_len and
-+		 * immediately followed by the next entry's leading 0x00 byte.
-+		 */
-+		size_t avail = end - (data + 8);
-+		size_t actual_id_len = strnlen((const char *)(data + 8),
-+					       min_t(size_t, id_len, avail));
-+		if (actual_id_len == avail && actual_id_len < id_len) {
-+			ret = -EPROTO;
-+			goto unlock_mutex;
-+		}
-+
-+		u8 id = data[2];
-+		u8 model = data[3];
-+		const char *name = icue_link_match_subdevice_name(id, model);
-+
-+		data += 8 + actual_id_len;
-+
-+		drvdata->subdevice_list[drvdata->subdevice_count++] =
-+			(struct subdev){ .channel = chan, .name = name, .pwm_enable = 2 };
-+	}
-+
-+	/* Probe live speed and temperature responses once to detect channel capabilities */
-+	ret = icue_link_parse_speed(drvdata);
-+	if (ret)
-+		goto unlock_mutex;
-+
-+	ret = icue_link_parse_temperature(drvdata);
-+	if (ret)
-+		goto unlock_mutex;
-+
-+	for (u8 i = 0; i < drvdata->subdevice_count; i++) {
-+		struct subdev *subdev = &drvdata->subdevice_list[i];
-+
-+		if (subdev->rpm_valid)
-+			subdev->caps |= CAP_SPEED | CAP_PWM;
-+		if (subdev->temp_valid)
-+			subdev->caps |= CAP_TEMP;
-+	}
-+
-+unlock_mutex:
-+	mutex_unlock(&drvdata->mutex);
-+	kfree(buf);
-+	return ret;
-+}
-+
-+static int icue_link_get_data(struct icue_link_device *drvdata, u8 endpoint_id, u8 channel,
-+			      long *val)
-+{
-+	int ret = 0;
-+
-+	mutex_lock(&drvdata->mutex);
-+
-+	if (drvdata->suspended) {
-+		ret = -EBUSY;
-+		goto unlock_mutex;
-+	}
-+
-+	if (endpoint_id == ENDPOINT_ID_GET_SPEED) {
-+		if (time_after64(get_jiffies_64(), drvdata->last_read_speed + HZ)) {
-+			ret = icue_link_parse_speed(drvdata);
-+			if (ret)
-+				goto unlock_mutex;
-+		}
-+
-+		if (!drvdata->subdevice_list[channel].rpm_valid) {
-+			ret = -ENODATA;
-+			goto unlock_mutex;
-+		}
-+		*val = drvdata->subdevice_list[channel].rpm;
-+	} else if (endpoint_id == ENDPOINT_ID_GET_TEMP) {
-+		if (time_after64(get_jiffies_64(), drvdata->last_read_temperature + HZ)) {
-+			ret = icue_link_parse_temperature(drvdata);
-+			if (ret)
-+				goto unlock_mutex;
-+		}
-+
-+		if (!drvdata->subdevice_list[channel].temp_valid) {
-+			ret = -ENODATA;
-+			goto unlock_mutex;
-+		}
-+		*val = drvdata->subdevice_list[channel].temperature;
-+	}
-+
-+unlock_mutex:
-+	mutex_unlock(&drvdata->mutex);
-+	return ret;
-+}
-+
-+static int icue_link_create_speed_data(u8 *channels, u8 *speeds, size_t data_len, u8 *buf,
-+				       size_t buf_len)
-+{
-+	/*
-+	 * Header format (7 bytes):
-+	 * [0..3] = payload length after this 4-byte header (little-endian)
-+	 * [4,5]  = data type
-+	 * [6]    = number of channels
-+	 *
-+	 * After the last byte of the header, a packed array of channel data follows.
-+	 *
-+	 * Channel data format (4 bytes):
-+	 * [0]   = channel number
-+	 * [1]   = 0x00
-+	 * [2]   = pwm percent
-+	 * [3]   = 0x00
-+	 */
-+
-+	int total_len, payload_len;
-+
-+	if (data_len > MAX_SUBDEVICES)
-+		return -EINVAL;
-+
-+	total_len = 7 + (4 * data_len);
-+	payload_len = total_len - 4;
-+
-+	if (buf_len < total_len)
-+		return -EINVAL;
-+
-+	put_unaligned_le32(payload_len, buf);
-+	buf[4] = DATA_TYPE_SET_SPEED;
-+	buf[6] = data_len;
-+
-+	for (int channel = 0; channel < data_len; channel++) {
-+		u8 *data = buf + 7 + channel * 4;
-+
-+		data[0] = channels[channel];
-+		data[2] = speeds[channel];
-+	}
-+
-+	return total_len;
-+}
-+
-+static int icue_link_set_data(struct icue_link_device *drvdata, u8 channel, long val)
-+{
-+	u8 buf[MAX_WRITE_SIZE] = { 0 };
-+	int len, ret;
-+
-+	if (val < 0 || val > 255)
-+		return -EINVAL;
-+
-+	u8 percent = DIV_ROUND_CLOSEST(val * 100, 255);
-+
-+	len = icue_link_create_speed_data(&drvdata->subdevice_list[channel].channel, &percent, 1,
-+					  buf, MAX_WRITE_SIZE);
-+	if (len < 0)
-+		return len;
-+
-+	ret = icue_link_write_endpoint(drvdata, buf, len, ENDPOINT_ID_SET_SPEED);
-+	if (!ret) {
-+		drvdata->subdevice_list[channel].pwm_value = val;
-+		drvdata->subdevice_list[channel].pwm_set = true;
-+	}
-+
-+	return ret;
-+}
-+
-+static int icue_link_apply_manual_speeds(struct icue_link_device *drvdata, int skip_channel)
-+{
-+	u8 channels[MAX_SUBDEVICES] = { 0 };
-+	u8 speeds[MAX_SUBDEVICES] = { 0 };
-+	u8 buf[MAX_WRITE_SIZE] = { 0 };
-+	u8 to_change_count = 0;
-+	int len;
-+
-+	for (int i = 0; i < drvdata->subdevice_count; i++) {
-+		struct subdev *subdev = &drvdata->subdevice_list[i];
-+
-+		if (i == skip_channel || subdev->pwm_enable == 2)
-+			continue;
-+		if (subdev->pwm_enable == 1 && !subdev->pwm_set)
-+			continue;
-+
-+		channels[to_change_count] = subdev->channel;
-+		speeds[to_change_count] = DIV_ROUND_CLOSEST(subdev->pwm_value * 100, 255);
-+		to_change_count++;
-+	}
-+
-+	if (to_change_count == 0)
-+		return 0;
-+
-+	len = icue_link_create_speed_data(channels, speeds, to_change_count, buf, MAX_WRITE_SIZE);
-+	if (len < 0)
-+		return len;
-+
-+	return icue_link_write_endpoint(drvdata, buf, len, ENDPOINT_ID_SET_SPEED);
-+}
-+
-+static int icue_link_reset_speed(struct icue_link_device *drvdata, u8 skip_channel)
-+{
-+	int ret;
-+
-+	/*
-+	 * The hub protocol has no per-channel "return to auto" command. Entering
-+	 * hardware mode resets all channels to their onboard curves; re-entering
-+	 * software mode (via write_endpoint) and re-applying only the remaining
-+	 * manual channels leaves untouched channels on their hardware curves.
-+	 */
-+	ret = icue_link_enter_hw_mode(drvdata);
-+	if (ret)
-+		return ret;
-+
-+	return icue_link_apply_manual_speeds(drvdata, skip_channel);
-+}
-+
-+static int icue_link_read_string(struct device *dev, enum hwmon_sensor_types type, u32 attr,
-+				 int channel, const char **str)
-+{
-+	struct icue_link_device *drvdata = dev_get_drvdata(dev);
-+
-+	switch (type) {
-+	case hwmon_fan:
-+		switch (attr) {
-+		case hwmon_fan_label:
-+			*str = drvdata->subdevice_list[channel].name;
-+			return 0;
-+		default:
-+			break;
-+		}
-+		break;
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_label:
-+			*str = drvdata->subdevice_list[channel].name;
-+			return 0;
-+		default:
-+			break;
-+		}
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static int icue_link_read(struct device *dev, enum hwmon_sensor_types type, u32 attr, int channel,
-+			  long *val)
-+{
-+	struct icue_link_device *drvdata = dev_get_drvdata(dev);
-+
-+	switch (type) {
-+	case hwmon_fan:
-+		switch (attr) {
-+		case hwmon_fan_input:
-+			return icue_link_get_data(drvdata, ENDPOINT_ID_GET_SPEED, channel, val);
-+		default:
-+			break;
-+		}
-+		break;
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_input:
-+			return icue_link_get_data(drvdata, ENDPOINT_ID_GET_TEMP, channel, val);
-+		default:
-+			break;
-+		}
-+		break;
-+	case hwmon_pwm:
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			mutex_lock(&drvdata->mutex);
-+			*val = drvdata->subdevice_list[channel].pwm_value;
-+			mutex_unlock(&drvdata->mutex);
-+			return 0;
-+		case hwmon_pwm_enable:
-+			mutex_lock(&drvdata->mutex);
-+			*val = drvdata->subdevice_list[channel].pwm_enable;
-+			mutex_unlock(&drvdata->mutex);
-+			return 0;
-+		default:
-+			break;
-+		}
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static bool icue_link_has_manual_pwm(struct icue_link_device *drvdata)
-+{
-+	for (u8 i = 0; i < drvdata->subdevice_count; i++)
-+		if (drvdata->subdevice_list[i].pwm_enable != 2)
-+			return true;
-+
-+	return false;
-+}
-+
-+static void icue_link_keepalive_work(struct work_struct *work)
-+{
-+	struct icue_link_device *drvdata =
-+		container_of(work, struct icue_link_device, keepalive_work.work);
-+
-+	mutex_lock(&drvdata->mutex);
-+
-+	if (drvdata->suspended || !icue_link_has_manual_pwm(drvdata))
-+		goto unlock_mutex;
-+
-+	/*
-+	 * The hub reverts to hardware mode after ~38-40s of USB inactivity,
-+	 * dropping manual PWM speeds. Periodically refresh software mode.
-+	 */
-+	icue_link_send_command(drvdata, &CMD_ENTER_SW_MODE, NULL, 0, NULL, 0);
-+
-+	schedule_delayed_work(&drvdata->keepalive_work,
-+			      msecs_to_jiffies(KEEPALIVE_INTERVAL_MS));
-+
-+unlock_mutex:
-+	mutex_unlock(&drvdata->mutex);
-+}
-+
-+static int icue_link_write(struct device *dev, enum hwmon_sensor_types type, u32 attr, int channel,
-+			   long val)
-+{
-+	struct icue_link_device *drvdata = dev_get_drvdata(dev);
-+	struct subdev *subdev = &drvdata->subdevice_list[channel];
-+	int ret = 0;
-+
-+	if (type != hwmon_pwm)
-+		return -EOPNOTSUPP;
-+
-+	mutex_lock(&drvdata->mutex);
-+
-+	if (drvdata->suspended) {
-+		ret = -EBUSY;
-+		goto unlock_mutex;
-+	}
-+
-+	switch (attr) {
-+	case hwmon_pwm_input:
-+		if (subdev->pwm_enable != 1) {
-+			ret = -EOPNOTSUPP;
-+			break;
-+		}
-+		ret = icue_link_set_data(drvdata, channel, val);
-+		break;
-+	case hwmon_pwm_enable:
-+		if (val < 0 || val > 2) {
-+			ret = -EINVAL;
-+			break;
-+		}
-+		if (val == 0)
-+			ret = icue_link_set_data(drvdata, channel, 255);
-+		else if (val == 1 && subdev->pwm_set)
-+			ret = icue_link_set_data(drvdata, channel, subdev->pwm_value);
-+		else if (val == 2)
-+			ret = icue_link_reset_speed(drvdata, channel);
-+
-+		if (!ret) {
-+			subdev->pwm_enable = val;
-+			if (val != 2)
-+				schedule_delayed_work(&drvdata->keepalive_work,
-+						      msecs_to_jiffies(KEEPALIVE_INTERVAL_MS));
-+			else if (!icue_link_has_manual_pwm(drvdata))
-+				cancel_delayed_work(&drvdata->keepalive_work);
-+		}
-+		break;
-+	default:
-+		ret = -EOPNOTSUPP;
-+		break;
-+	}
-+
-+unlock_mutex:
-+	mutex_unlock(&drvdata->mutex);
-+	return ret;
-+}
-+
-+static umode_t icue_link_is_visible(const void *data, enum hwmon_sensor_types type, u32 attr,
-+				    int channel)
-+{
-+	const struct icue_link_device *drvdata = data;
-+
-+	if (channel >= drvdata->subdevice_count)
-+		return 0;
-+
-+	switch (type) {
-+	case hwmon_fan:
-+		if (!(drvdata->subdevice_list[channel].caps & CAP_SPEED))
-+			break;
-+
-+		switch (attr) {
-+		case hwmon_fan_input:
-+			return 0444;
-+		case hwmon_fan_label:
-+			return 0444;
-+		default:
-+			break;
-+		}
-+		break;
-+	case hwmon_temp:
-+		if (!(drvdata->subdevice_list[channel].caps & CAP_TEMP))
-+			break;
-+
-+		switch (attr) {
-+		case hwmon_temp_input:
-+			return 0444;
-+		case hwmon_temp_label:
-+			return 0444;
-+		default:
-+			break;
-+		}
-+		break;
-+	case hwmon_pwm:
-+		if (!(drvdata->subdevice_list[channel].caps & CAP_PWM))
-+			break;
-+
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			return 0644;
-+		case hwmon_pwm_enable:
-+			return 0644;
-+		default:
-+			break;
-+		}
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct hwmon_ops icue_link_hwmon_ops = {
-+	.is_visible = icue_link_is_visible,
-+	.read = icue_link_read,
-+	.read_string = icue_link_read_string,
-+	.write = icue_link_write,
-+};
-+
-+static const struct hwmon_channel_info * const icue_link_info[] = {
-+	HWMON_CHANNEL_INFO(chip,
-+			   HWMON_C_REGISTER_TZ),
-+	HWMON_CHANNEL_INFO(temp,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL
-+			),
-+	HWMON_CHANNEL_INFO(fan,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL
-+			),
-+	HWMON_CHANNEL_INFO(pwm,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE
-+			),
-+	NULL
-+};
-+
-+static const struct hwmon_chip_info icue_link_chip_info = {
-+	.ops = &icue_link_hwmon_ops,
-+	.info = icue_link_info,
-+};
-+
-+static int icue_link_raw_event(struct hid_device *hdev, struct hid_report *report, u8 *data,
-+			       int size)
-+{
-+	struct icue_link_device *drvdata = hid_get_drvdata(hdev);
-+	unsigned long flags;
-+
-+	if (!drvdata)
-+		return 0;
-+
-+	spin_lock_irqsave(&drvdata->wait_input_lock, flags);
-+	/* Ignore unrelated or malformed responses (e.g. from concurrent hidraw traffic) */
-+	if (!completion_done(&drvdata->wait_input) &&
-+	    size == IN_BUFFER_SIZE && data[2] == drvdata->expected_cmd) {
-+		memcpy(drvdata->in_buffer, data, IN_BUFFER_SIZE);
-+		complete_all(&drvdata->wait_input);
-+	}
-+	spin_unlock_irqrestore(&drvdata->wait_input_lock, flags);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Serializes hid_get/set_drvdata(), hwmon_dev publication, and PM callbacks
-+ * against probe/remove, since hid_driver_suspend()/resume()/reset_resume()
-+ * do not hold hdev's device lock.
-+ */
-+static DEFINE_MUTEX(icue_link_pm_lock);
-+
-+static int icue_link_probe(struct hid_device *hdev, const struct hid_device_id *id)
-+{
-+	struct icue_link_device *drvdata;
-+	struct device *hwmon_dev;
-+	struct hid_report *report;
-+	int ret;
-+
-+	drvdata = devm_kzalloc_obj(&hdev->dev, *drvdata);
-+	if (!drvdata)
-+		return -ENOMEM;
-+
-+	drvdata->out_buffer = devm_kmalloc(&hdev->dev, OUT_BUFFER_SIZE, GFP_KERNEL);
-+	if (!drvdata->out_buffer)
-+		return -ENOMEM;
-+
-+	drvdata->in_buffer = devm_kmalloc(&hdev->dev, IN_BUFFER_SIZE, GFP_KERNEL);
-+	if (!drvdata->in_buffer)
-+		return -ENOMEM;
-+
-+	ret = hid_parse(hdev);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * The device reports two separate descriptors, filter out the unused one
-+	 * by checking for the presence of an output report.
-+	 */
-+	report = hdev->report_enum[HID_OUTPUT_REPORT].report_id_hash[0];
-+	if (!report)
-+		return -ENODEV;
-+
-+	/*
-+	 * Prevent USB runtime autosuspend while bound so manual fan speeds and
-+	 * hid_hw_output_report() are not disrupted while the system is running.
-+	 */
-+	ret = hid_hw_power(hdev, PM_HINT_FULLON);
-+	if (ret)
-+		return ret;
-+
-+	ret = hid_hw_start(hdev, HID_CONNECT_HIDRAW);
-+	if (ret)
-+		goto hw_power;
-+
-+	ret = hid_hw_open(hdev);
-+	if (ret)
-+		goto hw_stop;
-+
-+	drvdata->hdev = hdev;
-+	mutex_init(&drvdata->mutex);
-+	spin_lock_init(&drvdata->wait_input_lock);
-+	init_completion(&drvdata->wait_input);
-+	INIT_DELAYED_WORK(&drvdata->keepalive_work, icue_link_keepalive_work);
-+
-+	mutex_lock(&icue_link_pm_lock);
-+	hid_set_drvdata(hdev, drvdata);
-+	mutex_unlock(&icue_link_pm_lock);
-+
-+	hid_device_io_start(hdev);
-+
-+	ret = icue_link_get_fw_version(drvdata);
-+	if (ret)
-+		goto hw_close;
-+
-+	ret = icue_link_parse_subdevices(drvdata);
-+	if (ret)
-+		goto hw_close;
-+
-+	hwmon_dev = hwmon_device_register_with_info(&hdev->dev,
-+						    "corsair_icue_link",
-+						    drvdata,
-+						    &icue_link_chip_info,
-+						    NULL);
-+	if (IS_ERR(hwmon_dev)) {
-+		ret = PTR_ERR(hwmon_dev);
-+		goto hw_close;
-+	}
-+
-+	/*
-+	 * Publish hwmon_dev last under icue_link_pm_lock; PM callbacks check
-+	 * hwmon_dev so they ignore the device while probe is still running.
-+	 */
-+	mutex_lock(&icue_link_pm_lock);
-+	drvdata->hwmon_dev = hwmon_dev;
-+	mutex_unlock(&icue_link_pm_lock);
-+
-+	return 0;
-+
-+hw_close:
-+	hid_device_io_stop(hdev);
-+	mutex_lock(&icue_link_pm_lock);
-+	hid_set_drvdata(hdev, NULL);
-+	mutex_unlock(&icue_link_pm_lock);
-+	hid_hw_close(hdev);
-+hw_stop:
-+	hid_hw_stop(hdev);
-+hw_power:
-+	hid_hw_power(hdev, PM_HINT_NORMAL);
-+
-+	return ret;
-+}
-+
-+static int icue_link_suspend(struct hid_device *hdev, pm_message_t message)
-+{
-+	struct icue_link_device *drvdata;
-+
-+	/* Reject runtime autosuspend; only system suspend should put the hub in HW mode */
-+	if (PMSG_IS_AUTO(message))
-+		return -EBUSY;
-+
-+	mutex_lock(&icue_link_pm_lock);
-+
-+	drvdata = hid_get_drvdata(hdev);
-+	if (!drvdata || !drvdata->hwmon_dev)
-+		goto unlock_pm;
-+
-+	/*
-+	 * Mark suspended before cancelling keepalive_work so neither the
-+	 * worker nor icue_link_write() can re-arm it, and drop drvdata->mutex
-+	 * around cancel_delayed_work_sync() to avoid deadlocking with the worker.
-+	 */
-+	mutex_lock(&drvdata->mutex);
-+	drvdata->suspended = true;
-+	mutex_unlock(&drvdata->mutex);
-+
-+	cancel_delayed_work_sync(&drvdata->keepalive_work);
-+
-+	/* Best-effort: returning an error here aborts system suspend and skips resume */
-+	mutex_lock(&drvdata->mutex);
-+	icue_link_enter_hw_mode(drvdata);
-+	mutex_unlock(&drvdata->mutex);
-+
-+unlock_pm:
-+	mutex_unlock(&icue_link_pm_lock);
-+	return 0;
-+}
-+
-+static int icue_link_resume(struct hid_device *hdev)
-+{
-+	struct icue_link_device *drvdata;
-+	int ret = 0;
-+
-+	mutex_lock(&icue_link_pm_lock);
-+
-+	drvdata = hid_get_drvdata(hdev);
-+	if (!drvdata || !drvdata->hwmon_dev)
-+		goto unlock_pm;
-+
-+	mutex_lock(&drvdata->mutex);
-+	drvdata->suspended = false;
-+	drvdata->last_read_speed = get_jiffies_64() - HZ - 1;
-+	drvdata->last_read_temperature = get_jiffies_64() - HZ - 1;
-+	ret = icue_link_apply_manual_speeds(drvdata, -1);
-+	if (!ret && icue_link_has_manual_pwm(drvdata))
-+		schedule_delayed_work(&drvdata->keepalive_work,
-+				      msecs_to_jiffies(KEEPALIVE_INTERVAL_MS));
-+	mutex_unlock(&drvdata->mutex);
-+
-+unlock_pm:
-+	mutex_unlock(&icue_link_pm_lock);
-+	return ret;
-+}
-+
-+static void icue_link_remove(struct hid_device *hdev)
-+{
-+	struct icue_link_device *drvdata;
-+	struct device *hwmon_dev = NULL;
-+
-+	/*
-+	 * Clear hwmon_dev first to fence off PM callbacks while keeping
-+	 * hdev's drvdata intact so raw_event() still receives the reply
-+	 * to icue_link_enter_hw_mode() below.
-+	 */
-+	mutex_lock(&icue_link_pm_lock);
-+	drvdata = hid_get_drvdata(hdev);
-+	if (drvdata) {
-+		hwmon_dev = drvdata->hwmon_dev;
-+		drvdata->hwmon_dev = NULL;
-+	}
-+	mutex_unlock(&icue_link_pm_lock);
-+
-+	/*
-+	 * Re-enable HID input before teardown so any in-flight sysfs read or
-+	 * keepalive command finishes cleanly instead of stalling until timeout.
-+	 */
-+	if (drvdata)
-+		hid_device_io_start(hdev);
-+
-+	if (hwmon_dev)
-+		hwmon_device_unregister(hwmon_dev);
-+
-+	if (drvdata) {
-+		disable_delayed_work_sync(&drvdata->keepalive_work);
-+
-+		icue_link_enter_hw_mode(drvdata);
-+		hid_device_io_stop(hdev);
-+	}
-+
-+	hid_hw_close(hdev);
-+	hid_hw_stop(hdev);
-+	hid_hw_power(hdev, PM_HINT_NORMAL);
-+
-+	mutex_lock(&icue_link_pm_lock);
-+	hid_set_drvdata(hdev, NULL);
-+	mutex_unlock(&icue_link_pm_lock);
-+}
-+
-+static const struct hid_device_id icue_link_devices[] = {
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_CORSAIR, USB_PRODUCT_ID_CORSAIR_ICUE_LINK) },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(hid, icue_link_devices);
-+
-+static struct hid_driver icue_link_driver = {
-+	.name = "corsair-icue-link",
-+	.id_table = icue_link_devices,
-+	.probe = icue_link_probe,
-+	.raw_event = icue_link_raw_event,
-+	.remove = icue_link_remove,
-+	.suspend = pm_ptr(icue_link_suspend),
-+	.resume = pm_ptr(icue_link_resume),
-+	.reset_resume = pm_ptr(icue_link_resume),
-+};
-+module_hid_driver(icue_link_driver);
-+
-+MODULE_AUTHOR("Sofia Schneider <sofia@schn.dev>");
-+MODULE_DESCRIPTION("Corsair iCUE LINK System Hub hwmon driver");
-+MODULE_LICENSE("GPL");
-
----
-base-commit: cc857992480e1d4a9a945bbdcc3c63770cac488e
-change-id: 20261226-corsair-icue-link-8be9b2c60401
-
-Best regards,
--- 
-Sofia Schneider <sofia@schn.dev>
-
+ A value has three parts, see ``struct bpf_reg_state``::
+ 
+@@ -281,6 +282,10 @@ goes with the largest offset: 82 - 60 = 22 bytes after r2 are checked::
+ This holds only for offsets up to 64K (``MAX_PACKET_OFF``). A helper that can
+ move the packet data makes all packet pointers unusable.
+ 
++``r`` goes with the largest offset. If the size of the access is the number that
++the program added, ``r`` is too small. Then the equations have the proof, see
++`A packet has a length`_.
++
+ A pointer also keeps how many bytes are checked from the start of the packet.
+ The log shows that as ``min_len``, if it is not ``r``. If the largest offset
+ gets below ``min_len``, ``r`` is at least ``min_len``::
+@@ -401,6 +406,9 @@ If the two states are joined, an error is almost sure, and it costs a pass. So
+ states with two types or two objects in a live xreg stay apart already in pass
+ 0, see ``bpf_hash_live_types()``. The same holds for a packet pointer with and
+ without checked bytes. Values of two maps that have a join to mem are joined.
++If the length of the packet is tracked, a state at a loop header that has no
++checked bytes can still prune one that has some, see
++``flow_prune_with_pkt_len()``.
+ 
+ N such xregs can make 2^N states. So this rule has a budget. If a pass is over
+ it, the pass joins from there on, and so do the next passes. The states that the
+@@ -597,9 +605,22 @@ cannot wrap::
+   if (len > left) goto out           len = sym1, sym2 = len - left, sym2 <= 0
+                                      so off + len = 64 + sym2 <= 64
+ 
+-An equation has a cost. So this jump makes sym2 only if left is a constant minus
+-a number, and len is in data_deps. If len is not there, the pass is imprecise.
+-Pass 0 has no deps, so this example needs pass 1.
++An equation has a cost. So this jump makes sym2 only if one of the operands is
++in data_deps. If none is there, the pass is imprecise. Pass 0 has no deps, so
++this example needs pass 1. If one of two numbers has only one value, there is no
++sym2: the range of the other one shows the same. There is also none if nothing
++can use one of the two after the jump. In a loop each trip would have two paths,
++so there one of two numbers must have an equation already. If the loop writes
++neither of them, another register or slot must have a copy of one, or one is a
++constant minus a number. If each trip gets both numbers from the trip before and
++changes them, as a binary search does, the loop must subtract a register from
++one of them or one of them from a register, or one is a constant minus a number.
++Two pointers to one object need no equation before the jump and no subtraction.
++None of these limits is for packet pointers. A jump that compares them guards
++the accesses behind it, so control_deps count there too.
++
++A pointer minus a pointer to the same object is a number too: the difference of
++their offsets.
+ 
+ A jump can compare a number with its low 32 bits. Code with no 32-bit insns does
+ that to test the carry of a sum::
+@@ -625,8 +646,134 @@ largest size do not have to go together::
+   equations      sym0        800 - sym0    800
+ 
+ The check asks the equations for the largest sum. It does that for map_value, fp
+-and mem. It does not do that for packets: their checked bytes are relative to
+-the pointer.
++and mem. A packet has no constant size, see below.
++
++One equation is not always enough. The check replaces the syms of the sum with
++the other side of the equations that have them, one after another. See
++``max_of_sum()``::
++
++  __u16 off, len, i;
++  if (off + len > 64) return;        sum = off + len, sum <= 64
++  if (i >= len) return;              sym0 = i - len,  sym0 < 0
++  buf[off + i]                       off + i = off + len + sym0
++                                             = sum + sym0        < 64
++
++Each of these forms is the same number. So the smallest bound holds, and the
++search can stop at any time. It starts with the steps that make the sum shorter.
++Then it allows one step that does not, and then two. It looks at 64 forms at
++most, and only if the ranges have no proof for an access. For a size that is not
++a constant, of a call that gets a pointer to the stack, it always runs, because
++the bytes that the call can use are marked. The same holds for a pointer to a map
++value with a lock, a timer or a kptr, because the call must not reach it. For the
++offset of a pointer it runs only if the range leaves the whole stack or the whole
++map value. So ``buf[a + b]`` can still be refused if a lock is behind ``buf``.
++
++Without ``CAP_PERFMON`` the equations bound the size of a call, but not the
++offset of a pointer, and they prove no access to a packet: the CPU can go on
++behind a jump that it guessed wrong.
++
++A packet has a length
++---------------------
++
++The length of the packet is a number that no register has: ``data_end`` minus
++the start of the packet. It has its own xreg, the log shows it as ``pkt_len``.
++A compare with ``data_end`` is a compare of an offset with the length::
++
++  end = p + len                      p = 14, end = 14 + len
++  if (end > data_end) return         sym0 = 14 + len - pkt_len, sym0 <= 0
++  csum(p, len)                       14 + len - pkt_len = sym0 <= 0
++
++``data_end - p`` is the length minus the offset of p. An access is safe if its
++end minus the length is not above 0. The check asks that only if ``r`` is too
++small.
++
++The linear data of a packet is one allocation, so the length is at most
++``MAX_PKT_LEN``. It is never below 0. The verifier relies on both limits, so code
++that sets ``data`` and ``data_end`` for a program has to keep to them. Native XDP
++drivers trust the length that the device reports.
++
++In a jump that tests the order, the offset of the pointer must be in
++0..2 * ``MAX_PKT_LEN``, that is less than 1 GB. No packet is in the last GB of
++the address space. So the address of the pointer does not wrap, and the order of
++the addresses is the order of the numbers. LoongArch can have a packet there, so
++its limit is 64K. A helper that can move the packet data deletes the equation of
++the length: the next ``data_end`` is another number.
++
++A loop over a packet needs no other bound than its end::
++
++  for (p = data; p + 8 <= data_end; p += 8)
++    sum += *(u64 *)p;
++
++At the first join of the loop header p is 0 in one state and 8 in the other, and
++the smallest length is 8 larger in the second state too. So the join has
++p = 8 * k and a length of at least 8 * k, see `The trip index`_. The next join
++lets p grow to ``MAX_PKT_LEN``. Behind the jump p + 8 is not above the length,
++so p is not above ``MAX_PKT_LEN`` after the addition, and the join after that
++finds nothing new. The cost does not depend on the size of a packet.
++
++The compiler can keep p + 8 in the register. Then p is a step behind the end at
++the header, and it grows to a second threshold: 2 * ``MAX_PKT_LEN`` minus 64K.
++A step of less than 64K stays in the range where the addresses have the order of
++the offsets, so the jump against ``data_end`` still counts.
++
++The checked range of a pointer can get smaller in each trip, if the loop checks
++another pointer than the one that it moves. After 16 joins that made a range
++smaller, each one takes half of the bytes that are left. The last 64 go one by
++one: a check in the loop, mostly for a few bytes, can keep them. If none is left
++after the pointer, only the bytes that are checked from the start of the packet
++stay. A pointer to metadata keeps all, because no length can prove the access
++instead. So do all packet pointers without ``CAP_PERFMON``.
++
++A trip over the packet takes at least one byte. So if no jump limits the trip
++index k, and there is an equation for the length, the threshold of k is
++``MAX_PKT_LEN``. Then 8 * k in the first loop above does not wrap, the jump lowers
++k, and the loop has a trip count.
++
++For the compiler ``__sk_buff->data`` and ``xdp_md->data`` are 32-bit numbers. It
++can compare two of them with a 32-bit jump, and the lower halves of two pointers
++do not have the order of the pointers. The verifier makes it a 64-bit jump if
++both registers have packet pointers on every path to the jump.
++
++What it does not know:
++
++* the metadata of an XDP program, the bytes from ``data_meta`` to ``data``. There
++  a constant check has to show the bytes, as before
++* ``n = bpf_ntohs(x)``, one check of n records, and then a loop up to n. The
++  compiler tests x for 0 before the loop, and this does not show that n is not
++  0. ``barrier_var(n)`` before the check or a check in each trip works
++* a length that a function returns, if the function is checked on its own. A
++  static function that gets no pointer other than the context is
++* a packet pointer after a 32-bit move, ``w2 = w1``. clang can make one for
++  ``__u32 len = data_end - data``. A 64-bit length works
++* a second check of a pointer that was behind ``data_end`` in an earlier one, as
++  after a loop with a ``break``: ``for (; p + 4 <= data_end; p += 4)`` and then
++  ``if (p + 1 <= data_end)``. Such a program can be refused
++* a sum with a large number: ``if (data + off + len > data_end)`` with any u32
++  in off. ``if (off > data_end - data - len)`` works for any u32 in off and len,
++  because the compare is signed. With an unsigned compare the program must check
++  first that len is not above the length
++* ``if (data_end - data != len) return;``. Outside of a loop only an ordered
++  compare makes an equation of two numbers. ``if (data + len != data_end)
++  return;`` works
++* the length after a call that can move the data, also if the call fails
++* two nested loops over the packet that start at a constant offset, if the inner
++  one starts at the pointer of the outer one and runs to ``data_end`` too, and its
++  step is not a multiple of the step of the outer one. The verifier walks it trip
++  by trip and gives up
++* two pointers with one step, if one is compared with ``data_end`` and the other
++  one starts a step or more ahead of it and loads behind itself, as ``b[-8]``. If
++  they start at a variable offset, less than a step can be enough
++* a pointer that moves by another amount in each trip, as w in
++  ``if (v & 1) *w++ = v;``, if only another one is tested. Such a loop can be
++  refused if w can move as far as the tested one in a trip, if an insn behind the
++  loop uses w, or if they start at a variable offset
++* a loop with two exits, if only the first trip can take one of them and an insn
++  behind it is safe only for this reason. If the tested pointer starts at a
++  constant offset, the verifier peels the first trip and forgets the length after
++  it. So it does not see that later trips cannot leave there. This and the two
++  above can need millions of insns before the verifier gives up
++* ``if (p + a + b > data_end || i >= b) return; p[a + i];`` if no insn uses b
++  later. An equation has three numbers, and without b this one needs four.
+ 
+ A join guesses them
+ -------------------
+@@ -1596,7 +1743,10 @@ Other limits:
+ ``LOOP_STACK_SIZE``      16 nested loops in a function
+ ``MAX_BPF_STACK``        512 bytes of stack; 2048 if the JIT supports it
+ ``BPF_MAX_VAR_OFF``      a pointer that can be 2^29 away gives no access without
+-                         a fault handler
++                         a fault handler; for a packet pointer the offset of the
++                         access counts
++``MAX_PKT_LEN``          a packet has less than 2^29 bytes of linear data
++``MAX_FORMS``            64 forms of a sum in the search for a bound
+ ``BPF_MAX_TRIPS``        a loop gets ``may_goto`` if k can be above 2^32
+ =======================  =======================================================
+ 
+@@ -1816,5 +1966,6 @@ unreadable          an xreg without a value: an insn that reads it is unproven
+ unwind              leave a function with ``unwind_exit``
+ walk                one check of the body of a loop
+ widen               move a bound that grows to a threshold
+-xreg                a register, a stack slot or the trip index of a loop
++xreg                a register, a stack slot, the trip index of a loop or the
++                    length of the packet
+ ==================  ============================================================
