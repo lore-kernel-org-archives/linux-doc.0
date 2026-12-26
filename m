@@ -1,109 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798262680;
-	b=Sy+p1HKU1/Fu7+uH19m8aWKGB8yujwYCoed2wf4LbOLoTA2C68NzcSoFLh+4IC8LxW0d
-	 YWk1R5XwuTF3+nz8897jSgORyyNrgZtRI1KtEkltId4DF88Of8j7uOrIH3aFUmfiFKXJU
-	 7BkA5m7PEa4bDWkOWIITCLY1eQZEmTTxA6XTmwgEBsyrZ1ijfERN2zX71NAH5MNOgl4W7
-	 WOW0CqpeTtQh9HdXucJ8wV89uc9wyAm6EfN4KGNKn8fDKqSaTUeqXmUwBnqY/rzIgyiTM
-	 WcaCVu6tIpLrXzI63//ecbYHSruiAksU1z61tYIpSroDzhTa+JHSfmIsOuTncVmdJCw==
+	t=1798272156;
+	b=4RHGYOJHdgDUjHw+IRRQT6u6O25qjHEd+dtVFzzmQn8HcPDIKkv++CD2pn2uonepRqNd
+	 QLj5pu2uiAVr+0ST10EbvXJkWI/fU+TruJuXwHqNSqHXcxI7NZtKLV0UzfMV+sHemPBdj
+	 mcD6zW+EjWFWlBAULz0VnWxJDvtELpgz4uaJoTv8UrYnUtoFH4qbo9Q/YQ7aMx2+rWMhi
+	 rwbJDIFZJFjx0L4qWwPYysYJTmUA4eI/Zq9CFqE89moOYGk0UL4fVrqSp6T3pR01YIwfO
+	 9hoCrqfKJD2pjGUhpsUUh+r0GvQM5EgGgwKbHES5gyaiN7roNyk4HZqKLOtsea4I2yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798262680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ExcqbgCl+qxtH5ytNOIf8S4BkgK9yA7AFjAi5yP4TVk=;
-	b=WM01HbtLKGVtqcUvh7Ak3cP1GysGu3fGBgWjr7kV813EDXYQsBZrsovj/7nF+BeXD5uB
-	 kjbT514jq6dlA6tqGeq+4K1gsON5Hyts0Dkj66HqCEkRNjbDBs1Y7UVCXtyG10ZwBce8e
-	 8tuEpLsZBn9boV/1F5dDlFbzSL2m0kKjX+hgghxb4EHh9LjbG/li6kLXmlqNNRFPKkkJs
-	 lCGAoTtLjKB7P1uxnTPTH520hDDAXPtGtyCYbJqd54x07gFJ8B+wZbQFmd1K8sUbKFODV
-	 KnSo7VzrqOkEG4FoSSrqaOOvIdBXvN252wnSaUPmveCakiTiOic6+QhWhDAANYppGfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798272156;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=cxeUOG59CczYnTfzuGb769d9iDVphFsathXVHbNBIOY=;
+	b=QF5wMnYBRNYQoaBiUriH/qW4nE/WsKsHrHqk+03r/n4+lcP3QVGjejMwTQ0I3OGY7kXE
+	 BZ6PJc0YYzCNHKEQyxO8JMwHzqlMINC+jrfu1A606I7feoHXb6W34Wj5y7tSSYhvdJt/+
+	 XIZ7DkJTnXNLXp1KiC07Dgz8zxJlOZ4t0LvKcX6WBxIejF/tf9wY9BBILkn4HaTI2V24y
+	 Yl7RlSQSbf3z6zzlDzRtZQiepuFS0Ov2jNSx4RY0x3TvsAV27E0pvWnZjuCjolQGFUDfD
+	 yTfdNLPdQW5c5q0zjJmdOPBcSGTBfabG1VxaN7dhiAW1szGFZ9HOXoHky0Hk8FJADbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YH4FJZY0;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=vbK7UFVq;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E26606A697
-	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 05:24:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E26606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6F3606A321;
+	Sat, 26 Dec 2026 08:02:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6F3606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YH4FJZY0
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bb7f66702fso1764098a91.2
-        for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 21:24:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798262679; x=1798867479; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ExcqbgCl+qxtH5ytNOIf8S4BkgK9yA7AFjAi5yP4TVk=;
-        b=YH4FJZY0upvJTUpXmjaCdZdlUacabtaIyggRPkBqdsb989bFpWanTMTAJC51+VbD1K
-         ft5yC3P8kpC+bLpP/50V4dxmrme9CnASEjDUDR3mQLheW+ZEi0xTWTaBDibrjmXiqyr8
-         EPGv3ydCa8XT9oZ4FdqeRbwotGxgNC4LIdIrOj/o2T7Gi7bN+40FHhdnqcaWB9AFQTX2
-         z4PE1Z0KNUupehW0Cmi98GMhGR6iPyXSgO6uHBxICxtJ8K19qW1q60x9BZzPab+k7iAo
-         3+bPQW+FHA9BCTy6gtLky4ZZTeHSemqzsUncw8Y7DqoWCf0/RgvzR1/NnOGDvAecy0Va
-         7k8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798262679; x=1798867479;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ExcqbgCl+qxtH5ytNOIf8S4BkgK9yA7AFjAi5yP4TVk=;
-        b=CZHYYYtPUdmEAv18z89GY/e+FetyWUKA99BAOkWBEDkMZpFPE24filB3huUtGbGPYI
-         OR1RRq+Z2JzLhLhjm0F4YxAEgS5SM95tjl1OO+sIujzhXTF4sAUA6vgph2l9XS+LUxGO
-         FhUu1cSjUy729OgaFJ2BTvBhQ2Tnq4vyIlNqoHlSQbyfNVu3a7f0qpV/2lfBsJsQVZII
-         f/io3jAFWnEMd2JOg77ljC5TvbnriycUjh62vjOCdODGJJ9NzKivSCTk7+vTox3QBzV/
-         Yh9nPPpS8GX4FRPuuGXdaJy5pLUFH5qqzpmhGRrDUOrplbrY70EkcTCowryEJCnogtge
-         xW2Q==
-X-Forwarded-Encrypted: i=1; AL+hErFDSZvVJR253GtT/0IQ+h9/ZOve7SHWrrFK5P/mR+U9phwLfRGSZ3yqvP04onDRs/w9mL/ZGNL46R0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEXOpn2ids9ppwCaJ+mg3alLP0TLindEkuDlkvkj8109jzuuUI
-	rGZ6S1TNtUITaWBbKTwsI4/5TWm5+jtBfN/rY8+r09yPTyNsxxkjUHv1
-X-Gm-Gg: AZFdTZf9kHijM1iAAS8sLNS+Iyi+kbNJKaX8PvjFo8P4vlgBZLRCc/8aDVHaWCz1DGN
-	19yr+kz6Ird+q8LLEdlMgm9hXT8iDooNgo2BZK7/QyCB7UeipByE1QDKgLPrNQsm+z7sgKcV2Fa
-	HIoV5h6+R7RZ2CrqIgmcdnBN7a2dkKXSK5ryStkXDbFGCsEmT9JdsyRYNOr8WlFSguLkVDBqvLi
-	1kDgwJeVsUY4Lp74fKBQ60LZ0kdkv06wjzLqluKiCc4/HSa4aTnmOP3GGff2vqWReAwq1IsHZJk
-	7hual7CIVuKVZWxC1CqQ97jkhB5v6aO6mT0Q3zBkEnksUpOt5uIn0/cxGdzKE1HJPJrHw0Axgmz
-	vyEHrO5izjg12f253m9+lCD3Jn0Q80WkJuMGFlSF79+Z/iXAQQxBR93DVHLUkn5tbl+6CiOhGW6
-	IXkw0eRB0AqSbCfK3XZ1MOw6xwl2p9Im5AXqVxBr7cVI9n0p0wfY6ku7WYmktSYk3oxaviAake/
-	ifg1cZUtyiA4PwmQVYnKlml7/q5cBtF6MirzqxPHMJDSeorN/lxKXV82AE0VqiDT51pTwyRvxlV
-	AGy9K/EM2dS/C+QecJlaTRgSBDnbQouci4sAwjwkQH8Wz9afhTy0t7a7g3iuDe7BFrAEp4R/yM/
-	r8ulyxCP/azzssyed43BG0+IHOp3Ha1py8w==
-X-Received: by 2002:a17:90b:1dcd:b0:3b9:6a50:d4c9 with SMTP id 98e67ed59e1d1-3bbbb4c6d7amr10210486a91.47.1798262678956;
-        Fri, 25 Dec 2026 21:24:38 -0800 (PST)
-Received: from localhost (144.34.225.111.16clouds.com. [144.34.225.111])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afb7besm36520361a91.4.2026.12.25.21.24.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 21:24:38 -0800 (PST)
-From: Lai Jiangshan <jiangshanlai@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Will Deacon <will@kernel.org>,
-	Boqun Feng <boqun@kernel.org>
-Cc: Waiman Long <longman@redhat.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	David Gow <david@davidgow.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	Lai Jiangshan <jiangshan.ljs@antgroup.com>
-Subject: [PATCH 6/6] locking/mutex: Use a clist for the waiters
-Date: Sat, 26 Dec 2026 13:24:16 +0800
-Message-Id: <20261226052416.87131-7-jiangshanlai@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <20261226052416.87131-1-jiangshanlai@gmail.com>
-References: <20261226052416.87131-1-jiangshanlai@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=vbK7UFVq
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=cxeUOG59CczYnTfzuGb769d9iDVphFsathXVHbNBIOY=;
+	b=vbK7UFVq2HozYqwQLaFkaGBDrpyve2dPWS1MonLPrKNl8sOMDrwLSSM2AKih858m1rryGaJGS
+	j7I/jOhQjP94ZTqtFR2gQNeLMefBxsuDkfyQlfpXIAtf+SJ7KUrRHkhq7lMS2aY69EggOcpfDG7
+	go8v+mazzcaauZq5fGJS+Qk=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQz1GdfznTV6;
+	Sat, 26 Dec 2026 16:00:59 +0800 (CST)
+Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
+	by mail.maildlp.com (Postfix) with ESMTPS id 266DC40563;
+	Sat, 26 Dec 2026 16:02:33 +0800 (CST)
+Received: from huawei.com (10.50.163.32) by kwepemr100010.china.huawei.com
+ (7.202.195.125) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
+ 2026 16:02:32 +0800
+From: Tian Zheng <zhengtian10@huawei.com>
+To: <pbonzini@redhat.com>, <corbet@lwn.net>, <catalin.marinas@arm.com>,
+	<will@kernel.org>, <maz@kernel.org>, <oupton@kernel.org>,
+	<zhengtian10@huawei.com>
+CC: <seanjc@google.com>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
+	<mark.rutland@arm.com>, <fuad.tabba@linux.dev>, <joey.gouly@arm.com>,
+	<seiden@linux.ibm.com>, <suzuki.poulose@arm.com>, <yuzenghui@huawei.com>,
+	<kvm@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	<linuxarm@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
+	<caijian18@h-partners.com>, <chenxuebin4@huawei.com>,
+	<tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
+	<yezhenyu2@huawei.com>, <yubihong@huawei.com>, <leo.bras@arm.com>
+Subject: [PATCH v6 08/13] KVM: arm64: Handle HDBSS faults
+Date: Sat, 26 Dec 2026 16:02:18 +0800
+Message-ID: <20261226080223.1666764-9-zhengtian10@huawei.com>
+X-Mailer: git-send-email 2.33.0
+In-Reply-To: <20261226080223.1666764-1-zhengtian10@huawei.com>
+References: <20261226080223.1666764-1-zhengtian10@huawei.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -114,267 +81,113 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemr100010.china.huawei.com (7.202.195.125)
 
-From: Lai Jiangshan <jiangshan.ljs@antgroup.com>
+From: Eillon <yezhenyu2@huawei.com>
 
-struct mutex points to its first waiter, and the waiters are linked into
-a circular list without a head. __mutex_add_waiter(),
-__mutex_remove_waiter() and the __ww_waiter_*() iterators open code the
-handling of that list.
+Once the buffer is full, hardware stops promoting writable-clean
+descriptors and raises a stage-2 Permission fault with
+ESR_EL2.ISS2.HDBSSF instead. Failed HDBSS accesses, such as external
+aborts and granule protection faults, are reported the same way.
 
-This is the layout of a compact list (clist). Replace the first_waiter
-pointer with a struct clist_head and use the clist functions instead of
-the open coded list handling. The list head gets back the name wait_list
-which it had before commit 25500ba7e77c ("locking/mutex: Remove the
-list_head from struct mutex"), and __mutex_waiter_is_first() comes back
-as well. The size of struct mutex does not change.
+Dispatch from kvm_handle_guest_abort() via the new esr_iss2_is_hdbssf()
+helper. FSC == OK means the exit path already flushed, so resume the
+guest. Any other FSC is an error, so clear it and report -EFAULT.
 
-In __mutex_lock_common(), check whether the waiter is first after
-reacquiring wait_lock. Both the handoff request and the decision to
-spin use the result under wait_lock, so there is no need to sample
-the head of the queue before taking the lock.
-
-clist_del() poisons the list pointers of every waiter it removes, while
-the open coded version left the last waiter linked to itself. Nothing
-uses the list pointers of a waiter after it has been removed, and
-debug_mutex_remove_waiter() reinitializes them.
-
-No functional change intended.
-
-Signed-off-by: Lai Jiangshan <jiangshan.ljs@antgroup.com>
+Signed-off-by: Eillon <yezhenyu2@huawei.com>
+Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
 ---
- include/linux/mutex.h        |  4 +--
- include/linux/mutex_types.h  |  2 +-
- kernel/locking/mutex-debug.c |  2 +-
- kernel/locking/mutex.c       | 51 ++++++++++++++----------------------
- kernel/locking/ww_mutex.h    | 27 +++----------------
- 5 files changed, 27 insertions(+), 59 deletions(-)
+ arch/arm64/include/asm/esr.h           |  5 +++++
+ arch/arm64/include/asm/kvm_dirty_bit.h |  1 +
+ arch/arm64/kvm/dirty_bit.c             | 25 +++++++++++++++++++++++++
+ arch/arm64/kvm/mmu.c                   |  4 ++++
+ 4 files changed, 35 insertions(+)
 
-diff --git a/include/linux/mutex.h b/include/linux/mutex.h
-index 734048c02f4f5..fee6b11f98dc7 100644
---- a/include/linux/mutex.h
-+++ b/include/linux/mutex.h
-@@ -12,7 +12,7 @@
- #define __LINUX_MUTEX_H
- 
- #include <asm/current.h>
--#include <linux/list.h>
-+#include <linux/clist.h>
- #include <linux/spinlock_types.h>
- #include <linux/lockdep.h>
- #include <linux/atomic.h>
-@@ -79,7 +79,7 @@ do {									\
- #define __MUTEX_INITIALIZER(lockname) \
- 		{ .owner = ATOMIC_LONG_INIT(0) \
- 		, .wait_lock = __RAW_SPIN_LOCK_UNLOCKED(lockname.wait_lock) \
--		, .first_waiter = NULL \
-+		, .wait_list = CLIST_HEAD_INIT \
- 		__DEBUG_MUTEX_INITIALIZER(lockname) \
- 		__DEP_MAP_MUTEX_INITIALIZER(lockname) }
- 
-diff --git a/include/linux/mutex_types.h b/include/linux/mutex_types.h
-index 24ed599fdda88..f52685d3eb638 100644
---- a/include/linux/mutex_types.h
-+++ b/include/linux/mutex_types.h
-@@ -44,7 +44,7 @@ context_lock_struct(mutex) {
- #ifdef CONFIG_MUTEX_SPIN_ON_OWNER
- 	struct optimistic_spin_queue osq; /* Spinner MCS lock */
- #endif
--	struct mutex_waiter	*first_waiter __guarded_by(&wait_lock);
-+	struct clist_head	wait_list __guarded_by(&wait_lock);
- #ifdef CONFIG_DEBUG_MUTEXES
- 	void			*magic;
- #endif
-diff --git a/kernel/locking/mutex-debug.c b/kernel/locking/mutex-debug.c
-index 785decd9d0c0e..8777546ff1d29 100644
---- a/kernel/locking/mutex-debug.c
-+++ b/kernel/locking/mutex-debug.c
-@@ -37,7 +37,7 @@ void debug_mutex_lock_common(struct mutex *lock, struct mutex_waiter *waiter)
- void debug_mutex_wake_waiter(struct mutex *lock, struct mutex_waiter *waiter)
- {
- 	lockdep_assert_held(&lock->wait_lock);
--	DEBUG_LOCKS_WARN_ON(!lock->first_waiter);
-+	DEBUG_LOCKS_WARN_ON(clist_empty(&lock->wait_list));
- 	DEBUG_LOCKS_WARN_ON(waiter->magic != waiter);
- }
- 
-diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
-index 942a939cee957..c547e86a41ea4 100644
---- a/kernel/locking/mutex.c
-+++ b/kernel/locking/mutex.c
-@@ -47,7 +47,7 @@ static void __mutex_init_generic(struct mutex *lock)
- {
- 	atomic_long_set(&lock->owner, 0);
- 	scoped_guard (raw_spinlock_init, &lock->wait_lock) {
--		lock->first_waiter = NULL;
-+		INIT_CLIST_HEAD(&lock->wait_list);
- 	}
- #ifdef CONFIG_MUTEX_SPIN_ON_OWNER
- 	osq_lock_init(&lock->osq);
-@@ -197,6 +197,13 @@ static inline void __mutex_clear_flag(struct mutex *lock, unsigned long flag)
- 	atomic_long_andnot(flag, &lock->owner);
- }
- 
-+static inline bool
-+__mutex_waiter_is_first(struct mutex *lock, struct mutex_waiter *waiter)
-+	__must_hold(&lock->wait_lock)
+diff --git a/arch/arm64/include/asm/esr.h b/arch/arm64/include/asm/esr.h
+index a584f88dbaf9..1c6c323afad9 100644
+--- a/arch/arm64/include/asm/esr.h
++++ b/arch/arm64/include/asm/esr.h
+@@ -438,6 +438,11 @@
+ #ifndef __ASSEMBLER__
+ #include <linux/types.h>
+
++static inline bool esr_iss2_is_hdbssf(unsigned long esr)
 +{
-+	return clist_is_first(&waiter->list, &lock->wait_list);
++	return !!(ESR_ELx_ISS2(esr) & ESR_ELx_HDBSSF);
 +}
 +
- /*
-  * Add @waiter to the @lock wait_list and set the FLAG_WAITERS flag if it's
-  * the first waiter.
-@@ -209,46 +216,26 @@ __mutex_add_waiter(struct mutex *lock, struct mutex_waiter *waiter,
- 		   struct mutex_waiter *pos)
- 	__must_hold(&lock->wait_lock)
+ static __always_inline bool esr_trap_is_iabt(unsigned long esr)
  {
--	struct mutex_waiter *first = lock->first_waiter;
--
- 	hung_task_set_blocker(lock, BLOCKER_TYPE_MUTEX);
- 	debug_mutex_add_waiter(lock, waiter, current);
- 
- 	if (pos) {
--		/*
--		 * Insert @waiter before @pos.
--		 */
--		list_add_tail(&waiter->list, &pos->list);
--		/*
--		 * If @pos == @first, then @waiter will be the new first.
--		 */
--		if (pos == first)
--			lock->first_waiter = waiter;
--		return;
--	}
--
--	if (first) {
--		list_add_tail(&waiter->list, &first->list);
-+		clist_add_before(&waiter->list, &pos->list, &lock->wait_list);
- 		return;
- 	}
- 
--	INIT_LIST_HEAD(&waiter->list);
--	lock->first_waiter = waiter;
--	__mutex_set_flag(lock, MUTEX_FLAG_WAITERS);
-+	clist_add_tail(&waiter->list, &lock->wait_list);
-+	if (__mutex_waiter_is_first(lock, waiter))
-+		__mutex_set_flag(lock, MUTEX_FLAG_WAITERS);
+ 	return ESR_ELx_EC(esr) == ESR_ELx_EC_IABT_LOW;
+diff --git a/arch/arm64/include/asm/kvm_dirty_bit.h b/arch/arm64/include/asm/kvm_dirty_bit.h
+index 5d89cfe99986..0b5c0f98a518 100644
+--- a/arch/arm64/include/asm/kvm_dirty_bit.h
++++ b/arch/arm64/include/asm/kvm_dirty_bit.h
+@@ -24,6 +24,7 @@ static inline bool kvm_hdbss_enabled(struct kvm *kvm)
  }
- 
- static void
- __mutex_remove_waiter(struct mutex *lock, struct mutex_waiter *waiter)
- 	__must_hold(&lock->wait_lock)
- {
--	if (list_empty(&waiter->list)) {
-+	if (clist_is_singular(&lock->wait_list))
- 		__mutex_clear_flag(lock, MUTEX_FLAGS);
--		lock->first_waiter = NULL;
--	} else {
--		if (lock->first_waiter == waiter)
--			lock->first_waiter = list_next_entry(waiter, list);
--		list_del(&waiter->list);
--	}
-+	clist_del(&waiter->list, &lock->wait_list);
- 
- 	debug_mutex_remove_waiter(lock, waiter, current);
- 	hung_task_clear_blocker();
-@@ -369,7 +356,7 @@ bool ww_mutex_spin_on_owner(struct mutex *lock, struct ww_acquire_ctx *ww_ctx,
- 	 * Similarly, stop spinning if we are no longer the
- 	 * first waiter.
- 	 */
--	if (waiter && data_race(lock->first_waiter != waiter))
-+	if (waiter && data_race(!__mutex_waiter_is_first(lock, waiter)))
- 		return false;
- 
- 	return true;
-@@ -725,9 +712,8 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
- 
- 		schedule_preempt_disabled();
- 
--		first = lock->first_waiter == &waiter;
--
- 		raw_spin_lock_irqsave(&lock->wait_lock, flags);
-+		first = __mutex_waiter_is_first(lock, &waiter);
- 		raw_spin_lock(&current->blocked_lock);
- 		/*
- 		 * As we likely have been woken up by task
-@@ -779,7 +765,8 @@ __mutex_lock_common(struct mutex *lock, unsigned int state, unsigned int subclas
- 		 * Wound-Wait; we stole the lock (!first_waiter), check the
- 		 * waiters as anyone might want to wound us.
- 		 */
--		if (!ww_ctx->is_wait_die && lock->first_waiter != &waiter)
-+		if (!ww_ctx->is_wait_die &&
-+		    !__mutex_waiter_is_first(lock, &waiter))
- 			__ww_mutex_check_waiters(lock, ww_ctx, &wake_q);
- 	}
- 
-@@ -1054,7 +1041,7 @@ static noinline void __sched __mutex_unlock_slowpath(struct mutex *lock, unsigne
- 	/*
- 	 * Failing that, pick first on the wait list.
- 	 */
--	waiter = lock->first_waiter;
-+	waiter = clist_first_entry(&lock->wait_list, struct mutex_waiter, list);
- 	if (!next && waiter) {
- 		next = get_task_struct(waiter->task);
- 
-diff --git a/kernel/locking/ww_mutex.h b/kernel/locking/ww_mutex.h
-index d62b49b53ec3f..941f477e2a6e7 100644
---- a/kernel/locking/ww_mutex.h
-+++ b/kernel/locking/ww_mutex.h
-@@ -23,7 +23,7 @@ static inline struct mutex_waiter *
- __ww_waiter_first(struct mutex *lock)
- 	__must_hold(&lock->wait_lock)
- {
--	return lock->first_waiter;
-+	return clist_first_entry(&lock->wait_list, struct mutex_waiter, list);
+
+ void kvm_flush_hdbss_buffer(struct kvm_vcpu *vcpu);
++int kvm_handle_hdbss_fault(struct kvm_vcpu *vcpu);
+
+ int kvm_arm_vcpu_alloc_hdbss(struct kvm_vcpu *vcpu);
+ void kvm_arm_vcpu_free_hdbss(struct kvm_vcpu *vcpu);
+diff --git a/arch/arm64/kvm/dirty_bit.c b/arch/arm64/kvm/dirty_bit.c
+index 75dc9dfe6718..c1dee79c401b 100644
+--- a/arch/arm64/kvm/dirty_bit.c
++++ b/arch/arm64/kvm/dirty_bit.c
+@@ -111,3 +111,28 @@ void kvm_flush_hdbss_buffer(struct kvm_vcpu *vcpu)
+ 	vcpu->arch.hdbss.hdbssprod_el2 = prod;
+ 	isb();
  }
- 
- /*
-@@ -35,15 +35,7 @@ static inline struct mutex_waiter *
- __ww_waiter_next(struct mutex *lock, struct mutex_waiter *w)
- 	__must_hold(&lock->wait_lock)
- {
--	w = list_next_entry(w, list);
--	/*
--	 * Terminate if the next entry is the first again, that has already
--	 * been observed.
--	 */
--	if (lock->first_waiter == w)
--		return NULL;
--
--	return w;
-+	return clist_next_entry(w, &lock->wait_list, list);
- }
- 
- /*
-@@ -55,25 +47,14 @@ static inline struct mutex_waiter *
- __ww_waiter_prev(struct mutex *lock, struct mutex_waiter *w)
- 	__must_hold(&lock->wait_lock)
- {
--	/*
--	 * Terminate at the first entry, the previous entry of first is the
--	 * last and that has already been observed.
--	 */
--	if (lock->first_waiter == w)
--		return NULL;
--
--	return list_prev_entry(w, list);
-+	return clist_prev_entry(w, &lock->wait_list, list);
- }
- 
- static inline struct mutex_waiter *
- __ww_waiter_last(struct mutex *lock)
- 	__must_hold(&lock->wait_lock)
- {
--	struct mutex_waiter *w = lock->first_waiter;
--
--	if (w)
--		w = list_prev_entry(w, list);
--	return w;
-+	return clist_last_entry(&lock->wait_list, struct mutex_waiter, list);
- }
- 
- static inline void
--- 
-2.39.5 (Apple Git-154)
++
++int kvm_handle_hdbss_fault(struct kvm_vcpu *vcpu)
++{
++	u64 prod;
++	u64 fsc;
++
++	if (WARN_ON_ONCE(!system_supports_hdbss()))
++		return -EFAULT;
++
++	prod = read_sysreg_s(SYS_HDBSSPROD_EL2);
++	fsc = FIELD_GET(HDBSSPROD_EL2_FSC_MASK, prod);
++
++	if (fsc == HDBSSPROD_EL2_FSC_OK)
++		/* Buffer full: the exit path drained it before handle_exit. */
++		return 1;
++
++	WARN_ONCE(fsc != HDBSSPROD_EL2_FSC_ExternalAbort &&
++		  fsc != HDBSSPROD_EL2_FSC_GPF,
++		  "Unexpected HDBSS fault type, FSC: 0x%llx (prod=0x%llx, vcpu=%d)\n",
++		  fsc, prod, vcpu->vcpu_id);
++
++	/* Clear FSC so hardware dirty state updates can resume. */
++	write_sysreg_s(prod & ~HDBSSPROD_EL2_FSC_MASK, SYS_HDBSSPROD_EL2);
++	return -EFAULT;
++}
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index a399b2445173..c1f733d7d2a4 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -17,6 +17,7 @@
+ #include <asm/pgalloc.h>
+ #include <asm/cacheflush.h>
+ #include <asm/kvm_arm.h>
++#include <asm/kvm_dirty_bit.h>
+ #include <asm/kvm_mmu.h>
+ #include <asm/kvm_pgtable.h>
+ #include <asm/kvm_pkvm.h>
+@@ -2431,6 +2432,9 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+ 	if (KVM_BUG_ON(ipa == INVALID_GPA, kvm))
+ 		return -EFAULT;
+
++	if (esr_iss2_is_hdbssf(esr))
++		return kvm_handle_hdbss_fault(vcpu);
++
+ 	is_iabt = esr_trap_is_iabt(esr);
+
+ 	if (esr_fsc_is_translation_fault(esr)) {
+--
+2.33.0
 
