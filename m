@@ -1,110 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798259663;
-	b=nCzvkywNd2KBR8X7RpXoJpq/vhB2tMGnKhIHU+EXdJst+WcWDZdxMzPxf9OJ/pUQfjfW
-	 t1VGp0Szolt4kRfDb6zpUlSwFU+j/qcCoU4KWUkABYqJ5G3FD8GG6PZG8sF6slUOLvHuX
-	 eqzg3oKcTETVFUG+ILFPEU7tWxKcGFKSbMqPsByrNTlnDH8wngINTLGq/9qxvxnp3636J
-	 D+5f+6j6XMs+2KqhdSi3UYHnyKEhy2YkokQ6v35pkLgVAqNHmXliEWN210kKH7pdHgsf5
-	 /RZ/Dmb6ULY7cA0yFN4iGvJLYLEroIFGP/bMXsQeBAm3OAupqregIwDMKWHqu+4Sidg==
+	t=1798262662;
+	b=itK1W2Mfcjo6CgP1F5QUHRHn7o26KILrRYyjw9YDdNlJr3H+mVjxuINCya3QFgfWaWbC
+	 WbIeWpfvdphW/327TFRmQgM5+LQ2CJLTsr9mF4oOCTVpTeVgeWPZsMrRg5CZHvxoLjCU/
+	 XG8o+9G/k594Qyob84inuVa2tv/Xr3X3fJ56ZuhzgIA5nMrlBPK6NXhYopi53KJO4x2A0
+	 aOYratynYl2AIWvi9qmMqtyfoKVR9NEezHthfGxwJrPK8wuo7zUIGt9Es3A71CU4fu6Gw
+	 0J6YDSh+1cCGzcZfHTUBjKZZ5FNqb1hJA3X+Kyaj5vodzlO8atPuTgok0tqvQvqQbYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798259663;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:Subject:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262662;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ATX+WA+Idh4AhyJQdNlGG1aD4IXEwt1/BPkT/hqJ6FM=;
-	b=wChy0eCWDgoUSVSrsSXONnxmHPZa4UT6cilrqNDO3Do5e0tGSo+dN1KwKYAZ8LcWWopc
-	 gA3iYta6FGOu78BLdVcS4eZCBK+z7xsL0dOHsq+Um6EOyLK9eLPiaZ7A5LgkE7lKqJTai
-	 D8xXZuf+cVge0W0JrANR5Q797aORIpWkYN14/XdKqIpZj8DeUcJdlV2IP1bg5973j9anc
-	 k2/KJqb/lEXvCdnUkp19SFdvCjWMQD6XNa0JA23vdcYQDdkUxYc0Uc8zmy4qsrdr9X0kE
-	 Rwfyg5a1C7wLfbLT0dDRMbobUd/tptHYsqLFKasR+q+yKFlosp76HDDKgnJzpJL5geQ==
+	bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
+	b=uBcAruCsaFX1is/IHlskJd+lZk4n+xXsdHtgE/tCK8Ilc1S9xucLtcGLvm3PSLRvSVDu
+	 FkYG2PRHrEjYvLrjYMJQ77WUxo9XNHzqlogl6My3mA3+YZ7wapYGcs+hiXQ81AvjsGsxr
+	 BIzlf9nn78bsTEfuQc2F9lPlGk9kTppHyzAcLTq4rqkzivqJ6cJMAfnnZGQgsujLfhXts
+	 1tK7kb4hw258Mp7zj+7z258qadK3nfEGqEu9mN6EhetOkKQopqg+0nHs8CkEfdRR4abFG
+	 OGAD4eunnrs272mdgJoB0fe1+k9OTRHu4S5XertYGancmC6d77wXnz+Do9N+E9P02+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=astolfo.dev;
-	spf=pass smtp.mailfrom=astolfo.dev;
-	dkim=pass header.d=astolfo.dev header.i=@astolfo.dev header.a=rsa-sha256 header.s=fm1 header.b=Mt+7BdDJ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QD2jrx2M;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ff0mBAGe;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1587606A31A
-	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 04:34:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1587606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=astolfo.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astolfo.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6647606A320
+	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 05:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6647606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=astolfo.dev header.i=@astolfo.dev header.a=rsa-sha256 header.s=fm1 header.b=Mt+7BdDJ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QD2jrx2M
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id A42D4140013C
-	for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 23:34:20 -0500 (EST)
-Received: from phl-imap-17 ([10.202.2.105])
-  by phl-compute-04.internal (MEProxy); Fri, 25 Dec 2026 23:34:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astolfo.dev; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1798259660; x=1798346060; bh=AT
-	X+WA+Idh4AhyJQdNlGG1aD4IXEwt1/BPkT/hqJ6FM=; b=Mt+7BdDJnwH8qqYZXZ
-	nk7H5Ppd1/hTpUfeKm1uHdpMqTFVLxmhqva7PRIg7qX+RQeQT9YrxXGFJJLNf37J
-	Cr8b6VgfSXGfVo9Uhbg/RHFC7DFa/BZk0IQUbyrUeKc1VCJvR6NEyCth+Y3FHWL6
-	WSisDMlHsY9BeeNlUUKT3hJQ8o+ZflWeHuudPLI1VuZ7WFnnV7+Te1FMSzwrO6/7
-	ycYNQB0puR/bGG9F2L6qQzWptl8PQazLXsCId+dcEg0+GS/TXjMAFL70ZjaQiO9S
-	687+7NzOJGw3cXN0Mt5G0GPeRSRZOHeASwC3shdW1CPzzdIsp15keDxk/Tdl6nhe
-	OfmQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1798259660; x=1798346060; bh=ATX+WA+Idh4AhyJQdNlGG1aD4IXE
-	wt1/BPkT/hqJ6FM=; b=QD2jrx2Mh8oAqQdwj0IJZBMT/HN8jRon3wPWGssH7gEh
-	rTUMFnPNyo64mtJtmxdoGfy0uvDc9rMR9Kmk7risxzLabf+TKZNv5UupfKQ3lPVM
-	IlMxOrjrLI5OOn2+oX9e4uT3RnDlQGKd2H0kBcCVBWgwfzEzYr2BBRIknyTzBhcU
-	NGd4oZMUki6SYwwETwaw9CZ8YzanmYKEE+NUab4wQoZf0gdiRmrPzTM+O8Szw7rw
-	ncXZDLCCfnCfpJZEd+YnxHYm0gnMWv+pGoRI3WW3cIS4dDCAweG6clVJ6e2QskHI
-	1CJ8gk2OXbaECGIY2G1WKAWdEk4uI5tBWxFSntrsgQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=astolfo.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798259660; d=astolfo.dev;
-	mf=PGdpdEBhc3RvbGZvLmRldj4=;
-	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:EY5JGrqLOwlK1m5stnfRUZKEwVSkohY2qTgdzGT3xErcBX1
-	w64i/hY203bmobh8movi9VBkIIzeYt8vTjQXNBXT0RUSdgycCDgbjIW7Ow3qV26N
-	UCO96TAGqW3P5DV9bv/8lb3+dnBBfNog4PLvXdIxvQxoFB7e3cZ6WkeKY99UZrJv
-	QBpz8rErIeNsUIXwrU6h7ZuPEf91vDXTf8cCu8O5TMRYvMItU5ybQ9ai8MbdsvTQ
-	6pi/VtFHT8IANXS3SYoiBLO30r5W24U7urc4lhZtPMQpGyPB5uqIBOnZLrWM7B2L
-	xeEt2hQfr3NT9Jw0mPLkNVjFgA3AAwEZ53qH9Yg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:LdUIfg/zJYurY/3fmZPXP9VSD/hI3pCpQAuXpAzKflI=:kLg4JhBTHRPlQRt5MLejVzBLyDe+LmvoRciG0TaS1CI=;
-X-ME-Sender: <xms:y0Mva9TidPY6voMVUH5iDyJxlf8FiMuLdvsYU5Vel4lbw5RPlCqDaA>
-    <xme:y0MvaxngjcKOyo47DnA97JfbQWNOb6Okv96yWp60GrvblgFeyR58ZBoUPn2hTIa2L
-    2YHznX9wTz2-sQOzVVUW9EfQvgQUoACBpRlIx0ZvhJVJrFCl7NhSFAW>
-X-ME-Proxy-Cause: dmFkZTFNrTLJIJAHKwaQ2TUS8NYJFdBuNDq1G7mU5qliYJkaMysTmLDod3eTmyiKAFzK8y
-    nvOtV4Hg+ocFWwt9SQFgjk4IVRkqu/XvtZUhExFOS0I8V7l4U3Pf6qxnhgPXPLBGKOf880
-    kSUtus7iClaazfrYPvlZKOFu0fwBACYLWoAiddsOmh6WN7YLdUlTRmyQWlbuxeqh5Du5xY
-    NLZuQdpBLG8mOYVjv2h0G4uKv3yRW4nyCs4tEfRuxv7+tcm2w2E2IbmqG6Oeh+efAabaut
-    iH+e8r0GtuPCRLHXqLRRivH+3jfBfSt10/NlWldxjs8sN/pXHElF7bdX4rkOvRgQNZ2QdV
-    yUzV96zGBpaI7szLoMp1uM1gczSIpwO0G/J5ABRm37kQ//MQ1tP1lqbwt5xhBwoIfOx2IW
-    7X0T/V+XV4K+mWWJaUZsFZVb5CaNcQgHE6HVR7mzygKoHyo4dP+dydkDzkUMbKzP9acgxp
-    B4UWO6x0Q1ADo8zNlkDIy2aQplENNr9ftJ5UN7IAB0aCKAtBqa2BPnLzXxOLHstRTS6uid
-    BOkPsVVlq+pSza4Wf+NUv+p89OqCGqTPIwzfqrcczs9gaQHE7V2WqHpY3syimiDtS8DmmS
-    fUvEqkzqfiKiAT0PCHVJAScfZ5FulvYHcAfJtk0vqmhlfZUnP0KQLSUubZZg
-X-ME-Proxy: <xmx:y0Mva02wwJFiHwGblirbtnF89yJoPOv_jMak3XXfcQdu9DMRkuJ2FA>
-    <xmx:y0Mva3RP3jxr5GneVgw0pIiHyQz-ihaOmU2cjL5zdiJ6Hqs9c5AzUQ>
-    <xmx:y0Mva4fOdAajcdZAbb5Ba5S1AaA3AqXixEsci37lDpxT5uP9tDfHmQ>
-    <xmx:y0Mva4e_NYrNf1h2pvP9EqA5xlkhfdo8HO8KJ_C5s69BZxMtXysS_g>
-    <xmx:zEMva8Da9CqivjEG5SB7CShwBG_OnmULTd6PZRNHWISwVhlfHj3tpN3n>
-Feedback-ID: i353e4863:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 6E46CC40071; Fri, 25 Dec 2026 23:34:19 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ff0mBAGe
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso7079290eec.0
+        for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 21:24:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798262661; x=1798867461; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
+        b=Ff0mBAGe1PF3WJUc6PozXYj3kDGflBcfQ4JraguSUQ2BKeGj9fVy6nmSsMIpiPhFEg
+         uz20XJ3VL1mCKeRqo9AD5GiP1Wn3SYRyhyxOjTuFGsxzYyx3pmCng0NC8Jfkooq7qLyT
+         cttmFYKEe7uFuWnRENQr9Nkz3dJa90D5LqtsD5a+z9+uW6kxY3letEEUQPYBj3o4nQG3
+         BjbeH6xvs7k1FOEJOPu/qIw2hJIYya7TPwYt6KZsmiKiPspnZZ5u1fnyVGl8mtw1NYg6
+         TMWhWlLnFIFOQo5ZVSNVo92G7uicwr6UwbPpX3V/0QDELNxxIbnWwp2lO1C16AU6nXE8
+         JSwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798262661; x=1798867461;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
+        b=f/h0pj8ECDly2BDRsqgTh+ozNZbz8koFwkMg5TuSeqs21dEvcTb/1vX1a5Rsew6MGI
+         ofUeN77qExdShSGx8WVgz8l5NzAl751jS6+ZcODFC4hsuldFvsa8DgWCCNJw0s95gsps
+         SoQX6+wYJczKGgdhhCTrxxQAWVGR0HrrzHkASQ6T0jIWhHXm3C++mY9h0/uPua6cWEgH
+         5acnmiLNGKEZhudLfTW6hK2/3A3YTrn7Z/JtWewfI76MZSFPGH/2CzoQ4kU7halgE1yA
+         mh4q7Y89jXZEzUNt5RhaDW+dPy5m+RrZvxIVFQBFRMZjWc5PiZAIDHI0Nzd/B3X0dHwg
+         OoeA==
+X-Forwarded-Encrypted: i=1; AL+hErEWlrGQ7VaehW4rgShwgB1ujahFg/zwE6eG6FviyIpzDz8BZaYcgCceLIsLCkhSMtPyK2JQrOWTmJ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuBCVjakSsMk2Y4JCRYM1LcoWrxuuWQr7k5LE4AeJLNtP6IGsh
+	eIzTWKvO8rUmgCkwrG7n54u408HRDDJw7sVPNUSgqtnhinFRF9NuXpG6
+X-Gm-Gg: AZFdTZfK3us5aOpaZUWiFVsBSSxlicWFvUKv1LHQe4Fl+bMRn4QZVX8/ZSMyaFhV+iD
+	f0Wj+xXb6JwCxEasMFEPriFVk6L+eR6uG1zo5CMOFfPAy8oh5VtXbfGPJxQ1qG4usnEcXiFyBsO
+	jvHAkHSt9DOqjkcA52C7u+61wVsGPTeWPjkmk/6br7js2gdUHKXW6kyFtZfVU5R6wslRF0hwi98
+	ly38bFD82VCl283J+Z4KZvQwtYDHGqQZ+Js/tCEY7jSGCON5GuzDKPH5fxRHpUHDp5U5g+8J5NV
+	yaF5pT7MrqEz29R1HeZq/SMygJkbT8OYfLId6gel+T3lMzqswdBjZEFg3T9VbAVVvWVYtpi9B7g
+	2hGlYoeCwkp8ZyLM8T/xFu7ORyWfb6HyxRLsLjotK9ikGFND1IQ4iUQjqs2OgU51NnwpXGuWm+n
+	19xiF7N9l+Q0O7yprXvb/G/HvDhGzFeJKHKnBgKqGMQ8Nj/HbM7UsX1kseiIEl4WtM4akc0gNCL
+	SSSKxxxw0PlEfytiibJL/v4dKZmj3RjIzzAsMXVBp2FKjj1vH2C/fF3ncXJQfB4IVMbB4X2MCeM
+	rBqGKOJPNWqW0XpRl2M+E0oA8SDfbLwkJqjDXXMeyVQ4MZl/EEFGNs8hMiVTWv6eEmjKs7w07b+
+	1jEvr78ukosX+fo6L7tFJDhODlZOJm0wKKw==
+X-Received: by 2002:a05:7300:80d6:b0:387:43db:4d6 with SMTP id 5a478bee46e88-38b18345ef5mr21829972eec.5.1798262660688;
+        Fri, 25 Dec 2026 21:24:20 -0800 (PST)
+Received: from localhost (144.34.225.111.16clouds.com. [144.34.225.111])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm33305343eec.29.2026.12.25.21.24.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 21:24:20 -0800 (PST)
+From: Lai Jiangshan <jiangshanlai@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>
+Cc: Waiman Long <longman@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	David Gow <david@davidgow.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	Lai Jiangshan <jiangshan.ljs@antgroup.com>
+Subject: [PATCH 0/6] locking: Use compact lists for lock waiters
+Date: Sat, 26 Dec 2026 13:24:10 +0800
+Message-Id: <20261226052416.87131-1-jiangshanlai@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -114,112 +110,58 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 23:33:05 -0500
-From: Astolfo <git@astolfo.dev>
-To: linux-mm@kvack.org
-Cc: akpm@linux-foundation.org, vbabka@kernel.org, hannes@cmpxchg.org,
- nat@pixelcluster.dev, arunpravin.paneerselvam@amd.com, corbet@lwn.net,
- dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
- linux-fsdevel@vger.kernel.org
-Message-Id: <110961a5-bc9e-4be2-bed2-10c3d8895a23@app.fastmail.com>
-Subject: [RFC PATCH] mm: include shrinkable GPU pool pages in MemAvailable
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-When a GPU workload releases its buffers, TTM can keep the backing
-pages in a pool for reuse. The pool shrinker can return these pages
-to the page allocator under memory pressure.
+From: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 
-The kernel reports these pages as GPUReclaim in /proc/meminfo. They
-are outside both the file LRUs and KReclaimable, so si_mem_available()
-misses them. On systems with integrated graphics, the pool can hold a
-substantial fraction of system RAM.
+Mutexes, rwsems and semaphores each keep a pointer to the first waiter.
+The waiters form a circular doubly linked list, so the first waiter's
+prev pointer gives direct access to the tail. This saves one pointer
+per lock while keeping FIFO insertion cheap.
 
-Include NR_GPU_RECLAIM in the reclaimable kernel memory estimate
-before applying the existing low-watermark discount. This leaves
-GPUActive out of the estimate and keeps the reclaim policy unchanged.
-Update the description of MemAvailable in the proc documentation.
+Each lock has its own code to handle an empty queue and advance the
+first pointer on removal. Walking the queue in either direction also
+requires detecting wraparound. Commit 0adc92b910b3 ("locking/mutex:
+Fix ww_mutex wait_list operations") illustrates how easy it is to get
+these details wrong.
 
-This change depends on fixing TTM's DMA pool accounting first. Stale
-GPUReclaim charges could otherwise inflate the estimate.
+Share that code in a compact list (clist). Its head contains a single
+pointer and each entry still uses struct list_head. The sizes of the
+three lock structures stay the same.
 
-Codex helped investigate the discrepancy, wrote the reproducer and
-drafted the patch, changelog and validation harness.
+Patch 1 adds list_entry_safe() and a KUnit test. Like hlist_entry_safe()
+and rb_entry_safe(), it returns NULL for a NULL node pointer. Patches
+2 and 3 add clist and its tests. Patches 4 through 6 convert semaphore,
+rwsem and mutex. In the mutex slow path, check whether the waiter is
+first after reacquiring wait_lock, before deciding whether to request
+handoff or spin.
 
-Link: https://lore.kernel.org/r/20261008-ttm-gpu-stats-dma-v1-1-8660b659fe52@proton.me
-Signed-off-by: Astolfo <git@astolfo.dev>
----
-I observed that reported memory usage remained high after a local
-LLM inference process exited. On inspecting /proc/meminfo, I found
-that GPUReclaim accounted for much of the apparent usage.
+Lai Jiangshan (6):
+  list: Add list_entry_safe()
+  list: Add compact lists (clist)
+  list: test: Add KUnit tests for clists
+  locking/semaphore: Use a clist for the waiters
+  locking/rwsem: Use a clist for the waiters
+  locking/mutex: Use a clist for the waiters
 
-To test whether applications could use those pages, I filled and
-released Vulkan buffers on an Intel Arc B390 running Fedora's
-unmodified 7.3.11-300.fc45.x86_64 kernel. After three seconds, I
-began allocating anonymous memory in increments, touching each page
-and retaining all allocations until the end of the test. I did not
-invoke drop_caches.
+ Documentation/core-api/list.rst |   9 ++
+ drivers/acpi/osl.c              |   2 +-
+ include/linux/clist.h           | 223 ++++++++++++++++++++++++++
+ include/linux/list.h            |  13 ++
+ include/linux/mutex.h           |   4 +-
+ include/linux/mutex_types.h     |   2 +-
+ include/linux/rwsem.h           |   8 +-
+ include/linux/semaphore.h       |   6 +-
+ include/linux/types.h           |   4 +
+ kernel/locking/mutex-debug.c    |   2 +-
+ kernel/locking/mutex.c          |  51 +++---
+ kernel/locking/rwsem.c          |  85 ++++------
+ kernel/locking/semaphore.c      |  39 ++---
+ kernel/locking/ww_mutex.h       |  27 +---
+ lib/tests/list-test.c           | 266 +++++++++++++++++++++++++++++++-
+ 15 files changed, 586 insertions(+), 155 deletions(-)
+ create mode 100644 include/linux/clist.h
 
-The following measurements are in MiB, rounded down.
-
-  Stage                      MemAvailable  GPUActive  GPUReclaim
-  Before GPU allocation             26347        947          50
-  GPU buffers filled                13020      14273          21
-  GPU buffers released              13069        933       13347
-  21504 MiB of CPU memory held       4897        696           0
-  CPU memory released               26441        483          23
-
-The process touched more memory than MemAvailable reported just
-after the GPU buffers were freed. Sampled swap usage stayed below
-1 MiB. A safety stop ended the run before the planned allocation
-target, by which point GPUReclaim had fallen below 1 MiB.
-
-Is there a particular reason why NR_GPU_RECLAIM is currently
-excluded from si_mem_available()? Are there any concerns with
-including it alongside other reclaimable kernel memory?
-
-Please keep me on Cc, as I am not subscribed to the lists.
-
-Thank you for your consideration.
-
-Best regards,
-Astolfo
-
- Documentation/filesystems/proc.rst | 4 ++--
- mm/show_mem.c                      | 3 ++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index 7d5d3763d..06182ef28 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -1130,8 +1130,8 @@ MemFree
- MemAvailable
-               An estimate of how much memory is available for starting new
-               applications, without swapping. Calculated from MemFree,
--              SReclaimable, the size of the file LRU lists, and the low
--              watermarks in each zone.
-+              KReclaimable, GPUReclaim, the size of the file LRU lists,
-+              and the low watermarks in each zone.
-               The estimate takes into account that the system needs some
-               page cache to function well, and that not all reclaimable
-               slab will be reclaimable, due to items being in use. The
-diff --git a/mm/show_mem.c b/mm/show_mem.c
-index ae85ff955..98239387a 100644
---- a/mm/show_mem.c
-+++ b/mm/show_mem.c
-@@ -64,7 +64,8 @@ long si_mem_available(void)
- 	 * low watermark.
- 	 */
- 	reclaimable = global_node_page_state_pages(NR_SLAB_RECLAIMABLE_B) +
--		global_node_page_state(NR_KERNEL_MISC_RECLAIMABLE);
-+		global_node_page_state(NR_KERNEL_MISC_RECLAIMABLE) +
-+		global_node_page_state(NR_GPU_RECLAIM);
- 	reclaimable -= min(reclaimable / 2, wmark_low);
- 	available += reclaimable;
- 
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-prerequisite-patch-id: 57400b0d37cb4c4e455b89a9631d79f5b0e9a9da
 -- 
-2.98.0
+2.39.5 (Apple Git-154)
+
