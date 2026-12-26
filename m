@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798262662;
-	b=itK1W2Mfcjo6CgP1F5QUHRHn7o26KILrRYyjw9YDdNlJr3H+mVjxuINCya3QFgfWaWbC
-	 WbIeWpfvdphW/327TFRmQgM5+LQ2CJLTsr9mF4oOCTVpTeVgeWPZsMrRg5CZHvxoLjCU/
-	 XG8o+9G/k594Qyob84inuVa2tv/Xr3X3fJ56ZuhzgIA5nMrlBPK6NXhYopi53KJO4x2A0
-	 aOYratynYl2AIWvi9qmMqtyfoKVR9NEezHthfGxwJrPK8wuo7zUIGt9Es3A71CU4fu6Gw
-	 0J6YDSh+1cCGzcZfHTUBjKZZ5FNqb1hJA3X+Kyaj5vodzlO8atPuTgok0tqvQvqQbYQ==
+	t=1798262665;
+	b=GNCyUgS3jdfPsMyz7cOu2GpgYtPlnKK1UekXQDjRIfZSKQfYYcfYfzlkaHNn7+RGwiBh
+	 NkZ+zv64aNdMMWGmEDqV8PmLcJDsy1N9ddEoqbhUdDQsrltPSRLTiJ3JJnpupPCEJfCtm
+	 3C/uthhXJLdfnAFZMC6G5+A5b+lpNiRg7+AYUUGurMMxOOfBXanmNwYTH76+s6P/1yx35
+	 pQzkw0WznG22/YYjgoynXxtGrC2sekyiapwplyaZ66qonwyqwczGWzT0x+gxZgzSn+E68
+	 CLdz1SnVOxWbwLOIuMwCz2Mqdsl+hWtVwRk+u4YpNTF2V1XT/OTAElAUvjMuAIxKpKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798262662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
-	b=uBcAruCsaFX1is/IHlskJd+lZk4n+xXsdHtgE/tCK8Ilc1S9xucLtcGLvm3PSLRvSVDu
-	 FkYG2PRHrEjYvLrjYMJQ77WUxo9XNHzqlogl6My3mA3+YZ7wapYGcs+hiXQ81AvjsGsxr
-	 BIzlf9nn78bsTEfuQc2F9lPlGk9kTppHyzAcLTq4rqkzivqJ6cJMAfnnZGQgsujLfhXts
-	 1tK7kb4hw258Mp7zj+7z258qadK3nfEGqEu9mN6EhetOkKQopqg+0nHs8CkEfdRR4abFG
-	 OGAD4eunnrs272mdgJoB0fe1+k9OTRHu4S5XertYGancmC6d77wXnz+Do9N+E9P02+g==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=T4hvroXDSdBlDkZOEtRIaog+EhrA6TLrrpako2YKym8=;
+	b=QXPzNIOCpArdXZfWKOkeygEpl+Me7N157Cw8vSAkv9qAvFwl3VdeFoqx6EltR6EYKMjU
+	 VekjBz6BNwKvTr03Yksj4bLsiJifuIMv1DaRyGBYl9G8pyrPKeEfIbu8w40jK5TznHNBb
+	 3Xle4kHjG7IXQf2uCJ4nYVw02yGzZrvA1NfsKU3JqyRZ8zlbKiPPchpeFiRrNEkM87vPm
+	 jIKFuuN9QhUFscYo8ld9XrVHHXOKYOidUc4gP74fjsBNo9gnJJBH/dV5gozHV+y6Oa1ne
+	 sT0UaG4G/65vRPeeT9/v46N0+wFe86rvKgvAN1yUYiUpRNqrAsVvsgnQD9f46nHq/Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ff0mBAGe;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4+6actQ;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6647606A320
-	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 05:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6647606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700AC606A33F
+	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 05:24:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700AC606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ff0mBAGe
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso7079290eec.0
-        for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 21:24:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4+6actQ
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b9c1371301so1749817a91.3
+        for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 21:24:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798262661; x=1798867461; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
-        b=Ff0mBAGe1PF3WJUc6PozXYj3kDGflBcfQ4JraguSUQ2BKeGj9fVy6nmSsMIpiPhFEg
-         uz20XJ3VL1mCKeRqo9AD5GiP1Wn3SYRyhyxOjTuFGsxzYyx3pmCng0NC8Jfkooq7qLyT
-         cttmFYKEe7uFuWnRENQr9Nkz3dJa90D5LqtsD5a+z9+uW6kxY3letEEUQPYBj3o4nQG3
-         BjbeH6xvs7k1FOEJOPu/qIw2hJIYya7TPwYt6KZsmiKiPspnZZ5u1fnyVGl8mtw1NYg6
-         TMWhWlLnFIFOQo5ZVSNVo92G7uicwr6UwbPpX3V/0QDELNxxIbnWwp2lO1C16AU6nXE8
-         JSwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798262661; x=1798867461;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798262664; x=1798867464; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
-        b=f/h0pj8ECDly2BDRsqgTh+ozNZbz8koFwkMg5TuSeqs21dEvcTb/1vX1a5Rsew6MGI
-         ofUeN77qExdShSGx8WVgz8l5NzAl751jS6+ZcODFC4hsuldFvsa8DgWCCNJw0s95gsps
-         SoQX6+wYJczKGgdhhCTrxxQAWVGR0HrrzHkASQ6T0jIWhHXm3C++mY9h0/uPua6cWEgH
-         5acnmiLNGKEZhudLfTW6hK2/3A3YTrn7Z/JtWewfI76MZSFPGH/2CzoQ4kU7halgE1yA
-         mh4q7Y89jXZEzUNt5RhaDW+dPy5m+RrZvxIVFQBFRMZjWc5PiZAIDHI0Nzd/B3X0dHwg
-         OoeA==
-X-Forwarded-Encrypted: i=1; AL+hErEWlrGQ7VaehW4rgShwgB1ujahFg/zwE6eG6FviyIpzDz8BZaYcgCceLIsLCkhSMtPyK2JQrOWTmJ4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuBCVjakSsMk2Y4JCRYM1LcoWrxuuWQr7k5LE4AeJLNtP6IGsh
-	eIzTWKvO8rUmgCkwrG7n54u408HRDDJw7sVPNUSgqtnhinFRF9NuXpG6
-X-Gm-Gg: AZFdTZfK3us5aOpaZUWiFVsBSSxlicWFvUKv1LHQe4Fl+bMRn4QZVX8/ZSMyaFhV+iD
-	f0Wj+xXb6JwCxEasMFEPriFVk6L+eR6uG1zo5CMOFfPAy8oh5VtXbfGPJxQ1qG4usnEcXiFyBsO
-	jvHAkHSt9DOqjkcA52C7u+61wVsGPTeWPjkmk/6br7js2gdUHKXW6kyFtZfVU5R6wslRF0hwi98
-	ly38bFD82VCl283J+Z4KZvQwtYDHGqQZ+Js/tCEY7jSGCON5GuzDKPH5fxRHpUHDp5U5g+8J5NV
-	yaF5pT7MrqEz29R1HeZq/SMygJkbT8OYfLId6gel+T3lMzqswdBjZEFg3T9VbAVVvWVYtpi9B7g
-	2hGlYoeCwkp8ZyLM8T/xFu7ORyWfb6HyxRLsLjotK9ikGFND1IQ4iUQjqs2OgU51NnwpXGuWm+n
-	19xiF7N9l+Q0O7yprXvb/G/HvDhGzFeJKHKnBgKqGMQ8Nj/HbM7UsX1kseiIEl4WtM4akc0gNCL
-	SSSKxxxw0PlEfytiibJL/v4dKZmj3RjIzzAsMXVBp2FKjj1vH2C/fF3ncXJQfB4IVMbB4X2MCeM
-	rBqGKOJPNWqW0XpRl2M+E0oA8SDfbLwkJqjDXXMeyVQ4MZl/EEFGNs8hMiVTWv6eEmjKs7w07b+
-	1jEvr78ukosX+fo6L7tFJDhODlZOJm0wKKw==
-X-Received: by 2002:a05:7300:80d6:b0:387:43db:4d6 with SMTP id 5a478bee46e88-38b18345ef5mr21829972eec.5.1798262660688;
-        Fri, 25 Dec 2026 21:24:20 -0800 (PST)
+        bh=T4hvroXDSdBlDkZOEtRIaog+EhrA6TLrrpako2YKym8=;
+        b=J4+6actQOir27dQxJfIsTJsaECaAzGSUAQXC//5GbZWk2ccFdXi9QlIP0HAI99ihn6
+         r1nhV3jHSwNVvvWjD4AdUbAN5a5ZEiR0pkZWGB81CWj/yuFB94vnxRoQkcVzMkC2j7RA
+         rQyuY/l9ZKd80GLOfzyzYAfBK2buj5CvSod/3Tz4sLVOt9qy4aWsR+c95OghGva2gh5+
+         HupDNZx924vEmrAoGZKVyxn7+nTWMEbBAweAajJYOekhwqZqe0lwkM0VaXYleUBXJqao
+         U88xWymGXPziYxqwVzMXxJ4/RQaWUmNFyEVDVVyQyy9FpSEFfCSaqHzC5lwqAgedFqru
+         pPPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798262664; x=1798867464;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T4hvroXDSdBlDkZOEtRIaog+EhrA6TLrrpako2YKym8=;
+        b=AP7/LL/3hWHCvFJvqUEnZBqKfuW448Xt3Nxw7nrRe35Ohwi5UkPcWeF4iBXam89pAR
+         xKPl4jt1awzo1UreO5rUhmJY0kDRVx+FI6tUxfBOKh0pVkeyWew3iWQiG9VlaG2DNUXo
+         NARhvHF3Ak07EkEFPZS+AJbQSE3DWxJAuifg93ypTdNqPEZ0e+QyfgBQwrMEv1xeM5rt
+         yPRaLPMY4BBU2mP0aWBcL6Saijs3zLG+yPhp3euJv+Oh7/c4sPlGUNV0QzpJrpJEbVtt
+         oa+uOpTfbuxIa6ehQmqlcnYGoZoSQ7msBiaUpSFOsWKV4Ynj0DwsTJi+TfEtGwFfMk8p
+         lKeA==
+X-Forwarded-Encrypted: i=1; AL+hErHVo3A/WVGfdmAdEd4WHedQf0mUBbk6xe2KxP4dVxiY9zTbeFb9KAEhBcU/sPgFf7il/MOtE17b4u4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFF0QbHE70vcCPMYfvqWxdChelXklL8wScKS28g2ZTPZvoHxqUM
+	g1ZnRw8VAA2l5X53wF1cu4TTasBvC20c7UGKPUN62yma4M5fxYL52kTI
+X-Gm-Gg: AZFdTZe4MFA3nwGjHqybpP9VpQkOdSNx8zYsWW25tREgFoWXZtLwJSuR1H6g6Ya4Ocp
+	0zwoLcaWu2Icb23nT0csY02PS7BKgHDQnnFYnCzVT3iDjQ/0ZK7pUZd/Sab92dqFNOSDY6yBmIO
+	O3Vqg/czH9MEPShTdC32kcecAcYcFSom/MryFnDXinvJDhSg3jSPpZqTP/LtiReNV7ih+Q085J2
+	sByXPwriP8V2d+AQbFE4Zy/8TEzIRyqiqeOpOkZ4E+GQm9wiqxmbmCWIx6ezz7hnl0IwqoaeQc9
+	UFai+7jv1wudlvLHMJN11wa/ZhySWYfNescyAV3cMJszcDhqf4oihFBrP1933KqWr8O7IzVWL/D
+	Z6eu02ksbkROIct3JGaEn9m34mAhhGoajJL33jXOqDiXE9bdh811hy9N4B5PJ/PpxhUwunWXMRk
+	aHEcsf670gzKRg3MApGXsl+pJAQ+QC+lW8FpTPUiUicsLzp2ms0799cHbzlzdeb3MbAGC7zyZLL
+	su2IyDhVPRz60UEQ4XpZI5aV5t5u5zrKo/EF4ueNlZ3rbJhia0OyeiNy7a0kHjeS99TVT6i0cFa
+	3ljJX8GsusglK3XFxZczdian7uqIsKJt9nvdoyBcNxjbnXqF/RyztXH3TNK3JKm6x9aDF7A/jMq
+	quZJe2x+d2QKxEhPycdA0Ln+iDs1aP2mZVQ==
+X-Received: by 2002:a17:90b:3c02:b0:3b9:736f:d6ed with SMTP id 98e67ed59e1d1-3bbbaed25acmr9287091a91.2.1798262663707;
+        Fri, 25 Dec 2026 21:24:23 -0800 (PST)
 Received: from localhost (144.34.225.111.16clouds.com. [144.34.225.111])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm33305343eec.29.2026.12.25.21.24.19
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afb7besm36519064a91.4.2026.12.25.21.24.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 21:24:20 -0800 (PST)
+        Fri, 25 Dec 2026 21:24:23 -0800 (PST)
 From: Lai Jiangshan <jiangshanlai@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -97,10 +98,12 @@ Cc: Waiman Long <longman@redhat.com>,
 	linux-doc@vger.kernel.org,
 	linux-acpi@vger.kernel.org,
 	Lai Jiangshan <jiangshan.ljs@antgroup.com>
-Subject: [PATCH 0/6] locking: Use compact lists for lock waiters
-Date: Sat, 26 Dec 2026 13:24:10 +0800
-Message-Id: <20261226052416.87131-1-jiangshanlai@gmail.com>
+Subject: [PATCH 1/6] list: Add list_entry_safe()
+Date: Sat, 26 Dec 2026 13:24:11 +0800
+Message-Id: <20261226052416.87131-2-jiangshanlai@gmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20261226052416.87131-1-jiangshanlai@gmail.com>
+References: <20261226052416.87131-1-jiangshanlai@gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -114,54 +117,82 @@ Content-Transfer-Encoding: 8bit
 
 From: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 
-Mutexes, rwsems and semaphores each keep a pointer to the first waiter.
-The waiters form a circular doubly linked list, so the first waiter's
-prev pointer gives direct access to the tail. This saves one pointer
-per lock while keeping FIFO insertion cheap.
+list_entry() expects a pointer to an embedded list_head. Passing NULL
+to it does not in general yield NULL, since container_of() subtracts
+the offset of the member.
 
-Each lock has its own code to handle an empty queue and advance the
-first pointer on removal. Walking the queue in either direction also
-requires detecting wraparound. Commit 0adc92b910b3 ("locking/mutex:
-Fix ww_mutex wait_list operations") illustrates how easy it is to get
-these details wrong.
+The compact list helpers in the next patch use NULL to indicate an
+empty list or the end of a walk. Add list_entry_safe() to handle a
+possibly NULL node pointer, following the convention of
+hlist_entry_safe() and rb_entry_safe().
 
-Share that code in a compact list (clist). Its head contains a single
-pointer and each entry still uses struct list_head. The sizes of the
-three lock structures stay the same.
+Test both cases with a list_head at a nonzero offset and check that
+the pointer expression is evaluated only once.
 
-Patch 1 adds list_entry_safe() and a KUnit test. Like hlist_entry_safe()
-and rb_entry_safe(), it returns NULL for a NULL node pointer. Patches
-2 and 3 add clist and its tests. Patches 4 through 6 convert semaphore,
-rwsem and mutex. In the mutex slow path, check whether the waiter is
-first after reacquiring wait_lock, before deciding whether to request
-handoff or spin.
+Signed-off-by: Lai Jiangshan <jiangshan.ljs@antgroup.com>
+---
+ include/linux/list.h  | 13 +++++++++++++
+ lib/tests/list-test.c | 16 ++++++++++++++++
+ 2 files changed, 29 insertions(+)
 
-Lai Jiangshan (6):
-  list: Add list_entry_safe()
-  list: Add compact lists (clist)
-  list: test: Add KUnit tests for clists
-  locking/semaphore: Use a clist for the waiters
-  locking/rwsem: Use a clist for the waiters
-  locking/mutex: Use a clist for the waiters
-
- Documentation/core-api/list.rst |   9 ++
- drivers/acpi/osl.c              |   2 +-
- include/linux/clist.h           | 223 ++++++++++++++++++++++++++
- include/linux/list.h            |  13 ++
- include/linux/mutex.h           |   4 +-
- include/linux/mutex_types.h     |   2 +-
- include/linux/rwsem.h           |   8 +-
- include/linux/semaphore.h       |   6 +-
- include/linux/types.h           |   4 +
- kernel/locking/mutex-debug.c    |   2 +-
- kernel/locking/mutex.c          |  51 +++---
- kernel/locking/rwsem.c          |  85 ++++------
- kernel/locking/semaphore.c      |  39 ++---
- kernel/locking/ww_mutex.h       |  27 +---
- lib/tests/list-test.c           | 266 +++++++++++++++++++++++++++++++-
- 15 files changed, 586 insertions(+), 155 deletions(-)
- create mode 100644 include/linux/clist.h
-
+diff --git a/include/linux/list.h b/include/linux/list.h
+index 90954c94f18ed..965d7979521ab 100644
+--- a/include/linux/list.h
++++ b/include/linux/list.h
+@@ -652,6 +652,19 @@ static inline void list_splice_tail_init(struct list_head *list,
+ #define list_entry(ptr, type, member) \
+ 	container_of(ptr, type, member)
+ 
++/**
++ * list_entry_safe - get the struct for a possibly NULL entry
++ * @ptr:	the &struct list_head pointer or NULL.
++ * @type:	the type of the struct this is embedded in.
++ * @member:	the name of the list_head within the struct.
++ *
++ * Return: NULL if @ptr is NULL, otherwise the result of list_entry().
++ */
++#define list_entry_safe(ptr, type, member) ({ \
++	auto __list_ptr = (ptr); \
++	__list_ptr ? list_entry(__list_ptr, type, member) : NULL; \
++})
++
+ /**
+  * list_first_entry - get the first element from a list
+  * @ptr:	the list head to take the element from.
+diff --git a/lib/tests/list-test.c b/lib/tests/list-test.c
+index f54facdb77ce7..fa70341aaaaef 100644
+--- a/lib/tests/list-test.c
++++ b/lib/tests/list-test.c
+@@ -575,6 +575,21 @@ static void list_test_list_entry(struct kunit *test)
+ 				struct list_test_struct, list));
+ }
+ 
++static void list_test_list_entry_safe(struct kunit *test)
++{
++	struct list_test_struct item, *entry;
++	struct list_head *nodes[] = { &item.list, NULL };
++	int i = 0;
++
++	entry = list_entry_safe(nodes[i++], struct list_test_struct, list);
++	KUNIT_EXPECT_PTR_EQ(test, entry, &item);
++	KUNIT_ASSERT_EQ(test, i, 1);
++
++	entry = list_entry_safe(nodes[i++], struct list_test_struct, list);
++	KUNIT_EXPECT_NULL(test, entry);
++	KUNIT_EXPECT_EQ(test, i, 2);
++}
++
+ static void list_test_list_entry_is_head(struct kunit *test)
+ {
+ 	struct list_test_struct test_struct1, test_struct2, test_struct3;
+@@ -811,6 +826,7 @@ static struct kunit_case list_test_cases[] = {
+ 	KUNIT_CASE(list_test_list_splice_init),
+ 	KUNIT_CASE(list_test_list_splice_tail_init),
+ 	KUNIT_CASE(list_test_list_entry),
++	KUNIT_CASE(list_test_list_entry_safe),
+ 	KUNIT_CASE(list_test_list_entry_is_head),
+ 	KUNIT_CASE(list_test_list_first_entry),
+ 	KUNIT_CASE(list_test_list_last_entry),
 -- 
 2.39.5 (Apple Git-154)
 
