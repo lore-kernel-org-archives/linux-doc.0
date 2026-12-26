@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798262673;
-	b=cEJztWS+ENPbWDf0DSRi24jqrjyfhb/Eclb5ClI1F0B8jUtu+In7GpQsqRffxVwGpOKh
-	 gf9vecdMKO/FdUI/RloMyTu/tpd/ETHZoh9swjBCpWYbm8KCdloZ0kyoxV5HZKq3pVi16
-	 1/ptlp2QqENoNYVcoLKiGflta1BsjTe/QQytysT2Wq8UKMO9Nmk52tvUERO5y9ycvHx4c
-	 T6Z1h8Lo15Uxdy12HKOG7P/hlFxtDqYnnM7dfA1zJlUL/0Ta60XDzulJ2vqibEMakTiiu
-	 tcYbbBSlm7gw7txesEeiRbsmyo/7cfKxQKWr08r/Nxibzersw2ZRWHARwBRGfJVVvbQ==
+	t=1798262677;
+	b=sZtmWS9DgGIJ4rydReVaenuMTCsCYdVu0Snik3XBktXSh7LMnxCWacsqpQO7YEJSRfl6
+	 3W+5/2fi1VC0YDp3OwlT62E+ESElb6Nn0eXDrJCkBr8otQetfHAiMRPV1ETg8Qdb+Ajtk
+	 ErM7BdGByypdoXm+VquTI4mzx6+GTChobJNFothqu4+2LP/+V7EzqT58K0vNwoPKNsuPe
+	 Pf73lp+VGr7uPI4LU3FJHUM1aATjY40q9M6nRo3Rs/y0Gys8ccc6I4rgpY8RJrm8fsVPd
+	 8XO876K6WBrmYsDoSwMefKf7J8+hwhq+2FrVo86mGtAfaqxJC6iL9e3UaZf90YcR1Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798262673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262677;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IzeCOhpB6VkkWja3AQF4eH5TTVAueL0syG51fe0WSuw=;
-	b=Zdf3i/X+HlYng7QZTXVovRK5q01Sfb1cIHXmkErsO4PJ2ShgGWnTyULSnDfpES/nNZQa
-	 6SaRtZ4Du+nm0KoRtLQfGspdT8SAAvHAvgFCbjGkAGs96MHdm3NOpjRNVuAGOqOKPkjqM
-	 RZvwZ/6eckqkzntbHjPsFvZpVDuG2yJ1rCPSX9Ogsu7UXmHb4dQlWyt4tGuONtri6cSjt
-	 6GX2wNtA9Ya4hLMbHp0roKv+NzyjRHs5bppbrIwx7PJ7GtktuF6LEfxmMRrMOEcb8RgtQ
-	 XZbHBtEM080fI0x33xhdlyu00MeoprpcGCnY0aZpnquHWKULpvZFXTzhYRqI5eWzfKg==
+	bh=7oJTG0P+LhutRhGmjCdSWyJyMyntC3YOXOwQ14jlcPA=;
+	b=UnOfPwrVWssYRIku5qaoElWQ2qmaaI9XSgp8yfVvTcvpAqCY+LrzSoHYEFWzuvPVWa1B
+	 ZWmRRSN+O/NI2yHpuCvDT3Z4+jYsnugPZksLR7KnZN+vasZzb+g9brxflNHeyq9EXPd/y
+	 WH3P6g5dNz4/ncTfiOFEhusnnN3W/koy27Etq/cv2/pEVsdmj7z2w3tctvLamMRsmuV1P
+	 H1mQCQZKdXmpCE0ZEvTs/IAcUa+0pllSAHb+re3kId8ERW3jFUddbfKC30dPx6MKAL7oW
+	 JQy8ABsZbaH+a1pH0qzGHQSTU6s58fVlXVNNhyQo7KjCyyAefFbr3Je1bFSV18XKoBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGzkTo+9;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPHa9InT;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CA5606A339
-	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 05:24:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72CA5606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1894606A31F
+	for <linux-doc@vger.kernel.org>; Sat, 26 Dec 2026 05:24:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1894606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGzkTo+9
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f77259413aso19985925ad.0
-        for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 21:24:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPHa9InT
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f59f770a06so21928495ad.1
+        for <linux-doc@vger.kernel.org>; Fri, 25 Dec 2026 21:24:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798262673; x=1798867473; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798262676; x=1798867476; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IzeCOhpB6VkkWja3AQF4eH5TTVAueL0syG51fe0WSuw=;
-        b=qGzkTo+9I6+JH126kMMicXt2xll2u60Hn3E6wRHlzdERz47CHnF+UGluH+NXwnA2pt
-         jkFRSJkEsKYPVLlPMk9nihHwytkkPiP5PUSdARouahqx1kaMFp2W7WF79p0yS0/lwULM
-         x82Ir9UX1gaqGQ58RU4E382NdMQGAWiY1Dq8Ps9w5KVhYaSumRlmLzpIJOi+5J+fMQAx
-         aVCuN3PWFHlq9L885a3jVNqg9OBRxUZHKW+nkrNh+MR77rZLcBwHByCKM/1p87tlMYa8
-         nZa4MHCqa8vyysnc4WNO/wfqNJRRR1K5M7rrfQsQJrGl4Uu+vVHPMfEuvWiRb6MKrToT
-         HsEw==
+        bh=7oJTG0P+LhutRhGmjCdSWyJyMyntC3YOXOwQ14jlcPA=;
+        b=YPHa9InTGmVSUit+E7MGbHq7R1UCsMZi6X5Kh7ytki8ZRz1YXpUtxiKf0yc55IA7gt
+         LJzXjXwIWdh2ss9caWFirYJXaOf8AoQN90snQSfJxumC5S+DoJIVTwCXPN4k5nYcLd0f
+         l9wQgzxjhVj/+0WAVC51etwPTHGT1lsA0m8mdc733GNroVPTKtuCibkZMDjjj2YMz/oT
+         fZwAev0EM/Hy8OHrR2awLleSVAS3+zWLPurjnbbG8XzgFxu1t1l5anvtbpXIo8Gc4k46
+         hSzWgxq22J26lPUivDmvkiRhDa4mdSZYixYD8E1s+ZdumvDElWe0f7fYex4A9CYVJdhO
+         WVhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798262673; x=1798867473;
+        d=1e100.net; s=20260707; t=1798262676; x=1798867476;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IzeCOhpB6VkkWja3AQF4eH5TTVAueL0syG51fe0WSuw=;
-        b=CxG2bI+yIMBF6TalewVmGVqbPHjhQ06clS6QJppRvA7/cU98nLfgxO+/3EyBkxQY22
-         4nzRjh4pBEYNhDwPXuK/Eg4Bs8dcy+QGgqfCsHrUWKsZy0TuefSy2zmnv6o6dYLcGicC
-         L/aBh9kGnuQWHJCOkOstSYugDDjhkj2LgVzBVQll1MTNd4lyYG7ZMfLKLxbubDtBqweb
-         D1AqO7VdyurcWi2jHAMaTdu9ZyoHyCAqqQsRB+2OGqdwv8erN1yTCtBW3m+BA8mfbVaW
-         dgzYNSiLF/YdIyHe2NcqJ++XJ2d1yjbQbIvz1ylBeneKYFZGaxHIgYaHA/u6bpZX+Myu
-         2O6Q==
-X-Forwarded-Encrypted: i=1; AL+hErHVZ0x9MOi4ow3BpZtz5sdg5SoCLs5rp4uq/JWC5wxTPpkpUKcmcgKwMqF7NeTTjFxcPwvl3NFfFdc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGe9x1QJItJnDnd01f8QHp5sjrQzjjMwqdGEzgE9WB7UoDyFHe
-	agO0WxpLRpHOjzohRM3ZgWcxXK45lEkkLhKjdzHFtTp68TxbGhD4bDKj
-X-Gm-Gg: AZFdTZeWtb3sYEQaDaZsz10Vx6DMZPAROc1qDyL9EPnvl5ZYnISC7P1yCbfs+kciVFf
-	zEV5OodNMAwLnYv0F/gp1qhpfjmwrLANKakDk//6oefQ1sk9c1FTL9/xiUvsQykgffAkTxDCxGE
-	BBPhPexZTYWETP30Z0ULveMjVddJM+KGMShjTfMuNnlWuw1l9lTP/hOIy9hQOIDU062NfxYW8wZ
-	URkA9rDLdWX04jOJVQo0OiWLfuYV/vuToyNEh9V/y/DnB36vX17N/WADXBm2d4KwJ4mUqR43tcd
-	uMqmv24WZ5K3xt0C1cpTEf6x1TbuUpssGzwOFi3ZNjjLairLAhRD+8T3SmWdhPHCI6PBq4u+zYm
-	eP/GAR5T1jizJP8wgF9+oWQkfE9aGpsX2sybIHhkoEnFWvhfbaMgcY7qAcv9KUqlyNBXBlu8b1Y
-	h2b7dEIqwm1PxljzYWLnAQ2VaXqo27HKGASqdSer2d2K908mY01134cRaQzEpgdgGGKWKi3Pvc2
-	O9z6UGxRuPNIXw3lSx8a8SrJce3RhJj3mI2bE+GpH/4XEmELa3yxo9eI3RgzW8n0z8S3XeBqy1E
-	1YuEPw0PXNbafA5ZBw1BC3nGA7Jc9AV8330CYfrNeDBCK+gumxzxeMC4lfRIWM7mLCdNlZG4nj8
-	eI+sysmRbb953IAmRC138GEzxnBq3ekwS5Q==
-X-Received: by 2002:a17:90a:d88c:b0:3b9:5cd4:1ecd with SMTP id 98e67ed59e1d1-3bbbb456e37mr10641593a91.37.1798262672779;
-        Fri, 25 Dec 2026 21:24:32 -0800 (PST)
+        bh=7oJTG0P+LhutRhGmjCdSWyJyMyntC3YOXOwQ14jlcPA=;
+        b=sAvVjs+pMq/0ySFMPGrYbTvzGTm3GEaUnfsv5LRPlirKcvJcKRNYomz2BewOAKMq87
+         fXdmh/mwjfD51J9/Q2ophbeB+How04sabyu9yqCDZ4rbTOQ0iFv/XiTi8TiYnwf4cvOD
+         X6XOg1PVQDlr+sJcLHEuJLL4wHX1ywPq47RioW/nqBZ5O7S38ykwJIQJky5Np31KnxFK
+         H/BcX8Aj3mDvwKhxPkM4d3ome0au4eRAOVdT4dw0w7N4+BR/FoozKTvzCXGujVFHE3gM
+         iCGNM00GKGRHxelPotzab+UK8ESdXQ5IINX/zbf5XA1X6xJ8+/rtOmG2CWF3jwyT+jhI
+         qTKg==
+X-Forwarded-Encrypted: i=1; AL+hErEwmzoSULKumXtjhSaYwdsMjr0Th3me/Z0adPhNu2+0AwTI+ptHpBXHS/HL0mopiJlaTtQNPLzOqfY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErThwjuTfQ452M4tEnmbMQnjI4qaoFascxMD5MmW1PUHtDrV3N
+	+lsGctOdjno2rtL/tjYe70ONYXVRb6kl8vcjvX7txzBrnsKHgRmfdu96
+X-Gm-Gg: AZFdTZekVQppmuZzpzTHhSpB+SU4R2LW8gDXs+hmh8D2AC5rtepWNHKTOso1jU7FdFn
+	YVs8Hob5HOm8pfo4aEl/cy1TIHok6t+hLDTUCbBcTbzKLqefpiU8VxjNWLkF7O5TXVQOWRhsEbo
+	hLtqW1E624O1Bjk9fY1xSEd3NAIjODjvEKd+021AQ+SdT1Az2y6Fhar5AosNUKaC8LjevTn7slc
+	sQWm4ySYQ8cPSNQ4odttWWzdW+A3Mwu4w0elKZS3rXVWrikN/ZA22nzvM/su9vl4ExJ2wfvMiGg
+	ZP+11rCdecfiUiIYsMvjmzAXpHfa8YDx1Uaay5e1EcOV/3roOsnO3fzHg85pPeRREWm9WRV+iO1
+	mXsFMGTGnoF9d0w17+sqGCiYFk3+ij/B7ULC+hmc63BnorSIqqjGdsaVgn+HyvdRmBZmmPrOSWT
+	zMGaK5vx/vIjm++sx+C7S/ZKXm7H9uvd/VLW8QP9kLMczkycYsQ08rHT7fhvFPOnxpabnsRUXFn
+	Ev1lME3qcv+MgfgbKJJ/J51ka5PGfoDHry0+7wJTVEm/GtDGtaJ/GYwdgqx2jcvRLvye0aiaHOz
+	B4OdSHOD56XQRFQJNge2D5xkVTs9elCAV6W1YhnWQFkM9aoGFD6VFHHDRxWPkmhWOrEQy7cfIR4
+	plyIYITP1R5gumnwlMcBbZjncheUFjo5BpSxefAspbrvFI7NgCT5H+YA=
+X-Received: by 2002:a17:903:298b:b0:2f7:2ea6:e6f2 with SMTP id d9443c01a7336-2f77215df75mr114950775ad.54.1798262675879;
+        Fri, 25 Dec 2026 21:24:35 -0800 (PST)
 Received: from localhost (144.34.225.111.16clouds.com. [144.34.225.111])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm30627990a91.1.2026.12.25.21.24.31
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75509fb9bsm108555025ad.34.2026.12.25.21.24.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 21:24:32 -0800 (PST)
+        Fri, 25 Dec 2026 21:24:35 -0800 (PST)
 From: Lai Jiangshan <jiangshanlai@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -98,9 +98,9 @@ Cc: Waiman Long <longman@redhat.com>,
 	linux-doc@vger.kernel.org,
 	linux-acpi@vger.kernel.org,
 	Lai Jiangshan <jiangshan.ljs@antgroup.com>
-Subject: [PATCH 4/6] locking/semaphore: Use a clist for the waiters
-Date: Sat, 26 Dec 2026 13:24:14 +0800
-Message-Id: <20261226052416.87131-5-jiangshanlai@gmail.com>
+Subject: [PATCH 5/6] locking/rwsem: Use a clist for the waiters
+Date: Sat, 26 Dec 2026 13:24:15 +0800
+Message-Id: <20261226052416.87131-6-jiangshanlai@gmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <20261226052416.87131-1-jiangshanlai@gmail.com>
 References: <20261226052416.87131-1-jiangshanlai@gmail.com>
@@ -117,155 +117,312 @@ Content-Transfer-Encoding: 8bit
 
 From: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 
-struct semaphore points to its first waiter, and the waiters are linked
-into a circular list without a head. down() and up() open code the
+struct rw_semaphore points to its first waiter, and the waiters are
+linked into a circular list without a head. The slow paths open code the
 handling of that list.
 
 This is the layout of a compact list (clist). Replace the first_waiter
 pointer with a struct clist_head and use the clist functions instead of
 the open coded list handling. The list head gets back the name wait_list
-which it had before commit b9bdd4b68404 ("locking/semaphore: Remove the
-list_head from struct semaphore"). The size of struct semaphore does not
-change.
+which it had before commit 1ea4b473504b ("locking/rwsem: Remove the
+list_head from struct rw_semaphore"), and rwsem_first_waiter() comes
+back as well. __rwsem_del_waiter() and next_waiter() are no longer
+needed. The size of struct rw_semaphore does not change.
+
+rwsem_mark_wake() moved a reader to the local wake list with
+list_move_tail() and then fixed up sem->first_waiter. It now removes the
+reader with clist_del(), which does that fixup, and adds it to the wake
+list with list_add_tail().
+
+rwsem_down_write_slowpath() now queues the waiter first and then checks
+whether it became the first waiter, as it did before that commit.
 
 clist_del() poisons the list pointers of every waiter it removes, while
 the open coded version left the last waiter linked to itself. Nothing
-uses the list pointers of a waiter after it has been removed.
+uses the list pointers of a waiter after it has been removed from the
+wait list, other than to link it into the local wake list.
 
 No functional change intended.
 
 Signed-off-by: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 ---
- drivers/acpi/osl.c         |  2 +-
- include/linux/semaphore.h  |  6 +++---
- kernel/locking/semaphore.c | 39 ++++++++++----------------------------
- 3 files changed, 14 insertions(+), 33 deletions(-)
+ include/linux/rwsem.h  |  8 ++--
+ kernel/locking/rwsem.c | 85 ++++++++++++++----------------------------
+ 2 files changed, 31 insertions(+), 62 deletions(-)
 
-diff --git a/drivers/acpi/osl.c b/drivers/acpi/osl.c
-index 5b7aefb48eeb0..0ee5f222fe862 100644
---- a/drivers/acpi/osl.c
-+++ b/drivers/acpi/osl.c
-@@ -1263,7 +1263,7 @@ acpi_status acpi_os_delete_semaphore(acpi_handle handle)
+diff --git a/include/linux/rwsem.h b/include/linux/rwsem.h
+index 6a1a7bae5f811..db133b82ada5e 100644
+--- a/include/linux/rwsem.h
++++ b/include/linux/rwsem.h
+@@ -11,7 +11,7 @@
+ #include <linux/linkage.h>
  
- 	ACPI_DEBUG_PRINT((ACPI_DB_MUTEX, "Deleting semaphore[%p].\n", handle));
- 
--	BUG_ON(sem->first_waiter);
-+	BUG_ON(!clist_empty(&sem->wait_list));
- 	kfree(sem);
- 	sem = NULL;
- 
-diff --git a/include/linux/semaphore.h b/include/linux/semaphore.h
-index a4c8651ef0217..012b1839a7512 100644
---- a/include/linux/semaphore.h
-+++ b/include/linux/semaphore.h
-@@ -8,14 +8,14 @@
- #ifndef __LINUX_SEMAPHORE_H
- #define __LINUX_SEMAPHORE_H
- 
+ #include <linux/types.h>
 -#include <linux/list.h>
 +#include <linux/clist.h>
  #include <linux/spinlock.h>
+ #include <linux/atomic.h>
+ #include <linux/err.h>
+@@ -57,7 +57,7 @@ context_lock_struct(rw_semaphore) {
+ 	struct optimistic_spin_queue osq; /* spinner MCS lock */
+ #endif
+ 	raw_spinlock_t wait_lock;
+-	struct rwsem_waiter *first_waiter __guarded_by(&wait_lock);
++	struct clist_head wait_list __guarded_by(&wait_lock);
+ #ifdef CONFIG_DEBUG_RWSEMS
+ 	void *magic;
+ #endif
+@@ -106,7 +106,7 @@ static inline void rwsem_assert_held_write_nolockdep(const struct rw_semaphore *
+ 	  .owner = ATOMIC_LONG_INIT(0),				\
+ 	  __RWSEM_OPT_INIT(name)				\
+ 	  .wait_lock = __RAW_SPIN_LOCK_UNLOCKED(name.wait_lock),\
+-	  .first_waiter = NULL,					\
++	  .wait_list = CLIST_HEAD_INIT,			\
+ 	  __RWSEM_DEBUG_INIT(name)				\
+ 	  __RWSEM_DEP_MAP_INIT(name) }
  
- /* Please don't access any members of this structure directly */
- struct semaphore {
- 	raw_spinlock_t		lock;
- 	unsigned int		count;
--	struct semaphore_waiter *first_waiter;
-+	struct clist_head	wait_list;
- 
- #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
- 	unsigned long		last_holder;
-@@ -33,7 +33,7 @@ struct semaphore {
- {									\
- 	.lock		= __RAW_SPIN_LOCK_UNLOCKED((name).lock),	\
- 	.count		= n,						\
--	.first_waiter	= NULL						\
-+	.wait_list	= CLIST_HEAD_INIT				\
- 	__LAST_HOLDER_SEMAPHORE_INITIALIZER				\
+@@ -131,7 +131,7 @@ do {								\
+  */
+ static inline bool rwsem_is_contended(struct rw_semaphore *sem)
+ {
+-	return data_race(sem->first_waiter != NULL);
++	return data_race(!clist_empty(&sem->wait_list));
  }
  
-diff --git a/kernel/locking/semaphore.c b/kernel/locking/semaphore.c
-index 233730c259330..43bf319122f69 100644
---- a/kernel/locking/semaphore.c
-+++ b/kernel/locking/semaphore.c
-@@ -226,7 +226,7 @@ void __sched up(struct semaphore *sem)
- 
- 	hung_task_sem_clear_if_holder(sem);
- 
--	if (likely(!sem->first_waiter))
-+	if (likely(clist_empty(&sem->wait_list)))
- 		sem->count++;
- 	else
- 		__up(sem, &wake_q);
-@@ -248,21 +248,6 @@ struct semaphore_waiter {
- 	bool up;
+ #if defined(CONFIG_DEBUG_RWSEMS) || defined(CONFIG_DETECT_HUNG_TASK_BLOCKER)
+diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
+index 828b271f8b5d3..329932f97d505 100644
+--- a/kernel/locking/rwsem.c
++++ b/kernel/locking/rwsem.c
+@@ -324,7 +324,7 @@ void __init_rwsem(struct rw_semaphore *sem, const char *name,
+ 	atomic_long_set(&sem->count, RWSEM_UNLOCKED_VALUE);
+ 	atomic_long_set(&sem->owner, 0L);
+ 	scoped_guard (raw_spinlock_init, &sem->wait_lock) {
+-		sem->first_waiter = NULL;
++		INIT_CLIST_HEAD(&sem->wait_list);
+ 	}
+ #ifdef CONFIG_RWSEM_SPIN_ON_OWNER
+ 	osq_lock_init(&sem->osq);
+@@ -345,6 +345,12 @@ struct rwsem_waiter {
+ 	bool handoff_set;
  };
  
++static inline struct rwsem_waiter *rwsem_first_waiter(struct rw_semaphore *sem)
++	__must_hold(&sem->wait_lock)
++{
++	return clist_first_entry(&sem->wait_list, struct rwsem_waiter, list);
++}
++
+ enum rwsem_wake_type {
+ 	RWSEM_WAKE_ANY,		/* Wake whatever's at head of wait list */
+ 	RWSEM_WAKE_READERS,	/* Wake readers only */
+@@ -366,24 +372,6 @@ enum rwsem_wake_type {
+  */
+ #define MAX_READERS_WAKEUP	0x100
+ 
 -static inline
--void sem_del_waiter(struct semaphore *sem, struct semaphore_waiter *waiter)
+-bool __rwsem_del_waiter(struct rw_semaphore *sem, struct rwsem_waiter *waiter)
+-	__must_hold(&sem->wait_lock)
 -{
 -	if (list_empty(&waiter->list)) {
 -		sem->first_waiter = NULL;
--		return;
+-		return false;
 -	}
 -
 -	if (sem->first_waiter == waiter) {
 -		sem->first_waiter = list_first_entry(&waiter->list,
--						     struct semaphore_waiter, list);
+-						     struct rwsem_waiter, list);
 -	}
 -	list_del(&waiter->list);
+-
+-	return true;
 -}
 -
  /*
-  * Because this function is inlined, the 'state' parameter will be
-  * constant, and thus optimised away by the compiler.  Likewise the
-@@ -271,15 +256,9 @@ void sem_del_waiter(struct semaphore *sem, struct semaphore_waiter *waiter)
- static inline int __sched ___down_common(struct semaphore *sem, long state,
- 								long timeout)
+  * Remove a waiter from the wait_list and clear flags.
+  *
+@@ -396,24 +384,13 @@ static inline bool
+ rwsem_del_waiter(struct rw_semaphore *sem, struct rwsem_waiter *waiter)
  {
--	struct semaphore_waiter waiter, *first;
+ 	lockdep_assert_held(&sem->wait_lock);
+-	if (__rwsem_del_waiter(sem, waiter))
++	clist_del(&waiter->list, &sem->wait_list);
++	if (!clist_empty(&sem->wait_list))
+ 		return true;
+ 	atomic_long_andnot(RWSEM_FLAG_HANDOFF | RWSEM_FLAG_WAITERS, &sem->count);
+ 	return false;
+ }
+ 
+-static inline
+-struct rwsem_waiter *next_waiter(const struct rw_semaphore *sem,
+-				 const struct rwsem_waiter *waiter)
+-	__must_hold(&sem->wait_lock)
+-{
+-	struct rwsem_waiter *next = list_first_entry(&waiter->list,
+-						     struct rwsem_waiter, list);
+-	if (next == sem->first_waiter)
+-		return NULL;
+-	return next;
+-}
 -
+ /*
+  * handle the lock release when processes blocked on it that can now run
+  * - if we come here from up_xxxx(), then the RWSEM_FLAG_WAITERS bit must
+@@ -442,7 +419,7 @@ static void rwsem_mark_wake(struct rw_semaphore *sem,
+ 	 * Take a peek at the queue head waiter such that we can determine
+ 	 * the wakeup(s) to perform.
+ 	 */
+-	waiter = sem->first_waiter;
++	waiter = rwsem_first_waiter(sem);
+ 
+ 	if (waiter->type == RWSEM_WAITING_FOR_WRITE) {
+ 		if (wake_type == RWSEM_WAKE_ANY) {
+@@ -528,14 +505,13 @@ static void rwsem_mark_wake(struct rw_semaphore *sem,
+ 	 */
+ 	INIT_LIST_HEAD(&wlist);
+ 	do {
+-		next = next_waiter(sem, waiter);
++		next = clist_next_entry(waiter, &sem->wait_list, list);
+ 		if (waiter->type == RWSEM_WAITING_FOR_WRITE)
+ 			continue;
+ 
+ 		woken++;
+-		list_move_tail(&waiter->list, &wlist);
+-		if (sem->first_waiter == waiter)
+-			sem->first_waiter = next;
++		clist_del(&waiter->list, &sem->wait_list);
++		list_add_tail(&waiter->list, &wlist);
+ 
+ 		/*
+ 		 * Limit # of readers that can be woken up per wakeup call.
+@@ -548,9 +524,9 @@ static void rwsem_mark_wake(struct rw_semaphore *sem,
+ 	lockevent_cond_inc(rwsem_wake_reader, woken);
+ 
+ 	oldcount = atomic_long_read(&sem->count);
+-	if (!sem->first_waiter) {
++	if (clist_empty(&sem->wait_list)) {
+ 		/*
+-		 * Combined with list_move_tail() above, this implies
++		 * Combined with clist_del() above, this implies
+ 		 * rwsem_del_waiter().
+ 		 */
+ 		adjustment -= RWSEM_FLAG_WAITERS;
+@@ -601,7 +577,7 @@ rwsem_del_wake_waiter(struct rw_semaphore *sem, struct rwsem_waiter *waiter,
+ 		      struct wake_q_head *wake_q)
+ 		      __releases(&sem->wait_lock)
+ {
+-	bool first = sem->first_waiter == waiter;
++	bool first = clist_is_first(&waiter->list, &sem->wait_list);
+ 
+ 	wake_q_init(wake_q);
+ 
+@@ -628,7 +604,7 @@ static inline bool rwsem_try_write_lock(struct rw_semaphore *sem,
+ 					struct rwsem_waiter *waiter)
+ 	__must_hold(&sem->wait_lock)
+ {
+-	struct rwsem_waiter *first = sem->first_waiter;
++	struct rwsem_waiter *first = rwsem_first_waiter(sem);
+ 	long count, new;
+ 
+ 	lockdep_assert_held(&sem->wait_lock);
+@@ -664,7 +640,7 @@ static inline bool rwsem_try_write_lock(struct rw_semaphore *sem,
+ 			new |= RWSEM_WRITER_LOCKED;
+ 			new &= ~RWSEM_FLAG_HANDOFF;
+ 
+-			if (list_empty(&first->list))
++			if (clist_is_singular(&sem->wait_list))
+ 				new &= ~RWSEM_FLAG_WAITERS;
+ 		}
+ 	} while (!atomic_long_try_cmpxchg_acquire(&sem->count, &count, new));
+@@ -684,7 +660,7 @@ static inline bool rwsem_try_write_lock(struct rw_semaphore *sem,
+ 	 * Have rwsem_try_write_lock() fully imply rwsem_del_waiter() on
+ 	 * success.
+ 	 */
+-	__rwsem_del_waiter(sem, waiter);
++	clist_del(&waiter->list, &sem->wait_list);
+ 
+ 	rwsem_set_owner(sem);
+ 	return true;
+@@ -1038,7 +1014,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+ 
+ 		if ((rcnt == 1) && (count & RWSEM_FLAG_WAITERS)) {
+ 			raw_spin_lock_irq(&sem->wait_lock);
+-			first = sem->first_waiter;
++			first = rwsem_first_waiter(sem);
+ 			/*
+ 			 * If a reader last held this lock, let a queued writer
+ 			 * take precedence to avoid writer starvation.
+@@ -1069,8 +1045,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+ 	waiter.timeout = jiffies + RWSEM_WAIT_TIMEOUT;
+ 	waiter.handoff_set = false;
+ 
+-	first = sem->first_waiter;
+-	if (!first) {
++	if (clist_empty(&sem->wait_list)) {
+ 		/*
+ 		 * In case the wait queue is empty and the lock isn't owned
+ 		 * by a writer, this reader can exit the slowpath and return
+@@ -1086,11 +1061,8 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+ 			return sem;
+ 		}
+ 		adjustment += RWSEM_FLAG_WAITERS;
+-		INIT_LIST_HEAD(&waiter.list);
+-		sem->first_waiter = &waiter;
+-	} else {
+-		list_add_tail(&waiter.list, &first->list);
+ 	}
++	clist_add_tail(&waiter.list, &sem->wait_list);
+ 
+ 	/* we're now waiting on the lock, but no longer actively locking */
+ 	count = atomic_long_add_return(adjustment, &sem->count);
+@@ -1148,7 +1120,7 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+ static struct rw_semaphore __sched *
+ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+ {
+-	struct rwsem_waiter waiter, *first;
++	struct rwsem_waiter waiter;
+ 	DEFINE_WAKE_Q(wake_q);
+ 
+ 	/* do optimistic spinning and steal lock if possible */
+@@ -1168,9 +1140,8 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+ 
+ 	raw_spin_lock_irq(&sem->wait_lock);
+ 
 -	first = sem->first_waiter;
 -	if (first) {
 -		list_add_tail(&waiter.list, &first->list);
--	} else {
++	clist_add_tail(&waiter.list, &sem->wait_list);
++	if (!clist_is_first(&waiter.list, &sem->wait_list)) {
+ 		rwsem_cond_wake_waiter(sem, atomic_long_read(&sem->count),
+ 				       &wake_q);
+ 		if (!wake_q_empty(&wake_q)) {
+@@ -1183,8 +1154,6 @@ rwsem_down_write_slowpath(struct rw_semaphore *sem, int state)
+ 			raw_spin_lock_irq(&sem->wait_lock);
+ 		}
+ 	} else {
 -		INIT_LIST_HEAD(&waiter.list);
 -		sem->first_waiter = &waiter;
--	}
-+	struct semaphore_waiter waiter;
-+
-+	clist_add_tail(&waiter.list, &sem->wait_list);
- 	waiter.task = current;
- 	waiter.up = false;
- 
-@@ -299,11 +278,11 @@ static inline int __sched ___down_common(struct semaphore *sem, long state,
+ 		atomic_long_or(RWSEM_FLAG_WAITERS, &sem->count);
  	}
  
-  timed_out:
--	sem_del_waiter(sem, &waiter);
-+	clist_del(&waiter.list, &sem->wait_list);
- 	return -ETIME;
+@@ -1258,7 +1227,7 @@ static struct rw_semaphore *rwsem_wake(struct rw_semaphore *sem)
  
-  interrupted:
--	sem_del_waiter(sem, &waiter);
-+	clist_del(&waiter.list, &sem->wait_list);
- 	return -EINTR;
- }
+ 	raw_spin_lock_irqsave(&sem->wait_lock, flags);
  
-@@ -346,9 +325,11 @@ static noinline int __sched __down_timeout(struct semaphore *sem, long timeout)
- static noinline void __sched __up(struct semaphore *sem,
- 				  struct wake_q_head *wake_q)
- {
--	struct semaphore_waiter *waiter = sem->first_waiter;
-+	struct semaphore_waiter *waiter;
+-	if (sem->first_waiter)
++	if (!clist_empty(&sem->wait_list))
+ 		rwsem_mark_wake(sem, RWSEM_WAKE_ANY, &wake_q);
  
--	sem_del_waiter(sem, waiter);
-+	waiter = clist_first_entry(&sem->wait_list, struct semaphore_waiter,
-+				   list);
-+	clist_del(&waiter->list, &sem->wait_list);
- 	waiter->up = true;
- 	wake_q_add(wake_q, waiter->task);
- }
+ 	raw_spin_unlock_irqrestore(&sem->wait_lock, flags);
+@@ -1279,7 +1248,7 @@ static struct rw_semaphore *rwsem_downgrade_wake(struct rw_semaphore *sem)
+ 
+ 	raw_spin_lock_irqsave(&sem->wait_lock, flags);
+ 
+-	if (sem->first_waiter)
++	if (!clist_empty(&sem->wait_list))
+ 		rwsem_mark_wake(sem, RWSEM_WAKE_READ_OWNED, &wake_q);
+ 
+ 	raw_spin_unlock_irqrestore(&sem->wait_lock, flags);
 -- 
 2.39.5 (Apple Git-154)
 
