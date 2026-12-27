@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.163.59.82
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.163.59.79
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798406391;
-	b=yRZLrkfkvc6ESwXCWE2adSGulcVLWrnMtiT5lAzUMYrIZUwg6xR+HgrJlarG1SJjbfWW
-	 sLuGCl0OtCFJksvwB5LuZ+oG4OCqANYayXp9zCnsIkAtn3gx29iLwtuoBTCeCaDrnT/9I
-	 bOiODFM3M5S2Zk1NYEL1I0Z5Kr3ZtMPO1fqqhhzXRUOFdwkHG/XjX6w8PMePFy/hVyN6v
-	 r4lwpG1JAS20bdJCjuB7fdapQXxfzHmbjTXQ7lHGtobEn/WlghUeVvufkayvtfJS/ea/7
-	 KGa4JvV65Nk70Th26J9NbQpDd/NonbvjE/kRtV1xSX6Vypa7U4mIwVEXX71hldds4yw==
+	t=1798409385;
+	b=5oYs2UDzyygrzgUlxpfvpW5S93JWeRu30ipOFJbbnoo+KGYkkn0N7hJbyplwKG5hjRLF
+	 FcImMqpg1rGqi2PfXWgB6yJlI46nvm9WN2hPrp3mApEsjRtcAlPinuUbvTxJmYHcCUgG5
+	 yl0tBPOVHo6u/SefLQwy4UCgY7zu7mcARxTZN/1Sy4paOXWPu1xcXi73wrYeTnWx3siUn
+	 O7KlzknLuPY6RKFx+e319HvVhGCT/85bWGkDdJohTfVnJjwgpYgRmF9EaxuUHV8ApGUvu
+	 6LNKMPEfs+6jRYzJAzyBWuUKhZCENMrPUPQbQK8cSaNxz6Cf0o4g+kuY4W78rv5//KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798406391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798409385;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Mailru-Src:X-7564579A:X-77F55803:
 	 X-7FA49CB5:X-C1DE0DAB:X-C8649E89:X-D57D3AED:X-Mailru-Sender:X-Mras;
-	bh=k9CRdwixPEZ/qZf1+maZVW+uxJmRfIQjdeA3fifPc8E=;
-	b=3VkWL0OZGtx+buz3ooUhqZuD2/tXSipI2FKDEEGjAMRjfWopHvzzfAJKXbAlabqnViT/
-	 tAt3Nnl0X4qcpt0bESAVQRHaAQ8uXRyxuh7pkLvy4GohoJ+qMKvgh9wge/dxLrVtvcDsh
-	 DpbEiqDSfb8E8WOpwcTJqx0ZqIYwi0tYwdnNACFgPu5YRrbRIssIVrwgQar/3qHC1Ul1f
-	 alJwjKCyKIGGIZ7ZDyt4uIKMRlrUujDrHguDeAQCu85hNvBAsfUsbuf7rRdM5qLG4Ds4s
-	 WvcEGai+moZlhpnhLY+r5+eT3P9nS2SFVakvKQP+xI8owiCphdO4ap8AQ9d/CIbZxmA==
+	bh=Ze0jcVGQqtnT6Kk0PqxwYwWMP1zZnb73JHBWDz8HtfM=;
+	b=jf0UkSAw7DVXI73ORLdGRTItmkqkbsHjYX2sErzQmdeP6imRDwoEJgbi1tY4WFqL9HX0
+	 SXQZeR1itWsac8Ly4BG8PsrlHBfToXO/xkn/n+F9ZQYamTADqHci5rxEvYUDhygmlCc1T
+	 d3rFz0nb1GpS5+HftH5EFEw8yZpaZN4QP3Dm6/CGgPZ/+AzQ7fS5pu6XLAigG7LD0zmBF
+	 /FSMroh644nOiIA+97nLkZVssyBbzr13DOVB4GwpU9vKe13YzGWDbdJVh1pF1Ltn00kDw
+	 nqrsKvlzs+EOI1OH3Rz5wkYolIti1sC2k6O5SNBkbfzcZSehaMtg5TSehvQ7rIgkFUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ru;
 	spf=pass smtp.mailfrom=mail.ru;
-	dkim=pass header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b=ScDpOBEK;
-	arc=none smtp.remote-ip=95.163.59.82
-Received: from send243.i.mail.ru (send243.i.mail.ru [95.163.59.82])
+	dkim=pass header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b=XYxLgYsD;
+	arc=none smtp.remote-ip=95.163.59.79
+Received: from send240.i.mail.ru (send240.i.mail.ru [95.163.59.79])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D0B606A31F;
-	Sun, 27 Dec 2026 21:19:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D0B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EA1606A31F;
+	Sun, 27 Dec 2026 22:09:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60EA1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mail.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b=ScDpOBEK
+	dkim=pass (2048-bit key, unprotected) header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b=XYxLgYsD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
 	s=mail4; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
 	Message-ID:Date:Subject:Cc:To:From:From:Sender:Reply-To:To:Cc:Content-Type:
@@ -41,14 +41,14 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
 	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive:
 	X-Cloud-Ids:Disposition-Notification-To;
-	bh=k9CRdwixPEZ/qZf1+maZVW+uxJmRfIQjdeA3fifPc8E=; t=1798406388; x=1798496388; 
-	b=ScDpOBEKUKTOph2g/71UTgsSkGRL2v7RtXrBRnQWaY7AHTGezUMOG3IK3yFfdZVpQfljW5JjSdK
-	Nb98RCPz0xjm7EoAFxmIdqZG9R2ioM1w8Anc3W15N2fnTeouskdpbkOsuYzDYDqUFFgXLXewj4/Bz
-	fahezEKbGgAhefwpxfc0ga9RKiYHi5N5QoZnYqIGI3Jvlc5gccEOKSfOxJbtT6FHYBOfV2Vo/EJIW
-	ihQ0+5surJOBt8RNxsN4QWbhugyDTppeUsJAVsdIJL4rTiYVTaRnZ5sAN5O+/b8B9z4f4TJV4a0Js
-	zQgUP85D4bfq7sP4ALNdrSUeC9v+UH3uEAMg==;
-Received: by exim-smtp-6876cbb55f-x4mfd with esmtpa (envelope-from <zeleny@mail.ru>)
-	id 1xhveb-00000000Qgv-3BDF; Mon, 28 Dec 2026 00:19:46 +0300
+	bh=Ze0jcVGQqtnT6Kk0PqxwYwWMP1zZnb73JHBWDz8HtfM=; t=1798409382; x=1798499382; 
+	b=XYxLgYsD8iNCa95qLqRPlomgX2HEesrVH1XUWD1S1rbIYIJ8YYOvKJG4V9q6aWjaVisXxQ3xWhb
+	mycAgAjt5xwYc9RdaeCm6aM1DQCWQ9l5jQfegg6V7spt/VVzhjPBjiBs8o2KtqdpNicdl6fShQjgC
+	gJMLe6iLwwY2LIBHTGzvtPyf6Yo+M72ZVsJgFWEmCvI1M0TlnlFu5D084uANjmAHwJj8XYkMgj2w+
+	YqH8NHs0kSbPfvUy6ajNdDBABqaQZYuX4KUYoN2lC3Jziy6tt/hCYr4brS/zklKSAGub72m4BcaSz
+	uDta9/fbtcxj3M+tEgjycEad1E1Nc2EVRSOg==;
+Received: by exim-smtp-6876cbb55f-w8n2c with esmtpa (envelope-from <zeleny@mail.ru>)
+	id 1xhwQo-00000000Eyk-0YLV; Mon, 28 Dec 2026 01:09:34 +0300
 From: Andrey Lysyy <zeleny@mail.ru>
 To: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>
@@ -58,9 +58,9 @@ Cc: Jonathan Corbet <corbet@lwn.net>,
 	linux-sound@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	Andrey Lysyy <zeleny@mail.ru>
-Subject: [PATCH v8] ALSA: usb-audio: Add native DSD support for SMSL T1 (CM6632A)
-Date: Mon, 28 Dec 2026 00:17:42 +0300
-Message-ID: <20261227211742.86171-1-zeleny@mail.ru>
+Subject: [PATCH v9] ALSA: usb-audio: Add native DSD support for SMSL T1 (CM6632A)
+Date: Mon, 28 Dec 2026 01:07:30 +0300
+Message-ID: <20261227220730.95900-1-zeleny@mail.ru>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20261227165912.30701-1-zeleny@mail.ru>
 References: <20261227165912.30701-1-zeleny@mail.ru>
@@ -74,15 +74,15 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Authentication-Results: exim-smtp-6876cbb55f-x4mfd; auth=pass smtp.auth=zeleny@mail.ru smtp.mailfrom=zeleny@mail.ru
+Authentication-Results: exim-smtp-6876cbb55f-w8n2c; auth=pass smtp.auth=zeleny@mail.ru smtp.mailfrom=zeleny@mail.ru
 X-Mailru-Src: smtp
 X-7564579A: 646B95376F6C166E
-X-77F55803: 4F1203BC0FB41BD9770EFDC1F02A81D0BBF7F1C5DD4176567BF4DCE4F8AA8983182A05F538085040AA6A27B4217E2B0C3DE06ABAFEAF6705BF35DF4D41210601FF180991E77C9DE459F445DFCDA6A35E
-X-7FA49CB5: FF5795518A3D127A4AD6D5ED66289B5278DA827A17800CE77EB2E345998A721DEA1F7E6F0F101C67BD4B6F7A4D31EC0BCC500DACC3FED6E28638F802B75D45FF8AA50765F7900637AC83A81C8FD4AD23D82A6BABE6F325AC2E85FA5F3EDFCBAA7353EFBB55337566FD20B961626AF44B2B15320F64AACE90B61D663F8C0E347B31BD1C0C460EEDFC8EEF46B7454FC60B9742502CCDD46D0D2FFDA4F57982C5F4F6B57BC7E64490611E7FA7ABCAF51C92176DF2183F8FC7C000E2D00546020E658941B15DA834481F9449624AB7ADAF37BA3038C0950A5D36D5E8D9A59859A8B6F9F2B0064003CB7176E601842F6C81A1F004C906525384303E02D724532EE2C3F43C7A68FF6260569E8FC8737B5C2249EC8D19AE6D49635B68655334FD4449CB9ECD01F8117BC8BEAAAE862A0553A39223F8577A6DFFEA7CD1D040B6C1ECEA3F43847C11F186F3C59DAA53EE0834AAEE
-X-C1DE0DAB: 0D63561A33F958A56F2088D1E00D09DF5002B1117B3ED6963C8E687810EAB436ED71F038FC046993C21EFC0AA0C58C2ABFBD89AD4F5B216C1E618B5D5F965AFDC314DFB726039F08B2D1C9E48B6DC60AE2A7E19323554B12AEF7A422EC9C26719C5DF10A05D560A950611B66E3DA6D700B0A020F03D25A0997E3FB2386030E77
-X-C8649E89: 1C3962B70DF3F0AD73CAD6646DEDE191716CD42B3DD1D34C77DD89D51EBB774225B6776AC983F447FC0B9F89525902EE6F57B2FD27647F25E66C117BDB76D659ABAC40193A68D108FE2F049A6D94A108D3C19FFB0E4DAF31B5C2D38C66F6BF62F1230D1488B254BAB8341EE9D5BE9A0AD796437B93C5959B1A531B3748F03A327BEBD5B3C62A351939A4D55D2591C6014C41F94D744909CE2D958F13F8058CAE091EA8FB27AC4815CC2E138FFB4ACBED
-X-D57D3AED: 3ZO7eAau8CL7WIMRKs4sN3D3tLDjz0dLbV79QFUyzQ2Ujvy7cMT6pYYqY16iZVKkSc3dCLJ7zSJH7+u4VD18S7Vl4ZUrpaVfd2+vE6kuoey4m4VkSEu53w8ahmwBjZKM/YPHZyZHvz5uv+WouB9+ObcCpyrx6l7KImUglyhkEat/+ysWwi0gdhEs0JGjl6ggRWTy1haxBpVdbIX1nthFXOcIETfglQORZ0zpDET4Zrk3igikrdHlWJl6ZIzNNLAll/VZul3y37o=
-X-Mailru-Sender: F16D9CAFEEA6770EA3D4B067A01E27E7FB0BC3FF993858E9B951B70A5BD4BD8EA3C479DAF3D08A91963B07FDC01C0C9D8EF46E01E1C2E97AA43594BA92CE0F192534E55E77FDB38722B820C1B2086D890DA7A0AF5A3A8387
+X-77F55803: 4F1203BC0FB41BD9770EFDC1F02A81D0D96615BD00D5EA197086F2A33260A35B182A05F538085040734A37084BA4AE8B3DE06ABAFEAF67057302FFE4F3C2A382402D5917100CC627A9012D9B09AE9B97
+X-7FA49CB5: FF5795518A3D127A4AD6D5ED66289B5278DA827A17800CE7AD3501B5CE9C42E3EA1F7E6F0F101C67BD4B6F7A4D31EC0BCC500DACC3FED6E28638F802B75D45FF8AA50765F7900637AC83A81C8FD4AD23D82A6BABE6F325AC2E85FA5F3EDFCBAA7353EFBB55337566FD20B961626AF44B8D9EFDD2768A07A09BF5255B1CBBEC42414352B290B5B03E8EEF46B7454FC60B9742502CCDD46D0DEDCF5861DED71B2F389733CBF5DBD5E9D5E8D9A59859A8B66EA1BA7CA28B4A74CC7F00164DA146DA6F5DAA56C3B73B237318B6A418E8EAB8090A508E0FED6299176DF2183F8FC7C0A6FFE940941E0AA4CD04E86FAF290E2DB606B96278B59C421DD303D21008E29813377AFFFEAFD269A417C69337E82CC2E827F84554CEF50127C277FBC8AE2E8BA83251EDC214901ED5E8D9A59859A8B62CFFCC7B69C47339089D37D7C0E48F6C5571747095F342E88FB05168BE4CE3AF
+X-C1DE0DAB: 0D63561A33F958A53F933EDECBC8C13D5002B1117B3ED696C29450ADEE4E630E5B6221DB6D7A72ADC21EFC0AA0C58C2ABFBD89AD4F5B216C1E618B5D5F965AFD876557C5A8D58DD0B2D1C9E48B6DC60AE2A7E19323554B12A0D681C3DB17998AD4C97928F79119474EAF44D9B582CE87C8A4C02DF684249CC203C45FEA855C8F
+X-C8649E89: 1C3962B70DF3F0AD73CAD6646DEDE191716CD42B3DD1D34C77DD89D51EBB774225B6776AC983F447FC0B9F89525902EE6F57B2FD27647F25E66C117BDB76D659EF52CAF0F9EDAA80B60C5AED8B6263A347613D87CE77382CE4B1AA21B981599669759CF0FBBCFD7EB8341EE9D5BE9A0ADF39F6A79FCE757E054F615C9CE3BDDCD8F1181467590C9539A4D55D2591C6014C41F94D744909CE2D958F13F8058CAE091EA8FB27AC4815CC2E138FFB4ACBED
+X-D57D3AED: 3ZO7eAau8CL7WIMRKs4sN3D3tLDjz0dLbV79QFUyzQ2Ujvy7cMT6pYYqY16iZVKkSc3dCLJ7zSJH7+u4VD18S7Vl4ZUrpaVfd2+vE6kuoey4m4VkSEu53w8ahmwBjZKM/YPHZyZHvz5uv+WouB9+ObcCpyrx6l7KImUglyhkEat/+ysWwi0gdhEs0JGjl6ggRWTy1haxBpVdbIX1nthFXOcIETfglQORZ0zpDET4Zrk3igikrdHlWOd2Ic5ToLHxtEW4g7DlDWI=
+X-Mailru-Sender: F16D9CAFEEA6770EA3D4B067A01E27E7F787A6CAC0D7730AB951B70A5BD4BD8E9822BB1E24B7BDD044CC085085D1A8498EF46E01E1C2E97AA43594BA92CE0F192534E55E77FDB38722B820C1B2086D890DA7A0AF5A3A8387
 X-Mras: Ok
 
 Add native DSD playback support (DSD64 through DSD512) for the SMSL T1
@@ -105,6 +105,13 @@ channel (16 bytes per stereo frame) for raw DSD streaming and requires:
 
 Signed-off-by: Andrey Lysyy <zeleny@mail.ru>
 ---
+Changes in v9:
+- Leave set_sample_rate_v2v3() untouched (matching QUIRK_FLAG_SWAP_RATES)
+  so bus-rate halving occurs solely inside snd_usb_set_sample_rate_v2v3().
+- Ensure snd_usb_endpoint_next_packet_size() never emits a zero-frame
+  packet on explicit ctx->packet_size entries by clamping the aligned
+  packet count to [2, maxf] with a signed carry.
+
 Changes in v8:
 - Handle ep->fill_max before taking ep->lock in synced_next_packet_size()
   and check avail on the fill_max path in next_packet_size().
@@ -116,13 +123,10 @@ Changes in v8:
 Changes in v7:
 - Keep clock_ref->rate at the nominal ALSA rate (matching QUIRK_FLAG_SWAP_RATES)
   while performing bus-rate halving inside snd_usb_set_sample_rate_v2v3().
-- Avoid returning -EAGAIN on total < 2 in snd_usb_endpoint_next_packet_size().
 
 Changes in v6:
 - Check snd_usb_is_cm6632a_dsd() before ep->fill_max in
-  synced_next_packet_size() and compare against bus_rate in
-  set_sample_rate_v2v3().
-- Require playback direction (!(endpoint & USB_DIR_IN)).
+  synced_next_packet_size() and require playback direction.
 
 Changes in v5:
 - Move <linux/usb/audio.h> and "usbaudio.h" includes inside the header guard
@@ -142,12 +146,12 @@ Changes in v2:
 - Place DEVICE_FLG(0x0d8c, 0x0062) in sorted VID:PID order in quirk_flags_table.
  Documentation/sound/alsa-configuration.rst |  4 ++
  sound/usb/card.h                           | 31 ++++++++++
- sound/usb/clock.c                          | 11 ++--
+ sound/usb/clock.c                          |  2 +
  sound/usb/endpoint.c                       | 71 +++++++++++++++++++++-
  sound/usb/pcm.c                            | 50 +++++++++++++++
  sound/usb/quirks.c                         | 10 ++-
  sound/usb/usbaudio.h                       |  6 ++
- 7 files changed, 174 insertions(+), 9 deletions(-)
+ 7 files changed, 169 insertions(+), 5 deletions(-)
 
 diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
 index 75cd43045..33326ce3e 100644
@@ -165,7 +169,7 @@ index 75cd43045..33326ce3e 100644
  This module supports multiple devices, autoprobe and hotplugging.
  
 diff --git a/sound/usb/card.h b/sound/usb/card.h
-index f956bcf00..0960bf70a 100644
+index f956bcf00..58784b608 100644
 --- a/sound/usb/card.h
 +++ b/sound/usb/card.h
 @@ -2,6 +2,9 @@
@@ -182,7 +186,7 @@ index f956bcf00..0960bf70a 100644
  	unsigned int packsize[2];	/* small/large packet sizes in samples */
  	unsigned int sample_rem;	/* remainder from division fs/pps */
  	unsigned int sample_accum;	/* sample accumulator */
-+	unsigned int dsd_frame_carry;	/* odd DSD frame carry */
++	int dsd_frame_carry;		/* odd DSD frame carry */
  	unsigned int pps;		/* packets per second */
  	unsigned int freqn;		/* nominal sampling rate in fs/fps in Q16.16 format */
  	unsigned int freqm;		/* momentary sampling rate in fs/fps in Q16.16 format */
@@ -219,7 +223,7 @@ index f956bcf00..0960bf70a 100644
 +
  #endif /* __USBAUDIO_CARD_H */
 diff --git a/sound/usb/clock.c b/sound/usb/clock.c
-index 74f9923e5..0b2fc75e3 100644
+index 74f9923e5..6bd3049c2 100644
 --- a/sound/usb/clock.c
 +++ b/sound/usb/clock.c
 @@ -621,6 +621,7 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audio *chip,
@@ -230,45 +234,7 @@ index 74f9923e5..0b2fc75e3 100644
  
  	data = cpu_to_le32(rate);
  	err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0), UAC2_CS_CUR,
-@@ -637,6 +638,7 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audio *chip,
- static int set_sample_rate_v2v3(struct snd_usb_audio *chip,
- 				const struct audioformat *fmt, int rate)
- {
-+	int bus_rate = snd_usb_cm6632a_dsd_bus_rate(chip, fmt, rate);
- 	int cur_rate, prev_rate = 0;
- 	int clock;
- 
-@@ -665,7 +667,7 @@ static int set_sample_rate_v2v3(struct snd_usb_audio *chip,
- 	if (!(chip->quirk_flags & QUIRK_FLAG_ALWAYS_SET_RATE)) {
- 		prev_rate = get_sample_rate_v2v3(chip, fmt->iface,
- 						 fmt->altsetting, clock);
--		if (prev_rate == rate)
-+		if (prev_rate == bus_rate)
- 			goto validation;
- 	}
- 
-@@ -673,17 +675,17 @@ static int set_sample_rate_v2v3(struct snd_usb_audio *chip,
- 	if (cur_rate < 0) {
- 		usb_audio_err(chip,
- 			      "%d:%d: cannot set freq %d (v2/v3): err %d\n",
--			      fmt->iface, fmt->altsetting, rate, cur_rate);
-+			      fmt->iface, fmt->altsetting, bus_rate, cur_rate);
- 		return cur_rate;
- 	}
- 
- 	if (!cur_rate)
- 		cur_rate = prev_rate;
- 
--	if (cur_rate != rate) {
-+	if (cur_rate != bus_rate) {
- 		usb_audio_dbg(chip,
- 			      "%d:%d: freq mismatch: req %d, clock runs @%d\n",
--			      fmt->iface, fmt->altsetting, rate, cur_rate);
-+			      fmt->iface, fmt->altsetting, bus_rate, cur_rate);
- 		/* continue processing */
- 	}
- 
-@@ -708,6 +710,7 @@ static int set_sample_rate_v2v3(struct snd_usb_audio *chip,
+@@ -708,6 +709,7 @@ static int set_sample_rate_v2v3(struct snd_usb_audio *chip,
  int snd_usb_init_sample_rate(struct snd_usb_audio *chip,
  			     const struct audioformat *fmt, int rate)
  {
@@ -277,7 +243,7 @@ index 74f9923e5..0b2fc75e3 100644
  		      fmt->iface, fmt->altsetting, rate, fmt->clock);
  
 diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-index 4e92c4db9..8440ca994 100644
+index 4e92c4db9..a3dd9845d 100644
 --- a/sound/usb/endpoint.c
 +++ b/sound/usb/endpoint.c
 @@ -166,10 +166,28 @@ static int synced_next_packet_size(struct snd_usb_endpoint *ep,
@@ -352,18 +318,18 @@ index 4e92c4db9..8440ca994 100644
  	packet = ctx->packet_size[idx];
  	if (packet) {
 +		if (snd_usb_is_cm6632a_dsd(ep->chip, ep->cur_audiofmt)) {
-+			unsigned int maxf = ep->maxframesize & ~1U;
-+			unsigned int total, carry;
++			int maxf = ep->maxframesize & ~1U;
++			int total, aligned;
 +
++			if (maxf < 2)
++				return -EINVAL;
 +			guard(spinlock_irqsave)(&ep->lock);
-+			packet = min(packet, maxf);
-+			total = packet + ep->dsd_frame_carry;
-+			packet = min(total & ~1U, maxf);
-+			carry = total - packet;
-+			if (avail && packet >= avail)
++			total = min_t(int, packet, maxf) + ep->dsd_frame_carry;
++			aligned = clamp(round_down(total, 2), 2, maxf);
++			if (avail && aligned >= avail)
 +				return -EAGAIN;
-+			ep->dsd_frame_carry = carry;
-+			return packet;
++			ep->dsd_frame_carry = total - aligned;
++			return aligned;
 +		}
  		packet = min(packet, ep->maxframesize);
  		if (avail && packet >= avail)
