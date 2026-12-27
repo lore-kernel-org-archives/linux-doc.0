@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798359358;
-	b=S4yOsalDsLEYlVs0cAzGmpyPqx2C8OAJUa2nO+2SeDlisy57LwfWXSUYbBTGNnNGqr0G
-	 nMCja6+FG62YbdFLpxgGepl6QzA185ZjptlEdD6FK5cuTdY/DdCt+A/BW9Zfbjtso5Vfq
-	 sg7sGG62ODUtu8DwLVjv4eT+mGFdJsljT9WS3vUoSxSscLFrOpRRVzPmMmE0fYHjofvfE
-	 jl+I5E8CD9wE7Tjhlb/o/XGLQiQrYfF4jq5dAXy1sqHkjlHOrDAPshTZ7i34Csn3osRbf
-	 KJYndJl4Neg+0FKtGvzED95BN1+dWT/ssb6pSCB1FAWfmsIJfE57gtTiTq6Uft6XMrA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798359358;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+B8KT+29+z0sqncktFxsMjOppdzjA2D9Re0fHS4SUqg=;
-	b=y4glC3H/bWmgJUCOFcj7XSL+4jYoIkEjw8iSJIaLPYxiK9MClv5tLA0z/q7aWOAj4m+f
-	 lOH1pDVPJrjOvD8eC0VuyzdRJKSOH0GHJk9+C0sj5mQA0J9sQ/Vex0TnElhNmA3F4RJrd
-	 1KA5unXFCXQpqpDeBY8jamzz7QWVsduXkWnFJgUDpkQQ9ZHdyKbAVZ/ks6WZijmXm6Lc5
-	 nsLmzkcM6OjqkEOf09lBvt+9Itlyx3FC5p+Bc5RP6CDU4gwKDsuE84k/IKKnibpvDcS03
-	 kDZ7uWs5Ugevooh61GNvc6K7DyRvP0sQYyXp9Dvy8EF8cHejOuxPjUn+evcOhwRBb9g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eYt2ZCyt;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798366354;
+	b=y3UTjULV+u+VFUXgeHsqyOZhrgIFO+l9ne6GuoWnSWdp9yHLtJpd6gzCLaIlGlocTFSp
+	 OiKktmkVYEUMQO7f37x/0G59aeMJg/EczX+OLo8Cd15bBnxXkJGffNU3t17LL8r6KZejl
+	 IBM0tS7xdZveV/EDqSL3zN51cFC5vF7VcZtNpqPVApmqQ4vHRZrgOMuNp0F1qwl0Guo+j
+	 nVtkckER8xXbDOIYPsjxLrg+aQSnMScYMEI9dB6P0Evj5oG5b8Hulb4lXzoXDjyb9OLmR
+	 x9xdcKtVfkHJaBmEgRYbt1Jh8Qgk+WT5ngGlosH0vOvnAlS3zc2GmiyxpBASwASnb0w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798366354;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lkwgxtOLn3Ckl/H8IJosS3SwcK0GyllRhembV4Cw/1Q=;
+	b=UWgTWjI/k+FHTxPU4yMb7GlmJz9kHyqHFyuAVmro8Q9tpOqXhCPl2l3NYrsh26PU83eu
+	 GyatnnriW93CrRPFmctGtLkUun9/7Y8jtbOaNWTR8TyraMZFKBUBRUO/xEeH66LuO2JRB
+	 1y50VBeHQCsbv9mFnhaqyJn3BhVA726p1arI8/nHo7tI8vLtscBaQ+z1rSP2fkZNTneiZ
+	 zturCBRGAAKzyLTGb+rn3w/cYoZUFY+ssedUB57EY+0Dx/T9/E4kP4XVEbN7lPYsEVGVL
+	 6X+6U/B9AEj41tBjC72/ZTFf7CYe5VADWY3u9sAX2mWTZ9HDshctKzAKX+HQbZvRQDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnJU2VMF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7206A606A326;
+	Sun, 27 Dec 2026 10:12:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnJU2VMF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798366354;
+	b=ftCv0Uf2Yyihn+8VeFR0IsBg8/xgw6wcdfEjkN6o2AtmTUeUg1ZuODN8ThrBhuFkoESl
+	 4xsXr6uvHOQV83aj5tL+L/Q5pPD5PxOwz7Nfk+apkX0RaPuArhCxLkPtxcf86ktO/X72V
+	 jLKVX/EJ4v8FPgsmirkJOKmTjRsUmxf0GGoDszpTNB4DZNOKHAPgFvB2+1pyoeuYgZbv1
+	 ZY1hmpyyRwsd7auMSz4lghy2lP8JkJXGfUm81loKbINYcn1DOGt4l9EoHmNCLFkZSPBxl
+	 FUYtrYN8G31qarb2e7cYIHPv9SMalRWqjNeJ91CrlXukpkuhd/MjZa3naN/pChZzW3w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798366354;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lkwgxtOLn3Ckl/H8IJosS3SwcK0GyllRhembV4Cw/1Q=;
+	b=MyXqMwpxSuG6zN5ohPfuOAYIf4UlAJhDyUNYIFwmSZJUj6dOQ/2my7RlniKr+Si2wG5g
+	 T/Y0tvEObWwX1p/D2/zWsu+x/OHylrBDWf7VxZg+N/FAepEJLElG+sSXcUkeauTCoB3yq
+	 I/nutzn5PvTrwHnLfQ2dVxGjJrBMWobrB3X6exbYUvZobbBPamDaFaLyiO2I7j5ORh6k5
+	 Kc9kgifWabDzynJM3cK663MS5BQImmfBRIzr6z0dM0ljx2YDvH0AEJHzTRext8zbg+zd8
+	 25tlIZPW0XBBvg5rieiFhaOV+JQhoriH8CpCewYTMICqmpXo47xtarT2fa4z1HoOtmA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3075A606A31A;
-	Sun, 27 Dec 2026 08:15:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3075A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eYt2ZCyt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=+B
-	8KT+29+z0sqncktFxsMjOppdzjA2D9Re0fHS4SUqg=; b=eYt2ZCytJ0z7Kbi3iA
-	nzqMUPMhcszb8kvab9c6szQV8GUifcx0dGVHbALeVfdBY0X98Lz7qkZ9i9TZPzC0
-	Db0XFqNPRwHW6GDRiPcOK/bGEtXO6h0EhjS30XTUdoihGVwoUpSY5ijJ5AGKSqwy
-	fCGwJH3c9btaOof5AiDURFKok=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDnLzL4yDBrZPhiRg--.36936S2;
-	Sun, 27 Dec 2026 16:14:48 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: jaegeuk@kernel.org
-Cc: chao@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-doc@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] f2fs: honor norecovery for orphan cleanup
-Date: Sun, 27 Dec 2026 08:14:48 +0000
-Message-Id: <20261227081448.3016569-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 5E9C21F000DD;
+	Sun, 27 Dec 2026 10:12:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798366354;
+	bh=lkwgxtOLn3Ckl/H8IJosS3SwcK0GyllRhembV4Cw/1Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TnJU2VMFtZH3sQDw+6Iig+7gpTsoQYeA5ObJptB3AjXphCWEb6R3jBqoTYttQo7kk
+	 K7SYNGuOtWvjBH7HfdC94Mu9B+ccqToHPOqsuSOgVvSztFXv892iqMCR/xUcQ+aaju
+	 ASQvGnXwPQuzqZ8ScdssDFkdWmO715AQMmHSHSsMyLD+SjuHPM9iLfghyZFU4jnqJw
+	 D1db94wSwqL/DwlOoo0MLG9ezF4kHpDyProcTQ93fnUkeepXkj6erEY0h7o0ZH7Emk
+	 svMc1zOWCGYwk8WddbFZSeMoiiXFxDbctW/H+SOzIXuLhJrbEFLEb6vLZgVL9d1Ylz
+	 i1eshNC5u176A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DC40D58043;
+	Sun, 27 Dec 2026 10:12:32 +0000 (UTC)
+From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
+Date: Sun, 27 Dec 2026 10:12:23 +0000
+Subject: [PATCH net-next v3 3/4] net: dsa: index port MDB entries in an
+ rhashtable
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -64,218 +83,302 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnLzL4yDBrZPhiRg--.36936S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3GrykWw1xKrWfCrWrXFW8JFb_yoWxtryfpF
-	n5AFsYqF18JF1UXan7tFn5Xry3tw18Aay7KrZ5C34fX34Yqrn5Xas2y3WrXFZ3tFWIv3W7
-	ZF4vya47GFyUAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jxTmhUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzxlXZWswyPl5SwAA38
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-mdb-pair-v3-3-689979a9b9e6@wizle.tech>
+References: <20261227-mdb-pair-v3-0-689979a9b9e6@wizle.tech>
+In-Reply-To: <20261227-mdb-pair-v3-0-689979a9b9e6@wizle.tech>
+To: Jiri Pirko <jiri@resnulli.us>, Ivan Vecera <ivecera@redhat.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org
+Cc: netdev@vger.kernel.org, bridge@lists.linux.dev, 
+ linux-doc@vger.kernel.org, Nikolay Aleksandrov <razor@blackwall.org>, 
+ Ido Schimmel <idosch@nvidia.com>, Vladimir Oltean <olteanv@gmail.com>, 
+ Andrew Lunn <andrew@lunn.ch>, 
+ =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>, 
+ Anatoliy Oleinikov <admin@wizle.tech>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798366349; l=7798;
+ i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
+ bh=beQ2eCzo5FVlop1X/9A2lZMKRnYsayF8D2TWyR9OfVs=;
+ b=vJ3gCH9TEEAADYXK3Rlk+aYmoKezp4t0qo8uUUSjYtTHvsWrHRNLP1NNLCJbedxnuR6Wv123x
+ kgnR4TdTA5gAOvpmv5sy7iHXCWxK0RzxnCqHtfMcKg/ju+icmILOcPA
+X-Developer-Key: i=admin@wizle.tech; a=ed25519;
+ pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
+X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
+ auth_id=1720
+X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
+Reply-To: admin@wizle.tech
+Content-Transfer-Encoding: 7bit
 
-The NORECOVERY option skips roll-forward recovery, but
-f2fs_need_recovery() checks for orphan inodes first and f2fs_fill_super()
-always cleans them up. On a read-only mount this can temporarily enable
-writes, update orphan metadata, and allow the changes to be checkpointed
-on unmount.
+From: Anatoliy Oleinikov <admin@wizle.tech>
 
-Honor NORECOVERY before quota recovery checks and skip orphan cleanup when
-the option is set. Use the effective remount flags, reject a read-write
-NORECOVERY remount before deferred superblock repair can write to disk,
-and validate remount options before the read-only shortcut. Clarify the
-difference between disable_roll_forward and norecovery in the mount
-option documentation.
+DSA looks an MDB entry of a CPU port or a DSA link up by walking the list
+of all entries of the port. The bridge replays the deletions for a port
+that leaves it in the reverse order of the additions, so each of them
+walks the list to its end, under rtnl_lock. The next patch puts the
+entries of user ports on this list too, and a bridge can have thousands
+of groups.
 
-Fixes: 2d834bf9ac8e ("f2fs: support norecovery mount option")
-Cc: stable@vger.kernel.org
+Look the entries up in an rhashtable. Keep the list, on which
+dsa_mdb_present_in_other_db() looks for an address in any database.
 
-Tested: build of fs/f2fs/super.o.
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+The key includes a struct dsa_db, which cannot be hashed as a whole: it
+is a union with padding, and struct dsa_bridge in it has a refcount that
+changes from one call to another. Hash and compare only the members that
+dsa_db_equal() looks at.
+
+Insert the entry before calling the driver, as the insertion can fail.
+
+Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 ---
- Documentation/filesystems/f2fs.rst |    8 ++-
- fs/f2fs/super.c                    |   97 +++++++++++++++++++-----------------
- 2 files changed, 57 insertions(+), 48 deletions(-)
+ include/net/dsa.h |  5 +++
+ net/dsa/dsa.c     | 11 +++++++
+ net/dsa/switch.c  | 99 +++++++++++++++++++++++++++++++++++++++++++++++++++----
+ net/dsa/switch.h  |  2 ++
+ 4 files changed, 111 insertions(+), 6 deletions(-)
 
-diff --git a/Documentation/filesystems/f2fs.rst b/Documentation/filesystems/f2fs.rst
-index 55798421f2c45..fb333a342de0b 100644
---- a/Documentation/filesystems/f2fs.rst
-+++ b/Documentation/filesystems/f2fs.rst
-@@ -123,9 +123,11 @@ gc_merge		 When background_gc is on, this option can be enabled to
- 			 GC operation when GC is triggered from a process with limited
- 			 I/O and CPU resources.
- nogc_merge		 Disable GC merge feature.
--disable_roll_forward	 Disable the roll-forward recovery routine
--norecovery		 Disable the roll-forward recovery routine, mounted read-
--			 only (i.e., -o ro,disable_roll_forward)
-+disable_roll_forward	 Disable roll-forward recovery. Orphan inode cleanup
-+			 is still performed and may update filesystem metadata.
-+norecovery		 Disable roll-forward and orphan inode recovery. Must be
-+			 mounted read-only; pending recovery data is left on disk.
-+			 A norecovery mount cannot be remounted read-write.
- discard/nodiscard	 Enable/disable real-time discard in f2fs, if discard is
- 			 enabled, f2fs will issue discard/TRIM commands when a
- 			 segment is cleaned.
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index 1071059f2cc22..344c86153e2b0 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -1506,9 +1506,12 @@ static int f2fs_check_opt_consistency(struct fs_context *fc,
- {
- 	struct f2fs_fs_context *ctx = fc->fs_private;
- 	struct f2fs_sb_info *sbi = F2FS_SB(sb);
-+	unsigned int sb_flags = (sb->s_flags & ~fc->sb_flags_mask) |
-+				 (fc->sb_flags & fc->sb_flags_mask);
- 	int err;
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index a81fe7ae4..1dd2091e9 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -11,6 +11,7 @@
+ #include <linux/if_ether.h>
+ #include <linux/list.h>
+ #include <linux/notifier.h>
++#include <linux/rhashtable-types.h>
+ #include <linux/timer.h>
+ #include <linux/workqueue.h>
+ #include <linux/of.h>
+@@ -327,6 +328,8 @@ struct dsa_port {
+ 	struct mutex		addr_lists_lock;
+ 	struct list_head	fdbs;
+ 	struct list_head	mdbs;
++	/* The entries of @mdbs by address, VID and database */
++	struct rhashtable	mdb_ht;
  
--	if (ctx_test_opt(ctx, F2FS_MOUNT_NORECOVERY) && !f2fs_readonly(sb))
-+	if ((ctx_test_opt(ctx, F2FS_MOUNT_NORECOVERY) ||
-+	     test_opt(sbi, NORECOVERY)) && !(sb_flags & SB_RDONLY))
- 		return -EINVAL;
+ 	struct mutex		vlans_lock;
+ 	union {
+@@ -379,6 +382,8 @@ struct dsa_mac_addr {
+ 	u16 vid;
+ 	refcount_t refcount;
+ 	struct list_head list;
++	/* Used only on dsa_port::mdbs */
++	struct rhash_head ht_node;
+ 	struct dsa_db db;
+ };
  
- 	if (f2fs_hw_should_discard(sbi) &&
-@@ -2839,7 +2842,8 @@ static int __f2fs_remount(struct fs_context *fc, struct super_block *sb)
- 	struct f2fs_sb_info *sbi = F2FS_SB(sb);
- 	struct f2fs_mount_info org_mount_opt;
- 	unsigned long old_sb_flags;
--	unsigned int flags = fc->sb_flags;
-+	unsigned int flags = (sb->s_flags & ~fc->sb_flags_mask) |
-+			      (fc->sb_flags & fc->sb_flags_mask);
- 	int err;
- 	bool need_restart_gc = false, need_stop_gc = false;
- 	bool need_restart_wb = false, need_stop_wb = false;
-@@ -2886,6 +2890,12 @@ static int __f2fs_remount(struct fs_context *fc, struct super_block *sb)
- 	}
- #endif
+diff --git a/net/dsa/dsa.c b/net/dsa/dsa.c
+index 2771c34e8..147df355d 100644
+--- a/net/dsa/dsa.c
++++ b/net/dsa/dsa.c
+@@ -13,6 +13,7 @@
+ #include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/netdevice.h>
++#include <linux/rhashtable.h>
+ #include <linux/slab.h>
+ #include <linux/rtnetlink.h>
+ #include <linux/of.h>
+@@ -1097,6 +1098,11 @@ static struct dsa_port *dsa_port_touch(struct dsa_switch *ds, int index)
+ 	if (!dp)
+ 		return NULL;
  
-+	default_options(sbi, true);
-+
-+	err = f2fs_check_opt_consistency(fc, sb);
-+	if (err)
-+		goto restore_opts;
-+
- 	/* recover superblocks we couldn't write due to previous RO mount */
- 	if (!(flags & SB_RDONLY) && is_sbi_flag_set(sbi, SBI_NEED_SB_WRITE)) {
- 		err = f2fs_commit_super(sbi, false);
-@@ -2895,50 +2905,12 @@ static int __f2fs_remount(struct fs_context *fc, struct super_block *sb)
- 			clear_sbi_flag(sbi, SBI_NEED_SB_WRITE);
- 	}
- 
--	default_options(sbi, true);
--
--	err = f2fs_check_opt_consistency(fc, sb);
--	if (err)
--		goto restore_opts;
--
- 	f2fs_apply_options(fc, sb);
- 
- 	err = f2fs_sanity_check_options(sbi, true);
- 	if (err)
- 		goto restore_opts;
- 
--	/* flush outstanding errors before changing fs state */
--	flush_work(&sbi->s_error_work);
--
--	/*
--	 * Previous and new state of filesystem is RO,
--	 * so skip checking GC and FLUSH_MERGE conditions.
--	 */
--	if (f2fs_readonly(sb) && (flags & SB_RDONLY))
--		goto skip;
--
--	if (f2fs_dev_is_readonly(sbi) && !(flags & SB_RDONLY)) {
--		err = -EROFS;
--		goto restore_opts;
--	}
--
--#ifdef CONFIG_QUOTA
--	if (!f2fs_readonly(sb) && (flags & SB_RDONLY)) {
--		err = dquot_suspend(sb, -1);
--		if (err < 0)
--			goto restore_opts;
--	} else if (f2fs_readonly(sb) && !(flags & SB_RDONLY)) {
--		/* dquot_resume needs RW */
--		sb->s_flags &= ~SB_RDONLY;
--		if (sb_any_quota_suspended(sb)) {
--			dquot_resume(sb, -1);
--		} else if (f2fs_sb_has_quota_ino(sbi)) {
--			err = f2fs_enable_quotas(sb);
--			if (err)
--				goto restore_opts;
--		}
--	}
--#endif
- 	/* disallow enable atgc dynamically */
- 	if (no_atgc == !!test_opt(sbi, ATGC)) {
- 		err = -EINVAL;
-@@ -2983,6 +2955,38 @@ static int __f2fs_remount(struct fs_context *fc, struct super_block *sb)
- 		goto restore_opts;
- 	}
- 
-+	/* flush outstanding errors before changing fs state */
-+	flush_work(&sbi->s_error_work);
-+
-+	/*
-+	 * Previous and new state of filesystem is RO,
-+	 * so skip checking GC and FLUSH_MERGE conditions.
-+	 */
-+	if (f2fs_readonly(sb) && (flags & SB_RDONLY))
-+		goto skip;
-+
-+	if (f2fs_dev_is_readonly(sbi) && !(flags & SB_RDONLY)) {
-+		err = -EROFS;
-+		goto restore_opts;
++	if (dsa_port_mdb_ht_init(dp)) {
++		kfree(dp);
++		return NULL;
 +	}
 +
-+#ifdef CONFIG_QUOTA
-+	if (!f2fs_readonly(sb) && (flags & SB_RDONLY)) {
-+		err = dquot_suspend(sb, -1);
-+		if (err < 0)
-+			goto restore_opts;
-+	} else if (f2fs_readonly(sb) && !(flags & SB_RDONLY)) {
-+		/* dquot_resume needs RW */
-+		sb->s_flags &= ~SB_RDONLY;
-+		if (sb_any_quota_suspended(sb)) {
-+			dquot_resume(sb, -1);
-+		} else if (f2fs_sb_has_quota_ino(sbi)) {
-+			err = f2fs_enable_quotas(sb);
-+			if (err)
-+				goto restore_opts;
-+		}
-+	}
-+#endif
- 	/*
- 	 * We stop the GC thread if FS is mounted as RO
- 	 * or if background_gc = off is passed in mount
-@@ -3173,14 +3177,14 @@ static void f2fs_shutdown(struct super_block *sb)
- #ifdef CONFIG_QUOTA
- static bool f2fs_need_recovery(struct f2fs_sb_info *sbi)
- {
-+	if (test_opt(sbi, NORECOVERY))
-+		return false;
- 	/* need to recovery orphan */
- 	if (is_set_ckpt_flags(sbi, CP_ORPHAN_PRESENT_FLAG))
- 		return true;
- 	/* need to recovery data */
- 	if (test_opt(sbi, DISABLE_ROLL_FORWARD))
- 		return false;
--	if (test_opt(sbi, NORECOVERY))
--		return false;
- 	return !is_set_ckpt_flags(sbi, CP_UMOUNT_FLAG);
+ 	dp->ds = ds;
+ 	dp->index = index;
+ 
+@@ -1506,6 +1512,11 @@ static void dsa_switch_release_ports(struct dsa_switch *ds)
+ 			kfree(a);
+ 		}
+ 
++		/* Stops the resizing, which looks at the entries, before they
++		 * are freed
++		 */
++		rhashtable_destroy(&dp->mdb_ht);
++
+ 		list_for_each_entry_safe(a, tmp, &dp->mdbs, list) {
+ 			dev_info(ds->dev,
+ 				 "Cleaning up multicast address %pM vid %u from port %d\n",
+diff --git a/net/dsa/switch.c b/net/dsa/switch.c
+index e9bef66fe..6675d0eb8 100644
+--- a/net/dsa/switch.c
++++ b/net/dsa/switch.c
+@@ -6,10 +6,13 @@
+  *	Vivien Didelot <vivien.didelot@savoirfairelinux.com>
+  */
+ 
++#include <linux/hash.h>
+ #include <linux/if_bridge.h>
++#include <linux/jhash.h>
+ #include <linux/netdevice.h>
+ #include <linux/notifier.h>
+ #include <linux/if_vlan.h>
++#include <linux/rhashtable.h>
+ #include <net/switchdev.h>
+ 
+ #include "dsa.h"
+@@ -164,6 +167,78 @@ static struct dsa_mac_addr *dsa_mac_addr_find(struct list_head *addr_list,
+ 	return NULL;
  }
  
-@@ -5502,9 +5506,12 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	quota_enabled = f2fs_recover_quota_begin(sbi);
- #endif
- 	/* if there are any orphan inodes, free them */
--	err = f2fs_recover_orphan_inodes(sbi);
--	if (err)
--		goto free_meta;
-+	err = 0;
-+	if (!test_opt(sbi, NORECOVERY)) {
-+		err = f2fs_recover_orphan_inodes(sbi);
-+		if (err)
-+			goto free_meta;
-+	}
++struct dsa_mdb_key {
++	const unsigned char *addr;
++	u16 vid;
++	const struct dsa_db *db;
++};
++
++/* Hash only what dsa_db_equal() compares: the rest of struct dsa_db, such as
++ * the refcount in struct dsa_bridge, can differ between equal databases.
++ */
++static u32 dsa_mdb_hash(const unsigned char *addr, u16 vid,
++			const struct dsa_db *db, u32 seed)
++{
++	u32 id = 0;
++
++	if (db->type == DSA_DB_PORT)
++		id = hash_ptr(db->dp, 32);
++	else if (db->type == DSA_DB_BRIDGE)
++		id = db->bridge.num;
++
++	return jhash_3words(vid, db->type, id, jhash(addr, ETH_ALEN, seed));
++}
++
++static u32 dsa_mdb_key_hashfn(const void *data, u32 len, u32 seed)
++{
++	const struct dsa_mdb_key *key = data;
++
++	return dsa_mdb_hash(key->addr, key->vid, key->db, seed);
++}
++
++static u32 dsa_mdb_obj_hashfn(const void *data, u32 len, u32 seed)
++{
++	const struct dsa_mac_addr *a = data;
++
++	return dsa_mdb_hash(a->addr, a->vid, &a->db, seed);
++}
++
++static int dsa_mdb_obj_cmpfn(struct rhashtable_compare_arg *arg,
++			     const void *obj)
++{
++	const struct dsa_mdb_key *key = arg->key;
++	const struct dsa_mac_addr *a = obj;
++
++	return !ether_addr_equal(a->addr, key->addr) || a->vid != key->vid ||
++	       !dsa_db_equal(&a->db, key->db);
++}
++
++static const struct rhashtable_params dsa_mdb_rht_params = {
++	.head_offset = offsetof(struct dsa_mac_addr, ht_node),
++	.hashfn = dsa_mdb_key_hashfn,
++	.obj_hashfn = dsa_mdb_obj_hashfn,
++	.obj_cmpfn = dsa_mdb_obj_cmpfn,
++	.automatic_shrinking = true,
++};
++
++int dsa_port_mdb_ht_init(struct dsa_port *dp)
++{
++	return rhashtable_init(&dp->mdb_ht, &dsa_mdb_rht_params);
++}
++
++static struct dsa_mac_addr *
++dsa_port_mdb_find(struct dsa_port *dp, const struct switchdev_obj_port_mdb *mdb,
++		  const struct dsa_db *db)
++{
++	struct dsa_mdb_key key = {
++		.addr = mdb->addr,
++		.vid = mdb->vid,
++		.db = db,
++	};
++
++	return rhashtable_lookup_fast(&dp->mdb_ht, &key, dsa_mdb_rht_params);
++}
++
+ static int dsa_port_do_mdb_add(struct dsa_port *dp,
+ 			       const struct switchdev_obj_port_mdb *mdb,
+ 			       struct dsa_db db)
+@@ -183,7 +258,7 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
  
- 	if (unlikely(is_set_ckpt_flags(sbi, CP_DISABLED_FLAG))) {
- 		skip_recovery = true;
+ 	mutex_lock(&dp->addr_lists_lock);
+ 
+-	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
++	a = dsa_port_mdb_find(dp, mdb, &db);
+ 	if (a) {
+ 		refcount_inc(&a->refcount);
+ 		trace_dsa_mdb_add_bump(dp, mdb->addr, mdb->vid, &db,
+@@ -197,17 +272,28 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
+ 		goto out;
+ 	}
+ 
++	ether_addr_copy(a->addr, mdb->addr);
++	a->vid = mdb->vid;
++	a->db = db;
++	refcount_set(&a->refcount, 1);
++
++	/* Can fail, so do it while there is nothing to undo in the driver */
++	err = rhashtable_insert_fast(&dp->mdb_ht, &a->ht_node,
++				     dsa_mdb_rht_params);
++	if (err) {
++		kfree(a);
++		goto out;
++	}
++
+ 	err = ds->ops->port_mdb_add(ds, port, mdb, db);
+ 	trace_dsa_mdb_add_hw(dp, mdb->addr, mdb->vid, &db, err);
+ 	if (err) {
++		rhashtable_remove_fast(&dp->mdb_ht, &a->ht_node,
++				       dsa_mdb_rht_params);
+ 		kfree(a);
+ 		goto out;
+ 	}
+ 
+-	ether_addr_copy(a->addr, mdb->addr);
+-	a->vid = mdb->vid;
+-	a->db = db;
+-	refcount_set(&a->refcount, 1);
+ 	list_add_tail(&a->list, &dp->mdbs);
+ 
+ out:
+@@ -235,7 +321,7 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
+ 
+ 	mutex_lock(&dp->addr_lists_lock);
+ 
+-	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
++	a = dsa_port_mdb_find(dp, mdb, &db);
+ 	if (!a) {
+ 		trace_dsa_mdb_del_not_found(dp, mdb->addr, mdb->vid, &db);
+ 		err = -ENOENT;
+@@ -255,6 +341,7 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
+ 		goto out;
+ 	}
+ 
++	rhashtable_remove_fast(&dp->mdb_ht, &a->ht_node, dsa_mdb_rht_params);
+ 	list_del(&a->list);
+ 	kfree(a);
+ 
+diff --git a/net/dsa/switch.h b/net/dsa/switch.h
+index 5362ee9bf..b5a2f9003 100644
+--- a/net/dsa/switch.h
++++ b/net/dsa/switch.h
+@@ -115,6 +115,8 @@ struct dsa_notifier_conduit_state_info {
+ struct dsa_vlan *dsa_vlan_find(struct list_head *vlan_list,
+ 			       const struct switchdev_obj_port_vlan *vlan);
+ 
++int dsa_port_mdb_ht_init(struct dsa_port *dp);
++
+ int dsa_tree_notify(struct dsa_switch_tree *dst, unsigned long e, void *v);
+ int dsa_broadcast(unsigned long e, void *v);
+ 
+
+-- 
+2.47.3
+
 
