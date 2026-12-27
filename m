@@ -1,69 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.163.59.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798412177;
-	b=e9epEGzx5LPd0ngaxKTDUfI5ey6kUTNFnt7gjxLicy26x0M/NtJ4+sjgiGhwXPNzKYan
-	 TICvzI5HhwfSw9qirZO64R6AB87APQFQ/p+/nANiGGlLRjJZFHRxfbVRLElT9Fjh22X3b
-	 httdZNHDHwtxE/+fMdXQYCkwFiUHazm+UnekA6AXJgc4g8/7SjkR63o7wdIM3pGTlzcgl
-	 VynqlBIEcOaq94LCdzc2KqCffv3VqKrhDXwAWSfELfu8Nk3DWHe9LkEvciIlZo8hqaJcN
-	 qkRcJprPAwREjccTMf9Z1gI5Me21CCIwxhY5Q0TNH9LSTBZ5zDtq/P1RQ12RbX6TMSw==
+	t=1798414135;
+	b=To5QvQ5HyCDRrqbaSQlaK853tBbvYl/FkLJ8pulyv7Qim4Hy/qc6CVto4pKK9PRVxlY6
+	 J/7bc86CosQkJNM2Gx72TsnVHlF4uX5wZ/+WNS3OsOEESo0plEV2kWIaGu/65YTn4uqam
+	 xKvk3fngsuaDYg12cnVYwjyk43gyCPAZzdk9oczvSBuDaFFcgJWDIFci0M5J3KX3VNULn
+	 P4l0ekjQiqTwlgGqbbDGTtDx7LzkYRzNXBT7xA0tnyX52dq4Z2YJSbXRzfq45jPgRCsd0
+	 +Gclun6M9LzFfw9YYQ2plk0PWgrl2wy7LfGjlrsEwYtrDo39yfEy7nKgMrdV+oo24ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798412177;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Mailru-Src:X-7564579A:X-77F55803:
-	 X-7FA49CB5:X-C1DE0DAB:X-C8649E89:X-D57D3AED:X-Mailru-Sender:X-Mras;
-	bh=qRGjw4/Po1kKg6WrVmT3DaTCKr9qMODUXcY2CcoAfqo=;
-	b=WV7NuAEcI3NvMewyhNWTQoecODhZxZHdjzQ68ac3XqOWtA5R4WxWzHYoklxdNXFDhb3V
-	 miTGF5BsZH2w4DLEl9Kw1sTqZLeezumPLLMgur49pPnDVBtEcFYT0pWO8qXXrn1/LDJyb
-	 NbG7GKJCtdEKp5IASEbNYXaIHPoufiqbGsYKsUMbGtZWKKkxO4z5sVBcah0g+CLIfwphz
-	 f19EGNzjQZzpu2kVnCkW6Kv4LGz4xyfyjnHYWkssQL227wpv5YxBUsXq6MKkiSIef3AB5
-	 TUGY3TUjIzmfWjMEkOeImFhGoiZ6uYUeRwRmDmfPLvdq9o6TegayjtBENvfH7yWlqfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798414135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
+	b=GiiEaYussnS4wr0+YPknf2JsYKVBHn/hdDrlFVnviXqaetjpx8abFytmEUsG64cZLlCr
+	 MNNTysKyr0e5Mzv9sTN+J0IDu5yhA8tJbMVk2FQT13ItqqiCn3R0M9ox63Ll+bzbj1PqU
+	 y4vs4fhzhLu3YhVsexCTCyY2wBvQW1SGhWmS5rEKrvwZnE+i2DidL+1pqvuLBtzG8e1j4
+	 UUxPJkNrnjAZuMNTv3Jet+v+melI852qMhKhiTq7X0emow+DZOOOmfU5kRSb8Af2eBr0F
+	 w/gizERaImoC5+f04ZH1QFXADmsZTYpPh9ki7rRMHO2IhkkcIsYK51is8IjCu/LlWcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ru;
-	spf=pass smtp.mailfrom=mail.ru;
-	dkim=pass header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b=DgKpq74d;
-	arc=none smtp.remote-ip=95.163.59.79
-Received: from send240.i.mail.ru (send240.i.mail.ru [95.163.59.79])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iv0fnDO6;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7012C606A31F;
-	Sun, 27 Dec 2026 22:56:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7012C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mail.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4456C606A336
+	for <linux-doc@vger.kernel.org>; Sun, 27 Dec 2026 23:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4456C606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b=DgKpq74d
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
-	s=mail4; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:From:Sender:Reply-To:To:Cc:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive:
-	X-Cloud-Ids:Disposition-Notification-To;
-	bh=qRGjw4/Po1kKg6WrVmT3DaTCKr9qMODUXcY2CcoAfqo=; t=1798412175; x=1798502175; 
-	b=DgKpq74dJUuvN96MD/QxXXudRVNAsOLi7+z77+NuSOS0SVDdmn2nvQzAOqfPG04hsDzYTDqgtxQ
-	KRSmasQpxx5gaRR/pUEUkCqOeKHKLQT5cKC/DWRgft3iJoaDDXdxJ1Lb9semCYoO6/2NuBT7LPCDz
-	GWp9WIKBGlt4ZCQwZ3fCfvaJM7MdiXf1ozCkcgwrSXNzt66dy6sA0VyDfy5vN8CXHQGLT5rJjcAgB
-	j6kYjzmNfvXQ/VTh8iFp0O4zdgrFzJPQJQ19yZ89eWyD2qkvqarmZ0bIhLPe5zP5mgFOwfcfpRmiN
-	g5XK4j1TgPp9bipJ3jSmgPPAMzvC5yPUNIJg==;
-Received: by exim-smtp-canary-10-798dd88865-j42dl with esmtpa (envelope-from <zeleny@mail.ru>)
-	id 1xhx9v-000000009Jr-3c3z; Mon, 28 Dec 2026 01:56:12 +0300
-From: Andrey Lysyy <zeleny@mail.ru>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-sound@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Andrey Lysyy <zeleny@mail.ru>
-Subject: [PATCH v10] ALSA: usb-audio: Add native DSD support for SMSL T1 (CM6632A)
-Date: Mon, 28 Dec 2026 01:54:08 +0300
-Message-ID: <20261227225408.105042-1-zeleny@mail.ru>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261227165912.30701-1-zeleny@mail.ru>
-References: <20261227165912.30701-1-zeleny@mail.ru>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iv0fnDO6
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso36331635e9.0
+        for <linux-doc@vger.kernel.org>; Sun, 27 Dec 2026 15:28:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798414132; x=1799018932; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
+        b=iv0fnDO6nWqlzxf2nJT72xJ8AENP99dVNVb7kDZO4CzcF8SgUXEKO9IgfH0U98BeJE
+         Lq2Gy4eQ0GTHF2T+Ih2sPRUlKniES6i4QzeXeca3P3v5hgSpXc/6pk1nEF+iDzfo2WPX
+         hl0jBalN75q6WeVWG+G7ViDOj69v6tEQVYgR7csMnNYQFWG9MwqNrmmPSCxsYsvxrVVm
+         NyVSHHGbJG/KxccMdiQ/EXIsBEQhcvMvRR3XEXRYxgT7eZerYbi1++h/yAja992llljV
+         /o0+qm6NLwJbYsyLaKLEO8Vw+X2Z6OScfezx4RbA/6yJgRRZB6lqZvGhfbYPkEf3oROP
+         BXEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798414132; x=1799018932;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
+        b=U8bMoIBemq4wiqvg5PNmrN9194yFYa3aEa3Ya/OqSGepxA0O5VHMdckd19SyaOzWO0
+         E0fYWPlx6TkTXUvm1W23lXBasYiFoac8utzbohjkGmanSmoAr8aXXv7LkQQWruk/V+dS
+         MtECmv5+Ldl7gpVGJXBeXvCpbAizbTxzZufEkGf17j6iDbDVu+KUZs45t7ZRB773bDXG
+         sxPRyLKUUSwL4CQ2AWz1Z3QCF0GEGUNBNBEiERdc9fHOKYvZ134fve2363PYwe0ufjij
+         uOG0PEUlGDiBRx1JKpKnRZHzi/WPfygQQeTTFz7tOg14yw7aqm65WoGDW9j0Jd+fHCsZ
+         SDUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFsS62HoX3Fr4R1fufLXZMs3rL5zSMtdd6RkrSnIYxT/QWUQkTorxDMLhbJzVkvWTPmpYdJCOfhCL4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4Q/RRgpD6+m0e3MUeYLn1ENNdkIX6heKq75xx6x7QZMUVoEPP
+	dvrI7EyWiwP1zn68H1pB3IK2BC0tdz8Utc67M8RM0LhZoRiwlafrjcy1wwsGqVXW2es=
+X-Gm-Gg: AZFdTZee3ZCuowlGSGt3RzTQoLL53/sj9gccU0kD2qbvjJwXwQAO+fjelHqgrzjZzK8
+	NxzaBMZ8d77MJQ/IXq2fBRKfaUfqX8lNZZGp2wnEjk9aAbp9o8zzVVYpJeF4eF9DkLJSmVBFyyt
+	aFlDQc0DycpGywFxa5f0ZI6ebXY6u7xXyHy+lllf08aWKcRvX4Qo3dK9k8RDSY546FAHBrEDXF7
+	UHN4T5H5lDrmp/PN44HtwH5XeJUoofMaU12r6F8e8MWcpbh1k8HhfLQmyA2DWtKnvGjmXMwt238
+	wyheBgjTMqYfsz50VhNq4nbXCd0q9Fs0h3BcAyFnkcnSvxfPmW07u7bb4+UFuYB9wR23lLH4psK
+	7/eE2/xLGbzz2gOakwqwk9tFh+DncAjT/VjTwcwuDenJ0QNcHI7Z+VHZtQy4qlFKm+JG+Q13mfg
+	uO7R1p7NCR+22Y2DDEh3rAXPahVShYWE1wmVsbum6Q1+uBEuQ1sQagRawetMsbYgC4KO5WyzcJD
+	LrCQ4wgttLtdlbP2vsg456iJ+GmTqwPKivMAYDiYLSyxElLkbG2KduV5R7/9Xms91s2QG3T462E
+	D/7bvbBBxp1WTrzouaw8dWjv2cN3IoTDl7WYvncX0Uemtu+lWM8YCFXr
+X-Received: by 2002:a05:600c:3110:b0:4bd:c0fe:61e4 with SMTP id 5b1f17b1804b1-4bdcf8c940cmr321719065e9.17.1798414132459;
+        Sun, 27 Dec 2026 15:28:52 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm679831845e9.7.2026.12.27.15.28.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 15:28:51 -0800 (PST)
+Date: Mon, 28 Dec 2026 00:28:48 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org, brgl@kernel.org, 
+	vishal.l.verma@intel.com, dave.jiang@intel.com, alison.schofield@intel.com, 
+	iweiny@kernel.org, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, 
+	xuanzhuo@linux.alibaba.com, jgross@suse.com, sstabellini@kernel.org, 
+	oleksandr_tyshchenko@epam.com, baohua@kernel.org, xiaqinxin@huawei.com, 
+	m.szyprowski@samsung.com, robin.murphy@arm.com, driver-core@lists.linux.dev, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, 
+	virtualization@lists.linux.dev, netdev@vger.kernel.org, xen-devel@lists.xenproject.org, 
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+Message-ID: <azGentFhSLAJfC2u@monoceros>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,451 +107,59 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Authentication-Results: exim-smtp-canary-10-798dd88865-j42dl; auth=pass smtp.auth=zeleny@mail.ru smtp.mailfrom=zeleny@mail.ru
-X-Mailru-Src: smtp
-X-7564579A: 646B95376F6C166E
-X-77F55803: 4F1203BC0FB41BD9770EFDC1F02A81D02A3136C8038069838D1B093895728E6D182A05F5380850407962DE7871D86BBE3DE06ABAFEAF6705FA03383623463D28D1886F4C6D6A2972B8E9B88366A1DBEF
-X-7FA49CB5: FF5795518A3D127A4AD6D5ED66289B5278DA827A17800CE7832AD58179B12F4FEA1F7E6F0F101C67BD4B6F7A4D31EC0BCC500DACC3FED6E28638F802B75D45FF8AA50765F7900637AC83A81C8FD4AD23D82A6BABE6F325AC2E85FA5F3EDFCBAA7353EFBB55337566FD20B961626AF44BC988DC824063D83E11B2B8D4D86C4329E239BD34BBD241AF8EEF46B7454FC60B9742502CCDD46D0D2FFDA4F57982C5F4F6B57BC7E64490611E7FA7ABCAF51C92176DF2183F8FC7C0DCF4F0DC832992758941B15DA834481F9449624AB7ADAF37BA3038C0950A5D36D5E8D9A59859A8B6DD0BFA97DEDFEEEF76E601842F6C81A1F004C906525384303E02D724532EE2C3F43C7A68FF6260569E8FC8737B5C2249EC8D19AE6D49635B68655334FD4449CB9ECD01F8117BC8BEAAAE862A0553A39223F8577A6DFFEA7CD1D040B6C1ECEA3F43847C11F186F3C59DAA53EE0834AAEE
-X-C1DE0DAB: 0D63561A33F958A5C925DDA6EE4739035002B1117B3ED69644E7B6CD681390E9F5FEB6EB1EB183FDC21EFC0AA0C58C2ABFBD89AD4F5B216C1E618B5D5F965AFD5A3B25A3A11CE7E4B2D1C9E48B6DC60AE2A7E19323554B12A0D681C3DB17998A573CEAB242C2BA224EAF44D9B582CE87C8A4C02DF684249CC203C45FEA855C8F
-X-C8649E89: 1C3962B70DF3F0AD73CAD6646DEDE191716CD42B3DD1D34C77DD89D51EBB774225B6776AC983F447FC0B9F89525902EE6F57B2FD27647F25E66C117BDB76D659C1BAD1D817D1E0D1CE40549B173F97D05397AAD29D04E05DC7E50C5E21E3DD2FE451F86451F40685B8341EE9D5BE9A0A9D81CF7AE81048422DE81A68ECF761CAB73935DBD468C88239A4D55D2591C6014C41F94D744909CE2D958F13F8058CAE091EA8FB27AC4815CC2E138FFB4ACBED
-X-D57D3AED: 3ZO7eAau8CL7WIMRKs4sN3D3tLDjz0dLbV79QFUyzQ2Ujvy7cMT6pYYqY16iZVKkSc3dCLJ7zSJH7+u4VD18S7Vl4ZUrpaVfd2+vE6kuoey4m4VkSEu53w8ahmwBjZKM/YPHZyZHvz5uv+WouB9+ObcCpyrx6l7KImUglyhkEat/+ysWwi0gdhEs0JGjl6ggRWTy1haxBpVdbIX1nthFXOcIETfglQORZ0zpDET4Zrk3igikrdHlWFlfoxEJJ21PDLEd9SnCO68=
-X-Mailru-Sender: F16D9CAFEEA6770EA3D4B067A01E27E7669556ECE3579457B951B70A5BD4BD8E4DA94509B91F30EEBAC7ED26ADC472348EF46E01E1C2E97AA43594BA92CE0F192534E55E77FDB38722B820C1B2086D890DA7A0AF5A3A8387
-X-Mras: Ok
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="j26xmhfaemxtynzb"
+Content-Disposition: inline
+In-Reply-To: <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
 
-Add native DSD playback support (DSD64 through DSD512) for the SMSL T1
-DAC (0x0d8c:0x0062), which is based on the C-Media CM6632A USB audio
-bridge.
 
-On this device, interface 1 altsetting 4 exposes 64-bit slots per
-channel (16 bytes per stereo frame) for raw DSD streaming and requires:
-- Exposing SNDRV_PCM_FMTBIT_DSD_U32_LE on interface 1 altsetting 4.
-- Halving the nominal sample rate programmed into CS_SAM_FREQ_CONTROL
-  (44100 Hz for DSD64, 88200 Hz for DSD128, 176400 Hz for DSD256,
-  352800 Hz for DSD512) when raw DSD is active, and explicitly issuing
-  SET_CUR before SET_INTERFACE (via QUIRK_FLAG_ALWAYS_SET_RATE) to
-  switch the internal AK4490 DAC into DSD mode.
-- Quantizing outbound isochronous microframe sizes to multiples of
-  16 bytes across all packet sizing paths so 16-byte stereo frames
-  are never split across microframe boundaries.
-- Repacking 32-bit interleaved DSD words ([L0][R0][L1][R1]) into
-  64-bit per-channel blocks ([L0][L1][R0][R1]).
+--j26xmhfaemxtynzb
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+MIME-Version: 1.0
 
-Signed-off-by: Andrey Lysyy <zeleny@mail.ru>
----
-Changes in v10:
-- Translate the halved bus_rate read back from GET_CUR in
-  snd_usb_set_sample_rate_v2v3() back to the requested nominal rate so
-  set_sample_rate_v2v3(), validate_sample_rate_table_v2v3(), and
-  clock_ref->rate stay consistent.
-- Use a non-negative carry without pre-carry clamping in
-  snd_usb_endpoint_next_packet_size() and guard quantization on
-  ep->maxframesize >= 2.
-- Use a fast contiguous memcpy path in fill_playback_urb_cm6632a_dsd()
-  when the 16-byte frame does not wrap around the DMA ring buffer.
+Hello Danilo,
 
-Changes in v9:
-- Leave set_sample_rate_v2v3() untouched (matching QUIRK_FLAG_SWAP_RATES)
-  so bus-rate halving occurs solely inside snd_usb_set_sample_rate_v2v3().
+On Sun, Dec 27, 2026 at 11:26:24PM +0100, Danilo Krummrich wrote:
+> On Mon Dec 21, 2026 at 12:15 AM CET, Danilo Krummrich wrote:
+> >   driver core: fix allow_driver_override in the workaround comment
+> >   docs: driver-model: document driver_override restrictions
+> >   nvdimm: ramdax: Allow untainted use of driver_override
+> >   gpio: aggregator: Allow untainted use of driver_override
+> >   bus: simple-pm-bus: Allow untainted use of driver_override
+> >   vdpa: Allow untainted use of driver_override
+> >   xen/pciback: Allow untainted use of driver_override
+> >   dma-mapping: benchmark: Allow untainted use of driver_override
+> >   driver core: Add device_driver_override_excludes()
+> >   spi: Fix driver matching for devices created via new_device
+>=20
+> I'd like to include this in a -fixes PR to Linus before -rc1, please let =
+me know
+> if there are any concerns.
 
-Changes in v8:
-- Handle ep->fill_max before taking ep->lock in synced_next_packet_size()
-  and check avail on the fill_max path in next_packet_size().
-- Protect RMW updates of ep->sample_accum and ep->dsd_frame_carry under
-  ep->lock.
+I didn't review the individual drivers in detail, but on a quick glance
+they all seem reasonable. I wonder how you found those.
 
-Changes in v7:
-- Keep clock_ref->rate at the nominal ALSA rate while performing bus-rate
-  halving inside snd_usb_set_sample_rate_v2v3().
+Acked-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
 
-Changes in v6:
-- Check snd_usb_is_cm6632a_dsd() before ep->fill_max in
-  synced_next_packet_size() and require playback direction.
+Thanks for cleaning up behind me
+Uwe
 
-Changes in v5:
-- Move <linux/usb/audio.h> and "usbaudio.h" includes inside the header guard
-  in card.h and enforce 32-bit / 4-byte slot and stereo channel checks.
+--j26xmhfaemxtynzb
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Changes in v4:
-- Include the full definition of fill_playback_urb_cm6632a_dsd() in pcm.c.
-- Move inline helpers into card.h after struct audioformat.
-- Track odd-frame carry in ep->dsd_frame_carry.
+-----BEGIN PGP SIGNATURE-----
 
-Changes in v3:
-- Quantize ep->fill_max packets to even frame counts in next_packet_size().
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsxnywACgkQj4D7WH0S
+/k4f1ggAoC9dnuiuePZB2XhwQBFNFsKm/FaQX7PZkLSunESW9i2PY9o4wKRg0CPS
+nv374b3YqjFUiUyfm2G6BGi+C7z7cYwBg+/LrEIE1LS4xPUx3zeXA1Xq81X54zr+
+nvcL4VWl4RickU9PF1RtCbPfKnNSElJBVw/PM2wYZ6rwQyoDhG0Lv27LtFbWDV3e
+kBe/80426VymlyLkYPY7VpCY1blBeDfUxAgPMk5eN9f6L/WCRBjR+wRVvsJraYeG
+ls2sS9Oic2BVgylzcuoTMYp5bItLKARYAN8+2ZTF9HnNTUyNTF7rYiqrB6bcSG6x
+8gq3PmT8eacfRWSbFDWRbMh9MK2g8w==
+=GZ3Q
+-----END PGP SIGNATURE-----
 
-Changes in v2:
-- Only halve the nominal sample rate when fmt->dsd_raw is set (DSD64..DSD512).
-- Restrict DSD format matching strictly to UAC v2 interface 1 altsetting 4.
-- Place DEVICE_FLG(0x0d8c, 0x0062) in sorted VID:PID order in quirk_flags_table.
- Documentation/sound/alsa-configuration.rst |  4 ++
- sound/usb/card.h                           | 31 ++++++++++
- sound/usb/clock.c                          |  9 ++-
- sound/usb/endpoint.c                       | 70 +++++++++++++++++++++-
- sound/usb/pcm.c                            | 58 ++++++++++++++++++
- sound/usb/quirks.c                         | 10 +++-
- sound/usb/usbaudio.h                       |  6 ++
- 7 files changed, 182 insertions(+), 6 deletions(-)
-
-diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index 75cd43045..33326ce3e 100644
---- a/Documentation/sound/alsa-configuration.rst
-+++ b/Documentation/sound/alsa-configuration.rst
-@@ -2445,6 +2445,10 @@ quirk_flags
-           versa (same for 88200 <-> 96000 and 176400 <-> 192000).  The driver
-           sends the partner rate in SET_CUR so the device ends up running at the
-           requested one.
-+        * bit 34: ``dsd_cm6632a``
-+          Enable native DSD streaming on C-Media CM6632A devices with 64-bit
-+          per-channel slots (halved nominal clock rate, 16-byte microframe
-+          quantization, and [L0][L1][R0][R1] word ordering).
- 
- This module supports multiple devices, autoprobe and hotplugging.
- 
-diff --git a/sound/usb/card.h b/sound/usb/card.h
-index f956bcf00..0960bf70a 100644
---- a/sound/usb/card.h
-+++ b/sound/usb/card.h
-@@ -2,6 +2,9 @@
- #ifndef __USBAUDIO_CARD_H
- #define __USBAUDIO_CARD_H
- 
-+#include <linux/usb/audio.h>
-+#include "usbaudio.h"
-+
- #define MAX_NR_RATES	1024
- #define MAX_PACKS	6		/* per URB */
- #define MAX_PACKS_HS	(MAX_PACKS * 8)	/* in high speed mode */
-@@ -108,6 +111,7 @@ struct snd_usb_endpoint {
- 	unsigned int packsize[2];	/* small/large packet sizes in samples */
- 	unsigned int sample_rem;	/* remainder from division fs/pps */
- 	unsigned int sample_accum;	/* sample accumulator */
-+	unsigned int dsd_frame_carry;	/* odd DSD frame carry */
- 	unsigned int pps;		/* packets per second */
- 	unsigned int freqn;		/* nominal sampling rate in fs/fps in Q16.16 format */
- 	unsigned int freqm;		/* momentary sampling rate in fs/fps in Q16.16 format */
-@@ -226,4 +230,31 @@ int snd_usb_register_platform_ops(struct snd_usb_platform_ops *ops);
- int snd_usb_unregister_platform_ops(void);
- 
- void snd_usb_rediscover_devices(void);
-+static inline bool snd_usb_is_cm6632a_dsd_altset(const struct snd_usb_audio *chip,
-+						 const struct audioformat *fmt)
-+{
-+	return chip && (chip->quirk_flags & QUIRK_FLAG_DSD_CM6632A) &&
-+	       fmt && !(fmt->endpoint & USB_DIR_IN) &&
-+	       fmt->protocol == UAC_VERSION_2 &&
-+	       fmt->iface == 1 && fmt->altsetting == 4 &&
-+	       fmt->channels == 2 && fmt->fmt_bits == 32;
-+}
-+
-+static inline bool snd_usb_is_cm6632a_dsd(const struct snd_usb_audio *chip,
-+					  const struct audioformat *fmt)
-+{
-+	return snd_usb_is_cm6632a_dsd_altset(chip, fmt) &&
-+	       (fmt->formats & SNDRV_PCM_FMTBIT_DSD_U32_LE);
-+}
-+
-+static inline int snd_usb_cm6632a_dsd_bus_rate(const struct snd_usb_audio *chip,
-+					       const struct audioformat *fmt,
-+					       int rate)
-+{
-+	if (snd_usb_is_cm6632a_dsd(chip, fmt) &&
-+	    (rate == 88200 || rate == 176400 || rate == 352800 || rate == 705600))
-+		return rate / 2;
-+	return rate;
-+}
-+
- #endif /* __USBAUDIO_CARD_H */
-diff --git a/sound/usb/clock.c b/sound/usb/clock.c
-index 74f9923e5..84ed0f40a 100644
---- a/sound/usb/clock.c
-+++ b/sound/usb/clock.c
-@@ -619,8 +619,11 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audio *chip,
- 	if (!writeable)
- 		return 0;
- 
-+	int req_rate = rate;
-+
- 	if (chip->quirk_flags & QUIRK_FLAG_SWAP_RATES)
- 		rate = swap_base_rate(rate);
-+	rate = snd_usb_cm6632a_dsd_bus_rate(chip, fmt, rate);
- 
- 	data = cpu_to_le32(rate);
- 	err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0), UAC2_CS_CUR,
-@@ -631,7 +634,10 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audio *chip,
- 	if (err < 0)
- 		return err;
- 
--	return get_sample_rate_v2v3(chip, fmt->iface, fmt->altsetting, clock);
-+	err = get_sample_rate_v2v3(chip, fmt->iface, fmt->altsetting, clock);
-+	if (err > 0 && err == rate && rate != req_rate)
-+		return req_rate;
-+	return err;
- }
- 
- static int set_sample_rate_v2v3(struct snd_usb_audio *chip,
-@@ -708,6 +714,7 @@ static int set_sample_rate_v2v3(struct snd_usb_audio *chip,
- int snd_usb_init_sample_rate(struct snd_usb_audio *chip,
- 			     const struct audioformat *fmt, int rate)
- {
-+
- 	usb_audio_dbg(chip, "%d:%d Set sample rate %d, clock %d\n",
- 		      fmt->iface, fmt->altsetting, rate, fmt->clock);
- 
-diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-index 4e92c4db9..d6bb07a6a 100644
---- a/sound/usb/endpoint.c
-+++ b/sound/usb/endpoint.c
-@@ -166,10 +166,28 @@ static int synced_next_packet_size(struct snd_usb_endpoint *ep,
- 	unsigned int phase;
- 	int ret;
- 
--	if (ep->fill_max)
-+	if (ep->fill_max) {
-+		if (snd_usb_is_cm6632a_dsd(ep->chip, ep->cur_audiofmt)) {
-+			ret = ep->maxframesize & ~1U;
-+			if (avail && ret >= avail)
-+				return -EAGAIN;
-+			return ret;
-+		}
- 		return ep->maxframesize;
-+	}
- 
- 	guard(spinlock_irqsave)(&ep->lock);
-+	if (snd_usb_is_cm6632a_dsd(ep->chip, ep->cur_audiofmt)) {
-+		phase = (ep->phase & 0x1ffff) + (ep->freqm << ep->datainterval);
-+		ret = (phase >> 17) << 1;
-+		if (ret > ep->maxframesize)
-+			ret = ep->maxframesize & ~1U;
-+		if (avail && ret >= avail)
-+			ret = -EAGAIN;
-+		else
-+			ep->phase = phase & 0x1ffff;
-+		return ret;
-+	}
- 	phase = (ep->phase & 0xffff) + (ep->freqm << ep->datainterval);
- 	ret = min(phase >> 16, ep->maxframesize);
- 	if (avail && ret >= avail)
-@@ -188,6 +206,36 @@ static int next_packet_size(struct snd_usb_endpoint *ep, unsigned int avail)
- 	unsigned int sample_accum;
- 	int ret;
- 
-+	if (snd_usb_is_cm6632a_dsd(ep->chip, ep->cur_audiofmt)) {
-+		unsigned int base = ep->packsize[0] & ~1U;
-+		unsigned int rem = ep->cur_rate > base * ep->pps ?
-+				   ep->cur_rate - base * ep->pps : 0;
-+		unsigned int step = 2 * ep->pps;
-+
-+		if (ep->fill_max) {
-+			ret = ep->maxframesize & ~1U;
-+			if (avail && ret >= avail)
-+				return -EAGAIN;
-+			return ret;
-+		}
-+
-+		guard(spinlock_irqsave)(&ep->lock);
-+		sample_accum = ep->sample_accum + rem;
-+		if (sample_accum >= step) {
-+			sample_accum -= step;
-+			ret = base + 2;
-+		} else {
-+			ret = base;
-+		}
-+		if (ret > ep->maxframesize)
-+			ret = ep->maxframesize & ~1U;
-+		if (avail && ret >= avail)
-+			ret = -EAGAIN;
-+		else
-+			ep->sample_accum = sample_accum;
-+		return ret;
-+	}
-+
- 	if (ep->fill_max)
- 		return ep->maxframesize;
- 
-@@ -221,6 +269,19 @@ int snd_usb_endpoint_next_packet_size(struct snd_usb_endpoint *ep,
- 
- 	packet = ctx->packet_size[idx];
- 	if (packet) {
-+		if (snd_usb_is_cm6632a_dsd(ep->chip, ep->cur_audiofmt) &&
-+		    ep->maxframesize >= 2) {
-+			unsigned int maxf = ep->maxframesize & ~1U;
-+			unsigned int total, aligned;
-+
-+			guard(spinlock_irqsave)(&ep->lock);
-+			total = packet + ep->dsd_frame_carry;
-+			aligned = min(total & ~1U, maxf);
-+			if (avail && aligned >= avail)
-+				return -EAGAIN;
-+			ep->dsd_frame_carry = total - aligned;
-+			return aligned;
-+		}
- 		packet = min(packet, ep->maxframesize);
- 		if (avail && packet >= avail)
- 			return -EAGAIN;
-@@ -1163,8 +1224,10 @@ static int data_ep_set_params(struct snd_usb_endpoint *ep)
- 	 * USB high speed, noting that ep->freqmax is in units of
- 	 * frames per packet in Q16.16 format.)
- 	 */
--	maxsize = (((ep->freqmax << ep->datainterval) + 0xffff) >> 16) *
--			 (frame_bits >> 3);
-+	maxsize = ((ep->freqmax << ep->datainterval) + 0xffff) >> 16;
-+	if (snd_usb_is_cm6632a_dsd(chip, fmt))
-+		maxsize = ALIGN(maxsize, 2);
-+	maxsize *= (frame_bits >> 3);
- 	if (tx_length_quirk)
- 		maxsize += sizeof(__le32); /* Space for length descriptor */
- 	/* but wMaxPacketSize might reduce this */
-@@ -1609,6 +1672,7 @@ int snd_usb_endpoint_start(struct snd_usb_endpoint *ep)
- 	ep->unlink_mask = 0;
- 	ep->phase = 0;
- 	ep->sample_accum = 0;
-+	ep->dsd_frame_carry = 0;
- 
- 	snd_usb_endpoint_start_quirk(ep);
- 
-diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-index d4db7ac8b..a4d72be14 100644
---- a/sound/usb/pcm.c
-+++ b/sound/usb/pcm.c
-@@ -1473,6 +1473,60 @@ static inline void fill_playback_urb_dsd_dop(struct snd_usb_substream *subs,
- 	urb_ctx_queue_advance(subs, urb, queued);
- }
- 
-+static void fill_playback_urb_cm6632a_dsd(struct snd_usb_substream *subs,
-+					  struct urb *urb, unsigned int bytes)
-+{
-+	struct snd_pcm_runtime *runtime = subs->pcm_substream->runtime;
-+	const u8 *src = runtime->dma_area;
-+	u8 *buf = urb->transfer_buffer;
-+	unsigned int i, ofs = subs->hwptr_done;
-+
-+	if (WARN_ON_ONCE(runtime->channels != 2))
-+		return;
-+
-+	for (i = 0; i + 16 <= bytes; i += 16) {
-+		u8 tmp[16];
-+
-+		if (likely(ofs + 16 <= subs->buffer_bytes)) {
-+			memcpy(tmp, src + ofs, 16);
-+			ofs += 16;
-+			if (ofs == subs->buffer_bytes)
-+				ofs = 0;
-+		} else {
-+			int b;
-+
-+			for (b = 0; b < 16; b++) {
-+				tmp[b] = src[ofs];
-+				if (++ofs >= subs->buffer_bytes)
-+					ofs = 0;
-+			}
-+		}
-+		buf[i + 0] = tmp[0];
-+		buf[i + 1] = tmp[1];
-+		buf[i + 2] = tmp[2];
-+		buf[i + 3] = tmp[3];
-+		buf[i + 4] = tmp[8];
-+		buf[i + 5] = tmp[9];
-+		buf[i + 6] = tmp[10];
-+		buf[i + 7] = tmp[11];
-+		buf[i + 8] = tmp[4];
-+		buf[i + 9] = tmp[5];
-+		buf[i + 10] = tmp[6];
-+		buf[i + 11] = tmp[7];
-+		buf[i + 12] = tmp[12];
-+		buf[i + 13] = tmp[13];
-+		buf[i + 14] = tmp[14];
-+		buf[i + 15] = tmp[15];
-+	}
-+	for (; i < bytes; i++) {
-+		buf[i] = src[ofs];
-+		if (++ofs >= subs->buffer_bytes)
-+			ofs = 0;
-+	}
-+
-+	urb_ctx_queue_advance(subs, urb, bytes);
-+}
-+
- /* copy bit-reversed bytes onto transfer buffer */
- static void fill_playback_urb_dsd_bitrev(struct snd_usb_substream *subs,
- 					 struct urb *urb, unsigned int bytes)
-@@ -1632,6 +1686,10 @@ static int prepare_playback_urb(struct snd_usb_substream *subs,
- 		if (unlikely(ep->cur_format == SNDRV_PCM_FORMAT_DSD_U16_LE &&
- 			     subs->cur_audiofmt->dsd_dop)) {
- 			fill_playback_urb_dsd_dop(subs, urb, bytes);
-+		} else if (unlikely(snd_usb_is_cm6632a_dsd(subs->stream->chip,
-+						   subs->cur_audiofmt) &&
-+				    ep->cur_format == SNDRV_PCM_FORMAT_DSD_U32_LE)) {
-+			fill_playback_urb_cm6632a_dsd(subs, urb, bytes);
- 		} else if (unlikely(ep->cur_format == SNDRV_PCM_FORMAT_DSD_U8 &&
- 				    subs->cur_audiofmt->dsd_bitrev)) {
- 			fill_playback_urb_dsd_bitrev(subs, urb, bytes);
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c6dbe5457..5ed12ce85 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2260,9 +2260,12 @@ void snd_usb_ctl_msg_quirk(struct usb_device *dev, unsigned int pipe,
-  * listed here.
-  */
- u64 snd_usb_interface_dsd_format_quirks(struct snd_usb_audio *chip,
--					struct audioformat *fp,
--					unsigned int sample_bytes)
-+				       struct audioformat *fp,
-+				       unsigned int sample_bytes)
- {
-+	if (snd_usb_is_cm6632a_dsd_altset(chip, fp) && sample_bytes == 4)
-+		return SNDRV_PCM_FMTBIT_DSD_U32_LE;
-+
- 	struct usb_interface *iface;
- 
- 	/* Playback Designs */
-@@ -2689,6 +2692,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x0d8c, 0x0014, /* C-Media */
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
-+	DEVICE_FLG(0x0d8c, 0x0062, /* SMSL T1 (CM6632A) */
-+		   QUIRK_FLAG_DSD_CM6632A | QUIRK_FLAG_ALWAYS_SET_RATE),
- 	DEVICE_FLG(0x0d8c, 0x0102, /* C-Media CM6206 */
- 		   QUIRK_FLAG_GET_SAMPLE_RATE),
- 	DEVICE_FLG(0x0db0, 0xa073, /* MSI MAG X570S Tomahawk/Torpedo Max (ALC4080) */
-@@ -3019,6 +3024,7 @@ static const char *const snd_usb_audio_quirk_flag_names[] = {
- 	QUIRK_STRING_ENTRY(PLAYBACK_URB_FIXUP),
- 	QUIRK_STRING_ENTRY(ALWAYS_SET_RATE),
- 	QUIRK_STRING_ENTRY(SWAP_RATES),
-+	QUIRK_STRING_ENTRY(DSD_CM6632A),
- 	NULL
- };
- 
-diff --git a/sound/usb/usbaudio.h b/sound/usb/usbaudio.h
-index c6d59218d..627a12727 100644
---- a/sound/usb/usbaudio.h
-+++ b/sound/usb/usbaudio.h
-@@ -262,6 +262,10 @@ extern bool snd_usb_skip_validation;
-  *  The device applies a requested sample rate to the other base-rate family
-  *  (44100 <-> 48000, 88200 <-> 96000, 176400 <-> 192000).  Send the partner
-  *  rate in SET_CUR so that the device runs at the requested rate.
-+ * QUIRK_FLAG_DSD_CM6632A
-+ *  Enable native DSD streaming on C-Media CM6632A devices with 64-bit
-+ *  per-channel slots (halved nominal clock rate, 16-byte microframe
-+ *  quantization, and [L0][L1][R0][R1] word ordering).
-  */
- 
- enum {
-@@ -299,6 +303,7 @@ enum {
- 	QUIRK_TYPE_PLAYBACK_URB_FIXUP		= 31,
- 	QUIRK_TYPE_ALWAYS_SET_RATE		= 32,
- 	QUIRK_TYPE_SWAP_RATES			= 33,
-+	QUIRK_TYPE_DSD_CM6632A			= 34,
- /* Please also edit snd_usb_audio_quirk_flag_names and alsa-configuration.rst */
- };
- 
-@@ -338,5 +343,6 @@ enum {
- #define QUIRK_FLAG_PLAYBACK_URB_FIXUP		QUIRK_FLAG(PLAYBACK_URB_FIXUP)
- #define QUIRK_FLAG_ALWAYS_SET_RATE		QUIRK_FLAG(ALWAYS_SET_RATE)
- #define QUIRK_FLAG_SWAP_RATES			QUIRK_FLAG(SWAP_RATES)
-+#define QUIRK_FLAG_DSD_CM6632A			QUIRK_FLAG(DSD_CM6632A)
- 
- #endif /* __USBAUDIO_H */
--- 
-2.52.1
-
+--j26xmhfaemxtynzb--
