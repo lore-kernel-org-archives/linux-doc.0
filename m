@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798382013;
-	b=AJqFQ7YEzFxLvzKQuHXs+q3NmDCcTZo6hkXCjnyLqQsRVFNYPIKBzEr+DJUu9oVlhfJ8
-	 4nHowD/EChGucF8Fe2W0kylVnLVjVb4Fo1ebYEm+KsGbPaIcqdqQCyfilaMmUekD3Fm5v
-	 TJl8FWjexnYi2UuNme93rs4AtvDm7PA8YAr1BW5ydN/4KSe68t54+DL3ud1mtCLNyiwlN
-	 Z6empH5loWG/hBulVXWbh/0AnywHt3LPBFawvlgn8wa6EZzpanhtCazgVVANFw+gB9j5B
-	 un0QKOXABuTCg1X9D6H+YL3mz9RqT40anw9l+fabeCmMF4lck4/ixV3ftTQR6RJUpRA==
+	t=1798384880;
+	b=o9EogX+brsnGPstfxmelZsAo6/l6vSfn9SmYrt2QlNC9YCwM6bQsTRHzNnaKp0G8Oe2B
+	 TKydMnCLLjmWqEpNZzAvIoCvNgn99PIihhiF6TyovAJzs9QJlLG1NVcCxJH2Davsy2T7b
+	 xGhLrFc5zoxXouefjE6fofJQObACcwhc+iLcSsZiJZLswGnhKTLfQ/Z/WBTJdjfIi6Sa9
+	 jMatPYsldHcBZSUWvEODe7CiZc6S8307x4cvw8KI5kPzTLewG72brXuVhAaHziLgbkU5z
+	 ELZOdkOW267QS2Y9srRd/ip9m4k5+4FF1WSt92dK9hKiVvb2PpRCm9WG0o+3K7dp4lQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798382013;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oUfbg8iMCEaP7Q+2b+k/br5tTxSX1OCBdD5oyzPnAQo=;
-	b=YwUjSHVYuWkSx1GEtN8mbOMgJUE8I+5+bxJNHz5FWzQWC+gkqo1DDrTfpY9kejDJLd6G
-	 Bnw/fS2o9B2eUm3brFMn2mB67lKQAEI74Z7cxhaYm7LMTkhgk9cJwP85w0BoC7a3jRwa+
-	 q5Zl6ApsBH7OXx294Ocuxm6jIwGtkuBLvAa15V3iTubz2yi4Xa/KVoo32eVlGVdfN9Hpi
-	 1CU3mXsksJjohwVG5Qs+kwGYGYcYNyLewuYhxb1V6mvyPiFfOq9PGpwcrt78bb9GPWG5+
-	 cAUNyAE1ZkfIDB3GEk4B7HWLCHPgKKG3qzyt0ObD3iSSBHSxk3ce6v9Nozu2ibn89FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384880;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=VfD/E/qXmV8qbbukuCqomtao9YHilddRyyHrxBAkBsI=;
+	b=SLuvlgV1NjyQ35NvztfT7CyjAiWdjhg9hiPFDsisKiZlmNK4oj+o7hi/KeVxWSBdkcJ4
+	 Xjvvr8I/D0AKk/DPYiJxAzNn85QhGicczh53GicJXwWL9bNR4cqP4aDofwOz8FY18Qc4z
+	 BLbpo9KIYQw9XNYD83XnSaDpxi2sIWv+IST3YWd6fe+Dhl4LxTB8XMZfmxE3LHIb4eBl9
+	 z+X1przEiTgmE4PCpQnASO7T2aY4JoDr8Hxd1Jx2oYMAbP3eDr2oroQbURvICakjp4NVw
+	 t2hHzH4mKmQehYuE4ch7xZtENxYtFVr5VMXb2Is+KmTIZe0SNn+m9WyYR9Sna4Fq7Iw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RD+YUk53;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cglKsEWb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6FE606A31A;
-	Sun, 27 Dec 2026 14:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337CA606A31A;
+	Sun, 27 Dec 2026 15:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RD+YUk53
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cglKsEWb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798382012;
-	b=VBUcEG0d4xPQRLwXtr/BOrfSb70JBiLXv59k1ZulwCe+VyUlGukCC9nqslMpBGSmSS4Z
-	 51zp/3Z4bGdzenYOzaK7kAGZVXnqBwQK83WmYShauiBqP3IFXutsNNvfPB4gyJJp8gD4F
-	 +14p0oNp558nehNk6ZNRxUwDlcxYkd0rES0v2opCLWn8xIS3cZVUMIdl+4dHngLdzYqOw
-	 9SB8vCrr4SrlhyEVwyDEROoDBy28PVk2fk/lSq/Pj5R75Jg34/kLYyX+F7T8kTT+Yj27U
-	 uh66nY4BmfqydinlI0RsLfNxglUVLf2ZABypH/0kZWRY6ZQA8dvhDdHtW39xi1HcLVA==
+	t=1798384880;
+	b=wpVx3JBDZ/ZD0jICyoV2oBEGhKG4OBpe3NB94F5Dz+v6gk2b4HFSO8mvLfol6tDCK2u5
+	 yW2H5t1V0JSiE8bcDTku0I5RCedSnM4juwJWTAJ7VDqASEfYetgvdxI30D0GPUq2psCOA
+	 LSK8u7VedmJb/+F1sc917rx2/XFYj92ZKv7UUSMD5WlHhcj1tGsT93U+S5T90Sck/pono
+	 esT85KjJilzJv+YBiM7kIBqsB0x98jwLnbJlLeIt6rlq9XJE74UT+eaW8j4/gXfUnrb1I
+	 nLtHfWJEriWsbME0MePceDj6WRcyMzjoc+EJRTS9ceIEPtQZzUOFQRV34Lir/uH+roA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798382012;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oUfbg8iMCEaP7Q+2b+k/br5tTxSX1OCBdD5oyzPnAQo=;
-	b=zaTAxsNuhMJ1uWc3OS5MtF1JXKBIBpKbA6l+CaK8qddR9YmHwKZlNHPATOIm4Hfp6bRg
-	 lGwPrG++Ks97bCSVY9coeTLu7JL44UZKCvu/dnyn5ad6HudyvTWXwdaijtq1YZstrR6V4
-	 ubOwUAxyL2/y3o0ks5iAjD9pGKxCIJCryr4JqwWMYcCOZJ5+Mci5yHHvQPan3Ara/prkx
-	 h89uxgNmWU6JoX5m9PkLSQhyWM+4f6+AsShCRL1tr5zUYpWd0yScumaR9o5NbWzDinFsA
-	 RblGsg+Ymxz4Ozybi0/VjmLAvKn0YeWh5BUHthrkJOBiSdZfB/rwFPkwEbDf1uQntRA==
+	c=relaxed/relaxed; t=1798384880;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=VfD/E/qXmV8qbbukuCqomtao9YHilddRyyHrxBAkBsI=;
+	b=PMwzzIxW8iNID77VJqxq8FAMK/XFRTrc665thp9ZewWerpJYCn/4OyealcofpFuLuc2N
+	 ilPVyUNMYeEDHF1im/0NqlROtDiyYl/NhT4Cgr++sC+UBiuSWXwSlpjwnhRgT4BTEn+C/
+	 3XNIQbVEzW2bAWBEciStWzccNLWqMGci09rOEAlRztCj41yr30J1Zax3uQURTSzWW8j6G
+	 QNHPdktg1N9vOE8+NS3HNoUxxgRv+ND5H/LUA4aw1E8o/ikzwXeNPaNLpSTL4WD1Gd45j
+	 mDCg766VUt9+5RmDmazNw0bt7lA50TlvJhs4fsZbwILOrRJSkk2085ofyYqD0fe8jlA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 028891F000D9;
-	Sun, 27 Dec 2026 14:33:32 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C9841F000DB;
+	Sun, 27 Dec 2026 15:21:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798382012;
-	bh=oUfbg8iMCEaP7Q+2b+k/br5tTxSX1OCBdD5oyzPnAQo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RD+YUk53ImTdHu9iQojLGmRZchI95GkD6leIKZ2NSl3Czft8HplAXjjvFfeYMZP3y
-	 92dW835ntinyVqzOvETC5Mcq8ElsW/ZQ2nNEMbo4eBI/DkZMZUdxUEoiZwdA1Msogl
-	 OLWXd4ckNqQT9Ot5VP6/XvL9re8bil4mjLMX+KsDqLB6iPxc8NIfux1iWk64I9/MM3
-	 iUgTI9f93MLVJ+p7R2SpnQG6d7yodmE2qN8xa780yhWWavdDBG31VFVrb9rW0RmA8G
-	 9wc4H8Xfd5YyDRit92Z4eDhDkur5LF5NYrtcOffULjeMfSItQfKZtAZZfjMXbWgZ7N
-	 i0NSZJxF5pEDg==
+	s=k20260515; t=1798384880;
+	bh=VfD/E/qXmV8qbbukuCqomtao9YHilddRyyHrxBAkBsI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cglKsEWbaYOqMb9FpLaSZ5Zv+ofLjJgVBEpsiir3Vn5N5UtBU0i8GsiI1Txj55LV5
+	 80pocI2/MpS3ILwTjL349OXySkBvrW31ygY/bK1WUt4g9N/NrDx14NBE2oMXbzad09
+	 XUEuDNz/RnNVCuJ16sdXtn6SzcQKrq4AcWAGSnh7COVe8eCy4BjSVkeUmBvS0HQEIJ
+	 htLyiWRZamDRolVpQko5nL5fMrcVcLAVHQAHJ2zrlimUj4oVD3WqLuADfgkchWraBw
+	 z0c5qoZOFe5x+1Cqphw/RjWxa1ohnniRYnxmBSQxi0S8I47FC8u0/AWELfmqDP98fN
+	 aDbnizLQna9Vw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 873FD580C2;
-	Sun, 27 Dec 2026 14:33:31 +0000 (UTC)
-From: Prateekshit Jaiswal via B4 Relay <devnull+prateekshitjaiswal73.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 20:03:27 +0530
-Subject: [PATCH] docs: kdoc: make KdocConfig.warning() a method
+	by lkml.kernel.org (Postfix) with ESMTP id 8F55658106;
+	Sun, 27 Dec 2026 15:21:18 +0000 (UTC)
+From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
+Subject: [PATCH 0/6] platform/lenovo: Enable ARM64 builds and Lenovo Yoga
+ Pro 9 15N1X11 (83SR)
+Date: Sun, 27 Dec 2026 16:21:16 +0100
+Message-Id: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,134 +85,106 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-kdoc-mock-warning-v1-1-41e04d6780b4@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgM2goJXEQdNYw1iKy2oIL27x
- fEN/7+QJKokGKoXolyaNPgCU1fA2+ydoNpioIY6Q9TjbgPjEXjHe45evUMmIy3zstpugdKdUVZ
- 9/uc45fwB3KfXbWMAAAA=
-X-Change-ID: 20261227-kdoc-mock-warning-c21e3ccbfd6b
-To: Jonathan Corbet <corbet@lwn.net>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2OQU7DMBBFrxJ5zSB77MZOhFDvgboY21NqIHFqp
+ wGp6t1JWsTySX/em6uoXBJX0TdXUXhJNeVxBfXUiHCi8Z0hxZUFSmwVooUvHvOSgcrQGnC6FkC
+ rA+04YieNWO+mwsf0c3e+HR5cL/6Dw7yJ/haFz5c1Nj9mYuBa6R7rm5f/VopME0WIJU+wPZohO
+ WkQFgUKvDNoUFreYdif8vdz/Hzd7J4qQ8jDkOa+MTagcxYdtYa9MqzIHa3ufPCtll0MXiqr2Yr
+ D7fYLC4tn5w0BAAA=
+X-Change-ID: 20261227-lenovo-arm64-83sr-273ca5ed2904
+To: Sergio Melas <sergiomelas@gmail.com>, 
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
  Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798382008; l=3881;
- i=prateekshitjaiswal73@gmail.com; s=20261107; h=from:subject:message-id;
- bh=CFoYNv4Np0vLQVURM0bsmJJzxxtEoTustKoGHQG0VW8=;
- b=89nkUicGxL91fr/luE+QEWx5Xxf7Fo7/ohuXbeRNFGh/AISmfJ8bSge9pc/kE2o9icBpLym0b
- sQZZnQoBxfUAZ4636TThCICp1XLbJpmy1U5l6h1jB017EN2AwZvw6oP
-X-Developer-Key: i=prateekshitjaiswal73@gmail.com; a=ed25519;
- pk=Z9QqjsqOUk3AvD5zQ8B+Kufufuvk9wEO7eT9m1nMJdo=
-X-Endpoint-Received: by B4 Relay for
- prateekshitjaiswal73@gmail.com/20261107 with auth_id=1445
-X-Original-From: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
-Reply-To: prateekshitjaiswal73@gmail.com
-Content-Transfer-Encoding: 7bit
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Ike Panhc <ikepanhc@gmail.com>, 
+ Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+ Jackie Dong <xy-jackie@139.com>, Dave Carey <carvsdriver@gmail.com>
+Cc: linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ ibm-acpi-devel@lists.sourceforge.net, Peter Favrholdt <linux@how.dk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798384877; l=3769;
+ i=linux@how.dk; s=20261224; h=from:subject:message-id;
+ bh=fVEdCYgy+RnTe0pE/a/36+1dLeMa3dPegzC8i/fn6ts=;
+ b=cf5Qg93YxYNkyosttyds4jd6StU4X5/wocBqMhEzOtFSrZ+WjOaclgao9V3n1mZEfzQIQm333
+ HJ//Eo/5/ZzB5/OrncALDJwiqfc+778nAWGkzxtHt4FMkdhWp0jJ/QG
+X-Developer-Key: i=linux@how.dk; a=ed25519;
+ pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
+X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
+ auth_id=1987
+X-Original-From: Peter Favrholdt <linux@how.dk>
+Reply-To: linux@how.dk
 
-From: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
+Now that ACPI_WMI is architecture-independent and ARM64 FFixedHW FF-A
+Direct Req2 (offset 0x2) is in mainline, move the architecture-independent
+Lenovo ACPI and WMI laptop drivers out of drivers/platform/x86/lenovo/
+into drivers/platform/lenovo/ (mirroring drivers/platform/asus/) and
+enable platform features on ARM64 Lenovo laptops such as the Lenovo Yoga
+Pro 9 15N1X11 (83SR):
 
-KdocConfig.__init__() binds self.warning to self.log.warning at
-construction time. Subclasses therefore cannot override warning(), and
-replacing self.log later does not change where config.warning() goes.
+  1. Move drivers/platform/x86/lenovo/ to drivers/platform/lenovo/,
+     keeping x86-specific drivers behind X86_PLATFORM_DEVICES.
+  2. Support the IDEA4003 ACPI VPC in ideapad-laptop (80% battery
+     conservation mode via GBMD/SBMC and WMI input switch events
+     including SW_CAMERA_LENS_COVER).
+  3. Add IDEA4003 to lenovo-wmi-other's battery hook deconfliction list.
+  4. Add an 83SR DMI quirk in lenovo-wmi-other to expose read-only fan1
+     and fan2 RPM reporting where LENOVO_FAN_TEST_DATA is omitted.
+  5. Probe current thermal mode in lenovo-wmi-gamezone when SMARTFAN_SUP
+     (0x2B) returns 0, enabling low-power/balanced/performance profiles.
+  6. Support EC-managed tristate/auto WMI keyboard backlight OSD events
+     (0x40..0x43) in ideapad-laptop on 83SR.
 
-MockKdocConfig ran into both. It defined warning() and swapped self.log
-for a logger with a MockLogging handler after super().__init__(), but
-config.warning() still called the original kdoc_files.py logger. Tests
-had to patch config.warning instead of reading the handler.
-
-Define warning() as a method that uses self.log at call time. Drop the
-mock's now-redundant warning(), whose docstring claimed it counted
-errors, which it never did.
-
-KernelFiles still replaces config.warning with its counting version, so
-kernel-doc and the Sphinx build behave as before.
-
-The new TestKdocConfig.test_warning fails without the fix (0 != 1).
-All 133 unit tests pass. kernel-doc -none, -rst and -Werror over 10319
-files produce identical output before and after.
-
-The problem was found with the help of an AI coding assistant
-(Claude Code); I wrote the code and have reviewed and tested the result.
-
-Fixes: eea0d807dbd4 ("docs: test_kdoc_parser: add support for dynamic test creation")
-Link: https://lore.kernel.org/r/20261114-kdoc-dup-warnings-v1-0-265f89bc3f9c@gmail.com
-Signed-off-by: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
+Signed-off-by: Peter Favrholdt <linux@how.dk>
 ---
-This is the separate fix offered in the cover letter of the "print each
-warning once, and only for selected symbols" series (Link above).
+Peter Favrholdt (6):
+      platform/lenovo: Move Lenovo platform drivers out of drivers/platform/x86
+      platform/lenovo: ideapad-laptop: Add support for IDEA4003 ACPI VPC
+      platform/lenovo: wmi-other: Add IDEA4003 to battery hook deconfliction list
+      platform/lenovo: wmi-other: Expose read-only fan RPM on Yoga Pro 9 15N1X11
+      platform/lenovo: wmi-gamezone: Probe thermal mode when SmartFan version query returns 0
+      platform/lenovo: ideapad-laptop: Support WMI keyboard backlight OSD events
 
-The existing patch.object(self.config, 'warning') uses in
-test_kdoc_parser.py still work and are left alone; switching them to
-the handler can be done separately if wanted.
+ Documentation/hwmon/yogafan.rst                    |   2 +-
+ MAINTAINERS                                        |  13 +-
+ drivers/platform/Kconfig                           |   2 +
+ drivers/platform/Makefile                          |   1 +
+ drivers/platform/{x86 => }/lenovo/Kconfig          |   6 +-
+ drivers/platform/{x86 => }/lenovo/Makefile         |   2 +-
+ drivers/platform/{x86 => }/lenovo/ideapad-laptop.c | 131 ++++++++++++++++-----
+ drivers/platform/{x86 => }/lenovo/ideapad-laptop.h |   0
+ drivers/platform/{x86 => }/lenovo/think-lmi.c      |   0
+ drivers/platform/{x86 => }/lenovo/think-lmi.h      |   0
+ drivers/platform/{x86 => }/lenovo/thinkpad_acpi.c  |   0
+ drivers/platform/{x86 => }/lenovo/wmi-camera.c     |   0
+ drivers/platform/{x86 => }/lenovo/wmi-capdata.c    |   0
+ drivers/platform/{x86 => }/lenovo/wmi-capdata.h    |   0
+ drivers/platform/{x86 => }/lenovo/wmi-events.c     |   0
+ drivers/platform/{x86 => }/lenovo/wmi-events.h     |   0
+ drivers/platform/{x86 => }/lenovo/wmi-gamezone.c   |  14 ++-
+ drivers/platform/{x86 => }/lenovo/wmi-helpers.c    |   0
+ drivers/platform/{x86 => }/lenovo/wmi-helpers.h    |   0
+ .../{x86 => }/lenovo/wmi-hotkey-utilities.c        |   0
+ drivers/platform/{x86 => }/lenovo/wmi-other.c      |  29 ++++-
+ drivers/platform/{x86 => }/lenovo/yb9-kbdock.c     |   0
+ drivers/platform/{x86 => }/lenovo/ymc.c            |   0
+ .../lenovo/yoga-tab2-pro-1380-fastcharger.c        |   0
+ drivers/platform/{x86 => }/lenovo/yogabook.c       |   0
+ drivers/platform/x86/Kconfig                       |   1 -
+ drivers/platform/x86/Makefile                      |   3 -
+ 27 files changed, 154 insertions(+), 50 deletions(-)
 ---
- tools/lib/python/kdoc/kdoc_files.py |  6 +++++-
- tools/unittests/test_kdoc_parser.py | 21 ++++++++++++++++-----
- 2 files changed, 21 insertions(+), 6 deletions(-)
-
-diff --git a/tools/lib/python/kdoc/kdoc_files.py b/tools/lib/python/kdoc/kdoc_files.py
-index ed82b6e6ab25..48f2cbed431c 100644
---- a/tools/lib/python/kdoc/kdoc_files.py
-+++ b/tools/lib/python/kdoc/kdoc_files.py
-@@ -107,7 +107,11 @@ class KdocConfig():
-         else:
-             self.log = logging.getLogger(__file__)
- 
--        self.warning = self.log.warning
-+    def warning(self, msg):
-+        """Ancillary routine to output a warning."""
-+
-+        self.log.warning(msg)
-+
- 
- class KernelFiles():
-     """
-diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
-index 21462a1c391b..955ade86ea1d 100755
---- a/tools/unittests/test_kdoc_parser.py
-+++ b/tools/unittests/test_kdoc_parser.py
-@@ -102,11 +102,6 @@ class MockKdocConfig(KdocConfig):
-         self.handler = MockLogging()
-         self.log.addHandler(self.handler)
- 
--    def warning(self, msg):
--        """Ancillary routine to output a warning and increment error count."""
--
--        self.log.warning(msg)
--
- #
- # Helper class to generate KdocItem and validate its contents
- #
-@@ -659,6 +654,22 @@ class TestUnusedWarnings(GenerateKdocItem):
-         self.assertEqual(len(emitted), 1)
-         self.assertIn("expecting prototype for to_user_ptr()", emitted[0])
- 
-+class TestKdocConfig(unittest.TestCase):
-+    """
-+    Test the KdocConfig class.
-+    """
-+
-+    def setUp(self):
-+        self.config = MockKdocConfig()
-+
-+    def test_warning(self):
-+        """
-+        Test that the warning method outputs a warning.
-+        """
-+        self.config.warning("test warning")
-+        self.assertEqual(len(self.config.handler.messages), 1)
-+        self.assertEqual(self.config.handler.messages[0], "test warning")
-+
- #
- # Class and logic to create dynamic tests from YAML
- #
-
----
-base-commit: a00e8c7502bc1581eaf561917d9bb0efc9658a9b
-change-id: 20261227-kdoc-mock-warning-c21e3ccbfd6b
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+change-id: 20261227-lenovo-arm64-83sr-273ca5ed2904
+prerequisite-message-id: <20261227-ideapad-drop-serio-i8042-v1-1-b8424207e52c@how.dk>
+prerequisite-patch-id: 881c7e446cbfb8424951b20bec1c080c20b716c4
 
 Best regards,
--- 
-Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
+--  
+Peter Favrholdt <linux@how.dk>
 
 
