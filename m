@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798384881;
-	b=HFM9HVvZymHOqXMxhCMwNqberLOkysT8qm+StIaUWtqYPXj3OjhC1PL5mwQMZ4rLm3Fo
-	 XnrAWtwxWpL1l2Eb1LjNxflBpoxs9sczg9c5iUkSAhXayXbd4Z8Sk7WjCmtmcn8CXsYzY
-	 bk4YW428IEpbGAVdc9JM2Mbg3lv+2HnFTKPamsei3Uw0G2IbWUho6sfmMk4q1yl0lWC72
-	 GVQOkIEC1+S/fNAVZ/HZNh4zjH3kyx6REUYcZbIrSCH3SfLGqYgGOTm7fsTqBxIlGNgyj
-	 0woYNqxkSqTPcZ99EJlUoZBkyvbyeRqCWqezKwMxESgQu0ST1lTev2JnTw02rL11qDA==
+	t=1798386267;
+	b=NfsFe7bA7bvi53VKwY95OV059ZVXGBcGnzkYMR1Tbqo7FcduRh1iz+2R5BnLsDtvWESS
+	 zpUMNDh4I5HuFbCUfMEsBxIXLtmuAI12XsD8Kcxgis6bV3qYb55+idHk1O46dZ1rvUyws
+	 fogYZP7K46eGXzAbvGnEIHAs9a98rd4vuW7SfJyAedJ9pf1+019TpZhRmw/lzm3fe0Mb2
+	 Kdi5xLDCG7UNRVoDKqXEi66+KIp9QlrtTcLX5QSoU7EiyC0ZHqHbR5X0C7/51eTda4cPn
+	 Wm5EJOGWMA9oyswOunBvWU1741gmmT3cPNhwnb7RtlsNRsh5E3a7M6BXDd2u3PdrM6w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384881;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=coGbPjtt6TIksEuXvhUy1CUKC7NB1W4P7h+Ybbkau/I=;
-	b=tSrlhvkProNGPbsNahxVBhMJN0yWWKtXhnFyJW15NdxWoXjnahaOj4y2P8ph2RueFEQc
-	 d+GuQVNN3UNvL7sP1/T8U0DR4kmzI8dFAoLMe5cQmPBdGV1RAB0JXZh3kEwSMKUAE0wB9
-	 pBOEupcCyQe17jFDLOJ9IKGxy5PT1fkG9xK3Vdrz5CK2h5W2M+ef4TSv4yds1U51qxV/G
-	 plwNIg1ZemHA7OE8TqdGnAGTY11XCVLqIrWPJNKjbA6m0Pk1S5+GlGCVaJNkvl1SyMt3G
-	 xtpMhxpkApLcSAiohK7uJAz5uP2B2GeFH6bRdZbNamULXS/nM/gCRCFyRz19/If2Mcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798386267;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=YlRLwjr7vrt8dt5S6cUzdhiXLiID0pI8OeI73HsePQ0=;
+	b=wnmmxf1UFui4cgD2Plw+2OAnjguuhL4Jg4IDzPm/E2UwIIyvsoCx4a3GQJOa2ER13IPj
+	 AGHQxB5/GyBcsnaGVLZp7chEHNOhEJub3uwFvtsLU6A26XnhsTO8oSlNuP05R6UkUpT9L
+	 N/kzjaSKc+QAbqNEDd37X4n2jqxMgVq3OXjFTtyFz3Qe8x5qhsX3eAeUVLyJARxspMpU+
+	 kQieR2nVoWg2IYq1anA+gIAzxHSi81H7UvLlYQrZhTt3ZrReQCDQlA4OPMsiasHeVQAvt
+	 DWjy40AYe6M4E1lUJvnkvtpmiMPv5YHEMMnXt5blLsiX8sVjIiu9YLLAoFTizwlJ9tA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2k0tQyn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2052606A69E;
-	Sun, 27 Dec 2026 15:21:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2k0tQyn
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798384881;
-	b=WJ462LPlYetpcuLHK/vinJv1Qj75J2/scTdQQXbaYACu1THuOPcAHKdEQClqErQO6sPX
-	 zSlXYKw7SPhc2cJFxCiDhaKyBcArMm4T9TsWjINjjR+p9/jUjQCeZS8qTGwPnKA05IPJ5
-	 cEj2kYiFvJDYQq43YtNZzlC4r2N8D7F/d78mEeDC5EL8NFO2LjyvG48NF9nawz0oyVper
-	 NQ73hrZ+NfC7wg2GzK8VKiE4XtikaFEtzDmHE7nj3dJfgINIeinWv4K2L7dt4Z6YjNQc7
-	 EWNX1wXOXTrMGUdTIwu0rRrq3AMQ26sCG5B21CZZJxOQ7C+vVkbcUbQB4TuKHvN3QZw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798384881;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=coGbPjtt6TIksEuXvhUy1CUKC7NB1W4P7h+Ybbkau/I=;
-	b=Ep5wJP6LR+N3nVC4CP71z4WFcVP1ayzwYTsVsUn8NA8mJ2qyEOfYdYVKR//QRnb4KCM5
-	 nBJF1EUD1zk6JRgr3IJhvTwkuEXMsWdzOk7/cw0lxWtnIQKR05OzOZj/UR+uEKXryY9+Z
-	 1eAKeAtfxJPBqGYd2Vg7eScXI6ZTMT7+8RmyxbbUv9iuWnUOPlUHCx9vnLXztAL7/5/q3
-	 22p+7WEPYIHBQBvYlB1NO7Qwwob1fCwjuPfzTmkT4VA5YMPexQbagdr9XOBYDyUlaCQ/3
-	 fai354uVVUcM3tmR+trQNeFBTzCT2+GwRsDYNRQ9akKuD3J9fIPDNOeJGXf1QD/Dqeg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=E2MdnhwI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0BD021F000DE;
-	Sun, 27 Dec 2026 15:21:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798384881;
-	bh=coGbPjtt6TIksEuXvhUy1CUKC7NB1W4P7h+Ybbkau/I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Y2k0tQynNLN/ccxn+h6HHQ+t5nIfimYHs1FaOmmqfcAa7JJwAkGJqry9zERFW3mtE
-	 H8HhCuYkZ5n6n5mXFtR3FCoVsiUTHmUMXFPEJtkLQbHceE8Zf43lUkeE3t4wv1XWwZ
-	 0KGXeLm2FebFdgkaDsKbgJT51hW2uFgnzL1jVO+TlHitrh0rZpC0VCCx599tGN7Jpf
-	 3eDgJe62P21DutI+G64OJXVaKUVGP81+VB1jUd8COUOzZ/17em0Sjxxv760DvLb5fO
-	 2lzdavFmVsh1Yc6JO9cj50AJUnrFBht9YNTJwVFiTBELA1UV7bTExQf7G0nXbQKIF1
-	 pLd9hxzOqzjIw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8203F58119;
-	Sun, 27 Dec 2026 15:21:20 +0000 (UTC)
-From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
-Date: Sun, 27 Dec 2026 16:21:22 +0100
-Subject: [PATCH 6/6] platform/lenovo: ideapad-laptop: Support WMI keyboard
- backlight OSD events
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C36606A31A;
+	Sun, 27 Dec 2026 15:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C36606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=E2MdnhwI
+ARC-Seal: i=1; a=rsa-sha256; t=1798386194; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=AhEDH5erLKfNsqe+9Ki6mcHuZMOPEqQFdXQUYvgc2MEkMwqEJZOD7ooSI+vP5dOgYX3CYrYVY8AK+fxOe0NQymvJOBsMIFRrESwfyzhcJ7+0KoE5Jw1rHcFd3u+HSfDbuo0FwPtHNnCuUg+0PFzt10lUCI/YbwOXXFqND5LVxqM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798386194; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=YlRLwjr7vrt8dt5S6cUzdhiXLiID0pI8OeI73HsePQ0=; 
+	b=j8Oi09uqZ+i92uWmMnkTL49Lt9c1VrOihiPSO35jco92Y/Lb6sLXmU+6dLuyvrRJWVcpWgAQFdD+vXMYwe3OkYzNymXNrQmxzEJxTvrISYgytdh8cKco9eOpbb4/ZCgAsGJ3hgaDOLPHazhethKR46jEVjnQtYtaGjH+34WQZFE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=E2MdnhwII+79jKE3ItLrOGjBukT7i+cw1fmJooJAUc6wHjdAu0BCzGILTTAcW/Bkxrw6D1KzP6Z78KoskgkqOLtX5Cp79BAP/fHWEGM0rj29O6xW3KRBPhufyf1BMwVu23kber4OlTZ4e2p88uFr2HjDuJPxeTXesZJ+5yi6z3oNH2m0WIs715J5ZWs1+3MBmXvLOrdOf/1WhtkFVvxCGFSw3REN73YQe+0F5uVx+QJpet6mwk8IAqTJfxmmHF4tB80BYvSlrsbFdMeC4hD1/sjp1YpQ6oWo2pKDhLSOGQhxdrY4i80o7ibBPgtawzQof3zOuSmsUM1QQcnYETYbww==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=YlRLwjr7vrt8dt5S6cUzdhiXLiID0pI8OeI73HsePQ0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798386189512401.0888295594392;
+	Sun, 27 Dec 2026 07:43:09 -0800 (PST)
+Message-ID: <d4750cdb7bb18ab4b03266fc48e4f723a6c1fb79.camel@rong.moe>
+Subject: Re: [PATCH 0/6] platform/lenovo: Enable ARM64 builds and Lenovo
+ Yoga Pro 9 15N1X11 (83SR)
+From: Rong Zhang <i@rong.moe>
+To: linux@how.dk, Sergio Melas <sergiomelas@gmail.com>, Guenter Roeck	
+ <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan	
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Mark
+ Pearson	 <mpearson-lenovo@squebb.ca>, "Derek J. Clark"
+ <derekjohn.clark@gmail.com>,  Hans de Goede <hansg@kernel.org>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Ike Panhc	
+ <ikepanhc@gmail.com>, Henrique de Moraes Holschuh <hmh@hmh.eng.br>, Jackie
+ Dong	 <xy-jackie@139.com>, Dave Carey <carvsdriver@gmail.com>
+Cc: David Cemin <dcemin@nvidia.com>, Vladyslav Karpenko
+	 <karpenkovladyslav227@gmail.com>, linux-hwmon@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, ibm-acpi-devel@lists.sourceforge.net
+In-Reply-To: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
+References: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 27 Dec 2026 23:37:56 +0800
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -83,166 +77,115 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lenovo-arm64-83sr-v1-6-8e873b6646fc@how.dk>
-References: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
-In-Reply-To: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
-To: Sergio Melas <sergiomelas@gmail.com>, 
- Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Ike Panhc <ikepanhc@gmail.com>, 
- Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
- Jackie Dong <xy-jackie@139.com>, Dave Carey <carvsdriver@gmail.com>
-Cc: linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
- ibm-acpi-devel@lists.sourceforge.net, Peter Favrholdt <linux@how.dk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798384877; l=4406;
- i=linux@how.dk; s=20261224; h=from:subject:message-id;
- bh=LimXKPOxFJf8iHq2v9rp1cqaHsWKHZMWK7I9aHfRjnM=;
- b=0b6R8sRFqvHUfBX90axe8aMxX9SkZZBFY7RUhVCaaqXNlAZ1jcejvf5piCKLnvVIhlRIXcfnm
- nXdNYn5eTloD2ZnmBFZzUchK8dwTsAZm1HVk9Rkm3US09KaCF/6Dki/
-X-Developer-Key: i=linux@how.dk; a=ed25519;
- pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
-X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
- auth_id=1987
-X-Original-From: Peter Favrholdt <linux@how.dk>
-Reply-To: linux@how.dk
-Content-Transfer-Encoding: 7bit
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-From: Peter Favrholdt <linux@how.dk>
+Hi Peter,
 
-On the Lenovo Yoga Pro 9 15N1X11 (83SR), the embedded controller manages
-the tristate/auto keyboard backlight directly on Fn+Space and reports
-state transitions over the Lenovo WMI event GUID
-(8FC0DE0C-B4E4-43FD-B0F3-8871711C1294) using event codes 0x40..0x43
-(Off, Low, High, Auto), without exposing ACPI read/write methods.
+On Sun, 2026-12-27 at 16:21 +0100, Peter Favrholdt via B4 Relay wrote:
+> Now that ACPI_WMI is architecture-independent and ARM64 FFixedHW FF-A
+> Direct Req2 (offset 0x2) is in mainline, move the architecture-independen=
+t
+> Lenovo ACPI and WMI laptop drivers out of drivers/platform/x86/lenovo/
+> into drivers/platform/lenovo/ (mirroring drivers/platform/asus/) and
+> enable platform features on ARM64 Lenovo laptops such as the Lenovo Yoga
+> Pro 9 15N1X11 (83SR):
+>=20
+>   1. Move drivers/platform/x86/lenovo/ to drivers/platform/lenovo/,
+>      keeping x86-specific drivers behind X86_PLATFORM_DEVICES.
 
-Register platform::kbd_backlight at probe time on DMI-matched models
-when this WMI event GUID is present without EC VPC/KBLC methods
-(treating software brightness writes as no-ops so systemd-backlight and
-UPower/desktop OSD daemons bind cleanly at login), and report hardware
-state transitions via led_classdev_notify_brightness_hw_changed().
++CC David
 
-Signed-off-by: Peter Favrholdt <linux@how.dk>
----
- drivers/platform/lenovo/ideapad-laptop.c | 54 ++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+Please see https://msgid.link/20261218211519.1993558-1-dcemin@nvidia.com
+which moved some lenovo drivers to drivers/platform.
 
-diff --git a/drivers/platform/lenovo/ideapad-laptop.c b/drivers/platform/lenovo/ideapad-laptop.c
-index 830359d99a..658110ba86 100644
---- a/drivers/platform/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/lenovo/ideapad-laptop.c
-@@ -238,6 +238,7 @@ struct ideapad_private {
- 		bool usb_charging         : 1;
- 		bool ymc_ec_trigger       : 1;
- 		bool has_vpc_ec           : 1;
-+		bool kbd_bl_wmi_osd       : 1;
- 	} features;
- 	struct {
- 		int initialized; /*  0: initializion pending/ongoing/failed
-@@ -1902,6 +1903,9 @@ static int ideapad_kbd_bl_brightness_parse(struct ideapad_private *priv, unsigne
- 
- static int ideapad_kbd_bl_hw_brightness_get(struct ideapad_private *priv)
- {
-+	if (priv->features.kbd_bl_wmi_osd)
-+		return priv->kbd_bl.last_hw_brightness;
-+
- 	return ideapad_kbd_bl_kblc(priv, KBD_BL_OP_GET_BRIGHTNESS, 0);
- }
- 
-@@ -1927,6 +1931,9 @@ static int ideapad_kbd_bl_hw_brightness_set(struct ideapad_private *priv,
- {
- 	int ret;
- 
-+	if (priv->features.kbd_bl_wmi_osd)
-+		return 0;
-+
- 	guard(mutex)(&priv->kbd_bl.mutex);
- 
- 	ret = ideapad_kbd_bl_kblc(priv, KBD_BL_OP_SET_BRIGHTNESS, hw_brightness);
-@@ -2107,6 +2114,25 @@ static int ideapad_kbd_bl_init(struct ideapad_private *priv)
- 	return 0;
- }
- 
-+static void ideapad_kbd_bl_wmi_notify(struct ideapad_private *priv,
-+				      unsigned int hw_brightness)
-+{
-+	int brightness;
-+
-+	if (unlikely(priv->kbd_bl.initialized <= 0))
-+		return;
-+
-+	guard(mutex)(&priv->kbd_bl.mutex);
-+
-+	brightness = ideapad_kbd_bl_brightness_parse(priv, hw_brightness);
-+	if (brightness < 0 || priv->kbd_bl.last_hw_brightness == hw_brightness)
-+		return;
-+
-+	ideapad_kbd_bl_notify_hw_control(priv, hw_brightness);
-+	priv->kbd_bl.last_hw_brightness = hw_brightness;
-+	led_classdev_notify_brightness_hw_changed(&priv->kbd_bl.led, brightness);
-+}
-+
- static void ideapad_kbd_bl_exit(struct ideapad_private *priv)
- {
- 	if (priv->kbd_bl.initialized <= 0)
-@@ -2213,6 +2239,17 @@ static void ideapad_sync_touchpad_state(struct ideapad_private *priv, bool send_
- 	priv->r_touchpad_val = value;
- }
- 
-+static const struct dmi_system_id kbd_bl_wmi_osd_dmi_table[] = {
-+	{
-+		/* Lenovo Yoga Pro 9 15N1X11 */
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83SR"),
-+		},
-+	},
-+	{ }
-+};
-+
- static const struct dmi_system_id ymc_ec_trigger_quirk_dmi_table[] = {
- 	{
- 		/* Lenovo Yoga 7 14ARB7 */
-@@ -2739,6 +2776,17 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 		}
- 	}
- 
-+#if IS_ENABLED(CONFIG_ACPI_WMI)
-+	if (!priv->features.kbd_bl && !priv->features.has_vpc_ec &&
-+	    dmi_check_system(kbd_bl_wmi_osd_dmi_table) &&
-+	    wmi_has_guid("8FC0DE0C-B4E4-43FD-B0F3-8871711C1294")) {
-+		priv->features.kbd_bl = true;
-+		priv->features.kbd_bl_wmi_osd = true;
-+		priv->kbd_bl.type = KBD_BL_TRISTATE_AUTO;
-+		priv->kbd_bl.last_hw_brightness = KBD_BL_AUTO_MODE_HW_BRIGHTNESS;
-+	}
-+#endif
-+
- 	return 0;
- }
- 
-@@ -2813,6 +2861,12 @@ static void ideapad_wmi_notify(struct wmi_device *wdev, union acpi_object *data)
- 		if (data->integer.value == 0x02 || data->integer.value == 0x03)
- 			ideapad_fn_lock_led_notify(priv, data->integer.value == 0x02);
- 
-+		/* 0x40..0x43 keyboard backlight OSD (Off / Low / High / Auto) */
-+		if (data->integer.value >= 0x40 && data->integer.value <= 0x43) {
-+			ideapad_kbd_bl_wmi_notify(priv, data->integer.value - 0x40);
-+			break;
-+		}
-+
- 		ideapad_input_report(priv,
- 				     data->integer.value | IDEAPAD_WMI_KEY);
- 
+>   2. Support the IDEA4003 ACPI VPC in ideapad-laptop (80% battery
+>      conservation mode via GBMD/SBMC=C2=A0
+>=20
 
--- 
-2.55.0
+> and WMI input switch events
+>      including SW_CAMERA_LENS_COVER).
 
+Ditto.
 
+>   3. Add IDEA4003 to lenovo-wmi-other's battery hook deconfliction list.
+>   4. Add an 83SR DMI quirk in lenovo-wmi-other to expose read-only fan1
+>      and fan2 RPM reporting where LENOVO_FAN_TEST_DATA is omitted.
+
++CC Vladyslav
+
+Please see
+https://msgid.link/20261218-lwmi-fan-pwm-v2-0-f2546bdfa010@rong.moe which
+did the same thing in a generic and robust manner.
+
+>   5. Probe current thermal mode in lenovo-wmi-gamezone when SMARTFAN_SUP
+>      (0x2B) returns 0, enabling low-power/balanced/performance profiles.
+>   6. Support EC-managed tristate/auto WMI keyboard backlight OSD events
+>      (0x40..0x43) in ideapad-laptop on 83SR.
+
+See David's series.
+
+>=20
+> Signed-off-by: Peter Favrholdt <linux@how.dk>
+
+Given the mid-air collisions, it's hard for the maintainers to track too
+many correlated series. I'd suggest you wait until the mentioned series
+enter Ilpo's tree and rebase your series then.
+
+Thanks,
+Rong
+
+> ---
+> Peter Favrholdt (6):
+>       platform/lenovo: Move Lenovo platform drivers out of drivers/platfo=
+rm/x86
+>       platform/lenovo: ideapad-laptop: Add support for IDEA4003 ACPI VPC
+>       platform/lenovo: wmi-other: Add IDEA4003 to battery hook deconflict=
+ion list
+>       platform/lenovo: wmi-other: Expose read-only fan RPM on Yoga Pro 9 =
+15N1X11
+>       platform/lenovo: wmi-gamezone: Probe thermal mode when SmartFan ver=
+sion query returns 0
+>       platform/lenovo: ideapad-laptop: Support WMI keyboard backlight OSD=
+ events
+>=20
+>  Documentation/hwmon/yogafan.rst                    |   2 +-
+>  MAINTAINERS                                        |  13 +-
+>  drivers/platform/Kconfig                           |   2 +
+>  drivers/platform/Makefile                          |   1 +
+>  drivers/platform/{x86 =3D> }/lenovo/Kconfig          |   6 +-
+>  drivers/platform/{x86 =3D> }/lenovo/Makefile         |   2 +-
+>  drivers/platform/{x86 =3D> }/lenovo/ideapad-laptop.c | 131 +++++++++++++=
++++-----
+>  drivers/platform/{x86 =3D> }/lenovo/ideapad-laptop.h |   0
+>  drivers/platform/{x86 =3D> }/lenovo/think-lmi.c      |   0
+>  drivers/platform/{x86 =3D> }/lenovo/think-lmi.h      |   0
+>  drivers/platform/{x86 =3D> }/lenovo/thinkpad_acpi.c  |   0
+>  drivers/platform/{x86 =3D> }/lenovo/wmi-camera.c     |   0
+>  drivers/platform/{x86 =3D> }/lenovo/wmi-capdata.c    |   0
+>  drivers/platform/{x86 =3D> }/lenovo/wmi-capdata.h    |   0
+>  drivers/platform/{x86 =3D> }/lenovo/wmi-events.c     |   0
+>  drivers/platform/{x86 =3D> }/lenovo/wmi-events.h     |   0
+>  drivers/platform/{x86 =3D> }/lenovo/wmi-gamezone.c   |  14 ++-
+>  drivers/platform/{x86 =3D> }/lenovo/wmi-helpers.c    |   0
+>  drivers/platform/{x86 =3D> }/lenovo/wmi-helpers.h    |   0
+>  .../{x86 =3D> }/lenovo/wmi-hotkey-utilities.c        |   0
+>  drivers/platform/{x86 =3D> }/lenovo/wmi-other.c      |  29 ++++-
+>  drivers/platform/{x86 =3D> }/lenovo/yb9-kbdock.c     |   0
+>  drivers/platform/{x86 =3D> }/lenovo/ymc.c            |   0
+>  .../lenovo/yoga-tab2-pro-1380-fastcharger.c        |   0
+>  drivers/platform/{x86 =3D> }/lenovo/yogabook.c       |   0
+>  drivers/platform/x86/Kconfig                       |   1 -
+>  drivers/platform/x86/Makefile                      |   3 -
+>  27 files changed, 154 insertions(+), 50 deletions(-)
+> ---
+> base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+> change-id: 20261227-lenovo-arm64-83sr-273ca5ed2904
+> prerequisite-message-id: <20261227-ideapad-drop-serio-i8042-v1-1-b8424207=
+e52c@how.dk>
+> prerequisite-patch-id: 881c7e446cbfb8424951b20bec1c080c20b716c4
+>=20
+> Best regards,
+> -- =20
+> Peter Favrholdt <linux@how.dk>
+>=20
