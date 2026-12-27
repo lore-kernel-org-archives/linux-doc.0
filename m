@@ -1,93 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798338453;
-	b=J+i0ItJVx4QSQ0O+w88428QBqOl25yI73ecthOCXvH9T2FvDQWv5bryEIfuJd/IeTW2w
-	 w6XCGQdR/dVo2D5zuBCnT3rNBnOyphKmv/wgYIx6p7cRw7Cf4q00/ho8vVaAOQ8woZcpr
-	 TpZnJf/FV5d+D8JGn2hTvhlwznPQdvzerMg2Xa1Ddavup0/Y+ixXV1xGz7hRTJrjaouTX
-	 Us8m9TyKpgPBHvf6Qu5Us1YZj/jXNYxr5UBg7zzM5RjuvS/9SLYdpgSJe7sKFIxZqpX13
-	 pIcrpz98fqXwDvwZ3HiDgFvPDwyJV3ubytKfBAKaOlT68ZzqUFieSp2dazUNUE4zi/Q==
+	t=1798338904;
+	b=oYUoQOflmMp+PIbPUQCAdg5QTkSCmRDfAagE9JvRiu+0OC6JR2Ol8UdsaO9Wd142uOp/
+	 mMjO8f84e8n7Q3gV1roaDHs3OX/GkGHPqu092xUdRrShMp3j7i3uxV9QhOtIaoZJWLRxX
+	 g0t38hyyPF+u42OK4fETNjlxUBdw54+1KI0Z1JpeG7NDXm/Tx95lu3ZOJLMqG1R86z+LU
+	 qfq8oJDRKZ+uJyBvZEIHfHokcoVUJl+PvtuFVp6tIXzvdhp89MARoL69yte+NmgUJ91y4
+	 D10hEJDnMhmScTDTWpmB8Qs4is6MIhTyGvR1htkbcDlYjsts8hkqsepbqlR1Bpm6BLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798338453;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=Q5puYFd77A/6QRExvs2GlZoCEG55z3+z9yER4vamJMo=;
-	b=Z1WLOHLVrOGUNJ53hdQCJj2SSv6Tn6xnNCkAFrwtWMAuOnIKtyWK3ZYqSOZCjZSV9joI
-	 nXYt8cyZUY56ALpOTmOwk94hXYq9M96AJSKHs947lzLFBKcgcLlDnQ8np1Ql8xKLps/X8
-	 rb8TfUY3nwU+xGTpzmhg16b0trw6gA9rLSEmvJiWHsrO4Hh/O8lFZyO6JYiEnLi/NXwed
-	 RXN92xfUTsZFSub5mtAuLNwobGG5mi+dH/aInOgnZeCbeD+0b5lz1O9VrK3Zdqvqy85Y/
-	 X8ADRezeEb/YgC0OzJXPRXI38jPvqYVQbsJ+LgyXib0eloHSQteozwbgTNuPyEtXA4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798338904;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=wSt1cgsVzgy0MERMfZE7m5Jt9RY4c1Zo9Lxvxqz9hks=;
+	b=rqurdS9813KNfAfdLPalirqs6fx6gKy7DTnJF2KvTJ9YDZGvm2DddiAc5hsHqXc41ikY
+	 RRD/1OEuIVZI2ba7pQ+y412WCIN1lG9K5ODmKHd/g/uA6aPEBWoN2toA+z+AKXmKbiL66
+	 GBqtzf7k8OBGZFIspEETiGWPHUzSRjtHZVbhqZWD9zMj6s71mMPXErZ1oQeBy4jbjyhNC
+	 PdT8TZDknAYCLmuGtj9Yd4abrQj87NWBhgpeplKal7jIXZxC6BJFeqvCA1xgRoUgydYWV
+	 iVeAZ5xk13S52e2tcSjMC+x/n08liyXW3mQS1Rp7XNDrIo0RSj30ZbKMEK0Bx1Imk9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=9TTzHUYl;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=oyRdTeYp;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 047F3606A31A;
-	Sun, 27 Dec 2026 02:27:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 047F3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sskj4ruw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09AB1606A31A;
+	Sun, 27 Dec 2026 02:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=9TTzHUYl;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=oyRdTeYp
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6BR2QNFr015500;
-	Sun, 27 Dec 2026 03:26:29 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 5CA061209F4;
-	Sun, 27 Dec 2026 03:26:18 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1798338378; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Q5puYFd77A/6QRExvs2GlZoCEG55z3+z9yER4vamJMo=;
-	b=9TTzHUYlDMVyK+uRRMOXNmH6NMEz3kT0Phl286dfQDTRYHtPOVnPs5v+ocH6D0ZuB3ALvs
-	gkD+/QbTYHjQXwCw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1798338378; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Q5puYFd77A/6QRExvs2GlZoCEG55z3+z9yER4vamJMo=;
-	b=oyRdTeYpwisMm4SetobKjK4zjpUfzCUMgmCmcjt+9qJJfhdXfYLXFnQw8+s88E7WxxYME4
-	xVtJfL9KXMC48A3hKf/rOAVdGRBTpo/oYKFmUXHR10pk5We4lVokvOuGMZL92JTh0k4YQu
-	vVxbpYp/+DNsilWf3rXTk7+XMed6CSMQky0WNlxKSalzQeWOjdss3jqLRb0JmEUS/RQxMW
-	aonpzpXaPAGkkUTALQnXO0H9jhfG9eMGEVFrYu3DFLM9PAcFQ72idB49rLYFS8mgKeaQ2l
-	UJ05+tRp9919gR0vv53Kc8NUZhgZb0u+6tRUXL/uT/rMJCNlQAKVOl2KG1JKQg==
-Date: Sun, 27 Dec 2026 03:26:18 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Yunzhi Ke <1578597627@qq.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
- <pabeni@redhat.com>,
-        Willem de Bruijn <willemb@google.com>,
-        David Ahern
- <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-        Simon Horman
- <horms@kernel.org>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Jonathan Corbet
- <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap
- <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-        Andrea Mayer
- <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net v2 2/3] seg6: enforce seg6_require_hmac on
- decapsulation without SRH
-Message-Id: <20261227032618.20edac2a8a32f45087b69374@uniroma2.it>
-In-Reply-To: <tencent_D10C27874083664C82217E5723007B2B0706@qq.com>
-References: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
- <tencent_D10C27874083664C82217E5723007B2B0706@qq.com>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sskj4ruw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A5661F000D9;
+	Sun, 27 Dec 2026 02:34:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798338903;
+	bh=wSt1cgsVzgy0MERMfZE7m5Jt9RY4c1Zo9Lxvxqz9hks=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=Sskj4ruwQsyYEaQj6mhPHg9x86NRWCf10RlxEH2NMfHtgsMdG8xHilQSYMniQrc0d
+	 uBji/4Lumc44If/6CkEVTXMEY4swUhUG3j13FHNiCTz8DZORd5s4+br4j3DVhYIz0C
+	 2z5b9HXRg3F1+Fgr+6mGGCS1bg4QNQxpt7kYCnWFh6GDdwrfQOSFTkWj0R7g+txB7r
+	 nhjlRV5NzTSrkQ/O2qsfHwgd2VLhk3YEbIe5VEYI0ye/Pk0ZjuXdwO18lWuCYJQl+F
+	 /59pp8KdhLd9FbcnyaX/yFNOgc7fqRHa6x2tTHH7ZaSbMsSwoZSmmllzOHCAlpr5hr
+	 MKtCTyMl0EOQw==
+Content-Type: multipart/mixed; boundary="===============7315274342346506069=="
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -96,126 +48,61 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+Message-Id: <8b5914058af23b0fb506785785cedc8a421c8bb27084a219564e94cb8e7f2223@mail.kernel.org>
+In-Reply-To: <20261227014533.2705394-6-surenb@google.com>
+References: <20261227014533.2705394-6-surenb@google.com>
+Subject: Re: [PATCH v3 5/6] mm/vma: add end_addr parameter to trylock_next_vma() and lock_next_vma()
+From: bot+bpf-ci@kernel.org
+To: surenb@google.com,akpm@linux-foundation.org
+Cc: david@kernel.org,ljs@kernel.org,liam@infradead.org,vbabka@kernel.org,shakeel.butt@linux.dev,pfalcato@suse.de,jannh@google.com,rppt@kernel.org,mhocko@suse.com,hanchuanhua802@gmail.com,baohua@kernel.org,wangzicheng@honor.com,ast@kernel.org,song@kernel.org,jolsa@kernel.org,ihor.solodrai@linux.dev,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,yonghong.song@linux.dev,emil@etsalapatis.com,brauner@kernel.org,jack@suse.cz,adobriyan@gmail.com,corbet@lwn.net,skhan@linuxfoundation.org,rdunlap@infradead.org,surenb@google.com,linux-mm@kvack.org,linux-doc@vger.kernel.org,linux-kernel@vger.kernel.org,linux-fsdevel@vger.kernel.org,bpf@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sun, 27 Dec 2026 02:34:59 +0000 (UTC)
+
+--===============7315274342346506069==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
 
-On Mon, 21 Dec 2026 16:59:45 +0800
-Yunzhi Ke <1578597627@qq.com> wrote:
+> mm/vma: add end_addr parameter to trylock_next_vma() and lock_next_vma()
 
-> When seg6_require_hmac is set to 1, a node must not decapsulate an SRv6
-> packet unless it carries a valid HMAC TLV. However, a packet without any
-> Routing Header was decapsulated without any check: the sysctl was only
-> consulted by seg6_hmac_validate_skb(), which was skipped when the SRH
-> pointer was NULL. Omitting the SRH therefore bypassed the mandatory HMAC
-> policy.
+TL;DR: Commit message only: no caller in the series passes a bounded end_addr,
+so the changelog could name the intended user and explain why the caller can't
+apply the bound itself.
 
-Hi Yunzhi,
-
-As far as I can see, seg6-sysctl.rst does not say this today. There, 1 is
-"Drop SR packets without HMAC, validate SR packets with HMAC", and packets
-without an SRH are not mentioned. End.DX6 has accepted them since
-140f04c33bbc ("ipv6: sr: implement several seg6local actions"), the commit
-in your Fixes tag. The comment added there says "this function accepts IPv6
-encapsulated packets, with either an SRH with SL=0, or no SRH".
-
-RFC 8986, section 5.2 (H.Encaps.Red) allows the SRH to be omitted when
-there is only one segment and no flag, tag or TLV is needed. In
-encap.red mode, the kernel does this with one SID and no HMAC. The HMAC
-TLV is used to verify the SRH, and in these packets there is no SRH to
-verify.
-
+> mm/vma: add end_addr parameter to trylock_next_vma() and lock_next_vma()
 >
-> Make seg6_hmac_validate_skb() accept a NULL srh (no HMAC TLV can be
-> present) and call it unconditionally from decap_and_validate(). With
-> seg6_require_hmac > 0 this rejects all packets without a valid HMAC TLV,
-> including SRH-less packets and reduced encapsulation, at every decap
-> behavior that uses decap_and_validate(): End.DX2, End.DX4, End.DX6,
-> End.DT4, End.DT6 and End.DT46. With the default value 0 the previous
-> behaviour is preserved (no SRH is accepted), and -1 still ignores HMAC.
->
-> Update Documentation/networking/seg6-sysctl.rst to describe the new
-> meaning of the sysctl.
->
-> Note that the RFC 8986 End flavors path does not need a separate check:
-> SEG6_LOCAL_PKTINFO_NOHDR has no entry in flv8986_act_tbl, so it already
-> reaches the default drop.
->
-> This fix was developed with AI assistance (DeepSeek
-> deepseek-v4-1-flash-261017): the model analyzed the code path, wrote the
-> reproducer and the initial patch, and the human submitter reviewed,
-> built it and ran the A/B/C/D/E/F reproducer plus the SRv6 selftests on
-> v7.4-rc7.  Reproducing the issue does not require any kernel modification.
+> Add an exclusive end_addr parameter to trylock_next_vma() and
+> lock_next_vma() so callers scanning a bounded range [from_addr, end_addr)
+> do not acquire and immediately drop a VMA read lock on a VMA starting at
+> or past end_addr.
+> Return 0 with *locked_vma = NULL when from_addr >= end_addr, use
+> vma_find() instead of vma_next(), bound vma_rcu_iter_may_have_skipped()
+> to end_addr - 1, and return -EAGAIN if a concurrent modification leaves
+> the located slot or locked VMA starting at or past end_addr.
+> Update existing callers to pass ULONG_MAX for an unbounded search.
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 
-This patch changes what happens with seg6_require_hmac=1. The srv6_*.sh
-selftests in the tree do not set it.
+This isn't a bug, but could the changelog name the user that will pass a
+bounded end_addr?
 
->
-> Fixes: 140f04c33bbc ("ipv6: sr: implement several seg6local actions")
+Every call site in this commit and in the following commit a8ffc50a6fe8
+passes ULONG_MAX: get_next_vma() and query_vma_find_by_addr() in
+fs/proc/task_mmu.c, bpf_iter_task_vma_find_next() in kernel/bpf/task_iter.c,
+and the new vma_read_context_lock_next() callers.
 
-All this looks like a behavior change to me, rather than a fix.
+That means the bounded paths (the from_addr >= end_addr early return and the
+vma_start >= end_addr check in vma_outside_or_skipped()) are never exercised
+in this series, so it is hard to tell from this patch alone why the bound is
+needed.
 
-> Signed-off-by: Yunzhi Ke <1578597627@qq.com>
-> ---
->  Documentation/networking/seg6-sysctl.rst | 3 ++-
->  net/ipv6/seg6_hmac.c                     | 2 +-
->  net/ipv6/seg6_local.c                    | 2 +-
->  3 files changed, 4 insertions(+), 3 deletions(-)
->
-> diff --git a/Documentation/networking/seg6-sysctl.rst b/Documentation/networking/seg6-sysctl.rst
-> index 1b6af4779..7fade1ea5 100644
-> --- a/Documentation/networking/seg6-sysctl.rst
-> +++ b/Documentation/networking/seg6-sysctl.rst
-> @@ -21,7 +21,8 @@ seg6_require_hmac - INTEGER
->  
->  	* -1 - Ignore HMAC field
->  	* 0 - Accept SR packets without HMAC, validate SR packets with HMAC
-> -	* 1 - Drop SR packets without HMAC, validate SR packets with HMAC
-> +	* 1 - Drop packets without a valid HMAC TLV (including packets
-> +	      without an SRH) and validate SR packets with HMAC
+The second paragraph also mostly restates the diff (vma_find() instead of
+vma_next(), end_addr - 1, -EAGAIN).  Could it say why the bound cannot be
+applied by the caller to the returned VMA instead?
 
-This sysctl is exported to user space. Today, a node with 1 on the
-interface used for the check decapsulates the packets that encap.red sends
-with one SID and no HMAC. After this change it drops them. I do not see how
-this can be compatible with the configurations that use 1 and receive these
-packets.
 
->  
->  	Default is 0.
->  
-> diff --git a/net/ipv6/seg6_hmac.c b/net/ipv6/seg6_hmac.c
-> index bd2704d4c..ec20c5cb8 100644
-> --- a/net/ipv6/seg6_hmac.c
-> +++ b/net/ipv6/seg6_hmac.c
-> @@ -186,7 +186,7 @@ bool seg6_hmac_validate_skb(struct sk_buff *skb, struct ipv6_sr_hdr *srh)
->  	if (!idev)
->  		return false;
->  
-> -	tlv = seg6_get_tlv_hmac(srh);
-> +	tlv = srh ? seg6_get_tlv_hmac(srh) : NULL;
->  
->  	require_hmac = READ_ONCE(idev->cnf.seg6_require_hmac);
->  	/* mandatory check but no tlv */
-> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> index b76e98eff..1124d34a9 100644
-> --- a/net/ipv6/seg6_local.c
-> +++ b/net/ipv6/seg6_local.c
-> @@ -262,7 +262,7 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
->  		return false;
->  
->  #ifdef CONFIG_IPV6_SEG6_HMAC
-> -	if (srh && !seg6_hmac_validate_skb(skb, srh))
-> +	if (!seg6_hmac_validate_skb(skb, srh))
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-This is the check that drops the packets described above. With
-seg6_require_hmac=1 on the interface used for the check, this is a
-regression for a setup that receives them, and we should avoid it.
-
->  		return false;
->  #endif
->  
-
-Thanks,
-Andrea
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52041955563
+--===============7315274342346506069==--
