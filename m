@@ -1,57 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.239.196.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798403530;
-	b=qR5xnRJTptKVfW/XKccjpfr8TS5p/pzGx+0EWq7i0YxmCOlJnAWqKPOxOGykZ/ag0u/3
-	 FGv1e5Fh3Snhbs/NIBU2YzcG/2qr7TseKjYKEf8hgK/mxPBeOYFABLZSMQIONknskC5OP
-	 pGBM+SfMJ1RukqBTJ1gVbawA3vwJh70dLR7P6itoX8wIsANKl4fbqwjFj0iE6iX8Q57EW
-	 0jNlMrR7PuYfbSlgjuMLHp4pB1Qd4Ue68NXOlfWIbUiDVab8grPN6eQcZEFKkAXgNH6ru
-	 X4XID4oW2+O8pjRPZillVrl01CMOGO6yZpAL3jL2RLCl81C0l3u8f559A4axoaib4nQ==
+	t=1798403559;
+	b=CvlvTx7SE0Vp/VIFIM3OMC+JFbbhii24le0daCDb0VmgaOckXUt1Of0fKBfosweKGPxb
+	 xoPeS5s6Zj0BncRtFqNLb5JiqVfCFu79PJ8VIYqFmbcINCgMp7zmXcqRuP56iVVMvPEbq
+	 z9CF9j2n6Bo1Q8V8e7aYcoiRYW3GiwaWkF93SMVkM2RawYHnX+ZMsM5AP61O3CcoS21t5
+	 8RgMJxa0naz1dLmZuozBIQeATsMrhcWHs2+6NtbHJcSXRucicSeNL7Kc9gl98760MgcyC
+	 jQEmGgPneF85+AsyQb0XJB23Ilt+rGBmGl/xNNA4heIU929PS61R89KMXlBi/O/assQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798403530;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Spam-Score:X-Spam-Report;
-	bh=KK7Iq/lfvQUC/+vJmV8usPRGUATFh5vWxskRdVm4rn4=;
-	b=fcaxrDG5cQ5JYYM4pBmn0KgHJ/QVyxp8HIY/cQuDEqIKIbNcgpvBuJz/Y6Z4Zaw97/Ht
-	 NoiUVVD08JdsQywI9L2GbLBHvMoIUBAxt0W9OJZ2rnz2oxuEXVVWfbnP0+XjyyTphO8hI
-	 JflHY8NfiSTCjLRPOzeEwTwvuadgWnuLXoGXTYnmk/dJ+0iWOcwVU6btdtxLYRht+JKRI
-	 Ih2tgrtxxT1WTWN3BU4lPevnd59E+DI/svvvtS3YGdsgWLugm7bndHn1wAG/tYv7KNfoI
-	 JLRXQjQ2Lke08yRuyE3AC4kHMymZbZPp473Z/bwMTNxzOQF+R7i1UXKtEXhlnM3SL+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798403559;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=u+NLC9HQg5bYv0dI77tdUEDNd1dp2l361wpAp01tCt4=;
+	b=a7AmX1zrNTETf2PzdXBRLO9mGwtpgMKS27uR3ERclGpTbOhHMms/QlqB2I3iZR8nZRi0
+	 yIDRUYrTS4JCLY5RwU+egQOUdf1s9uJWG40jXN2Z9+OtM0wklhbbDgrHjIImuWkeApUvB
+	 yQzWfWLkb9WR5UqHXWfbFv4Zg1iIztDzOVa+7rmYud/ycVKQx4pLOqkkQyesDTuED8AXe
+	 GAf3HOKgXjnPyVwwEbrkiH6O/14xKuDDLGTzxChaSna6p42Y7B8NSgwSObp344+jecVkC
+	 VGOhNRoT3FcZL/834ikWUtbYBM3Nu8DWk03IHtwmbMHpOfKLqWUXr73aRPosj3UYIeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=how.dk;
-	spf=pass smtp.mailfrom=how.dk;
-	dkim=pass header.d=how.dk header.i=@how.dk header.a=rsa-sha256 header.s=s2026 header.b=fYkgsgBe;
-	arc=none smtp.remote-ip=89.239.196.34
-Received: from mail1.how.dk (mail1.how.dk [89.239.196.34])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=lvtN3Onl;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA07C606A31A;
-	Sun, 27 Dec 2026 20:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA07C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=how.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=how.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A591D606A321;
+	Sun, 27 Dec 2026 20:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A591D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=how.dk header.i=@how.dk header.a=rsa-sha256 header.s=s2026 header.b=fYkgsgBe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=how.dk;
-	s=s2026; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:
-	To:Subject:From:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=KK7Iq/lfvQUC/+vJmV8usPRGUATFh5vWxskRdVm4rn4=; b=fYkgsg
-	BefhYcuSnJg9bnUU0pBOpEW0rv27p9UlZj8BivCwS2Eq/PHj8s2/qUonhAKaqy9FuC6IrKPe4TQCC
-	8vQ1rp2cd2+yfENc7TOcs48tZc2803sjy5L7V6X+Ozj1Psae7L+UKQ7KtLDzKYk8b3we3HQNJ3f5f
-	7SFvgAcY+Js6tGJPLry7YH6U4CLnNI6fX6JH1kgQX5RWsZVzwzrwlhhZBppE3l+wRcQdp+LzEE8Q/
-	qWHiTmObI8ySG6kasAnNcvlQoXU53K+72/i0DleFplGzN65YOOF43+CjWrU+ROZQhK263DP+0rW6b
-	md07cIeLsVI3Xs6oQ/2IUd4aa+cA==;
-Received: from 89.239.196.35.static.fibianet.dk ([89.239.196.35] helo=[192.168.20.10])
-	by mail1.how.dk with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.98.2)
-	(envelope-from <linux@how.dk>)
-	id 1xhuuH-00000000OO8-0fBu;
-	Sun, 27 Dec 2026 21:31:53 +0100
-Message-ID: <8129671e-85a9-41ea-a3d7-1b60b002510f@how.dk>
-Date: Sun, 27 Dec 2026 21:31:56 +0100
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=lvtN3Onl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1798403550;
+	bh=u+NLC9HQg5bYv0dI77tdUEDNd1dp2l361wpAp01tCt4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=lvtN3Onl0BXYMgYU3p4RHsnqghkenlp1nSOi65UNIqMVM+9SjliNDIMzoZr6sMEUl
+	 X4j40H5gNuhYF5rDnsSpZ4Q5KvABz3TCw+MXPnrayNcw3yXA3oUHScpqKI43cXc+Si
+	 AGDsLcAsvMVzPYi6FT9oTEbIPyIjl4Fi1f7VTVioMm3rchzqRE0sEm+0zbJSgelMOa
+	 3HhitTAHmg/1NkYCmLVqoYOnR+JpT4/psVjwBfOUoTVPxmfFWXUCvvwGhCJhDyMu0y
+	 e+jn8Zrbkly+f272wdd9wvwfhog1eCeLwI22YofJEs/Dq883DBUU4KvgA7OAcq3n7m
+	 Q8j7TkAVqofdw==
+Received: from thinkos.internal.efficios.com (unknown [146.71.12.245])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jyB3f4NMFzkb2;
+	Sun, 27 Dec 2026 15:32:30 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Will Deacon <will@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	David Howells <dhowells@redhat.com>,
+	Jade Alglave <j.alglave@ucl.ac.uk>,
+	Luc Maranget <luc.maranget@inria.fr>,
+	lkmm@lists.linux.dev,
+	Akira Yokosawa <akiyks@gmail.com>,
+	Daniel Lustig <dlustig@nvidia.com>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [RFC PATCH 2/4] tools/memory-model: Add smp_wmb__before_release()
+Date: Sun, 27 Dec 2026 15:32:24 -0500
+Message-ID: <cab095f6499e95eb5ad506c7bb5a36424698242f.1798403086.git.mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
+References: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -61,72 +81,93 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Peter Favrholdt <linux@how.dk>
-Subject: Re: [PATCH 0/6] platform/lenovo: Enable ARM64 builds and Lenovo Yoga
- Pro 9 15N1X11 (83SR)
-To: Rong Zhang <i@rong.moe>, linux@how.dk,
- Sergio Melas <sergiomelas@gmail.com>, Guenter Roeck <linux@roeck-us.net>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Mark Pearson <mpearson-lenovo@squebb.ca>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Ike Panhc <ikepanhc@gmail.com>, Henrique de Moraes Holschuh
- <hmh@hmh.eng.br>, Jackie Dong <xy-jackie@139.com>,
- Dave Carey <carvsdriver@gmail.com>
-Cc: David Cemin <dcemin@nvidia.com>,
- Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org,
- ibm-acpi-devel@lists.sourceforge.net
-References: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
- <d4750cdb7bb18ab4b03266fc48e4f723a6c1fb79.camel@rong.moe>
-Content-Language: da
-Organization: HOW - do IT right
-In-Reply-To: <d4750cdb7bb18ab4b03266fc48e4f723a6c1fb79.camel@rong.moe>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam-Score: -1.0 (-)
-X-Spam-Report: Spam detection software, running on the system "mail1.how.dk",
- has NOT identified this incoming email as spam.  The original
- message has been attached to this so you can view it or label
- similar future email.  If you have any questions, see
- the administrator of that system for details.
+Content-Transfer-Encoding: 8bit
+
+Model smp_wmb__before_release(). It orders the earlier stores before the
+stores which come after the next store-release.
+
+It is weaker than smp_wmb(), because it is empty on most architectures.
+There, only the store-release gives the order. So the model guarantees no
+order without a store-release. A store between the barrier and the
+store-release is not ordered before the later stores.
+
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org # v3.15+
+---
+ tools/memory-model/Documentation/explanation.txt         | 6 ++++++
+ tools/memory-model/Documentation/herd-representation.txt | 1 +
+ tools/memory-model/linux-kernel.bell                     | 1 +
+ tools/memory-model/linux-kernel.cat                      | 3 ++-
+ tools/memory-model/linux-kernel.def                      | 1 +
+ 5 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/tools/memory-model/Documentation/explanation.txt b/tools/memory-model/Documentation/explanation.txt
+index 34aa3172071bd..df7cb113cbdb8 100644
+--- a/tools/memory-model/Documentation/explanation.txt
++++ b/tools/memory-model/Documentation/explanation.txt
+@@ -2765,6 +2765,12 @@ they behave as follows:
+ 	events and the events preceding them against all po-later
+ 	events.
  
- Content preview:  Hi Rong, On Sun, 27 Dec 2026 23:37:56 +0800, Rong Zhang wrote:
-    > Given the mid-air collisions, it's hard for the maintainers to track too
-    > many correlated series. I'd suggest you wait until the mentioned seri [...]
-    
++The LKMM also uses a special fence event for smp_wmb__before_release().
++This fence is meant to be used just before a store-release.  Together,
++they order all po-earlier stores against the store-release and the stores
++following the store-release.  The LKMM guarantees no order for this fence
++without a store-release.
++
+ Interestingly, RCU and locking each introduce the possibility of
+ deadlock.  When faced with code sequences such as:
  
- Content analysis details:   (-1.0 points, 5.0 required)
- 
-  pts rule name              description
- ---- ---------------------- --------------------------------------------------
- -1.0 ALL_TRUSTED            Passed through trusted hosts only via SMTP
-  0.0 TVD_RCVD_IP            Message was received from an IP address
-
-Hi Rong,
-
-On Sun, 27 Dec 2026 23:37:56 +0800, Rong Zhang wrote:
-> Given the mid-air collisions, it's hard for the maintainers to track too
-> many correlated series. I'd suggest you wait until the mentioned series
-> enter Ilpo's tree and rebase your series then.
-
-Thanks for the pointers and the quick review!
-
-That makes complete sense - your fan reporting series already covers the
-read-only fan RPM case nicely, and rebasing on top of David's
-drivers/platform/lenovo series once both land in Ilpo's tree will avoid
-the conflict.
-
-I will hold off on this series until those two land and then send a
-smaller rebased v2 covering the remaining pieces (moving ideapad-laptop
-for IDEA4003 battery conservation mode + battery hook deconfliction, the
-83SR wmi-gamezone thermal profile quirk, and keyboard backlight OSD
-reporting).
-
-Best regards,
-Peter
+diff --git a/tools/memory-model/Documentation/herd-representation.txt b/tools/memory-model/Documentation/herd-representation.txt
+index 4e19b4f2a476e..95ad4b6ea7301 100644
+--- a/tools/memory-model/Documentation/herd-representation.txt
++++ b/tools/memory-model/Documentation/herd-representation.txt
+@@ -44,6 +44,7 @@
+     |                         smp_mb | F[MB]                                     |
+     |                        smp_rmb | F[rmb]                                    |
+     |                        smp_wmb | F[wmb]                                    |
++    |        smp_wmb__before_release | F[wmb-before-release]                     |
+     |          smp_mb__before_atomic | F[before-atomic]                          |
+     |           smp_mb__after_atomic | F[after-atomic]                           |
+     |                    spin_unlock | UL                                        |
+diff --git a/tools/memory-model/linux-kernel.bell b/tools/memory-model/linux-kernel.bell
+index fe65998002b99..2ca9a647c3452 100644
+--- a/tools/memory-model/linux-kernel.bell
++++ b/tools/memory-model/linux-kernel.bell
+@@ -29,6 +29,7 @@ enum Barriers = 'wmb (*smp_wmb*) ||
+ 		'rcu-lock (*rcu_read_lock*)  ||
+ 		'rcu-unlock (*rcu_read_unlock*) ||
+ 		'sync-rcu (*synchronize_rcu*) ||
++		'wmb-before-release (*smp_wmb__before_release*) ||
+ 		'before-atomic (*smp_mb__before_atomic*) ||
+ 		'after-atomic (*smp_mb__after_atomic*) ||
+ 		'after-spinlock (*smp_mb__after_spinlock*) ||
+diff --git a/tools/memory-model/linux-kernel.cat b/tools/memory-model/linux-kernel.cat
+index d7e7bf13c831b..8af297d8da14d 100644
+--- a/tools/memory-model/linux-kernel.cat
++++ b/tools/memory-model/linux-kernel.cat
+@@ -32,7 +32,8 @@ let po-unlock-lock-po = po ; [UL] ; (po|rf) ; [LKR] ; po
+ (* Fences *)
+ let R4rmb = R \ Noreturn	(* Reads for which rmb works *)
+ let rmb = [R4rmb] ; fencerel(Rmb) ; [R4rmb]
+-let wmb = [W] ; fencerel(Wmb) ; [W]
++let wmb = [W] ; fencerel(Wmb) ; [W] |
++	([W] ; po ; [Wmb-before-release] ; po ; [Release] ; po? ; [W])
+ let mb = ([M] ; fencerel(Mb) ; [M]) |
+ 	(*
+ 	 * full-barrier RMWs (successful cmpxchg(), xchg(), etc.) act as
+diff --git a/tools/memory-model/linux-kernel.def b/tools/memory-model/linux-kernel.def
+index 49e402782e49c..bf90d36e38886 100644
+--- a/tools/memory-model/linux-kernel.def
++++ b/tools/memory-model/linux-kernel.def
+@@ -20,6 +20,7 @@ smp_store_mb(X,V) { __store{ONCE}(X,V); __fence{MB}; }
+ smp_mb() { __fence{MB}; }
+ smp_rmb() { __fence{rmb}; }
+ smp_wmb() { __fence{wmb}; }
++smp_wmb__before_release() { __fence{wmb-before-release}; }
+ smp_mb__before_atomic() { __fence{before-atomic}; }
+ smp_mb__after_atomic() { __fence{after-atomic}; }
+ smp_mb__after_spinlock() { __fence{after-spinlock}; }
+-- 
+2.47.3
 
