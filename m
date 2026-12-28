@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497037;
-	b=r4PVju7jYce0LhIqQ/8kvd4pX13U7PndtiSkqbhpp4Xg+jJZZZioojrlgg4robfGTDTt
-	 Krgb4l40zdqfqemHkM0cDmKLzbbARIbfOwNRGhfNovVZ+Br7bzQ2QUq4N2LB8Pk6t4G1D
-	 k83P5o3C6xpkbOm87D8nh9LExHkgYRyrW2+3uXvsBf7aUG9Omlmz88qiG7Ya+N/cD23Fs
-	 v9RFCVgerUwaL+D+0DSO4K2EvtrQotZds7f3O2BhDSguwOYesYiPHSJxVPEjTrzdPoIq+
-	 JpblGTIG8gVnMyadx5ye1p3d8b2tGE4yHcnPiQUOXf1/ZAo/8bL9mNZYmEG9bfvp/qw==
+	t=1798497709;
+	b=UW5pliuAmEdnNhtPqoL+gfRiqgC4uf4yCyqRTPTJZ8My9zldCmCwkofj054vPvICDs5U
+	 xLP5/B52YDQfRaFn4EO4Pmb3AUGKOVocx4TymScL3CsLgb3bF95rk4C+dZtDIKxd4ETYk
+	 SKLCbMlnimYFSqBnn6nRGDIROa/AzM4yNgzM3Fsp/gJiAMWrurGPTKiaXbiVrexaOYLF2
+	 AUESJuz9N1t7YYIqolITDBrzAonyLh73T0A7rcPvqbQwclmownbX7VCle8l6bl4BqWncF
+	 Hpr1rNtlSKtUbUChKWt7XQGDTBXqQ08+lac/k1ZnrUP4fzcrx29vuq3BYjHgsFJM8zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497037;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Iilr0tIcZiMJ2Bc0FM2J3OvaQeegh1esGH5KJam/5tE=;
-	b=dKpF9uFumwfwgEbm7T0w2Yg7LGGShmUUnWRvSsUb/Q/XpPDppeFTM2SjrfSVtyxkbjIZ
-	 ThdFBLZyOvv0sQHE41vEPzNHgjTTDYZW2Tio+ISF3hlGDlTDS4EA0z8HpP1vdLZN1FXb2
-	 E9yUYPHS9YOUI4ecDtXylvoBzqmMb1hGs83uGbv/IuSqL4ws6cOX6JlBNYz2gSuVMjhZf
-	 IHEbxEWKKu4LQhOjyWh54VthSWJM+P4DpNAc5XKZDEHvoDYOj7JB/eqb9yz8sNoMFBrVt
-	 pAVfJngt01jAUpeJpecvxzPY71elYYjESe0DxrCq6hsyQCVArpbDLkqMxIUagqGLsJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497709;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=B2OUrGelOxntCT0JoNEdWSb25Q7kuwTX0oxTqKeNakI=;
+	b=5rI/Epmc8KoiNZuk9hcVunKwEojBdRAA/POwq6OZfWa3gm2pLFDIbkYS4dq0FJDSX58h
+	 ttcxZR5delfWMcing/DmhgcNn8ZUndFQ3+uH2S0yyD6RYcipNl+VwNTkbjhQwpInsEKhn
+	 v72MMSflzQrn/PDJ4fQPLJrL/kTx/SVAhQ/OeaNRADwiF54Nr/NQcAbUpra6C9NMALZTk
+	 1WFmMM/NYG1SoMg7i7gt7HJlhm70P1FJggPpunwJyQrqiRDK+aPl+QM6v+mc/aN4PA+hh
+	 N9v4zwyy3GOHQqZxeO+q8jwlFkRhjOz23ng3rRiYwxCs691z0iANarNYa1pBZoWHAdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MSSeoI9r;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn6Y4I+G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E4B606A683
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 22:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32E4B606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 36D64606A31F;
+	Mon, 28 Dec 2026 22:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MSSeoI9r
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5621f3d78a3so38307491cf.1
-        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 14:30:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798497036; x=1799101836; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Iilr0tIcZiMJ2Bc0FM2J3OvaQeegh1esGH5KJam/5tE=;
-        b=MSSeoI9rr7RF2Wx/oUuKI2xHhukEnvxxdudaGdEQCUABDNxHRz4mklTzhz9wHtG0Vk
-         7Q7ZFfarQACN1wVxl4gNod6eFpqoq4dvp6HhOwL0l+JLpyAaeYP/7z1qN1qbDtvvjTJ8
-         XoAtaceX3wRv0zds18R5LQY/4OzKBjKtlFv8fJwvhGXvJxrtb67gUWi5XqlwBf6/JTvD
-         kTm08kpzTWI5wbXfvVxXaqbWOGmkIFrlvEdbvEBGCeiQBTUxCCbDUoIVcz0KXCpbBQCG
-         NrECTu2kEqSF4IEHXbVTTmC4lyw2e0J4CFVb61fhNA5VEshJswXe24WXUHs4t/O0xiHt
-         G6aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798497036; x=1799101836;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Iilr0tIcZiMJ2Bc0FM2J3OvaQeegh1esGH5KJam/5tE=;
-        b=MG7MctM1F7XShiJ4sTgx+E/zCY7/u0GWX1Y8f+ZtnQdakJUoYl0lvTKWMkhpP784ZC
-         GDGH4U2fa22RMa3nfZks1BBDZdfXDWG6xrI8uMcvCYrKODAA0MbqRvEofWuAff90Ol4U
-         PHpalkPReaberOdnXmVhc9xIk7+1u3/TteqwFUVIw94Bomld5NO1YWIGefv4UUsFoCPJ
-         Cl22Qyv1kdBbvuilrbT06RpJs4u/QfT8yOn4J3g1TVufbB/YkmaqGr6DamoKN4ZPa1it
-         mz8sFTTQ9pCvHoHlaDsjWU2QQh8uqGJJR3nFnWocMJrgRbWEFM6IEkvSsZzaNkhwdXF1
-         j0Xg==
-X-Forwarded-Encrypted: i=1; AL+hErG0EVZwOTiAO803jBeAlvvjzvKw7QOv+rjqPMpoSjFEbd1l4n9axbbmhZAEUSbVr64JCLs3qEx1k6I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWNy9vomC+F8C53ortzb6Ej8yo+SIdSChsMQUuxSBp9xfo3qui
-	kuLWCUFENmufEHc+YyZJbSjLCQxGN9VjFKBR4iJndZ7NoPCmFHMd2hMX8p59pU7ip3rXqK84yM9
-	2VZpeL34FSQ==
-X-Received: from qtblm13.prod.google.com ([2002:ac8:628d:0:b0:562:3602:ad87])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5f4d:0:b0:533:3bd5:b6e0
- with SMTP id d75a77b69052e-5608f49dcb3mr346613361cf.59.1798497035526; Mon, 28
- Dec 2026 14:30:35 -0800 (PST)
-Date: Mon, 28 Dec 2026 17:30:34 -0500
-In-Reply-To: <20261225-auxclock_v3_netnext-v1-3-c90526c21bd4@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn6Y4I+G
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6CA011F000DC;
+	Mon, 28 Dec 2026 22:41:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798497709;
+	bh=B2OUrGelOxntCT0JoNEdWSb25Q7kuwTX0oxTqKeNakI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mn6Y4I+GabsrOlm7B9RQA8l5vet0XjSkTqZX7F5W5+AysGYMfxaRb987w9HB/8EVN
+	 7xR5d52GMy8kYkFR4oLk5AJ4ni8uQq2ephj+YS8WPgzPWgxz2Tx2+gJWbU6j9YDpCX
+	 QU/3Bp2OsDQBXW24ajOQcbNl48UirkXufXx0jVQaLr3FMshxftHjzSLbk8dWhXkfPh
+	 IASrJot9JKNFhWPfeQqHB/6zE0dlNez3FtAxBmc5BdMYojkVHjMARq2DO3RCRPYn9a
+	 hKz/6qk3IyVg02h1m8aKOkmBGjjA2HWjuQnbpOtFnMJ6aFvgR0rO+yQEupNBZPgSaO
+	 XltizPixmWM9Q==
+Date: Tue, 29 Dec 2026 00:41:45 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Hsiu-Chi Tsai <hctsai1006@cs.nycu.edu.tw>
+Cc: dhowells@redhat.com, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, keyrings@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Hsiu-Chi Tsai <hctsai@linux.com>
+Subject: Re: [PATCH] Documentation: security: keys: process and thread
+ keyrings use quota
+Message-ID: <azLlqS9nFnvuo8Ki@kernel.org>
+References: <20261228200249.1455524-1-hctsai1006@cs.nycu.edu.tw>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -77,138 +58,68 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com> <20261225-auxclock_v3_netnext-v1-3-c90526c21bd4@intel.com>
-Message-ID: <willemb.2f07064fb73c7@google.com>
-Subject: Re: [PATCH RFC net-next 03/10] net: Capture system counter in sk_buff
- for software timestamps
-From: Willem de Bruijn <willemb@google.com>
-To: Christopher S M Hall <christopher.s.hall@intel.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, John Stultz <jstultz@google.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Jason Xing <kerneljasonxing@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	Geliang Tang <geliang@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Christopher S M Hall <christopher.s.hall@intel.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228200249.1455524-1-hctsai1006@cs.nycu.edu.tw>
 
-Christopher S M Hall wrote:
-> Currently, software receive timestamps are currently taken early in
-> the ingress path using CLOCK_REALTIME before the destination socket is
-> known. To support binding clocks other than CLOCK_REALTIME, for
-> example, an auxiliary clock (CLOCK_AUX), capturing CLOCK_REALTIME is
-> useless; Auxiliary clocks use an independent time base that is not
-> related to CLOCK_REALTIME.
+On Tue, Dec 29, 2026 at 04:02:49AM +0800, Hsiu-Chi Tsai wrote:
+> From: Hsiu-Chi Tsai <hctsai@linux.com>
 > 
-> Add struct skb_swtstamp to struct sk_buff to record a 60-bit clocksource
-> cycle count and 4-bit clocksource ID (cs_id == CSID_GENERIC denotes an
-> uncaptured value) when the swtstamp_needed_key static branch is enabled.
-> Place swtstamp immediately after the headers group before alloc_cpu and
-> tail so skbuff_clear() zeroes it on allocation, and preserve or reset it
-> across __copy_skb_header(), skb_clear_tstamp(), napi_reuse_skb(), and
-> dev_queue_xmit_nit().
+> core.rst says that process-specific and thread-specific keyrings are not
+> counted towards a user's quota. That has not been true since commit
+> 7e047ef5fe2d ("[PATCH] keys: sort out key quota system").
 > 
-> The 60/4 bit split accommodates future growth in clocksource ID values
-> defined include/linux/clocksource_ids.h and sufficient counter value
-> range to accommodate wrap around. A 60 bit clocksource counter value
-> wraps in years.
+> install_process_keyring_to_cred() and install_thread_keyring_to_cred()
+> pass KEY_ALLOC_QUOTA_OVERRUN. With that flag key_alloc() skips the limit
+> check but still adds the keyring to qnkeys and qnbytes. On a 7.0 kernel,
+> the key count in /proc/key-users goes up by one when a task creates its
+> process keyring, and by one more when it creates its thread keyring.
 > 
-> Hook swtstamp_set() in gro_receive_skb(), napi_gro_frags(), and the four
-> ingress paths alongside net_timestamp_check().
-> 
-> On x86_64, swtstamp packs into the end of cacheline 2 (offset 184) with
-> no new alignment holes; struct sk_buff grows from 232 to 240 bytes (4
-> cachelines), struct skb_shared_info remains 320 bytes, and struct
-> sk_buff_fclones grows from 472 to 488 bytes (remaining 8 cachelines).
-> 
-> Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
+> Fixes: 7e047ef5fe2d ("[PATCH] keys: sort out key quota system")
+> Signed-off-by: Hsiu-Chi Tsai <hctsai@linux.com>
+
+Commit message is filled with slop.
+
+E.g., it references 3x to 7e047ef5fe2d in various different
+ways (with v7.0 indirectly). This is what bots do.
+
+Only the usual QEMU version and similar useless information
+is missing this time.
+
+You're better off writing your own commit message.
+
+
+
+
 > ---
->  include/linux/netdevice.h | 17 +++++++++++++++++
->  include/linux/skbuff.h    | 14 ++++++++++++++
->  net/core/dev.c            | 17 +++++++++++++++++
->  net/core/gro.c            |  3 +++
->  net/core/skbuff.c         |  1 +
->  5 files changed, 52 insertions(+)
+>  Documentation/security/keys/core.rst | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 > 
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index e7a91d3febc0..336662922f65 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -5471,6 +5471,23 @@ static inline ktime_t netdev_get_tstamp(struct net_device *dev,
->  	return hwtstamps->hwtstamp;
->  }
+> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
+> index a60b2f7..76a5a4f 100644
+> --- a/Documentation/security/keys/core.rst
+> +++ b/Documentation/security/keys/core.rst
+> @@ -179,8 +179,9 @@ The key service provides a number of features besides keys:
+>       files.  The root user may also alter the quota limits through sysctl files
+>       (see the section "New procfs files").
 >  
-> +DECLARE_STATIC_KEY_FALSE(swtstamp_needed_key);
-> +
-> +/* Capture the raw clocksource counter for later conversion by bound sockets. */
-> +static __always_inline void swtstamp_set(struct sk_buff *skb)
-> +{
-> +	static_assert(BIT(SWTSTAMP_CSID_BITS) >= CSID_MAX);
-> +
-> +	/* cs_id == CSID_GENERIC (0) denotes an uncaptured counter value. */
-> +	if (static_branch_unlikely(&swtstamp_needed_key) && !skb->swtstamp.cs_id) {
-> +		struct system_counterval_t counterval;
-> +
-> +		ktime_get_system_counterval(&counterval);
-> +		skb->swtstamp.cycles = counterval.cycles;
-> +		skb->swtstamp.cs_id = counterval.cs_id;
-> +	}
-> +}
-> +
->  #ifndef CONFIG_PREEMPT_RT
->  static inline void netdev_xmit_set_more(bool more)
->  {
-> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-> index c609cafc7a14..91d5918a67ab 100644
-> --- a/include/linux/skbuff.h
-> +++ b/include/linux/skbuff.h
-> @@ -601,6 +601,15 @@ struct xsk_tx_metadata_compl {
->  	__u64 *tx_timestamp;
->  };
->  
-> +/* Added together must be <= 64 */
-> +#define SWTSTAMP_CYCLES_BITS 60
-> +#define SWTSTAMP_CSID_BITS 4
-> +
-> +struct skb_swtstamp {
-> +	u64 cycles	: SWTSTAMP_CYCLES_BITS;
-> +	u64 cs_id	: SWTSTAMP_CSID_BITS;
-> +};
-> +
->  /* This data is invariant across clones and lives at
->   * the end of the header data, ie. at skb->end.
->   */
-> @@ -888,6 +897,7 @@ enum skb_tstamp_type {
->   *	@network_header: Network layer header
->   *	@mac_header: Link layer header
->   *	@kcov_handle: KCOV remote handle for remote coverage collection
-> + *	@swtstamp: clocksource counter and ID captured at RX, zero if not captured
->   *	@tail: Tail pointer
->   *	@end: End pointer
->   *	@head: Head of buffer
-> @@ -1100,6 +1110,8 @@ struct sk_buff {
->  
->  	); /* end headers group */
->  
-> +	/* Zeroed by skbuff_clear(), so it must stay before @tail. */
-> +	struct skb_swtstamp	swtstamp;
->  	u16			alloc_cpu;
->  
+> -     Process-specific and thread-specific keyrings are not counted towards a
+> -     user's quota.
+> +     Process-specific and thread-specific keyrings are counted towards a
+> +     user's quota too, but creating one does not fail if that takes the user
+> +     over quota.
 
-We cannot expand sk_buff itself.
+Please find a better phrasing for this.
 
-There are other ways of sending data along, such as skb extensions.
-Not saying that that is the preferred option, just an example.
 
-Or, use skb->tstamp and the remaining bit in skb->tstamp_type to
-denote this cycle mode.
+>  
+>       If a system call that modifies a key or keyring in some way would put the
+>       user over quota, the operation is refused and error EDQUOT is returned.
+> 
+> base-commit: 902b6b938e50b59e47d86d701f9ad36f24d57a48
+> -- 
+> 2.53.0
+> 
 
-Similar to how commit 97dc7cd92ac6 ("ptp: Support late timestamp
-determination") added a union  in struct skb_shared_hwtstamps.
+Br, Jarkko
