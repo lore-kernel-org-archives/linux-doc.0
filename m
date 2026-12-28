@@ -1,116 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441513;
-	b=S2GJPoABKGYbJrJm7eJmfqAdRhLLlUVsxpJgJBMozCgSHlDiVqSfUzSW4HwUJ4AbLKuN
-	 ZMvNbUuyNAoh1h31paQcOvqCr2wQGkf4hsPnS76+w21URahWG+rSXO2Z98BmytSiVbm2L
-	 8yKVu4GMXy4e38FwvomY3Xmx59ZkmEsoJvUc+4vnwG3NfMARNyEnD2mGxhKyhKwlq8cQi
-	 II5Ze/eneZX37VWkkTqTstoVFAxNB6Fy+gdeBLXqRmceFQfkBmrIlpPG0X3v8MvrACbjl
-	 MgCAsyOk0XjpK2HJSrylhB/m+AxY5ipDyiCHa1THQKl7dNuJLAX1t1IEi3DdhNUz6dA==
+	t=1798446992;
+	b=lNk+hQj/OLGhCoMhYRld4ocKBFnFhuBKQJbZcQF4rsV493SieBvXEI1p5Wj6Xi9cBq8h
+	 5SR4GJML/nNFVOGeC7VJyEbS54PFluMKz7ptwXD/BYSxQ/y2ODVattmiET3OjLPZoHgeH
+	 4HFaKPyYDmzFA85etPiDJDl9ThcD/zw7tWS8L/QtoDaA6A3+Wwnmb+rfwG54iCsBMLEkX
+	 dC4EzFE66Z6w/1uYYXud5KdxtnB0XXoAe3LLyc0Sps95OM1xrQiODYJ99jUGkT30uIFY6
+	 LeOy4YyTcCmE8JV/W+ZhyNX2xNXnq34ajeP3BoABDjjV59v3CEEGKeRt8F2x/4tK9FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441513;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0bCCGGNWcmkYqB97t+4boTP5l8hb0Fsk4WtlhzkM6tk=;
-	b=1MIVo8iqOTzXVB2hk+IqThyX3bSt7yCXKFKK4/+TA3kP8hmUM748n4uK6tpAL7NjSEwa
-	 GNEWvhOxQbEi9smYhdobW+VHL3kVxZPzsG9NPjiIkGkkz6cIcuehYW7+QZOYRcSb/oMmp
-	 tkBdwJTqNyhuCYVIfjxSXMhlwTQZUj+hyWDyY2hgxgYjDWmyuwjlYXn5tCV7K64YmL6Ow
-	 f9yIYRJNQicRyLfg7jFLDi/bp6xu2hNpJBY7B8A7SC5QW+HmPeK2eIWukanHieFVbR09i
-	 hZUNBKHn8icBvVzd/DpiUT5ae5XiauXkuK24livXuxUS/1bapBteMb0GXu41aVncQwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446992;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=pqYDJFK6C/vYThMEWMSk3ZusTP4wnDfY3ZbcymQMV/k=;
+	b=ZkN1BwhZh+IjaT30Zxti+2st2AI6QkUKrg+9JqsDUNaPCQFRvXGxBz/cHljJvGSPO5hC
+	 WIVyiO5XaVa/KZz0PRSqjOMvTs/EkOMjHIGiYdOOk9Xmu5u3xTEX25c3H7hXd8GIBt/I3
+	 LpYV2DJ182vzJw6hci9FmokNFiNBcbPHKA8E3Os5j7hmBKqCgEtiVN+lfV+Q2npZLumDs
+	 wWcm98+mP1GV59K/VX/calyX/IQWwk3kAY/SuwxKXD4kA/N70Jwtl/ueqTJy+81pFNlXl
+	 tCP25rZw1gvcJg97i054dw8FM1AJKY+urvcMnRYk+OWR+ZdQvwzQpdmb76lWLaWHv/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hxXok7KZ;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QWdPsrs5;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C459606A683
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 07:05:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C459606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C59606A683;
+	Mon, 28 Dec 2026 08:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C59606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hxXok7KZ
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-49d05d51553so34420385e9.2
-        for <linux-doc@vger.kernel.org>; Sun, 27 Dec 2026 23:05:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798441511; x=1799046311; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0bCCGGNWcmkYqB97t+4boTP5l8hb0Fsk4WtlhzkM6tk=;
-        b=hxXok7KZwrOKkYjH5K8D9XsrWsbbSNvSQUv+a2lf1WIVQn/g0/wR4Er4XVuerUbLYu
-         k+R3ddmhG7RU+tts6bhaEdh5Z0p2D8kRemOtKb7FuiaWh+CjHMK31Hhv+Vh/GjNITxPx
-         AC/zdUdEUwQuC/eGkRi6TUj0Lcpzar8SSdcxA9dsTKyGBoyoMSYbG8rgajFfrgCN4hxl
-         8wOfvyBmTTs7zatcMGNJrPEMh7vyAeVVz8ZJWBdPBhyy/FLO20ot2atsmOCycTX6LhnG
-         aBVcR9ITkMeR1iYrn2dcf25nqq4z0pqWxYFMm3wY7aSOTbcNQpcQLSIGRXt7sZ8byL4i
-         x5nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798441511; x=1799046311;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0bCCGGNWcmkYqB97t+4boTP5l8hb0Fsk4WtlhzkM6tk=;
-        b=TfUy7jwEZU+Sd6BOeb9TGdL5jfSCVifO+65OoKqLqgGED/ERu7FVjMgOYMKXbKb1pv
-         kF3+U68vYjbh0hblIIsg+9RIiWm3aCmeeZYeI3Uqmydybwwrk1OprQvxU5o288ZhuwhW
-         wKhF56oIzF2DgolMgOby1CVSyBFAGsPlSVHcGltMGJ9c01hMQ8ywenmsX2EKgd4Y/s6N
-         UlLl5ORtptvPO+8xlBhzkzQBJjRTzykQ3F9bJ5x4n81uQ7Mc197xUl+Zkmjua2WcwA3B
-         0A4Fmg8ACqEz3DLyzAh2XFFqkXVWBBVEUnLX4QOegL+N7mRV2opnzpXNg+D5OkMF6mIv
-         sn4A==
-X-Forwarded-Encrypted: i=1; AL+hErGc0/neDmLI8IDv7DL7jLuR5noyO7zFs7OlMY7G+NNY/xHL8rqkNVCojoCgxkEKdqOimLMFd5b9xIk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFX7cusMN/wEtmlcwx5gf8XsWRnTS/eJQzwgZtaZpboZVZViOKl
-	JzzUBPKmffQG4IGkDiPmBJ1XZlHQzTXplwXFI17S8ytsR6BU7dvAT71J
-X-Gm-Gg: AZFdTZfFaNSuFEB9pe9LAlHayuShBhevJjINAfdsFg7UDYbo5Ja3P3/GPZpXFGk+V4a
-	VE8c14ETXouFj9qUvr3LCoxrKbbfafV16vN0NNZphGSwZxysj6S3lNUmeHfseXBn5TrGWNLjEfj
-	AU69AMZ1DOdLlOLYsESL9MlZiRcKfgSh0rQEC0QofaGfpmJpucjhVHbJ+JL878IwI8oIegrs3Nh
-	zKjNUwMOjtd7nW9yJ7x85S4ZtSDcS9TZ4aZJSchpN/qQfn9dIQbdYSL7Z1Am/91GKWs3pGy4dwt
-	z2IomjrffR39sCOJLIevxxZMO7hzAViM5TlMhV8nPy781cqf7xreRmTjEc5SPsp8W33/TteUNhV
-	cHNjOHHb9eYCA2bOVzPrFNYTmP2L3g9EawM0cr6qzXgR9mUDmRZi8JW00SsW6bi02TFDm+QxuOv
-	KjwFhrLJ7jlJMq5TkKIy6+1yIG9w6qbR9X6FCaFmf+Ed0bsxb0+QzQ0eZUrb8Dt9zn+OndYNE8l
-	0z1ohr/FuLYN6MpFkgh11+M82gYHRABdqiTkSnkZCltZbqklQMbh6Esi0I9UGivx385SWwS9MLV
-	N3d4fQpHJO1lxVlMEQE8hg3sAgT5EFW4a5lJ3O0M/pPMqMZXW20OcLtN4+AQ7F4/dWmnDLY/agx
-	YJO3OooiPtGumoGCm2FXDhIV0RcU/8bUk47w=
-X-Received: by 2002:a05:600c:354c:b0:4bb:60b1:4409 with SMTP id 5b1f17b1804b1-4bdcf8cf479mr330680975e9.19.1798441510986;
-        Sun, 27 Dec 2026 23:05:10 -0800 (PST)
-Received: from PKL-HASEEBA-LT.. ([39.36.54.245])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc9667de5sm354616215e9.3.2026.12.27.23.05.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 23:05:10 -0800 (PST)
-From: Haseeb Ashraf <haseebashraf091@gmail.com>
-To: maz@kernel.org,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev
-Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v2 5/5] KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
-Date: Mon, 28 Dec 2026 12:04:16 +0500
-Message-ID: <cbf854461bd85937e08233dee065b9264fad9732.1798440271.git.haseeb.ashraf@siemens.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1798440271.git.haseeb.ashraf@siemens.com>
-References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QWdPsrs5
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80FUB351607;
+	Mon, 28 Dec 2026 08:35:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=pqYDJF
+	K6C/vYThMEWMSk3ZusTP4wnDfY3ZbcymQMV/k=; b=QWdPsrs5H/WdnAhCT72v9C
+	9Leh/g3d2eMJ+CcP2nwv6X9dSySw1ANpyGLnvS0u3Bg1aPTJJ3B2r+r89/Q0ICz+
+	GLaF5rvJ648hVnSHcRjQw0I/qfh2/vmmJsGV0DSpjfFo7QMBdLecD6iNrNODCmAt
+	XmJXIT1Df41E9Wp91GiAWqOR0qydMZ0z2uusfg6sSl3g30eursytQGRk27nL0aPc
+	SKHqihMTbq/JOb30QZ+BZjZKazqw1/XScECAoA+b3LNTMFcIkiRlbSCtETU2tEkA
+	4lM25nMdv6dFKsQEmPeGFVxCYi9t1ReGeV1qssQTa6v+bES2qcWHWXz+mBwtP9Xw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57unvfq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 28 Dec 2026 08:35:53 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7oFPi400939;
+	Mon, 28 Dec 2026 08:35:52 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtr9w3xnk-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 28 Dec 2026 08:35:52 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS8ZoWt26804772
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 28 Dec 2026 08:35:51 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AD71D5805B;
+	Mon, 28 Dec 2026 08:35:50 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B2A6058059;
+	Mon, 28 Dec 2026 08:35:43 +0000 (GMT)
+Received: from [9.68.17.252] (unknown [9.68.17.252])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 28 Dec 2026 08:35:43 +0000 (GMT)
+Message-ID: <42409ac4-dbf5-4305-9876-274c1533b1f9@linux.ibm.com>
+Date: Mon, 28 Dec 2026 09:35:42 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -120,97 +85,159 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
+To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ <20261215022449.1757605-2-ynorov@nvidia.com>
+Content-Language: en-US
+From: Mete Durlu <meted@linux.ibm.com>
+In-Reply-To: <20261215022449.1757605-2-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: uaX4UmR7It0Gm7m-Wsoz5AsaAZhwoU13
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX5Ai010lYKKlW
+ jiiXrl7jRst9P0OVj7/wzbabrQGxE1fw0rD4zKpYMAyu+LLchq3VY7h+p0Gbg8GLy6jWIh5TUz0
+ cAgWvJNFkRcKBt/mluG981plSJSuMSk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfXw2z8qydk3m/K
+ boLpIlC0kNROf7Kk9rrYwWPkVHlR7bP/xezBg6KP8vKIFcRxJoiXHGC2A2fgygiSKrX1ytumFRh
+ UUyjH/tXRPpq6ZX16FKZMv7n1wUqRO7pp6g0TTxf3+LUTNjjNtqXdPS7n+Gxdz7vYhISimlj2Jj
+ 2k9f3pr5MyWHGDF1Rp/u1QV5gmjd1YFMGg9vcstsbL9MNkVyVza5w/dUZqtBzaGdrjrcDhRpFzf
+ RewmT3yXjWuZ70unLcYdRpaDLPtDVnjcpf7xU1fdWqeBKCqq9J3MZeU5mQLBhI+mkV2Mb1odN1H
+ cspEXlF25iwQde2cz5b1ChUN0+McelZp4weRixyP6+eHopw6xW3UuH4srxgc63Um1i30u0pw206
+ zBwKEWDYJiB8kvUol3faF43A3fIUSf9kDvKLN79IWV92/7AwLuyebBYx8X03BFd71QIj+JkGZKu
+ pHswPVpGUAnIkj5RcLQ==
+X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b321f69 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
+ a=i5b0B0EseE9bn2p6R5MA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: RN5UhHyUvkFF8CmgXhuFp26KODkXoaL7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
+ spamscore=0 clxscore=1011 malwarescore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280032
 
-From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+On 15/12/2026 03:24, Yury Norov wrote:
+> The scheduler needs to restore the preferred CPU mask when CPU hotplug
+> removes the last preferred CPU. Move the steal governor's reset helper
+> into cpumask.h so the scheduler can use it in the following patch.
+> 
+> Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
+> to restore all active CPUs as preferred.
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+>   drivers/virt/steal_governor.c | 16 +++++-----------
+>   include/linux/cpumask.h       | 13 +++++++++++++
+>   2 files changed, 18 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+> index 81e5089ba824..99bebd3dee8c 100644
+> --- a/drivers/virt/steal_governor.c
+> +++ b/drivers/virt/steal_governor.c
+> @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
+>   	.low_threshold	=	200,	/* 2% */
+>   };
+>   
+> -static void restore_preferred_to_active(void)
+> -{
+> -	int cpu;
+> -
+> -	guard(cpus_read_lock)();
+> -	for_each_cpu(cpu, cpu_active_mask)
+> -		set_cpu_preferred(cpu, true);
+> -}
+> -
+>   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
+>   {
+>   	unsigned int interval;
+> @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
+>   	 * module restores to active if CPU hotplug breaks those assumptions.
+>   	 */
+>   	if (!preferred_cpus_valid()) {
+> -		restore_preferred_to_active();
+> +		guard(cpus_read_lock)();
+> +
+^
+Stray new line here and you remove it with patch 3.
 
-CVAL is compared with the counter as an unsigned 64-bit value, so a
-deadline is not met before the counter reaches it, however far away it
-is. AmpereOne erratum AC04_CPU_14 inverts the condition when CVAL is
-2^63 or more counts ahead, so that, for example, an all-ones CVAL fires
-at once.
+> +		reset_preferred_cpumask();
+>   		return;
+>   	}
+>   
+> @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
+>   static void __exit steal_governor_exit(void)
+>   {
+>   	disable_delayed_work_sync(&sg_ctx.work);
+> -	restore_preferred_to_active();
+> +	guard(cpus_read_lock)();
+> +	reset_preferred_cpumask();
+>   	pr_info("disabled\n");
+>   }
+>   
+> diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
+> index bf89bb3f30f6..b13d099474bc 100644
+> --- a/include/linux/cpumask.h
+> +++ b/include/linux/cpumask.h
+> @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
+>   #define set_cpu_preferred(cpu, preferred) do { } while (0)
+>   #endif
+>   
+> +/**
+> + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
+> + *
+> + * Callers must serialize against CPU hotplug and other preferred cpumask
+> + * writers.
+> + */
+> +static inline void reset_preferred_cpumask(void)
+> +{
+> +#ifdef CONFIG_PREFERRED_CPU
+> +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
+> +#endif
+> +}
+> +
+I agree with Shrikanth here, maybe it is better to keep it as
+a loop.
 
-Program enabled, unmasked timers just below and above 2^63 counts ahead
-and at all ones, with the counter at 0 and at DEF_CNT. Check that CVAL
-reads back, that ISTATUS stays clear, and that no interrupt is taken
-when the vCPU is migrated to another physical CPU and reloaded. The
-condition is evaluated as soon as the timer is enabled, so the test
-does not wait.
+Would it make sense to merge patch 1 and 2? Patch 2 has a "Fixes"
+tag, but it is not possible to directly pick it and have a compiling
+tree as patch 2 depends on patch 1. Just a thought for backports and
+such.
 
-When the host supports NV, the selftest library runs the guest at EL2,
-so this also covers the timers of a guest hypervisor.
-
-Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
----
- .../kvm/arm64/arch_timer_edge_cases.c         | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
-
-diff --git a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-index d46799f..d55b94f 100644
---- a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-+++ b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-@@ -606,6 +606,53 @@ static void test_set_cnt_after_tval_max(enum arch_timer timer, irq_wait_method_t
- }
- 
- /* Test timers set for: cval = now + TVAL_MAX + wait_ms / 2 */
-+/*
-+ * CVAL is compared with the counter as an unsigned 64-bit value, so a
-+ * deadline is not met before the counter reaches it, however far away it
-+ * is. Some HW (AmpereOne AC04_CPU_14) inverts the condition when CVAL is
-+ * 2^63 or more counts ahead. That is visible as soon as the timer is
-+ * enabled, so nothing needs to wait here.
-+ */
-+static void test_timers_far_ahead(enum arch_timer timer)
-+{
-+	u64 margin = msec_to_cycles(1000);
-+	u64 cnts[] = { 0, DEF_CNT };
-+	int i, j;
-+
-+	for (i = 0; i < ARRAY_SIZE(cnts); i++) {
-+		/* Counts ahead of the counter as read before writing CVAL */
-+		u64 deltas[] = { BIT_ULL(63) - margin, BIT_ULL(63) + margin, 0 };
-+
-+		for (j = 0; j < ARRAY_SIZE(deltas); j++) {
-+			u64 cval;
-+
-+			local_irq_disable();
-+			reset_timer_state(timer, cnts[i]);
-+			/* 0 stands for an all-ones CVAL */
-+			cval = UINT64_MAX;
-+			if (deltas[j])
-+				cval = timer_get_cntct(timer) + deltas[j];
-+			set_cval_irq(timer, cval, CTL_ENABLE);
-+			isb();
-+			GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+			GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+
-+			/*
-+			 * Exit and reload the timer on another physical CPU. A
-+			 * HW timer that wrongly fired is injected on the way
-+			 * back, and taken as soon as IRQs are unmasked.
-+			 */
-+			local_irq_enable();
-+			userspace_migrate_vcpu();
-+			isb();
-+			assert_irqs_handled(0);
-+			GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+			GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+			timer_set_ctl(timer, CTL_IMASK);
-+		}
-+	}
-+}
-+
- static void test_timers_above_tval_max(enum arch_timer timer)
- {
- 	u64 cval;
-@@ -831,6 +878,7 @@ static void guest_run_iteration(enum arch_timer timer)
- 	test_timers_sanity_checks(timer);
- 
- 	test_timers_past_counter_wrap(timer);
-+	test_timers_far_ahead(timer);
- 	test_timers_above_tval_max(timer);
- 	test_timers_in_the_past(timer);
- 
--- 
-2.43.0
-
+Thanks!
+-Mete
