@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436147;
-	b=1vHaaeQ+crcHSu5AEDPqeC3Z61qoutOUhblsLuVoCxUm6zSHVVLvpOZgKlLCw+2shO5Z
-	 MxASTPwcPAiRA6YOub/48VsBxIwwJqdR4WmO1nnrzWmEu7ZM62ED1t63pGx3XdxeEJEOt
-	 4+l0lDTsDFWvOhBq1n1NRYF+jwOnbDlc6EIEoqsuCd7l6neZ9QkOcb5vvCRaaP+ICo3aY
-	 0TooTqPDTNGVd6Bnm1fI40mpdd5YS/nn9zIh4gcVCScYdvuU2+d3liIfXn4Q1kVHz3NXH
-	 1yjAV51/bce0xi4ow58L1/86s/8CIOly0wAk6olQ4RbtdGCC8uP2+KDsa+BdJJL+BHw==
+	t=1798436157;
+	b=4ZJcEONmwwXX6M97r+RW6aH5J7Xx1UMSlemhMtcZTMUPnuQ0q7puaMH0oHombTy721Qi
+	 XDVS1Jc1GwdoqwNDC03ziK0NK5ogQgg5IznCqOkZqxnt6km7MJwNYcgd7D/aq2IrYNjbZ
+	 ddY8ggSDrMvfU5gynA7/KXPbwUxqqYjkeg+8pdqCAmxOdr4Z6Rq26+iNCLo2U4+ihl+kD
+	 B7aW6aEPwMOmx8KfPgedyF3NYGUtj3thCCfEr2zvC2sNI0MrVbZsWzIOcUVaIgiwHgEho
+	 ZXk6G0k6nNZ437DazGL7zE2CtE6ahEoX0oCyJMsIAxmQvHybzteWJm5JLd1oaNqcDFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436157;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Cqswp7es6LmfwJm0/8PgjI2sZh8972b4mov1VN4B1nQ=;
-	b=gpbEPMNAL2l+3M2Jww4iLT6HjUk1hKztPevKYTcpsIq/9qnuCvYqt0HWQCuP0BqsUES3
-	 k0orPoKgSaOEmxufy1dqwxGbdA1YtAqGHDSwSfF4vcJxSy/dvHjMJFoYth3F0B2VP5KmK
-	 vh5MFAR33uZH6dguKMdbBKou0+1Klou0Rm2Sa7snRKnGQSwfhT72P2EyW9SmHDtMjjYYp
-	 l9/pidWa4Peh+xJUbhcYzyZgcckZtxCKWsEzZoom4ch9mFYibRFIqgqdOOjdrAMUVGMPY
-	 xT5V7050FugQk6WaqQwZM056aRfQkzODKOFHZkf0ObtFR4Ue7ZLlRzkggqqK8KHFW0w==
+	bh=SQxwt1D+/lBfZCiwEW6bIP2fQZyx+jShlwpGZsReWQk=;
+	b=c0T7hsxKt0funBJ6odIZdx5OpeaN0EUdXfRNwkrYWMSdZ2aW/LPuTi1AeEqA5SFO0cP6
+	 L1bkx+IEhBewLWJvZkR91ba0rrd8HymHm58HYlALjfOQWa2cWNGfVNo98/1SB4SaLj9AW
+	 Y2YXm1Wqn5cchlg79RIXuqQI6+kV0lwsNgKuIqt36oOkC9Wl4rxHA6nf5MB1oZXaPcLD6
+	 R282opJRB1/IxznvjM7Mn6QbsBgYHJVtQflKS5UkHZXOA1FLiuObzuTAg7wOc+RHyiFu5
+	 lwe+Rkh/Jyu/RzY6/bR6K4vRhghQ8dIXHHFlwKq+pu6V6qA1BIUaKo9CuvolF31Jr9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtWUfvEk;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UoGMPeZX;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="LI/U3Gbm";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bL6acRJy;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43037606A31F
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:35:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43037606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC95606A31F
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC95606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtWUfvEk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UoGMPeZX
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3pY2m3069347
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:35:46 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LI/U3Gbm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bL6acRJy
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3otVc2965659
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:35:56 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Cqswp7es6LmfwJm0/8PgjI2sZh8972b4mov1VN4B1nQ=; b=LtWUfvEkU+MjQ/e4
-	+fXn1XFXLhyV+jcSMIHmKiBss2hxPE86MHYaBpo5m8aqbF4GFewepEsTP5idHCWn
-	1R9JNB2y73CJOScb8/QU5Rp6dl7rHBkEc3aQ/uW+locSud+jdvmjMjwgP3O5OYKL
-	1YGZXRSmJQPE//bjfYL1uW97aapxc2dr2xYlTCpNsdvHrLhUOFwlUSJG1Q9wTHX0
-	qz5RpDMhLHtQB+vR7x2ghufDoTm7i/NeVJ/lH3jT8LalUaxPyxdMCsapEm17Nvcb
-	N57FmbB6+PgnIHqcxsRqGgqiosWOiuZZPuYsmSrg28C/3axKHf1qToBOb2yZeMyq
-	ZHKkzA==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4k6c42c-1
+	SQxwt1D+/lBfZCiwEW6bIP2fQZyx+jShlwpGZsReWQk=; b=LI/U3Gbm451w1Vek
+	TcYUpVaXKpfzX6hsDYBh5nNGD2WbI8F1YFuMqx+nv+Uq/wP4ZVXv2koayRV1/BnY
+	G+tRkTkE2x0n+4Yl0yu4SK7ocm+7L3FrdlKYd/elBq1QqK1pTKsUUq3MzvUgf01j
+	BN7YuIzQ5FMSkYqHTZ18KK17T99+dSY6jfRRCXKHO6MjHCRG5MHlaGwmSjxVDRXu
+	67Ll2MF5NqoLZzhD6cAyJIlAN3hBUYRFkt3vLJnlJdAHJ/R+SW0AN/6U1M/jOQZP
+	cBGSjVg5jpbgjDnCUkP5coVo+4Mp7w0YiD0p1ZAJIUP9jvQcR1eErZXoPYsVyRuQ
+	ZtT9Uw==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt39fc5e3-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:35:46 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bc4d101c94so1209520a91.1
-        for <linux-doc@vger.kernel.org>; Sun, 27 Dec 2026 21:35:46 -0800 (PST)
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:35:56 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd65070d3feso3324581a12.0
+        for <linux-doc@vger.kernel.org>; Sun, 27 Dec 2026 21:35:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798436145; x=1799040945; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798436155; x=1799040955; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Cqswp7es6LmfwJm0/8PgjI2sZh8972b4mov1VN4B1nQ=;
-        b=UoGMPeZX9OshKM2ACzDRRApTrK4Y20+eADZVxjzA73ntGoYmUiiAukKLSpXrgkB30o
-         DUCMfS1klAbXqM7aCQ0Tg5LZdvDQ33CgLYyrvvAY7YF1bB3aSE3L/uHQRH9dvmR6jwrK
-         D4iJk5zFQMs7SaiEHYMUDcytDFMAfi2d20Qi3Vbfb/WoB8pnYaVfxnWJjqVv6Fr+B0rK
-         GRDR9FxklTIGWZg2EeeP156I5ge8T0wvclR4VOevPVc85iNhUMlmOOQqrgappK+ULpCu
-         8ry+oXwf8fPOkEo/OcVMINSX0QU21J5apA2Ps96/+JS2sWj8ZtQi6vJTj3UIzWsmBkpZ
-         Qfjw==
+        bh=SQxwt1D+/lBfZCiwEW6bIP2fQZyx+jShlwpGZsReWQk=;
+        b=bL6acRJyRXzZgIg9Pj4Pk5UEEC5k/iEHb4UjrkxUq6BvysGJ8OMlo9xcs6xU7Aj47M
+         RqfrT4ScfPlr5D9w1ssVpt8Iz2e+Cozx88DZ9hXdLFp/BQ7TmWvIJGjLwwFwQMzoGCd+
+         82a5tOKPO/IERfImzLFtLZHRWysz4QNLUsehw4DWXvAYjP3BWIgQ4plSIcEK3qZEwOKx
+         G08Uv1A0ksjYJKQvr8aSkAp3sUvjH+4c4EtqAhF+rMfDhDTIgLKQRuHKg1WElB5Mw7Ge
+         zLW/vhslSOVe0g3JxNrX9S+ZnpX0j//lQBAPbI/wTcPoJUOHH5w1u3S/ReSD2crTSjmG
+         a9ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798436145; x=1799040945;
+        d=1e100.net; s=20260707; t=1798436155; x=1799040955;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Cqswp7es6LmfwJm0/8PgjI2sZh8972b4mov1VN4B1nQ=;
-        b=qnJ0QLHVFxzwnA9ppxFIYbN+//ckB6jdeMLgrNXV+yqbDkB+96iMyw2prqaggoZEa9
-         ZVVuTYBIB/OGwYXJd1nD/CalfMPjUkMHr7Ieo6m4GVyGl/tcNG6EKSZTeu0OLhdTxKMi
-         L66ES5l3SUw6TIo3Ng8cXrJA594lQPj7K9q1E0ujXOT5hMS2ASYn5w2DfJFPEnrraBnK
-         aKSZSGg8gXq+lQBd6Tpc+HWYphIeppaLWPIFXe5zSDze20VcyZqrVbFKFq0Kfpv2wPN/
-         sCkZcc4kUpCS1ETHnp0iVeVgLduN7f9DrNVZfc4dWWS1YbFswzFlxXssb5YfngdOIxGR
-         22Cg==
-X-Forwarded-Encrypted: i=1; AL+hErH05sc0sRk0qp2tZ2abONOwbF3Q78Q8+94IDpPoDB+VfYaWE1yInW97ZMpta9LpfjCcnhfSYAhr+a8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzjFBqUFCh5RigzJ+U4KFkfA7SPBMcBaEXoe18XhlvQRw6Runy
-	uYniQcrtlzXU2Q3YWwmRNQ19otByXW+3R+k+IxnAzpjnvZFPwqIYSdcpDo3wSyx7kKk9TXUIhtR
-	+y2ZfptaoLF4J8wYMNimRWpHB0/+SB6QycNL9GwVNes+5wAmhyIPJbd6bXrGa3RI=
-X-Gm-Gg: AZFdTZdjYryFe40NXz9swSCtpnnjIIBkQDsdPWnxYKd/f2M9tNoQHlar7vRdLHor+hk
-	TKimtRTii3Pshy5h+6mUIWG32l0ifowN6K6t2hwKccA94SvZeFp6eX3RKAkJzPNI41XrPr55d5L
-	8GJ1MPW4aEtiMbQvhGwAVJFugnHP3eMpcdmITXP8hYVz2BwN4R513pDMOBw8vRO27/xA+BV8Uud
-	4CrXIGvE6D2k4qouwtPK/l4TdCB8QUW+iEF/9Gu2ueFzgg4um3Ci/tYountxzS+Gmk0hSMavkMr
-	xUpF3XccVP4e2b/wkTmEtKL+ebF5XTdY/KdleNDgJ/bLmMIMhj7LwIg1onqjQ1QjfoQKnoJXfS/
-	iHmStRipJnhGJu1gWFg83mZmZxxikUDWYcjeV/5RVZy20oLxvUAKIkfTL8XdnftcQ7oKBBj8oBZ
-	GhuRDky5Ki8IGIiI8=
-X-Received: by 2002:a17:90b:2fcd:b0:3bb:6738:2f88 with SMTP id 98e67ed59e1d1-3bbbb7ccd73mr15425005a91.36.1798436144862;
-        Sun, 27 Dec 2026 21:35:44 -0800 (PST)
-X-Received: by 2002:a17:90b:2fcd:b0:3bb:6738:2f88 with SMTP id 98e67ed59e1d1-3bbbb7ccd73mr15424972a91.36.1798436144251;
-        Sun, 27 Dec 2026 21:35:44 -0800 (PST)
+        bh=SQxwt1D+/lBfZCiwEW6bIP2fQZyx+jShlwpGZsReWQk=;
+        b=2HKwIoYdU37V0V132IK2UXPVhYhExH9CU8m/4FHaCeI4kQces2yMjNez2mf2Cln3Qc
+         jBR9gciTQYnL93k7xzWHLShL9DcpWCgBELseeY9GX8O4VMl5DvBRuEa+AKrLBMNLf2Qj
+         kT9LdNDt3qUOVg5VrbiUr5d8unm/71BH0qafFbmbpuZR0uZ6gu4/71M9AclZVCQBfQ6U
+         MYu8Oqk0xWO8nefYHk6IR65SqT4kxXJHlgsDTy/IFpVGUBMDQpGDXmiiM64NBF37VZdu
+         TvFXHy9ntmxX6nHs9OaHXIzwWaDmQbrBYCHIJp6nlmSfNfWCWOv1R+49VxxeaG2IIopC
+         LzTw==
+X-Forwarded-Encrypted: i=1; AL+hErFQ7SsQkEhQfatwWNfxW3MSMv3CcU8deftJFO91BQkdYRTNSGlT/AAPHsHKdqPZEan1U2aOJrDFG28=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/iLY+gT+GDC7G6VB5pgB+n4wMJeSAtr1DCAI02m5l0tPNR1kh
+	04DrOym4NbOul0ySpeL+Jw7deD19sFKJ1RaUsZM2ZbvozCAdOYbbXcsXoZKbSNPuvZCTpkSLnmN
+	aCHBctH/idc+c9cvsHQF+9pcCo5aXF2FfOegm5WS6yJX4gaVMjjoZlqYeWO0GCAk=
+X-Gm-Gg: AZFdTZf6Ey2vlfY5dP7f82c2UdvjZe4YYlykbbBmOIQ77SCTvu6lx3NMV4Ch7R6C4O0
+	t7ik+tOeB28Ynzgcg+/xnuTDulxIlu9tBBBkSDtDGaT0zRQc6eCjY8JB2GxOj57GXyR4fxzCrcP
+	RDYNljBCObCFslT7Ytt5MRCZEiwjritjcmPKjDRaMB/LHMPhuBuaw7S59MLTYQu46EXMpaUjrtH
+	jH1Onc+uJVYWPrK9RzmFs/qpRS/2HrS2AQ3PE6v3cqAW3krO+lPu4iYruFe9J/DgLwFddG1uyW6
+	QpHHf2JS85KJbe/J9SAetnuCmCDTB1QrFdRl9IHoAkyk6P+FdD0ebSATcbcJzuA191uMhIgYvv8
+	uasQTb9Qb6MAetd4fab6AH33bywOCc+CwuZm0jx3R6sIbpOAkop5TLFBclFxZT3mfs8/O5fIYJ9
+	rGNlgD/riyVrxrmrg=
+X-Received: by 2002:a17:90b:2244:b0:3bb:6705:2651 with SMTP id 98e67ed59e1d1-3bbbb482bdamr10473468a91.16.1798436155178;
+        Sun, 27 Dec 2026 21:35:55 -0800 (PST)
+X-Received: by 2002:a17:90b:2244:b0:3bb:6705:2651 with SMTP id 98e67ed59e1d1-3bbbb482bdamr10473445a91.16.1798436154583;
+        Sun, 27 Dec 2026 21:35:54 -0800 (PST)
 Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.35.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.35.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:35:43 -0800 (PST)
+        Sun, 27 Dec 2026 21:35:54 -0800 (PST)
 From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 11:04:33 +0530
-Subject: [PATCH v5 02/26] accel/qda: Add initial QDA DRM accelerator driver
+Date: Mon, 28 Dec 2026 11:04:34 +0530
+Subject: [PATCH v5 03/26] accel/qda: Add compute context bank devices
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qda-v2-v5-2-dedb074068b7@oss.qualcomm.com>
+Message-Id: <20261228-qda-v2-v5-3-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 In-Reply-To: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
@@ -149,508 +149,427 @@ Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
         Bharath Kumar <quic_bkumar@quicinc.com>,
         Chenna Kesava Raju <quic_chennak@quicinc.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=14941;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=12799;
  i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
- bh=t8mb9bMlcUoO1tqaF56BLWbBUkEr6AWRs942ASvIlPc=;
- b=PCNJPLfQn785bOM4YqAQafapdGAXTSrg8jDGknU97LfKBoBAusm6y0JWCSHDlG6T+QXF8GyYM
- /sqXTvMHi9+D3YuC4YIT9hM4h5wrkQKQD3cqXe/1k9dqu4crdpMeIz/
+ bh=ODAWb3nYK43UueF0hzZDZwFDHs11oKm6fpEpXFJwvuk=;
+ b=X6sJpcGx2jEo6o/+1ZUdXx2V1wYASkBrTM86HkEGNoHpnyUGSKIEgpENzlhsds2UPHJZ49v1X
+ KySXxCt88GNCVZ4pALZa5cyuxaCbA6lLy4xy+bXcbiM8zT+Km82SH/6
 X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
  pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
-X-Proofpoint-ORIG-GUID: RImYAuYmacA6CR6HMa77RTyD94rHeOm4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX2OmWqPv0GBef
- CH6kVA7uwJ7PZbpt6E7rAaXbd+opiUc/N9k6L+PHQEe++MXl7M+bTRwG/upVYUqw2s+lZ3sg/Th
- zuYfR8Byt0PG5IfVIBEcrgfdpi5dJM0=
-X-Proofpoint-GUID: RImYAuYmacA6CR6HMa77RTyD94rHeOm4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX9QO1qAyUkwAB
- Y4mBXhh+kyY+u6Ytcl8aQ/FJJ+crSWneQAXNxppguAOu4Frga1iYUvrGHGlj9ufb8s4+WZnRVcF
- ngI+gkD8rwGbHSdjNK1BMmIefOiMq6eIEy6HS4LBcQqI4Nfusmg41LDnOQsESgaTIBAfU/wRGr5
- +ph7IyEFtSTNGS7RdnO5uiEajPmZWx0YW+vuY6aXHDlOrV1TRMmSU+yamF4Qidf6VpTj5GikRtA
- HoP+k90JFPZM7iKJXb/r8R4RhwbtAYVW6A4csPG9p09MCD+jAGhbSJByYICl8GJ5XJ35HHp0uHr
- TO8Ms8hFkA6yMsWOT+AbYRSIWdtJWEAym9EBG+9S+GTyo/bntWtE7PqLnI7vlrydYfI4Q9oqTIZ
- xnx4cHm7ChRu/ehMikRiNpS5FDYhJ1n0/08deKpuvQ+a1IhN4oo0jSXRhL5DKoXiEw8YzwUoerh
- VpyDFbE1WwdED6O0xQg==
-X-Authority-Analysis: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b31f532 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-GUID: CAoTeRzxt7NlUI4BvhwUuFxbABvsjUm6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX5CeXAv+XtG98
+ l/IaC5HK+Ex3EgEPoeRYXBKGyVveuvQ1nDnJe1ovj89kRsDpFHzgIaXmYXvKBMN27Z00y7TzZjl
+ 1IxFfsvMIeSCUC05ri0yShXw5xups1QLVOwkrfZguai8ng6fiUUDKa57NXRcsSNuvtzWD8u25Dp
+ N3WX9beHOeEUN6kf4p+vkJQa6Qmuy2ksMYtmM4GeJJnKr2N1MxNeebPr0gU395orL4bykEjGohu
+ z2Q1jEpVMTA1pdt/TSeK6gv6LrGaP/VhjxJpRMxv5CdpvQwyckMFJP8cVkjTRcVqli9KN64fOAr
+ IlaJlREIsCdH5VNh4Gt/RO8t6AHqzGmfPgALKDVeEA/5hjQ6OY+6Q3EKM9NE/Rs8Mvk3IovAlFc
+ IKScWqbMGH9j55zn6h2eKv3f/y7O22NXs40cL+ohiNnWWxk3dj2S+11cITQRENdxK5Ma+6N46gc
+ tcSztBS6rOe4fctBXAQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX2RhPguM+OmGw
+ 5KGeDz/HsTn6jVnNMsqZDhjAC3UCwSTZmBUd9qicXKVAfQ6PY4hS59nqBj6JCb1aZZYbCtL7l6y
+ vrJyfFFmDTqyZYLvBCfZFralkNOD8d8=
+X-Proofpoint-ORIG-GUID: CAoTeRzxt7NlUI4BvhwUuFxbABvsjUm6
+X-Authority-Analysis: v=2.4 cv=G/OJgNk5 c=1 sm=1 tr=0 ts=6b31f53c cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=e5mUnYsNAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=4uHPBfjP7Ck4_JyvzJ0A:9
- a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22 a=Vxmtnl_E_bksehYqCbjh:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=btDW3Q5ibDwUYb-Te6sA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 spamscore=0 adultscore=0 phishscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612280020
+ malwarescore=0 impostorscore=0 spamscore=0 adultscore=0 clxscore=1015
+ lowpriorityscore=0 suspectscore=0 phishscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280021
 
-Qualcomm SoCs offload work to Hexagon DSPs today through
-drivers/misc/fastrpc.c, a misc character device driver written before
-the DRM accel subsystem existed. QDA is a new driver for the same
-hardware, built around GEM and DMA-BUF instead of the ad hoc buffer
-tracking the legacy driver has to do on its own, and exposed through
-/dev/accel/accelN like other compute accelerators.
+The DSP does not access memory through a single IOMMU domain. Its
+device tree node describes a set of context banks, one
+"qcom,fastrpc-compute-cb" child node each, and every context bank has
+its own SMMU address space. Later patches give each session a context
+bank of its own so that sessions cannot reach each other's buffers, but
+that needs a struct device per context bank to allocate from.
 
-This patch lays the skeleton: a drm_driver with DRIVER_COMPUTE_ACCEL,
-per-session state that later patches share between the native UAPI and
-the legacy compatibility shim, and an rpmsg binding that brings the
-device up when the DSP's RPMsg channel appears. The DSP domain name
-comes from the "label" property already used on this node, since that
-is how the platform identifies which Hexagon instance a given channel
-talks to.
+Create a platform device for each context bank node when the rpmsg
+channel probes, and destroy them again when the channel goes away or
+probe fails. No driver binds to these devices, so the driver core never
+runs dma_configure() for them; call of_dma_configure() per context bank
+instead, so that dma-coherent, dma-ranges and the IOMMU link are in
+place before any buffer is allocated from the bank.
 
-Both compatibles the binding defines are matched, so the driver probes
-on every platform the legacy driver supports. The glymur, hawi, maili
-and nord nodes name "qcom,kaanapali-fastrpc" as their fallback
-compatible and so are matched by that entry. The DSP parameters that
-differ between these platforms - the stream ID position in a
-DSP-visible address, the DMA address width, and whether the firmware
-supports invoke completion polling - are added as match data together
-with the code that uses them, since the values are only meaningful
-next to it.
+The IOMMU core does run dma_configure() from the platform bus notifier
+when the device is added, but it has nowhere to report a deferral to and
+discards it, which is what happens when the SMMU has not probed yet. As
+nothing ever binds to the device, nothing retries it either. Calling it
+here is what lets -EPROBE_DEFER be acted on, and a bank that claims
+"iommus" but ended up without a group is rejected rather than left to
+allocate from an address space the DSP cannot resolve.
 
-The rpmsg binding targets the same compatibles that
-drivers/misc/fastrpc.c binds to, because both drivers talk to the same
-physical DSP behind the same RPMsg channel. Two rpmsg_drivers cannot
-share a device, and driver_register() refuses two drivers with the same
-name on one bus, so drivers/misc/Kconfig now makes QCOM_FASTRPC depend
-on DRM_ACCEL_QDA=n: a given kernel build contains one or the other. The
-dependency is written against the symbol rather than as "!DRM_ACCEL_QDA"
-because tristate negation yields m for m, which would still allow both
-to be built as modules. It is expressed on the legacy symbol so that
-enabling QDA is what turns fastrpc off, rather than the reverse.
+-EPROBE_DEFER fails the channel probe, so it is retried once the SMMU is
+up. Any other failure is confined to the one bank: it is destroyed and
+the channel comes up with the banks that did work, because failing the
+probe only makes the DSP reopen the channel again.
+
+The devices are created before the DRM device is registered, so user
+space can never reach a context bank that does not exist yet. They are
+destroyed after drm_dev_unplug(), which makes sure no ioctl is still
+running against them.
+
+The width of the address space the DSP can reach differs between SoCs
+and DSPs: the CDSP on Kaanapali and the platforms that use it as their
+fallback compatible can address 34 bits, everything else 32. Carry this
+in struct qda_soc_data, selected through the OF match data of the two
+compatibles the binding defines, and apply it to each context bank with
+dma_set_mask(). All CDSP instances share the CDSP width, which the
+domain enum resolved during probe already captures. The remaining
+per-SoC parameters are added together with the code that uses them.
 
 Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 ---
- MAINTAINERS                   |   1 +
- drivers/accel/Kconfig         |   1 +
- drivers/accel/Makefile        |   3 +-
- drivers/accel/qda/Kconfig     |  27 ++++++++++
- drivers/accel/qda/Makefile    |  10 ++++
- drivers/accel/qda/qda_drv.c   |  84 +++++++++++++++++++++++++++++
- drivers/accel/qda/qda_drv.h   |  96 +++++++++++++++++++++++++++++++++
- drivers/accel/qda/qda_rpmsg.c | 122 ++++++++++++++++++++++++++++++++++++++++++
- drivers/misc/Kconfig          |   1 +
- 9 files changed, 344 insertions(+), 1 deletion(-)
+ drivers/accel/qda/Makefile    |   4 +-
+ drivers/accel/qda/qda_cb.c    | 111 ++++++++++++++++++++++++++++++++++++++++++
+ drivers/accel/qda/qda_cb.h    |  29 +++++++++++
+ drivers/accel/qda/qda_drv.c   |   2 +
+ drivers/accel/qda/qda_drv.h   |   6 +++
+ drivers/accel/qda/qda_rpmsg.c |  21 ++++++--
+ drivers/accel/qda/qda_soc.c   |  28 +++++++++++
+ drivers/accel/qda/qda_soc.h   |  30 ++++++++++++
+ 8 files changed, 227 insertions(+), 4 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 16b8b12ba3f4..2e0df402e9cd 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23510,6 +23510,7 @@ L:	dri-devel@lists.freedesktop.org
- S:	Supported
- T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
- F:	Documentation/accel/qda/
-+F:	drivers/accel/qda/
- 
- QUALCOMM EMAC GIGABIT ETHERNET DRIVER
- M:	Timur Tabi <timur@kernel.org>
-diff --git a/drivers/accel/Kconfig b/drivers/accel/Kconfig
-index bdf48ccafcf2..74ac0f71bc9d 100644
---- a/drivers/accel/Kconfig
-+++ b/drivers/accel/Kconfig
-@@ -29,6 +29,7 @@ source "drivers/accel/ethosu/Kconfig"
- source "drivers/accel/habanalabs/Kconfig"
- source "drivers/accel/ivpu/Kconfig"
- source "drivers/accel/qaic/Kconfig"
-+source "drivers/accel/qda/Kconfig"
- source "drivers/accel/rocket/Kconfig"
- 
- endif
-diff --git a/drivers/accel/Makefile b/drivers/accel/Makefile
-index 1d3a7251b950..17686a592900 100644
---- a/drivers/accel/Makefile
-+++ b/drivers/accel/Makefile
-@@ -5,4 +5,5 @@ obj-$(CONFIG_DRM_ACCEL_ARM_ETHOSU)	+= ethosu/
- obj-$(CONFIG_DRM_ACCEL_HABANALABS)	+= habanalabs/
- obj-$(CONFIG_DRM_ACCEL_IVPU)		+= ivpu/
- obj-$(CONFIG_DRM_ACCEL_QAIC)		+= qaic/
--obj-$(CONFIG_DRM_ACCEL_ROCKET)		+= rocket/
-\ No newline at end of file
-+obj-$(CONFIG_DRM_ACCEL_QDA)		+= qda/
-+obj-$(CONFIG_DRM_ACCEL_ROCKET)		+= rocket/
-diff --git a/drivers/accel/qda/Kconfig b/drivers/accel/qda/Kconfig
-new file mode 100644
-index 000000000000..0a124cad04f2
---- /dev/null
-+++ b/drivers/accel/qda/Kconfig
-@@ -0,0 +1,27 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Qualcomm DSP accelerator driver
-+#
-+
-+config DRM_ACCEL_QDA
-+	tristate "Qualcomm DSP accelerator"
-+	depends on DRM_ACCEL
-+	depends on ARCH_QCOM || COMPILE_TEST
-+	depends on RPMSG
-+	help
-+	  Enables the DRM-based accelerator driver for Qualcomm's Hexagon DSPs.
-+	  This driver provides a standardized interface for offloading computational
-+	  tasks to the DSP, including audio processing, sensor offload, computer
-+	  vision, and AI inference workloads.
-+
-+	  The driver implements the FastRPC protocol for communication between
-+	  the application processor and the DSP domains described by the
-+	  qcom,fastrpc devicetree binding. It integrates with the Linux kernel's
-+	  Compute Accelerators subsystem (drivers/accel/) and is intended to
-+	  replace the FastRPC driver in drivers/misc/. Both drivers bind the same
-+	  devicetree nodes, so only one of them can be built.
-+
-+	  If unsure, say N.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called qda.
 diff --git a/drivers/accel/qda/Makefile b/drivers/accel/qda/Makefile
-new file mode 100644
-index 000000000000..dbe809067a8b
---- /dev/null
+index dbe809067a8b..4f2f236086a4 100644
+--- a/drivers/accel/qda/Makefile
 +++ b/drivers/accel/qda/Makefile
-@@ -0,0 +1,10 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Makefile for Qualcomm DSP accelerator driver
-+#
-+
-+obj-$(CONFIG_DRM_ACCEL_QDA)	:= qda.o
-+
-+qda-y := \
-+	qda_drv.o \
-+	qda_rpmsg.o
-diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
+@@ -6,5 +6,7 @@
+ obj-$(CONFIG_DRM_ACCEL_QDA)	:= qda.o
+ 
+ qda-y := \
++	qda_cb.o \
+ 	qda_drv.o \
+-	qda_rpmsg.o
++	qda_rpmsg.o \
++	qda_soc.o
+diff --git a/drivers/accel/qda/qda_cb.c b/drivers/accel/qda/qda_cb.c
 new file mode 100644
-index 000000000000..f4430332ff6e
+index 000000000000..892d63676c98
 --- /dev/null
-+++ b/drivers/accel/qda/qda_drv.c
-@@ -0,0 +1,84 @@
++++ b/drivers/accel/qda/qda_cb.c
+@@ -0,0 +1,111 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+#include <linux/module.h>
++#include <linux/dma-mapping.h>
++#include <linux/of.h>
++#include <linux/of_device.h>
++#include <linux/of_platform.h>
 +#include <linux/slab.h>
-+#include <drm/drm_accel.h>
-+#include <drm/drm_drv.h>
-+#include <drm/drm_file.h>
-+#include <drm/drm_gem.h>
-+#include <drm/drm_ioctl.h>
 +#include <drm/drm_print.h>
-+
++#include "qda_cb.h"
 +#include "qda_drv.h"
++#include "qda_soc.h"
 +
-+static struct qda_session *qda_session_alloc(struct qda_dev *qdev)
++static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_node)
 +{
-+	struct qda_session *session;
++	struct qda_cb_dev *entry;
++	struct platform_device *pdev;
++	u32 dma_bits;
++	int ret;
 +
-+	session = kzalloc_obj(*session);
-+	if (!session)
-+		return ERR_PTR(-ENOMEM);
++	pdev = of_platform_device_create(cb_node, NULL, qdev->dev);
++	if (!pdev) {
++		drm_err(&qdev->drm_dev, "Failed to create CB device for %pOFn\n", cb_node);
++		return -ENODEV;
++	}
 +
-+	session->qda_dev = qdev;
++	/*
++	 * No driver binds to a context bank device, so nothing retries its DMA
++	 * setup: the IOMMU core does run dma_configure() for the device from
++	 * the platform bus notifier when it is added, but it discards a
++	 * deferral, which is what happens when the SMMU has not probed yet.
++	 * Run it here, where -EPROBE_DEFER can be reported to the caller, so
++	 * that dma-coherent, dma-ranges and the IOMMU link are in place before
++	 * any buffer is allocated from the bank. A bank that claims an IOMMU
++	 * but did not get a group would otherwise allocate from an address
++	 * space the DSP cannot resolve.
++	 */
++	ret = of_dma_configure(&pdev->dev, cb_node, true);
++	if (!ret && of_property_present(cb_node, "iommus") &&
++	    !device_iommu_mapped(&pdev->dev))
++		ret = -ENODEV;
++	if (ret) {
++		if (ret != -EPROBE_DEFER)
++			drm_err(&qdev->drm_dev, "DMA/IOMMU setup failed for %pOFn: %d\n",
++				cb_node, ret);
++		goto err_destroy;
++	}
 +
-+	return session;
++	dma_bits = qda_soc_dma_addr_bits(qdev);
++	ret = dma_set_mask(&pdev->dev, DMA_BIT_MASK(dma_bits));
++	if (ret) {
++		drm_err(&qdev->drm_dev, "%u-bit DMA enable failed for %pOFn: %d\n",
++			dma_bits, cb_node, ret);
++		goto err_destroy;
++	}
++
++	entry = kzalloc_obj(*entry);
++	if (!entry) {
++		ret = -ENOMEM;
++		goto err_destroy;
++	}
++
++	entry->pdev = pdev;
++	list_add_tail(&entry->node, &qdev->cb_devs);
++
++	return 0;
++
++err_destroy:
++	of_platform_device_destroy(&pdev->dev, NULL);
++	return ret;
 +}
 +
-+static int qda_open(struct drm_device *dev, struct drm_file *file)
++int qda_cb_populate(struct qda_dev *qdev, struct device_node *parent_node)
 +{
-+	struct qda_dev *qdev = qda_dev_from_drm(dev);
-+	struct qda_session *session;
++	struct device_node *child;
++	int ret;
 +
-+	session = qda_session_alloc(qdev);
-+	if (IS_ERR(session))
-+		return PTR_ERR(session);
++	for_each_available_child_of_node(parent_node, child) {
++		if (!of_device_is_compatible(child, "qcom,fastrpc-compute-cb"))
++			continue;
 +
-+	session->file = file;
-+	file->driver_priv = session;
++		ret = qda_create_cb_device(qdev, child);
++		/*
++		 * A bank that is only waiting for its SMMU is worth retrying
++		 * the whole probe for. Any other failure is confined to that
++		 * one bank: the channel comes up with the banks that did
++		 * work, because failing the probe only makes the DSP reopen
++		 * the channel again.
++		 */
++		if (ret == -EPROBE_DEFER) {
++			of_node_put(child);
++			qda_cb_unpopulate(qdev);
++			return ret;
++		}
++		if (ret)
++			drm_warn(&qdev->drm_dev, "Skipping context bank %pOFn: %d\n",
++				 child, ret);
++	}
 +
 +	return 0;
 +}
 +
-+static void qda_postclose(struct drm_device *dev, struct drm_file *file)
++void qda_cb_unpopulate(struct qda_dev *qdev)
 +{
-+	struct qda_session *session = file->driver_priv;
++	struct qda_cb_dev *entry, *tmp;
 +
-+	kfree(session);
++	list_for_each_entry_safe(entry, tmp, &qdev->cb_devs, node) {
++		list_del(&entry->node);
++		of_platform_device_destroy(&entry->pdev->dev, NULL);
++		kfree(entry);
++	}
 +}
-+
-+DEFINE_DRM_ACCEL_FOPS(qda_accel_fops);
-+
-+static const struct drm_driver qda_drm_driver = {
-+	.driver_features = DRIVER_COMPUTE_ACCEL,
-+	.fops = &qda_accel_fops,
-+	.open = qda_open,
-+	.postclose = qda_postclose,
-+	.name = QDA_DRIVER_NAME,
-+	.desc = "Qualcomm DSP Accelerator Driver",
-+};
-+
-+struct qda_dev *qda_alloc_device(struct device *dev)
-+{
-+	struct qda_dev *qdev;
-+
-+	qdev = devm_drm_dev_alloc(dev, &qda_drm_driver, struct qda_dev, drm_dev);
-+	if (IS_ERR(qdev))
-+		return ERR_CAST(qdev);
-+
-+	return qdev;
-+}
-+
-+int qda_register_device(struct qda_dev *qdev)
-+{
-+	int ret;
-+
-+	ret = drm_dev_register(&qdev->drm_dev, 0);
-+	if (ret)
-+		drm_err(&qdev->drm_dev, "Failed to register DRM device: %d\n", ret);
-+
-+	return ret;
-+}
-+
-+MODULE_AUTHOR("Qualcomm AI Infra Team");
-+MODULE_DESCRIPTION("Qualcomm DSP Accelerator Driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/accel/qda/qda_drv.h b/drivers/accel/qda/qda_drv.h
+diff --git a/drivers/accel/qda/qda_cb.h b/drivers/accel/qda/qda_cb.h
 new file mode 100644
-index 000000000000..c38d9849bb2f
+index 000000000000..070dc1de67a0
 --- /dev/null
-+++ b/drivers/accel/qda/qda_drv.h
-@@ -0,0 +1,96 @@
++++ b/drivers/accel/qda/qda_cb.h
+@@ -0,0 +1,29 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + */
 +
-+#ifndef __QDA_DRV_H__
-+#define __QDA_DRV_H__
++#ifndef __QDA_CB_H__
++#define __QDA_CB_H__
 +
-+#include <linux/device.h>
-+#include <linux/rpmsg.h>
-+#include <linux/types.h>
-+#include <drm/drm_device.h>
-+#include <drm/drm_drv.h>
-+#include <drm/drm_file.h>
-+
-+/* Driver identification */
-+#define QDA_DRIVER_NAME "qda"
-+
-+/**
-+ * enum qda_domain - DSP domain an rpmsg channel reaches
-+ * @QDA_DOMAIN_ADSP: Audio DSP
-+ * @QDA_DOMAIN_MDSP: Modem DSP
-+ * @QDA_DOMAIN_SDSP: Sensors DSP
-+ * @QDA_DOMAIN_CDSP: Compute DSP
-+ * @QDA_DOMAIN_GDSP: General purpose DSP
-+ *
-+ * Behaviour differs per domain in a few places, such as the DMA address
-+ * width of the context banks and whether unsigned protection domains are
-+ * supported. The compatible cannot express this: it names the SoC, and
-+ * every DSP on that SoC shares it. The domain is therefore resolved in the
-+ * probe, once, and the rest of the driver compares against these values.
-+ */
-+enum qda_domain {
-+	QDA_DOMAIN_ADSP,
-+	QDA_DOMAIN_MDSP,
-+	QDA_DOMAIN_SDSP,
-+	QDA_DOMAIN_CDSP,
-+	QDA_DOMAIN_GDSP,
-+};
-+
-+/**
-+ * struct qda_session - Per-open-file private data
-+ *
-+ * Allocated in qda_open() and stored in drm_file::driver_priv.
-+ */
-+struct qda_session {
-+	/** @qda_dev: Back-pointer to device structure */
-+	struct qda_dev *qda_dev;
-+	/** @file: The drm_file this session belongs to */
-+	struct drm_file *file;
-+};
-+
-+/**
-+ * struct qda_dev - Main device structure for QDA driver
-+ *
-+ * The DRM device is embedded as the first member so that container_of()
-+ * can recover the qda_dev from any drm_device pointer.
-+ */
-+struct qda_dev {
-+	/** @drm_dev: Embedded DRM device; recover via qda_dev_from_drm() */
-+	struct drm_device drm_dev;
-+	/** @rpdev: RPMsg device for communication with the remote processor */
-+	struct rpmsg_device *rpdev;
-+	/** @dev: Underlying Linux device */
-+	struct device *dev;
-+	/**
-+	 * @dsp_name: Name of the DSP domain, as given by @label
-+	 *
-+	 * Kept verbatim, instance number included, because user space
-+	 * matches a node to a DSP by this exact string and the legacy shim
-+	 * names its device nodes after it. Driver behaviour keys on
-+	 * @domain instead, so the DTB value is interpreted in one place.
-+	 */
-+	const char *dsp_name;
-+	/** @domain: Domain @dsp_name names */
-+	enum qda_domain domain;
-+};
-+
-+/**
-+ * qda_dev_from_drm - Recover qda_dev from an embedded drm_device pointer
-+ * @dev: Pointer to the embedded drm_device
-+ *
-+ * Return: Pointer to the enclosing qda_dev.
-+ */
-+static inline struct qda_dev *qda_dev_from_drm(struct drm_device *dev)
-+{
-+	return container_of(dev, struct qda_dev, drm_dev);
-+}
-+
-+/* Device allocation (uses devm_drm_dev_alloc internally) */
-+struct qda_dev *qda_alloc_device(struct device *dev);
-+
-+/* Core device lifecycle */
-+int qda_register_device(struct qda_dev *qdev);
-+
-+#endif /* __QDA_DRV_H__ */
-diff --git a/drivers/accel/qda/qda_rpmsg.c b/drivers/accel/qda/qda_rpmsg.c
-new file mode 100644
-index 000000000000..5407f9954e16
---- /dev/null
-+++ b/drivers/accel/qda/qda_rpmsg.c
-@@ -0,0 +1,122 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+#include <linux/array_size.h>
-+#include <linux/module.h>
++#include <linux/list.h>
 +#include <linux/of.h>
-+#include <linux/rpmsg.h>
-+#include <linux/string.h>
-+#include <drm/drm_print.h>
-+
++#include <linux/platform_device.h>
 +#include "qda_drv.h"
 +
-+static const struct of_device_id qda_rpmsg_of_match[] = {
-+	{ .compatible = "qcom,kaanapali-fastrpc" },
-+	{ .compatible = "qcom,fastrpc" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, qda_rpmsg_of_match);
-+
-+/*
-+ * The only place the @label value is interpreted. The trailing instance
-+ * number of names such as "cdsp1" distinguishes channels for user space,
-+ * not domains, so only the prefix is matched here.
++/**
++ * struct qda_cb_dev - Bookkeeping for one compute context bank device
 + */
-+static int qda_rpmsg_resolve_domain(const char *name, enum qda_domain *domain)
-+{
-+	static const struct {
-+		const char *prefix;
-+		enum qda_domain domain;
-+	} domains[] = {
-+		{ "adsp", QDA_DOMAIN_ADSP },
-+		{ "mdsp", QDA_DOMAIN_MDSP },
-+		{ "sdsp", QDA_DOMAIN_SDSP },
-+		{ "cdsp", QDA_DOMAIN_CDSP },
-+		{ "gdsp", QDA_DOMAIN_GDSP },
-+	};
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(domains); i++) {
-+		if (!strncmp(name, domains[i].prefix, 4)) {
-+			*domain = domains[i].domain;
-+			return 0;
-+		}
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static struct qda_dev *qda_rpmsg_alloc_and_init_qdev(struct rpmsg_device *rpdev)
-+{
-+	struct qda_dev *qdev;
-+
-+	qdev = qda_alloc_device(&rpdev->dev);
-+	if (IS_ERR(qdev))
-+		return qdev;
-+
-+	qdev->dev = &rpdev->dev;
-+	qdev->rpdev = rpdev;
-+	dev_set_drvdata(&rpdev->dev, qdev);
-+
-+	return qdev;
-+}
-+
-+/*
-+ * Registering a callback is what makes the rpmsg core create the endpoint
-+ * for this channel in rpmsg_dev_probe(), which the driver needs in order to
-+ * reach the DSP at all, so the callback is registered from the start and
-+ * drops the messages it has no use for.
-+ */
-+static int qda_rpmsg_cb(struct rpmsg_device *rpdev, void *data, int len,
-+			void *priv, u32 src)
-+{
-+	return 0;
-+}
-+
-+static void qda_rpmsg_remove(struct rpmsg_device *rpdev)
-+{
-+	struct qda_dev *qdev = dev_get_drvdata(&rpdev->dev);
-+
-+	/*
-+	 * Unplug before clearing @rpdev, so that nothing can observe the
-+	 * transport going away: the unplug stops new users from entering the
-+	 * driver and waits for the ones already inside it to leave.
-+	 */
-+	drm_dev_unplug(&qdev->drm_dev);
-+	qdev->rpdev = NULL;
-+}
-+
-+static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
-+{
-+	struct qda_dev *qdev;
-+	int ret;
-+
-+	qdev = qda_rpmsg_alloc_and_init_qdev(rpdev);
-+	if (IS_ERR(qdev))
-+		return PTR_ERR(qdev);
-+
-+	ret = of_property_read_string(rpdev->dev.of_node, "label", &qdev->dsp_name);
-+	if (ret) {
-+		dev_err(&rpdev->dev, "Missing 'label' property in DT node: %d\n", ret);
-+		return ret;
-+	}
-+
-+	ret = qda_rpmsg_resolve_domain(qdev->dsp_name, &qdev->domain);
-+	if (ret) {
-+		dev_err(&rpdev->dev, "Unsupported DSP domain '%s'\n", qdev->dsp_name);
-+		return ret;
-+	}
-+
-+	return qda_register_device(qdev);
-+}
-+
-+static struct rpmsg_driver qda_rpmsg_driver = {
-+	.probe = qda_rpmsg_probe,
-+	.remove = qda_rpmsg_remove,
-+	.callback = qda_rpmsg_cb,
-+	.drv = {
-+		.name = QDA_DRIVER_NAME,
-+		.of_match_table = qda_rpmsg_of_match,
-+	},
++struct qda_cb_dev {
++	/** @node: Entry in &qda_dev.cb_devs */
++	struct list_head node;
++	/** @pdev: Platform device created for the context bank node */
++	struct platform_device *pdev;
 +};
 +
-+module_rpmsg_driver(qda_rpmsg_driver);
-diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
-index 61eeca556c0f..054d6f030e7b 100644
---- a/drivers/misc/Kconfig
-+++ b/drivers/misc/Kconfig
-@@ -269,6 +269,7 @@ config QCOM_FASTRPC
- 	tristate "Qualcomm FastRPC"
- 	depends on ARCH_QCOM || COMPILE_TEST
- 	depends on RPMSG
-+	depends on DRM_ACCEL_QDA=n
- 	select DMA_SHARED_BUFFER
- 	select QCOM_SCM
- 	help
++/* Create a device for each context bank child node of @parent_node */
++int qda_cb_populate(struct qda_dev *qdev, struct device_node *parent_node);
++/* Destroy every context bank device created by qda_cb_populate() */
++void qda_cb_unpopulate(struct qda_dev *qdev);
++
++#endif /* __QDA_CB_H__ */
+diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
+index f4430332ff6e..6ecb6a966f68 100644
+--- a/drivers/accel/qda/qda_drv.c
++++ b/drivers/accel/qda/qda_drv.c
+@@ -65,6 +65,8 @@ struct qda_dev *qda_alloc_device(struct device *dev)
+ 	if (IS_ERR(qdev))
+ 		return ERR_CAST(qdev);
+ 
++	INIT_LIST_HEAD(&qdev->cb_devs);
++
+ 	return qdev;
+ }
+ 
+diff --git a/drivers/accel/qda/qda_drv.h b/drivers/accel/qda/qda_drv.h
+index c38d9849bb2f..54096799e01b 100644
+--- a/drivers/accel/qda/qda_drv.h
++++ b/drivers/accel/qda/qda_drv.h
+@@ -7,11 +7,13 @@
+ #define __QDA_DRV_H__
+ 
+ #include <linux/device.h>
++#include <linux/list.h>
+ #include <linux/rpmsg.h>
+ #include <linux/types.h>
+ #include <drm/drm_device.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_file.h>
++#include "qda_soc.h"
+ 
+ /* Driver identification */
+ #define QDA_DRIVER_NAME "qda"
+@@ -63,6 +65,10 @@ struct qda_dev {
+ 	struct rpmsg_device *rpdev;
+ 	/** @dev: Underlying Linux device */
+ 	struct device *dev;
++	/** @cb_devs: Compute context-bank (CB) child devices */
++	struct list_head cb_devs;
++	/** @soc_data: Per-SoC DSP integration parameters */
++	const struct qda_soc_data *soc_data;
+ 	/**
+ 	 * @dsp_name: Name of the DSP domain, as given by @label
+ 	 *
+diff --git a/drivers/accel/qda/qda_rpmsg.c b/drivers/accel/qda/qda_rpmsg.c
+index 5407f9954e16..ab815d13e4ae 100644
+--- a/drivers/accel/qda/qda_rpmsg.c
++++ b/drivers/accel/qda/qda_rpmsg.c
+@@ -7,11 +7,13 @@
+ #include <linux/string.h>
+ #include <drm/drm_print.h>
+ 
++#include "qda_cb.h"
+ #include "qda_drv.h"
++#include "qda_soc.h"
+ 
+ static const struct of_device_id qda_rpmsg_of_match[] = {
+-	{ .compatible = "qcom,kaanapali-fastrpc" },
+-	{ .compatible = "qcom,fastrpc" },
++	{ .compatible = "qcom,kaanapali-fastrpc", .data = &kaanapali_soc_data },
++	{ .compatible = "qcom,fastrpc", .data = &default_soc_data },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, qda_rpmsg_of_match);
+@@ -83,6 +85,7 @@ static void qda_rpmsg_remove(struct rpmsg_device *rpdev)
+ 	 */
+ 	drm_dev_unplug(&qdev->drm_dev);
+ 	qdev->rpdev = NULL;
++	qda_cb_unpopulate(qdev);
+ }
+ 
+ static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
+@@ -94,6 +97,10 @@ static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
+ 	if (IS_ERR(qdev))
+ 		return PTR_ERR(qdev);
+ 
++	qdev->soc_data = of_device_get_match_data(&rpdev->dev);
++	if (!qdev->soc_data)
++		return -ENODEV;
++
+ 	ret = of_property_read_string(rpdev->dev.of_node, "label", &qdev->dsp_name);
+ 	if (ret) {
+ 		dev_err(&rpdev->dev, "Missing 'label' property in DT node: %d\n", ret);
+@@ -106,7 +113,15 @@ static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
+ 		return ret;
+ 	}
+ 
+-	return qda_register_device(qdev);
++	ret = qda_cb_populate(qdev, rpdev->dev.of_node);
++	if (ret)
++		return ret;
++
++	ret = qda_register_device(qdev);
++	if (ret)
++		qda_cb_unpopulate(qdev);
++
++	return ret;
+ }
+ 
+ static struct rpmsg_driver qda_rpmsg_driver = {
+diff --git a/drivers/accel/qda/qda_soc.c b/drivers/accel/qda/qda_soc.c
+new file mode 100644
+index 000000000000..ffe0bb7a23cb
+--- /dev/null
++++ b/drivers/accel/qda/qda_soc.c
+@@ -0,0 +1,28 @@
++// SPDX-License-Identifier: GPL-2.0-only
++// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++#include "qda_drv.h"
++#include "qda_soc.h"
++
++const struct qda_soc_data kaanapali_soc_data = {
++	.dma_addr_bits_cdsp = 34,
++	.dma_addr_bits_default = 32,
++};
++
++const struct qda_soc_data default_soc_data = {
++	.dma_addr_bits_cdsp = 32,
++	.dma_addr_bits_default = 32,
++};
++
++/**
++ * qda_soc_dma_addr_bits() - DMA address width of a device's context banks
++ * @qdev: QDA device
++ *
++ * Return: Number of DMA address bits the DSP can address on @qdev
++ */
++u32 qda_soc_dma_addr_bits(const struct qda_dev *qdev)
++{
++	if (qdev->domain == QDA_DOMAIN_CDSP)
++		return qdev->soc_data->dma_addr_bits_cdsp;
++
++	return qdev->soc_data->dma_addr_bits_default;
++}
+diff --git a/drivers/accel/qda/qda_soc.h b/drivers/accel/qda/qda_soc.h
+new file mode 100644
+index 000000000000..b052964f11ae
+--- /dev/null
++++ b/drivers/accel/qda/qda_soc.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __QDA_SOC_H__
++#define __QDA_SOC_H__
++
++#include <linux/types.h>
++
++struct qda_dev;
++
++/**
++ * struct qda_soc_data - Per-SoC DSP integration parameters
++ *
++ * Selected by OF match on the fastrpc node; see qda_rpmsg.c.
++ */
++struct qda_soc_data {
++	/** @dma_addr_bits_cdsp: DMA address width of CDSP context banks */
++	u32 dma_addr_bits_cdsp;
++	/** @dma_addr_bits_default: DMA address width of all other context banks */
++	u32 dma_addr_bits_default;
++};
++
++extern const struct qda_soc_data kaanapali_soc_data;
++extern const struct qda_soc_data default_soc_data;
++
++u32 qda_soc_dma_addr_bits(const struct qda_dev *qdev);
++
++#endif /* __QDA_SOC_H__ */
 
 -- 
 2.34.1
