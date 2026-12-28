@@ -1,86 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499771;
-	b=3adI70VUdQddnmOkDM94lIFFpyRWMnGJdgZ0NTraJBaAvby/g4yUdlOzVNW7dgsBZC9t
-	 FwBy/fjn+/dMiknbcJ0Rwq/x5Jk5dznJtOGTwY5LTe1G0sPzGOswexCs5Io+9sZfuz4ys
-	 8vB69rw+g5nDwDxSkBzBfyBKG8Rayy4nHELDo5rTY2DO8LIit65IJVLws+2TaFtjP373V
-	 lPdg6N3IrPLTY6AE2vLmFlbr39S7xeGeG9xYFoB37njY63PFqrWZbKX9dUTUi5V/HG9E6
-	 6of+GuHCo+yrqKmXf9qHZ1DxNwgqakrmHu4kBkUeJl5wlD8QVQxA5lvppI+WuTZnTdA==
+	t=1798499940;
+	b=CAxN6qQwAmdH6cYFPyZnsE3GaMwfoLRfaHdhY8BexIXr9ZHuGjfTWB4M81opKscqi7v5
+	 Epl86sepd3LXKft++kaShX5M2fy5aYZYaItxhvg3VyLRTCe188Msft+o5od1GFgn/eevy
+	 btJQQtb3fFfUFOyVxKuDw/v5ouZy8WuBBecTlSmR0TF6qNHZ4RCOgViIEHqMq0+YAIJLR
+	 aFWDdl7KBtglR3G+om2L0ex1SRufvQ7m0kxFTuHLEDrtK7dAWcvmD1bbQbWcXfsH2u0+D
+	 ao1KA9SRmGPTgrU6zvgTyPmSF8S1KFE5CCODBV2ZaRDXz2vrk9wKgg1a+gX1TfjnABw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499940;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VBhUS+IH4a8KP3syfv03cvn2tw5HAT3Z+1OwiG7NyAY=;
-	b=mG9W5YF30qX2P97po8QXf6OSN8tO1ouLCErlUvVXy54DOeMm1K+haCrTxIBVNzNbE04Y
-	 v/ctLW9b2WPAQWSeq+ICZyIYAonsSq2I941la33dOUFX60snRpHyr2r3Ma+fq1gmtZlkT
-	 DUjvFpW0pkYr/Nn6iTHFx3YGAtDyyEiWrzWF06WosOBJi7AKwdS1McoLRM4WI7eA42tIs
-	 qnT/nJsWE6FHw03WO0rgEHZVB/zBqzgXc+brvyxAtJ56YjW1UDwguRaFilaX4x20EzbT3
-	 k5G5ZdZBN/lq3jDOPD+LSG9srq0vM+in5Qf0BMgH4r3ZAqI0iU/W7sINmDkfiuQyviw==
+	bh=cqEBagYaWKlks8EAFilOU0ELOts2Z9ryIaNBp5oj8yw=;
+	b=D0OM3pUqbTpo9EjpgPGLY2tcuqDBycgYBnHMQoiXwOwfts15rwFxxh3qJgIFu4gfU3fG
+	 oi0qZZ4A9r1G0YBSbvlDnrkEpP0BHkyKxmYw6ZKr9e1+aTxJHLcpyz7IBfKw2i/e+VP/K
+	 9sNwsT1lK7c/ZFMQitd84Hk22JJKEIio1HQVqU5dNbrex1MT0hLIWalOgVwAdnwc4xWug
+	 e1bIo13DWaWhzsHXFbnvGWw7NRDXiLNO4clLuEfyJA0IoQ0zL3c4edU7gPdsnhwwP4gxL
+	 TNP6O8HECXuWj87HlfDHWsGFjSFtqvlni5ZNU9AZJ7t8+GKo+40zwrONQ+R74+gM0EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linuxfoundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=Hc3KoKDg;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hbp7VRPK;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA41E606A330
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 23:16:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA41E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4D1606A330
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 23:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC4D1606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=Hc3KoKDg
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8686f509cc1so170321a34.0
-        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 15:16:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hbp7VRPK
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so39767035e9.2
+        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 15:18:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1798499770; x=1799104570; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VBhUS+IH4a8KP3syfv03cvn2tw5HAT3Z+1OwiG7NyAY=;
-        b=Hc3KoKDgPoE3v5rE2quItevDyKk5cLynsJBprX3gm0A9wiPLJlSTILL8JrdP+86BC3
-         5ubRHJIQGZHBoL4uzceJsgMd7NBjOrbPe0r/suIOv8IOnidseidgH5Y9CgpyAIBQVnzI
-         X8pE9LyJNXjRYxKdJst0zwG02iE887nkmEwgE=
+        d=gmail.com; s=20260707; t=1798499938; x=1799104738; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cqEBagYaWKlks8EAFilOU0ELOts2Z9ryIaNBp5oj8yw=;
+        b=Hbp7VRPKQiYm7T/5qUW9KAup5jC11f9s6yKkWyG77WytndLeVAsYTnhkwS+zI2Y9Qm
+         zAfeoSmn9524TfFmYLtZcwwGf6gBe48/FB4NI/kOuNnGTSqh/Z5bg46dklPd0VWDXIFs
+         c2Rv+Ont/XGOyq0OLoAw8Lce9iubN4ABcId/ojd0hYTDhmkO0cTWsqLGVL0IP/3kn0zt
+         pUXWTeNhHkWa16UCTeG8WWdfz/8xOc9MeoDmTctaJinsLvjbjPuFOw60xlmIHcCTtxsy
+         xawmIxNoY6aUiXRmt+IQZ2+CfmNoCDwx9C064FcSVOgnWzD+KUEE3GdwxRH9ea6bQoGi
+         rDLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798499770; x=1799104570;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798499938; x=1799104738;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VBhUS+IH4a8KP3syfv03cvn2tw5HAT3Z+1OwiG7NyAY=;
-        b=ArnBXdoUzFl0gwkdWvW70DjqnhdFfYj5rStgXYnoOv39+ik/TT/Ut8/nyg1nWxFyDR
-         U6RB/Lg+xIeoQijDAcWDq1LWZ+KZ3u+hpS7oKjUGlq7W90upkZYG/wQBGNovoPupUaD/
-         OE06Ebo3cUxUug7vCWOOzaE4Jp/9LZS3Q/hYhimvP905DIi+vwHMTA+EBGyTTQWsUXef
-         kJBjjPM6QItoecDNLvcp8Q8Q4G2lt+tcYudGqIraUlS/EXQf6xoxtkepVZwiM9laeHVM
-         XxkqukI9r2Sf/Pfr6xeQLzlhJo6gJ376wJV9UxQFFnpccAYYH7nzIpTekGZc+vVucgVR
-         8Tvg==
-X-Forwarded-Encrypted: i=1; AL+hErFwS8C7dMHIPJwu2lcTpVIILPSqxqMgX1I1x/NytG+gmzrWZt3t5j+cz54dJxjbynnxGZUDWByHDbo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBb3jpqgJZNf+uNwErxo4yl3xIDixsCjJ6EU1O60qM1Qrrq+7N
-	dFew2gcprBVnpWUxILFycpxb2hizqCe36QfR6zf1/ydgJ/R6nlvPuYCWHZhfdCLYhvgSSoSxesH
-	8429q4hY=
-X-Gm-Gg: AZFdTZeJ/Y8us028zKtPEtKAqQqPlYqUXDlJiPUgo2eRMdZZIwWXDFa+61YIM6NyYd3
-	hXIympPgIn3CNUNxk5KMTupNcunDnSBnXg4EGnjweerNEo4CS1bMEZWUZtj7OpE3+v/07iO9oSA
-	7XsS7uKDFwwlPeG+9vvC0ZuPvQkotohq5h8gxpG+7lN5/OK/j1Js2qcWkag/yjKt/P1oaFO9JOl
-	YjFw0LleNeUIJv4RspR0jT9xiKfm8C2BV4CsN6/lPoos9q7Z8OL2EQ/3mrFAx/zopjfsdHWmGwo
-	BMEClpOCgOwc+3MtY/BIm0b42vO9vHGZJNo3wLw3es9YcShPz35JemcfP9kOr9gtg5pzdikU9ke
-	TzHX71O4yJ4dTsebPojrDuV1SFynBa61VAmGdXgtMSI9OT7CnwVrVEwOE9S38cqmRxkVf2gmabf
-	/npfmsIK6bw/FrvxNkeBLoxpR+q0jckkcw2AvH+nVbiOwWH7TftnOe6WN1kpQRuhWDgRxKGzEWf
-	LBg8/5hQUb5z+JrKY4iWd1B6TUEfUVOdw8qk5XjsA1PIex84SFD2F/LVOsQznHbBjeYLleosQl6
-	hC9zkveDYs3GdosVzrH71JDZ2t/7yWF3FW2McILJL3362atXfUs8NMUUuEzD
-X-Received: by 2002:a05:6830:440d:b0:868:5a47:2665 with SMTP id 46e09a7af769-8685a472b03mr4416890a34.11.1798499769733;
-        Mon, 28 Dec 2026 15:16:09 -0800 (PST)
-Received: from [192.168.1.128] ([38.15.57.99])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664cfffe76sm29367260a34.3.2026.12.28.15.16.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 15:16:09 -0800 (PST)
-Message-ID: <fa3df368-bc38-4df4-953d-3aecc48086dd@linuxfoundation.org>
-Date: Mon, 28 Dec 2026 16:16:06 -0700
+        bh=cqEBagYaWKlks8EAFilOU0ELOts2Z9ryIaNBp5oj8yw=;
+        b=Jwj0y1iDEvyX9fX1wDpIV+MMxhavp8IjII9WvVqtQJ2x3p8lwY72NCJqxjclFCBahE
+         Xw8IVkeATuTofjmxIbaAobrwlaZ9TdoCuZzPmOot69DNMYLz2QeKRsq8nS781jB7yZrB
+         F8qX/6+XnVkJuKy8zu7SJ55rh9vG1lTZl+N0+2gC9Ox9tpPYg4SQPfqOrd8L0C5WrSu6
+         +Jjpg3ewbZWQxjkHeuX9geOCYZEjgCHfhYwXBehEFGlHj0cGwPFThNqZca21FB98NJT6
+         RCiALrowN9iAXm65F52UBoYnoNwyDd/eIXtUalqTeoNFwaQftA9dRQ9jtmriQ29Za6Vq
+         Wr8A==
+X-Forwarded-Encrypted: i=1; AL+hErEs1NCR6ULolIPZuScqt6QmtwQe4b3RdPda+LwBFWzcV26R8JT9GGqh92jvpfk9NVsxXay7Npto7/4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE82JQW7Yp1W/fk2CCDFdc2pxfBgL3JEJmJk1RHlcxFiErCs/WD
+	U9f9OWz7JDxxaj9LaavuKp3I3jopl4B54DM8p5JMUVMcYjTaDGXF2vgtZLvnCc/Me0I=
+X-Gm-Gg: AZFdTZdEw5eoolDOR5HLhImEccbO6BTXD9lUugi7I3lxiOn3Mu6r0eFy4zzcx4ycVs4
+	XicODCUqFGIu/dZRdzsaP/wKHbwpdu4JkHQB7rBVJXhdeuh7qNmq74cbiMC/gTaM3bltsRj7GOL
+	MpVxmp3zDPgogNBTKVgac7+oVUMBFy3xxW6zVFVbjW2+YpYAZz5MvO1wYNDVqI30sixK2E2IgNT
+	gTFQd5MVkBEvlbi7kVhnZd76Lo2uFKbUwY/clrc7T9mAPfZn90T+nBbt99239YI0k1oZAu9ksXB
+	ZMYprgjcxlhrjweh+yhqCRduqluK4RxE3bcKrbQ60H94lBDGTqCUB/xFEPLyJB04daWnf4xMZmg
+	UMIRZciw4pE1jgSrqzr5vXOqgdErvAv6s2ZyG/kNSMyuSIuzzOrUAKePgki2JWN4GVD9mhvWTof
+	Kog4Rc06z5w4X8PBNC5WEphGVf0qoUVLBH1kHtSW4be+d3o7d9Lw8JBdobBvEqOQeiAR67BLo+N
+	LZjO3jLaOtE10jjoDIxvZFraKI8uaOiwv1ubRBxyILuwDLLnZ6KQyAZkAkEZHr7OAkA+0tGrpK4
+	i+C4ZzTV4CmcnDQ10t3sYV2eXM7DxIeM3+akrrkchPcPbyhQHvWMCEb7X2kLEi2A1QTXnr/rvGG
+	IgJKXC8T6PBk/YDMVTk2Sb4dXbov7XCxzQI5ekWojxb5nsJXlDThAtK2+n0Fe2wkTOSxbBtYQJn
+	MtDVLfJuE=
+X-Received: by 2002:a05:600c:474a:b0:4a2:d99:3171 with SMTP id 5b1f17b1804b1-4bdcf8b0ab4mr372832475e9.23.1798499938127;
+        Mon, 28 Dec 2026 15:18:58 -0800 (PST)
+Received: from Lenart-PC.local.wgn.si ([2a00:ee2:300:4d00::b27])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm732908965e9.9.2026.12.28.15.18.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 15:18:57 -0800 (PST)
+From: Lenart Kos <koslenart@gmail.com>
+To: "Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org
+Cc: "H. Peter Anvin" <hpa@zytor.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] Documentation/amd-debugging: Document gpiolib_acpi.ignore_wake
+Date: Tue, 29 Dec 2026 00:18:53 +0100
+Message-ID: <20261228231853.88852-1-koslenart@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -90,62 +105,67 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Acceptance criteria for documentation translations
-To: Linus Torvalds <torvalds@linux-foundation.org>,
- Jonathan Corbet <corbet@lwn.net>
-Cc: ksummit@lists.linux.dev, linux-doc@vger.kernel.org,
- Konstantin Ryabitsev <mricon@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>
-References: <87jykt5gxw.fsf@trenco.lwn.net>
- <CAHk-=whitYciZP__acsGft4ofZQQYQuSzt=MVwVHZgEtwwNqEA@mail.gmail.com>
-Content-Language: en-US
-From: Shuah Khan <skhan@linuxfoundation.org>
-In-Reply-To: <CAHk-=whitYciZP__acsGft4ofZQQYQuSzt=MVwVHZgEtwwNqEA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/28/26 12:56, Linus Torvalds wrote:
-> On Mon, 28 Dec 2026 at 11:44, Jonathan Corbet <corbet@lwn.net> wrote:
->>
->> Whether these new translations should be accepted, though, is not
->> entirely obvious to me.  A translation effort that brings together a
->> community that works to create high-quality documents using consistent
->> terminology in the target language brings value to the kernel.  Somebody
->> who just uses an LLM to crank out a bunch of text in a different
->> language brings little that cannot be had by anybody with a web browser
->> now.  That kind of translation just seems like a way to fill
->> Documentation/ with low-quality text that quickly goes obsolete.
-> 
-> Yes. I think in the current situation, we could actually go further -
-> it would actually be a lot better to set up some kind of "automated
-> translation" tree instead of having _any_ translations in the kernel
-> and have it also exposed.
-> 
-> I'm not suggesting everybody would translate into their own language
-> on their own - even though google will typically do it for you -
-> because obviously that would be very wasteful and not everybody would
-> have the resources to do a good translation anyway, but it feels
-> actively silly to have multiple translations in the kernel sources at
-> all given how good machine translation has become.
-> 
-> Adding Konstantin because docs.kernel.org would be the obvious place
-> for it, and already has that language selector - but it would just be
-> done slightly differently in the backend.
-> 
-> Creating a git tree of automated translations of our docs - perhaps by
-> language, so that people could get only the version *they* care about
-> and have them offline - and is incrementally updated every release
-> would not seem to be overly complicated or necessarily need tons of
-> token resources.
+The guide explains how to find the device behind a spurious GPIO wakeup,
+but not how to stop that GPIO from waking the system. Describe the
+gpiolib_acpi.ignore_wake= option for this.
 
-A timely thread. We have documentation in other places in the tree,
-e.g: cpupower manpages tools/power/cpupower/man
+The section applies to S3 as well, so drop s2idle from its title.
 
-I have accepted translations in the past after they have been reviewed
-by native speakers. I have a patch sitting in my Inbox that adds yet
-another translation. Would it make sense to expand this approach to
-documentation spread across the tree?
+Drafted with the help of an AI assistant (Claude).
 
-thanks,
--- Shuah
+Signed-off-by: Lenart Kos <koslenart@gmail.com>
+---
+
+Notes:
+    Changes in v2:
+    - Fold the text into the existing GPIO section and rename it (Mario)
+    - Clean up the commit message (Mario)
+    - Shorten the text and reuse the GPIO 59 example
+    
+    On a Lenovo Legion Pro 5 16ARX8 this option stops GPIO #4 from waking the
+    system. Tested with S3 only.
+    
+    v1: https://lore.kernel.org/all/CAFdvZNtFYLX4_=T6d3LOdPwQXGjrVAe9Ym6Th_ZMtc=sL1cFMA@mail.gmail.com/
+
+ Documentation/arch/x86/amd-debugging.rst | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/Documentation/arch/x86/amd-debugging.rst b/Documentation/arch/x86/amd-debugging.rst
+index 6ebb3c862..fcfd8cf04 100644
+--- a/Documentation/arch/x86/amd-debugging.rst
++++ b/Documentation/arch/x86/amd-debugging.rst
+@@ -74,8 +74,8 @@ needed.  These commands can enable additional trace data: ::
+   # echo 0x0800000f | sudo tee /sys/module/acpi/parameters/debug_level
+   # echo 0xffff0000 | sudo tee /sys/module/acpi/parameters/debug_layer
+ 
+-Spurious s2idle wakeups from a GPIO
+-===================================
++Spurious wakeups from a GPIO
++============================
+ 
+ If a GPIO is active when waking up the system ideally you would look at the
+ schematic to determine what device it is associated with. If the schematic
+@@ -131,6 +131,16 @@ to determine what PCI device that actually is. ::
+ 
+ So there you have it: the PCI device associated with this GPIO wakeup was ``0000:c2:00.4``.
+ 
++If the GPIO should not wake the system, its wakeup can be disabled with the
++``gpiolib_acpi.ignore_wake=`` kernel command-line option.  It takes a comma
++separated list of ``controller@pin`` entries, with the pin in decimal.  For
++GPIO 59 of the AMD GPIO controller: ::
++
++  gpiolib_acpi.ignore_wake=AMDI0030:00@59
++
++The ``_EVT`` handler of the GPIO still runs while the system is awake.  This
++works for both s2idle and S3.
++
+ The ``amd_s2idle.py`` script will capture most of these artifacts for you.
+ 
+ s2idle PM debug messages
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.98.0
+
