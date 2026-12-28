@@ -1,60 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471837;
-	b=x+HIJYD+HqwAuK/i8SGyN9ZykYPRq0tHmUeMyYN8sl9RGyRzToOUqb2ERbvdsPqSOjZD
-	 N1Ce3qQ9N88swtZs5U5kXBlSM5jGcZTPOnCGrRkblREeG5p+ACGxa42Aa7LomZ1AKeaNE
-	 rjRxBAOXFqYdxk24XkFKudu5VNs8tbuaQzeDUWAde1+ufQKUFQ8mRqq5etbhkpMJ6PnTQ
-	 vXWfbEX3VtcrxMvrSIxkaCSx3pS7aukKdGGi4oNSIDHGV9a/tUPcYn5omTDF1AkHVXHkY
-	 v1vrE1RA/30I3+Yo9uMyToYZkY1aNPuhsLRm/6+qH7iqExDMjIP1P+fZfdXyljHPSxQ==
+	t=1798474121;
+	b=bb9BZwez5CIqJYN1u5/rvg7v/lhV0DDuZeNYrCYwkhLcgtCYMlzqImtye4K2zSPqzE/v
+	 Q3cwzCF0nCKqmTxMVljMK8PgLd1PIVFZg4O3Ob/zkgraSS6zTSGUPr4x3TBzN1Y3dztm6
+	 4cZLyQqwnUXh8STx+IucB0xDPN3f30P0TWaQRqBT1rBmTeYInq/WzDx4MHy4JiSaMcCzA
+	 Z8ZnCq7+1mt3VRaUG0AZmiCK+B3Jz4Xy6uyOtTyvvA5B+a9KVzp3+tePvtnyZJ4z/7X7u
+	 /BQQ8Dg/rup0jc6+tpwQ/Uf0zwKveH3jnigIdlcPfwc31DjHBx2l/o5FQZ10UDqQgiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471837;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
-	b=xZqPvr5SAFP+zrm8qutuM7l1yNUiWbiEbiHLPWWGWcomBXQDb3GKUWmdBZLX4GFCpGmR
-	 RMS6cTfc7og37N70RRkIqZY76N1MyDxiWBkP3FfcBv7uk7+U+7tSEv/uFrCp+QBZ/YQpA
-	 barPb/DSI6iKHFhrc/MSvOe09JayjLfh929JhIC1ncm8KrU7eOH16F02+QW0yhBasaGwW
-	 5nWcHCbwV+TY9wjbbdslESvFAJ6zWg63u2aG3+D0H1NWb305JhszvXs1zbVQcEzLMt3Wq
-	 qFgJrvtF0xnP3nAJCOWnUvuaIJy2xLNvRlEIokKbJxuLMocRa9fkBkdXWZ9J1LIH1ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474121;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=RCRU33y8EVklyX8RSdw2tXrfwakopmVADqWrV9hXZ5I=;
+	b=GsZPVZJtXbKwcH8W4mtcsp/JvlO+jmqh4tktcjsBX4mK5TB2RSuCXbAlX+c+SUMmVJeI
+	 ZUA8L0bKh5nFr4gFnx6/mpGylshEfWFJ18d9aDG/7ls3uFLSig4lim2WW9DPSTLHS3R04
+	 3z/+aYlD/hZqSD9R+UNOEkZi3yIVqPKAmSV8HCXcklHJgUePeAM7k3j6JckM1n+HDJTst
+	 aataVwhOiUT9DAjG3dH3DvzefsDMYG6gvuSmM/XUzkUXL02+zTbjvbCOwcxPzPcx8uAJt
+	 MHZv+klAvAinaB7lnIN3DuUlg/cMeSmYG1dQEQIz3TtX6K+xlr+zHTRAjiuK7w5vhdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvueAoCV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644A7606A335;
-	Mon, 28 Dec 2026 15:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 644A7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A689B606A31F;
+	Mon, 28 Dec 2026 16:08:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w;
-	Mon, 28 Dec 2026 15:30:34 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798471834;
-	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=I8H714R76Rd0NjLkjQ4nyrXZKiNy/ihDkEgQM/7lEijWA4+fKzMeb3DPYQev3W2vH
-	 Ba0JL/cv4MsRmYwppJRdRS5KTtRvx3UHd2slB6NBNtglLWGUlkQwsJBkMG9rRDooqV
-	 4U4XVsEIvn4jnvPL2/CB+xeEDYhozFVVfzTN6JFo=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113~1dJqdFXBA2124921249eucas1p1Y;
-	Mon, 28 Dec 2026 15:30:33 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228153031eusmtip17721d89d6f7ffe33bef8b6e5adacc00c~1dJogy9bl2546225462eusmtip1x;
-	Mon, 28 Dec 2026 15:30:31 +0000 (GMT)
-Message-ID: <6cb8cee1-ab47-4b11-ab32-40cbfaa8756b@samsung.com>
-Date: Mon, 28 Dec 2026 16:30:31 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvueAoCV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2471F000D9;
+	Mon, 28 Dec 2026 16:08:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798474121;
+	bh=RCRU33y8EVklyX8RSdw2tXrfwakopmVADqWrV9hXZ5I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dvueAoCV61o+EaX2smXrb3LfYwmbL3ZMXBMoDm9yPGPP6Su2A9EAaRb7eLsRwEVUJ
+	 TaqlIYshOK0vWeM7+0J+oaIGUJhWzpt1d19WG7Jnrh1IlI5O/hfNuzVXrhKK9n99pP
+	 T4tcqwpYWCc/K+r4bKlDSm4fqLdzsy9gm1tsiBadQh5IuFhMTIQAg5lXn3uRwVCTh+
+	 N5WA0O1xzXveSxg097xfaafi03w9g45gjUaOSdAIYoBB+JK5Dkjky31Es5pXL0kxx1
+	 yAh0+H8aQ91rvq2uS5cHNFTJUtWZZTfL9EOMTaJIQGjoOmNFMa4ey1vhgG/MW9M1ky
+	 MIwutVtKy0kQg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xiDH4-0000000Fy0m-2RO9;
+	Mon, 28 Dec 2026 16:08:38 +0000
+Date: Mon, 28 Dec 2026 16:10:54 +0000
+Message-ID: <87pkulmlm9.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Haseeb Ashraf <haseebashraf091@gmail.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev,
+	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v2 1/5] KVM: arm64: timer: Make the cycles to ns conversion overflow safe
+In-Reply-To: <f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
+References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
+	<f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -63,146 +90,127 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/18] lib/lz4: stop forking upstream LZ4, vendor it
- instead
-To: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
-	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
-	Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>, Chao Yu
-	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, Eric Biggers
-	<ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, David
-	Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>,
-	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
-X-EPHeader: CA
-X-CMS-RootMailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
-References: <CGME20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3@eucas1p1.samsung.com>
-	<20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
+On Mon, 28 Dec 2026 07:04:12 +0000,
+Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
+> 
+> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> 
+> kvm_counter_compute_delta() converts the distance to a guest deadline
+> from counter cycles to nanoseconds with cyclecounter_cyc2ns(), whose
+> 64-bit multiplication can wrap for a far-away deadline, such as an
+> all-ones CVAL. This can produce a short timeout or zero for an unexpired
+> timer. The nanoseconds may also not fit in a ktime_t.
 
+Why does it matter that this does not fit ktime_t? Don't you think it
+is valuable to explain it?
 
-On 12/10/26 22:04, Michal Wilczynski wrote:
-> The in-kernel LZ4 is a fork. The decompressor was last synced with
-> upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
-> hand. Upstream has made over 600 commits against lib/ since, and the gap
-> is maintained one cherry-pick at a time.
 > 
-> That has left real bugs in place: for example, the forked
-> LZ4_decompress_fast() has no bounds checks on its input, so corrupted
-> input reads past its end and before the output buffer.
+> Fall back to a wide multiplication when cyc2ns() would overflow, and
+> bound the result so that it is nonzero for an unexpired timer and can
+> be added to the current time. Preserve the existing conversion for
+> ordinary deadlines.
+
+What is ordinary? Do you mean non-overflowing?
+
 > 
-> This series vendors the upstream sources unmodified and adapts them at
-> build time, so a re-sync becomes a directory copy:
-> 
->   upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
->   upstream/lz4hc.c, upstream/lz4hc.h
->   lz4_deps.h                        the build environment
->   lz4_kernel_api.h                  hands the LZ4 names back
->   freestanding/                     ISO C headers -nostdinc drops
->   lz4_compress.c                    the kernel's entry points
->   lz4_decompress.c
->   lz4hc_compress.c
-> 
-> 
+> Fixes: 53e724067a4e ("ARM: KVM: arch_timers: Add guest timer core support")
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 > ---
-> Michal Wilczynski (17):
->       lib/decompress_unlz4: use LZ4_decompress_safe() before boot
->       lib/lz4: remove LZ4_decompress_fast() and its variants
->       lib/lz4: add lz4hc_mem_compress()
->       zram: lz4/lz4hc: size the streams by the library's constants
->       f2fs: size the lz4hc context by the compression level
->       lib/lz4: import upstream LZ4 sources verbatim
->       lib/lz4: take upstream's larger in-place decompression margin
->       lib/lz4: take upstream's rename of the local variable current
->       lib/lz4: take upstream's lz4hc pattern analysis rework
->       lib/lz4: take upstream's lz4hc hash chain search without a dictionary
->       lib/lz4: add the build environment for the vendored sources
->       arch: boot: put the LZ4 freestanding headers on the decompressor path
->       lib/lz4: switch the compressor to the vendored sources
->       lib/lz4: switch the HC compressor to the vendored sources
->       lib/lz4: switch the decompressor to the vendored sources
->       lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
->       MAINTAINERS: add an entry for the LZ4 compression library
+>  arch/arm64/kvm/arch_timer.c | 43 +++++++++++++++++++++++++++++--------
+>  1 file changed, 34 insertions(+), 9 deletions(-)
 > 
-> S. Biplab Raut (1):
->       lib/lz4: add KUnit tests for compression and decompression
-> 
->  Documentation/filesystems/f2fs.rst   |    2 +
->  MAINTAINERS                          |   10 +
->  arch/alpha/boot/compressed/Makefile  |    3 +
->  arch/arm/boot/compressed/Makefile    |    3 +
->  arch/mips/boot/compressed/Makefile   |    4 +
->  arch/parisc/boot/compressed/Makefile |    3 +
->  arch/s390/boot/Makefile              |    3 +
->  arch/x86/boot/compressed/Makefile    |    3 +
->  drivers/block/zram/backend_lz4.c     |    6 +-
->  drivers/block/zram/backend_lz4hc.c   |   13 +-
->  fs/f2fs/compress.c                   |    2 +-
->  include/linux/lz4.h                  |  261 +--
->  lib/Kconfig                          |   15 +
->  lib/decompress_unlz4.c               |   22 +-
->  lib/lz4/.kunitconfig                 |    5 +
->  lib/lz4/Makefile                     |   17 +-
->  lib/lz4/freestanding/limits.h        |   14 +
->  lib/lz4/freestanding/stddef.h        |   15 +
->  lib/lz4/freestanding/stdint.h        |   14 +
->  lib/lz4/freestanding/string.h        |   14 +
->  lib/lz4/lz4_compress.c               |  946 +----------
->  lib/lz4/lz4_decompress.c             |  724 +--------
->  lib/lz4/lz4_deps.h                   |  119 ++
->  lib/lz4/lz4_kernel_api.h             |   34 +
->  lib/lz4/lz4defs.h                    |  247 ---
->  lib/lz4/lz4hc_compress.c             |  799 +--------
->  lib/lz4/tests/Makefile               |    2 +
->  lib/lz4/tests/lz4_kunit.c            |  912 +++++++++++
->  lib/lz4/upstream/lz4.c               | 2955 ++++++++++++++++++++++++++++++++++
->  lib/lz4/upstream/lz4.h               |  873 ++++++++++
->  lib/lz4/upstream/lz4hc.c             | 2348 +++++++++++++++++++++++++++
->  lib/lz4/upstream/lz4hc.h             |  402 +++++
->  32 files changed, 8038 insertions(+), 2752 deletions(-)
-> ---
-> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-> change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
-> 
-> Best regards,
+> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+> index b2c5ba4..da5546f 100644
+> --- a/arch/arm64/kvm/arch_timer.c
+> +++ b/arch/arm64/kvm/arch_timer.c
+> @@ -28,6 +28,7 @@ static unsigned int host_vtimer_irq;
+>  static unsigned int host_ptimer_irq;
+>  static u32 host_vtimer_irq_flags;
+>  static u32 host_ptimer_irq_flags;
+> +static u64 cyc2ns_max_cycles;
 
-Hi,
+So here's a nice global variable...
 
-Upstream LZ4 has released v1.12.0, which contains the four upstream
-commits patches 7-10 carry. When I'm back on 7 January I'll send v5,
-rebased on v7.5-rc1 and importing v1.12.0 directly, so those four
-patches go away.
+>  
+>  static DEFINE_STATIC_KEY_FALSE(has_gic_active_state);
+>  DEFINE_STATIC_KEY_FALSE(broken_cntvoff_key);
+> @@ -239,20 +240,40 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
+>  	return IRQ_HANDLED;
+>  }
+>  
+> +static u64 kvm_counter_cycles_to_ns(struct arch_timer_context *timer_ctx,
+> +				    u64 cycles, const struct timecounter *tc,
+> +				    u64 max_cycles)
 
-Best regards,
+... and here's a seemingly unrelated parameter...
+
+> +{
+> +	const struct cyclecounter *cc = tc->cc;
+> +	u64 ns;
+> +
+> +	if (cycles <= max_cycles) {
+> +		ns = cyclecounter_cyc2ns(cc, cycles, tc->mask,
+> +					 &timer_ctx->ns_frac);
+> +	} else {
+> +		u64 ns_per_cycle = (cc->mult + BIT_ULL(cc->shift) - 1) >> cc->shift;
+> +
+> +		/*
+> +		 * A far away deadline, for which cyc2ns() would overflow. Do
+> +		 * the multiplication wide instead, once the cycles have been
+> +		 * limited so that the result fits in 64 bits.
+> +		 */
+> +		cycles = min(cycles, div64_u64(U64_MAX, ns_per_cycle));
+> +		ns = mul_u64_u32_shr(cycles, cc->mult, cc->shift);
+> +	}
+> +
+> +	/* An unexpired timer must not look expired, nor overflow a ktime_t */
+> +	return clamp_t(u64, ns, 1, KTIME_MAX / 2);
+> +}
+> +
+>  static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+>  				     u64 val)
+>  {
+>  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+>  
+> -	if (now < val) {
+> -		u64 ns;
+> -
+> -		ns = cyclecounter_cyc2ns(timecounter->cc,
+> -					 val - now,
+> -					 timecounter->mask,
+> -					 &timer_ctx->ns_frac);
+> -		return ns;
+> -	}
+> +	if (now < val)
+> +		return kvm_counter_cycles_to_ns(timer_ctx, val - now,
+> +						timecounter, cyc2ns_max_cycles);
+
+... and the parameter can only take the global variable...
+
+>
+>  	return 0;
+>  }
+> @@ -1454,6 +1475,10 @@ int __init kvm_timer_hyp_init(bool has_gic)
+>  		return -ENODEV;
+>  	}
+>  
+> +	/* The most cycles that cyc2ns() converts without overflowing */
+> +	cyc2ns_max_cycles = div_u64(U64_MAX - timecounter->mask,
+> +				    timecounter->cc->mult);
+> +
+
+... which takes a single possible value.
+
+This is all in great taste.
+
+	M.
+
 -- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+Jazz isn't dead. It just smells funny.
