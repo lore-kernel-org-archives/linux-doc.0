@@ -1,62 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462711;
-	b=rpZg9RMNUD9rS8Q1DsOPCgGtl7R7vHid0wvvdsE2fx4l2ZEaG6KKM0e96k28QfJx8Fjv
-	 h2nxYdMWJLcT3j5bf2rcCdtR1zj8Kbk5rf8YAG5RsU43gxthcvPhUy4cpWq/FMU6ehjtW
-	 /w0kzAvzjqPyO7rc5yqynpLU7Y6jmCYOtkk7jpFNkqeAsti69LMobN+XAYwVrc5/rMVmC
-	 tz1S3Taq94jkjPtwiEaa48xuJvgm73HjH+38YKHus2pAmaB3t6r9DEHAfqL/KcCNFTWBo
-	 OkWU7qYItR4//wCsaWMP+svkpngLGHlqCsr5Hh2v2iaRtuPO7b+rrMkgX8i2Nwvp/bQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462711;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=QyI6/nkyfCTe2Fd3v053LIMA6CBiMrckHBKxzrZgqdg=;
-	b=usPd5PbTIhG6mtQdefBQBJg3Cr70TRonti/xV/m1HwtCqjM2ndcHRyM2W20L9d1G1J4x
-	 SsclLjgyLwyy+XjaXqF7uIY9YDCUm1uqJ/M4E9y49Fl1OMR78DzAmbIY4GXwN9eHwJGca
-	 g+JZGQo8/I1HqG5IztKmSgkwJvc9m4GnHUyXXcDCd0ODlw0BnX7SbF/VRMrYJQlkMbHJW
-	 SYHbTR/uKJCKtrOdVIu32Z9ekDxkb1w8ObI2aBd6zlWMkd602a/ylGXdQVQ0zImCPxVt8
-	 jUITDagNe9947FFxl+KJ/GSVFIZQSfU5BmpQ0yhaK5SGR9U+Fstt+fwo8Y3RsaV5cWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RaQGS+lH;
-	arc=none smtp.remote-ip=91.218.175.1
-Received: from out-1.mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.57
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798462736;
+	b=YIxDB7fJ2gWJj/cqykgrkvKkGFDOpn3YaRsppFoICqDSlvSxVZ1Q06fknj9pMM+YmprD
+	 JKcv4v3mFUFAx3K5yycJSJQJ4zDBfAM3C45Shks21NeNSQiTMso57De2tFG3f34/M5KjZ
+	 WjBy26tHD5tJJytaOZn3n5X/nZHaer4ItTQ8xNtpzuzJICrqkXZhQrbcTJrjeyszHSNDs
+	 D7ByajrqtMRAJzg1lnprA0w6iAYR7SV7l0CzGrypBJpkXC3qurse8t4MhHkYN3wTSEL50
+	 tjKO9ohPo+lsWm74+irgT2zU9p/u2+/o5hnPyxWBephr+SdZZ9j2qF49T8YhKaocNrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462736;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5W4g+2QTc/DhFc/Td3ULO2dLZGwkq7xctwqE2L05TRw=;
+	b=jOE4lmx62sYSk0RJsIUSYS8ZgNJOZGyfSWUmqQ4H5VLmKqLYMQqObVSicUCaagroQVNF
+	 Yvj6dAI+WuFmgiCsoQzcgBaIE6ehcV7nqI6EPdOZWFv4nz+JiyJWlX7iKZGyB6HdJP7ss
+	 gAMEZUVbQrAg62sr8qrBijg00pGBrlDhb068yW95cNHTGcvZ96P7O+PCGLUvMXOeatNf7
+	 NmySP80fqOyvswr1ryo5ypJbmIvbc09xODW/IVdogquBQzsguUgyRSX4brlDzUdsqxX7d
+	 YCTUmoIlODe8j3qwJBop1CGkAVxJ8Q4lEM8hYwMvw8e6h16wJzkU6n2yAWao0naIePA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=mkxjD9Uk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.57
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azolkn19012057.outbound.protection.outlook.com [52.103.10.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F01B606A691
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 12:58:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F01B606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A508606A684;
+	Mon, 28 Dec 2026 12:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A508606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RaQGS+lH
-X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vzyVuGus0AQI0dwdIsFLmy4R96bcKV+GXf79T/sdye4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462708; v=1; x=1799067508;
- b=RaQGS+lH57ksyzGuLdDOOaEHP1uUKiyC8IQTWdaNuMbAdATeqtgdqO+GaSjJKHg6AbmpHqlu
- yy5zoSZmFYPHqa60AD8Tju/v8+e7GcQfVBS7P9UqKrEvzOcmdIRAP/nCpDHT6S6bbL0LDD1v1FG
- k5p/njCDGPSWjaK0AczCa6hI=
-X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8eb2a8e52b1d7f87;
-	Mon, 28 Dec 2026 12:58:28 +0000
-X-Mizu-Trace-ID: 8eb2a8e52b1d7f87
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 20:58:23 +0800
-From: Weijie Yuan <weijie.yuan@linux.dev>
-To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Dongliang Mu <dzm91@hust.edu.cn>,
-	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
-Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 07/38] docs/zh_TW: process: sync 8.Conclusion.rst with the
- English original
-Message-ID: <13b1929bbfe8f17c0d4acf312c2450b3455497b3.1798459083.git.wy@wyuan.org>
-References: <cover.1798459083.git.wy@wyuan.org>
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=mkxjD9Uk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=en7RK7v/kPG3YYu02Sc8DiWuow+Jou3NqomfYIFF8gNmTM9qVhyk3OvGst0FL1QURSTdeSoru/wHhImUVqv3AqFThxvB8fZpm3zyVplDf47iGfvZqc6+lcK27rp9d7jFzuYGyUi8WMtOYm20x+ydcXY5jUJ864sp1HgBH47DQjwehzc2zft6dfs7aij7Ijt6QvhEaLJxZFb1EudebYN+46l+PKuwz7FypdGyjRbmhPdkQ8l6FLFvxzZ3pzLR7d4RgdhW0LEyiu48Ljt2mQUEuWysDSUK+Lc9+0BSzsjodJvNPun08IWFewAITSVkA1AOyClBnXyPS2jdkzlgliuwtA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5W4g+2QTc/DhFc/Td3ULO2dLZGwkq7xctwqE2L05TRw=;
+ b=XQNXgSwOG1P51OHiBRe7hdc9NqxW3jwiexf0VKxbJ8sjzyqbhNUhl8rQD00vRHyKovznOe1QbRmprUpGRZc0Dz+wqZCGM1DlY1L+pPBdTvjOz5Q7trDQAfDM91JmqtmLSzFCdCfuElcXsqEsiYZ5BAmOAkQbSdHVTsjtrzdeVftUzK+jq/NGN3LUomDjAlz7cy2jF3pBNMRH/erQt8Wh752hSB8R1hNIS7wqmk/Ni6hh+52yvOuoYnKKccS7S7NeAnSfyGSnMuzo9ct3LDg6qhHAfO4AIWv+JlstoX9wuzFIMGnkFQoGhtQs10dOsg7dS/DSJ6AGvC6bdAPP3j8KIA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5W4g+2QTc/DhFc/Td3ULO2dLZGwkq7xctwqE2L05TRw=;
+ b=mkxjD9Uk2PZUSUH5KzYhFglS1erNnxT7CkVIDvebTbBnBwzsNfOKI4j9H8g+fu1MAkuXPGBTYIGHuscsQPP9tvZCZ+5HBngQcK/fgYn7TiM+86TX8rT1eHYFHYN7qCtD4vIeHMvpRqNHSA5MtikjeCk0isVpJB6w6gpNtl5lVZs1iD48HNPb1Xribxgbp33+h8OvZDGxRwu6Waam09bbFZZUl3VKx0FIV0JVmuQLARkN73oKvlkUHWPzzM4xNY8aeaAXhh8bUlR4puECQi7m/th2t7c+h0h1TqT8ChYC/XPJMuiRRzQPIN7jDub1wNvJuuDT4DDyR7Br965+glCMTQ==
+Received: from CY8PR19MB7009.namprd19.prod.outlook.com (2603:10b6:930:5b::17)
+ by EA3PR19MB9640.namprd19.prod.outlook.com (2603:10b6:303:2b0::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Mon, 28 Dec
+ 2026 12:58:54 +0000
+Received: from CY8PR19MB7009.namprd19.prod.outlook.com
+ ([fe80::905f:ec34:5f65:aaeb]) by CY8PR19MB7009.namprd19.prod.outlook.com
+ ([fe80::905f:ec34:5f65:aaeb%6]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 12:58:54 +0000
+From: Wei Li <liwei1412@hotmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Gabriele Monaco <gmonaco@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nam Cao <namcao@linutronix.de>
+Cc: linux-trace-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	liwei391@huawei.com
+Subject: [PATCH v3 0/6] rv: Expose and preserve nested monitor states
+Date: Mon, 28 Dec 2026 20:58:19 +0800
+Message-ID:
+ <CY8PR19MB70093315D7763568F917867BB722A@CY8PR19MB7009.namprd19.prod.outlook.com>
+X-Mailer: git-send-email 2.55.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SEWP216CA0136.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2c0::11) To CY8PR19MB7009.namprd19.prod.outlook.com
+ (2603:10b6:930:5b::17)
+X-Microsoft-Original-Message-ID:
+ <20261228125825.324982-1-liwei1412@hotmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -66,99 +102,125 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PR19MB7009:EE_|EA3PR19MB9640:EE_
+X-MS-Office365-Filtering-Correlation-Id: 657f37ee-8d90-4cdc-65e3-08df64e25383
+X-MS-Exchange-SLBlob-MailProps:
+	WaIXnCbdHrO+2YmbT5jW+WUSUt4IT5vRtUIbwoW7nIkxGdbtT5FUp9s63eyGVbUAtRS7PUbuhR+6NewIYM+KGCedOAgiNplKAFW6Q6kxNWZD14Eztc3oeqIRw5T+EsPWvjra+M7tulQaj9LqLp07trMc/uCMazFiGUX+a1regOd/C6nFNYC5TDzjtriYenJH8fRsd/abeS5wVbIxjpNs5w2Pu4p5NyBXC1m6PdnoZsN2CT8wP6CjjpIroUcTqfnzerl6KgFW7I3qmeiyTME83d2wZO08ix+oS7jqMe0az9ax6kAG1Cgycv9VvTeZ03HbwRpIkRqS8lVVRumzhvy+BahKqCBM/rWs/eDZsPZY91kLzSMKa1YRggGvVfwdgEH18znqV53srW2ojcRK0FzUmO/ugWpuYACTZeDPYItoBt1B3gurle5xRz7zvVukg2TCeliDWvVdBLLNcgiw4Ka0ljvZWkHBqqx0Pxg+bdGLyjvTaUr3ELTnO/L6c1GdvYU93t5SXGRokK/SpwCCEyfAk36g3xr3DVLIO8dclbR/LMWXy9PX8K8OMZxD9Cd5onZasS1fCt0h06r7CiR738JS2SnM3djVlTbisjkqeYatS5yjv4d5baxi+hPy5NPyuc28MxojDl6TKSfkwC6NOfCiw8/iarcxZgbenXJv9mxQ8NkEDu9pqr2/V/XzcfLJ2WXlIBXcppxRvmVmkb53mGCKjhWmvQPpL9/hroZOUS1U9gvlP15CU8CX+isx/Hbo5Gb+Ks8bn2dJpIg=
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|5072599009|25031999004|19110799012|23021999003|8060799015|5062599005|260925184616899003|24021099003|55001999006|25010399006|51005399006|15080799012|261223233016899003|440099028|3412199025|26104999009|40105399003;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?qOKICCTSucsVnWmfT5q1XybT6h4TU4DZ5Ko9htJAnionw4UN0mTJVFVGEqlx?=
+ =?us-ascii?Q?8nKmDNn6+eoB8z4nJDwjXUERATL5v0DucqM5Njd2vieIx3sALiprjjenoPKL?=
+ =?us-ascii?Q?hT+hl+k3WE5a1vVQVdargpukWXKzLtcSCpoMi6Gylg/TI1ESQN5C0RlF6gHJ?=
+ =?us-ascii?Q?eul7SiO6pwmlUo2/1fTF1bRkePyV6DMYzLmznqqaJIHZIdVKrlMLTD7qLtmW?=
+ =?us-ascii?Q?OkamcYdWMVK2JCEKzlLnTeMSLcRvlGJQSgz7dPgZ+HG7nCKg6TfYmvLzNgBQ?=
+ =?us-ascii?Q?ucGNsrPrXTfbN1n38sqZTZ7yJRFFsMmUN7/ljaCr8IXzB4yQskpS/uT6zuoB?=
+ =?us-ascii?Q?nSkfeiyqKckrzbHHgi+fhzL2Z2I9FTyPEy9PT0SeeDKg0neYKZyx581Uy9Bp?=
+ =?us-ascii?Q?jxDS1pZ+Xm1F8HtnYj4KpNtzQHLcz6/9EWVhiALhJG7qTLJ7ap5avrJMNtvH?=
+ =?us-ascii?Q?/MRZZq0q/1K1H5xoaACt9tCVehzJWaJ8kLmohXTDBfHLa1rK9LaZ1YlRu9IE?=
+ =?us-ascii?Q?SKAnMIdC83uNsRry0KLk0w6UhbIaMFKMCJyNe+iljDzYprMF6h3CktLpYb2V?=
+ =?us-ascii?Q?IwtMKoKkoreA8ncikt1QSVnhHQMAs6F5dWZAKQm6beV1NHNs2lUaDzKEuLgK?=
+ =?us-ascii?Q?l4fgUc5TfAyhMUIV3aiTie4I+OSvkbXN3gozB+B6JjJIPMrmXKfmJ95BTySE?=
+ =?us-ascii?Q?SP1Up+zyz8aCpLgfMn+94+ps8QoJKob5TDHzwmVXwh57SYaV5IH+ERG7XBj8?=
+ =?us-ascii?Q?481oAIdpC0p5wdovasBqCkpzxeTqyITwoCMLDtPi4zjpCoQ28hYGLoxjy87T?=
+ =?us-ascii?Q?TdNV02IQbJPJNHR88ZLpC18Je8AiTDJPmzwKqq2QiF0Xg3iTdje8WOYCSX2o?=
+ =?us-ascii?Q?cAQdnwCvZ2Gi6+4mz6VhYNVdOVpTriXMLERgWJ3aEMujoPSznIxrz41oIajn?=
+ =?us-ascii?Q?sXzTp0sgMjjiboyJt0dLbQhxsfD+vywDbfCrLpTCCFg6Q1opATYHLqmh7ObH?=
+ =?us-ascii?Q?yAmb3uLtJPCvmmzgD64X23m3qg=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?CFoNi5ypZ0ZIMkVhzYAzIK1UZjjqDHD5mY22kKRXHB/k5ZCt1Im1mygZSWPU?=
+ =?us-ascii?Q?AGHRrDtf/MU3sPq3V9WSH8dV8iD+ndwcZQ4ElEQ/WTXltRRWpx4fpRq3ris5?=
+ =?us-ascii?Q?vP4WTBEU4Re8DM684W8US6xoeq9HrPwWjRYyfksEitcLeTOewl9ne3ogcCht?=
+ =?us-ascii?Q?QzVRJrKk0b6zRw9wjrt/yxUZYdosZcLrYwSrh3Wrx03WI7pRXJbQ2tc7wZBF?=
+ =?us-ascii?Q?ZZ9rf5sXQJZHWxIN6t5icwGHrPLihlah6S3PbKnsFmvwyyNT3KjIy3yeXLar?=
+ =?us-ascii?Q?IY3xlWAq4V3PTmiScvCFh5+vIwRgWF4ptBMJNdfhWPgAYMY91pH8GVM8ao12?=
+ =?us-ascii?Q?Di8fji2HbhX6D+kZQwfoK9jDSAgo/tAX4CCsCiIR+E4Hb0eTB8KJGZJ/Sbrr?=
+ =?us-ascii?Q?QOFvig0RDdaVykhUsL1u1sKcPyWgwPSRZpSKOnE3w0qAgrnkisTRo2hta38b?=
+ =?us-ascii?Q?bdd1FMnmB1Fle4fznIllbaA0vPhpPZH/DYvJBrSq3smGXnnhZdAjDjQ+0Tj+?=
+ =?us-ascii?Q?OwxPW//zDoZunCjK540BYHc2Cs98hsOUe1DFGURgWOVKRzEhcMGuVFfrc1SQ?=
+ =?us-ascii?Q?luaj7XyCzaJuMXUmlg+Y/HnjE/H64xz00ngG1qeZqRThJLqu2y6KuiaXCReI?=
+ =?us-ascii?Q?eUoe0q8S8YkS5b37dWoFo5hUVruoU4S7oPOOp5FbARQgVuMdxsrraKVSvR2C?=
+ =?us-ascii?Q?AmzTiD9TzhY2ryQjSDOW7ACnev8mwNlaCyV150yPBvlSElHY3qT69Hwkp2Sh?=
+ =?us-ascii?Q?GspGFf7qrYG9N4uYl054FBnFQ6650J/meN5977buGiuoOSoEqFICvTmG13Kr?=
+ =?us-ascii?Q?pRUVK9L5sN6e3TjfbF3d2qT1vSNSJq5pstArYO38Y2o4glzI3EKsBkfx3ejU?=
+ =?us-ascii?Q?sJQmFHFH9hFycB9z5rY8ndMtej9xN3rct330e6l/dSxSj49/pDCc079857fU?=
+ =?us-ascii?Q?B1f0i3zv9Az1RygS6pdjW2haYfY2BnKpsM8RuCE2CZRPZtuN1ks6rSnwsbGT?=
+ =?us-ascii?Q?5DPvzr/UTwTgRuydx61UlqPJ6GHMwHIEhyr4hl1L/T+n6+EEK8xUVCeIKGgv?=
+ =?us-ascii?Q?WnmsMHUdAp4kzVclUx7GCFncvdu/UpcZdmejJpCYCM4FbT0IajTk8vCN2nb7?=
+ =?us-ascii?Q?IfyIU0eepCtLhjX9kxNjWVA/aLk2hCsi3/F8eLjI0FtFs8mqpCAKMW9CZfti?=
+ =?us-ascii?Q?zCkvX6rZhXHHqMsZxmfwaZ79guzLat+yzKRpKEhR9Fr428zN7zikm3VlhuMX?=
+ =?us-ascii?Q?yRrXTT83LS+f8E8c+DnAVBxPvJj5Od9ZsDO+GoWESr8Cy452ADV/1T/KjbZO?=
+ =?us-ascii?Q?WAL8dkvmJwL8+2KBOIsUxxSFRKo+NqP26hWBWJc93PslJYrUos6vuEPCM51I?=
+ =?us-ascii?Q?+DzVuvRNDNPu6KDIOFXLI65Sngaa?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 657f37ee-8d90-4cdc-65e3-08df64e25383
+X-MS-Exchange-CrossTenant-AuthSource: CY8PR19MB7009.namprd19.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 12:58:54.0387
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: EA3PR19MB9640
 
-From: Chen-Yu Yeh <chenyou910331@gmail.com>
+From: Wei Li <liwei391@huawei.com>
 
-The translation carried no "update to commit" marker.  Its first
-paragraph still followed the wording from before
-commit 9db370de2780 ("docs: process: remove outdated
-submitting-drivers.rst"): it called howto.rst "an important starting
-point" and described submitting-patches.rst as "something which all
-kernel developers should read", while the English text now simply says
-to start with howto.rst and also read submitting-patches.rst.  A
-section-by-section comparison against the current English text brings it
-in line with the full current original:
+A container groups nested monitors. The user could not see their
+divergences: the reactors file did not show which reactors the nested
+monitors use, and the enable file reported only 0 or 1 even when just
+some nested monitors were on. Switching the reactor of a container
+also re-enabled every nested monitor, including the ones the user
+left off.
 
-- retranslate the opening paragraph to match the current wording, and
-  write TeX as in the original
-- retranslate the sentence on why the kernel has progressed as quickly
-  and as well as it has, which had been rendered as "as fast as before"
-- wrap the :Original: line, the cross-references and the LDD3 entry to
-  keep them within 80 columns, as in 7.AdvancedTopics.rst and
-  5.Posting.rst
+This series makes the states visible and the updates consistent:
 
-update to commit 9db370de2780 ("docs: process: remove outdated
-submitting-drivers.rst")
+- mark every reactor used by the nested monitors of a container
+- show "X" in the enable file of a partially enabled container
+- update the reactor with the monitor quiesced, so every monitor
+  keeps its enabled state across the swap
 
-Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
-Signed-off-by: Weijie Yuan <wy@wyuan.org>
----
- .../zh_TW/process/8.Conclusion.rst            | 25 ++++++++++---------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+v2 -> v3:
+- Drop the generic rv_update_monitor() helper and handle the reactor
+  swap directly in rv_reactors.c: each nested monitor keeps its enabled
+  state, writing the reactor already in use is a no-op again, and a
+  failed re-enable is returned to the writer. Rename the patch
+  accordingly.
+- Drop explicit enum values except RV_MON_DISABLED = 0, reword the
+  enum comment, drop the size of set_to_char[] and format the arrays
+  with clang-format. Hold the lock only while reading mon->enabled.
+- Add braces in monitor_reactor_in_use() and clarify the reactor
+  documentation wording.
 
-diff --git a/Documentation/translations/zh_TW/process/8.Conclusion.rst b/Documentation/translations/zh_TW/process/8.Conclusion.rst
-index 2436263c6506..e0737d6e83e8 100644
---- a/Documentation/translations/zh_TW/process/8.Conclusion.rst
-+++ b/Documentation/translations/zh_TW/process/8.Conclusion.rst
-@@ -2,7 +2,8 @@
- 
- .. include:: ../disclaimer-zh_TW.rst
- 
--:Original: :ref:`Documentation/process/8.Conclusion.rst <development_conclusion>`
-+:Original: :ref:`Documentation/process/8.Conclusion.rst
-+           <development_conclusion>`
- 
- .. _tw_development_conclusion:
- 
-@@ -10,13 +11,13 @@
- ========
- 
- 關於Linux核心開發和相關主題的資訊來源很多。首先是在核心原始碼分發中找到的
--文件目錄。頂級
-+文件目錄。請從頂層的
- :ref:`Documentation/translations/zh_TW/process/howto.rst <tw_process_howto>`
--文件是一個重要的起點；
--:ref:`Documentation/translations/zh_TW/process/submitting-patches.rst <tw_submittingpatches>`
--也是所有核心開發人員都應該閱讀的內容。許多內部核心API都是使用kerneldoc機制
--記錄的；“make htmldocs”或“make pdfdocs”可用於以HTML或PDF格式產生這些文件
--（儘管某些發行版提供的tex版本會遇到內部限制，無法正確處理文件）。
-+開始；也請閱讀
-+:ref:`Documentation/translations/zh_TW/process/submitting-patches.rst <tw_submittingpatches>`。
-+許多內部核心 API 都是使用 kerneldoc 機制記錄的；“make htmldocs”或“make pdfdocs”
-+可用於以 HTML 或 PDF 格式產生這些文件（儘管某些發行版提供的 TeX 版本會遇到內部
-+限制，無法正確處理文件）。
- 
- 不同的網站在各個細節層次上討論核心開發。本文作者想謙虛地建議用 https://lwn.net/
- 作為來源；有關許多特定核心主題的資訊可以透過以下網址的 LWN 核心索引找到：
-@@ -31,8 +32,8 @@
- 
- 關於核心開發有很多書：
- 
--  《Linux設備驅動程序》第三版（Jonathan Corbet、Alessandro Rubini和Greg Kroah-Hartman）
--  線上版本在 https://lwn.net/Kernel/LDD3/
-+  《Linux設備驅動程序》第三版（Jonathan Corbet、Alessandro Rubini和
-+  Greg Kroah-Hartman）。線上版本在 https://lwn.net/Kernel/LDD3/ 。
- 
-   《Linux核心設計與實現》（Robert Love）
- 
-@@ -54,9 +55,9 @@
- 以及您如何參與這個過程。
- 
- 最後，重要的是參與。任何開源軟體專案都不會超過其貢獻者投入其中的總和。Linux
--核心的發展速度和以前一樣快，因為它得到了大量開發人員的幫助，他們都在努力使它
--變得更好。核心是一個最成功的例子，說明了當成千上萬的人為了一個共同的目標一起
--工作時，可以做出什麼。
-+核心之所以能發展得如此迅速、如此良好，是因為有一大群人數驚人的開發人員協助，
-+他們都在努力使它變得更好。核心是一個最成功的例子，說明了當成千上萬的人為了一個
-+共同的目標一起工作時，可以做出什麼。
- 
- 不過，核心總是可以從更大的開發人員基礎中獲益。總有更多的工作要做。但是同樣
- 重要的是，Linux生態系統中的大多數其他參與者可以透過為核心做出貢獻而受益。
+v1 -> v2:
+- Mark every reactor used by the nested monitors of a container
+  instead of adding a "*" to a diverged one. Non-container monitors
+  and empty containers still show their own reactor. Update the
+  documentation accordingly.
+- tools/rv: use enum rv_monitor_state and a lookup table for the
+  state strings, replacing the ternary operator.
+- Minor cleanups: purge magic numbers and use designated initializers
+  in set_to_char[].
+
+Wei Li (6):
+  rv: Mark all reactors used by nested monitors
+  rv: Keep nested monitor states on reactor swap
+  rv: Show the mixed enable state of containers
+  Documentation/rv: Document the enable and reactor states
+  tools/rv: Parse the mixed enable state of containers
+  rv: Do not send the trailing NUL to userspace
+
+ .../trace/rv/runtime-verification.rst         |  6 +-
+ include/linux/rv.h                            | 12 ++-
+ kernel/trace/rv/rv.c                          | 63 ++++++++++++---
+ kernel/trace/rv/rv_reactors.c                 | 76 +++++++++++++------
+ tools/verification/rv/src/in_kernel.c         | 41 ++++++++--
+ tools/verification/rv/tests/rv_list.t         |  2 +-
+ 6 files changed, 156 insertions(+), 44 deletions(-)
+
 -- 
-2.98.0.224.gaa1675211e
+2.55.0
 
