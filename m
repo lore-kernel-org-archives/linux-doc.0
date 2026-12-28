@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436389;
-	b=0cI0dO+DATPvIprrUEuoo1RDX/VACssaTWk7zg/0w+GVFaZ9dZ6pinaOECrbcorhCJrp
-	 wGPDq+eFvdIJtDziCkf6p5ooFm424jjPtP37D+QHEk8Tn+tf//1NqjtFpL11k9NETNaRl
-	 dPeb84IP6x/gh0pl5O3EewZOKuTytgwevBz8mzeJdYtlVu0/plwedlyjWEwv8e0W1U+kA
-	 JTPF2cmu7G76fDW1jCK6YkfoZFld8soiGa+DtxEsW2HFuk88XWLJGPlTAztIHMFDiVZEs
-	 HyGZAKQW+dD08jtsxNApl4CfgEzbERVzNeH0fRdm0ZT3qT7MzjXMgcm1XH85YHGAn2g==
+	t=1798436399;
+	b=Y64RIyLtU8+UEaZSQNszq3wQ1wPVclvCU87f+RoK7GpbyoCasAT2HkKpZ0iBAcfYV2WZ
+	 IK+IgHpZ051Z5cGIdSoT64A2xRNsuRBnfFYvZZ4C87TGBUZylY99Xl5SwPOMuG37Hl7u+
+	 ZdI8IjGdtvMOIllH3IXw3XW4XdXnX6oDS2rjutsRSFMxb+cq3b+cFfQT8OHErYmUKLeZD
+	 DS//BH/iYZSKqEh4lmGIMF2rXmGPesA2q1xwz7gRaT1D+lWUzOhcPhnXMSKxonY2vr6Kg
+	 0BkCkbh2QgZt2cU0jt/XxaJfqTCrWHiNzTMaajlSrZbFaWsWgF/x7WP3lzmlls4uWuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436399;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=w76aJ4/8nCCHN9KIIOkEE9TvorNUPPMdKJeBf4CHZ0s=;
-	b=wlOdZIMikiEIFEuQty+FUf/ivV+DF6YX/YZdAcow9XTCCBB1cmeakMZ6TfmexYT0JXPm
-	 VDKaGD/XB0x+24B8cV2AESaA+2OAbc/T33yN3ZvoWXGcnLffKjhXELbdGFyy99sFy8Sn8
-	 rlQi31DTWriyb4XOD199wuV2xnXABlr1YBsoR0c06UlDjrjIoPR2RFh60r1sEAzIZGusy
-	 l+Yu3QdYWZ5HvEZYTHNhgkvzIeHUM0pQgk6zN6kEsBVbHmQWZxQ8z/gjMAoM2SftiuVoG
-	 Ab8qGWHir/QksQgCN7qjer4KUfyTvAolOFIkPcxxdiKUaFGja4LX/k8wKvyBwYAdpfQ==
+	bh=iN56Crwmm6id9xJNWFAjLVTSGnnidUYtDD6hjne3D0k=;
+	b=fnBjP6E3E9uomimjWmnCet6l8gux957BdZdnkU+dKy1y8bTTk8kG6IPy6Ibf6otNq45b
+	 9zFWQsi7PINkB5dywWYUA+jvLqiDvoxCdkt6XDQL9Srn4WLg9JLBpcH/NsXJrGmXzy1rg
+	 TA1iXfmBbdUu7a+hPwRYnp4jYUNCH2+D736VOuHZFErI0wIJxLnTwyw0LejLuaTgVc8S0
+	 GrOopyBzbBU3I5a0m3lSZ+xDAwniBfpbU6jDhyQ4TC80im6OOenJFfDs6Z+rQcZ/MAYRg
+	 t2Y+IhSOM14MOaFzfhUbiDDgLJi/D7NkWGf7MnGFnVb6QTWcY6OcaqA/VfGU4Q1iQVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oZkMwqbc;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iqDMf0Fa;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T7liyMTD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h6TeInxv;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A632A606A684
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:39:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A632A606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D679606A686
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:39:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D679606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oZkMwqbc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iqDMf0Fa
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3p8Xt4046527
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:39:47 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T7liyMTD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h6TeInxv
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3pLw93817598
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:39:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	w76aJ4/8nCCHN9KIIOkEE9TvorNUPPMdKJeBf4CHZ0s=; b=oZkMwqbcT/j8tp8s
-	TIdZlFp/ZLO+bU76K7vOhhkXHobaPJPUCI4V11KALMKCf2Y8dtEMI/eWjRjnQM7o
-	3ikd+69W7/KhSBzUV9uii3KTAjp1RWCSuGsZAuRHhPLMiVDt9KHVTTOFCT/YUkVs
-	Juh2tlb7p9tKjj61BafncXitoBCiLz6aR6Z919QI0KPW7FXqSiwa9BAlk8V/pOn2
-	/C1+BH76n8t4wZ97cSX1Asjh+1K4NXqjm03yhLps8nCTqu/XdMxNU9/tFihG/i6A
-	Dc+mu91EjIvjjsF6TkuTs8QocKZWfBrTWOtl59aAlWWfFJSKSQR9/eeKYaEcoHUG
-	2MG7Rw==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns4166-1
+	iN56Crwmm6id9xJNWFAjLVTSGnnidUYtDD6hjne3D0k=; b=T7liyMTD8K/KzEIR
+	IVL42dBWjTDqOo+HZFgIrZi+arBtDUnGai/cJf0Us3nKVdypRQ5WehE0X/R0BOLP
+	wmFmiahC+yJmP9a4ev8/qSnXVoqVlB3Rxn73YZ6sHK8mXVf77jX6/ZLKrNXdEyFO
+	OxwjdUTts3/yNWXdWGXjQOycFfU8j8xIcaMHiHuzB6EeUgPZ25Gc8XMschk+H8J+
+	Nx63KVzU6q7D0bF3yCsJzwbD+Bj0Opou7MFlKkEntzCik0m1sjEukFuMcuf/e6Oz
+	ltUD+vOEOE9DUbX35Yumrg1pKLYYiFWjrLEpxufhyrfn+PGsKmresShWV0PUpkML
+	g3T9LA==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt55ym21q-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:39:47 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b59530b9beso4758932a91.3
-        for <linux-doc@vger.kernel.org>; Sun, 27 Dec 2026 21:39:47 -0800 (PST)
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:39:57 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bb813188f1so4531905a91.3
+        for <linux-doc@vger.kernel.org>; Sun, 27 Dec 2026 21:39:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798436387; x=1799041187; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798436397; x=1799041197; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w76aJ4/8nCCHN9KIIOkEE9TvorNUPPMdKJeBf4CHZ0s=;
-        b=iqDMf0FaHcX/CBpLLFFBusBpp4EWrrZSr1Jmt7H7SaDbTylBqJuCAh0lG5rN3W7U+0
-         T0mCiYxLP8tNqxMjYJh0IPE82amS0cSeQQT8uF/Ka+aeOn7h0Upqwq5GWhlmVV8+0K3G
-         yah3MoWihw8OmuJsImptlAbCOxejtJ9jfe+IknM9s5hR6bZFoAo7JpJsJT3QgykKz8TB
-         mZWbksiRP6cfogYm6m5prJ+TEpXVDtLh1R+vVg8WI9huJpW0ab+M9XwZ1bQqhRpiMfpJ
-         3u5PSJUSyOlGGDYM3GKlhQn2qc9ZLVmiTAD4IXyoHvT0ejfJim7amfX/6mUgx2/BDtQB
-         50mw==
+        bh=iN56Crwmm6id9xJNWFAjLVTSGnnidUYtDD6hjne3D0k=;
+        b=h6TeInxv1ay+KqlPuMmutsFvxGtWC6pw1WIrHwM0jSs8JQjSAumpx9xumbor2Z/xSy
+         LSWimrDk3fB7QGL1Lmt8eYbpHVE0h2/Tx4JqzYtVegv0o/ayfVE2dHja8qvTuqCf8z/G
+         FIQzl5KnD9nWWN9HQqTZufZ50VRw8hgX1gEBMWOGA3RCBjCjw1qhGwKZeMXCdZdI/LqS
+         Gj5OkYJb9YCI1wH3ALqU76dC7/mpxVqtN5hhKg9gRrP+0HeqXYWpux/HuRcWpA09m1Ah
+         m63sYT6Dvs+GXjMceh5tc7z+tfehwhFjzudQb3KGF72ctRwA/iuy0Ud9P8Pni1Ltv87h
+         H38w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798436387; x=1799041187;
+        d=1e100.net; s=20260707; t=1798436397; x=1799041197;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w76aJ4/8nCCHN9KIIOkEE9TvorNUPPMdKJeBf4CHZ0s=;
-        b=ZHUArwQezoOWXFcE0K8P04O35IHw+OC4jveWrFuxaBMTWfuIH6isNtnIbOc//sV5xG
-         s5/80XAV1oXcsibswYt4lL1GvLoe+oP8obevLwzn6kYhlA6gmqJxprmPod9rF7OMPX4H
-         zKkZxquIQn8zEKHTZsVnEFveIIXewp05+v/EViI1/iLtxnhOzGPxlCtq072pW//jCQ6+
-         AXea7K9NB0AV23vBJmJl7ksZqqUJZ+isRfqqfCIsZvg0ALgDD2kk5SZPrJI2YrEaQcUP
-         3R+kmCtI7t4IQBV0KlkDa/NYJQRpAEeSNU58MjMyBEQeHSGgSVRhcf33PQmhaMoM1OwW
-         DRbg==
-X-Forwarded-Encrypted: i=1; AL+hErHJYZbvJYgfLsBPOo5ZGEXy6FsvLyYOAv1aZWuOrX7RKW5Zi9i5GacR97MuApzgy0tX4O1slL8klRI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcEy0DpBARVw7M7C+KzRuWdVLnJZuJrdPKm1PZb0KKaNO++zPw
-	iRt62p3Iany0dQfMz8KGRqP+3auoGsIcFNbHoYdhFOM3Oo47Ff1991/UEamL/sFMvCvbrJKmGpg
-	8VuJdVk9PuKqLHCTdNsoab4xOo/Ui9x81umdtscBiKUBD7XN5MCCAT4S60ibEpRg=
-X-Gm-Gg: AZFdTZfdiosCawIFqGooj4Mx/bbMuROJXHfDGoHzCJA1OrcauRNt8QTjCyX7MHKdKdK
-	5MJdXf1xkKleHPjAV+HJlvJUvcRSkxXOjdWMo/XlLBSoYaJlylTvL6yDErMGGpUGZRWZ1tD32bm
-	7LaDTvI5maYyvT7LBxO97wFfpwNikRNQao/CHiEnkFuliVbpgiEb9Zu11Wwme1oIgXLTvINx/Ha
-	eb3tkEqik0iOMSe7Wt1NDhwPg0GZMGHB///L+cHFsZPK9Bs3m8GmCoE4moY4gRMUmNteYXW8kGz
-	LgVrYAGu3Hg6zRipyLTlwhupyRbcJQIQa0HZyJClGeQwO8faevVJdkeQHgkg/SdpRUlW0J7vjtH
-	5e13E11DqcfPMkjpvXH92XAWQ1IEed3yMoK0pHCEf4vGSNHmGvRxeJcl2l0trHjugriRfbgVlKF
-	b7ovaKYAWaRyvlC2w=
-X-Received: by 2002:a17:90b:35c8:b0:3bb:ce1e:62cd with SMTP id 98e67ed59e1d1-3bbce1e63e7mr14043030a91.67.1798436385900;
-        Sun, 27 Dec 2026 21:39:45 -0800 (PST)
-X-Received: by 2002:a17:90b:35c8:b0:3bb:ce1e:62cd with SMTP id 98e67ed59e1d1-3bbce1e63e7mr14043003a91.67.1798436385249;
-        Sun, 27 Dec 2026 21:39:45 -0800 (PST)
+        bh=iN56Crwmm6id9xJNWFAjLVTSGnnidUYtDD6hjne3D0k=;
+        b=xjBtejif3b7V63JQ/jPwkusUFbL2s4ffJ0giVUNJCS5dGEyaGcJ1JrVBj0HdMm47qa
+         JKDjZu4Wj4dckgnEbv69jDMpP+6fAwuslScekNd2k7l3o/CwK303++XHbdFwSyzLFb7w
+         8Jje9BkxDA/rWPVWJ1U+ah4aK5NRipb7Y4MlzYgulHL5JUO2wuIuXqucIjYv/x9Bu3zV
+         rvM7jNjRZnAbrVsh7lJr9t8pSFJqk3w4dQu0gxIEP6dX8M0g8rx9+5jG6fx6ZVpiX1rR
+         /GXrZzeYzqo8VSx01NF2x5laD9ELl/1sEQGVRQX/+cahisb2sl1bPFgg+fw/b3ATy+wI
+         kT3g==
+X-Forwarded-Encrypted: i=1; AL+hErHmZlXd5yIixjEK8kZ+guHJeTPfp4s/udsoAnwmidb7RsWLMCiWh0Okrv/41SgD6m87oBiHNBvpwXA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYDgrJshpXvhWPXYI9RIbBYYiU+eIe+crAgshuNWT1Y6meywi+
+	gjXGwGBLf5iHnXmQ1nsApCWTDOuLlICC72NLXPmcvVWQ7ZJozkCowQOxwWR3x2zQeXNkIDajsDR
+	hOM6REPMAPtQl2uFHk30Xm+8pAtL26J5LBp3XBYCQY2uoY0jwVWRcH2KQVoofmxQ=
+X-Gm-Gg: AZFdTZfhnXn7wXz6DozLREumH7SkrpaJwHB4ppLmcxPjb/+RG+UZDZ3+NRc9UukGgm2
+	0+G4hXouxNit413ZUnG5+iA85NKvIWqYDEN7J7QYx12tEUTNyulDFrCpLdDkjJTCsw1D8yxf7ZU
+	j272KPlKxeLmUjAujjvS4ymQ/1rfRIs+aHx6aKFgWLVCYopRAn6LZjd7OttoSR29Hmpeh65YlN1
+	fs8o3DaKMWd2k5oy2dbTXXkkgOaiEE0n4tvc5pnvhXdt1Y02OX4m0tjVqOUR7zc+hVOA2DsYaUK
+	hkZH1ZFH201YWNXmsDl27yIq2f2URWmdYG7SqnMt1Tnzsb/E0KOuOaXHAAtbdpXgBzalHZp/SnC
+	J1Hg4j+yxK1b1WCs7kjpkHEBafXZ7hrijQHXC+13Ew4Xa3+z5HVh47wqEvA4/yMExZZS2F0dSfd
+	mYLR0th1lC+pu2QsQ=
+X-Received: by 2002:a17:90b:1809:b0:3bb:47bc:e88a with SMTP id 98e67ed59e1d1-3bbbb6b6092mr14747337a91.52.1798436396226;
+        Sun, 27 Dec 2026 21:39:56 -0800 (PST)
+X-Received: by 2002:a17:90b:1809:b0:3bb:47bc:e88a with SMTP id 98e67ed59e1d1-3bbbb6b6092mr14747314a91.52.1798436395560;
+        Sun, 27 Dec 2026 21:39:55 -0800 (PST)
 Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.39.35
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.39.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:39:44 -0800 (PST)
+        Sun, 27 Dec 2026 21:39:55 -0800 (PST)
 From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 11:04:56 +0530
-Subject: [PATCH v5 25/26] accel/qda: Add poll mode for invocation
- completion
+Date: Mon, 28 Dec 2026 11:04:57 +0530
+Subject: [PATCH v5 26/26] accel/qda: Let the ADSP share a context bank
+ between sessions
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qda-v2-v5-25-dedb074068b7@oss.qualcomm.com>
+Message-Id: <20261228-qda-v2-v5-26-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 In-Reply-To: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
@@ -150,605 +150,368 @@ Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
         Bharath Kumar <quic_bkumar@quicinc.com>,
         Chenna Kesava Raju <quic_chennak@quicinc.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436113; l=22461;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436113; l=13436;
  i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
- bh=qqvNCm+9jPDAK0vlfx0rMFr27qzT1c9KXlDKTHvmtlE=;
- b=7m4jxeC3jcEcXC17d+Xea6wH8IOLqHSd91dVbfgSUSIcopzZ/kUYBxzhYkKkhctMqJ+41xnOi
- 7jYldnZZHNqAyl7VkU1hwzNydHD9SFx75lkP/awHStvgPabN+C6YRaa
+ bh=eWdo1D3tvx2atWO8noeBAsyZidxgqtaAgZcyrBZIjSU=;
+ b=qEIivd9iBzaObdb5W8spGrN9og0AbWxNOBncYZgmZskDpby78tJC8V7Sbqq0C5DAniPKmETHo
+ koiGlrYOs4qCpm6BRtaVoEa7WL7+0RfXQUQMubq+llB1G6XVLjj9qq7
 X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
  pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX9CVSuKBRRxf6
- FDTby9a0mX0aGN9hZyUbW/gcyhPPJ/whRmTYE1pB811XBNUG9DZDM6cONn8EqM3idaetHHsAcg2
- U6v+nmKHcAAsa9Vp5sQ70SNNV93b55M=
-X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b31f623 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX4BbdWd754zDP
+ l7HSahP3l+roHAVPibm7STGyaJtL4BETiGZd1kwfpdo3hVUUhMNtYP6bYEKzuVrMegZTlTuHmVA
+ D4Q3Ksdf+bPt9YnbYdmKP4EiDgyXNVM=
+X-Proofpoint-ORIG-GUID: dR6txc1IC2DzZGD4v-S45xrImzv2LN1E
+X-Proofpoint-GUID: dR6txc1IC2DzZGD4v-S45xrImzv2LN1E
+X-Authority-Analysis: v=2.4 cv=c/Q+0h9l c=1 sm=1 tr=0 ts=6b31f62d cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=Kqk_kUl6p4pKayYG3EoA:9 a=nk-pagZHyN-IKFJE:21
- a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-GUID: KcgkyHAw6SWvuPSGw3qg-Jzc53z1WJfL
-X-Proofpoint-ORIG-GUID: KcgkyHAw6SWvuPSGw3qg-Jzc53z1WJfL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX+XIHIV2lTuDT
- UysKnlSSfEz9p7EiXl2UHmIHhK0KI6rdJ45oK76VQG5+0Tv6edGn2ggs68Q1pYTBbf/lz0Fo2Si
- GTY3y8/w/BP+1DmO503+cdUn6e56nNDWkRKjkaiNEceNNHGJStxToQa4Q1nJP5Idi6RTtobII5U
- uANKSxTahdS9HpZgxoi7ZSkQGHCzYR2PuMHgmeOQ/6TvHM7EGMjP/B3FDevT7jBYXOEMmvaWbB+
- 8ky76p9UL13VkKAsyPDCgLmXZc3Af4qjZ3JJ/lVXGL1mOidsd4/B1Snin27z6JFCAgHxFBrmrOG
- ZMQ3YsMPAJKBssuN2UqFXp6IAMPN6E3l+slFjEkq9Tcvqap+BXjNV1s6v46Bj90kstIqIYYXnUc
- RXKCUPAqFmZAR9JhNPODPTfecpRa+lVTJV3bYREF8MFQNqALmQIQdTbABq6UjEzaToxl96ZmfHH
- sG3/avWKIf8wAGZz7Eg==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=BavCWqW9b-vOobYpsckA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfXxN5jyZwwHTML
+ DspvAnLJqDaVdmONucabpeZOMfHzT4tEmEM+uVbSBCZSP2Mmu8gHozVTzP0AMS07s7p2EjUsqrl
+ Hb7dpzD6HVrgHQ2TI5xPLa2tJXnSy9z27ObCp/fS0hpp8kYLsz26bMisjXyWx3nyfpbUNx5GQPg
+ Vj9BtqtetT8OMIvNd7EQ4LVvqqjknVVO22vXdwpjEXxlvjOq5NlteOAJ5KPZvM9o+pIBDCOb5Hk
+ SHioD3m1KO3j/ecHItfJobso0IxFwKs5UoTCIloin2kclUDQwn7KhawE1UFl76HLWVHCh4C5Y9o
+ 23UEbKKq2BoRlz+v6qxoqd8PyapB2Bl+dM23vCU37xYPF2LTs3fJ+ydCitMKJ8bzvvXi7LygY5a
+ uf0Zu61XBBTcq8Jqgpus6nfV8sf8jH5JOv1YYLKk3zRWmDeBpHLZUshYrOUroVhmjA/fe/pclXo
+ 7MtWUSe2dwvHPVWgH8g==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
- suspectscore=0 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
+ priorityscore=1501 bulkscore=0 adultscore=0 clxscore=1015 impostorscore=0
+ spamscore=0 phishscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280021
 
-Let a session opt in to completion polling for dynamically loaded
-module invocations in a user PD via a new DRM_IOCTL_QDA_SET_OPTION
-ioctl (and the equivalent legacy FASTRPC_IOCTL_SET_OPTION), mirroring
-drivers/misc/fastrpc.c's FASTRPC_POLL_MODE.
+A session is given a context bank of its own, so that one session cannot
+reach another's buffers through an address the DSP accepts. The ADSP
+cannot keep that promise for everyone: it has only a handful of context
+banks, and the FastRPC daemons hold a session each, so an application
+that starts afterwards finds none left and fails.
 
-A poll word is reserved at the end of every invocation's metadata
-region. When polling is enabled, in use, and the invocation targets a
-dynamically loaded handle in a user PD, the driver busy-waits on that
-word for QDA_FASTRPC_POLL_RESPONSE instead of immediately blocking on
-the rpmsg response, trading CPU cycles for lower round-trip latency.
-If the DSP has not answered by the time the poll loop times out, the
-driver falls back to waiting for the interrupt-based rpmsg response as
-usual; the two paths share an is_work_done flag so whichever notices
-completion first wins without racing the other.
+The DSP does not require a session to have a bank to itself, so let one
+bank serve several sessions rather than refuse them. Count the sessions
+holding a bank instead of naming the single one that owns it, and let
+the ADSP raise that limit on its last bank to five, which is the total
+the "qcom,nsessions" property the legacy driver read from the devicetree
+asked for. A bank that may be shared is only handed out once every
+exclusive bank is held, so sessions are kept apart for as long as there
+is a bank to keep them apart in.
 
-Only SoCs whose DSP firmware actually implements this are allowed to
-enable it: qda_soc_data gets a poll_mode_supported flag, set for
-Kaanapali, and a closed list of older platforms using the generic
-default_soc_data is checked as a fallback.
+Sessions sharing a bank share its SMMU address space, and the DSP sees
+them under the same stream ID, so they are not isolated from each other.
+That is the trade the ADSP has to make, and it is confined to it: every
+other domain, and every other bank of the ADSP, stays exclusive to one
+session. Documentation/accel/qda/qda.rst states both the guarantee and
+this exception.
+
+The limit is raised before the accel device is registered, while no
+session can hold the bank, and the rule that a bank holding buffers but
+no session is not handed out again is unchanged, so a buffer that
+outlives its session still cannot land in the address space of the next
+one.
 
 Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 ---
- drivers/accel/qda/qda_drv.c          |  1 +
- drivers/accel/qda/qda_drv.h          |  8 ++++
- drivers/accel/qda/qda_fastrpc.c      | 72 ++++++++++++++++++++++++++++++++++--
- drivers/accel/qda/qda_fastrpc.h      | 15 ++++++++
- drivers/accel/qda/qda_fastrpc_shim.c | 30 +++++++++++++++
- drivers/accel/qda/qda_ioctl.c        | 62 +++++++++++++++++++++++++++++++
- drivers/accel/qda/qda_ioctl.h        |  2 +
- drivers/accel/qda/qda_legacy_ops.c   |  1 +
- drivers/accel/qda/qda_legacy_ops.h   |  2 +
- drivers/accel/qda/qda_rpmsg.c        |  3 ++
- drivers/accel/qda/qda_soc.c          | 33 +++++++++++++++++
- drivers/accel/qda/qda_soc.h          |  3 ++
- include/uapi/drm/qda_accel.h         | 46 +++++++++++++++++++++++
- 13 files changed, 274 insertions(+), 4 deletions(-)
+ drivers/accel/qda/qda_cb.c             |  34 +++++++++++
+ drivers/accel/qda/qda_memory_manager.c | 101 +++++++++++++++++++++++++--------
+ drivers/accel/qda/qda_memory_manager.h |  24 +++++---
+ 3 files changed, 126 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
-index d06c4b615345..2f0849498b55 100644
---- a/drivers/accel/qda/qda_drv.c
-+++ b/drivers/accel/qda/qda_drv.c
-@@ -241,6 +241,7 @@ static const struct drm_ioctl_desc qda_ioctls[] = {
- 	DRM_IOCTL_DEF_DRV(QDA_REMOTE_MMAP, qda_ioctl_mmap, 0),
- 	DRM_IOCTL_DEF_DRV(QDA_REMOTE_MUNMAP, qda_ioctl_munmap, 0),
- 	DRM_IOCTL_DEF_DRV(QDA_REMOTE_SESSION_ATTACH, qda_ioctl_attach, 0),
-+	DRM_IOCTL_DEF_DRV(QDA_SET_OPTION, qda_ioctl_set_option, 0),
- };
- 
- static const struct drm_driver qda_drm_driver = {
-diff --git a/drivers/accel/qda/qda_drv.h b/drivers/accel/qda/qda_drv.h
-index 6b2e394ca85b..bccafb3b64c8 100644
---- a/drivers/accel/qda/qda_drv.h
-+++ b/drivers/accel/qda/qda_drv.h
-@@ -120,6 +120,12 @@ struct qda_session {
- 	 * ioctls on one file can run concurrently.
- 	 */
- 	struct qda_gem_obj *init_mem_gem_obj;
-+	/**
-+	 * @poll_mode: Poll for completion of invocations on dynamically loaded
-+	 * modules in a user PD. Set through the set-option ioctl, which can run
-+	 * concurrently with invocations on the same file.
-+	 */
-+	bool poll_mode;
- 	/**
- 	 * @msg_buf_pool: Invoke header buffers this session is done with,
- 	 * kept for its later invocations to reuse.
-@@ -212,6 +218,8 @@ struct qda_dev {
- 	struct mutex remote_heap_lock;
- 	/** @audio_init_mem: True once the DSP has been given the remote heap */
- 	bool audio_init_mem;
-+	/** @poll_mode_supported: Sessions may opt in to invocation completion polling */
-+	bool poll_mode_supported;
- };
- 
- /**
-diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fastrpc.c
-index 7f4eeda3984d..2f976e46ff7f 100644
---- a/drivers/accel/qda/qda_fastrpc.c
-+++ b/drivers/accel/qda/qda_fastrpc.c
-@@ -3,6 +3,7 @@
- #include <linux/bitfield.h>
- #include <linux/capability.h>
- #include <linux/dma-mapping.h>
-+#include <linux/iopoll.h>
- #include <linux/limits.h>
- #include <linux/mm.h>
- #include <linux/sched.h>
-@@ -96,8 +97,8 @@ static u64 calculate_page_aligned_size(u64 addr, u64 len)
-  * import time unless they are. So the metadata region needs exactly one
-  * qda_remote_buf, one qda_invoke_buf and one qda_phy_page per scalar; unlike
-  * drivers/misc/fastrpc.c, which supports multi-page buffers and so may need
-- * several qda_phy_page entries per scalar. It ends with the handle list and
-- * the CRC list.
-+ * several qda_phy_page entries per scalar. It ends with the handle list, the
-+ * CRC list and the poll word.
-  */
- static size_t qda_fastrpc_get_meta_size(struct qda_fastrpc_invoke_ctx *ctx)
- {
-@@ -105,7 +106,8 @@ static size_t qda_fastrpc_get_meta_size(struct qda_fastrpc_invoke_ctx *ctx)
- 		sizeof(struct qda_invoke_buf) +
- 		sizeof(struct qda_phy_page)) * ctx->nscalars +
- 		sizeof(u64) * QDA_FASTRPC_MAX_HANDLELIST +
--		sizeof(u32) * QDA_FASTRPC_MAX_CRCLIST;
-+		sizeof(u32) * QDA_FASTRPC_MAX_CRCLIST +
-+		sizeof(u32);
- }
- 
- /**
-@@ -641,6 +643,15 @@ static int qda_fastrpc_get_args(struct qda_fastrpc_invoke_ctx *ctx, struct qda_m
- 	pages = (struct qda_phy_page *)&list[ctx->nscalars];
- 	/* Kept so the handle list, which follows the pages, can be found later */
- 	ctx->pages = pages;
-+	/*
-+	 * The poll word follows the handle list and the CRC list. The memset
-+	 * above is what leaves it zero, so the poll loop cannot mistake a
-+	 * previous invocation's completion for this one's: the payload buffer
-+	 * is pooled and reused across invocations on the session.
-+	 */
-+	ctx->poll_addr = (u32 *)((u8 *)(pages + ctx->nscalars) +
-+				 sizeof(u64) * QDA_FASTRPC_MAX_HANDLELIST +
-+				 sizeof(u32) * QDA_FASTRPC_MAX_CRCLIST);
- 
- 	for (i = 0; i < ctx->nbufs; ++i) {
- 		rpra[i].buf.addr = 0;
-@@ -725,6 +736,54 @@ int qda_fastrpc_invoke_pack(struct qda_fastrpc_invoke_ctx *ctx, struct qda_msg *
- 	return 0;
- }
- 
-+static u32 qda_fastrpc_read_poll_addr(struct qda_fastrpc_invoke_ctx *ctx)
-+{
-+	dma_rmb();
-+
-+	return READ_ONCE(*ctx->poll_addr);
-+}
-+
-+/*
-+ * Busy-wait for the DSP to write QDA_FASTRPC_POLL_RESPONSE into the poll word,
-+ * which saves the interrupt and scheduling latency of waiting for the rpmsg
-+ * response. The response still arrives afterwards and drops the reference
-+ * qda_rpmsg_send_msg() took for it as usual.
-+ *
-+ * Return: 0 if the invocation completed, negative error code if it has not
-+ * answered within QDA_FASTRPC_POLL_MAX_TIMEOUT_US
-+ */
-+static int qda_fastrpc_poll_for_rsp(struct qda_fastrpc_invoke_ctx *ctx)
-+{
-+	u32 val;
-+	int err;
-+
-+	err = read_poll_timeout_atomic(qda_fastrpc_read_poll_addr, val,
-+				       val == QDA_FASTRPC_POLL_RESPONSE ||
-+				       READ_ONCE(ctx->is_work_done),
-+				       1, QDA_FASTRPC_POLL_MAX_TIMEOUT_US, false, ctx);
-+	if (err)
-+		return err;
-+
-+	/* The rpmsg path records its own status, so only the poll path's is set here */
-+	if (val == QDA_FASTRPC_POLL_RESPONSE) {
-+		WRITE_ONCE(ctx->is_work_done, true);
-+		ctx->retval = 0;
-+	}
-+
-+	return 0;
-+}
-+
-+static int qda_fastrpc_wait_for_completion(struct qda_fastrpc_invoke_ctx *ctx)
-+{
-+	if (ctx->is_polled && !qda_fastrpc_poll_for_rsp(ctx))
-+		return 0;
-+
-+	/* Polling timed out, so fall back to waiting for the rpmsg response */
-+	ctx->is_polled = false;
-+
-+	return qda_rpmsg_wait_for_rsp(ctx);
-+}
-+
- /**
-  * qda_fastrpc_flush_pending() - Fail every invocation still in flight
-  * @qdev: Device whose invocations should be failed
-@@ -779,6 +838,7 @@ void qda_fastrpc_flush_pending(struct qda_dev *qdev)
- 			break;
- 
- 		ctx->retval = -EPIPE;
-+		WRITE_ONCE(ctx->is_work_done, true);
- 		complete(&ctx->work);
- 		kref_put(&ctx->refcount, qda_fastrpc_context_free);
- 	} while (true);
-@@ -846,11 +906,15 @@ int qda_fastrpc_invoke_common(struct qda_dev *qdev, struct qda_fastrpc_invoke_ct
- 	if (err)
- 		return err;
- 
-+	/* Only invocations of a dynamically loaded module in a user PD are polled */
-+	ctx->is_polled = READ_ONCE(ctx->session->poll_mode) && ctx->pd == QDA_USER_PD &&
-+			 ctx->handle > QDA_FASTRPC_MAX_STATIC_HANDLE;
-+
- 	err = qda_rpmsg_send_msg(qdev, &msg);
- 	if (err)
- 		return err;
- 
--	err = qda_rpmsg_wait_for_rsp(ctx);
-+	err = qda_fastrpc_wait_for_completion(ctx);
- 	if (err)
- 		return err;
- 
-diff --git a/drivers/accel/qda/qda_fastrpc.h b/drivers/accel/qda/qda_fastrpc.h
-index 1404f2a5a0fc..8b97c2cbb3c8 100644
---- a/drivers/accel/qda/qda_fastrpc.h
-+++ b/drivers/accel/qda/qda_fastrpc.h
-@@ -87,6 +87,15 @@ struct qda_session;
-  */
- #define QDA_FASTRPC_TEARDOWN_TIMEOUT_MS	10000
- 
-+/* Handles up to this value name static DSP services, not loaded modules */
-+#define QDA_FASTRPC_MAX_STATIC_HANDLE	20
-+
-+/* Value the DSP writes to the poll word once a polled invocation completes */
-+#define QDA_FASTRPC_POLL_RESPONSE	0xdecaf
-+
-+/* How long to poll before falling back to waiting for the rpmsg response */
-+#define QDA_FASTRPC_POLL_MAX_TIMEOUT_US	10000
-+
- /* Largest ELF image a process may be created from */
- #define QDA_FASTRPC_INIT_FILELEN_MAX	(4 * 1024 * 1024)
- 
-@@ -359,6 +368,12 @@ struct qda_fastrpc_invoke_ctx {
- 	struct drm_gem_object *map_obj;
- 	/** @pages: Array of physical page descriptors inside the payload */
- 	struct qda_phy_page *pages;
-+	/** @poll_addr: Poll word at the end of the payload, written by the DSP */
-+	u32 *poll_addr;
-+	/** @is_polled: Wait for completion by polling @poll_addr first */
-+	bool is_polled;
-+	/** @is_work_done: Set once either the poll or the rpmsg path saw completion */
-+	bool is_work_done;
- 	/** @work: Completed once the DSP has answered */
- 	struct completion work;
- 	/**
-diff --git a/drivers/accel/qda/qda_fastrpc_shim.c b/drivers/accel/qda/qda_fastrpc_shim.c
-index 23587fc9cc8a..5cdd15650723 100644
---- a/drivers/accel/qda/qda_fastrpc_shim.c
-+++ b/drivers/accel/qda/qda_fastrpc_shim.c
-@@ -515,6 +515,34 @@ static long qda_shim_mem_unmap(struct qda_shim_file *sf, void __user *argp)
- 	return 0;
- }
- 
-+/*
-+ * The legacy request IDs and values match the accel ones, but they are
-+ * translated rather than passed through, so the two ABIs stay independent.
-+ */
-+static long qda_shim_set_option(struct qda_shim_file *sf, void __user *argp)
-+{
-+	struct fastrpc_ioctl_set_option args;
-+	int i;
-+
-+	if (copy_from_user(&args, argp, sizeof(args)))
-+		return -EFAULT;
-+
-+	for (i = 0; i < ARRAY_SIZE(args.reserved); i++)
-+		if (args.reserved[i])
-+			return -EINVAL;
-+
-+	if (args.request_id != FASTRPC_POLL_MODE)
-+		return -EINVAL;
-+
-+	if (args.value != FASTRPC_POLL_MODE_ENABLE &&
-+	    args.value != FASTRPC_POLL_MODE_DISABLE)
-+		return -EINVAL;
-+
-+	return qda_legacy_ops_table.set_option(sf->session, QDA_SET_OPTION_POLL_MODE,
-+					       args.value == FASTRPC_POLL_MODE_ENABLE ?
-+					       QDA_POLL_MODE_ENABLE : QDA_POLL_MODE_DISABLE);
-+}
-+
- /*
-  * args.unused named a domain in the driver this replaces, which stopped
-  * checking it once the field was deprecated. It is ignored here too: a node
-@@ -629,6 +657,8 @@ static long qda_shim_dispatch(struct qda_shim_file *sf, unsigned int cmd, void _
- 		return qda_shim_invoke(sf, argp);
- 	case FASTRPC_IOCTL_GET_DSP_INFO:
- 		return qda_shim_get_dsp_info(sf, argp);
-+	case FASTRPC_IOCTL_SET_OPTION:
-+		return qda_shim_set_option(sf, argp);
- 	default:
- 		/*
- 		 * Includes FASTRPC_IOCTL_FREE_DMA_BUFF, which the driver this
-diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
-index 14d5c05ea0ea..4e9c504c7e72 100644
---- a/drivers/accel/qda/qda_ioctl.c
-+++ b/drivers/accel/qda/qda_ioctl.c
-@@ -563,6 +563,68 @@ int qda_ioctl_munmap(struct drm_device *dev, void *data, struct drm_file *file_p
- 	return qda_session_mem_unmap(file_priv->driver_priv, unmap_req->map_handle);
- }
- 
-+/**
-+ * qda_session_set_option() - Set a per-session option
-+ * @session: Session to update
-+ * @request_id: Option to set (QDA_SET_OPTION_*)
-+ * @value: Option-specific value
-+ *
-+ * Shared by the accel UAPI and the legacy shim's FASTRPC_IOCTL_SET_OPTION.
-+ *
-+ * Return: 0 on success, negative error code on failure
-+ */
-+int qda_session_set_option(struct qda_session *session, u32 request_id, u32 value)
-+{
-+	switch (request_id) {
-+	case QDA_SET_OPTION_POLL_MODE:
-+		if (!session->qda_dev->poll_mode_supported)
-+			return -EOPNOTSUPP;
-+
-+		if (value == QDA_POLL_MODE_ENABLE)
-+			WRITE_ONCE(session->poll_mode, true);
-+		else if (value == QDA_POLL_MODE_DISABLE)
-+			WRITE_ONCE(session->poll_mode, false);
-+		else
-+			return -EINVAL;
-+
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+/**
-+ * qda_ioctl_set_option() - Set a per-file option
-+ * @dev: DRM device structure
-+ * @data: User-space data (struct drm_qda_set_option)
-+ * @file_priv: DRM file private data
-+ *
-+ * The payload an option does not use must be zero, so that a field given a
-+ * meaning later cannot already carry a value an older caller left in it. The
-+ * check is therefore per option: the bytes an option defines are its own, and
-+ * only the rest have to be zero.
-+ *
-+ * Return: 0 on success, negative error code on failure
-+ */
-+int qda_ioctl_set_option(struct drm_device *dev, void *data, struct drm_file *file_priv)
-+{
-+	struct drm_qda_set_option *args = data;
-+
-+	switch (args->request_id) {
-+	case QDA_SET_OPTION_POLL_MODE:
-+		/* POLL_MODE owns @value, so only the payload past it must be zero */
-+		if (!mem_is_zero(args->payload.reserved + sizeof(args->payload.value),
-+				 sizeof(args->payload.reserved) - sizeof(args->payload.value)))
-+			return -EINVAL;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return qda_session_set_option(file_priv->driver_priv, args->request_id,
-+				      args->payload.value);
-+}
-+
- /**
-  * qda_session_mem_unmap() - Remove a mapping, naming it by handle
-  * @session: Session the mapping belongs to
-diff --git a/drivers/accel/qda/qda_ioctl.h b/drivers/accel/qda/qda_ioctl.h
-index 3cd678195b5b..f9fbdb334cf7 100644
---- a/drivers/accel/qda/qda_ioctl.h
-+++ b/drivers/accel/qda/qda_ioctl.h
-@@ -19,6 +19,8 @@ int qda_ioctl_init_create(struct drm_device *dev, void *data, struct drm_file *f
- int qda_ioctl_mmap(struct drm_device *dev, void *data, struct drm_file *file_priv);
- int qda_ioctl_munmap(struct drm_device *dev, void *data, struct drm_file *file_priv);
- int qda_ioctl_attach(struct drm_device *dev, void *data, struct drm_file *file_priv);
-+int qda_ioctl_set_option(struct drm_device *dev, void *data, struct drm_file *file_priv);
-+int qda_session_set_option(struct qda_session *session, u32 request_id, u32 value);
- int qda_session_init_create(struct qda_session *session, struct qda_init_create_args *create);
- int qda_session_attach(struct qda_session *session, u32 pd_type, const char *name,
- 		       u32 namelen);
-diff --git a/drivers/accel/qda/qda_legacy_ops.c b/drivers/accel/qda/qda_legacy_ops.c
-index f4b68e0954c9..537c8d4cf14b 100644
---- a/drivers/accel/qda/qda_legacy_ops.c
-+++ b/drivers/accel/qda/qda_legacy_ops.c
-@@ -202,6 +202,7 @@ const struct qda_legacy_ops qda_legacy_ops_table = {
- 	.session_destroy = legacy_session_destroy,
- 	.init_create = legacy_init_create,
- 	.attach = qda_session_attach,
-+	.set_option = qda_session_set_option,
- 	.release = legacy_release,
- 	.mmap = legacy_mmap,
- 	.mem_map = legacy_mem_map,
-diff --git a/drivers/accel/qda/qda_legacy_ops.h b/drivers/accel/qda/qda_legacy_ops.h
-index 468d827e452b..eff326631c9a 100644
---- a/drivers/accel/qda/qda_legacy_ops.h
-+++ b/drivers/accel/qda/qda_legacy_ops.h
-@@ -36,6 +36,8 @@ struct qda_legacy_ops {
- 	/** @attach: Attach the session to a DSP-resident protection domain */
- 	int (*attach)(struct qda_session *session, u32 pd_type, const char *name,
- 		      u32 namelen);
-+	/** @set_option: Set a per-session option */
-+	int (*set_option)(struct qda_session *session, u32 request_id, u32 value);
- 	/** @release: Release the session's DSP process, if it has one */
- 	int (*release)(struct qda_session *session);
- 	/**
-diff --git a/drivers/accel/qda/qda_rpmsg.c b/drivers/accel/qda/qda_rpmsg.c
-index 326013899f03..d8d502929731 100644
---- a/drivers/accel/qda/qda_rpmsg.c
-+++ b/drivers/accel/qda/qda_rpmsg.c
-@@ -180,6 +180,7 @@ static int qda_rpmsg_cb(struct rpmsg_device *rpdev, void *data, int len,
- 	}
- 
- 	ctx->retval = resp_msg->retval;
-+	WRITE_ONCE(ctx->is_work_done, true);
- 	complete(&ctx->work);
- 
- 	/*
-@@ -315,6 +316,8 @@ static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
- 	if (!qdev->soc_data)
- 		return -ENODEV;
- 
-+	qdev->poll_mode_supported = qda_soc_poll_mode_supported(qdev->soc_data);
-+
- 	ret = of_property_read_string(rpdev->dev.of_node, "label", &qdev->dsp_name);
- 	if (ret) {
- 		dev_err(&rpdev->dev, "Missing 'label' property in DT node: %d\n", ret);
-diff --git a/drivers/accel/qda/qda_soc.c b/drivers/accel/qda/qda_soc.c
-index b826fa2135ff..3a3e7ab290e3 100644
---- a/drivers/accel/qda/qda_soc.c
-+++ b/drivers/accel/qda/qda_soc.c
-@@ -1,5 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+#include <linux/of.h>
- #include "qda_drv.h"
+diff --git a/drivers/accel/qda/qda_cb.c b/drivers/accel/qda/qda_cb.c
+index 524e0bb5b294..4898c131ab90 100644
+--- a/drivers/accel/qda/qda_cb.c
++++ b/drivers/accel/qda/qda_cb.c
+@@ -11,6 +11,14 @@
+ #include "qda_memory_manager.h"
  #include "qda_soc.h"
  
-@@ -7,6 +8,7 @@ const struct qda_soc_data kaanapali_soc_data = {
- 	.sid_pos = 56,
- 	.dma_addr_bits_cdsp = 34,
- 	.dma_addr_bits_default = 32,
-+	.poll_mode_supported = true,
- };
- 
- const struct qda_soc_data default_soc_data = {
-@@ -15,6 +17,37 @@ const struct qda_soc_data default_soc_data = {
- 	.dma_addr_bits_default = 32,
- };
++/*
++ * Sessions the shared ADSP context bank may serve at once. This is the value
++ * the "qcom,nsessions" devicetree property carried for the legacy driver,
++ * which is now deprecated because the count is a property of the DSP rather
++ * than of the board.
++ */
++#define QDA_ADSP_SHARED_CB_SESSIONS	5
++
+ static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_dev, u32 sid)
+ {
+ 	struct qda_iommu_device *iommu_dev;
+@@ -129,6 +137,30 @@ static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_nod
+ 	return ret;
+ }
  
 +/*
-+ * Platforms that share default_soc_data but whose DSP firmware does implement
-+ * invocation completion polling. The list is closed: new SoCs advertise
-+ * polling support through their own qda_soc_data instead.
++ * The ADSP has too few context banks to give every process one, and the
++ * FastRPC daemons hold a session each, so an application that starts
++ * afterwards would find none left. Let its last bank serve several sessions
++ * instead of refusing them; every other bank, and every other DSP, stays
++ * exclusive to one session. Runs before the accel device is registered, so
++ * no session can be holding the bank yet.
 + */
-+static const struct of_device_id qda_poll_mode_machines[] = {
-+	{ .compatible = "qcom,milos" },
-+	{ .compatible = "qcom,qcs8300" },
-+	{ .compatible = "qcom,sa8775p" },
-+	{ .compatible = "qcom,sar2130p" },
-+	{ .compatible = "qcom,sm8450" },
-+	{ .compatible = "qcom,sm8550" },
-+	{ .compatible = "qcom,sm8650" },
-+	{ .compatible = "qcom,sm8750" },
-+	{ .compatible = "qcom,x1e80100" },
-+	{ .compatible = "qcom,x1p42100" },
-+	{ }
-+};
-+
-+/**
-+ * qda_soc_poll_mode_supported() - Whether the DSP supports completion polling
-+ * @soc_data: SoC parameters of the device
-+ *
-+ * Return: true if invocations on this SoC may use poll mode
-+ */
-+bool qda_soc_poll_mode_supported(const struct qda_soc_data *soc_data)
++static void qda_cb_share_adsp_sessions(struct qda_dev *qdev)
 +{
-+	return soc_data->poll_mode_supported ||
-+	       of_machine_get_match(qda_poll_mode_machines);
++	struct qda_iommu_device *iommu_dev;
++	struct qda_cb_dev *entry;
++
++	if (qdev->domain != QDA_DOMAIN_ADSP || list_empty(&qdev->cb_devs))
++		return;
++
++	entry = list_last_entry(&qdev->cb_devs, struct qda_cb_dev, node);
++	iommu_dev = dev_get_drvdata(&entry->pdev->dev);
++	if (!iommu_dev)
++		return;
++
++	qda_memory_manager_set_max_sessions(iommu_dev, QDA_ADSP_SHARED_CB_SESSIONS);
++}
++
+ int qda_cb_populate(struct qda_dev *qdev, struct device_node *parent_node)
+ {
+ 	struct device_node *child;
+@@ -156,6 +188,8 @@ int qda_cb_populate(struct qda_dev *qdev, struct device_node *parent_node)
+ 				 child, ret);
+ 	}
+ 
++	qda_cb_share_adsp_sessions(qdev);
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/accel/qda/qda_memory_manager.c b/drivers/accel/qda/qda_memory_manager.c
+index c9314bba6507..efacb56308f6 100644
+--- a/drivers/accel/qda/qda_memory_manager.c
++++ b/drivers/accel/qda/qda_memory_manager.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ 
++#include <linux/minmax.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <drm/drm_print.h>
+@@ -53,34 +54,63 @@ void qda_iommu_device_put_buffer(struct qda_iommu_device *iommu_dev)
+ 	kref_put(&iommu_dev->ref, iommu_device_free);
+ }
+ 
+-static struct qda_iommu_device *assign_available_device(struct qda_memory_manager *mem_mgr,
+-							struct qda_session *session)
++/*
++ * A bank that no session holds but whose buffers have not gone is not
++ * reusable: its address space still describes those buffers, so handing it to
++ * another session would place them in that session's address space. A bank
++ * that may serve several sessions is handed out again while it is already
++ * held, which is the whole point of the extra sessions, but it too is only
++ * taken from scratch once it is empty.
++ */
++static bool iommu_device_take(struct qda_iommu_device *iommu_dev)
++{
++	guard(spinlock_irqsave)(&iommu_dev->lock);
++
++	if (iommu_dev->session_count >= iommu_dev->max_sessions)
++		return false;
++
++	if (!iommu_dev->session_count && iommu_dev->buffer_count)
++		return false;
++
++	iommu_dev->session_count++;
++
++	return true;
++}
++
++/* Take the first bank that is shareable or not, as @shared asks for */
++static struct qda_iommu_device *take_device(struct qda_memory_manager *mem_mgr, bool shared)
+ {
+-	struct qda_iommu_device *selected_dev = NULL;
+ 	int i;
+ 
+ 	for (i = 0; i < mem_mgr->max_devices; i++) {
+ 		struct qda_iommu_device *iommu_dev = mem_mgr->devices[i];
+ 
+-		if (!iommu_dev)
++		if (!iommu_dev || (iommu_dev->max_sessions > 1) != shared)
+ 			continue;
+ 
+-		guard(spinlock_irqsave)(&iommu_dev->lock);
+-		/*
+-		 * A bank whose session has gone but whose buffers have not is
+-		 * not reusable: its address space still describes those
+-		 * buffers, so handing it to another session would place them
+-		 * in that session's address space.
+-		 */
+-		if (!iommu_dev->assigned_session && !iommu_dev->buffer_count) {
+-			iommu_dev->assigned_session = session;
+-			selected_dev = iommu_dev;
+-			kref_get(&selected_dev->ref);
+-			break;
++		if (iommu_device_take(iommu_dev)) {
++			kref_get(&iommu_dev->ref);
++			return iommu_dev;
+ 		}
+ 	}
+ 
+-	return selected_dev;
++	return NULL;
++}
++
++static struct qda_iommu_device *assign_available_device(struct qda_memory_manager *mem_mgr)
++{
++	struct qda_iommu_device *selected_dev;
++
++	/*
++	 * Exclusive banks first: a bank that may be shared is only handed out
++	 * once every other one is held, so sessions are kept apart for as long
++	 * as there is a bank to keep them apart in.
++	 */
++	selected_dev = take_device(mem_mgr, false);
++	if (selected_dev)
++		return selected_dev;
++
++	return take_device(mem_mgr, true);
+ }
+ 
+ /**
+@@ -88,9 +118,10 @@ static struct qda_iommu_device *assign_available_device(struct qda_memory_manage
+  * @mem_mgr: Memory manager of the device
+  * @session: Session to assign a context bank to
+  *
+- * Assigns a free context bank to @session, which then owns it exclusively
+- * until the session is released. Does nothing if the session already has
+- * one.
++ * Assigns a context bank to @session, which holds it until the session is
++ * released. A bank is exclusive to one session unless it has been allowed to
++ * serve several, and such a bank is only handed out once every exclusive one
++ * is held. Does nothing if the session already has a bank.
+  *
+  * On success the session owns a reference on the context bank and must
+  * release it with qda_memory_manager_release_device().
+@@ -107,7 +138,7 @@ int qda_memory_manager_assign_device(struct qda_memory_manager *mem_mgr,
+ 	if (session->assigned_iommu_dev)
+ 		return 0;
+ 
+-	selected_dev = assign_available_device(mem_mgr, session);
++	selected_dev = assign_available_device(mem_mgr);
+ 	if (!selected_dev) {
+ 		drm_dbg_driver(&session->qda_dev->drm_dev, "No context bank available\n");
+ 		return -EBUSY;
+@@ -122,13 +153,13 @@ int qda_memory_manager_assign_device(struct qda_memory_manager *mem_mgr,
+  * qda_memory_manager_release_device() - Release a session's context bank
+  * @iommu_dev: Device previously obtained from qda_memory_manager_assign_device()
+  *
+- * Drops the session's reference and frees the context bank up for the next
+- * session.
++ * Drops the session's reference and frees a place on the context bank up for
++ * the next session.
+  */
+ void qda_memory_manager_release_device(struct qda_iommu_device *iommu_dev)
+ {
+ 	scoped_guard(spinlock_irqsave, &iommu_dev->lock)
+-		iommu_dev->assigned_session = NULL;
++		iommu_dev->session_count--;
+ 
+ 	kref_put(&iommu_dev->ref, iommu_device_free);
+ }
+@@ -182,7 +213,8 @@ int qda_memory_manager_register_device(struct qda_memory_manager *mem_mgr,
+ 
+ 	spin_lock_init(&iommu_dev->lock);
+ 	kref_init(&iommu_dev->ref);
+-	iommu_dev->assigned_session = NULL;
++	iommu_dev->session_count = 0;
++	iommu_dev->max_sessions = 1;
+ 
+ 	guard(mutex)(&mem_mgr->assignment_lock);
+ 	for (i = 0; i < mem_mgr->max_devices; i++) {
+@@ -220,6 +252,25 @@ void qda_memory_manager_unregister_device(struct qda_memory_manager *mem_mgr,
+ 	kref_put(&iommu_dev->ref, iommu_device_free);
+ }
+ 
++/**
++ * qda_memory_manager_set_max_sessions() - Let a context bank serve several sessions
++ * @iommu_dev: Context bank to raise the limit of
++ * @max_sessions: Sessions the bank may serve at once
++ *
++ * Sessions sharing a context bank share its SMMU address space, so this gives
++ * up the isolation between them; see Documentation/accel/qda/qda.rst. It
++ * exists for DSPs with too few context banks to give every process one, where
++ * the alternative is to refuse the session outright. Call before the accel
++ * device is registered, while no session can hold the bank.
++ */
++void qda_memory_manager_set_max_sessions(struct qda_iommu_device *iommu_dev,
++					 unsigned int max_sessions)
++{
++	guard(spinlock_irqsave)(&iommu_dev->lock);
++
++	iommu_dev->max_sessions = max(max_sessions, 1U);
 +}
 +
  /**
-  * qda_soc_dma_addr_bits() - DMA address width of a device's context banks
-  * @qdev: QDA device
-diff --git a/drivers/accel/qda/qda_soc.h b/drivers/accel/qda/qda_soc.h
-index 33d8ba81403f..a8d540338a70 100644
---- a/drivers/accel/qda/qda_soc.h
-+++ b/drivers/accel/qda/qda_soc.h
-@@ -24,11 +24,14 @@ struct qda_soc_data {
- 	u32 dma_addr_bits_cdsp;
- 	/** @dma_addr_bits_default: DMA address width of all other context banks */
- 	u32 dma_addr_bits_default;
-+	/** @poll_mode_supported: DSP firmware supports invocation completion polling */
-+	bool poll_mode_supported;
- };
- 
- extern const struct qda_soc_data kaanapali_soc_data;
- extern const struct qda_soc_data default_soc_data;
- 
-+bool qda_soc_poll_mode_supported(const struct qda_soc_data *soc_data);
- u32 qda_soc_dma_addr_bits(const struct qda_dev *qdev);
- 
+  * qda_memory_manager_init() - Initialise the context bank registry
+  * @mem_mgr: Memory manager to initialise
+diff --git a/drivers/accel/qda/qda_memory_manager.h b/drivers/accel/qda/qda_memory_manager.h
+index 1e5a8a26f68e..e9154fb4a758 100644
+--- a/drivers/accel/qda/qda_memory_manager.h
++++ b/drivers/accel/qda/qda_memory_manager.h
+@@ -20,9 +20,10 @@ struct qda_soc_data;
  /**
-diff --git a/include/uapi/drm/qda_accel.h b/include/uapi/drm/qda_accel.h
-index eca30615635f..5b8fac6e5b57 100644
---- a/include/uapi/drm/qda_accel.h
-+++ b/include/uapi/drm/qda_accel.h
-@@ -20,6 +20,7 @@ extern "C" {
- #define DRM_QDA_REMOTE_MMAP		0x05
- #define DRM_QDA_REMOTE_MUNMAP		0x06
- #define DRM_QDA_REMOTE_SESSION_ATTACH	0x07
-+#define DRM_QDA_SET_OPTION		0x08
- 
- #define DRM_IOCTL_QDA_QUERY		DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_QUERY, \
- 					 struct drm_qda_query)
-@@ -39,6 +40,8 @@ extern "C" {
- #define DRM_IOCTL_QDA_REMOTE_SESSION_ATTACH					\
- 	DRM_IOW(DRM_COMMAND_BASE + DRM_QDA_REMOTE_SESSION_ATTACH,		\
- 		struct drm_qda_remote_attach)
-+#define DRM_IOCTL_QDA_SET_OPTION	DRM_IOW(DRM_COMMAND_BASE + DRM_QDA_SET_OPTION, \
-+					 struct drm_qda_set_option)
- 
- /* Request types for drm_qda_mem_map.request */
- #define QDA_REQUEST_MMAP	1	/* Map a whole buffer */
-@@ -290,6 +293,49 @@ struct drm_qda_remote_attach {
- 	__u8 name[64];
+  * struct qda_iommu_device - A context bank available for memory allocation
+  *
+- * Wraps one compute context bank device. Each one is exclusively owned by at
+- * most one session at a time, which is what keeps the buffers of one session
+- * out of the address space of another.
++ * Wraps one compute context bank device. A context bank serves at most
++ * @max_sessions sessions at a time, which is one for all but the shared ADSP
++ * bank; that is what keeps the buffers of one session out of the address
++ * space of another.
+  *
+  * The object outlives its registration: a session keeps a reference through
+  * @ref, so the context bank can be unregistered while a session still holds
+@@ -46,18 +47,23 @@ struct qda_iommu_device {
+ 	 * have to reach the device through @qdev.
+ 	 */
+ 	const struct qda_soc_data *soc_data;
+-	/** @assigned_session: Session owning this device, or NULL if free */
+-	struct qda_session *assigned_session;
++	/** @session_count: Sessions currently holding this context bank */
++	unsigned int session_count;
++	/**
++	 * @max_sessions: Sessions this context bank may serve at once. One,
++	 * unless qda_memory_manager_set_max_sessions() has raised it.
++	 */
++	unsigned int max_sessions;
+ 	/**
+ 	 * @buffer_count: Buffers still allocated or imported from this
+-	 * context bank. The bank only returns to the free pool once this
++	 * context bank. The bank only takes a first session again once this
+ 	 * drops to zero, so a buffer that outlives its session cannot be
+ 	 * placed in the address space of the next owner.
+ 	 */
+ 	unsigned int buffer_count;
+ 	/** @ref: Reference count controlling when the object is freed */
+ 	struct kref ref;
+-	/** @lock: Protects @assigned_session and @buffer_count */
++	/** @lock: Protects @session_count, @max_sessions and @buffer_count */
+ 	spinlock_t lock;
  };
  
-+/* Option selectors for drm_qda_set_option.request_id */
-+#define QDA_SET_OPTION_POLL_MODE	1
-+
-+/* Values for drm_qda_set_option.payload.value with QDA_SET_OPTION_POLL_MODE */
-+#define QDA_POLL_MODE_DISABLE	0
-+#define QDA_POLL_MODE_ENABLE	1
-+
-+/**
-+ * struct drm_qda_set_option - Set a per-file option
-+ * @request_id: QDA_SET_OPTION_* selector naming the option to set (input)
-+ * @payload: Per-option payload, selected by @request_id
-+ * @payload.value: Value of the option (input, QDA_SET_OPTION_POLL_MODE)
-+ * @payload.reserved: Fixes the size of @payload; must be zero on input
-+ *
-+ * Used with DRM_IOCTL_QDA_SET_OPTION to change how the driver handles later
-+ * requests on this file. One option is set per call, and @request_id selects
-+ * which member of @payload that call uses:
-+ *
-+ * - QDA_SET_OPTION_POLL_MODE: takes @payload.value, QDA_POLL_MODE_ENABLE or
-+ *   QDA_POLL_MODE_DISABLE. While enabled, the driver polls shared memory for
-+ *   completion of invocations of a dynamically loaded module in a user PD,
-+ *   instead of waiting for the interrupt-based response, trading CPU cycles
-+ *   for lower round-trip latency. If the DSP has not answered within the
-+ *   polling window, the driver falls back to waiting for the response. Fails
-+ *   with -EOPNOTSUPP on a DSP whose firmware does not support it.
-+ *
-+ * The bytes of @payload that the selected option does not define must be zero,
-+ * so that a field given a meaning later cannot already carry a value an older
-+ * caller left in it; an option added later may take input in its own member,
-+ * but never in bytes another option has already defined. The driver rejects a
-+ * non-zero value where it expects zero with -EINVAL, and rejects an unknown
-+ * @request_id the same way, so that user space can tell an unsupported option
-+ * on an older kernel apart from one that took effect. @payload.reserved fixes
-+ * the size of the structure, so adding an option does not change the ABI.
-+ */
-+struct drm_qda_set_option {
-+	__u32 request_id;
-+	union {
-+		__u32 value;
-+		__u8 reserved[28];
-+	} payload;
-+};
-+
- #if defined(__cplusplus)
- }
- #endif
+@@ -65,7 +71,7 @@ struct qda_iommu_device {
+  * struct qda_memory_manager - Registry of the device's context banks
+  *
+  * Holds every context bank of one QDA device and hands them out to sessions,
+- * one each.
++ * one each unless a bank has been allowed to serve several.
+  */
+ struct qda_memory_manager {
+ 	/** @devices: Array of registered context banks, sized to @max_devices */
+@@ -83,6 +89,8 @@ int qda_memory_manager_register_device(struct qda_memory_manager *mem_mgr,
+ 				       struct qda_iommu_device *iommu_dev);
+ void qda_memory_manager_unregister_device(struct qda_memory_manager *mem_mgr,
+ 					  struct qda_iommu_device *iommu_dev);
++void qda_memory_manager_set_max_sessions(struct qda_iommu_device *iommu_dev,
++					 unsigned int max_sessions);
+ 
+ int qda_memory_manager_assign_device(struct qda_memory_manager *mem_mgr,
+ 				     struct qda_session *session);
 
 -- 
 2.34.1
