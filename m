@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462636;
-	b=3ZUVPOyo7efABaFGLX5xmzGjFq6A59kCnIwzsrJFfvqUezjvhROPirH8dkRPyQiUiWWl
-	 BKd09oG/xk81s2xC13ftn1qUPWn4sFgzobwFwDHhgIe21hfsbqCmretN159V8ap5QEill
-	 vu78/SYYCJ+mFNQ1M5fJLTvnOmqd/Cq03DqOVTctTZlU1ThYOC1LReGKtz95RGhDV+F13
-	 DjPvgpiTDrRRBx6DOmuoSN+r/GeXZAKFZgew+kMcmEoXPb3kfX6qp70JukXo0RPB523Rt
-	 xYahsWm5HRHK+FsWViv0GEVJaG2s7szhL2LwC3lQYITSeEXPS+lefIG4IDBZW9lsetA==
+	t=1798462711;
+	b=rpZg9RMNUD9rS8Q1DsOPCgGtl7R7vHid0wvvdsE2fx4l2ZEaG6KKM0e96k28QfJx8Fjv
+	 h2nxYdMWJLcT3j5bf2rcCdtR1zj8Kbk5rf8YAG5RsU43gxthcvPhUy4cpWq/FMU6ehjtW
+	 /w0kzAvzjqPyO7rc5yqynpLU7Y6jmCYOtkk7jpFNkqeAsti69LMobN+XAYwVrc5/rMVmC
+	 tz1S3Taq94jkjPtwiEaa48xuJvgm73HjH+38YKHus2pAmaB3t6r9DEHAfqL/KcCNFTWBo
+	 OkWU7qYItR4//wCsaWMP+svkpngLGHlqCsr5Hh2v2iaRtuPO7b+rrMkgX8i2Nwvp/bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462711;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=MN9/fpll372RqEnMZUIPfks1yptAmHZlh1+pY/w67uU=;
-	b=vdRAIeDVt/XXCVbZav9lvVD2nqjsvMKu2n1gLRhdzksoBIYCDz1jROwt2PXbA4rK39Mt
-	 LUUU4Pp7Ru3Aod9iTY0IcSWnxTcMCArMa0IzlYN/SegwNO6wwzvxBNJvx0cQGiW3QpIsN
-	 bwKbZ8WvaKnw/9mnVwojjU7JSqzphrlkLguSQsSSQKOy60IboyK0oL4RbO/8yLyoRFTTB
-	 +cOiqYEVR4CIHa2tzSFEFbwoWqiWAtH7xDuEOJ8wDIu/ubBS11WcgyZd/aupG7APjbzhi
-	 gA3qfeuTs28+LhhH8kciMVGmxThv5YfsH7hnn5jgQ/Cq6vHvfCK+OnxEc5umglZTsGA==
+	bh=QyI6/nkyfCTe2Fd3v053LIMA6CBiMrckHBKxzrZgqdg=;
+	b=usPd5PbTIhG6mtQdefBQBJg3Cr70TRonti/xV/m1HwtCqjM2ndcHRyM2W20L9d1G1J4x
+	 SsclLjgyLwyy+XjaXqF7uIY9YDCUm1uqJ/M4E9y49Fl1OMR78DzAmbIY4GXwN9eHwJGca
+	 g+JZGQo8/I1HqG5IztKmSgkwJvc9m4GnHUyXXcDCd0ODlw0BnX7SbF/VRMrYJQlkMbHJW
+	 SYHbTR/uKJCKtrOdVIu32Z9ekDxkb1w8ObI2aBd6zlWMkd602a/ylGXdQVQ0zImCPxVt8
+	 jUITDagNe9947FFxl+KJ/GSVFIZQSfU5BmpQ0yhaK5SGR9U+Fstt+fwo8Y3RsaV5cWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l9GsncGt;
-	arc=none smtp.remote-ip=95.215.58.92
-Received: from out-92.mta1.migadu.com (out-92.mta1.migadu.com [95.215.58.92])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RaQGS+lH;
+	arc=none smtp.remote-ip=91.218.175.1
+Received: from out-1.mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE608606A682
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 12:57:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE608606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F01B606A691
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 12:58:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F01B606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l9GsncGt
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RaQGS+lH
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=l4Y+8CPwsV5ISzsYOj8xi4hNkdykROkLH2qVY9pri80=;
+DKIM-Signature: a=rsa-sha256; bh=vzyVuGus0AQI0dwdIsFLmy4R96bcKV+GXf79T/sdye4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462633; v=1; x=1799067433;
- b=l9GsncGt8lrip4+1j4Yn6riiaJ0TaLsqhrN+rnXZjyzscCvxJOnMOcFq4QC+MX/7tN/nyxZM
- r8FmMndXne9xdG0kH21qwSs7rQg3oZCkIFzl2zT2eZ7ICFilP/+var+MLTffifLydTS6eYFCxk6
- 276xAp+0NsSNPxXPPw8+Fhwo=
+ t=1798462708; v=1; x=1799067508;
+ b=RaQGS+lH57ksyzGuLdDOOaEHP1uUKiyC8IQTWdaNuMbAdATeqtgdqO+GaSjJKHg6AbmpHqlu
+ yy5zoSZmFYPHqa60AD8Tju/v8+e7GcQfVBS7P9UqKrEvzOcmdIRAP/nCpDHT6S6bbL0LDD1v1FG
+ k5p/njCDGPSWjaK0AczCa6hI=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 74fe51e065a39633;
-	Mon, 28 Dec 2026 12:57:13 +0000
-X-Mizu-Trace-ID: 74fe51e065a39633
+Received: by smtp.migadu.com with ESMTPS id 8eb2a8e52b1d7f87;
+	Mon, 28 Dec 2026 12:58:28 +0000
+X-Mizu-Trace-ID: 8eb2a8e52b1d7f87
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 20:57:05 +0800
+Date: Mon, 28 Dec 2026 20:58:23 +0800
 From: Weijie Yuan <weijie.yuan@linux.dev>
 To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
 	Dongliang Mu <dzm91@hust.edu.cn>,
 	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
 Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 06/38] docs/zh_TW: process: sync 7.AdvancedTopics.rst with
- the English original
-Message-ID: <ae57d584e2fb8b04760c3bd1b6c7cfd53dea4b45.1798459083.git.wy@wyuan.org>
+Subject: [PATCH 07/38] docs/zh_TW: process: sync 8.Conclusion.rst with the
+ English original
+Message-ID: <13b1929bbfe8f17c0d4acf312c2450b3455497b3.1798459083.git.wy@wyuan.org>
 References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -73,171 +73,92 @@ In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
 
 From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-The translation was marked as updated to commit 5ce70894f6ca ("Doc:
-correct spelling and wording mistakes"), but its content predates
-commit 93431e0607e5 ("Replace HTTP links with HTTPS ones:
-documentation") and commit 6e55b1cbf05d ("docs: try to encourage
-(netdev?) reviewers"): the lwn.net link was still http:// and the
-reviewing section lacked the paragraphs added by "docs: try to encourage
-(netdev?) reviewers".  A section-by-section comparison against the
-current English text brings it in line with the full current original:
+The translation carried no "update to commit" marker.  Its first
+paragraph still followed the wording from before
+commit 9db370de2780 ("docs: process: remove outdated
+submitting-drivers.rst"): it called howto.rst "an important starting
+point" and described submitting-patches.rst as "something which all
+kernel developers should read", while the English text now simply says
+to start with howto.rst and also read submitting-patches.rst.  A
+section-by-section comparison against the current English text brings it
+in line with the full current original:
 
-- add the _reviews label and the missing reviewing advice: asking
-  others to chime in when a discussion stalls, reviews in plain English
-  being encouraged even when a Reviewed-by tag is given, and throwing
-  in a compliment once in a while
-- switch the lwn.net link to https
-- capitalize Git where the original now refers to the tool, and fix the
-  BitKeeper spelling
-- retranslate sentences whose meaning had drifted (pushing changes that
-  do not fast-forward, overriding that check, moving work into public
-  branches once it is reasonably advanced, ill-advised changes slipping
-  in below the review radar)
-- keep the Linus quote in its literal block in English and add a
-  Chinese translation after it, as in 2.Process.rst
-- wrap the :Original: line to keep it within 80 columns, as in
-  stable-api-nonsense.rst
+- retranslate the opening paragraph to match the current wording, and
+  write TeX as in the original
+- retranslate the sentence on why the kernel has progressed as quickly
+  and as well as it has, which had been rendered as "as fast as before"
+- wrap the :Original: line, the cross-references and the LDD3 entry to
+  keep them within 80 columns, as in 7.AdvancedTopics.rst and
+  5.Posting.rst
 
-update to commit 4a0be1a25d98 ("Documentation: process: Capitalize Git,
-Quilt, and Mercurial consistently")
+update to commit 9db370de2780 ("docs: process: remove outdated
+submitting-drivers.rst")
 
 Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 Reviewed-by: Weijie Yuan <wy@wyuan.org>
 Signed-off-by: Weijie Yuan <wy@wyuan.org>
 ---
- .../zh_TW/process/7.AdvancedTopics.rst        | 49 +++++++++++++------
- 1 file changed, 34 insertions(+), 15 deletions(-)
+ .../zh_TW/process/8.Conclusion.rst            | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/Documentation/translations/zh_TW/process/7.AdvancedTopics.rst b/Documentation/translations/zh_TW/process/7.AdvancedTopics.rst
-index 392c00213078..026d57204567 100644
---- a/Documentation/translations/zh_TW/process/7.AdvancedTopics.rst
-+++ b/Documentation/translations/zh_TW/process/7.AdvancedTopics.rst
+diff --git a/Documentation/translations/zh_TW/process/8.Conclusion.rst b/Documentation/translations/zh_TW/process/8.Conclusion.rst
+index 2436263c6506..e0737d6e83e8 100644
+--- a/Documentation/translations/zh_TW/process/8.Conclusion.rst
++++ b/Documentation/translations/zh_TW/process/8.Conclusion.rst
 @@ -2,7 +2,8 @@
  
  .. include:: ../disclaimer-zh_TW.rst
  
--:Original: :ref:`Documentation/process/7.AdvancedTopics.rst <development_advancedtopics>`
-+:Original: :ref:`Documentation/process/7.AdvancedTopics.rst
-+           <development_advancedtopics>`
+-:Original: :ref:`Documentation/process/8.Conclusion.rst <development_conclusion>`
++:Original: :ref:`Documentation/process/8.Conclusion.rst
++           <development_conclusion>`
  
- .. _tw_development_advancedtopics:
+ .. _tw_development_conclusion:
  
-@@ -15,14 +16,14 @@
- 使用Git管理補丁
- ---------------
+@@ -10,13 +11,13 @@
+ ========
  
--核心使用分散式版本控制始於2002年初，當時Linus首次開始使用專有的Bitkeeper應用
-+核心使用分散式版本控制始於2002年初，當時Linus首次開始使用專有的BitKeeper應用
- 程式。雖然BitKeeper存在爭議，但它所體現的軟體版本管理方法卻肯定不是。分散式
- 版本控制可以立即加速核心開發專案。現在有好幾種自由的BitKeeper替代品。
- 但無論好壞，核心專案都已經選擇了Git作為其工具。
+ 關於Linux核心開發和相關主題的資訊來源很多。首先是在核心原始碼分發中找到的
+-文件目錄。頂級
++文件目錄。請從頂層的
+ :ref:`Documentation/translations/zh_TW/process/howto.rst <tw_process_howto>`
+-文件是一個重要的起點；
+-:ref:`Documentation/translations/zh_TW/process/submitting-patches.rst <tw_submittingpatches>`
+-也是所有核心開發人員都應該閱讀的內容。許多內部核心API都是使用kerneldoc機制
+-記錄的；“make htmldocs”或“make pdfdocs”可用於以HTML或PDF格式產生這些文件
+-（儘管某些發行版提供的tex版本會遇到內部限制，無法正確處理文件）。
++開始；也請閱讀
++:ref:`Documentation/translations/zh_TW/process/submitting-patches.rst <tw_submittingpatches>`。
++許多內部核心 API 都是使用 kerneldoc 機制記錄的；“make htmldocs”或“make pdfdocs”
++可用於以 HTML 或 PDF 格式產生這些文件（儘管某些發行版提供的 TeX 版本會遇到內部
++限制，無法正確處理文件）。
  
- 使用Git管理補丁可以使開發人員的生活更加輕鬆，尤其是隨著補丁數量的增長。Git也
- 有其粗糙的邊角和一定的危險性，它是一個年輕和強大的工具，仍然在其開發人員完善
--中。本文件不會試圖教會讀者如何使用git；這會是個巨長的文件。相反，這裡的重點
-+中。本文件不會試圖教會讀者如何使用Git；這會是個巨長的文件。相反，這裡的重點
- 將是Git如何特別適合核心開發過程。想要加快用Git速度的開發人員可以在以下網站上
- 找到更多資訊：
+ 不同的網站在各個細節層次上討論核心開發。本文作者想謙虛地建議用 https://lwn.net/
+ 作為來源；有關許多特定核心主題的資訊可以透過以下網址的 LWN 核心索引找到：
+@@ -31,8 +32,8 @@
  
-@@ -39,7 +40,7 @@
- 快進合併、推拉、遊離頭等。一開始可能有點嚇人，但這些概念不難透過一點學習來
- 理解。
+ 關於核心開發有很多書：
  
--使用git產生透過電子郵件提交的補丁是提高速度的一個很好的練習。
-+使用Git產生透過電子郵件提交的補丁是提高速度的一個很好的練習。
+-  《Linux設備驅動程序》第三版（Jonathan Corbet、Alessandro Rubini和Greg Kroah-Hartman）
+-  線上版本在 https://lwn.net/Kernel/LDD3/
++  《Linux設備驅動程序》第三版（Jonathan Corbet、Alessandro Rubini和
++  Greg Kroah-Hartman）。線上版本在 https://lwn.net/Kernel/LDD3/ 。
  
- 當您準備好開始建立Git樹供其他人查看時，無疑需要一個可以從中拉取的伺服器。
- 如果您有一個可以連上網際網路的系統，那麼使用git-daemon設定這樣的伺服器相對
-@@ -50,14 +51,14 @@
- 正常的Git工作流程涉及到許多分支的使用。每一條開發線都可以分為單獨的“主題
- 分支”，並獨立維護。Git的分支很容易使用，沒有理由不使用它們。而且，在任何
- 情況下，您都不應該在任何您打算讓其他人從中拉取的分支中進行開發。應該小心地
--建立公開可用的分支；當開發分支處於完整狀態並已準備好時(而不是之前）才合併
-+建立公開可用的分支；當開發分支處於完整狀態並已準備好時（而不是之前）才合併
- 開發分支的補丁。
+   《Linux核心設計與實現》（Robert Love）
  
- Git提供了一些強大的工具，可以讓您重寫開發歷史。一個不方便的補丁（比如說，
- 一個打破二分法的補丁，或者有其他一些明顯的缺陷）可以在適當的位置修復，或者
- 完全從歷史中消失。一個補丁系列可以被重寫，就好像它是在今天的主線上寫的一樣，
- 即使你已經花了幾個月的時間在寫它。可以透明地將更改從一個分支轉移到另一個
--分支。等等。明智地使用git修改歷史的能力可以幫助建立問題更少的乾淨補丁集。
-+分支。等等。明智地使用Git修改歷史的能力可以幫助建立問題更少的乾淨補丁集。
+@@ -54,9 +55,9 @@
+ 以及您如何參與這個過程。
  
- 然而，過度使用這種功能可能會導致其他問題，而不僅僅是對建立完美專案歷史的
- 簡單癡迷。重寫歷史將重寫該歷史中包含的更改，將經過測試（希望如此）的核心樹
-@@ -67,11 +68,11 @@ Git提供了一些強大的工具，可以讓您重寫開發歷史。一個不
- 在此後通常被認為是不可變的。
+ 最後，重要的是參與。任何開源軟體專案都不會超過其貢獻者投入其中的總和。Linux
+-核心的發展速度和以前一樣快，因為它得到了大量開發人員的幫助，他們都在努力使它
+-變得更好。核心是一個最成功的例子，說明了當成千上萬的人為了一個共同的目標一起
+-工作時，可以做出什麼。
++核心之所以能發展得如此迅速、如此良好，是因為有一大群人數驚人的開發人員協助，
++他們都在努力使它變得更好。核心是一個最成功的例子，說明了當成千上萬的人為了一個
++共同的目標一起工作時，可以做出什麼。
  
- 因此，一旦將一組更改推送到公開可用的伺服器上，就不應該重寫這些更改。如果您
--嘗試強制進行無法快進合併的更改（即不共享同一歷史記錄的更改），Git將嘗試強制
--執行此規則。這可能覆蓋檢查，有時甚至需要重寫導出的樹。在樹之間移動變更集以
--避免linux-next中的衝突就是一個例子。但這種行為應該是罕見的。這就是為什麼
--開發應該在私有分支中進行（必要時可以重寫）並且只有在公共分支處於合理的較新
--狀態時才轉移到公共分支中的原因之一。
-+嘗試推送無法快進合併的更改（即不共享同一歷史記錄的更改），Git將嘗試強制執行
-+此規則。可以覆蓋這項檢查，有時也可能確實需要重寫已導出的樹。在樹之間移動變更
-+集以避免linux-next中的衝突就是一個例子。但這種行為應該是罕見的。這就是為什麼
-+開發應該在私有分支中進行（必要時可以重寫），並且只有在開發進入相當成熟的狀態
-+時才轉移到公共分支中的原因之一。
- 
- 當主線（或其他一組變更所基於的樹）前進時，很容易與該樹合併以保持領先地位。
- 對於一個私有的分支，rebasing 可能是一個很容易跟上另一棵樹的方法，但是一旦
-@@ -83,16 +84,21 @@ Git提供了一些強大的工具，可以讓您重寫開發歷史。一個不
- 就不必重複相同的工作。
- 
- 關於Git這樣的工具的一個最大的反覆抱怨是：補丁從一個儲存庫到另一個儲存庫的
--大量移動使得很容易陷入錯誤建議的變更中，這些變更避開審查雷達進入主線。當內
-+大量移動使得考慮欠周的變更很容易混入，在審查雷達之下溜進主線。當內
- 核開發人員看到這種情況發生時，他們往往會感到不高興；在Git樹上放置未審閱或
- 主題外的補丁可能會影響您將來讓樹被拉取的能力。引用Linus的話:
- 
- ::
- 
--   你可以給我發補丁，但當我從你那裡拉取一個Git補丁時，我需要知道你清楚
--   自己在做什麼，我需要能夠相信事情而 *無需* 手動檢查每個單獨的更改。
-+	You can send me patches, but for me to pull a Git patch from you, I
-+	need to know that you know what you're doing, and I need to be able
-+	to trust things *without* then having to go and check every
-+	individual change by hand.
- 
--（http://lwn.net/Articles/224135/）。
-+（中譯：你可以給我發補丁，但當我從你那裡拉取一個Git補丁時，我需要知道你清楚
-+自己在做什麼，我需要能夠相信事情而 *無需* 手動檢查每個單獨的更改。）
-+
-+(https://lwn.net/Articles/224135/)。
- 
- 為了避免這種情況，請確保給定分支中的所有補丁都與相關主題緊密相關；“驅動程式
- 修復”分支不應更改核心記憶體管理程式碼。而且，最重要的是，不要使用Git樹來繞過
-@@ -107,6 +113,8 @@ Git提供了一些強大的工具，可以讓您重寫開發歷史。一個不
- 更改。在這方面 git request-pull 命令非常有用；它將按照其他開發人員所期望的
- 格式化請求，並檢查以確保您已記得將這些更改推送到公共伺服器。
- 
-+.. _tw_development_advancedtopics_reviews:
-+
- 審閱補丁
- --------
- 
-@@ -121,9 +129,20 @@ Git提供了一些強大的工具，可以讓您重寫開發歷史。一個不
- 閱者最好的建議是：把審閱評論當成問題而不是批評。詢問“在這條路徑中如何釋放
- 鎖？”總是比說“這裡的鎖是錯誤的”更好。
- 
-+出現分歧時，另一個有用的技巧是邀請其他人加入討論。如果幾輪交流後討論陷入
-+僵局，就請其他審閱者或維護者發表意見。通常，與某位審閱者意見一致的人除非被
-+點名，否則往往保持沉默。多人的意見會帶來成倍的分量。
-+
- 不同的開發人員將從不同的角度審查程式碼。部分人會主要關注程式碼風格以及程式
- 碼行是否有尾隨空格。其他人會主要關注補丁作為一個整體實作的變更是否對核心有
- 好處。同時也有人會檢查是否存在鎖問題、堆疊使用過度、可能的安全問題、在其他
- 地方發現的程式碼重複、足夠的文件、對效能的不利影響、使用者空間ABI更改等。
- 所有類型的檢查，只要它們能引導更好的程式碼進入核心，都是受歡迎和值得的。
- 
-+並沒有嚴格要求一定要使用 ``Reviewed-by`` 這類特定標籤。事實上，即使提供了
-+標籤，也鼓勵用淺白的英文寫下審閱意見，這樣資訊量更大，例如：“我看過了這次
-+提交的 A、B 和 C 方面，看起來沒有問題。”顯然，某種形式的審閱訊息或回覆是
-+必要的，否則維護者根本無從得知審閱者是否看過這個補丁！
-+
-+最後但同樣重要的是，補丁審閱可能會變成一個專注於指出問題的負面過程。請偶爾
-+給予稱讚，特別是對新手！
+ 不過，核心總是可以從更大的開發人員基礎中獲益。總有更多的工作要做。但是同樣
+ 重要的是，Linux生態系統中的大多數其他參與者可以透過為核心做出貢獻而受益。
 -- 
 2.98.0.224.gaa1675211e
 
