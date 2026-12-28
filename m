@@ -1,82 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447751;
-	b=IxZ++DT/oOjEFy8CntonHVNM4sqIzk6d7xMlT9lZTovBhm9lS3M+zDTiMQ8dT15e4+/p
-	 zG2x5XpMS4ZJFUTTl/nmFGfX+F4FfiTB/K9aHs1iGWuaHq1g40u5JHhnhYouJc6Hpvxvt
-	 CP3Qtmnm0bZAQEyzhmgFTzvT806okiHcXNmf/Hy8WaG+HU5GQanwKww/0/+plg/5z+Xh3
-	 IHcxz7Mw7Q1/fQQ6TjqksIup8wbe5tIEZotMONwIfa93iV+6HrdBie3vCKmFzWi3VLcJy
-	 C4cSceuqHrA5UvHMcd0sjwrtAQmxPkxiT5nvH+MYPnopNBRd+bUGrHFv1T2sv8wo3bw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447751;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/7XebeKwrPELgBZJPmv27gMQ+iBoVOh+xtLFhHME2Ro=;
-	b=xnD5ikaCxZovrvrju/OFhV3amOJ3hMhCv7Dzjg1ttEBMlCEt67GZS7LnSXBT1GfmrzH4
-	 4VTgfCzpivc9PVDlZYd2o3KyECupCDqtsRicoFM62eJ0BqmtnpZvSyjLFH8AU9gKf7lGU
-	 v14ldINucRY1B4C6Vqz4V9pAgSr+zjFXtO3MQAj52kG7LK1M7AeMM+ahdNViWR8zI/7lg
-	 mxnIS6RHl3NHZb/TWCh+AgasM66JJx7u/zQf3cQFGZJ8fc8hkyGNgCVRKXcqw3GPvT3YV
-	 jFvA2Ne7kvBoyXK2Jm4KZDO+Py21bddQFdlzBbY/E42N7laiI11QjmyK712+wy2g2Xw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CopkKRVG;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798449158;
+	b=iNbC5hdl5RIeDvzzFFzehAAsZDDFINva/KpU+Jx4pWpQ3wkpcs53m/HHgNDbnTTPJ3Lw
+	 XVPdfQMfAvZNrkR0pw+U7M+Anci28GIv1Ha349qPmPD9NnGfxfEUI1/yO8JwwbxrzyAv4
+	 pqzUjitSGYaYdS/ynMryytQW+uVY0TqWFS1oBJXMdMaqpdytTafbLqd3pa7RexiEk3ua4
+	 LJvANxpiGr4Z47rREoE6Mrt+Me4qUC/PbzbLXRBFh8yXLEn4v/Fm66Ewxp0HT7J8naFzJ
+	 U9CNXsS+x5NR/DHWG2S9OwWxjyiC3l1rcIJSDBEbVjc1S35TihHXjDUsJhCfgxvpGZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449158;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:CC:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2vfvGXmTCl2pBFziJriuYfU+e9PMHIhbXxjEzj5KvS0=;
+	b=IurijD7OxtjRFmBUjf3pe0mVh2FHH4o5TKM82TUKiHn+xLvM8dGpuXtRR2SFHiORZaYk
+	 35rlIr1OotHXsFAIhcPQH3eQEGqWnbisQS/TON4FH9fdjEP7FbDLHoqpvo5EOzjv0JAIW
+	 pYTHVDMHAcb6MzECDtFAcvfKoqT4VSoeN0FZ2jkwaeOZu2aKBIaCu81I8l5+3ufrhOO2u
+	 SjJNlZEHC0mVD1boH9Cu0wWixIuZR/LmlGvT23J3/0N5vikAU8F0rOE8dwoYgaUsanGMr
+	 7Vr0AcoGRIS2rcVI0dD+07nXNMGcz/ykS5SS514YN8KHtyKXligTtjQjw8aUpERAaXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=geG7OYLl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.55
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013055.outbound.protection.outlook.com [40.93.201.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A222D606A31F;
-	Mon, 28 Dec 2026 08:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A222D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE83C606A31F;
+	Mon, 28 Dec 2026 09:12:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE83C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CopkKRVG
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80R14373075;
-	Mon, 28 Dec 2026 08:48:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=/7Xebe
-	KwrPELgBZJPmv27gMQ+iBoVOh+xtLFhHME2Ro=; b=CopkKRVG+JinTNcIBu6y1C
-	Y2qaQM7M6ms0LVqAyA7xSyDFS3fuag9YcMkY9SRohRuFvvepJkEM50US7OATz71t
-	yNTR19I5tMXo3eZ3ifpdKCes9iZbt7mLGO1gdsFVmcFpaeo/sy12cEZo6HUMyHcF
-	/ylMPqsB9WSpS+UTLpoWG5v+u0bEFbv/f8Tf25xiuCmE6ffFrMXJUpkDbLqdpW8o
-	wI34e4ZU6y9eyEBJem3M2Z0jkGMrlLVhTDt46EIgwJKx/1y1b4PUh2rbvBOVYQ7R
-	VYzoOAdsdIYMWE15qFxwXQiccQPJrrCnpUnN5gGKhT1WOLM/tXBSYZpuxyHEFW5A
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt30hp62k-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 08:48:36 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7ndGs2633644;
-	Mon, 28 Dec 2026 08:48:35 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtrwjkv10-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 08:48:35 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS8mYv924052340
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 28 Dec 2026 08:48:34 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4F35358059;
-	Mon, 28 Dec 2026 08:48:34 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 67C8258058;
-	Mon, 28 Dec 2026 08:48:27 +0000 (GMT)
-Received: from [9.68.17.252] (unknown [9.68.17.252])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 28 Dec 2026 08:48:27 +0000 (GMT)
-Message-ID: <458a7777-6986-485e-bcac-3e0d16fa079a@linux.ibm.com>
-Date: Mon, 28 Dec 2026 09:48:26 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=geG7OYLl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mZIiTt5P/1kLA68LzmXarkAMpEB2h39ChhCoP7lzAfNgSLjo8r4Pw+wizyMmT7pdM7V6SarcSa1RFEm85Gp4T/IaBatvEcmIFD661632Rg0RGIkUqTQerfAwNhGL26pbLfmLKDAMWqRjYhiRj7dzPMqoo4nB80RF62sQkhUnn1tj1yFOO2ekU5K6q/eSGBGhaA9MUx46MIo54YuwwvvuRiqbc2X7kWjDbzZge4MujgCWnYXU1K6fkdasbW3mwVVy2PGszlbR1UD4EvWrOkbnElfvGZikSbovf/mlyV79FcoNeVEEbKOv6q8P5yAd8aUKcbfVuYuDLtAbOqI17gusLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2vfvGXmTCl2pBFziJriuYfU+e9PMHIhbXxjEzj5KvS0=;
+ b=VgxTIL46OKqqF/JcJYfRkU7j3r0dXaTi9rVo0Jmuu0TCSMsDJSV66ROlMAKkgvqsaxTKF9oLpZFbP5VI3LC520M+oiC/Pw8H4f/o3JfL+JLDUN4Ow1B20N4fLgCfRPG/MWngRIVhT3waMCz1adOsxVAcA9QdVoSp/Q5aRDuEp3pQDQ15Arimbl/7cvlaA1B8TW8I5l/5le5NYS1sg35PUbL6h7YgG0JFH5XzCzW/HrY8K5dr1gr17PGYj0/HvNhZN8ywCI/lKK9tWxdfDYYOSNNoml10Bpu/HYajUAKR+xe5+aSs/ohQRecNltZ5FxCYgnrWZX37evgZRRA8fovfYw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lwn.net smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2vfvGXmTCl2pBFziJriuYfU+e9PMHIhbXxjEzj5KvS0=;
+ b=geG7OYLlWLatdjmCnc6i4joiNf6JZVbnE7Cw+7sXPM3ci3dCJcn3ENRwC37EUcNH3/9wmTWfDCULoiTueJapK2Oz8jLcWt5eKePclx1ABHCtNUyUXBlPAMCSX1rKJuQ7nRNzWC4DIN8ozR+TIHXJwr8OzqYnHSOqHOOjYwyHhIA=
+Received: from BN0PR04CA0016.namprd04.prod.outlook.com (2603:10b6:408:ee::21)
+ by DS4PR12MB444842.namprd12.prod.outlook.com (2603:10b6:8:3e8::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 09:12:33 +0000
+Received: from BN3PEPF00022BD9.namprd03.prod.outlook.com
+ (2603:10b6:408:ee:cafe::8) by BN0PR04CA0016.outlook.office365.com
+ (2603:10b6:408:ee::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
+ 28 Dec 2026 09:12:33 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ BN3PEPF00022BD9.mail.protection.outlook.com (10.167.248.107) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 09:12:33 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 28 Dec
+ 2026 03:12:33 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 28 Dec
+ 2026 01:12:33 -0800
+Received: from [127.0.1.1] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 28 Dec 2026 03:12:31 -0600
+From: Carl Lee <carl.lee@amd.com>
+Date: Mon, 28 Dec 2026 17:24:56 +0800
+Subject: [PATCH] hwmon: (pmbus/e50sn12051) Avoid spurious SMBALERT# on
+ probe
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,116 +107,204 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/6] virt: steal_governor: remove the minimum
- elapsed-time check
-To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
-        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Yury Norov <yury.norov@gmail.com>,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-        Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
-        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Steven Rostedt
- <rostedt@goodmis.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Valentin Schneider <vschneid@redhat.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-5-ynorov@nvidia.com>
-Content-Language: en-US
-From: Mete Durlu <meted@linux.ibm.com>
-In-Reply-To: <20261215022449.1757605-5-ynorov@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX7Q4MzHBed9KK
- AcQCYlLljD5g+49t1QuRsTVoqFKMWGt2dTWTlYO6FNQgPQCwGN+75JcDMWcRtFo/bsY8Q8i3+e7
- 9kdLX7K/o28hv0lbH5s/p5AWKNR4HRc=
-X-Proofpoint-GUID: 7BdYW-zJB_j8yBqypE-CelnjyOEzXDOe
-X-Proofpoint-ORIG-GUID: ZoEOZ2ewj3aM64C8zkq_qPjgBAr7W3Fo
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX1wTaa4BM4IHf
- BaJnCG2GclXMkdnq4Vir3gc+Jgd2goVxvNQwB7s0dQt3XC6rzj0Xk8/lax8q1AS3GGtQ5ah0nJu
- s14zxpgB9S7TEQc6OmwtaTgL86or4LyeS9eJSXI1hwvu+Mvwzv8hJyjTrvKuIz4XZctxPzAwaMh
- r/Kef7bCjGBh25wGhPIH6nuG8qgZ8MQb2otTez3pq4AMYH2WhU4YERnvANAzsXVw2iXFfk7s8yz
- 4xg/SdX0tXkK7MuEWOY7C5/a9YdZ+O6etflaxM0aCo51f85Q8yOUs8RPRQyJKKdDu1rZeX4WAL3
- ofBWX1q3w49AQsU8mUWOEJQLkZ3yr/kwC7Z6viMdLNULAcX5C2atYYv+nM8bX1b6rLVZ4lCMlyz
- 2h16PsxMXLgerusF//EfBdmPZES0ipJkbY8j0jwQx6Z/V8K10nh68v0WK5GWUno009gqr8Lzfcc
- Hd0NB7641fnvkcKIBZA==
-X-Authority-Analysis: v=2.4 cv=ScFi5fRu c=1 sm=1 tr=0 ts=6b322264 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=Ikd4Dj_1AAAA:8
- a=VnNF1IyMAAAA:8 a=Ju6JnfByJVP8HGpHArIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280032
+Message-ID: <20261228-e50sn12051-avoid-spurious-smbalert-v1-1-9b4abac9e1f8@amd.com>
+X-B4-Tracking: v=1; b=H4sIAOcqMmsC/x3NwQqDMAyA4VeRnBdog+3KXmXsUDVuga2VZMpAf
+ HfLjt/l/3cwVmGDW7eD8iYmtTT4SwfjK5cno0zNQI6iJ0rIwVnx5ILHvFWZ0JZVpa6G9hnym/W
+ Lc6Q0XsOQQh+hhRblWX7/yf1xHCcMwlmRdAAAAA==
+X-Change-ID: 20261228-e50sn12051-avoid-spurious-smbalert-f628c75b8546
+To: Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
+CC: <linux-hwmon@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<kevin.chang2@amd.com>, <carl.lee@amd.com>, <colin.huang2@amd.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798449911; l=5424;
+ i=carl.lee@amd.com; s=20260203; h=from:subject:message-id;
+ bh=X2ZmyY75fqTZoGl5aUesfs6J8MeiNPMCdGgdrA8/wIY=;
+ b=W2UrvhhHX8jmj5UpnrZb6Dg200uTWzNBf4tKVevKu/TUhG78TYu7IPAcAvStwXviy8ne4JuXY
+ jOnnFmfNREbDV4wu8V3aZSRZPdbHE2ASe6CzFaMRti0MLmcAsJ7WmG7
+X-Developer-Key: i=carl.lee@amd.com; a=ed25519;
+ pk=pyq7QaQvoxMg806KVkRwpCbiah+7ncWr4MBpK1AEyjA=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD9:EE_|DS4PR12MB444842:EE_
+X-MS-Office365-Filtering-Correlation-Id: da037495-2dd1-40a8-1885-08df64c2b554
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|82310400026|23010399003|376014|1800799024|36860700016|11063799006|56012099006|6133799003|3023799007|18002099003|260925021911599003|260925022911599003|260925021311599003|261026121527099003|261021121427099003|261009223027099003|261021135927099003|261022075727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	vhKKnySb5jydRnuxtCdzYd7cloROISRb+nixAdM0Ke/HZ2Abf74q5omKeumv9192MNEFBLhyoOYT+wf+86Wx1IJE632M5efSHhVfTxx6Rr/uq1ZeT0wCZ69DUgomPu7Ug/l3AugzXJmsj2oRPAdW/BoRYD3GI8gtdF64ptFJOETuSlPz0VFSJ0iqAhD9ENa958zJUqhSxnZRlzrswN8OEePk+41Gb/rrC5ZHeCaHUQExaFXf6ztibu7yjtTrJPYMwy2IYpszrTEY0Z235UIkbCis/d9dnWo4swhXN9V81zolmohyDkHEsPQCz5v+uTvQ7ar5SjFtZVhnRkmm5m2wM7zwtxbDgz6Dcqhc/JbgcuKYmBtiY8j44MTws6UeGUhdObAjg6ZREcZmOUOPcRdtHHACcQWuvrIqGCFcQbSO3T5L14AHW0Cy3x3cIQ9zlwZAMCCrXLFL7Z0tPBtrteeNaSaECZ3oJtr742GWKtae0edDSILKdlHcjONDxMRxZPldRWDal3WFUAmuO9zZp2D/iLREu20CMf6/vYxljwsxkX/WBrwYycU0+qPByeHtMO/wB382MEwhQd/4uJGnG0Fo+KSjMY/X1UaaWFGdNL2oVyMHCX3/g5SJly8E/2AfgWoLY93veqR5ngrcqlEvUFf+FCQ55lK5Mx4xP+SrPGvNkAcPJPUfmqrBsz3RVwTA7X92Shr9nzTNabvTbSZCjFMR3Q==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(261223233116899003)(82310400026)(23010399003)(376014)(1800799024)(36860700016)(11063799006)(56012099006)(6133799003)(3023799007)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(261026121527099003)(261021121427099003)(261009223027099003)(261021135927099003)(261022075727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	tfg7ntvlzs21Ua7Fb/xc6aCuNdfOaB/LuAVjo35QPeWccMOaMaqXGyDX2gXNFoXO0nG9iMvo8UDXy3uPyXkKRd/rLw9q/jZReGxulcd14bNCV9228EopQcfDTDUU8LY9FeX2xaR5CHfa162dfF5PBR7DkBjTdfHYzIxLBUUleUaA5sNHHG6mh8uK4/0SpOZROEw1OvmdjDHpw6lN6uSO39FOVyTCxQrr1BIuuoNoY6gnjyi9iCz/mPq8Q7RJ5IyBlyCr9/Pkt1oQNHGhhbOECH7RnzdtpTG37YjpgODcM90aBvj6ywpj6rPJ4d1n+3h02oxj/8X/FbgLonAqmC8FCi4l303aOFIiI6USOipKZ64gDMZUoizJGjgnU1o4sJ/WJ42+UejtOq7U9/iEs7A5uDbHCM0ca1ueAwx5cH7afi7GLWk72piyOAJczQ19/LaO
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 09:12:33.8074
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: da037495-2dd1-40a8-1885-08df64c2b554
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BD9.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB444842
 
-On 15/12/2026 03:24, Yury Norov wrote:
-> The governor queues its worker with a sampling interval of at least
-> 100ms, so its one-millisecond elapsed-time check is redundant. The
-> existing denominator clamp already prevents division by zero when
-> calculating the steal ratio.
-> 
-> The following patch adds a hook on hotplug events. It may trigger this
-> error path pointlessly. Just drop it.
-> 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
->   drivers/virt/steal_governor.c | 6 ------
->   1 file changed, 6 deletions(-)
-> 
-> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> index bd6aad75904e..311bd1ea0f20 100644
-> --- a/drivers/virt/steal_governor.c
-> +++ b/drivers/virt/steal_governor.c
-> @@ -220,11 +220,6 @@ static void steal_governor_loop(struct work_struct *work)
->   	now = ktime_get();
->   	delta_ns = ktime_to_ns(ktime_sub(now, sg_ctx.time));
->   
-> -	if (unlikely(delta_ns < NSEC_PER_MSEC)) {
-> -		pr_err_ratelimited("work scheduled too soon delta_ns: %llu\n", delta_ns);
-> -		goto requeue_work;
-> -	}
-> -
->   	curr_steal = get_system_steal_time();
->   	delta_steal = curr_steal > sg_ctx.steal ? curr_steal - sg_ctx.steal : 0;
->   	sg_ctx.steal = curr_steal;
-> @@ -251,7 +246,6 @@ static void steal_governor_loop(struct work_struct *work)
->   		return;
->   	}
->   
-> -requeue_work:
->   	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
->   }
->   
+The E50SN12051 does not NACK PMBus commands it does not implement. It
+answers them with 0xff, sets the invalid command bit in STATUS_CML and
+asserts SMBALERT#. The module also powers up with WRITE_PROTECT set to
+0x80, and in that state it rejects CLEAR_FAULTS, sets the invalid data
+bit in STATUS_CML and asserts SMBALERT# as well.
 
+When the driver is probed, the PMBus core reads CAPABILITY and a number
+of optional limit and status registers which the module does not
+implement, and sends CLEAR_FAULTS after each of them. As a result,
+SMBALERT# is asserted as soon as the driver is bound although the
+module reports no power fault: STATUS_WORD reads 0x0002 and STATUS_CML
+reads 0xc0. It stays asserted until the module is power cycled because
+the fault cannot be cleared.
 
-TBH, I wasn't sure why this check was present when reviewing the
-original series. I remember it was being discussed back then too.
-Nice to see it got cleaned up.
+Only pass the commands listed in the datasheet on to the module, set
+PMBUS_NO_CAPABILITY because the core reads CAPABILITY without going
+through the driver callbacks, and do not send CLEAR_FAULTS. Describe
+this behavior in the driver documentation. Note that PEC is no longer
+enabled since it was only enabled by the 0xff returned for CAPABILITY.
 
-Reviewed-by: Mete Durlu <meted@linux.ibm.com>
+Signed-off-by: Carl Lee <carl.lee@amd.com>
+---
+ Documentation/hwmon/e50sn12051.rst |  8 +++++
+ drivers/hwmon/pmbus/e50sn12051.c   | 74 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 82 insertions(+)
+
+diff --git a/Documentation/hwmon/e50sn12051.rst b/Documentation/hwmon/e50sn12051.rst
+index cbbfa7895d82..6cddc8109972 100644
+--- a/Documentation/hwmon/e50sn12051.rst
++++ b/Documentation/hwmon/e50sn12051.rst
+@@ -32,6 +32,14 @@ The device provides measurements for:
+ The driver is based on the PMBus core and exposes standard hwmon
+ sysfs attributes.
+ 
++The module answers PMBus commands it does not implement instead of rejecting
++them, latches a communication fault and asserts SMBALERT#. The driver therefore
++only passes the commands the module implements on to the device.
++
++The module powers up write protected. While it is write protected it also
++rejects CLEAR_FAULTS, so the driver does not send it. The limit attributes are
++read-only and latched faults stay set until the module is power cycled.
++
+ Sysfs attributes
+ ----------------
+ 
+diff --git a/drivers/hwmon/pmbus/e50sn12051.c b/drivers/hwmon/pmbus/e50sn12051.c
+index abad39bdbd37..1aa2f642b6c0 100644
+--- a/drivers/hwmon/pmbus/e50sn12051.c
++++ b/drivers/hwmon/pmbus/e50sn12051.c
+@@ -5,8 +5,69 @@
+ 
+ #include <linux/i2c.h>
+ #include <linux/module.h>
++#include <linux/pmbus.h>
+ #include "pmbus.h"
+ 
++/*
++ * The module does not NACK commands it does not implement. It answers them
++ * with 0xff, latches a CML fault and asserts SMBALERT#. Only let the PMBus
++ * core access the commands the module is known to implement.
++ */
++static int e50sn12051_read_byte_data(struct i2c_client *client, int page,
++				     int reg)
++{
++	switch (reg) {
++	case PMBUS_OPERATION:
++	case PMBUS_ON_OFF_CONFIG:
++	case PMBUS_WRITE_PROTECT:
++	case PMBUS_VOUT_MODE:
++	case PMBUS_STATUS_VOUT:
++	case PMBUS_STATUS_IOUT:
++	case PMBUS_STATUS_INPUT:
++	case PMBUS_STATUS_TEMPERATURE:
++	case PMBUS_STATUS_CML:
++	case PMBUS_REVISION:
++		return -ENODATA;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int e50sn12051_read_word_data(struct i2c_client *client, int page,
++				     int phase, int reg)
++{
++	if (reg >= PMBUS_VIRT_BASE)
++		return -ENODATA;
++
++	switch (reg) {
++	case PMBUS_VOUT_COMMAND:
++	case PMBUS_VOUT_OV_FAULT_LIMIT:
++	case PMBUS_VOUT_OV_WARN_LIMIT:
++	case PMBUS_IOUT_OC_FAULT_LIMIT:
++	case PMBUS_IOUT_OC_WARN_LIMIT:
++	case PMBUS_OT_FAULT_LIMIT:
++	case PMBUS_OT_WARN_LIMIT:
++	case PMBUS_STATUS_WORD:
++	case PMBUS_READ_VIN:
++	case PMBUS_READ_VOUT:
++	case PMBUS_READ_IOUT:
++	case PMBUS_READ_TEMPERATURE_1:
++		return -ENODATA;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int e50sn12051_write_byte(struct i2c_client *client, int page, u8 value)
++{
++	/*
++	 * The module powers up with WRITE_PROTECT set to 0x80. It then rejects
++	 * CLEAR_FAULTS, latches a CML fault and asserts SMBALERT#, so do not
++	 * send it.
++	 */
++	return value == PMBUS_CLEAR_FAULTS ? -EOPNOTSUPP : -ENODATA;
++}
++
+ static struct pmbus_driver_info e50sn12051_info = {
+ 	.pages = 1,
+ 	.format[PSC_VOLTAGE_IN] = linear,
+@@ -17,6 +78,17 @@ static struct pmbus_driver_info e50sn12051_info = {
+ 		   PMBUS_HAVE_VOUT | PMBUS_HAVE_STATUS_VOUT |
+ 		   PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
+ 		   PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP,
++	.read_byte_data = e50sn12051_read_byte_data,
++	.read_word_data = e50sn12051_read_word_data,
++	.write_byte = e50sn12051_write_byte,
++};
++
++/*
++ * CAPABILITY is one of the commands the module does not implement, and the
++ * PMBus core reads it without going through the driver callbacks.
++ */
++static struct pmbus_platform_data e50sn12051_pdata = {
++	.flags = PMBUS_NO_CAPABILITY,
+ };
+ 
+ static const struct i2c_device_id e50sn12051_id[] = { { "e50sn12051", 0 }, {} };
+@@ -30,6 +102,8 @@ MODULE_DEVICE_TABLE(of, e50sn12051_of_match);
+ 
+ static int e50sn12051_probe(struct i2c_client *client)
+ {
++	client->dev.platform_data = &e50sn12051_pdata;
++
+ 	return pmbus_do_probe(client, &e50sn12051_info);
+ }
+ 
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261228-e50sn12051-avoid-spurious-smbalert-f628c75b8546
+
+Best regards,
+-- 
+Carl Lee <carl.lee@amd.com>
+
