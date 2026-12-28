@@ -1,101 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=140.113.235.121
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798499705;
-	b=blBQmTYPRU59xsqvV96/iInQeLPAc1dFZnkbnUNq5EMKmf+jSp3e/Hembh+4Q0FKZkhx
-	 wPmIXOx16xAZa3u1gl+oPGL+HJDYYfgB1KCNt3SfZW6UZalCXgintPWI/3gGKM274yYO4
-	 1moEtqdlSWqlezt6R1f1lXDDL3IvyQacfH02byK7kynpqV8dxE8bKR7XYEBpL5SpuFr6x
-	 apksdc4drjcDfkPzSxB722gwnglMxZVUPGmO6g9wUrdx4b7Mp41UOMNEjfWrjk8AtVQWF
-	 lA+9I+udA6m746R4a+GY3iJM5F1PBB2cpzaNBujoquHXEyi/OSGaXZzKz6xx1Q4YrkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499705;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-Mailpolicy:X-Policy-Status;
-	bh=WZFCFIyqf1CjVAi1qSWgHSzyvwNkvEsbA+P50e+/VRE=;
-	b=XAA6CXGbF/uqZrIvId96M/mf9CT2svTAJgnIWOHGk5rQpXxqSZRpAHbqpGtuKa4Omyhm
-	 Rvhfv58IRdD074ji0lpBm1INCbQLl0OC7EAVBksZuS6Ogj0zlrUzANKspR9Pocvg3uFjH
-	 3HkIPj+3yBRT2QBiG5pGnAxtXr/rWiIHfGmWCOOdKpbUByAiSnTqUIUMPLxE79zrbyyQ5
-	 YvjQQaGIdIbsp3DBOuIpWYn/2IvgJSIkDfbcxwcMHXI8uc7XnmkA8pJ8mbCsEIs3gdKMj
-	 /NPKgXNrwpXV+Ji7vr2bi/pQLRt9F7mpg5OOReL8lRxrnEjgpVodwdvhbR+7fPUhrWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.nycu.edu.tw;
-	spf=pass smtp.mailfrom=cs.nctu.edu.tw;
-	dkim=pass header.d=cs.nycu.edu.tw header.i=@cs.nycu.edu.tw header.a=rsa-sha256 header.s=20211117.mailer1.cs.nycu header.b="u8m/YdoG";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=140.113.235.121
-Received: from mailer1.cs.nctu.edu.tw (mailer1.cs.nctu.edu.tw [140.113.235.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798499771;
+	b=3adI70VUdQddnmOkDM94lIFFpyRWMnGJdgZ0NTraJBaAvby/g4yUdlOzVNW7dgsBZC9t
+	 FwBy/fjn+/dMiknbcJ0Rwq/x5Jk5dznJtOGTwY5LTe1G0sPzGOswexCs5Io+9sZfuz4ys
+	 8vB69rw+g5nDwDxSkBzBfyBKG8Rayy4nHELDo5rTY2DO8LIit65IJVLws+2TaFtjP373V
+	 lPdg6N3IrPLTY6AE2vLmFlbr39S7xeGeG9xYFoB37njY63PFqrWZbKX9dUTUi5V/HG9E6
+	 6of+GuHCo+yrqKmXf9qHZ1DxNwgqakrmHu4kBkUeJl5wlD8QVQxA5lvppI+WuTZnTdA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499771;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VBhUS+IH4a8KP3syfv03cvn2tw5HAT3Z+1OwiG7NyAY=;
+	b=mG9W5YF30qX2P97po8QXf6OSN8tO1ouLCErlUvVXy54DOeMm1K+haCrTxIBVNzNbE04Y
+	 v/ctLW9b2WPAQWSeq+ICZyIYAonsSq2I941la33dOUFX60snRpHyr2r3Ma+fq1gmtZlkT
+	 DUjvFpW0pkYr/Nn6iTHFx3YGAtDyyEiWrzWF06WosOBJi7AKwdS1McoLRM4WI7eA42tIs
+	 qnT/nJsWE6FHw03WO0rgEHZVB/zBqzgXc+brvyxAtJ56YjW1UDwguRaFilaX4x20EzbT3
+	 k5G5ZdZBN/lq3jDOPD+LSG9srq0vM+in5Qf0BMgH4r3ZAqI0iU/W7sINmDkfiuQyviw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=Hc3KoKDg;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B4D606A31F;
-	Mon, 28 Dec 2026 23:15:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B4D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.nycu.edu.tw
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.nctu.edu.tw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA41E606A330
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 23:16:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA41E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cs.nycu.edu.tw header.i=@cs.nycu.edu.tw header.a=rsa-sha256 header.s=20211117.mailer1.cs.nycu header.b=u8m/YdoG
-Received: from csmail9.cs.nctu.edu.tw (csmail9.cc.cs.nctu.edu.tw [10.1.9.26])
-	by mailer1.cs.nctu.edu.tw (Postfix) with ESMTP id BCE9F1840AE;
-	Mon, 28 Dec 2026 23:15:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cs.nycu.edu.tw;
-	s=20211117.mailer1.cs.nycu; t=1798499701;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WZFCFIyqf1CjVAi1qSWgHSzyvwNkvEsbA+P50e+/VRE=;
-	b=u8m/YdoGo4md7BnqJjfaSiRxn6uGlCmhJw4FWAmLZPclyHp5pBHkUCbWo6UoKDRsI6tFT7
-	7LWuxRLnAZn81oQjbw0c6BBrZ2f7lM/1wfl3qbXp0QmPCV1s3zJVaIG4aFUOwjPYmN+CtO
-	no39BV2zjcjwJME5Px73pMjvy5U2rmg=
-ARC-Seal: i=1; s=20191018.mailer1; d=cs.nctu.edu.tw; t=1798499701;
-	a=rsa-sha256; cv=none;
-	b=z8A7yQyFuY+8D/Q0KAHFleSr8U4CplvDXBFy97mLe40e0y651sJkA6vUtIyvWLdq6I8jL/
-	+/pTC7fT+FrcfGiRyJfh8tch+JCnK+chOAz/kWAW2VFQV8enVzmLjvXUQ9smn10vF7AcA9
-	rJYVUTWTIhFBgkfUI5miIZiF8Z1jm6OIvHgBoG/7JFGgIYSDBo8K5M09tNN00fKtpmN0N8
-	ocVvhNWAIJSVfmyFgY44IcpCmipAgdZHK3Yvi57E2U4VlxyYFj51mMQa16kha/pvAV/0Ta
-	8Di/mHK34fFw++YdJe/c26SYae2RMBmP9MWy2vmdbtfkDxoOXtWstj8Rc+HeANuM9d+jnx
-	wZn6oKM0t87ibZEXPbjchTr4jXvkVyk1IBej1Gt9LOthCzaBCONO+p3gyxnf/I2XdPcmpr
-	48t8/vAcNOQBDW/YvHx/5FlV8fYIWYaWzkGbvC5qK3wzWMtbFJX7VasxH16RAZVFTZNxar
-	2lq4rweCnaE+zyPj0thezD0sEc4cNQ+MhieyxrkQ3x6/ZbgkMaoCeDwCOFchoqvNsxBxgd
-	kW7L1+VL8ywzYjZRXtG56rGztMPVm8cpwhlPunOjIfRYXd/Uj3kVeXMiB1RkCJciLP9ZM5
-	YxWEsO/j5EciK6WPfhDDxc17j2boKovfewclGnyCMqDsjloQP23Nw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=cs.nctu.edu.tw;
-	s=20191018.mailer1; t=1798499701;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WZFCFIyqf1CjVAi1qSWgHSzyvwNkvEsbA+P50e+/VRE=;
-	b=zaeI6STbQFspJ5vWFh2aexibpigJ4ylZoaDUCRWB5L/ZN1AQQiiPNIRXmeLNq3c65ca3VU
-	Hi0CVP9B+9KIYhaz1V5PqsWhikVJhY3Shl0yPPa/KpjZ62x49tF7hYbn2nfSm8T9izpkkS
-	0Tm13QYtqXaljzEswFMuzeeWH/CwxFiKE3kfhS/w9y2w/y6XqzYzk+T5KZEUIGUl5iji1P
-	RnUYumvtXldPMrIMndIB6q+Uor1V/A2wQtEzj/jX6kG887zFde+A3LcSGj2H3+oVw6uwSW
-	YAo2cPXkc56vRH++utJg2MVWFhwKpOoh72aFqKxq/+qNOXDtuoAc9pVxE1uQKIec40+9wJ
-	1jWKMONRp9qvH5mrQhhn3O4NNirZtvYn15lMoNgitMPD5l9c6RSLW+m55BPMamfScusZhV
-	3JitN8Yirhn0cmMAS7Yq6oSrSq8tac6C+HvzAGHHpTQF1O0tLYTjqImcWFpSfZdMATMW5X
-	93BhgD7KICq3uPvw1GbFNZ/v1OXO00hqLPgxO5fReJG6WEoe1NLkyzO6KcX+Ur1Ys0knaT
-	95a42CdrW6Efk9xRAyNf4Qmi+eZ3/YoB0F8vxDbnRKCiYk4oxpUb8ho22qNHoVslp4kCq5
-	wpUG2WbrjCw9/kIkS6GCoGR38cWFiqMtDRGflo6SRMcYwp3pgcXF4=
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	none
-Received: from localhost.localdomain (unknown [140.113.105.19])
-	(Authenticated sender: hctsai1006)
-	by csmail9.cs.nctu.edu.tw (Postfix) with ESMTPA id AF87313F672;
-	Tue, 29 Dec 2026 07:15:01 +0800 (CST)
-From: Hsiu-Chi Tsai <hctsai1006@cs.nycu.edu.tw>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: dhowells@redhat.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, hctsai@linux.com
-Subject: Re: [PATCH] Documentation: security: keys: process and thread
- keyrings use quota
-Date: Tue, 29 Dec 2026 07:15:00 +0800
-Message-ID: <179849970002.1993454.2091259585696518340@cs.nycu.edu.tw>
-In-Reply-To: <azLlqS9nFnvuo8Ki@kernel.org>
-References: <20261228200249.1455524-1-hctsai1006@cs.nycu.edu.tw>
- <azLlqS9nFnvuo8Ki@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=Hc3KoKDg
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8686f509cc1so170321a34.0
+        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 15:16:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1798499770; x=1799104570; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VBhUS+IH4a8KP3syfv03cvn2tw5HAT3Z+1OwiG7NyAY=;
+        b=Hc3KoKDgPoE3v5rE2quItevDyKk5cLynsJBprX3gm0A9wiPLJlSTILL8JrdP+86BC3
+         5ubRHJIQGZHBoL4uzceJsgMd7NBjOrbPe0r/suIOv8IOnidseidgH5Y9CgpyAIBQVnzI
+         X8pE9LyJNXjRYxKdJst0zwG02iE887nkmEwgE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798499770; x=1799104570;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VBhUS+IH4a8KP3syfv03cvn2tw5HAT3Z+1OwiG7NyAY=;
+        b=ArnBXdoUzFl0gwkdWvW70DjqnhdFfYj5rStgXYnoOv39+ik/TT/Ut8/nyg1nWxFyDR
+         U6RB/Lg+xIeoQijDAcWDq1LWZ+KZ3u+hpS7oKjUGlq7W90upkZYG/wQBGNovoPupUaD/
+         OE06Ebo3cUxUug7vCWOOzaE4Jp/9LZS3Q/hYhimvP905DIi+vwHMTA+EBGyTTQWsUXef
+         kJBjjPM6QItoecDNLvcp8Q8Q4G2lt+tcYudGqIraUlS/EXQf6xoxtkepVZwiM9laeHVM
+         XxkqukI9r2Sf/Pfr6xeQLzlhJo6gJ376wJV9UxQFFnpccAYYH7nzIpTekGZc+vVucgVR
+         8Tvg==
+X-Forwarded-Encrypted: i=1; AL+hErFwS8C7dMHIPJwu2lcTpVIILPSqxqMgX1I1x/NytG+gmzrWZt3t5j+cz54dJxjbynnxGZUDWByHDbo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBb3jpqgJZNf+uNwErxo4yl3xIDixsCjJ6EU1O60qM1Qrrq+7N
+	dFew2gcprBVnpWUxILFycpxb2hizqCe36QfR6zf1/ydgJ/R6nlvPuYCWHZhfdCLYhvgSSoSxesH
+	8429q4hY=
+X-Gm-Gg: AZFdTZeJ/Y8us028zKtPEtKAqQqPlYqUXDlJiPUgo2eRMdZZIwWXDFa+61YIM6NyYd3
+	hXIympPgIn3CNUNxk5KMTupNcunDnSBnXg4EGnjweerNEo4CS1bMEZWUZtj7OpE3+v/07iO9oSA
+	7XsS7uKDFwwlPeG+9vvC0ZuPvQkotohq5h8gxpG+7lN5/OK/j1Js2qcWkag/yjKt/P1oaFO9JOl
+	YjFw0LleNeUIJv4RspR0jT9xiKfm8C2BV4CsN6/lPoos9q7Z8OL2EQ/3mrFAx/zopjfsdHWmGwo
+	BMEClpOCgOwc+3MtY/BIm0b42vO9vHGZJNo3wLw3es9YcShPz35JemcfP9kOr9gtg5pzdikU9ke
+	TzHX71O4yJ4dTsebPojrDuV1SFynBa61VAmGdXgtMSI9OT7CnwVrVEwOE9S38cqmRxkVf2gmabf
+	/npfmsIK6bw/FrvxNkeBLoxpR+q0jckkcw2AvH+nVbiOwWH7TftnOe6WN1kpQRuhWDgRxKGzEWf
+	LBg8/5hQUb5z+JrKY4iWd1B6TUEfUVOdw8qk5XjsA1PIex84SFD2F/LVOsQznHbBjeYLleosQl6
+	hC9zkveDYs3GdosVzrH71JDZ2t/7yWF3FW2McILJL3362atXfUs8NMUUuEzD
+X-Received: by 2002:a05:6830:440d:b0:868:5a47:2665 with SMTP id 46e09a7af769-8685a472b03mr4416890a34.11.1798499769733;
+        Mon, 28 Dec 2026 15:16:09 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664cfffe76sm29367260a34.3.2026.12.28.15.16.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 15:16:09 -0800 (PST)
+Message-ID: <fa3df368-bc38-4df4-953d-3aecc48086dd@linuxfoundation.org>
+Date: Mon, 28 Dec 2026 16:16:06 -0700
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,13 +90,62 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailpolicy: cs.nycu.edu.tw
-X-Policy-Status: accepted
+User-Agent: Mozilla Thunderbird
+Subject: Re: Acceptance criteria for documentation translations
+To: Linus Torvalds <torvalds@linux-foundation.org>,
+ Jonathan Corbet <corbet@lwn.net>
+Cc: ksummit@lists.linux.dev, linux-doc@vger.kernel.org,
+ Konstantin Ryabitsev <mricon@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <87jykt5gxw.fsf@trenco.lwn.net>
+ <CAHk-=whitYciZP__acsGft4ofZQQYQuSzt=MVwVHZgEtwwNqEA@mail.gmail.com>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <CAHk-=whitYciZP__acsGft4ofZQQYQuSzt=MVwVHZgEtwwNqEA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 29, 2026 at 12:41:45AM +0200, Jarkko Sakkinen wrote:
-> Please find a better phrasing for this.
+On 12/28/26 12:56, Linus Torvalds wrote:
+> On Mon, 28 Dec 2026 at 11:44, Jonathan Corbet <corbet@lwn.net> wrote:
+>>
+>> Whether these new translations should be accepted, though, is not
+>> entirely obvious to me.  A translation effort that brings together a
+>> community that works to create high-quality documents using consistent
+>> terminology in the target language brings value to the kernel.  Somebody
+>> who just uses an LLM to crank out a bunch of text in a different
+>> language brings little that cannot be had by anybody with a web browser
+>> now.  That kind of translation just seems like a way to fill
+>> Documentation/ with low-quality text that quickly goes obsolete.
+> 
+> Yes. I think in the current situation, we could actually go further -
+> it would actually be a lot better to set up some kind of "automated
+> translation" tree instead of having _any_ translations in the kernel
+> and have it also exposed.
+> 
+> I'm not suggesting everybody would translate into their own language
+> on their own - even though google will typically do it for you -
+> because obviously that would be very wasteful and not everybody would
+> have the resources to do a good translation anyway, but it feels
+> actively silly to have multiple translations in the kernel sources at
+> all given how good machine translation has become.
+> 
+> Adding Konstantin because docs.kernel.org would be the obvious place
+> for it, and already has that language selector - but it would just be
+> done slightly differently in the backend.
+> 
+> Creating a git tree of automated translations of our docs - perhaps by
+> language, so that people could get only the version *they* care about
+> and have them offline - and is incrementally updated every release
+> would not seem to be overly complicated or necessarily need tons of
+> token resources.
 
-Thanks, Jarkko. I've shortened the commit message and reworded
-the quota paragraph for v2.
+A timely thread. We have documentation in other places in the tree,
+e.g: cpupower manpages tools/power/cpupower/man
 
-Hsiu-Chi
+I have accepted translations in the past after they have been reviewed
+by native speakers. I have a patch sitting in my Inbox that adds yet
+another translation. Would it make sense to expand this approach to
+documentation spread across the tree?
+
+thanks,
+-- Shuah
