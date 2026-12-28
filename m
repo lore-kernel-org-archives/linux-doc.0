@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798480044;
-	b=VKd2useV5LpUoidS1oz8VNZAIS7jF2dBr4SD30Q45drDZf53aQChw2N08PbfV4eVpiH1
-	 qiyq4S/l2rP4RgfAqcnJVw52XYO25c+Dvdd6/0Jy1f9MnvwidOb8LfbfC4teFzy7HN3rH
-	 GBtV2UP8KAR3RCEZvxg6qdnVWu7PBKkEd4WdW6A5sWrkci0tq5f9E2SV9WlQj+Qv83pD9
-	 /Qe8dLYXDAxt5Cmn9Lxa0oCkKk97fAIYExfCYrNx7YKR+LWBwQos1752w5XlxpbTiAT50
-	 ATHK9nrzRHBwQ+4hOpfMBKo8GCKMlIqT+ioFTa+byaoah6YemvnhPrjrGGxYSbqIOrw==
+	t=1798487043;
+	b=PYaLY1mub/OeK9NZF5G6LoJi7TlgY1TBIbkT8Sxl7mK8SZzTRL5dylN7sSC5dGFj7vtL
+	 RPibIHbM2vBj2k5ho2O/mlZ7NpWBQ+3jFWSLihCALhW6i1ySASLV0pzTizikpZEL+3M6h
+	 Ec6WNH/iHHwMh29bQP/38tUMlEquaM/O8k+U/KImI3C3RfijGeEeH/uiDKWXARdCTkPtK
+	 DwXTkcWfpy+dYgah1r1pWKrWSd6luwGwCtuIWdoQ5KxQCOHmnkWeEuWYGmC47Kp53nM4l
+	 dtAC6k5ik2bSuNALY3BH8WSRdayuAuV6CU83qbPmdG+aCeqLq7/E1nwMJEe8Lxaiyew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798480044;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QfbVYVzElPFlHwNmyK0L8J8dio5AFYsVetkmrGRqUd0=;
-	b=kv7Dtrgj51+uCViJrLswFRgPXWKubBY80LGNoDuDIPjZ83xA4n/hk3Hy4afUDqabfEtl
-	 jXgmbI//chaMEgElTZXrn1NDzTpGoIXdtSFY6wpqGvI2PM0QJPLWTOF51yY/N9DZdMaP+
-	 dQ4z2xrtOQboqVSJYdRI+l5eUMicR5I8jzJjNmjH6h9ESUEQnbbA59oIw9MH+7H3whT1i
-	 saB0N4LlWoriLSU4NXu/U30fHt67XxlP8OCRr30TjNoABDttBxD67PfhwD9Q8eqx1ENcj
-	 3S3rRw0zBFQDExHLeLU+b2WxXPROmb5oQLD+AVFBu7gqQ19+zaXMnh6DnqXkVd8fwXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798487043;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=JSRjdpYA+BYDCcQ4Cb9wlbfcTvvMO34QCeiU0dCNww0=;
+	b=ZvGvChBLSkS1XO9KcS+SM9QEr+lgt/q1WyCDLysBi4GjjQCf7FjDl/kvfZpMCiQqyA83
+	 B8s2gQxLWujGyJihUEPJgCAF6LtBgIvH6WFeMgBBT47M3QFXkdBn9fp0tI+9nB+Es/Ybb
+	 9WP68S266D6TqVpA8fbOHeThrs9h4+eoilfJ0Ai4XfSymAW8K0LSA4pL18tsAPRRP4VhO
+	 BDvHQFKaEo3niHThc+kUTikwlIkVZu5WVBht1IYx2A5gQO3nobzLM0sNoMrK7A3xPorgV
+	 58JPe/VPJ5Kh9pgYIFfgajlSB4i5+pJw4c1ulJ0oz5DAd+qAkupqqIlDMuuGXB5W+gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lV3xW6BR;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b="LGbreg/i";
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF304606A31F
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 17:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF304606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CB6606A31F
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 19:44:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72CB6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lV3xW6BR
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=QfbVYVzElPFlHwNmyK0L8J8dio5AFYsVetkmrGRqUd0=; b=lV3xW6BRZwmgW3JXQOKino5RaQ
-	yGmI4DQrQDXD/k+EnIX7HWDm9vKZVY05rF8e1/jJ+uryDeBaJcpGKXcsrpVNmtyQt6qDt4OnlA2ZY
-	qn4XdLfRxhVmL9EYt2DlSTSvwH9bv6UugoUDr/oPjLyxxUu86nSrolIPFpoQA6ZCWREi6zkGa9urs
-	SvJOr90kP+dlKV0pH8OKCINc/UUgdM6F2yQTbAsv30YIgRCAQLdduQfDX/7z0tGpu+55/V0t41rBQ
-	81Xg4FlRXryYWSN8VJ5J34ePPo1qGobSUJDCOTdH+N5w+HZXxArwcRQ0JseX7TwFZLUvjEMgtq/kW
-	SbK9DY2Q==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiEoV-00000002gSJ-2poz;
-	Mon, 28 Dec 2026 17:47:15 +0000
-Message-ID: <e819e395-c9ed-46cd-a8aa-81edb2a7289b@infradead.org>
-Date: Mon, 28 Dec 2026 09:47:14 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=LGbreg/i
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 098F84065F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1798487036; bh=JSRjdpYA+BYDCcQ4Cb9wlbfcTvvMO34QCeiU0dCNww0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=LGbreg/iOMAt8fbDt3o0RjezlDn8by0XzhpPnrrVWGpVv6nbJHuUPKgWrpTW3w7o/
+	 EyIhUHUMrmnf/kD5CLayrK+iUgTB6ePKzSESPWBDZVdNQ2BCnGkhRP8xH3MsueaUOR
+	 mEkX0MN96ogiEgc1u8hOZyq8COOEvj0uGjyMOhn8nMxWGHNtkCenxvI43mylr0l1Pn
+	 nxQ3T/1A/NPuZIL1M4RtG0Pe1MMZ8Yf6yScnj4PDZqC7wQS6uUBqPlAoWhERLZ2GJ9
+	 zUU9D5e+elyL/c/nUbyZfgrtYpQ2mWPJPLIQNIju2ZwpaRh6+vAfz0qHjZ0C1BwybW
+	 2+Qme658WsZKA==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 098F84065F;
+	Mon, 28 Dec 2026 19:43:55 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: ksummit@lists.linux.dev
+Cc: linux-doc@vger.kernel.org
+Subject: Acceptance criteria for documentation translations
+Date: Mon, 28 Dec 2026 12:43:55 -0700
+Message-ID: <87jykt5gxw.fsf@trenco.lwn.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,68 +63,38 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] docs: perf: hisi-pmu: fix typos in HiSilicon PMU
- documentation
-To: Mersad Shahidi <mercvd@icloud.com>, Yushan Wang
- <wangyushan12@huawei.com>, Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org
-References: <20261228172523.1083-1-mercvd@icloud.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261228172523.1083-1-mercvd@icloud.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
+The kernel documentation includes translations into Italian, Japanese,
+Korean, Portuguese, Spanish, and two variants of Chinese; that list has
+been relatively static for some time.
 
+In the last few weeks, there have been proposals to add translations to
+Arabic, Hindi, Turkish, and Vietnamese.
 
-On 12/28/26 9:25 AM, Mersad Shahidi wrote:
-> Fix four typographical errors in the HiSilicon PMU documentation:
-> 
-> "userspaces" -> "userspace"
-> "compatiblility" -> "compatibility"
-> "chose" -> "choose"
-> "parameeter" -> "parameter"
-> 
-> No functional changes.
-> 
-> Signed-off-by: Mersad Shahidi <mercvd@icloud.com>
+I have been supportive of translation efforts in general.  They help to
+bring developers into our community, both through the translation
+efforts themselves and by making the documentation more accessible to
+the vast majority of earthlings for whom English is not a native
+language.
 
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Thanks.
+Whether these new translations should be accepted, though, is not
+entirely obvious to me.  A translation effort that brings together a
+community that works to create high-quality documents using consistent
+terminology in the target language brings value to the kernel.  Somebody
+who just uses an LLM to crank out a bunch of text in a different
+language brings little that cannot be had by anybody with a web browser
+now.  That kind of translation just seems like a way to fill
+Documentation/ with low-quality text that quickly goes obsolete.
 
-> ---
->  Documentation/admin-guide/perf/hisi-pmu.rst | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/perf/hisi-pmu.rst b/Documentation/admin-guide/perf/hisi-pmu.rst
-> index 8cb4711c9..fa028635d 100644
-> --- a/Documentation/admin-guide/perf/hisi-pmu.rst
-> +++ b/Documentation/admin-guide/perf/hisi-pmu.rst
-> @@ -38,7 +38,7 @@ SCCL ID #1.
->  The driver also provides a "cpumask" sysfs attribute, which shows the CPU core
->  ID used to count the uncore PMU event. An "associated_cpus" sysfs attribute is
->  also provided to show the CPUs associated with this PMU. The "cpumask" indicates
-> -the CPUs to open the events, usually as a hint for userspaces tools like perf.
-> +the CPUs to open the events, usually as a hint for userspace tools like perf.
->  It only contains one associated CPU from the "associated_cpus".
->  
->  Example usage of perf::
-> @@ -67,11 +67,11 @@ specified as a bitmap::
->  This will only count the operations from core/thread 0 and 1 in this cluster.
->  
->  User should not use tt_core_deprecated to specify the core/thread filtering.
-> -This option is provided for backward compatiblility and only support 8bit
-> +This option is provided for backward compatibility and only support 8bit
->  which may not cover all the core/thread sharing L3C.
->  
-> -2. Tracetag allow the user to chose to count only read, write or atomic
-> -operations via the tt_req parameeter in perf. The default value counts all
-> +2. Tracetag allow the user to choose to count only read, write or atomic
-> +operations via the tt_req parameter in perf. The default value counts all
->  operations. tt_req is 3bits, 3'b100 represents read operations, 3'b101
->  represents write operations, 3'b110 represents atomic store operations and
->  3'b111 represents atomic non-store operations, other values are reserved::
+Of course, telling the difference for a fledgling translation project is
+anything but easy.
 
--- 
-~Randy
+So I'm looking for thoughts on how new documentation translation efforts
+should be judged so that these new projects can be treated consistently
+and fairly.  Which hoops - if any - should a translation effort have to
+jump through before being added to the mainline?
+
+Thanks,
+
+jon
