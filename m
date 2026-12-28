@@ -1,98 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454442;
-	b=WuoOjh0wS+S/915kzsompX+K3n8EK0AwuaJr/MOSG8PEXqWyFaJr4J4TO68GX39vqZPj
-	 /ODb1a84NYKdWMnPlyxUmR+28KlWm2i2NmVMTl4WPyNihghH86d7Jo2ICUcExQLRqEvm8
-	 IMHYZgv/5hBYPhlpcAf6Bc+0snZ3ak46CJ60mXiUW2Ei+impz53Kzs+wDB0R/ZrwtpDPM
-	 YvXBx1RVIOEo8lFE//8F5fKxB7Gi9Cv9MArbHnJ/R2T5xjonZYjnxQES7pwsTdS3/LJJh
-	 nlIiBcAjdyXYS27eViRL5NwNxy1zR4dox8mHxWQcdQo2yPCJqykX0xRyIgbYRAUGiwg==
+	t=1798457024;
+	b=1i/711AhfE12C+7jigz+nMefUzWFbvasyDtZcgDSR/SSvTA0alkJH5Lz1JDMkBK2Vhhu
+	 ObW88MMw3DlRJ6fsZn5pq/HOp+e9ho8+R4USmcb9j2kU+7u4ZQWaPN7doXRKLQ9LHqvKO
+	 XXRQBEaIol6OGAcjeCgHakmMgXxdBcM+q0a1UYlXxcjgbl6lTgS00NoPoyV6riprPF7S3
+	 WjobAsFtUjcFsVigP+jz/uBZ64D4G+imCH8IOb8Rj8kek8oMc0eXvBZBlDAy71Vqzf/W2
+	 mP13084jQAtoW+/P5svC7Vw/cqx5yjDt1PC0od/Kw/O9NuEsU84VYdHDvSV1S0Cp4Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454442;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457024;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZaPQei97DffNCtrwvpb/z3RhK2PKs7Wzv5A8wfvrwtw=;
-	b=bi2q3qJP/RspnqsvcrTVkoCPKDI0Y8UULxAMcs306MXp3nKWvlCpBgvLUaa5EI9agZod
-	 X7AXUvrhHD1OqxwC8JJmvv/3uaHBWDdLVEoSKLaZ8Ho17w76F6ofTlAFT65BiXx3lyf85
-	 Dyt76oBykK5Nmu41ZhvjT0xu+lkspncfiWhKa+dEZINqwRVNw9kXhqCGDbFEigfC6gDaJ
-	 MEbHAkI2A5U57IinAzQB5PJozxa2X5Nh3wDQkh1RXx4mR3bWKyywnH1daJbPePQhjyabu
-	 M1P/MJ46a23Fy9oyge+YE5FyEye9nEeJNHU0WyZRfnZRnjCSRPzk1WBFsNa30A5UtnA==
+	bh=ejNJdqYncCdBoVS9jUxaca0hmAccqAg8L2w2YsX0HP8=;
+	b=U/qY4ePWjPoJBJDFfASjqw6v1vI5tfb+2c6Oy97fBQdVu1Ek+7DGggiGUw9I6T6rs1+F
+	 2k2t28VAEuwfUo6/1VGmpd9lcUxzIHglIrL9mvQiMWg46JFCGZaihEafZbZ3Sk55SRXMF
+	 8NxgmLLF470+SlDrbq/4Fo8OR1V3a18RPgH9Vi5LB1QmkIGqqzr1W1mevHPCr2h/RNAMr
+	 3PN7GAB5Q76CAX0RGptf2T3CB78VlSZinX0+gHoerDPg/t3OAe00im5aL7Z/tVtMIiJBY
+	 bcS1TqFNCH77/+juWkZIRJ81MVc7ALLGJK+7GjddmL8JQJzHJzWF0Nz4AXY25/X2qxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oi3X3BLk;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474F3606A31F
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 10:40:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474F3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 160AD606A68D
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 11:23:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 160AD606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oi3X3BLk
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5a4df40fd7so141130766b.0
-        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 02:40:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798454439; x=1799059239; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZaPQei97DffNCtrwvpb/z3RhK2PKs7Wzv5A8wfvrwtw=;
-        b=Oi3X3BLkMKv9tl3HZItEaUfgbCspHMaUgb2aOBHpOIQfNfvQO1BrNMwODVFG+sZTXp
-         erThirtXpEaMer767/JZaxG/l+R/l102byZUP84KSmaw2UIiJygEO6UDe1G7+5ZbiO3J
-         ul/eB6DuhUZ7lMELNhgImaqqGOCOZNnwljGb5leQYZYvZcy+etnUZBA4N1B8Q7940SvX
-         SulyGyZnRg1I+Wmnfke/INodr1Inrmg+zKouYRw/VU2YWtImvD89nKwIfPUtXDOg12Gv
-         H2BbKoE/43blKaY3/WKrn3AbpHYAKrDs6kER17ir4gRljXWmNOms3qgnVlyPfjfIMoMH
-         N5qg==
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cc751eddf25so3724724a12.3
+        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 03:23:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798454439; x=1799059239;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZaPQei97DffNCtrwvpb/z3RhK2PKs7Wzv5A8wfvrwtw=;
-        b=scO/+35uBD0M7wPmd9b6OhiE//7yT2iyuaOUF9aphUUhba3F0vAl3mMU5ljkgdQtJ4
-         RWts8vp/TmPik52aCx+OpYaYtVov+i6ws/d4BNb5tZqMGGwE5dtrV2fvrM+LN6Okuvbb
-         UF0ojIr37H6hHq0YR9/s6cnKl6lMr7I4yoY6Qed9oVdjHsQIvew5jk0xC2af3+4s40sj
-         jlsQvm7e5RQtJFmF09ggtmra64hZa68NMgQ83FDoALwp8JChM7w07ymvgl5j0h0ibxPC
-         kUINzauCzzPz0qfFlIPJvErILtzNFNKVmsMmgSGBvtkIIQrvJfQ8IEzmgNQ+9CW736m2
-         gpYg==
-X-Forwarded-Encrypted: i=1; AL+hErFil411GTuIYGDi898LRNDBodw/8sqGRaDOl3L3G6uD8/VDQYUre8ImBN2Qy4AG9q15HaadCScrtKo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgcq3y6gh5AYYUk7LO8l2hi3K8oFtKTnwK4gvIABtP1wcmRJcE
-	pUTMnrpm37oURwvUHdGXIm7yAUZlMXnnY3CVvwoL2M/1hZKyPEyg0cvY
-X-Gm-Gg: AZFdTZdS+ozpJurR1V6xljnkFSCvZDEDd1iRsnFsyi8oWuG8RbAZOOcOUf3mGbeXxIn
-	2LThHWyXFVRakZMcwl8NqRjl155+L7ISTCzFWc5zuD1vtkMj1aNGIBJzfmjhGbk+GNIb7zAPFlh
-	nPvpSvkoFSNY6g9CpNn0seJiBBo5MbB6ljVAX3Zf/Ir4QE+tk9hcHBeOtnTF9JCtw7k+RmnJYeX
-	NPXK5hire3JFSP52bl78xv+1YGSNKn5lddbmhhOOKUtRvO/SUR15HuNXC7cIAsXkO9tJt8tWvdg
-	MCHlXWX3HS6ouwKIq6d68SpuExY95cT9C06Xs/NUKii4IqOWISIwjpI/ErrdLlD301qzobDFiaZ
-	oOhC5m7VzxHuDic5Tr0h/Dlk0T4AmbjpfDLH6IUMEpGZ7le6vqaNQ8XYgAz9eE8UqeTFFj5OJOZ
-	uVjuNQZ3SWUq61r9o+Dj3tjj5wtwZaEjZIiGpRsuUCm/ad5IPARuT282XPfnFMtm9p0UVAaF1RB
-	2KU0q/UXf6HJxkqd2XFzlCCqxkOkvo9romIr3BLhC+3X5y8cgKHN4QEKRzn82/hpP0zmh8qUP/0
-	2oSbYkHSzDbEbXJKnwugnm4xOcUYP3CyxFf7XbyTo2KDXwZSXj6PuCVt+80nGsHxQpiFgU0=
-X-Received: by 2002:a17:907:3e1c:b0:c55:4202:adee with SMTP id a640c23a62f3a-c59ea812982mr1026321166b.21.1798454439266;
-        Mon, 28 Dec 2026 02:40:39 -0800 (PST)
-Received: from localhost ([2a01:599:10d:f11d:bfdc:d569:ceb:99e5])
-        by smtp.gmail.com with UTF8SMTPSA id a640c23a62f3a-c599a5f57c5sm744768366b.47.2026.12.28.02.40.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 02:40:38 -0800 (PST)
-From: Jared Frazier <cscidev001@gmail.com>
-To: jic23@kernel.org
-Cc: Jared Frazier <cscidev001@gmail.com>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+        d=1e100.net; s=20260707; t=1798457023; x=1799061823;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ejNJdqYncCdBoVS9jUxaca0hmAccqAg8L2w2YsX0HP8=;
+        b=0A1xhwtfUYsuNk6hTmNvbnF8kChmlJKppZpRQHSw6csju+fU74UCjBPOr3g57QL8Kg
+         MOSyr/N+nnSz+FktcNv41LO37CpRJ9sJsGC2LQidoPlcZSHIdZVBn7k2OljRYzacLN7x
+         Ks3DmmnxjVvVTP8MLlvuHMbyMkao4WLNWtZAn7AZ9KKYva6Cu2LQ6JwSkrBfRL5XKha+
+         WRZAWB0L/O/JvNd7s4WxBGJRcfUY3ZaeXbn2aSgY8QYQIye2zDZfdiul0KCRL+5SEby6
+         GLPcbvFAkKqrf8BaKPQiG3j1HKVsI5hdz/r5JNSPQQ7w4xwytLU67O87AmK1gg3Ygwin
+         iBYQ==
+X-Forwarded-Encrypted: i=1; AL+hErHURWtfPLP7/p0UPZrrkybWkx7OyoQ3Qs2aP/2JmKb/5NMf764eElbs2qN+AclZ0Hb7G4jVzAMEhac=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMIF+faD96vect9wJwkMHw/kZYOk0Jf1OhA59jVJJoCmZb4jEx
+	SlT79/fCmTQnB18qr7Wpdhy8mbrzTKF9zxjmZ4MdUf/W3Lrax6BYe0z+
+X-Gm-Gg: AZFdTZcmFqZ9ixKGN3Ko9sRz9PkyzZLcc+oFefc2vJy01yoQ2jqeF2w4q3NjKDWrxm5
+	n96eHUCd/mgnpJJNjIvi6S9zwKt9ZBoibGj/gEnN6dSv9PJ5KU7bvFz5+wd5hqFSbNHzymracf6
+	B5+MEKUeC4CIoCKwO7qgD0xnL2UTDhheTG8WNZFSBtbfd9qrGW0bnWqTcUlDs8ZOrpSTm/kDqWC
+	kF3B951R9F9v7Mt2KI2J1PMLI3axOrrK5n5BPVG8Irkk0pXnQHMBWsacTuMOKo+s5PmJx2GIXWF
+	p3yFeZRYWqRORWwmvZjI4TQXgJShynd7heGnRp9TICeF+G+VC9zzOUugSQptTdxflk05nrOhs91
+	ckkqkABtUyuEjKxGc61AmScoaA76NRFwxZA+iJ8nAPXsHwzAjS6ZstbIB6aKtES2R4b+ryVzyVr
+	1mGqxdOx6liyKvwlJdjJHUMYb7c3vVhKM8OQpvC9CtP5VvCMoxPnrXui8cqd9MzgVn+po9BHYsZ
+	xngbAJcMrIkao8Os4k3ki3QsKGFq5GG2YpBR69bHqvKlhgqOCLCFHsUhhssHM1/JtrQ7+I3prX+
+	xeGPt+0jbVyyCP6Ey2TwHBy6/psma8Esvp+rj+94gBxH/QMYTTBA/Qc4ZZ7Q6XFQjfrtZ99gkog
+	KdumtYvc8D34SvAsl0PbAZQ==
+X-Received: by 2002:a17:90b:2681:b0:3b9:5ce0:fe90 with SMTP id 98e67ed59e1d1-3bbbbbc887dmr14536624a91.64.1798457022639;
+        Mon, 28 Dec 2026 03:23:42 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm15611552a91.7.2026.12.28.03.23.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 03:23:42 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	linux-iio@vger.kernel.org,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
 	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] docs: iio: Link to the hwmon documentation
-Date: Mon, 28 Dec 2026 11:40:33 +0100
-Message-ID: <20261228104033.49320-1-cscidev001@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v2 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Mon, 28 Dec 2026 19:23:02 +0800
+Message-Id: <20261228112309.71726-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
+References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,48 +113,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The IIO introduction links to the input documentation but not to the
-hwmon documentation. Use full documentation paths for both subsystems
-so Sphinx uses their page titles as link text. Adjust the wording to
-fit those titles and rewrap the paragraph. Reduce verbose wording
-like "as its name suggests".
+On arm64 servers running Linux mainline (v7.4-20045-ga79543c10b20, commit
+a79543c10b20) with the Buddy hardlockup detector, SDEI cross-CPU NMI
+service (drivers/firmware/arm/sdei_nmi.c), and SBSA GWDT resume WOR
+restoration (commit 2c79eb9cc6b6 ("watchdog: sbsa_gwdt: restore WOR on
+resume")), several structural blind spots and lifecycle gaps remain:
 
-Signed-off-by: Jared Frazier <cscidev001@gmail.com>
----
- Changes in v2:
- - Use full documentation paths for the hwmon and input links.
- - Reword the comparison to accommodate the rendered page titles.
+  - Touch livelocks: IRQ-disabled loops calling touch_nmi_watchdog()
+    can blind the hardlockup detector indefinitely.
+  - Virtualized guests: arm64 lacks kvm_check_and_clear_guest_paused()
+    and can emit false-positive lockups after host steal bursts.
+  - Panic/kdump window: hardware watchdogs such as sbsa_gwdt lack
+    WDOG_STOP_ON_PANIC to avoid resetting the machine mid-kdump after
+    a kernel panic.
+  - CPU hotplug stalls: wait_for_ap_thread() waits indefinitely without
+    reporting the stuck cpuhp step name or dumping the wedged AP stack.
+  - PMU counter contention: pinned userspace cycle events can steal
+    PMCCNTR_EL0 when CONFIG_HARDLOCKUP_DETECTOR_PERF is enabled.
+  - Idle / nohz_full blind spots: remote hardlockup reports omit target
+    idle/tick context, and isolated nohz_full cores lack a zero-jitter
+    external heartbeat watchdog.
 
- v1 discussion: https://lore.kernel.org/r/20261223112013.46640-1-cscidev001@gmail.com
+This v2 7-patch series closes each gap without touching steady-state hot
+paths, updates sysctl/kernel-parameter documentation, and adds 12
+per-patch KUnit unit/white-box tests plus deterministic LKDTM
+fault-injection triggers.
 
- I used an LLM to interpret the kernel submission guidelines, suggest
- the link syntax, revise the comparison, and draft the commit message.
+Changes since v1 (addressing Sashiko AI review feedback):
+  - Patch 1: Default watchdog_touch_budget to 0 (opt-in) to preserve
+    the legacy touch_nmi_watchdog() contract; scale the budget by
+    watchdog_hardlockup_miss_thresh so buddy and perf modes align;
+    avoid 3x hardlockup_count inflation after exhaustion; clear
+    watchdog_hardlockup_warned on touch recovery/grace handoff; remove
+    remote touch_consec write race; pass sampled hrint to update_reset;
+    use SYSCTL_ONE_HUNDRED.
+  - Patch 2: Provide arch/arm64/include/uapi/asm/kvm_para.h instead of
+    generic-y wrapper; guard with CONFIG_PARAVIRT; call
+    paravirt_steal_clock() for Xen compatibility; initialize/reset
+    per-CPU steal baseline at CPU online/down_prepare under
+    local_irq_save(); require >80% steal burst (overflow-safe) so
+    moderate overcommit does not mask real stalls; reset only local CPU
+    watchdogs to avoid O(N^2) resume storms; re-touch once after
+    jiffies advances past the pre-pause value so wq_watchdog_touch()
+    does not record stale jiffies.
+  - Patch 3: Separate WDOG_ATOMIC_PANIC_STOP from WDOG_STOP_ON_PANIC so
+    watchdog.stop_on_panic=1 never invokes sleeping/locking ops->stop()
+    callbacks; register panic_nb at priority INT_MAX; set
+    WDOG_HW_RUNNING before ops->start() and check
+    watchdog_hw_running() || watchdog_active() in panic stop to close
+    start/stop transition windows; clear WDOG_HW_RUNNING before
+    ops->stop() matching watchdog_stop(); log effective
+    WDOG_STOP_ON_PANIC status in sbsa_gwdt_probe().
+  - Patch 4: Re-read cpuhp_ap_timeout inside the loop with overflow-safe
+    clamping; guard trigger_single_cpu_backtrace() on cpu_online(cpu)
+    and cap retries to 3; also dump st->thread via sched_show_task();
+    annotate st->state read with data_race().
+  - Patch 5: Make reserve_cycle_for_watchdog read-only (0444); gate on
+    arm_pmu_irq_is_nmi() and presence of GP counters; use
+    !is_default_overflow_handler() and permit PERF_TYPE_RAW cycles
+    (nmi_watchdog=r11).
+  - Patch 6: Decouple nohz_full heartbeat monitoring from
+    watchdog_timer_fn() and CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER
+    into an on-demand 1 Hz delayed_work under CONFIG_LOCKUP_DETECTOR so
+    polling works independently of sample_period/watchdog_thresh and
+    runs in process context (avoiding hardirq backtrace stalls and
+    32-bit jiffies wraparound); track registered CPUs in a
+    hotplug-gated cpumask with unified lock ordering; use per-CPU
+    WRITE_ONCE() instead of atomic64_inc(); guard KUnit-only helpers
+    with #if IS_ENABLED(CONFIG_KUNIT) for CONFIG_KUNIT=n + -Werror
+    builds; add proc_watchdog_nohz_thresh() to rearm/cancel on writes.
+  - Patch 7: Update KUnit tests for v2 overcommit, atomic-stop, and
+    raw watchdog cycle event checks.
 
- Documentation/driver-api/iio/intro.rst | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Architecture compatibility:
+  - Baseline: complies with the arm64 single-image model and runs on
+    ARMv8.0-A and later without compile-time architecture version gates.
+  - FEAT_PMUv3p5 (ARMv8.5+): arm_pmuv3 probes 64-bit counter support at
+    runtime via armv8pmu_has_long_event(). On pre-ARMv8.5 PMUs, standard
+    CPU_CYCLES events fall back to 32-bit GP counters while 64-bit
+    direct user-access cycle events return -EOPNOTSUPP/-EAGAIN rather
+    than truncating; arm_pmuv3.reserve_cycle_for_watchdog=0 restores the
+    legacy PMCCNTR_EL0 allocation policy if needed.
+  - PV_TIME_ST / firmware / GIC: kvm_check_and_clear_guest_paused()
+    short-circuits via static_branch_unlikely(&paravirt_steal_enabled)
+    on bare metal or hypervisors without SMCCC PV_TIME_ST. GICv3
+    Pseudo-NMI, EL3 SDEI v1.0, and SBSA GWDT are probed/enabled on
+    demand and do not block platforms lacking them.
 
-diff --git a/Documentation/driver-api/iio/intro.rst b/Documentation/driver-api/iio/intro.rst
-index 3653fbd57069..194f6a35cd3c 100644
---- a/Documentation/driver-api/iio/intro.rst
-+++ b/Documentation/driver-api/iio/intro.rst
-@@ -7,11 +7,12 @@ Introduction
- The main purpose of the Industrial I/O subsystem (IIO) is to provide support
- for devices that in some sense perform either
- analog-to-digital conversion (ADC) or digital-to-analog conversion (DAC)
--or both. The aim is to fill the gap between the somewhat similar hwmon and
--:doc:`input <../input>` subsystems. Hwmon is directed at low sample rate
--sensors used to monitor and control the system itself, like fan speed control
--or temperature measurement. :doc:`Input <../input>` is, as its name suggests,
--focused on human interaction input devices (keyboard, mouse, touchscreen).
-+or both. IIO fills the gap between two related subsystems:
-+Documentation/hwmon/index.rst and Documentation/driver-api/input.rst.
-+Documentation/hwmon/index.rst is directed at low sample rate sensors used to
-+monitor and control the system itself, like fan speed control or temperature
-+measurement. The Documentation/driver-api/input.rst handles input from devices
-+such as keyboards, mice, and touchscreens.
- In some cases there is considerable overlap between these and IIO.
- 
- Devices that fall into this category include:
+Testing:
+  - Build: arm64 cross-compile with KCFLAGS="-Werror" passed for all
+    modified translation units under both CONFIG_KUNIT=y (buddy and
+    perf detector configs) and CONFIG_KUNIT=n.
+  - KUnit: watchdog-hardlockup-debug suite passed 12/12 on QEMU arm64
+    (pass:12 fail:0 skip:0 total:12).
+  - Fault injection: QEMU arm64 EL3/SDEI/SBSA-GWDT fault-injection
+    scenarios verified touch-budget exhaustion & zero control,
+    no-pseudo-NMI buddy+SDEI, nmi_watchdog=0 sysrq/GWDT, nohz_full
+    heartbeat stall, PMU pinned-buddy & perf cycle-counter reservation,
+    early-boot GWDT handoff, cpuhp AP stall backtrace, suspend/resume
+    GWDT, panic stop_on_panic + ramoops, DAIF.I SDEI penetration, and
+    all-CPU freeze WS0/EL3 FIQ/BERT recovery.
+  - Static checks: scripts/checkpatch.pl --strict (ignoring
+    FILE_PATH_CHANGES) passed with 0 errors, 0 warnings, 0 checks;
+    scripts/kernel-doc -none reported 0 warnings.
+
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
+
+ .../admin-guide/kernel-parameters.txt         |  48 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  32 ++
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  33 ++
+ arch/arm64/include/asm/paravirt.h             |   9 +
+ arch/arm64/include/uapi/asm/Kbuild            |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h        |   2 +
+ arch/arm64/kernel/paravirt.c                  | 151 ++++++
+ drivers/misc/lkdtm/bugs.c                     | 103 +++++
+ drivers/perf/arm_pmuv3.c                      |  53 ++-
+ drivers/watchdog/sbsa_gwdt.c                  |  12 +-
+ drivers/watchdog/watchdog_core.c              |  75 ++++
+ drivers/watchdog/watchdog_dev.c               |   4 +-
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  23 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/watchdog.h                      |  30 ++
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 118 +++++-
+ kernel/watchdog.c                             | 416 +++++++++++++++++-
+ kernel/watchdog_kunit.c                       | 521 ++++++++++++++++++
+ lib/Kconfig.debug                             |  14 +
+ 22 files changed, 1639 insertions(+), 31 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
+
 -- 
-2.53.0
-
+2.32.0
