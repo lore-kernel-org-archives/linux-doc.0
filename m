@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.83
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798462757;
-	b=qNOWn4DRNCHFJmEyACTrueVGse5wYb4GAfUbb/BkGqn4v51WrvcVn7AFvIzxpmudfcCY
-	 6G8Oj2vAstcKXYDMzoWj0RQjdThq5+zHgyMw+tE3tawqN6QM97fp3ppYD3mpN6od/DlM1
-	 X1PWeHQP2GY53HMS95iHgPhU19Jog0deOFTWA3hMWUkGpjWYbZkPCeeicFAx8EFHJqnOA
-	 YscMKw2Q6REW5pvWYhl9PFMi3wSEyKUcPkSC03F7FgW9grEzCeYpe9bZdyEBmQAZ4fbmp
-	 PHN3NzW93bNyRwbFxt99q44vHqmLsR4w5P/8GUwqqGCaSy7K8yxHEmw1VAOqpLGU52w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462757;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=OWNTUrVDfUK8x7z0a6WDItjtja3ijvNyTy6wMTRJjJ8=;
-	b=niQu+i5BeYuEilIWY4IcBKbIEFhx/BTuQkoDWVb1aRTBot9/Sr+UPWIz8Jnc+J8IFeq7
-	 2RPOSjj9W65hFS3KX1X+LRUOCdLFFyX1E6jY3hX/6aj5bHfwr19J9ZwAPm/1pD+/3Lmqq
-	 M6EBMqgokIwL+MluXaq1QTnEGTd/si8nlsGRX6BJUJ8gKvBUlS/Dy256kMkti+D0uppHn
-	 jT/KW/uI0KzBIzj2XJ47GWwRCN8JeoPn3GI7VpHuEWvAyPuNZNOLIEXEc4nPdnijCW3/l
-	 OBQz/ohdZ+T2vzkAKnKYM2tLOcLeciDfEeHed0U8p8tVopOYtvBUQgTmwVHyu6CbM/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=YYEJDNSY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.7.83
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazolkn19013083.outbound.protection.outlook.com [52.103.7.83])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.31
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798462801;
+	b=AMkoagF8+cke3jiHoBfkb2gVOnEy+gcWwW2twiARnh/G9AKoOSYtH0Pao/lAe/IV8Nmu
+	 +vxr5ZRS2/RvmFDWAOdjjVqXHZGQwS9d8hwPLRNFhBke20Wr/jJFhjjzMuZEPE29naECR
+	 /wHolyBm3+DxLpqtW6PpfeleXKWGl55EcMs6l7dvPBRDPukfVNd/Us0bUM5mYVP5JZMyb
+	 DjUIQKsdWz/tlwafCXJ28NYtS3z8QhNsUgmNJ/iCwxOMvt0SqcBwVYeeP1n7WXmUYHynC
+	 DV5NFr2MzR2Py2lSuTECSi7BBbD9dx1kLcArcQqLIeSO94kJW8tw0rt6QUqxxiwrUmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462801;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gOeKprM+1rdAPrPi9twRbH411/ypdoZqOrj9DFs/nkg=;
+	b=BxEEwhVUEDOe9RK2lhxg5pQpkG0Cd0hwqRtRYs+RRX8aOIWG5+s9sE8lv2eafR+RoKi+
+	 +ubiMisWZ87JR9pDHNDsi5R543tzKJtukCtGb9X2ZsLwsUBd0VM6sKcs4xbnjw3+foSU7
+	 DZy00y/zuKCdHrqAvWq890kdBh266foxKhAebp3iHz1CZYVJi40ng6yMWGVBIFJi0oZcJ
+	 C5eUyaIdcsKfWTGTiAhhfdZAMSy38/hps52Okn7bfdqFnHl79OlYXSFwszY+YAjamOXVh
+	 tAGdxZc1w6kCdZ37s1uioLWWK7u1Wn+GnWgVIuhTh/7bHyKOQ6GjFJRmCrZVapM1G1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nie0rNRB;
+	arc=none smtp.remote-ip=91.218.175.31
+Received: from out-31.mta0.migadu.com (out-31.mta0.migadu.com [91.218.175.31])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20AD4606A685;
-	Mon, 28 Dec 2026 12:59:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20AD4606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDEFD606A685
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 13:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDEFD606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=YYEJDNSY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JcInEGRTIAFLcBUBa53wPjV1Sa6bp6TR793z/gX1Yj8/ClQSq4vkTawNVc25JYKS/yYfEplzBZMEU77EfWJW8fiF7Bt1B1974uJE7UzTjIe01PvqukH63h7Wpm/Tenq4RFJzHzbFMoSNWHQbS6w4i4G5nKWE5YyEBs+GthVV6VKwyN2IBmU5u1WujPXKJzXGNtxhx7Rk39jSTEu7T7cPrilJ8W0OFJy0mqPhkWulvAM+3okY70jVHbq7YiqMOY5yhuJz8ECrXAtmTWmQ/88hqhAADJefASuWOGSfPUW09ieeSqzceCCua06xuz3fNfeJWZSHpjwdFURdwm4+2XYC6Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OWNTUrVDfUK8x7z0a6WDItjtja3ijvNyTy6wMTRJjJ8=;
- b=YYz6A728Whp1THL7En7cXC1gR+wlvq9ZPtkROfX9gm23dR/uwsPnTzPndsEebfG9fJUJWJfoIXL0OI17ZDWzxOe9FPfleUpkHBFBz2QVMLbKpc83DTLJO7rPx7IgJi2fqikiuET/gRILmBGVlVQAzPHRuIsMLTM/aJ5hbeKijEAcRnKnx/z/aWK/a9phDShKo322Hy3g2Vf1TlEB2LB/3ny2JkxJJqidMQUPvzvJXyrrky2AU0oyCFBPnByQztoZd770/8r5mE0VzlQO0oLCu88kjp8GMmf+KKTSrnjZ/SHVO8vbPvJW3wL/6cmYb6UQiNZ0J1484DkDlJZzzM921w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OWNTUrVDfUK8x7z0a6WDItjtja3ijvNyTy6wMTRJjJ8=;
- b=YYEJDNSYXOK5mXGiAd25jaOaQnhztmGefRheme2nduPBgk+huTOrLJk4oh7Bm3eTh5w4E9jmD/taUCOhvTGuTBiYhzJfzxOEEeCWCGCrmAgZSBXbjEOZSdyLzpx0U9Thx+9eK0B4ULmN7ysOlKBPvz13+nfxUdkK9166cFG8/zow2ydf/fn1LcGRxqLDsGy88mQe/V2V/E+ZRMQxsdjIHwpJ6bfoMLuYy4ph2HLNJnl8oN2zkG8k9gwMYlEclQuVM5CVuuGvaHFYeSJT3IU0dc1U00Gpse3C89HcYdXyl4WzBpg16dYBaw+TJxGkb9IXzT7pZepUnQH7J5k2oHhqBw==
-Received: from CY8PR19MB7009.namprd19.prod.outlook.com (2603:10b6:930:5b::17)
- by FT1PR19MB867036.namprd19.prod.outlook.com (2603:10b6:170:55::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 12:59:15 +0000
-Received: from CY8PR19MB7009.namprd19.prod.outlook.com
- ([fe80::905f:ec34:5f65:aaeb]) by CY8PR19MB7009.namprd19.prod.outlook.com
- ([fe80::905f:ec34:5f65:aaeb%6]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 12:59:15 +0000
-From: Wei Li <liwei1412@hotmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Gabriele Monaco <gmonaco@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nam Cao <namcao@linutronix.de>
-Cc: linux-trace-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	liwei391@huawei.com
-Subject: [PATCH v3 6/6] rv: Do not send the trailing NUL to userspace
-Date: Mon, 28 Dec 2026 20:58:25 +0800
-Message-ID:
- <CY8PR19MB7009FAC441E7514C0107DA1FB722A@CY8PR19MB7009.namprd19.prod.outlook.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <CY8PR19MB70093315D7763568F917867BB722A@CY8PR19MB7009.namprd19.prod.outlook.com>
-References: <CY8PR19MB70093315D7763568F917867BB722A@CY8PR19MB7009.namprd19.prod.outlook.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SEWP216CA0136.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:2c0::11) To CY8PR19MB7009.namprd19.prod.outlook.com
- (2603:10b6:930:5b::17)
-X-Microsoft-Original-Message-ID:
- <20261228125825.324982-7-liwei1412@hotmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nie0rNRB
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XBwk5Vzudi9SIY6uUl/BLpgLN8LeBRa26KN0Tzdyruo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798462799; v=1; x=1799067599;
+ b=Nie0rNRBFbyoBB+ZbRE/EwcmO49AbnBcvesg/Fu2c4o1Oy6lKCf1kfHoG5HdBpCwfE1Oum63
+ hsfFHAVwMVJauvxR4iL/NUNvWy6xGnz8zb5MtDx1NWUiKk13kA4BF5jDY9SYMP0X9eSD8Ch32/9
+ Q/yJWuEyjY+8WDVhUOtTMIDM=
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id daf9deb9c080ea18;
+	Mon, 28 Dec 2026 12:59:59 +0000
+X-Mizu-Trace-ID: daf9deb9c080ea18
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 20:59:50 +0800
+From: Weijie Yuan <weijie.yuan@linux.dev>
+To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 09/38] docs/zh_TW: process: sync code-of-conduct.rst with the
+ English original
+Message-ID: <0c53c7f052e2c9befc5ed83a9090e29d10f61526.1798459083.git.wy@wyuan.org>
+References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -104,119 +66,144 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PR19MB7009:EE_|FT1PR19MB867036:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7742094b-d98b-4f5c-a1b3-08df64e26032
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|55001999006|16051099003|15080799012|25031999004|23021999003|24021099003|5072599009|260925184616899003|25010399006|41001999006|8060799015|19110799012|51005399006|261223233016899003|40105399003|3412199025|26104999009|440099028;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?CvWQPhUBMPYQAUsyfebtcSKlvJwDaeNXeI3rY3FbFssqyWG7e4p+05PTwdSV?=
- =?us-ascii?Q?sX8ksrvRBFGj9oTzwbgwKeZhvaivikkiyl2QNPZO/zfU5i4ztMPERTZrNWFU?=
- =?us-ascii?Q?tzINL5HtfSfINqU+NQjliQ4b1VajA5Sj4zTGhj5Y5Z3VCtEC9CBgxtF/zFNa?=
- =?us-ascii?Q?Br++vKDgNasXeygpSbkirqUl59CM1mjRKq/gT2d/dLf+bia1RpmdZy4OHlO4?=
- =?us-ascii?Q?peIT29Bo7KU55dHvqYawaNEwbu7TQ6gIOV32WYn7RgLf+WqoBYRDhJZwrZ69?=
- =?us-ascii?Q?qNEnKzm9Dkv0dUn4xTZrh4k+SzufMtbGRpWkyT2ZCof0N1fxL5e3qOPerjhu?=
- =?us-ascii?Q?wLyi52OsKnrzOgr583K7rxCuRxmyDve8qbx2LQeOmNzAz5psigzZgweA5ytA?=
- =?us-ascii?Q?d9Qn0KBpxcfkHPl3f4ArYanebFankdFt7U8JqPmI8oYY3+c/UPAFW3FEriJw?=
- =?us-ascii?Q?rjNNIOsZ7FfTFK7SAi1LldJEAdiHSEPKUVysrmL81YN6ihjbivg0qDbtRK67?=
- =?us-ascii?Q?GUyvFTe1MOBJBeSPO2QIIGOZxJArCvpiwKDOn3m1MPz5mJ/2TX5iKeht8fa+?=
- =?us-ascii?Q?JIgBacg/tDguYNq9x/Yf6nkLHalCZC+RV8FTyMGOCYqEncHHHv0hj2nORM9W?=
- =?us-ascii?Q?/doxeLdiPeufiHg5yCS0bqdkCESrpHwINNuctAVH31TWd+ESJbUiMNnODLlG?=
- =?us-ascii?Q?WWYixet99XAPc5KLYfOO4ehojGSjMHJD/6YMV4hf7CEtJ3xaic5C0pdRaX4N?=
- =?us-ascii?Q?f1bAAI8fCFFjRvgW2ha5TWwLrvtANkM+STszWowzaNXMGMXePxaOUq7XQUF+?=
- =?us-ascii?Q?IC8ZVfKEpPvMHGJKRnID/XNm26sRKpOKb8Ms+vHGivE2tyf4oGk8pkZ1KUib?=
- =?us-ascii?Q?xxL0qJymeJnk1MtH8IHHEhfiRvjwXMZnY3DRNnIMHAhD6Qyz00kvKD7qfrGF?=
- =?us-ascii?Q?i8R+/iUpZoWN5hL3jrNzuLlySDHmUUGvQj1KF7tgb9+OpBCI9gGPFbbKWJ50?=
- =?us-ascii?Q?V+XJlfc2Sf1SFRnyDHWDWylbQfoRkKUEL9VnCCbk4gDSct0dnsf6PgHGDfuX?=
- =?us-ascii?Q?E8CrcwMU?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?v0MupADnE3cyDj8NScwH4+JItN/XX8B+gH3tDUi6nRMm4nVPWYWHoAK0lLhC?=
- =?us-ascii?Q?wqSmAdd4jFn9RzrNt4IXP6vcoh3uqcDq5KKDcBJMCyPCAzmf7M3VWYTkaHPJ?=
- =?us-ascii?Q?C3YNCkrvmmld4cc+GVpviuEw69O45TMXv2M4f5Jg7x5vpeMMs4uYkgIB5/Yw?=
- =?us-ascii?Q?j51Dg0HzPDiS2xvYuu5QJqqELGvx6JZ3U7j9Za7zcvneXDMhCyKqZJ6/4AD7?=
- =?us-ascii?Q?YdkFVTnPD7HQpFg0KmV5VYenwDKpcSc1iybyJ5dLBzSCHlOe5IK5JH9+Mbkx?=
- =?us-ascii?Q?x9K1hUYz6t+7pId1Ns7wa4mLuzhVcPlQ4ZBEv42rXblzqu/6RiWi//GPtBz/?=
- =?us-ascii?Q?8KKffaTP7Q0B12Rrf1JP5fPCiP4GRSVTnyqQ0yJMfH3ga2LB5dsMVm2+SYrN?=
- =?us-ascii?Q?NuYRHV0HxHKJBFy4rxWP3UPfaZTpXX7Yg/m7T8JUIOY4nIXn/y88YrcGUVrG?=
- =?us-ascii?Q?jcjGYh7BmLXkSPtsX2Jl3p6Ga0j5qb9SOfvy0rb0gxExaOUqUMuDReir92ih?=
- =?us-ascii?Q?tEUtQLtxL9JaiKtYTt9Nf92tbg4Ya3rFppi4p0UOo1koDBiMAqth5gEVIRQ3?=
- =?us-ascii?Q?pXNOu+/13WbIE7CMPHsuEzlfRpjOHbWrRdQ9y12XFwqEnLpM3XVpNmwocaq8?=
- =?us-ascii?Q?0FPxEhn5qwUTfb3q0NaCa4qi6ajhTnEvAdpxcUabOTqA8Eibhhbb/oLZ1enE?=
- =?us-ascii?Q?CHL4rQd1011LoJNezC7roXK0MBa8zHzmRrAwuoU2Sv0Vp+eFNyBgJbwn/AjZ?=
- =?us-ascii?Q?ZPFMw7qhBWRSQVQ8quxxfrIU4c6Fvwdw34BoV65F5aEEW0qY3zcdCMusk0Rn?=
- =?us-ascii?Q?PFQ0UOYev1TVrKA8dMWFuVFn8wcPWEBRA/d9kiQkJJ67+zDtMR0TnELhjmvv?=
- =?us-ascii?Q?91cHhUUtbWQuNW73Z2tr4dtYvOVAYSK5PezSTbZL4CYQjGnKhJ1RxNaMUhZC?=
- =?us-ascii?Q?RPwE3oIe8yCeoizSQh7MPhsLuwHvDepaKoEzIHxo6+j8Ulu48vqWriT7mUof?=
- =?us-ascii?Q?iIqLnZgBZUiSLU+xuHQ6+FNqsAp1HUpt5LSoAccqiWm+MqcAGvOvhYzy1YN3?=
- =?us-ascii?Q?aByqfZxWwx+omenwneyxLxCgaboOrbPburtRxmOezBICBpAYdZBgpMZS2KF0?=
- =?us-ascii?Q?yOAP3U3ILRPhk4DHsOGhhKCehzrsWhzUgZOhyynH8dDGsROxxxNn4scpYn+s?=
- =?us-ascii?Q?/DKiDY7Lx8TWq6Vtg6HQ+wum41Pqk7tgddqnLQLCmyCu+g5DID6qJyvJhvrh?=
- =?us-ascii?Q?+H2wNix2WYSzHHPX+k2Y8Ka3/nV/cKXmjXN8+6mBPU37HbaqtM28clOQInBp?=
- =?us-ascii?Q?6PgU2tlWuEifC0xUacyNd5S3+suqIeX53fO3Bz95gEh0Wyx6THA49DKt7hPg?=
- =?us-ascii?Q?RvDh519S2V3KJ2hiteTQFXt2WhrE?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7742094b-d98b-4f5c-a1b3-08df64e26032
-X-MS-Exchange-CrossTenant-AuthSource: CY8PR19MB7009.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 12:59:15.1616
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR19MB867036
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
 
-From: Wei Li <liwei391@huawei.com>
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-In the rv module, there are three read handlers that pass
-'strlen(buff) + 1' to simple_read_from_buffer(). The terminator byte is
-not data, so the read returns one extra byte. Pass strlen(buff)
-instead.
+The translation carried no "update to commit" marker.  A
+section-by-section comparison against the current English text shows
+that every section is present, including the conduct@kernel.org contact
+from commit f3f76d640141 ("Code of Conduct: Change the contact email
+address") and the Interpretation section from commit f7e585843217 ("Code
+of Conduct: Provide links between the two documents"), but the text was
+still a mechanical conversion of zh_CN:
 
-Acked-by: Gabriele Monaco <gmonaco@redhat.com>
-Signed-off-by: Wei Li <liwei391@huawei.com>
+- fix leftover mainland terms (內核, 社區, 項目, 代碼, 信息, 文檔, 通過,
+  在線/離線, 帳戶) and use 為 instead of 爲
+- retranslate items whose meaning had drifted: "commits" (承諾),
+  "ethnicity" (rendered as 種族 like "race"), "socio-economic status"
+  (split into two items), "empathy", "unwelcome sexual attention or
+  advances", "physical address", "official" project e-mail address and
+  social media account, and "online or offline event"
+- restore "appropriate to the circumstances" in the Enforcement section
+- restructure the Responsibilities sentence so that "inappropriate,
+  threatening, offensive, or harmful" qualifies the behaviors for which
+  a contributor may be banned
+
+update to commit f3f76d640141 ("Code of Conduct: Change the contact
+email address")
+
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Signed-off-by: Weijie Yuan <wy@wyuan.org>
 ---
- kernel/trace/rv/rv.c          | 4 ++--
- kernel/trace/rv/rv_reactors.c | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../zh_TW/process/code-of-conduct.rst         | 54 +++++++++----------
+ 1 file changed, 27 insertions(+), 27 deletions(-)
 
-diff --git a/kernel/trace/rv/rv.c b/kernel/trace/rv/rv.c
-index 0c41c4b4890d..1a76d3b2272f 100644
---- a/kernel/trace/rv/rv.c
-+++ b/kernel/trace/rv/rv.c
-@@ -438,7 +438,7 @@ static ssize_t monitor_desc_read_data(struct file *filp, char __user *user_buf,
+diff --git a/Documentation/translations/zh_TW/process/code-of-conduct.rst b/Documentation/translations/zh_TW/process/code-of-conduct.rst
+index 0266cd74a0b1..d6b253d3bac6 100644
+--- a/Documentation/translations/zh_TW/process/code-of-conduct.rst
++++ b/Documentation/translations/zh_TW/process/code-of-conduct.rst
+@@ -6,69 +6,69 @@
  
- 	snprintf(buff, sizeof(buff), "%s\n", mon->description);
+ .. _tw_code_of_conduct:
  
--	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff) + 1);
-+	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff));
- }
+-貢獻者契約行爲準則
++貢獻者契約行為準則
+ ++++++++++++++++++
  
- static const struct file_operations interface_desc_fops = {
-@@ -707,7 +707,7 @@ static ssize_t monitoring_on_read_data(struct file *filp, char __user *user_buf,
+ 我們的誓言
+ ==========
  
- 	buff = rv_monitoring_on() ? "1\n" : "0\n";
+-爲了營造一個開放、友好的環境，我們作爲貢獻者和維護人承諾，讓我們的社區和參
+-與者，擁有一個無騷擾的體驗，無論年齡、體型、殘疾、種族、性別特徵、性別認同
+-和表達、經驗水平、教育程度、社會狀況，經濟地位、國籍、個人外貌、種族、宗教
+-或性身份和取向。
++為了營造一個開放、友好的環境，我們作為貢獻者和維護人員承諾，讓參與我們的專案
++和社群成為每個人都不受騷擾的體驗，無論年齡、體型、身心障礙、族裔、性別特徵、
++性別認同和表達、經驗水平、教育程度、社會經濟地位、國籍、個人外貌、種族、宗教
++或性認同和性取向。
  
--	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff) + 1);
-+	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff));
- }
+ 我們的標準
+ ==========
  
- static void turn_monitoring_off(void)
-diff --git a/kernel/trace/rv/rv_reactors.c b/kernel/trace/rv/rv_reactors.c
-index 7119dd07cb4c..01453d47dade 100644
---- a/kernel/trace/rv/rv_reactors.c
-+++ b/kernel/trace/rv/rv_reactors.c
-@@ -385,7 +385,7 @@ static ssize_t reacting_on_read_data(struct file *filp,
+-有助於創造積極環境的行爲包括：
++有助於創造積極環境的行為包括：
  
- 	buff = rv_reacting_on() ? "1\n" : "0\n";
+ * 使用歡迎和包容的語言
+ * 尊重不同的觀點和經驗
+ * 優雅地接受建設性的批評
+-* 關注什麼對社區最有利
+-* 對其他社區成員表示同情
++* 關注什麼對社群最有利
++* 對其他社群成員展現同理心
  
--	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff)+1);
-+	return simple_read_from_buffer(user_buf, count, ppos, buff, strlen(buff));
- }
+-參與者的不可接受行爲包括：
++參與者的不可接受行為包括：
  
- static void turn_reacting_off(void)
+-* 使用性意味的語言或意象以及不受歡迎的性注意或者更過分的行爲
+-* 煽動、侮辱/貶損評論以及個人或政治攻擊
++* 使用帶有性意味的語言或圖像，以及不受歡迎的性關注或性挑逗
++* 惡意挑釁、侮辱/貶損的評論以及人身或政治攻擊
+ * 公開或私下騷擾
+-* 未經明確許可，發佈他人的私人信息，如物理或電子地址。
+-* 在專業場合被合理認爲不適當的其他行爲
++* 未經明確許可，公開他人的私人資訊，如實體或電子地址
++* 在專業場合中可被合理認為不適當的其他行為
+ 
+ 我們的責任
+ ==========
+ 
+-維護人員負責澄清可接受行爲的標準，並應針對任何不可接受行爲採取適當和公平的
++維護人員負責澄清可接受行為的標準，並應針對任何不可接受行為採取適當和公平的
+ 糾正措施。
+ 
+-維護人員有權和責任刪除、編輯或拒絕與本行爲準則不一致的評論、承諾、代碼、
+-wiki編輯、問題和其他貢獻，或暫時或永久禁止任何貢獻者從事他們認爲不適當、
+-威脅、冒犯或有害的其他行爲。
++維護人員有權利和責任刪除、編輯或拒絕與本行為準則不一致的評論、提交、程式碼、
++wiki 編輯、問題和其他貢獻，或暫時或永久禁止任何從事他們認為不適當、威脅、
++冒犯或有害之其他行為的貢獻者。
+ 
+ 範圍
+ ====
+ 
+-當個人代表項目或其社區時，本行爲準則既適用於項目空間，也適用於公共空間。
+-代表一個項目或社區的例子包括使用一個正式的項目電子郵件地址，通過一個正式
+-的社交媒體帳戶發佈，或者在在線或離線事件中擔任指定的代表。項目維護人員可以
+-進一步定義和澄清項目的表示。
++當個人代表專案或其社群時，本行為準則既適用於專案空間，也適用於公共空間。
++代表一個專案或社群的例子包括使用專案的官方電子郵件地址、透過官方社群媒體帳號
++發佈內容，或者在線上或線下活動中擔任指定的代表。專案維護人員可以進一步定義和
++澄清專案的代表方式。
+ 
+ 執行
+ ====
+ 
+-如有濫用、騷擾或其他不可接受的行爲，可聯繫行爲準則委員會<conduct@kernel.org>。
+-所有投訴都將接受審查和調查，並將得到必要和適當的答覆。行爲準則委員會有義務
+-對事件報告人保密。具體執行政策的進一步細節可單獨公佈。
++如有濫用、騷擾或其他不可接受的行為，可聯繫行為準則委員會 <conduct@kernel.org>。
++所有投訴都將接受審查和調查，並將得到視情況認為必要和適當的回應。行為準則委員會
++有義務對事件報告人保密。具體執行政策的進一步細節可另行公佈。
+ 
+ 歸屬
+ ====
+ 
+-本行爲準則改編自《貢獻者契約》，版本1.4，可從
++本行為準則改編自《貢獻者契約》，版本 1.4，可從
+ https://www.contributor-covenant.org/version/1/4/code-of-conduct.html 獲取。
+ 
+ 解釋
+ ====
+ 
+-有關Linux內核社區如何解釋此文檔，請參閱 :ref:`tw_code_of_conduct_interpretation`
+-
++有關 Linux 核心社群將如何解釋此文件，請參閱
++:ref:`tw_code_of_conduct_interpretation` 。
 -- 
-2.55.0
+2.98.0.224.gaa1675211e
 
