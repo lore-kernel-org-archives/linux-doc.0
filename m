@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462892;
-	b=YgPLf9QMX4PMiQJxi/igC/0cSqsBp2meBowVP/dr0021hdgeE+LEK/Nl3Y+xEHbgIcw0
-	 gOySW9EGZb9iVljLvDHLu692t9LQdm+kB6XFph9d2Q16ANaDs3PFoaUJZ6RUwm5G4BG+K
-	 9vqApHD4RQbY34BTbBR79W6drEt4lYucWkHv3pfQbGG7xE36XrhRlhT0+i1K7KvTjirkC
-	 aY1rN7rNfQlxIqit3efLqzoCF6rLQMnu8OYBFd6qok6/RbSTD+PpS+NPqK1yPSaNQS5kc
-	 f0hUovxVUN0H1KiQt9Me/7BZlXrXif3quwfAMKQkTtLwtBCnqtUPnvpVD4VqbgPr6qw==
+	t=1798462919;
+	b=W/+Y0XFmQoAja184LJoqgzAlpnq3IaHJN20rHlXbzx/1rM7UEV2xy9CNJcWgUyAk//Ea
+	 llHubf/WNUpcjJvcC2vOKQnff3a0DeZAhh0Tz0s0VWGJ82Ozrcpk7lGWUnYIGcWS7vjXJ
+	 tnjCn2Da9t8G3WvQIIcdQLCri+lL54CMQSxOyIzaHQI9N1OwkS/VgJdafE7CRmdm4148v
+	 E1aLWu851+omwGg4sUG5t4/mWrSm+Zsi8MZpTBCDdAIza5ThRH9cXmbyABkxqO199RLbg
+	 qZd6gPJCLQf148JukuMsnxtfkZFm6kLFGPfxoKBxUNrnEOImJhBbI1AlK8pH1igVmDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462919;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=fWl86NI9XiCVBVLD+NNw0s2MALgn04LqwcYSW8IbO8k=;
-	b=UVwv7z5rsVAujpquqd+glutXS04LT81QeZwA/OJyybYtiyqIx3CSt9r/6RdeBci9Ml6t
-	 QOg38L+lMVGFkQXlM068XdT2QRwuaWap5tbpcZ78LIzOK0oo1HrDpeLSeRBqc0R5nay+s
-	 p09+THB4/f2b5wYoUrhxmx6if2dv1DJcoSrGNDd+Fa5CEUBZeJe2bZYzALecF+7e8E/il
-	 o2WDDizqz2/l/A4xLSbGzwW3kE2QLbGsBgSahORQJzoI2GlRligbhruKAhuyDGE59cT2G
-	 sim0P1rlnVjX1PWKz0O6FzaDP4sYrnzwe12lIHXsEXN88Ym8NyPq6F46LiV7PvKToLA==
+	bh=4B4fO2jAKpU2jJtfhf6AMg1DcT5H43nSfgJPo1Ojb+A=;
+	b=2MeabmvdxKS+QqstVJQxHMKjtvc+DaRnNec30q9c4L9jqa4k3/zSEwNviCdb4ymeeFL0
+	 cSf0Dd4DNuSuJBFsUINrvRraZ/JKVGS+eAZ4KG0XsJ+B/5ZCCERQHKgpF/pZpQ4sFYSe7
+	 4f9p1szV7+v1pEB0gkTNJrtvwV+rT0cl2LuAYqKipgm0wjME7GWNBtlRyyxG34c19ovq2
+	 VDCZQZPW3aHozlksdJUkI8qBqEv4xfX1wwkweDskzNC3c1Fiu6ODdBSHx8GRlTYko+tmv
+	 oxjlP9ImyBqNRfdqS5fIIOZSp/SzPuKES8DOFQ3e9UrhO+Wf+agy/cl+wUOt15U1wQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AZeOuYvx;
-	arc=none smtp.remote-ip=91.218.175.71
-Received: from out-71.mta0.migadu.com (out-71.mta0.migadu.com [91.218.175.71])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oYxqKhon;
+	arc=none smtp.remote-ip=95.215.58.195
+Received: from out-195.mta1.migadu.com (out-195.mta1.migadu.com [95.215.58.195])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC1B606A684
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 13:01:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFC1B606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E24606A686
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 13:01:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E24606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AZeOuYvx
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oYxqKhon
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7ngLG3VP6No9MMoBXeJbP3J5/y6rOcIxrUU8xcO304I=;
+DKIM-Signature: a=rsa-sha256; bh=rFUQU1NfwOBnn7Bv1HKlV31ytJok6Jau5nFAPgCC9oQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462890; v=1; x=1799067690;
- b=AZeOuYvxhJ7828RdoOtdCWazun5CKZF/Jq92iKKP3fwK7YvxHYhE50hZuC+/wERBHGPTm0m0
- c/w5Bqtpajd+dGrRFe0khdqoqObOhQHtWnpkcLdu6sfAlFNtQ3PSaLZbmUjsvytKz+RfAhMUwFR
- MpSod2cq5s9Dd4Wfi5A1bKCM=
+ t=1798462916; v=1; x=1799067716;
+ b=oYxqKhonsoWI9hpBEy9NDCNpoKQ6X7OjUPNwWwHyAZzB/nW2H1qz3nOLD6SVIoUr3UBuWk+A
+ FOhaw1CNumuExSXuHPGUfyaEKmAMcUjpi/E+wYRu5bXUNm1btvA6b5oGkNDfzU/JzQ5vHovUb2Y
+ etuPBl57rAQpa4WYX+cBAVR4=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6d2098dc4b66fe58;
-	Mon, 28 Dec 2026 13:01:29 +0000
-X-Mizu-Trace-ID: 6d2098dc4b66fe58
+Received: by smtp.migadu.com with ESMTPS id 8d1cbbae031208c4;
+	Mon, 28 Dec 2026 13:01:56 +0000
+X-Mizu-Trace-ID: 8d1cbbae031208c4
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 21:01:26 +0800
+Date: Mon, 28 Dec 2026 21:01:46 +0800
 From: Weijie Yuan <weijie.yuan@linux.dev>
 To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
 	Dongliang Mu <dzm91@hust.edu.cn>,
 	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
 Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 13/38] docs/zh_TW: process: sync kernel-driver-statement.rst
- with the English original
-Message-ID: <43834b1a07da3f5168c9ccc3f5cb45bd17ef11fd.1798459083.git.wy@wyuan.org>
+Subject: [PATCH 14/38] docs/zh_TW: process: sync
+ kernel-enforcement-statement.rst with the English original
+Message-ID: <a9b50424e5cb365b6922ee85160d121559174f5e.1798459083.git.wy@wyuan.org>
 References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -75,71 +75,117 @@ From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
 The translation carries no "update to commit" marker.  A comparison
 against the current English text shows the content is complete: the
-signer list matches all 177 names, including Aaro Koskinen from
-commit b13267ba579d ("documentation: add my name to kernel driver
-statement"), and the process_statement_driver label from
-commit edba5eecfd6e ("doc:it_IT: add some process/* translations") is
-referenced. The prose, however, was converted from zh_CN and still reads
-in mainland terminology:
+signer list matches all 109 names, including the later additions such as
+Arnaldo Carvalho de Melo, Kees Cook and Luis R. Rodriguez.  The prose
+was converted from zh_CN and needs the following updates.
 
-- localize terminology (內核→核心, 模塊→模組, 驅動程序→驅動程式,
-  用戶→使用者, 社區→社群, 代碼→程式碼, 支持→支援, 靈活性→彈性,
-  封閉源→閉源, 爲→為)
-- render "adopt a policy of supporting their customers" as a policy
-  rather than "taking measures", and make "We speak only for
-  ourselves" read naturally
-- wrap the :Original: line to stay within 80 columns
+- retranslate sentences whose meaning had drifted: the additional
+  permissions apply "with respect to any non-defensive assertion of
+  rights under the license" (rendered as "as any non-defensive
+  assertion"), and the uncertainty to eliminate is "about our
+  expectations regarding compliance or enforcement" (rendered as our
+  own uncertainty about regulatory compliance)
+- rewrite the two quoted GPL-3.0 provisions so that the conditions
+  read in order, without the duplicated "reinstated permanently" in
+  (b), and use 版權持有人 for "copyright holder" throughout
+- localize terminology (內核→核心, 社區→社群, 用戶→使用者, 項目→專案,
+  分發→散布, 爲→為), and translate "Except where noted below" as
+  such instead of "except as mentioned below"
+- wrap the :Original: line to stay within 80 columns and drop the
+  blank line at the end of the file
 
-update to commit edba5eecfd6e ("doc:it_IT: add some process/*
-translations")
+Commit 1c708cdf6c4f ("docs/zh_TW: drop unused enforcement statement
+label") already removed the unused label and its byte order mark.
 
 Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 Reviewed-by: Weijie Yuan <wy@wyuan.org>
 Signed-off-by: Weijie Yuan <wy@wyuan.org>
 ---
- .../zh_TW/process/kernel-driver-statement.rst | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ .../process/kernel-enforcement-statement.rst  | 57 ++++++++++---------
+ 1 file changed, 30 insertions(+), 27 deletions(-)
 
-diff --git a/Documentation/translations/zh_TW/process/kernel-driver-statement.rst b/Documentation/translations/zh_TW/process/kernel-driver-statement.rst
-index 34bcb6f164cb..11de92a7bcf3 100644
---- a/Documentation/translations/zh_TW/process/kernel-driver-statement.rst
-+++ b/Documentation/translations/zh_TW/process/kernel-driver-statement.rst
-@@ -4,22 +4,24 @@
+diff --git a/Documentation/translations/zh_TW/process/kernel-enforcement-statement.rst b/Documentation/translations/zh_TW/process/kernel-enforcement-statement.rst
+index 45bb50fd1e6a..6c7f6891cde0 100644
+--- a/Documentation/translations/zh_TW/process/kernel-enforcement-statement.rst
++++ b/Documentation/translations/zh_TW/process/kernel-enforcement-statement.rst
+@@ -2,42 +2,46 @@
  
  .. include:: ../disclaimer-zh_TW.rst
  
--:Original: :ref:`Documentation/process/kernel-driver-statement.rst <process_statement_driver>`
-+:Original: :ref:`Documentation/process/kernel-driver-statement.rst
-+           <process_statement_driver>`
+-:Original: :ref:`Documentation/process/kernel-enforcement-statement.rst <process_statement_kernel>`
++:Original: :ref:`Documentation/process/kernel-enforcement-statement.rst
++           <process_statement_kernel>`
  
--內核驅動聲明
--------------
-+核心驅動程式聲明
-+----------------
+-Linux 內核執行聲明
++Linux 核心執行聲明
+ ------------------
  
--關於Linux內核模塊的立場聲明
-+關於Linux核心模組的立場聲明
- ===========================
+-作爲Linux內核的開發人員，我們對如何使用我們的軟體以及如何實施軟體許可證有著
+-濃厚的興趣。遵守GPL-2.0的互惠共享義務對我們軟體和社區的長期可持續性至關重要。
++作為Linux核心的開發人員，我們對我們的軟體如何被使用，以及我們軟體的許可證
++如何被執行，有著濃厚的興趣。遵守GPL-2.0的互惠共享義務，對我們軟體和社群的
++長期永續發展至關重要。
  
--我們，以下署名的Linux內核開發人員，認爲任何封閉源Linux內核模塊或驅動程序都是
--有害的和不可取的。我們已經一再發現它們對Linux用戶，企業和更大的Linux生態系統
--有害。這樣的模塊否定了Linux開發模型的開放性，穩定性，靈活性和可維護性，並使
--他們的用戶無法使用Linux社區的專業知識。提供閉源內核模塊的供應商迫使其客戶
--放棄Linux的主要優勢或選擇新的供應商。因此，爲了充分利用開源所提供的成本節省和
--共享支持優勢，我們敦促供應商採取措施，以開源內核代碼在Linux上爲其客戶提供支持。
-+我們，以下署名的Linux核心開發人員，認為任何閉源的Linux核心模組或驅動程式都是
-+有害且不可取的。我們一再發現它們對Linux使用者、企業以及更廣大的Linux生態系統
-+有害。這樣的模組否定了Linux開發模式的開放性、穩定性、彈性和可維護性，並使
-+其使用者無法獲得Linux社群的專業知識。提供閉源核心模組的供應商迫使其客戶
-+放棄Linux的關鍵優勢，或是另選新的供應商。因此，為了充分享有開源所帶來的成本
-+節省與共享支援的好處，我們敦促供應商採取以開源核心程式碼在Linux上支援其客戶的
-+政策。
+-雖然有權強制執行對我們社區的貢獻中的單獨版權權益，但我們有共同的利益，即確保
+-個人強制執行行動的方式有利於我們的社區，不會對我們軟體生態系統的健康和增長
+-產生意外的負面影響。爲了阻止無益的執法行動，我們同意代表我們自己和我們版權
+-利益的任何繼承人對Linux內核用戶作出以下符合我們開發社區最大利益的承諾:
++雖然對貢獻給我們社群的內容中各自獨立的版權權益，確實有權強制執行，但我們
++共同關心的是，確保個別的執行行動以有利於我們社群的方式進行，而不會對我們
++軟體生態系統的健康與成長造成意料之外的負面影響。為了遏止無益的執行行動，
++我們同意代表我們自己以及我們版權權益的任何繼受者，向Linux核心的使用者作出
++以下承諾，這符合我們開發社群的最大利益：
  
--我們只爲自己說話，而不是我們今天可能會爲之工作，過去或將來會爲之工作的任何公司。
-+我們僅代表自己發言，而非代表我們目前、過去或將來可能任職的任何公司。
+-    儘管有GPL-2.0的終止條款，我們同意，採用以下GPL-3.0條款作爲我們許可證下的
+-    附加許可，作爲任何對許可證下權利的非防禦性主張，這符合我們開發社區的最佳
+-    利益。
++    儘管有GPL-2.0的終止條款，我們同意，對於依本許可證所提出的任何非防禦性
++    權利主張，採用以下GPL-3.0條款作為我們許可證下的額外許可，這符合我們開發
++    社群的最大利益。
  
-  - Dave Airlie
-  - Nick Andrew
+-        但是，如果您停止所有違反本許可證的行爲，則您從特定版權持有人處獲得的
+-        許可證將被恢復：（a）暫時恢復，除非版權持有人明確並最終終止您的許可證；
+-        以及（b）永久恢復, 如果版權持有人未能在你終止違反後60天內以合理方式
+-        通知您違反本許可證的行爲，則永久恢復您的許可證。
++        但是，如果您停止所有違反本許可證的行為，則您從特定版權持有人處
++        獲得的授權將會恢復：（a）暫時恢復，除非且直到該版權持有人明確並
++        最終終止您的授權；以及（b）永久恢復，如果該版權持有人未能在您
++        停止違反後60天內，以某種合理方式通知您違反的情事。
+ 
+-        此外，如果版權所有者以某種合理的方式通知您違反了本許可，這是您第一次
+-        從該版權所有者處收到違反本許可的通知（對於任何作品），並且您在收到通知
+-        後的30天內糾正違規行爲。則您從特定版權所有者處獲得的許可將永久恢復.
++        此外，如果版權持有人以某種合理方式通知您違反的情事，而這是您
++        第一次從該版權持有人處收到違反本許可證的通知（就任何作品而言），
++        並且您在收到通知後30天內糾正違反行為，則您從該特定版權持有人處
++        獲得的授權將永久恢復。
+ 
+-我們提供這些保證的目的是鼓勵更多地使用該軟體。我們希望公司和個人使用、修改和
+-分發此軟體。我們希望以公開和透明的方式與用戶合作，以消除我們對法規遵從性或強制
+-執行的任何不確定性，這些不確定性可能會限制我們軟體的採用。我們將法律行動視爲
+-最後手段，只有在其他社區努力未能解決這一問題時才採取行動。
++我們提供這些保證的目的是鼓勵更多人使用該軟體。我們希望公司和個人使用、修改和
++散布此軟體。我們希望以公開和透明的方式與使用者合作，消除外界對我們在遵循或
++執行許可證方面之期望的任何不確定性，以免這些不確定性限制我們軟體的採用。
++我們將法律行動視為最後手段，只有在社群的其他努力未能解決問題時才會採取。
+ 
+-最後，一旦一個不合規問題得到解決，我們希望用戶會感到歡迎，加入我們爲之努力的
+-這個項目。共同努力，我們會更強大。
++最後，一旦不合規的問題得到解決，我們希望該使用者會感到受歡迎，加入我們在這個
++專案上的努力。攜手合作，我們會更強大。
+ 
+-除了下面提到的以外，我們只爲自己說話，而不是爲今天、過去或將來可能爲之工作的
+-任何公司說話。
++除下文另有註明者外，我們僅代表自己發言，而非代表我們目前、過去或將來可能任職
++的任何公司。
+ 
+   - Laura Abbott
+   - Bjorn Andersson (Linaro)
+@@ -148,4 +152,3 @@ Linux 內核執行聲明
+   - Wei Yongjun
+   - Lv Zheng
+   - Marc Zyngier (Arm Ltd)
+-
 -- 
 2.98.0.224.gaa1675211e
 
