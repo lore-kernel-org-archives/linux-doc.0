@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462466;
-	b=NNu5Ye3Vr5PByei8dGTOH1D0QlQyzKmVL+LPd1HFpMPPDMMlLtaTHqUCUsWd45bjxSmG
-	 o/hgMem1BuW9n4g2+QtlClPyYJhmKq1m5uKCOX97yd8gngiNsxrxlVPzzObECSjU2gFR+
-	 tzgTCEWPMe/Z5gtLZRkhFEYNkHXGTBG9+gI9hglIxQj1fYqOuYYRxkDjk6EUce/Dj0vKx
-	 bxJHZ6joAaBE3dQvED5JtuX0vYjlcoR8uYNLgTpL0btLkrwB7zQCB9lE6E4tsY0FfmQEw
-	 iSDmWidyXPNpex2gaATmtzPbg6F7pbXJsMGR9NaGMmsdYdPS3QPPkk1iHHZghJ4Fnkw==
+	t=1798462496;
+	b=DdtqxjMwYZzsxuIs4pmFvR69xqaxhaAtINFOZIG5F7ve52MdgirWFF70ot6tsTGVcEWM
+	 Q15tAlkVkZ74SzfGl7C0DuErbv8QV+qO3+kVk7Buv2UNS4b8x2MosTFQQY3VriGAkNayc
+	 V4GjrkNjK/6fgx2/D6EiXlnJgmCnSX6r74PmVUF0ojgdvnT2XtJIAWOiCnXLTc4EaAlon
+	 fhab9Cuql80/6qkNFZO/ksi8vdg5W8OmyOd1NLdE963/4uPucSANhY+Q8h65rfJ3JlPub
+	 x6CnwW/nu5fIIljN52Nvy/DngCcSklKUh9yNwSCLtp4u4h1m5MO/czh62bqPPY5O8Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462496;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=LwLAlr72zxnEowhfjwlanXbnVhVpsUyD5iu49hKGcBs=;
-	b=Px1IZWDyxu1nRfDUjedjQMk6qVpE1LYFi8aHh/7CboGxth7NQXTQU276heHDgHKA+6VP
-	 OVpwRXKpyTsmQKm505eg24Ivn4Ctsl4uJqET+l6zMxBHijdecM29UgxxP1SfxYU4fuDUy
-	 S5XEUvAYYkPoAD42Pk/nba6HaVVgNTQc3CpiEwrSZk+PEIWubnPZB1t/1ZNC0t1y8cn/E
-	 A544bsw/iwFnx4UAsJpWGg72qPwIDLHNVEDZovNFqusywpH6QpMSKagbwRsINAlrt/n7A
-	 JDdwfV1TeAvzieHaVhw3VFyED87Tx9gESYN1paTybXknEsyIR26ynyva9tczA1dhd9Q==
+	bh=BnAalTFKzfuIYIeQ5nAqMfPKHaiFmzEtt1mkriNcRsg=;
+	b=N/PI1S/1xjlx0uXpV2v7diozaPxwafrzE80rW24CJY7xw85Rfj3phk+VQHgRyS7nIS9R
+	 NLy13ESsBWbDtDof1mNT+sUDu7mvmcHIxVswouIeC8rDjHWgcxR+dtkbliJbOvvIshoxH
+	 mWo3lk2cn5C+LHD6tmInZ6m2N3eizp+hD0asylt6AYk60CCxawBuU9NaVhDgHwy7UwR35
+	 yMch3C0ovL8K8aGJYYADFK/SB5M1h9zEc3BuRCY+jK41SBqvIkxjW05hsdwumBLoc6Yw7
+	 QdiKfvns9fgHvWfcweM2TCrCTWwjfxw1I5rQBW+pLJK7gabchuovg42uQhTHit+dSKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aGamckWk;
-	arc=none smtp.remote-ip=95.215.58.43
-Received: from out-43.mta1.migadu.com (out-43.mta1.migadu.com [95.215.58.43])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yhm1+KWE;
+	arc=none smtp.remote-ip=95.215.58.51
+Received: from out-51.mta1.migadu.com (out-51.mta1.migadu.com [95.215.58.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E76606A684
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 12:54:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85E76606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F063606A682
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 12:54:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F063606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aGamckWk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yhm1+KWE
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=53IQqqfPSVHAfdfF88oWQnQWRoZnUqqtmxlsz6Pf5hg=;
+DKIM-Signature: a=rsa-sha256; bh=Vom/h5pEsdkiRxZMputjG0yfQsD9l6xWGqhLmzocYbA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462463; v=1; x=1799067263;
- b=aGamckWkd4lLishNSjyWL5Z8MoG5KgT+DJMjMhJbbZyoe02BnLxbS8gu3PEYc5xkCva5B3/2
- gTt5qbIAkQChWDm0lyq2t33JRyUzQmI9TCbW794Iq7GCOao0JVlxkuRC6jdugydinNDmaJ/Z+Fu
- m/49+it7+liyTLOKW8EY2fPQ=
+ t=1798462492; v=1; x=1799067292;
+ b=Yhm1+KWEbtu0D36tL/01Vjly4bkZ24CQ87t/5sO5R9DHIGefE2nLW41JptuNjRRU9uw8yy/q
+ 7r3XgWa3nl270ghRG1cfwtbqxqjVpc6Qw5MWnvcn4dr9SOcOlDw3JcWUNWeGC4G3I37wEui6oNJ
+ wq0m5FdQZjNxWaIWC56ITV7c=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 960dc3d03df4393d;
-	Mon, 28 Dec 2026 12:54:23 +0000
-X-Mizu-Trace-ID: 960dc3d03df4393d
+Received: by smtp.migadu.com with ESMTPS id e2f0004151df6976;
+	Mon, 28 Dec 2026 12:54:52 +0000
+X-Mizu-Trace-ID: e2f0004151df6976
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 20:54:19 +0800
+Date: Mon, 28 Dec 2026 20:54:43 +0800
 From: Weijie Yuan <weijie.yuan@linux.dev>
 To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
 	Dongliang Mu <dzm91@hust.edu.cn>,
 	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
 Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 02/38] docs/zh_TW: process: sync 2.Process.rst with the
+Subject: [PATCH 03/38] docs/zh_TW: process: sync 4.Coding.rst with the
  English original
-Message-ID: <a364ae8e517efd652c761d07a7d75d41b9ba8772.1798459083.git.wy@wyuan.org>
+Message-ID: <8db25cc536be6428357e104f37b5ad02dbef432f.1798459083.git.wy@wyuan.org>
 References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -73,405 +73,537 @@ In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
 
 From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-The last update claimed to follow commit 46298375477b ("linux-next:
-update maintainer info."), but a section-by-section comparison against
-the current English text shows it never picked up several earlier and
-later changes.  Bring it in line with the full current original:
+The translation carried no "update to commit" marker and was still the
+converted zh_CN text.  A section-by-section comparison against the
+current English text shows it never picked up several changes and
+mistranslated a number of sentences.  Bring it in line with the full
+current original:
 
-- add the missing sentence that no upcoming release has known plans
-  for long-term support
-- rewrite the top-posting hint to recommend interleaved replies and
-  link to the corresponding section of submitting-patches.rst
-- capitalize Git and Quilt consistently, and replace "他或她" with a
-  gender-neutral wording
-- fix the 5.2.1 date in the 5.2 table, the Mercurial and Quilt URLs,
-  the LWN URL and the drivers/staging/ path
-- keep Andrew Morton's quote verbatim in its literal block and add the
+- add the missing paragraph on EditorConfig
+- add the missing "There are, of course, some catches." sentence in
+  the internal API section
+- replace the Coccinelle :ref: that pointed a URL at the coccinelle.rst
+  label with the plain project URL, as in the original
+- fix the sparse and LWN URLs, and the coding-style.rst reference that
+  displayed a zh_CN path
+- keep Linus's quote verbatim in its literal block and add the
   translation after it
-- retranslate sentences whose meaning had drifted (delaying the final
-  release, "when the process works", the TODO file, distributors, how
-  well the process works without tools, bringing in-house developers up
-  to speed, linux-next as an expected snapshot)
-- fix leftover mainland terms and conversion artifacts (內核, 視頻,
-  搜索, 回復, 被髮布, 一箇)
-- align the 5.4 and 5.2 tables with spaces instead of tabs, as their
-  rows contain CJK text
+- retranslate sentences whose meaning had drifted (the always-zero
+  argument, driver abstraction layers, multiple evaluation of macro
+  arguments, the inline function temptation, Devicescape being offered
+  for inclusion, failure recovery paths, fault injection percentages,
+  distributors, compiler warnings that should not appear, documentation
+  being the exception, rare deadlocks)
+- spell Devicescape and Coccinelle correctly, and fix the *why*
+  emphasis that was not rendered
+- replace mainland terms with Taiwanese usage (內核, 代碼, 內存, 線程,
+  函數, 接口, 文檔, 信息, ...) and the 爲/着/啓 conversion artifacts
 
-update to commit fdd100ee60a0 ("docs: process: use gender-neutral
-pronouns")
+update to commit 5adb3698bbe8 ("coccinelle: update Coccinelle website URL")
 
 Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 Reviewed-by: Weijie Yuan <wy@wyuan.org>
+[Weijie Yuan: rewrap the paragraph around the coding-style reference]
 Signed-off-by: Weijie Yuan <wy@wyuan.org>
 ---
- .../translations/zh_TW/process/2.Process.rst  | 180 +++++++++---------
- 1 file changed, 95 insertions(+), 85 deletions(-)
+ .../translations/zh_TW/process/4.Coding.rst   | 395 +++++++++---------
+ 1 file changed, 207 insertions(+), 188 deletions(-)
 
-diff --git a/Documentation/translations/zh_TW/process/2.Process.rst b/Documentation/translations/zh_TW/process/2.Process.rst
-index cf9bd1b1444a..69b1675ebcd2 100644
---- a/Documentation/translations/zh_TW/process/2.Process.rst
-+++ b/Documentation/translations/zh_TW/process/2.Process.rst
-@@ -29,8 +29,8 @@ Linux核心使用一種鬆散的、基於時間的滾動發布開發模式。每
-        認為足夠大時才會遞增9（例如，Linux 5.0是繼Linux 4.20之後發布的）。
+diff --git a/Documentation/translations/zh_TW/process/4.Coding.rst b/Documentation/translations/zh_TW/process/4.Coding.rst
+index 423d51f4b3de..275fa3af3d88 100644
+--- a/Documentation/translations/zh_TW/process/4.Coding.rst
++++ b/Documentation/translations/zh_TW/process/4.Coding.rst
+@@ -6,283 +6,302 @@
  
- 對於每個版本的補丁合併，遵循一個相對簡單的規則。在每個開發週期的開頭，“合併
--視窗”被開啟。這時，被認為足夠穩定（並且被開發社群接受）的程式碼被合併到主線內
--核中。在這段時間內，新開發週期的大部分變更（以及所有主要變更）將以接近每天
-+視窗”被開啟。這時，被認為足夠穩定（並且被開發社群接受）的程式碼被合併到主線核
-+心中。在這段時間內，新開發週期的大部分變更（以及所有主要變更）將以接近每天
- 1000次變更（“補丁”或“變更集”）的速度合併。
+ .. _tw_development_coding:
  
- （順便說一句，值得注意的是，合併視窗期間整合的更改並不是憑空產生的；它們是經
-@@ -41,7 +41,7 @@ Linux核心使用一種鬆散的、基於時間的滾動發布開發模式。每
- 將被稱為9.x-rc1。-rc1 版本是一個信號，表示合併新特性的時間已經過去，穩定下一
- 個核心的時間已經到來。
+-使代碼正確
++讓程式碼正確
+ ======================
  
--在接下來的6到10周內，只有修復問題的補丁才應該提交給主線。有時會允許更大的
-+在接下來的6到10週內，只有修復問題的補丁才應該提交給主線。有時會允許更大的
- 更改，但這種情況很少發生；試圖在合併視窗外合併新功能的開發人員往往受不到
- 友好的接待。一般來說，如果您錯過了給定特性的合併視窗，最好的做法是等待下一
- 個開發週期。（偶爾會對未支援硬體的驅動程式進行例外；如果它們不改變已有程式碼，
-@@ -53,44 +53,46 @@ Linux核心使用一種鬆散的、基於時間的滾動發布開發模式。每
+-雖然一個堅實的、面向社區的設計過程有很多值得說道的，但是任何內核開發項目工作
+-的證明都反映在代碼中。它是將由其他開發人員檢查併合並（或不合並）到主線樹中
+-的代碼。所以這段代碼的質量決定了項目的最終成功。
++雖然一個堅實的、以社群為導向的設計過程有很多值得說道的，但是任何核心開發專案
++的成果最終都體現在程式碼中。程式碼才是其他開發人員要檢查、並合併（或不合併）
++到主線樹中的東西。所以這些程式碼的品質決定了專案的最終成功。
  
- 例如，這裡是5.4的開發週期進行情況（2019年）:
+-本節將檢查編碼過程。我們將從內核開發人員常犯的幾種錯誤開始。然後重點將轉移
+-到正確的做法和相關有用的工具上。
++本節將探討撰寫程式碼的過程。我們將從核心開發人員常犯的幾種錯誤開始。然後重點
++將轉移到正確的做法和相關有用的工具上。
  
--	==============  ==============================
--	九月 15         5.3 穩定版發布
--	九月 30         5.4-rc1 合併視窗關閉
--	十月 6          5.4-rc2
--	十月 13         5.4-rc3
--	十月 20         5.4-rc4
--	十月 27         5.4-rc5
--	十一月 3        5.4-rc6
--	十一月 10       5.4-rc7
--	十一月 17       5.4-rc8
--	十一月 24       5.4 穩定版發布
--	==============  ==============================
-+        ==============  ===============================
-+        九月 15         5.3 穩定版發布
-+        九月 30         5.4-rc1 合併視窗關閉
-+        十月 6          5.4-rc2
-+        十月 13         5.4-rc3
-+        十月 20         5.4-rc4
-+        十月 27         5.4-rc5
-+        十一月 3        5.4-rc6
-+        十一月 10       5.4-rc7
-+        十一月 17       5.4-rc8
-+        十一月 24       5.4 穩定版發布
-+        ==============  ===============================
- 
- 開發人員如何決定何時結束開發週期並建立穩定版本？最重要的指標是以前版本的
- 迴歸列表。不歡迎出現任何錯誤，但是那些破壞了以前能工作的系統的錯誤被認為是
- 特別嚴重的。因此，導致迴歸的補丁是不受歡迎的，很可能在穩定期內刪除。
- 
- 開發人員的目標是在穩定發布之前修復所有已知的迴歸。在現實世界中，這種完美是
--很難實作的；在這種規模的專案中，變數太多了。需要說明的是，延遲最終版本只會
-+很難實作的；在這種規模的專案中，變數太多了。到了某個時候，再延遲最終版本只會
- 使問題變得更糟；等待下一個合併視窗的更改將變多，導致下次出現更多的迴歸錯誤。
- 因此，大多數核心版本都有一些已知的迴歸錯誤，不過，希望沒有一個是嚴重的。
- 
- 一旦一個穩定的版本發布，它的持續維護工作就被移交給“穩定團隊”，目前由Greg
- Kroah-Hartman和Sasha Levin組成。穩定團隊將使用9.x.y編號方案不定期地發布穩
--定版本的更新。要合入更新版本，補丁必須（1）修復一個重要的缺陷，且（2）已經
--合併到下一個開發版本主線中。核心通常會在其初始版本後的一個以上的開發週期內
--收到穩定版更新。例如，5.2核心的歷史如下（2019年）：
-+定版本的更新。
- 
--	==============  ===============================
--        七月 7 	        5.2 穩定版發布
--	七月 13	        5.2.1
--	七月 21	        5.2.2
--	七月 26	        5.2.3
--	七月 28	        5.2.4
--	七月 31	        5.2.5
--	...	        ...
--	十月 11         5.2.21
--	==============  ===============================
-+要合入更新版本，補丁必須（1）修復一個重要的缺陷，且（2）已經合併到下一個開
-+發版本主線中。核心通常會在其初始版本後的一個以上的開發週期內收到穩定版更新。
-+例如，5.2核心的歷史如下（2019年）：
-+
-+        ==============  ===============================
-+        七月 7          5.2 穩定版發布
-+        七月 14         5.2.1
-+        七月 21         5.2.2
-+        七月 26         5.2.3
-+        七月 28         5.2.4
-+        七月 31         5.2.5
-+        ...             ...
-+        十月 11         5.2.21
-+        ==============  ===============================
- 
- 5.2.21是5.2版本的最終穩定更新。
- 
-@@ -99,14 +101,15 @@ Kroah-Hartman和Sasha Levin組成。穩定團隊將使用9.x.y編號方案不定
- 
- 	https://www.kernel.org/category/releases.html
- 
--長期支援核心的選擇純粹是維護人員是否有需求和時間來維護該版本的問題。
-+長期支援核心的選擇純粹是維護人員是否有需求和時間來維護該版本的問題。目前
-+沒有已知的計畫要為任何即將推出的特定版本提供長期支援。
- 
- 補丁的生命週期
- --------------
- 
--補丁不會直接從開發人員的鍵盤進入主線核心。相反，有一個稍微複雜（如果有些非
-+補丁不會直接從開發人員的鍵盤進入主線核心。相反，有一個稍微複雜（儘管有些非
- 正式）的過程，旨在確保對每個補丁進行品質審查，並確保每個補丁實作了一個在主
--線中需要的更改。對於小的修復，這個過程可能會很快完成，，而對於較大或有爭議
-+線中需要的更改。對於小的修復，這個過程可能會很快完成，而對於較大或有爭議
- 的變更，可能會持續數年。許多開發人員的沮喪來自於對這個過程缺乏理解或者試圖
- 繞過它。
- 
-@@ -119,12 +122,12 @@ Kroah-Hartman和Sasha Levin組成。穩定團隊將使用9.x.y編號方案不定
-   是在不涉及社群的情況下完成的，但是如果可能的話，最好是在公開的情況下完成
-   這項工作；這樣可以節省很多稍後再重新設計的時間。
- 
--- 早期評審。補丁被髮布到相關的郵件列表中，列表中的開發人員會回覆他們可能有
-+- 早期評審。補丁被發布到相關的郵件列表中，列表中的開發人員會回覆他們可能有
-   的任何評論。如果一切順利的話，這個過程應該會發現補丁的任何主要問題。
- 
- - 更廣泛的評審。當補丁接近準備好納入主線時，它應該被相關的子系統維護人員
-   接受——儘管這種接受並不能保證補丁會一直延伸到主線。補丁將出現在維護人員的
--  子系統樹中，並進入 -next 樹（如下所述）。當流程進行時，此步驟將會對補丁
-+  子系統樹中，並進入 -next 樹（如下所述）。當流程運作順利時，此步驟將會對補丁
-   進行更廣泛的審查，並發現由於將此補丁與其他人所做的工作合併而導致的任何
-   問題。
- 
-@@ -157,14 +160,14 @@ Kroah-Hartman和Sasha Levin組成。穩定團隊將使用9.x.y編號方案不定
- 補丁的規模。核心開發人員處理這種增長的方式是使用圍繞信任鏈建置的助理系統。
- 
- 核心程式碼庫在邏輯上被分解為一組子系統：網路、特定體系結構支援、記憶體管理、視
--頻設備等。大多數子系統都有一個指定的維護人員，其總體負責該子系統中的程式碼。
-+訊設備等。大多數子系統都有一個指定的維護人員，其總體負責該子系統中的程式碼。
- 這些子系統維護者（鬆散地）是他們所管理的核心部分的“守門員”；他們（通常）
- 會接受一個補丁以包含到主線核心中。
- 
- 子系統維護人員每個人都管理著自己版本的核心原始程式碼樹，通常（並非總是）使
- 用Git。Git等工具（以及Quilt或Mercurial等相關工具）允許維護人員追蹤補丁列表，
--包括作者資訊和其他元資料。在任何給定的時間，維護人員都可以確定他或她的儲存
--庫中的哪些補丁在主線中找不到。
-+包括作者資訊和其他元資料。在任何給定的時間，維護人員都可以確定其儲存庫中的
-+哪些補丁在主線中找不到。
- 
- 當合併視窗開啟時，頂級維護人員將要求Linus從儲存庫中“拉出”他們為合併選擇
- 的補丁。如果Linus同意，補丁流將流向他的儲存庫，成為主線核心的一部分。
-@@ -172,9 +175,9 @@ Linus對拉取中接收到的特定補丁的關注程度各不相同。很明顯
- 關注。但是一般來說，Linus相信子系統維護人員不會向上遊發送壞補丁。
- 
- 子系統維護人員反過來也可以從其他維護人員那裡獲取補丁。例如，網路樹是由首先
--在專用於網路設備驅動程式、無線網路等的樹中積累的補丁建置的。此儲存鏈可以
--任意長，但很少超過兩個或三個連結。由於鏈中的每個維護者都信任那些管理較低
--級別樹的維護者，所以這個過程稱為“信任鏈”。
-+在專用於網路設備驅動程式、無線網路等的樹中積累的補丁建置的。這條儲存庫鏈可
-+以任意長，但很少超過兩三個環節。由於鏈中的每個維護者都信任那些管理較低級別
-+樹的維護者，所以這個過程稱為“信任鏈”。
- 
- 顯然，在這樣的系統中，獲取核心補丁取決於找到正確的維護者。直接向Linus發送
- 補丁通常不是正確的方法。
-@@ -184,32 +187,32 @@ Next 樹
- 
- 子系統樹鏈引導補丁流到核心，但它也提出了一個有趣的問題：如果有人想查看為
- 下一個合併視窗準備的所有補丁怎麼辦？開發人員將感興趣的是，還有什麼其他的
--更改有待解決，以瞭解是否存在需要擔心的衝突；例如，更改核心核心函式原型的
--修補程式將與使用該函式舊形式的任何其他修補程式衝突。審查人員和測試人員希望
--在所有這些變更到達主線核心之前，能夠存取它們的整合形式的變更。您可以從所有
--相關的子系統樹中提取更改，但這將是一項複雜且容易出錯的工作。
-+更改有待解決，以瞭解是否存在需要擔心的衝突；例如，一個修改核心中核心函式原型
-+的補丁，將與所有使用該函式舊形式的其他補丁衝突。審查人員和測試人員希望在所有
-+這些變更到達主線核心之前，能夠存取它們的整合形式的變更。您可以從所有相關的子
-+系統樹中提取更改，但這將是一項龐大且容易出錯的工作。
- 
- 解決方案以-next樹的形式出現，在這裡子系統樹被收集以供測試和審查。這些樹中
- 由Andrew Morton維護的較老的一個，被稱為“-mm”（用於記憶體管理，建立時為此）。
- -mm 樹整合了一長串子系統樹中的補丁；它還包含一些旨在幫助除錯的補丁。
- 
- 除此之外，-mm 還包含大量由Andrew直接選擇的補丁。這些補丁可能已經發布在郵件
--列表上，或者它們可能應用於核心中未指定子系統樹的部分。同時，-mm 作為最後
-+列表上，或者它們可能應用於核心中未指定子系統樹的部分。因此，-mm 作為最後
- 手段的子系統樹；如果沒有其他明顯的路徑可以讓補丁進入主線，那麼它很可能最
- 終選擇-mm 樹。累積在-mm 中的各種補丁最終將被轉發到適當的子系統樹，或者直接
- 發送到Linus。在典型的開發週期中，大約5-10%的補丁透過-mm 進入主線。
- 
- 當前-mm 補丁可在“mmotm”（-mm of the moment）目錄中找到：
- 
--        https://www.ozlabs.org/~akpm/mmotm/
-+	https://www.ozlabs.org/~akpm/mmotm/
- 
- 然而，使用MMOTM樹可能會十分令人頭疼；它甚至可能無法編譯。
- 
--下一個週期補丁合併的主要樹是linux-next，由Mark Brown維護。根據設計
--linux-next 是下一個合併視窗關閉後主線的快照。linux-next樹在Linux-kernel 和
--Linux-next 郵件列表中發布，可從以下位置下載：
-+下一個週期補丁合併的主要樹是linux-next，由Mark Brown維護。按照設計，
-+linux-next樹是主線在下一個合併視窗關閉後預期樣貌的快照。linux-next樹組建完
-+成後，會在linux-kernel和linux-next郵件列表中公告，可從以下位置下載：
- 
--        https://www.kernel.org/pub/linux/kernel/next/
-+	https://www.kernel.org/pub/linux/kernel/next/
- 
- Linux-next 已經成為核心開發過程中不可或缺的一部分；在一個給定的合併視窗中合併
- 的所有補丁都應該在合併視窗開啟之前的一段時間內找到進入Linux-next 的方法。
-@@ -218,29 +221,29 @@ Staging 樹
- ----------
- 
- 核心原始程式碼樹包含drivers/staging/目錄，其中有許多驅動程式或檔案系統的子目錄
--正在被添加到核心樹中。它們在仍然需要更多的修正的時候可以保留在driver/staging/
-+正在被添加到核心樹中。它們在仍然需要更多的修正的時候可以保留在drivers/staging/
- 目錄中；一旦完成，就可以將它們移到核心中。這是一種追蹤不符合Linux核心編碼或
- 品質標準的驅動程式的方法，人們可能希望使用它們並追蹤開發。
- 
- Greg Kroah-Hartman 目前負責維護staging樹。仍需要修正的驅動程式將發送給他，
- 每個驅動程式在drivers/staging/中都有自己的子目錄。除了驅動程式原始檔之外，
--目錄中還應該有一個TODO檔案。TODO檔案列出了驅動程式需要接受的暫停的工作，
--以及驅動程式的任何補丁都應該抄送的人員列表。當前的規則要求，staging的驅動
--程式必須至少正確編譯。
-+目錄中還應該有一個TODO檔案。TODO檔案列出了驅動程式被正式納入核心前尚待完成
-+的工作，以及驅動程式的任何補丁都應該抄送的人員列表。當前的規則要求，staging
-+的驅動程式必須至少正確編譯。
- 
--Staging 是一種讓新的驅動程式進入主線的相對容易的方法，它們會幸運地引起其他
--開發人員的注意，並迅速改進。然而，進入staging並不是故事的結尾；staging中
--沒有看到常規進展的程式碼最終將被刪除。經銷商也傾向於相對不願意使用staging驅動
--程式。因此，在成為一個合適的主線驅動的路上，staging 僅是一箇中轉站。
-+Staging 是一種讓新的驅動程式進入主線的相對容易的方法，運氣好的話，它們會引
-+起其他開發人員的注意並迅速改進。然而，進入staging並不是故事的結尾；staging
-+中沒有看到常規進展的程式碼最終將被刪除。發行版廠商也往往不太願意啟用staging
-+驅動程式。因此，staging充其量只是成為合適主線驅動程式之路上的一個中轉站。
- 
- 工具
+ 陷阱
  ----
  
- 從上面的文字可以看出，核心開發過程在很大程度上依賴於在不同方向上聚集補丁的
--能力。如果沒有適當強大的工具，整個系統將無法在任何地方正常工作。關於如何使用
--這些工具的教程遠遠超出了本文件的範圍，但還是用一點篇幅介紹一些關鍵點。
-+能力。如果沒有適當強大的工具，整個系統遠不可能運作得像現在這樣好。關於如何
-+使用這些工具的教程遠遠超出了本文件的範圍，但還是用一點篇幅介紹一些關鍵點。
+-代碼風格
+-********
++程式碼風格
++**********
  
--到目前為止，核心社群使用的主要原始程式碼管理系統是git。Git是在自由軟體社群
-+到目前為止，核心社群使用的主要原始程式碼管理系統是Git。Git是在自由軟體社群
- 中開發的許多分散式版本控制系統之一。它非常適合核心開發，因為它在處理大型儲
- 存庫和大量補丁時效能非常好。它也以難以學習和使用而著稱，儘管隨著時間的推移
- 它變得更好了。對於核心開發人員來說，對Git的某種熟悉幾乎是一種要求；即使他
-@@ -249,24 +252,24 @@ Staging 是一種讓新的驅動程式進入主線的相對容易的方法，它
+-內核長期以來都有其標準的代碼風格，如
+-:ref:`Documentation/translations/zh_CN/process/coding-style.rst <tw_codingstyle>`
+-中所述。在多數時候，該文檔中描述的準則至多被認爲是建議性的。因此，內核中存在
+-大量不符合代碼風格準則的代碼。這種代碼的存在會給內核開發人員帶來兩方面的危害。
++核心長期以來都有其標準的程式碼風格，如
++:ref:`Documentation/translations/zh_TW/process/coding-style.rst <tw_codingstyle>`
++中所述。在其中大部分時間裡，該文件中描述的準則至多被認為是建議性的。因此，
++核心中存在大量不符合程式碼風格準則的程式碼。這種程式碼的存在會給核心開發人員
++帶來兩方面的危害。
  
- 現在幾乎所有的Linux發行版都打包了Git。Git主頁位於：
+-首先，相信內核代碼標準並不重要，也不強制執行。但事實上，如果沒有按照標準
+-編寫代碼，那麼新代碼將很難加入到內核中；許多開發人員甚至會在審查代碼之前要求
+-對代碼進行重新格式化。一個像內核這麼大的代碼庫需要一些統一格式的代碼，以使
+-開發人員能夠快速理解其中的任何部分。所以再也經不起奇怪格式的代碼的折騰了。
++第一種危害是認為核心程式碼標準並不重要，也不會強制執行。但事實上，如果沒有按
++照標準編寫程式碼，那麼新程式碼將很難加入到核心中；許多開發人員甚至會在審查程
++式碼之前要求對程式碼進行重新格式化。一個像核心這麼大的程式碼庫需要一定程度的
++一致性，以使開發人員能夠快速理解其中的任何部分。所以格式怪異的程式碼已經沒有
++容身之地了。
  
--        https://git-scm.com/
-+	https://git-scm.com/
+-內核的代碼風格偶爾會與僱主的強制風格發生衝突。在這種情況下，必須在代碼合併
+-之前遵從內核代碼風格。將代碼放入內核意味着以多種方式放棄一定程度的控制權——
+-包括控制代碼樣式。
++核心的程式碼風格偶爾會與雇主的強制風格發生衝突。在這種情況下，必須在程式碼合
++併之前遵從核心程式碼風格。將程式碼放入核心意味著以多種方式放棄一定程度的控制
++權——包括控制程式碼的格式。
  
- 此頁面包含了文件和教程的連結。
+-另一個危害是認爲已經在內核中的代碼迫切需要修復代碼樣式。開發者可能會開始編寫
+-重新格式化補丁，作爲熟悉開發過程的一種方式，或者作爲將其名字寫入內核變更日誌
+-的一種方式，或者兩者兼而有之。但是純代碼風格的修復被開發社區視爲噪音，它們往
+-往受到冷遇。因此，最好避免編寫這種類型的補丁。在由於其他原因處理一段代碼的
+-同時順帶修復其樣式是很自然的，但是不應該僅爲了更改代碼樣式而更改之。
++另一個陷阱是認為已經在核心中的程式碼迫切需要修正程式碼風格。開發者可能會開始
++編寫重新格式化的補丁，作為熟悉開發流程的一種方式，或者作為將其名字寫入核心變
++更日誌的一種方式，或者兩者兼而有之。但是純粹修正程式碼風格的補丁被開發社群視
++為噪音，它們往往受到冷遇。因此，最好避免編寫這種類型的補丁。在由於其他原因處
++理一段程式碼的同時順帶修正其風格是很自然的，但是不應該僅為了更改程式碼風格而
++更改之。
  
--在不使用git的核心開發人員中，最流行的選擇幾乎肯定是Mercurial：
-+在不使用Git的核心開發人員中，最流行的選擇幾乎肯定是Mercurial：
+-代碼風格文檔也不應該被視爲絕對不可違反的規則。如果有一個足夠的理由反對這種
+-樣式（例如爲了80列限制拆分行會導致可讀性大大降低），那麼就這樣做吧。
++程式碼風格文件也不應該被視為絕對不可違反的規則。如果有充分的理由違反這種風格
++（例如為了符合80欄的限制而拆分某一行，會導致可讀性大大降低），那麼就這樣做吧。
  
--        http://www.seleric.com/mercurial/
-+	https://www.selenic.com/mercurial/
+ 注意您還可以使用 ``clang-format`` 工具來幫助您處理這些規則，快速自動重新格式
+-化部分代碼，和審閱完整的文件以發現代碼樣式錯誤、拼寫錯誤和可能的改進。它還
+-可以方便地排序 ``#includes`` 、對齊變量/宏、重排文本和其他類似任務。有關詳細
+-信息，請參閱文檔 :ref:`Documentation/dev-tools/clang-format.rst <clangformat>`
++化部分程式碼，和審閱完整的檔案以發現程式碼風格錯誤、拼寫錯誤和可能的改進。它
++還可以方便地排序 ``#includes`` 、對齊變數/巨集、重排文字和其他類似任務。有關
++詳細資訊，請參閱
++:ref:`Documentation/dev-tools/clang-format.rst <clangformat>` 。
++
++如果您使用的編輯器相容於 EditorConfig，一些基本的編輯器設定（例如縮排和行尾字
++元）將會自動設定。更多資訊請參閱 EditorConfig 官方網站：
++https://editorconfig.org/
  
- Mercurial與Git共享許多特性，但它提供了一個介面，許多人覺得它更易於使用。
+ 抽象層
+ ******
  
- 另一個值得了解的工具是Quilt:
+-計算機科學教授教學生以靈活性和信息隱藏的名義廣泛使用抽象層。當然，內核廣泛
+-地使用了抽象；任何涉及數百萬行代碼的項目都必須做到這一點以存續下來。但經驗
+-表明，過度或過早的抽象可能和過早的優化一樣有害。抽象應用在適當層級，
+-不要過度。
++電腦科學教授教導學生以靈活性和資訊隱藏的名義廣泛使用抽象層。當然，核心廣泛
++地使用了抽象；任何涉及數百萬行程式碼的專案若不這樣做，都無法存續下來。但經驗
++表明，過度或過早的抽象可能和過早的最佳化一樣有害。抽象只應該用到所需的程度，
++不要更多。
  
--        https://savannah.nongnu.org/projects/quilt
-+	https://savannah.nongnu.org/projects/quilt/
+-簡單點，先考慮一個調用時始終只有一個參數且總爲零的函數。我們可以保留這個參數，
+-以在需要使用它時提供的額外靈活性。不過，在那時實現了這個額外參數的代碼很有
+-可能以某種從未被注意到的微妙方式被破壞——因爲它從未被使用過。或者當需要額外
+-的靈活性時，它並未以符合程序員當初期望的方式來實現。內核開發人員通常會提交
+-補丁來刪除未使用的參數；一般來說，一開始就不應該添加這些參數。
++簡單來說，考慮一個函式，它的某個參數被所有呼叫者傳入的值都是零。我們可以保留
++這個參數，以防將來有人需要使用它所提供的額外靈活性。不過，到了那個時候，實作
++這個額外參數的程式碼很有可能已經以某種從未被注意到的微妙方式被破壞——因為它從
++未被使用過。或者當需要額外的靈活性時，需求出現的方式並不符合程式設計師當初的
++預期。核心開發人員通常會提交補丁來刪除未使用的參數；一般來說，一開始就不應該
++加入這些參數。
  
- Quilt 是一個補丁管理系統，而不是原始程式碼管理系統。它不會隨著時間的推移追
- 蹤歷史；相反，它面向根據不斷發展的程式碼庫追蹤一組特定的更改。一些主要的子
- 系統維護人員使用Quilt來管理打算向上遊移動的補丁。對於某些樹的管理（例如-mm），
--quilt 是最好的工具。
-+Quilt 是最好的工具。
+-隱藏硬件訪問的抽象層——通常爲了允許大量的驅動程序兼容多個操作系統——尤其不受
+-歡迎。這樣的層使代碼變得模糊，可能會造成性能損失；它們不屬於Linux內核。
++隱藏硬體存取的抽象層——通常是為了讓驅動程式的大部分程式碼能用於多個作業系統
++——尤其不受歡迎。這樣的層使程式碼變得晦澀，可能會造成效能損失；它們不屬於
++Linux核心。
  
- 郵件列表
- --------
-@@ -278,13 +281,13 @@ quilt 是最好的工具。
+-另一方面，如果您發現自己從另一個內核子系統複製了大量的代碼，那麼是時候
+-瞭解一下：是否需要將這些代碼中的部分提取到單獨的庫中，或者在更高的層次上
+-實現這些功能。在整個內核中複製相同的代碼沒有價值。
++另一方面，如果您發現自己從另一個核心子系統複製了大量的程式碼，那麼是時候問問
++自己：是否應該將這些程式碼中的部分提取到單獨的函式庫中，或者在更高的層次上實
++作這些功能。在整個核心中複製相同的程式碼沒有價值。
  
- 大多數核心郵件列表都託管在kernel.org上；主列表位於：
+-#ifdef 和預處理
+-***************
++#ifdef 和前置處理器的一般使用
++*****************************
  
--        https://subspace.kernel.org
-+	https://subspace.kernel.org
+-C預處理器似乎給一些C程序員帶來了強大的誘惑，他們認爲它是一種將大量靈活性加入
+-源代碼中的方法。但是預處理器不是C，大量使用它會導致代碼對其他人來說更難閱讀，
+-對編譯器來說更難檢查正確性。使用了大量預處理器幾乎總是代碼需要一些
+-清理工作的標誌。
++C前置處理器似乎給一些C程式設計師帶來了強大的誘惑，他們認為它是一種在原始檔中
++有效率地編入大量靈活性的方法。但是前置處理器不是C，大量使用它會導致程式碼對其
++他人來說更難閱讀，對編譯器來說更難檢查正確性。大量使用前置處理器幾乎總是程式
++碼需要一些清理工作的標誌。
  
- 也有一些列表託管在別處；請查閱MAINTAINERS檔案以找到與特定子系統相關的
- 列表。
+-使用#ifdef的條件編譯實際上是一個強大的功能，它在內核中使用。但是很少有人希望
+-看到代碼被鋪滿#ifdef塊。一般規定，ifdef的使用應儘可能限制在頭文件中。條件
+-編譯代碼可以限制函數，如果代碼不存在，這些函數就直接變成空的。然後編譯器將
+-悄悄地優化對空函數的調用。使得代碼更加清晰，更容易理解。
++使用#ifdef的條件編譯確實是一個強大的功能，核心中也有使用。但是很少有人希望看
++到程式碼裡到處散布著#ifdef區塊。一般來說，#ifdef的使用應儘可能限制在標頭檔中。
++條件編譯的程式碼可以限制在函式之中，若該程式碼不需要存在，這些函式就直接變成
++空的。然後編譯器將悄悄地把對空函式的呼叫最佳化掉。這樣會使程式碼更加清晰，更
++容易理解。
  
- 當然，核心開發的核心郵件列表是linux-kernel。這個列表是一個令人生畏的地方：
--每天的資訊量可以達到500條，噪音很高，談話技術性很強，且參與者並不總是表現出
-+每天的郵件量可以達到500封，噪音很高，談話技術性很強，且參與者並不總是表現出
- 高度的禮貌。但是，沒有其他地方可以讓核心開發社群作為一個整體聚集在一起；
- 不使用此列表的開發人員將錯過重要資訊。
+-C預處理器宏存在許多危險性，包括可能對具有副作用且沒有類型安全的表達式進行多
+-重評估。如果您試圖定義宏，請考慮創建一個內聯函數替代。結果相同的代碼，內聯
+-函數更容易閱讀，不會多次計算其參數，並且允許編譯器對參數和返回值執行類型檢查。
++C前置處理器巨集存在許多危險性，包括對具有副作用的表達式可能進行多次求值，以及
++沒有型別安全。如果您想要定義巨集，請考慮改為建立一個行內函式。產生的程式碼是
++相同的，但行內函式更容易閱讀，不會多次對其參數求值，並且允許編譯器對參數和回
++傳值執行型別檢查。
  
-@@ -295,25 +298,26 @@ quilt 是最好的工具。
- - 不要試圖跟上每一次談話——沒人會這樣。重要的是要篩選感興趣的主題（但請注意
-   長時間的對話可能會偏離原來的主題，儘管未改變電子郵件的主題）和參與的人。
+-內聯函數
++行內函式
+ ********
  
--- 不要回復挑事的人。如果有人試圖激起憤怒，請忽略他們。
-+- 不要回覆挑事的人。如果有人試圖激起憤怒，請忽略他們。
+-不過，內聯函數本身也存在風險。程序員可以傾心於避免函數調用和用內聯函數填充源
+-文件所固有的效率。然而，這些功能實際上會降低性能。因爲它們的代碼在每個調用站
+-點都被複制一遍，所以最終會增加編譯內核的大小。此外，這也對處理器的內存緩存
+-造成壓力，從而大大降低執行速度。通常內聯函數應該非常小，而且相對較少。畢竟
+-函數調用的成本並不高；大量創建內聯函數是過早優化的典型例子。
++不過，行內函式本身也存在風險。程式設計師可能會迷戀於避免函式呼叫所帶來的效率，
++而在原始檔中塞滿行內函式。然而，這些函式實際上可能會降低效能。因為它們的程式
++碼在每個呼叫處都被複製一遍，所以最終會增加編譯後核心的大小。此外，這也對處理
++器的記憶體快取造成壓力，從而大大降低執行速度。通常行內函式應該非常小，而且相
++對較少。畢竟函式呼叫的成本並不高；大量建立行內函式是過早最佳化的典型例子。
  
- - 當回覆Linux核心電子郵件（或其他列表上的電子郵件）時，請為所有相關人員保留
-   Cc: 抄送頭。如果沒有確實的理由（如明確的請求），則不應刪除收件人。一定要
--  確保你要回復的人在抄送列表中。這個慣例也使你不必在回覆郵件時明確要求被抄送。
-+  確保你要回覆的人在抄送列表中。這個慣例也使你不必在回覆郵件時明確要求被抄送。
+-一般來說，內核程序員會自冒風險忽略緩存效果。在數據結構課程開頭中的經典
+-時間/空間權衡通常不適用於當代硬件。空間 *就是* 時間，因爲一個大的程序比一個
+-更緊湊的程序運行得慢。
++一般來說，核心程式設計師若忽略快取效應，後果自負。資料結構入門課程中教授的經
++典時間/空間權衡通常不適用於當代硬體。空間 *就是* 時間，因為一個較大的程式會比
++一個更緊湊的程式執行得慢。
  
--- 在提出問題之前，搜索列表存檔（和整個網路）。有些開發人員可能會對那些顯然
-+- 在提出問題之前，搜尋列表存檔（和整個網路）。有些開發人員可能會對那些顯然
-   沒有完成家庭作業的人感到不耐煩。
+-較新的編譯器越來越激進地決定一個給定函數是否應該內聯。因此，隨意放置使用
+-“inline”關鍵字可能不僅僅是過度的，也可能是無用的。
++較新的編譯器越來越積極地參與決定一個給定函式是否真的應該被行內展開。因此，隨
++意放置“inline”關鍵字可能不僅僅是過度的，也可能是無關緊要的。
  
--- 避免頂部回覆（把你的答案放在你要回復的引文上面的做法）。這會讓你的回答更難
--  理解，印象也很差。
-+- 使用交錯式（“行內”）回覆，這會讓你的回覆更容易閱讀。（也就是避免置頂回覆，
-+  即把你的答案放在你要回覆的引文上面的做法。）更多細節請參閱
-+  :ref:`Documentation/translations/zh_TW/process/submitting-patches.rst <tw_interleaved_replies>`。
+ 鎖
+-**
++****
  
- - 在正確的郵件列表發問。linux-kernel 可能是通用的討論場所，但它不是尋找所有
-   子系統開發人員的最佳場所。
+-2006年5月，“deviceescape”網絡堆棧在前呼後擁下以GPL發佈，並被納入主線內核。
+-這是一個受歡迎的消息；Linux中對無線網絡的支持充其量被認爲是不合格的，而
+-Deviceescape堆棧承諾修復這種情況。然而直到2007年6月（2.6.22），這段代碼才真
++2006年5月，“Devicescape”網路堆疊在大張旗鼓下以GPL發布，並提供給主線核心收錄。
++這是一個受歡迎的消息；Linux中對無線網路的支援充其量被認為是不合格的，而
++Devicescape堆疊承諾修復這種情況。然而直到2007年6月（2.6.22），這段程式碼才真
+ 正進入主線。發生了什麼？
  
--最後一點——找到正確的郵件列表——是開發人員常出錯的地方。在linux-kernel上提出
--與網路相關的問題的人幾乎肯定會收到一個禮貌的建議，轉到netdev列表上提出，因
--為這是大多數網路開發人員經常出現的列表。還有其他列表可用於scsi、
--video4linux、ide、filesystem等子系統。查找郵件列表的最佳位置是與核心原始程
-+最後一點——找到正確的郵件列表——是新手開發人員常出錯的地方。在linux-kernel上
-+提出與網路相關的問題的人幾乎肯定會收到一個禮貌的建議，轉到netdev列表上提出，
-+因為這是大多數網路開發人員經常出現的列表。還有其他列表可用於SCSI、
-+video4linux、IDE、filesystem等子系統。查找郵件列表的最佳位置是與核心原始程
- 式碼一起打包的MAINTAINERS檔案。
+-這段代碼出現了許多閉門造車的跡象。但一個大麻煩是，它並不是爲多處理器系統而
+-設計。在合併這個網絡堆棧（現在稱爲mac80211）之前，需要對其進行一個鎖方案的
+-改造。
++這段程式碼出現了許多在公司內部閉門開發的跡象。但其中一個特別大的問題是，它並
++不是為多處理器系統而設計的。在合併這個網路堆疊（現在稱為mac80211）之前，需要
++為它補上一套鎖定機制。
  
- 開始核心開發
-@@ -323,10 +327,10 @@ video4linux、ide、filesystem等子系統。查找郵件列表的最佳位置
- 使得關係的開始比本應的更困難。
+-曾經，Linux內核代碼可以在不考慮多處理器系統所帶來的併發性問題的情況下進行
+-開發。然而現在，這個文檔就是在雙核筆記本電腦上寫的。即使在單處理器系統上，
+-爲提高響應能力所做的工作也會提高內核內的併發性水平。編寫內核代碼而不考慮鎖
+-的日子早已遠去。
++曾經，Linux核心程式碼可以在不考慮多處理器系統所帶來的並行性問題的情況下進行
++開發。然而現在，這個文件就是在雙核筆記型電腦上寫的。即使在單處理器系統上，為
++提高回應能力所做的工作也會提高核心內的並行性水準。編寫核心程式碼而不考慮鎖的
++日子早已遠去。
  
- 公司通常希望聘請知名的開發人員來啟動開發團隊。實際上，這是一種有效的技術。
--但它也往往是昂貴的，而且對增加有經驗的核心開發人員的數量沒有多大幫助。考
--慮到時間投入，可以讓內部開發人員加快Linux核心的開發速度。利用這段時間可以
--讓僱主擁有一批既瞭解核心又瞭解公司的開發人員，還可以幫助培訓其他人。從中期
--來看，這通常是更有利可圖的方法。
-+但它也往往是昂貴的，而且對增加有經驗的核心開發人員的數量沒有多大幫助。只要投
-+入一些時間，就可以讓內部開發人員熟悉Linux核心開發。利用這段時間可以讓僱主擁
-+有一批既瞭解核心又瞭解公司的開發人員，還可以幫助培訓其他人。從中期來看，這通
-+常是更有利可圖的方法。
+-可以由多個線程併發訪問的任何資源（數據結構、硬件寄存器等）必須由鎖保護。新
+-的代碼應該謹記這一要求；事後修改鎖是一項相當困難的任務。內核開發人員應該花
+-時間充分了解可用的鎖原語，以便爲工作選擇正確的工具。對併發性缺乏關注的代碼
+-很難進入主線。
++可以由多個執行緒並行存取的任何資源（資料結構、硬體暫存器等）必須由鎖保護。新
++的程式碼應該謹記這一要求；事後再補上鎖定是一項相當困難的任務。核心開發人員應
++該花時間充分了解可用的鎖原語，以便為工作選擇正確的工具。對並行性缺乏關注的程
++式碼很難進入主線。
  
- 可以理解的是，單個開發人員往往對起步感到茫然。從一個大型專案開始可能會很
- 嚇人；人們往往想先用一些較小的東西來試試水。由此，一些開發人員開始建立修補
-@@ -338,11 +342,17 @@ Andrew Morton 為有抱負的核心開發人員提供了如下建議
+ 迴歸
+ ****
+ 
+-最後一個值得一提的危險是迴歸：它可能會引起導致現有用戶的某些東西中斷的改變
+-（這也可能會帶來很大的改進）。這種變化被稱爲“迴歸”，迴歸已經成爲主線內核
+-最不受歡迎的問題。除了少數例外情況，如果迴歸不能及時修正，會導致迴歸的修改
+-將被取消。最好首先避免迴歸發生。
++最後一個值得一提的危險是：做出一個會讓現有使用者的某些東西壞掉的變更（這種變
++更也可能帶來很大的改進）是很誘人的。這種變更被稱為“迴歸”，迴歸已經成為主線核
++心最不受歡迎的問題。除了少數例外情況，如果迴歸不能及時修正，導致迴歸的變更將
++被撤回。最好一開始就避免迴歸發生。
+ 
+-人們常常爭論，如果迴歸帶來的功能遠超過產生的問題，那麼迴歸是否爲可接受的。
+-如果它破壞了一個系統卻爲十個系統帶來新的功能，爲何不改改態度呢？2007年7月，
+-Linus對這個問題給出了最佳答案:
++人們常常爭論，如果一項變更讓更多人的東西能正常運作，而產生問題的人較少，那麼
++這種迴歸就是合理的。如果一項變更每破壞一個系統，就能為十個系統帶來新的功能，
++為何不做呢？2007年7月，Linus對這個問題給出了最佳答案:
  
  ::
  
--	所有核心開發者的第一個專案肯定應該是“確保核心在您可以操作的所有
--	機器上始終完美執行”。通常的方法是和其他人一起解決問題（這可能需
--	要堅持！），但就是如此——這是核心開發的一部分。
-+	The #1 project for all kernel beginners should surely be "make sure
-+	that the kernel runs perfectly at all times on all machines which
-+	you can lay your hands on".  Usually the way to do this is to work
-+	with others on getting things fixed up (this can require
-+	persistence!) but that's fine - it's a part of kernel development.
+-	所以我們不會通過引入新問題來修復錯誤。這種方式是靠不住的，沒人知道
+-	是否真的有進展。是前進兩步、後退一步，還是前進一步、後退兩步？
++	So we don't fix bugs by introducing new problems.  That way lies
++	madness, and nobody ever knows if you actually make any real
++	progress at all. Is it two steps forwards, one step back, or one
++	step forward and two steps back?
  
--(http://lwn.net/Articles/283982/)
-+（中譯：所有核心初學者的第一個專案肯定應該是“確保核心在您能接觸到的所有機器
-+上始終完美執行”。通常的方法是和其他人一起把問題修好（這可能需要堅持！），
-+但這沒關係——這是核心開發的一部分。）
+-（http://lwn.net/Articles/243460/）
++（中譯：所以我們不會透過引入新問題來修復錯誤。那樣做會讓人發瘋，而且沒人知道
++是否真的有任何實際的進展。是前進兩步、後退一步，還是前進一步、後退兩步？）
+ 
+-特別不受歡迎的一種迴歸類型是用戶空間ABI的任何變化。一旦接口被導出到用戶空間，
+-就必須無限期地支持它。這一事實使得用戶空間接口的創建特別具有挑戰性：因爲它們
+-不能以不兼容的方式進行更改，所以必須一次就對。因此，用戶空間接口總是需要大量
+-的思考、清晰的文檔和廣泛的審查。
++(https://lwn.net/Articles/243460/)。
 +
-+(https://lwn.net/Articles/283982/)。
++特別不受歡迎的一種迴歸類型是使用者空間ABI的任何變化。一旦介面被匯出到使用者
++空間，就必須無限期地支援它。這一事實使得使用者空間介面的建立特別具有挑戰性：
++因為它們不能以不相容的方式進行更改，所以必須一次就做對。因此，使用者空間介面
++總是需要大量的思考、清晰的文件和廣泛的審查。
  
- 在沒有明顯問題需要解決的情況下，通常建議開發人員查看當前的迴歸和開放缺陷
- 列表。從來都不缺少需要解決的問題；透過解決這些問題，開發人員將從該過程獲得
+ 
+-代碼檢查工具
+-------------
++程式碼檢查工具
++--------------
+ 
+-至少目前，編寫無錯誤代碼仍然是我們中很少人能達到的理想狀態。不過，我們希望做
+-的是，在代碼進入主線內核之前，儘可能多地捕獲並修復這些錯誤。爲此，內核開發人
+-員已經提供了一系列令人印象深刻的工具，可以自動捕獲各種各樣的隱藏問題。計算機
+-發現的任何問題都是一個以後不會困擾用戶的問題，因此，只要有可能，就應該使用
+-自動化工具。
++至少目前，編寫無錯誤程式碼仍然是我們中很少人能達到的理想狀態。不過，我們希望
++做到的是，在程式碼進入主線核心之前，儘可能多地捕獲並修復這些錯誤。為此，核心
++開發人員已經彙集了一系列令人印象深刻的工具，可以自動捕獲各種各樣難以察覺的問
++題。電腦發現的任何問題都是一個以後不會困擾使用者的問題，因此，只要有可能，就
++應該使用自動化工具。
+ 
+ 第一步是注意編譯器產生的警告。當前版本的GCC可以檢測（並警告）大量潛在錯誤。
+-通常，這些警告都指向真正的問題。提交以供審閱的代碼一般不會產生任何編譯器警告。
+-在消除警告時，注意瞭解真正的原因，並儘量避免僅“修復”使警告消失而不解決其原因。
++通常，這些警告都指向真正的問題。提交以供審閱的程式碼一般不應產生任何編譯器警
++告。在消除警告時，注意了解真正的原因，並儘量避免僅“修復”使警告消失而不解決其
++原因。
+ 
+-請注意，並非所有編譯器警告都默認啓用。使用“make KCFLAGS=-W”構建內核以
++請注意，並非所有編譯器警告都預設啟用。使用“make KCFLAGS=-W”建置核心以
+ 獲得完整集合。
+ 
+-內核提供了幾個配置選項，可以打開調試功能；大多數配置選項位於“kernel hacking”
+-子菜單中。對於任何用於開發或測試目的的內核，都應該啓用其中幾個選項。特別是，
++核心提供了幾個配置選項，可以打開除錯功能；大多數配置選項位於“kernel hacking”
++子選單中。對於任何用於開發或測試目的的核心，都應該啟用其中幾個選項。特別是，
+ 您應該打開：
+ 
+- - FRAME_WARN 獲取大於給定數量的堆棧幀的警告。
+-   這些警告生成的輸出可能比較冗長，但您不必擔心來自內核其他部分的警告。
++ - FRAME_WARN 對大於給定大小的堆疊框架發出警告。
++   這些警告生成的輸出可能比較冗長，但您不必擔心來自核心其他部分的警告。
+ 
+- - DEBUG_OBJECTS 將添加代碼以跟蹤內核創建的各種對象的生命週期，並在出現問題
+-   時發出警告。如果你要添加創建（和導出）關於其自己的複雜對象的子系統，請
+-   考慮打開對象調試基礎結構的支持。
++ - DEBUG_OBJECTS 將加入程式碼以追蹤核心建立的各種物件的生命週期，並在操作順序
++   出錯時發出警告。如果您要加入一個會建立（並匯出）自己的複雜物件的子系統，請
++   考慮為物件除錯基礎設施加入支援。
+ 
+- - DEBUG_SLAB 可以發現各種內存分配和使用錯誤；它應該用於大多數開發內核。
++ - DEBUG_SLAB 可以發現各種記憶體配置和使用錯誤；它應該用於大多數開發核心。
+ 
+  - DEBUG_SPINLOCK, DEBUG_ATOMIC_SLEEP 和 DEBUG_MUTEXES 會發現許多常見的
+    鎖錯誤。
+ 
+-還有很多其他調試選項，其中一些將在下面討論。其中一些有顯著的性能影響，不應
+-一直使用。在學習可用選項上花費一些時間，可能會在短期內得到許多回報。
++還有很多其他除錯選項，其中一些將在下面討論。其中一些有顯著的效能影響，不應
++一直使用。在學習可用選項上花費一些時間，很可能在短時間內就得到數倍的回報。
+ 
+-其中一個較重的調試工具是鎖檢查器或“lockdep”。該工具將跟蹤系統中每個鎖
+-（spinlock或mutex）的獲取和釋放、獲取鎖的相對順序、當前中斷環境等等。然後，
+-它可以確保總是以相同的順序獲取鎖，相同的中斷假設適用於所有情況等等。換句話
+-說，lockdep可以找到許多導致系統死鎖的場景。在部署的系統中，這種問題可能會
+-很痛苦（對於開發人員和用戶而言）；LockDep允許提前以自動方式發現問題。具有
+-任何類型的非普通鎖的代碼在提交合並前應在啓用lockdep的情況下運行測試。
++其中一個較重的除錯工具是鎖檢查器或“lockdep”。該工具將追蹤系統中每個鎖
++（spinlock或mutex）的取得和釋放、取得鎖的相對順序、當前中斷環境等等。然後，
++它可以確保總是以相同的順序取得鎖，相同的中斷假設適用於所有情況等等。換句話
++說，lockdep可以找到許多在極少數情況下可能導致系統死鎖的場景。在已部署的系統
++中，這種問題可能會很痛苦（對於開發人員和使用者而言）；lockdep允許提前以自動
++方式發現問題。具有任何非簡單鎖定的程式碼在提交合併前應在啟用lockdep的情況下
++執行測試。
+ 
+-作爲一個勤奮的內核程序員，毫無疑問，您將檢查任何可能失敗的操作（如內存分配）
+-的返回狀態。然而，事實上，最終的故障復現路徑可能完全沒有經過測試。未測試的
+-代碼往往會出問題；如果所有這些錯誤處理路徑都被執行了幾次，那麼您可能對代碼
+-更有信心。
++作為一個勤奮的核心程式設計師，毫無疑問，您將檢查任何可能失敗的操作（如記憶體
++配置）的回傳狀態。然而，事實上，由此產生的失敗復原路徑可能完全沒有經過測試。
++未測試的程式碼往往會出問題；如果所有這些錯誤處理路徑都被執行過幾次，那麼您對
++程式碼會更有信心。
+ 
+-內核提供了一個可以做到這一點的錯誤注入框架，特別是在涉及內存分配的情況下。
+-啓用故障注入後，內存分配的可配置失敗的百分比；這些失敗可以限定在特定的代碼
+-範圍內。在啓用了故障注入的情況下運行，程序員可以看到當情況惡化時代碼如何響
+-應。有關如何使用此工具的詳細信息，請參閱
++核心提供了一個可以做到這一點的故障注入框架，特別是在涉及記憶體配置的情況下。
++啟用故障注入後，可設定比例的記憶體配置會被刻意設為失敗；這些失敗可以限定在特
++定的程式碼範圍內。在啟用了故障注入的情況下執行，程式設計師可以看到當情況惡化
++時程式碼如何回應。有關如何使用此工具的詳細資訊，請參閱
+ Documentation/fault-injection/fault-injection.rst。
+ 
+-“sparse”靜態分析工具可以發現其他類型的錯誤。sparse可以警告程序員用戶空間
+-和內核空間地址之間的混淆、大端序與小端序的混淆、在需要一組位標誌的地方傳遞
+-整數值等等。sparse必須單獨安裝(如果您的分發服務器沒有將其打包，
+-可以在 https://sparse.wiki.kernel.org/index.php/Main_page 找到）,
+-然後可以通過在make命令中添加“C=1”在代碼上運行它。
++“sparse”靜態分析工具可以發現其他類型的錯誤。sparse可以警告程式設計師使用者空
++間和核心空間位址之間的混淆、大端序與小端序數值的混用、在需要一組位元旗標的地
++方傳遞整數值等等。sparse必須單獨安裝（如果您的發行版沒有將其打包，
++可以在 https://sparse.wiki.kernel.org/index.php/Main_Page 找到），
++然後可以透過在make命令中加入“C=1”在程式碼上執行它。
+ 
+-“Coccinelle”工具 :ref:`https://coccinelle.gitlabpages.inria.fr/website/ <devtools_coccinelle>`
+-能夠發現各種潛在的編碼問題；它還可以爲這些問題提出修復方案。在
+-scripts/coccinelle目錄下已經打包了相當多的內核“語義補丁”；運行
+-“make coccicheck”將運行這些語義補丁並報告發現的任何問題。有關詳細信息，請參閱
+-:ref:`Documentation/dev-tools/coccinelle.rst <devtools_coccinelle>`
++“Coccinelle”工具
++(https://coccinelle.gitlabpages.inria.fr/website)
++能夠發現各種潛在的編碼問題；它還可以為這些問題提出修復方案。在
++scripts/coccinelle目錄下已經打包了相當多的核心“語義補丁”；執行
++“make coccicheck”將執行這些語義補丁並報告發現的任何問題。有關詳細資訊，請參閱
++:ref:`Documentation/dev-tools/coccinelle.rst <devtools_coccinelle>` 。
+ 
++其他類型的可移植性錯誤最好透過為其他架構編譯程式碼來發現。如果您手邊沒有S/390
++系統或Blackfin開發板，您仍然可以執行編譯步驟。可以在以下位置找到一大套用於x86
++系統的交叉編譯器：
+ 
+-其他類型的可移植性錯誤最好通過爲其他體系結構編譯代碼來發現。如果沒有S/390系統
+-或Blackfin開發板，您仍然可以執行編譯步驟。可以在以下位置找到一大堆用於x86系統的
+-交叉編譯器：
+-
+-        https://www.kernel.org/pub/tools/crosstool/
++	https://www.kernel.org/pub/tools/crosstool/
+ 
+ 花一些時間安裝和使用這些編譯器將有助於避免以後的尷尬。
+ 
+-文檔
++文件
+ ----
+ 
+-文檔通常比內核開發規則更爲例外。即便如此，足夠的文檔將有助於簡化將新代碼合併
+-到內核中的過程，使其他開發人員的生活更輕鬆，並對您的用戶有所幫助。在許多情況
+-下，添加文檔已基本上是強制性的。
++在核心開發中，文件往往是例外而非常態。即便如此，足夠的文件將有助於簡化將新程
++式碼合併到核心中的過程，使其他開發人員的生活更輕鬆，並對您的使用者有所幫助。
++在許多情況下，加入文件已基本上是強制性的。
+ 
+-任何補丁的第一個文檔是其關聯的變更日誌。日誌條目應該描述正在解決的問題、解決
+-方案的形式、處理補丁的人員、對性能的任何相關影響，以及理解補丁可能需要的任何
+-其他內容。確保變更日誌說明了*爲什麼*補丁值得應用；大量開發者未能提供這些信息。
++任何補丁的第一份文件是其關聯的變更日誌。日誌條目應該描述正在解決的問題、解決
++方案的形式、參與補丁工作的人員、對效能的任何相關影響，以及理解補丁可能需要的
++任何其他內容。確保變更日誌說明了 *為什麼* 補丁值得應用；令人驚訝的是，有相當
++多的開發者沒有提供這項資訊。
+ 
+-任何添加新用戶空間接口的代碼——包括新的sysfs或/proc文件——都應該包含該接口
+-的文檔，該文檔使用戶空間開發人員能夠知道他們在使用什麼。請參閱
+-Documentation/ABI/README，瞭解如何此文檔格式以及需要提供哪些信息。
++任何加入新使用者空間介面的程式碼——包括新的sysfs或/proc檔案——都應該包含該介面
++的文件，讓使用者空間開發人員能夠知道他們在使用什麼。請參閱
++Documentation/ABI/README，了解此文件應如何格式化以及需要提供哪些資訊。
+ 
+-文檔 :ref:`Documentation/admin-guide/kernel-parameters.rst <kernelparameters>`
+-描述了內核的所有引導時間參數。任何添加新參數的補丁都應該向該文檔添加適當的
+-條目。
++檔案 :ref:`Documentation/admin-guide/kernel-parameters.rst <kernelparameters>`
++描述了核心的所有開機參數。任何加入新參數的補丁都應該向該檔案加入適當的條目。
+ 
+-任何新的配置選項都必須附有幫助文本，幫助文本需清楚地解釋這些選項以及用戶可能
+-希望何時使用它們。
++任何新的配置選項都必須附有說明文字，清楚地解釋這些選項以及使用者可能希望何時
++選用它們。
+ 
+-許多子系統的內部API信息通過專門格式化的註釋進行記錄；這些註釋可以通過
+-“kernel-doc”腳本以多種方式提取和格式化。如果您在具有kerneldoc註釋的子系統中
+-工作，則應該維護它們，並根據需要爲外部可用的功能添加它們。即使在沒有如此記錄
+-的領域中，爲將來添加kerneldoc註釋也沒有壞處；實際上，這對於剛開始開發內核的人
+-來說是一個有用的活動。這些註釋的格式以及如何創建kerneldoc模板的一些信息可以在
++許多子系統的內部API資訊透過特殊格式的註解進行記錄；這些註解可以透過
++“kernel-doc”腳本以多種方式提取和格式化。如果您在具有kerneldoc註解的子系統中
++工作，則應該維護它們，並根據需要為外部可用的函式加入註解。即使在尚未如此記錄
++的領域中，為將來加入kerneldoc註解也沒有壞處；實際上，這對於剛開始開發核心的人
++來說是一個有用的活動。這些註解的格式以及如何建立kerneldoc模板的一些資訊可以在
+ :ref:`Documentation/doc-guide/ <doc_guide>` 上找到。
+ 
+-任何閱讀大量現有內核代碼的人都會注意到，註釋的缺失往往是最值得注意的。同時，
+-對新代碼的要求比過去更高；合併未註釋的代碼將更加困難。這就是說，人們並不期望
+-詳細註釋的代碼。代碼本身應該是自解釋的，註釋闡釋了更微妙的方面。
++任何閱讀大量現有核心程式碼的人都會注意到，註解的缺失往往是最顯眼的。再次強調，
++對新程式碼的要求比過去更高；合併未加註解的程式碼將更加困難。話雖如此，人們也
++不希望看到註解過度冗長的程式碼。程式碼本身應該是易讀的，註解則用來闡釋較微妙
++的部分。
+ 
+-某些事情應該總是被註釋。使用內存屏障時，應附上一行文字，解釋爲什麼需要設置內存
+-屏障。數據結構的鎖規則通常需要在某個地方解釋。一般來說，主要數據結構需要全面
+-的文檔。應該指出代碼中分立的位之間不明顯的依賴性。任何可能誘使代碼管理人進行
+-錯誤的“清理”的事情都需要一個註釋來說明爲什麼要這樣做。等等。
++某些事情應該總是加上註解。使用記憶體屏障時，應附上一行文字，解釋為什麼需要該
++屏障。資料結構的鎖規則通常需要在某個地方解釋。一般來說，主要資料結構需要全面
++的文件。不同程式碼片段之間不明顯的相依性應該指出來。任何可能誘使程式碼清理者
++進行錯誤“清理”的地方，都需要一個註解來說明為什麼要這樣做。等等。
+ 
+ 
+ 內部API更改
+ -----------
+ 
+-內核提供給用戶空間的二進制接口不能被破壞，除非逼不得已。而內核的內部編程接口
+-是高度流動的，當需要時可以更改。如果你發現自己不得不處理一個內核API，或者僅
+-僅因爲它不滿足你的需求導致無法使用特定的功能，這可能是API需要改變的一個標誌。
+-作爲內核開發人員，您有權進行此類更改。
++核心提供給使用者空間的二進位介面不能被破壞，除非逼不得已。而核心的內部程式設
++計介面是高度流動的，當需要時可以更改。如果您發現自己不得不繞過一個核心API，
++或者僅僅因為它不滿足您的需求而不使用某個特定功能，這可能是API需要改變的一個
++標誌。作為核心開發人員，您有權進行此類更改。
+ 
+-的確可以進行API更改，但更改必須是合理的。因此任何進行內部API更改的補丁都應該
+-附帶關於更改內容和必要原因的描述。這種變化也應該拆分成一個單獨的補丁，而不是
+-埋在一個更大的補丁中。
++當然，這其中有一些需要注意的地方。API可以更改，但更改必須有充分的理由。因此任
++何進行內部API更改的補丁都應該附帶關於更改內容和必要原因的描述。這種變化也應
++該拆分成一個單獨的補丁，而不是埋在一個更大的補丁中。
+ 
+-另一個要點是，更改內部API的開發人員通常要負責修復內核樹中被更改破壞的任何代碼。
+-對於一個廣泛使用的函數，這個責任可以導致成百上千的變化，其中許多變化可能與其他
+-開發人員正在做的工作相沖突。不用說，這可能是一項大工程，所以最好確保理由是
+-可靠的。請注意，coccinelle工具可以幫助進行廣泛的API更改。
+-
+-在進行不兼容的API更改時，應儘可能確保編譯器捕獲未更新的代碼。這將幫助您確保找
+-到該接口的樹內用處。它還將警告開發人員樹外代碼存在他們需要響應的更改。支持樹外
+-代碼不是內核開發人員需要擔心的事情，但是我們也不必使樹外開發人員的生活有不必要
+-的困難。
++另一個要點是，更改內部API的開發人員通常要負責修復核心樹中被該更改破壞的任何
++程式碼。對於一個廣泛使用的函式，這個責任可能導致成百上千的變化，其中許多變化
++可能與其他開發人員正在做的工作相衝突。不用說，這可能是一項大工程，所以最好確
++保理由是可靠的。請注意，Coccinelle工具可以幫助進行大範圍的API更改。
+ 
++在進行不相容的API更改時，應儘可能確保未更新的程式碼會被編譯器捕獲。這將幫助
++您確保找到該介面在樹內的所有使用處。它還會提醒樹外程式碼的開發人員，有一項他
++們需要回應的更改。支援樹外程式碼不是核心開發人員需要擔心的事情，但是我們也不
++必讓樹外開發人員的生活比必要的更困難。
 -- 
 2.98.0.224.gaa1675211e
 
