@@ -1,58 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463568;
-	b=gsL800HDQSYrSxXBE3TqhqyngyiB9TxCcco79slRZr9nH+z5175KcejLIiN1Sntpfxfx
-	 xMXy+qP2iH62c4WlkImO0n0N2carTh5fdzA3ikexWUPGlGDc4xkqxFWan9WaMVkQpgSwl
-	 kHXQtwYn1H7DnTWKvBLJDDp3JKyaiRLSjbtaRzLuwKVGwCC00UUQ9l3UFX1pC7/g1T6ph
-	 KuzSLUfGVIRkqoxG5hDQD9mJr5A+rXvSB1DOCxM6T3hvLztLP8iQ2+RHuvw137MyF+YJx
-	 oWZzGBvyAcrCcXVqijNde6rj9rdiwxbpZHuAwee0cJqek5QKVIoWwSgW5WgF/wqGWUA==
+	t=1798468506;
+	b=xjUn+fYVLzjNwZSZdfdXdfG0FywJ4MY4ZSwnQekFaJCYY2ovgWJcUQnRGsSc9qDDE2Yi
+	 IsJF5srPM8SJq/jPiPkkl7I0JTz5kBZKCyHt6HzpjdOmJIm7binjPi1QVP6ImpfJNba55
+	 PFsrcgPkLgRbZIgYP64NBFXyxmgwR516Qo+AqGlyHgyPUJogcp7GU5ZQzCanDoS93m+/J
+	 vos2Kbl0fTvp32SomxG79cDuCuIXS8q4UYavUor9q9TljzRYqmWM4WWabntrn8e50Ky0G
+	 1UZ+uiTMrw0tPdDWYZhgfEORejD2SomKRfz/umj2ywZe58i+W2IQ6EdAS5UnIZF6Bgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463568;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=s+hwDoyAIkEevU3MKMRtDVCo+HYIqbzEK7+qKDH8r2M=;
-	b=tLGdVoPjXFF3m5CaFDrd/cT9NotOSdWZcW+sOO7N7ryrr8STE0UOBNf/3A18B0NfBJv7
-	 k11d1cG583B83jnBXesmz1y/sCRx+3KV5Z+1IuL692+EWEumkoIO/FFsitiPvR8GbdYFc
-	 wczCOVKvhB8I0ei6VU0oM78guknsEsdFmeVjXI5Cf2v/zY6vbBDQ/JuLuGIHM08y4zmuH
-	 hIxgNmOSGvjkbTj8sLuWaDlLHS4pN5/Gx2oazteytQya6mCywklD3/ogtc8MZJmLwuIPh
-	 adASLa28X0miag+tJ8MMwqZEaz5huyL/TiKJB7lKOa39XvP/noXgWeiuh0+ZWl39mtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468506;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uT4jv8F1+/cihP7x9N/uMfUbfi3C5TUIwFGjbrF9FuQ=;
+	b=BdXSHhebq9GMSESCu9SRr5dLuPyA4NeXJkeJx6a3OsF86Sn156+XqYu+hBKTT8ZkLNhk
+	 EA25ixd8wB1wUR8fNVFyOD1sLQ2D54ozRI0ke2Wmb8TxbdtIC94nmn2URUJdr9/07kmuJ
+	 OPVldPgmuQpBZ19eM7KK0cpI1S0ipX0QcRDGOGCbwkNnEb0J/6izeN6Ubh1BHc80PUhhM
+	 5IBgwtYV8BId8D6ed8tVo02Onsxe6KfMZk2fiWA/UjaxH0Mv358On73Gbxrif7UXelp0+
+	 4HW6xIPJGHffMYB6dPgVbCizhp7gdwMghTZ2tNK+Gn96kopra7vavm+GvbCrFsh0w+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=KPV9z4KC;
-	arc=none smtp.remote-ip=113.46.200.216
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNMZhk13;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4977B606A31F;
-	Mon, 28 Dec 2026 13:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4977B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93506606A684
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 14:35:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93506606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=KPV9z4KC
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=s+hwDoyAIkEevU3MKMRtDVCo+HYIqbzEK7+qKDH8r2M=;
-	b=KPV9z4KCGZ4fJmup4TxthlwqEEJ6LAfLXiroxCzsWRIKwblRxHvaVXcAxuyppDNqLv+pS+0ig
-	LPmEtP/Sdb5QvbkEIO5XdgEdZ5/RUiJEjrc6PS6DwjUm+cChVXCjkcF06VjlwRawujwEhBEFt0b
-	Q1U3IjdFVlJIDBEeChKIQUU=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jycCq4Lw0z1T4ft;
-	Mon, 28 Dec 2026 21:11:03 +0800 (CST)
-Received: from whupemk100006.china.huawei.com (unknown [7.152.185.214])
-	by mail.maildlp.com (Postfix) with ESMTPS id D4AD140561;
-	Mon, 28 Dec 2026 21:12:40 +0800 (CST)
-Received: from [10.174.176.104] (10.174.176.104) by
- whupemk100006.china.huawei.com (7.152.185.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 28 Dec 2026 21:12:38 +0800
-Message-ID: <c62fd02e-8a0c-4f61-b152-3adeb819343a@huawei.com>
-Date: Mon, 28 Dec 2026 21:12:37 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNMZhk13
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd84544573so36383785e9.0
+        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 06:35:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798468505; x=1799073305; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uT4jv8F1+/cihP7x9N/uMfUbfi3C5TUIwFGjbrF9FuQ=;
+        b=GNMZhk13txI2t4l3JXBXMQitT2Ofo2k7/v2kuyKXZ9fXQEj3RM0GxhAIj7EU3sseDQ
+         jZBnKk2MfnGZuXjY26dWj6ej78obeaeLrL7rKQyVGfh4zHU57hX6t6SmpUJg3upcvANE
+         rF38jujCtm52HVXCRm3C35eqCwDwHNGygHpsnbSyY58vfToVLOH9vHSu3bbS16WV3/WK
+         fnHB64aA2IqyQ6a7vRwhpia4TCoVGs67lFv0dD/zXsidm03p0SvULvrNHloaA8DcatSV
+         CuN5L/8HansxCYpH5J8v1ezPKckKE9S/h5QMSE+2Q1Rh7Vsx1yXDVcL0BzwWF5TVd9ZN
+         aRrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798468505; x=1799073305;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uT4jv8F1+/cihP7x9N/uMfUbfi3C5TUIwFGjbrF9FuQ=;
+        b=UFuC4nfc/y6RmvRWiNzATJcCa8nFMuzL+XpR21eujtQX0jl9kLV/omq+u7+SKiyZbf
+         EsFOzHRiIQbDJJlSPGzh+44NLJpRjM9bduVXJ21mQz0oDWMAap+4yRVFLfwSJFROfyEw
+         iv9cuvZmuF5SmEx3OlqFNHS+5vn37QPBQi2tKjK47BGphOVOHJHecMVihX8Zqmttu5F4
+         w9yTJCDW0YNoPsX2u+njNlmWawuiZ3/oq8QuJBkfYvH1AnQuOpRK4EA6bKvJ1jq9GrOM
+         8D9rt+lTkCbhDLMk+otuWS8V915W5PiKGZmZJlXptgHgNn9qJpBpyBMEeG7YQ3/N04CD
+         C8pA==
+X-Forwarded-Encrypted: i=1; AL+hErErMx6P1MFqMRKDcJ1cm+OSVzctcyOlwhJBIKzD4Y+auboqEdhCvUdkGa51c5dLJdrtetV72zYuIjU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNxWsGqYiecETd767AmjoErk5NFENxk+E+FhIQy2H4tj7o+aMV
+	s2VjkbDShJH/rgOEytXBvnvlv8z+QNHaQ1OYj8epgMVURr4uJTCgG/54
+X-Gm-Gg: AZFdTZf/fAeg8CIlkRkl1m4h7MxeB1C/fDBtwwp/xbgu4771JhlnPfnLfCvc/weJl4D
+	bwWRwoQ7e1AYdXtf701o7PpHKRGzAzXjVsqdV1TDqjsst+9Vpq6T1DIu7jCEzn/d6HyhFx/hgsy
+	l4T5lNMPNoLav8N8aXFIO38x7/8MUNPDODanOD/rtnVf/a2mqN7E5IAnwwzJtYLQJntZiynpK36
+	waEn0Em3zCb32MAQuIH29adHXeLwgCQlnaxcdbvx8trAU8OcT9MIejU0cK55lXMVHELsYxKwbKy
+	HQMpkyg+RyFEWvq5qpb094BHZlg9yH5esZFS6yFxDQy1zDfYeL2pQElBgrPi1xWv7z/Kpj1nvYv
+	0m1np2dMoTS4CbRs5ObWNTjk6u/mlRiKBDLABpEjG6ypVQ9zDDvaSiQCbbHba8ztKE5EuKi7VrL
+	+60x4+PI/P1TeWv78y0XcQplDVWTdXb0Tm7IeoM/4O7WK3vGS1vgGzsHt0J6y1jUhOuh4i34E9M
+	aKt5RmfE+XO5IhpIPXdVVxcCbNypHpOS+Ndni/ThWwSSe3LCYTxLgnPEe3Y0o2miwVcvLiSwk80
+	1c3EyMtr0u3y6bJ4wpoWAOSMLlL10R8HxEWzs7kZpU1ZJiC76bk0DwM85zTC7nOhv/AgciBs18r
+	25fh8hH4hqJUPKvohe5aIQKQttBSrW8YRxr/MNbQ1S0WFESStDY+fOyNHvw7xsoy5araS+nZ5l+
+	CeEatCJVLRLH0d2JLP5FspYUO7OA83K5B7yaXxnyIcaxeeW29hXT/9h/iC9yK2KYaNEYMlKcR0Y
+	So=
+X-Received: by 2002:a05:600d:81af:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bdcf8c0e83mr290047885e9.35.1798468504748;
+        Mon, 28 Dec 2026 06:35:04 -0800 (PST)
+Received: from sergio-82n7 ([134.255.160.181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm663236195e9.15.2026.12.28.06.35.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 06:35:04 -0800 (PST)
+From: Sergio Melas <sergiomelas@gmail.com>
+To: linux@how.dk
+Cc: carvsdriver@gmail.com,
+	corbet@lwn.net,
+	derekjohn.clark@gmail.com,
+	hansg@kernel.org,
+	hmh@hmh.eng.br,
+	i@rong.moe,
+	ibm-acpi-devel@lists.sourceforge.net,
+	ikepanhc@gmail.com,
+	ilpo.jarvinen@linux.intel.com,
+	linux-doc@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux@roeck-us.net,
+	mpearson-lenovo@squebb.ca,
+	platform-driver-x86@vger.kernel.org,
+	rdunlap@infradead.org,
+	skhan@linuxfoundation.org,
+	xy-jackie@139.com,
+	Sergio Melas <sergiomelas@gmail.com>
+Subject: Re: [PATCH 1/6] platform/lenovo: Move Lenovo platform drivers out of drivers/platform/x86
+Date: Mon, 28 Dec 2026 15:34:49 +0100
+Message-ID: <20261228143449.1543042-1-sergiomelas@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261227-lenovo-arm64-83sr-v1-1-8e873b6646fc@how.dk>
+References: <20261227-lenovo-arm64-83sr-v1-1-8e873b6646fc@how.dk>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -62,152 +117,13 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/6] tools/rv: Parse the mixed enable state of
- containers
-To: Gabriele Monaco <gmonaco@redhat.com>, Wei Li <liwei1412@hotmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
- Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
-	<mathieu.desnoyers@efficios.com>, Nam Cao <namcao@linutronix.de>
-CC: <linux-trace-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
-References: <CY8PR19MB70093467ABAEF18BCAA4E953B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
- <CY8PR19MB7009CD286453BD7F1660DAA1B7502@CY8PR19MB7009.namprd19.prod.outlook.com>
- <9726d5917977df7544654d84d6882b01eaff3749.camel@redhat.com>
-From: "liwei (GF)" <liwei391@huawei.com>
-Content-Language: en-US
-In-Reply-To: <9726d5917977df7544654d84d6882b01eaff3749.camel@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemk100006.china.huawei.com (7.152.185.214)
 
+Hi Peter,
 
+For the Documentation/hwmon/yogafan.rst change:
 
-在 2026/12/15 16:08, Gabriele Monaco 写道:
-> On Mon, 2026-12-14 at 10:49 +0800, Wei Li wrote:
->> From: Wei Li <liwei391@huawei.com>
->>
->> A container reports "X" in its enable file when its children have mixed
->> states. The rv tool fails to list or start such a container.
->>
->> __ikm_read_enable() cannot parse "X" now and returns -1. 'rv list'
->> skips the container line and reports "error reading". 'rv mon' takes -1
->> as a true value and reports a spurious "already enabled" info.
-> 
-> Sashiko complains about this, although it misses the point.
-> 
-> Here you say rv mon reports a spurious "already enabled" because -1 is true,
-> also 2 is true so it still reports the exact same, doesn't it?
-> 
-> I believe that's correct behaviour, if the rv tool skips enabled monitors, it
-> should skip also mixed ones.
-> The "already enabled" there isn't spurious, the error is (but rv mon doesn't
-> quite care about it, and that's ok). I would simply say something like:
-> "'rv mon' interprets a mixed state as a true value, so it prevents enabling
-> containers in the mixed state".
-> 
-> But move it to the next paragraph, that's not a /problem/ your commit fixes (the
-> behaviour remains the same), but rather an information on the intent of your
-> commit, that fits better with the results (rv list now accepts X).
-> 
->>
->> Add support of parsing the mixed enable state of containers. Show a
->> mixed container as [MIX] in 'rv list'.
->>
->> Signed-off-by: Wei Li <liwei391@huawei.com>
->> ---
->>  tools/verification/rv/src/in_kernel.c | 40 +++++++++++++++++++++++----
->>  tools/verification/rv/tests/rv_list.t |  2 +-
->>  2 files changed, 35 insertions(+), 7 deletions(-)
->>
->> diff --git a/tools/verification/rv/src/in_kernel.c
->> b/tools/verification/rv/src/in_kernel.c
->> index e6dea4040f8f..2c54a9a5c03b 100644
->> --- a/tools/verification/rv/src/in_kernel.c
->> +++ b/tools/verification/rv/src/in_kernel.c
->> @@ -24,26 +24,52 @@ static int config_trace;
->>  static char *config_initial_reactor;
->>  static char *config_reactor;
->>  
->> +/*
->> + * Monitor state. A plain monitor is either disabled or enabled. A container
->> + * monitor tracks its children, may be mixed if only some are.
->> + */
->> +enum rv_monitor_state {
->> +	RV_MON_DISABLED		= 0,
->> +	RV_MON_ENABLED		= 1,
->> +	RV_MON_MIXED		= 2,
->> +};
-> 
-> Same comments from 3/6 apply here, you can drop the numbers (or keep only 0, be
-> consistent).
-
-Hi Gabriele,
-
-Accepted, has been taken in v3 too.
-
-> 
->> +
->>  /*
->>   * __ikm_read_enable - reads monitor's enable status
->>   *
->>   * __does not log errors.
->>   *
->> - * Returns the current status, or -1 if the monitor does not exist,
->> + * Returns enum rv_monitor_state, or -1 if the monitor does not exist,
->>   * __hence not logging errors.
->>   */
->>  static int __ikm_read_enable(char *monitor_name)
->>  {
->>  	char path[MAX_PATH];
->> -	long long enabled;
->> -	int retval;
->> +	char *buffer;
->> +	int enabled;
->>  
->>  	snprintf(path, MAX_PATH, "rv/monitors/%s/enable", monitor_name);
->>  
->> -	retval = tracefs_instance_file_read_number(NULL, path, &enabled);
->> -	if (retval < 0)
->> +	buffer = tracefs_instance_file_read(NULL, path, NULL);
->> +	if (!buffer)
->>  		return -1;
->>  
->> +	switch (buffer[0]) {
->> +	case '0':
->> +		enabled = RV_MON_DISABLED;
->> +		break;
->> +	case '1':
->> +		enabled = RV_MON_ENABLED;
->> +		break;
->> +	case 'X':
->> +		enabled = RV_MON_MIXED;
->> +		break;
->> +	default:
->> +		enabled = -1;
->> +	}
->> +
->> +	free(buffer);
->> +
->>  	return enabled;
->>  }
->>  
->> @@ -343,6 +369,8 @@ static int ikm_has_id(char *monitor_name)
->>   */
->>  int ikm_list_monitors(char *container)
->>  {
->> +	const char *set_to_string[3] = {[RV_MON_DISABLED] = "[OFF]",
->> [RV_MON_ENABLED] = "[ON]",
->> +		[RV_MON_MIXED] = "[MIX]"};
-> 
-> And here, you can format it nicer with clang-format.
-
-Yes, I have made it nicer in v3.
-
-The number of set_to_string[] entries was retained, as I noticed that
-removing them would trigger a checkpatch.pl warning.
+Acked-by: Sergio Melas <sergiomelas@gmail.com>
 
 Thanks,
-Wei
-
+Sergio
