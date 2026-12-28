@@ -1,119 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798498455;
-	b=16bRHkuTYAcY1wnFAM4W67nQ9P9hOLd6vFpbCfg7yzisSPKmuNyGywdU9yMFI9z2vJjX
-	 QyNmiunwm5OtpCXhqBELyC3Sqcg7kbg7AJVVWRtgqySRi1Msn0igcI+2NQEjMQ3oB9cKi
-	 lylsSiS5YwNOHsiv9iMbX0WR1RBV/fMnJYSrVW8K0ENECJYVEy+zd9hbykILb1o0gGGq1
-	 XxWHKqIgkuGX2OXHVbX4o4s1NLcD6H1MnCoGjgR4TpKAfoN17C3OM9iZP07LxMSwFfmBd
-	 cXe4KpFYmBFiavifAD6emfl9Khfzy74kRgIz1ZgLnaeWXYMiVjez8mxwm2DwoqhHgrg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498455;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZXva6vahXIVzLj34gkaqLtsJqLlUyvKzUpOEbjt/Y7g=;
-	b=K7ozDMG+WgkaN0G00oEQ9vqWhUjIkWqSOPRNsyJBsv4ufs1Ehgnyd0b+EuFHXFI1d06P
-	 RZG84OvUH+mKnkWIvlXert5h9qZyy2vOKi9sU/a55QYlClWWp1OMf/EUxsLhpDRjE5Nz3
-	 eS3gUbklPydxaK1nDBH7k+Y1mvff/GAmpyRq79UENycxpN3KYCo2ub9ovyaO5DCbwlG/O
-	 8MALFxFPXoCNnMuYb8of4B2148NU0n4+p7tPxuTmGip7c3SBPmMSirMrUc9OefYYEFfZu
-	 Dk84R6R1YIh2cToEcCyg7Hu+8bW3RRV/qjr2jfLmsj3ANdXilaYHAWo2dbIOvNm80oQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="W/ywL6Es";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.18
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010018.outbound.protection.outlook.com [52.101.61.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798498526;
+	b=JG/5Bd2bZqkzPtWtezjDduou8hAQmUveSbPvjqZsQsjNc1CuD8+6ukpw78UG3JV5Sb4v
+	 Gi3MIc7aw+d6K/XmuKD94fzbHKL/VOs0YTjJ0o/JrBcyY6A8ffKUulqlDYd1G9Rj0LpaE
+	 gqfGZG/EhTJ2q7RhPVu6A0RlLH+T5fTN5EkJLhZ40LfGI2E0VMeLbnW3wr9Ybt8mBcZeU
+	 AMATRMnfpiP2pLRJW4kczTg5Z/Df10TI8mSForh9eszrLI6ilQ3n42itGviIslqulPAzT
+	 TjTJfOyRsy3fwL2lwhNLd3LFscvQTuFfWoZjWp6Q5g+PJVCkhwREz+B90nVAeTTan/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498526;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=07NOUB4IDqIiX/qzzsUJD7u1x36MMTNPHW6uZHdRIUw=;
+	b=Ezq4pzVDzpbIuAPaaIWethOV+sUiwEUaxAFeGlkzOOsYJT22xLNbtiM6M0PC/KlmG4DS
+	 cnEXQdkqCa/+4u5vce2sp0mMbqtIIf0LqRehfrb2XW6diC2G7tvq+l4HZt6cHAOxnWxTV
+	 s7x298QPZj5WBSA7PmdzTILmUZb3R2x/mv+tNh73lyAwnBXYbmU8CkutzgaH4/pdX6ds4
+	 HxmEL7ECYHJSE7Z/hQNS+N4n+G/nMfy1wOjg1ygpp+0fgo0nuHgEovx3kTfo0vHCo3mlR
+	 xsjSB3KLHmm21SlGbjXHLC3BVgDNvMUyP0U50j5lFRa3VHIhdKWuxVI6zDgg17CT1vQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD24F606A31F;
-	Mon, 28 Dec 2026 22:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD24F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=W/ywL6Es
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qHKDO5jYITyYPF4CshmtUe+VqLZcZFefjDyqkAXfHjcaIGQ6vUrSiGHPKClCmKMeKV8xUEZhplrQpwWpM9y9wrXLtVdrhv6U2QbNxfhCPS43f0Ck59WZlZejPYg4QTWFiV0A9iHg8VN96BC4tqCfc1xP6pNIofiFOdJst/Z6rqXRdLbXUiF8JI0pyiY8h6btbKFfP3Rxs6kLvKTtS0JZjBeHIdBRUsn5BLjE+n75XXiq+QEwFf8NWoc8JFgypqlzIT7VN4CLMdV/psLxuu4LB+zUWmlx+bkpgIeQ/FC15GdURHX8XY3lxUbtsgGa6ffv9QDF172XuipWjgAUyNOKhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZXva6vahXIVzLj34gkaqLtsJqLlUyvKzUpOEbjt/Y7g=;
- b=djuHWWSBxTLezeQeyp4XohH74zFC5vzcwI7SKl3Tunk7T8wOhot0wjZnBAd8b55oLn2eJGzQUN4gdiW6bPWAKxZjX8Ag1iBpUzDjtSkAeGZ3qFutN5u+t7JCam4ICS82t5ivfU6z8yAvMisKQnQa82cEmAdmFzSL84RWETypSvf7DH7DSf4HBxQX+rQp5xfQ9jbXqizGZ04JmjSNyhDZH2r3kb5pqJ1JiY7Ey+riEM38YXFI4I11JBCmtX2H2EiKk9k/JUpUUHruDNrMKawj7o9Mll0bexeh+E5WyUoOqHrJnG1k4I9iT/Hsr131d5rZL0jsUlNH7ZLRifdKHJlb0Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZXva6vahXIVzLj34gkaqLtsJqLlUyvKzUpOEbjt/Y7g=;
- b=W/ywL6EsJwQtJBSR5Sc9M9Gp5YNg7JnTxCZDlmRrZcLdHb+i5boCDH6NYLhqcBDUWTTf6s1yJhYC69FksdwEWqMGQJGHK+Xz/qrQUOwc9z9qjyMAX3j8Jfrb7Q4xPiRbYibVE8RAyA39BsB5/ucdnZ5wKAjFlOhLJYtWhFCpjzDYccLjLa+kn5eOJlJPC0ySWTlMT9BCfo0AGi++DMjkmjsZiDMZnhsaHMGsPgCIFoKCadkJxwiNtotqM7egbcg21LN1iM5S2pg6vuwrs7OJh+vMC1WNQqsiK7ybz7VCQEE35qYq+nbOU9ZMKerrfxMZObUswLkOd1o9i27xyHiimQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5705.namprd12.prod.outlook.com (2603:10b6:208:384::5)
- by DM4PR12MB6181.namprd12.prod.outlook.com (2603:10b6:8:a9::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 22:54:04 +0000
-Received: from BL1PR12MB5705.namprd12.prod.outlook.com
- ([fe80::9f7b:f445:12f2:f2b4]) by BL1PR12MB5705.namprd12.prod.outlook.com
- ([fe80::9f7b:f445:12f2:f2b4%7]) with mapi id 15.21.0755.011; Mon, 28 Dec 2026
- 22:54:04 +0000
-Date: Mon, 28 Dec 2026 17:54:02 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: Mete Durlu <meted@linux.ibm.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365F3606A685
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 22:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 365F3606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f743644693so32204625ad.3
+        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 14:55:25 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798498524; x=1799103324;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=07NOUB4IDqIiX/qzzsUJD7u1x36MMTNPHW6uZHdRIUw=;
+        b=0zjq4AaGDNN9GLvKrrz87JvpRDSLsnGA8VOgK0hY6rko6wqO7RMh6MxM3j357ssNbs
+         lxcRvINlANf0WWQUx8PoV06rtELX0Tb5Q/nnewv6IhdxTbbg5J9+XyedFUErKBQZswA/
+         NLJSfD0sfD0wiJcvYU1K7KYI0Gl4dtl7KP0bR8wZgvG4dau7T5DLxEaPzDNo3EhMqd/H
+         0CeHArzKJ+Rc0Pkzx7/zjThUMBiHrN+CRK7ukE5IxW2hGLfnRwokfNzC4axHVBv6/5hy
+         LZ4U2LdC85ZHeRvkyYfCSC7Y0faULaUDmvkrNP2ivdsUVjBQniWXpex6W6vBAHKgyoba
+         ECXw==
+X-Forwarded-Encrypted: i=1; AL+hErE4lGBEAoJaf/tCBPXhbgU7x6io0qQnZXCXFmgOjLxty85NHE5JFyqCOZjEb9Nev6CsSEJaUqfgGgM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/vCN3sh7CNZ0FfHvQCtjnijtxa7f67ebq7Nrp9DjbsztuJMM3
+	9yjan5M7N0Mtn2Bizmg7BJYsWWytoJa+BkLCh0bpE3b3Og+PftCjFVRD
+X-Gm-Gg: AZFdTZcaSLaGqgsWZ9DN3VEVKAPaNdLfOZW14rHrE9mdvCOP8c4tle3H9LJwkRvXMaK
+	qJOtvFXUFGV+vEoWuvS2YYnZyicg6VjKNqim4v9aPGYKqNmq3ugCcn63N/gMI/+/a0d6HSisyL/
+	nBqgL/aDs8OisID48JjhztMwZYSYw8naz5ygjzxXbbtW2VJDE6lbxEdssoJ9M4QH1+hIgDiZHX0
+	qGrWFlkJHXJWnbdTyB6ZXqo7dz1HHf5G76RYaYxaVyZvTqiJrpK0BdpdkMiCYCA6I59vUjUE7T0
+	oGnCb0HeiHE+CxOzisZywXstgKNi+hpejdpDNe1x0xxXPleBQnwt/k/andEuu2JGu3Hegq1HcOY
+	q042y6nohIAxvyvyulSV137C4LLPaK2vVXCbq8uVSeE96MM7LGpWpblZftZgevy535TZAnAYaTm
+	brpCpTB5iF6OtuAxCPRN8owSvbv0Dj2EowJcKaoECrNccO89RhAcEdVftTIP60Mvk6U+DYq1EiX
+	6Ty5AH0W3q/vMJLd/QFt3YL1Ly/Ajz0Hz8bz69y555y9CzLLlQd3lHPYki5kIiHzf1058o9jPKc
+	syttt/UWvQyURhfwDmdzLe0ul1ai4zn9TC6j+UJWvGjIeE3I5rVE/kWNJU7JlX4SwZaGHdmSEw2
+	u
+X-Received: by 2002:a17:903:41c3:b0:2f5:9ff9:5c53 with SMTP id d9443c01a7336-2f7722fed95mr167266365ad.31.1798498523961;
+        Mon, 28 Dec 2026 14:55:23 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm178314165ad.53.2026.12.28.14.55.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 14:55:23 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
 	Thomas Gleixner <tglx@kernel.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Yury Norov <yury.norov@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Ilya Leoshkevich <iii@linux.ibm.com>,
-	Johan Hovold <johan@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-	Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/6] virt: steal_governor: restart sampling
- immediately after CPU hotplug
-Message-ID: <azLoigtCtgwjG1Zv@yury>
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-6-ynorov@nvidia.com>
- <742cee57-2622-4ea8-9f89-d034bef238b0@linux.ibm.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <742cee57-2622-4ea8-9f89-d034bef238b0@linux.ibm.com>
-X-ClientProxiedBy: IA4P221CA0005.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:208:559::10) To BL1PR12MB5705.namprd12.prod.outlook.com
- (2603:10b6:208:384::5)
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v3 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Tue, 29 Dec 2026 06:55:05 +0800
+Message-Id: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -123,216 +108,224 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5705:EE_|DM4PR12MB6181:EE_
-X-MS-Office365-Filtering-Correlation-Id: b2f92c75-7342-4c3f-18e7-08df65357890
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|10070799003|376014|7416014|366016|23010399003|1800799024|11063799006|4143699003|56012099006|261009223027099003|6133799003|18002099003|22082099003|261026130827099003|261026135527099003|261026121527099003|261026140227099003|261102123227099003|261022115727099003|261021130227099003|261028144727099003|261021135927099003|261021133027099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|261022113327099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Rl8G6MVTlye+opNenKtv8oqjzbfENhEz4hj/775+QR5j5TbtG8uCnfbcLSVOX92stou/7qq5V+VjzuYZ3Y58XSJCErpX8YyDoH4GpDbGO36Uz+BT2E9o+5vZhch46nf7aBKkGJ45rB3wEAKj2QWoTtPSbtLG45BFwVTcMQn1Zg7hjVttXApb7CskgpVLD/uayUtGxEDUtAsYDYVF0o2j9VT8HJVsyF0ex7lj7qv1zQUuNYjiCH3sp/GO0+NEK2GfgHpk0x52po/H7icvPnGmuLE2Acpb1cWCjNwVylNdsNllOTkcOhdKzaoPrIsZBItj5Nb8oHU1rnqpGCj3FRFwCXH0iPt5RJHmiFgBMV920YgLlLu3cgMek93UJuOWKELOz5JcYd3+YM1B8H8JR+mNrhOdxrUpQwVWmeHAMe9L1T39b7tWxztllXZl34tD2SkoAj5e7iNaS4TOpGfk6pd5zuaj6h4E6QikzrCwQGT7Hdn6wm7C/Wp9GQ+yO75knBRvJZEyLqI1iiAHkhpwQvRVykl+2vb5NWLeJqwM+YAlbrFQEuYddXhF9XtH64Iffbkxv9V0osttxBoxlPdS33daffV6Mcz4M2HNWc6MkeJZKVN8pr4EKCdcdjWr8RA1te+ZmG5oxrInnc5zje8cu6x2xnwV9fCkEWf3ClYRu06dS+w=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5705.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(10070799003)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(56012099006)(261009223027099003)(6133799003)(18002099003)(22082099003)(261026130827099003)(261026135527099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022115727099003)(261021130227099003)(261028144727099003)(261021135927099003)(261021133027099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022113327099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?pnu+afMDGNi/R9WbYWOY3vxLUqbCymtCFm7UouAjVpNfY0UlEKjX42XQanXQ?=
- =?us-ascii?Q?NUTKVatxmgk+JKiAegEPE9q5Qy48mWNgcRr26DbjUuya1xOXz+gsaWJqI/Jh?=
- =?us-ascii?Q?LiMsm379mR933Wl62i0V5X++hBfXVwnqOsaJx9WABjxNMjGcR8T0an5+Yov3?=
- =?us-ascii?Q?HdurzZ7fgdI62A8lUoKeh/Aka7pcfOdt4Xp0L6JPsNiyXHxiENkOMB8KxnaC?=
- =?us-ascii?Q?HU5H7e7HFTuHt7Z0X9NuhXuqPkjyRvgYOd9KwYyZuXPyd/wzwg0v8JNOEiJd?=
- =?us-ascii?Q?wS6wiqD1CnqthQiDTKWQm5DpWundA3IaKbSg8ddFDTs/AqJBR3HisTti9Gn/?=
- =?us-ascii?Q?MazFlfwMm1LDzTKlLhSOovm83kGYR9PJH8NXzn4DQfzObeqztakc0KKoj7nL?=
- =?us-ascii?Q?fZndQ1ohbRldExVmgzffPqmmiDJn+z0P3o1iPl/0Xnx3SRdsC8GS68oxDjnh?=
- =?us-ascii?Q?POPCn+NbconbZMX7IvxivNpJRFT/BZvAXZGypvAASL9IvKZym5Rnkx6LWiWH?=
- =?us-ascii?Q?PQ93IGP4Rbp/7R5z2xzH83Va4Zze5Chs5S5I9k/qBxab+KRKi1Bw5JJLu1iB?=
- =?us-ascii?Q?CRXQeJ4OfliJ0geBhTS+Z65ZpkBOgs4DMfBY5/z0S+P8VcnWGpaX6wHFEP0N?=
- =?us-ascii?Q?rQHxqo22V4O5PRKgAvUC4GpEcHkvMm3TkUrECiYX/ynhYOFe1UVM+91prcVO?=
- =?us-ascii?Q?K/LTlI4LHvYWArj8AOdj3VfANE4HeiFuqx20QfBhJcmY3gw/tDu7aeaWWUu0?=
- =?us-ascii?Q?Ip7KoiEAp1QD6W/+5NfAK11SUJ4bYIQUt/e0UxoNRGieYw0jgnX6fnMsX9wj?=
- =?us-ascii?Q?Mu2dA1/KFmHYwdWqzvw3BXC/Tr90wFoE0csobTXDZOZRBF2kbuk09N+Fqsum?=
- =?us-ascii?Q?twxHA39R2Rqbf3Bmo1baRIAN0Q1ZwL+XZl2OEvIZMsNJJMIMsZrGmTxA+1DN?=
- =?us-ascii?Q?M1so6VJG2HXL9dp+oiI9xm3f+HgkmfOab9iOihhxZwlgSgzxFNv26PDJrPF5?=
- =?us-ascii?Q?7zMboJSbr7qbIQwvRvzzasVhBOZxqdWOi+LRCiVcCqaYXTbNwzaKCC9DPjgu?=
- =?us-ascii?Q?hU1y49LB1rAa13PpYC5xAu73w6Gx5sMc4E8TUWjSOqgF8XThqqjoB4pPB5j3?=
- =?us-ascii?Q?Xav67o09tBz3Ylkco5VTINzadKp0GJeqb71N0zTfJbQvwGuNhvlQsAZ449a4?=
- =?us-ascii?Q?zaVLcCN1B4NXwb0Wbq9epXnH0Fi+46pNOKVXXPpOf5gTLemCkEaA2zGeAUTK?=
- =?us-ascii?Q?eIQSvZDIhN3kjxXFM0ODLC5gua+zvfhJhHX8vgaFStZ4di4Xd7Aqz1e2MjVZ?=
- =?us-ascii?Q?T4hNkmyxz3j6ArDHCrLG1UGr4uYI2TolPz4DGaF9uEli+J+gL9WGgNgjzM0h?=
- =?us-ascii?Q?kphuTZLgOfHNLjs1m0+8jB2zloX9sEIhiPEx2wvuUgVaimbU5GY1yRyzfv0p?=
- =?us-ascii?Q?NLBeehEIrUlggU6a+pg4HQmrRueL8QDgd8acwNP3Gj49w7Q6tqA0SQ7EJyA6?=
- =?us-ascii?Q?d3/7rBTcDD/H51493honUGI/MCEN2srtc+9AM9ZDYNqhjtIQFJYKUowmLgn8?=
- =?us-ascii?Q?p9Ub3gDrw15QnD6BkH1iAgWVOMf8tmWTsJ1mK3oA9djoCKgYwh4O/pr5cbCC?=
- =?us-ascii?Q?aOZaNxAu0dzIKIB2SwsZU0uV2gUtjnp4w8wo9pUbyPAm/4hcjZjRvmom21gG?=
- =?us-ascii?Q?H7y0k4c6yZ8E117JNn8JbMSOHBQUZZBi2aLV9tUFXgI9xWOE4p9uY+QDVO38?=
- =?us-ascii?Q?G8Y2a5R9qLYGyPArN6lO7LEf6C+hJi5DDHsnOUu/HtYn0VqBjqin?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b2f92c75-7342-4c3f-18e7-08df65357890
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5705.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 22:54:04.1440
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wmktZ6ODVzh088LBrMiHUML5xopubNJalfWCgW8hPZUIhUDMMhso4CRlykMDLDSmBxV6jrHqaqW7U9QB+7S/KA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6181
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 10:25:00AM +0100, Mete Durlu wrote:
-> On 15/12/2026 03:24, Yury Norov wrote:
-> > CPU hotplug between samples can distort the calculated steal ratio because
-> > the governor divides accumulated steal time by the current active CPU
-> > count, even when that count changed during the sampling interval.
-> > 
-> > Checking num_active_cpus() doesn't account for cases where CPUs go online
-> > and offline such that the total number of active CPUs doesn't change. So,
-> > implement the sampling restart on hotplug event.
-> > 
-> > Drop "stopping" from the error messages. The worker returns without
-> > requeueing itself, but a later CPU hotplug event can queue it again
-> > and restart sampling.
-> > 
-> > On my VM with four or eight vCPUs, steal normally hovers around 3%.
-> > Offlining half the vCPUs repeatedly triggered the governor.
-> > 
-> > For example, assume a constant 3% steal rate on each CPU, with four active
-> > CPUs for 900ms followed by two active CPUs for 100ms. The accumulated
-> > steal time is:
-> > 
-> >      4 * 900ms * 3% + 2 * 100ms * 3% = 108ms + 6ms = 114ms
-> > 
-> > The elapsed time is 1000ms. Using the final count of two active CPUs, the
-> > governor calculates:
-> > 
-> >      114ms / (2 * 1000ms) = 5.7%
-> > 
-> > This exceeds the default 5% high threshold, even though the actual steal
-> > rate stayed at 3%. Using the CPU counts over the whole interval gives:
-> > 
-> >      114ms / (4 * 900ms + 2 * 100ms) = 3%
-> > 
-> > To reproduce this, pin four busy vCPUs of a QEMU/KVM guest to separate
-> > host CPUs and run a competing task on each host CPU for 3.4ms every
-> > 100ms. Offline two vCPUs about 850ms into a one-second sampling
-> > interval.
-> > 
-> > The following table shows the steal ratio calculated by the original
-> > governor (Current), the ratio weighted by the time each CPU was active
-> > (True), and the first complete sample after hotplug with the fix applied:
-> > 
-> > 	Current   True   This fix
-> >    1.	   5.98   3.24       3.42
-> >    2.	   6.01   3.32       3.52
-> >    3.	   6.40   3.46       3.31
-> >    4.	   6.11   3.35       3.27
-> >    5.	   6.34   3.43       3.42
-> > 
-> > The original governor dropped one of the two remaining preferred CPUs
-> > in all five runs. With the fix applied, both remained preferred.
-> > 
-> > Fixes: 27d47ebce4d6 ("virt/steal_governor: Implement steal_governor policy loop")
-> > Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> > ---
-> >   drivers/virt/steal_governor.c | 41 ++++++++++++++++++++++++++++++-----
-> >   1 file changed, 36 insertions(+), 5 deletions(-)
-> > 
-> > diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> > index 311bd1ea0f20..3d35b242c863 100644
-> > --- a/drivers/virt/steal_governor.c
-> > +++ b/drivers/virt/steal_governor.c
-> > @@ -14,6 +14,7 @@
-> >   #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-> >   #include <linux/cleanup.h>
-> > +#include <linux/cpuhotplug.h>
-> >   #include <linux/cpuhplock.h>
-> >   #include <linux/cpumask.h>
-> >   #include <linux/init.h>
-> > @@ -41,6 +42,8 @@ struct steal_governor {
-> >   	unsigned long		delay;
-> >   	unsigned int		high_threshold;
-> >   	unsigned int		low_threshold;
-> > +	int			hp_state;
-> > +	bool			sample_invalidated;
-> >   	struct delayed_work	work;
-> >   };
-> > @@ -196,12 +199,12 @@ static bool preferred_cpus_valid(void)
-> >   	lockdep_assert_cpus_held();
-> >   	if (cpumask_empty(cpu_preferred_mask)) {
-> > -		pr_err("empty preferred mask. stopping\n");
-> > +		pr_err("empty preferred mask\n");
-> >   		return false;
-> >   	}
-> >   	if (!cpumask_subset(cpu_preferred_mask, cpu_active_mask)) {
-> > -		pr_err("preferred: %*pbl is not subset of active: %*pbl, stopping\n",
-> > +		pr_err("preferred: %*pbl is not a subset of active: %*pbl\n",
-> >   		       cpumask_pr_args(cpu_preferred_mask),
-> >   		       cpumask_pr_args(cpu_active_mask));
-> >   		return false;
-> > @@ -210,6 +213,13 @@ static bool preferred_cpus_valid(void)
-> >   	return true;
-> >   }
-> > +static int hotplug_callback(unsigned int cpu)
-> ^
-> 
-> Would it make sense to use a more descriptive and unique
-> name for the hotplug callback?
-> Something with "steal_governor_" prefix maybe?
+On arm64 servers running Linux mainline (v7.4-20045-ga79543c10b20, commit
+a79543c10b20) with the Buddy hardlockup detector, SDEI cross-CPU NMI
+service (drivers/firmware/arm/sdei_nmi.c), and SBSA GWDT resume WOR
+restoration (commit 2c79eb9cc6b6 ("watchdog: sbsa_gwdt: restore WOR on
+resume")), several structural blind spots and lifecycle gaps remain:
 
-Static functions don't pollute symbol tables. But if you insist, I
-don't mind.
+  - Touch livelocks: IRQ-disabled loops calling touch_nmi_watchdog()
+    can blind the hardlockup detector indefinitely.
+  - Virtualized guests: arm64 lacks kvm_check_and_clear_guest_paused()
+    and can emit false-positive lockups after host steal bursts.
+  - Panic/kdump window: hardware watchdogs such as sbsa_gwdt lack
+    WDOG_STOP_ON_PANIC to avoid resetting the machine mid-kdump after
+    a kernel panic.
+  - CPU hotplug stalls: wait_for_ap_thread() waits indefinitely without
+    reporting the stuck cpuhp step name or dumping the wedged AP stack.
+  - PMU counter contention: pinned userspace cycle events can steal
+    PMCCNTR_EL0 when CONFIG_HARDLOCKUP_DETECTOR_PERF is enabled.
+  - Idle / nohz_full blind spots: remote hardlockup reports omit target
+    idle/tick context, and isolated nohz_full cores lack a zero-jitter
+    external heartbeat watchdog.
 
-> > +{
-> > +	sg_ctx.sample_invalidated = true;
-> > +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, 0);
-> > +	return 0;
-> > +}
-> > +
-> >   static void steal_governor_loop(struct work_struct *work)
-> >   {
-> >   	u64 curr_steal, delta_steal, delta_ns, steal_ratio;
-> > @@ -225,6 +235,11 @@ static void steal_governor_loop(struct work_struct *work)
-> >   	sg_ctx.steal = curr_steal;
-> >   	sg_ctx.time = now;
-> > +	if (sg_ctx.sample_invalidated) {
-> > +		sg_ctx.sample_invalidated = false;
-> > +		goto requeue_work;
-> > +	}
-> > +
-> >   	/*
-> >   	 * steal_ratio = (delta_steal * 100*100)/(delta_ns * num_cpus())
-> >   	 * To avoid possible overflow, divide the denominator early.
-> > @@ -246,11 +261,14 @@ static void steal_governor_loop(struct work_struct *work)
-> >   		return;
-> >   	}
-> > -	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
-> > +requeue_work:
-> > +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, sg_ctx.delay);
-> >   }
-> >   static int __init steal_governor_init(void)
-> >   {
-> > +	int ret;
-> > +
-> >   #ifdef CONFIG_XEN
-> >   	if (xen_initial_domain()) {
-> >   		pr_err("Cannot load in Xen Dom0 (Host OS). Driver is for guests only.\n");
-> > @@ -265,8 +283,20 @@ static int __init steal_governor_init(void)
-> >   	}
-> >   	INIT_DELAYED_WORK(&sg_ctx.work, steal_governor_loop);
-> > -	sg_ctx.steal = get_system_steal_time();
-> > -	sg_ctx.time = ktime_get();
-> > +	/* Lock to prevent unobserved hotplug event during setup. */
-> > +	scoped_guard(cpus_read_lock) {
-> > +		sg_ctx.steal = get_system_steal_time();
-> > +		sg_ctx.time = ktime_get();
-> > +		sg_ctx.sample_invalidated = false;
-> > +		ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_ONLINE_DYN,
-> > +							 "virt/steal_governor:online",
-> > +							 hotplug_callback,
-> > +							 hotplug_callback);
-> 
-> ^
-> checkpatch.pl warns for alignment with parentheses here.
-> 
-> With or without addressing the comments above,
-> 
-> Reviewed-by: Mete Durlu <meted@linux.ibm.com>
+This v3 7-patch series closes each gap without touching steady-state hot
+paths, updates sysctl/kernel-parameter documentation, and adds 11
+per-patch KUnit unit/white-box tests plus deterministic LKDTM
+fault-injection triggers.
+
+Changes in v3 (addressing Sashiko v2 review feedback and multi-domain audit):
+  - Patch 1: Track per-CPU watchdog_hardlockup_touch_exhausted and charge
+    intermittent hrtimer_interrupts_missed against the touch budget (with
+    signed-to-unsigned clamping on raw_missed > 0) so runtime budget
+    increases take effect cleanly without overflow/underflow; pair
+    smp_load_acquire() / smp_store_release() on
+    watchdog_hardlockup_buddy_grace across buddy CPU hotplug handoff and
+    wrap cross-CPU accesses to hrtimer_interrupts_saved,
+    hrtimer_interrupts_missed, and watchdog_hardlockup_warned in
+    READ_ONCE()/WRITE_ONCE().
+  - Patch 2: Provide standalone arch/arm64/include/uapi/asm/kvm_para.h
+    without defining _ASM_GENERIC_KVM_PARA_H; gate
+    kvm_check_and_clear_guest_paused() strictly on pv_time_active and
+    stolen_time_region->kaddr so Xen arm64 guests (!pv_time_active) do
+    not misclassify vCPU offline duration as a host pause burst; bracket
+    per-CPU stolen-time baseline initialization/reset around reg->kaddr
+    publication/unpublication under local_irq_save(); accumulate
+    consecutive >75% steal intervals up to thresh_ns while rejecting
+    sustained moderate overcommit; call rcu_cpu_stall_reset() alongside
+    local per-CPU watchdog touches to satisfy check_cpu_stall()'s
+    pre-call jiffies_stall cmpxchg contract and cross-caller steal-delta
+    consumption while omitting unrelated global clocksource and
+    hung-task resets.
+  - Patch 3: Embed per-device wdd->panic_nb on panic_notifier_list
+    (registered at the end of ___watchdog_register_device() and
+    unregistered in __watchdog_unregister_device()) for safe
+    CONFIG_WATCHDOG_CORE=m / driver module unload; clear WDOG_ACTIVE on
+    successful atomic panic stop without invoking tracepoints in atomic
+    panic context or altering watchdog_start(), and drop redundant
+    pr_fmt prefix.
+  - Patch 4: Measure elapsed stall seconds from ktime_get() rather than
+    summing timeout intervals; clamp timeout_sec to MAX_JIFFY_OFFSET / HZ
+    in unsigned long; record st->active_state in cpuhp_invoke_callback()
+    so wedged bringup/teardown callbacks report the active step; dump
+    idle_thread_get(cpu) (with a separate 3-attempt cap) when
+    !cpu_online(cpu) during offline teardown stalls.
+  - Patch 5: Maintain armpmu->irq_is_nmi via armpmu_update_irq_nmi()
+    across armpmu_register(), arm_pmu_acpi_associate_pmu_cpu(), and
+    armpmu_free_irq() so ACPI systems (where struct arm_pmu is allocated
+    after IRQ parsing) neither dereference NULL *armpmu nor leave
+    irq_is_nmi unset; require at least 2 GP counters when redirecting
+    64-bit cycle events to chained counters on pre-FEAT_PMUv3p5 PMUs and
+    reject 64-bit direct user-read (rdpmc) cycle events that cannot be
+    chained; keep PMCCNTR_EL0 reserved across
+    lockup_detector_reconfigure() and CPUHP_AP_PERF_ONLINE..
+    CPUHP_AP_WATCHDOG_ONLINE windows, cover nmi_watchdog=r11 and
+    fallback_wd_hw_attr, and resolve raw_smp_processor_id() for
+    task-bound (cpu == -1) events scheduled onto isolated CPUs outside
+    watchdog_cpumask.
+  - Patch 6: Drop the illegal-WFI heuristic classifier and keep concise
+    remote (idle_cpu=%d, tick_stopped=%d) context; eliminate preemptible
+    housekeeping_any_cpu() calls and replace WQ_UNBOUND delayed_work
+    with an on-demand 1 Hz DEFINE_TIMER(watchdog_nohz_mon_timer) pinned
+    via add_timer_on() onto an online non-monitored housekeeping CPU
+    (migrating off newly registered or offlining CPUs) paired with
+    DECLARE_WORK(watchdog_nohz_mon_work) on per-CPU system_long_wq;
+    serialize all (sysctl_watchdog_nohz_thresh, watchdog_nohz_hb_mask,
+    watchdog_nohz_mon_armed) transitions under raw_spinlock_t
+    watchdog_nohz_mask_lock; use unsigned long heartbeat counters and
+    export watchdog_nohz_heartbeat_is_registered() and
+    watchdog_nohz_heartbeat_thresh().
+  - Patch 7: Remove debugfs watchdog_bench microbenchmark code from KUnit
+    (keeping 11 focused KUnit unit/white-box tests using
+    VISIBLE_IF_KUNIT / EXPORT_SYMBOL_IF_KUNIT with depends on
+    WATCHDOG_CORE || !WATCHDOG_CORE); mask both PSTATE.I and PSTATE.F
+    (msr daifset, #3) in HARDLOCKUP_DAIF and HARDLOCKUP_WFI on arm64
+    (reporting XFAIL on non-arm64); serialize CPUHP_AP_STALL via
+    lkdtm_cpuhp_stall_lock and guard NOHZ_HB_STALL against pre-existing
+    registrations.
+
+Changes in v2 (addressing Sashiko v1 review feedback):
+  - Patch 1: Default watchdog_touch_budget to 0 (opt-in) to preserve
+    the legacy touch_nmi_watchdog() contract; scale the budget by
+    watchdog_hardlockup_miss_thresh so buddy and perf modes align;
+    avoid 3x hardlockup_count inflation after exhaustion; clear
+    watchdog_hardlockup_warned on touch recovery/grace handoff; remove
+    remote touch_consec write race; pass sampled hrint to update_reset;
+    use SYSCTL_ONE_HUNDRED.
+  - Patch 2: Provide arch/arm64/include/uapi/asm/kvm_para.h instead of
+    generic-y wrapper; guard with CONFIG_PARAVIRT; call
+    paravirt_steal_clock(); initialize/reset per-CPU steal baseline at
+    CPU online/down_prepare under local_irq_save(); require high steal
+    burst ratio (overflow-safe) so moderate overcommit does not mask
+    real stalls.
+  - Patch 3: Separate WDOG_ATOMIC_PANIC_STOP from WDOG_STOP_ON_PANIC so
+    watchdog.stop_on_panic=1 never invokes sleeping/locking ops->stop()
+    callbacks; register panic_nb at priority INT_MAX; log effective
+    WDOG_STOP_ON_PANIC status in sbsa_gwdt_probe().
+  - Patch 4: Re-read cpuhp_ap_timeout inside the loop with overflow-safe
+    clamping; guard trigger_single_cpu_backtrace() on cpu_online(cpu)
+    and cap retries to 3; also dump st->thread via sched_show_task();
+    annotate st->state read with data_race().
+  - Patch 5: Make reserve_cycle_for_watchdog read-only (0444); gate on
+    NMI delivery capability and presence of GP counters; use
+    !is_default_overflow_handler() and permit PERF_TYPE_RAW cycles
+    (nmi_watchdog=r11).
+  - Patch 6: Decouple nohz_full heartbeat monitoring from
+    watchdog_timer_fn() and CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER
+    into an on-demand 1 Hz monitor under CONFIG_LOCKUP_DETECTOR running
+    in process context; track registered CPUs in a hotplug-gated cpumask
+    with unified lock ordering; use per-CPU WRITE_ONCE() instead of
+    atomic64_inc(); guard KUnit-only helpers with
+    #if IS_ENABLED(CONFIG_KUNIT); add proc_watchdog_nohz_thresh().
+  - Patch 7: Update KUnit tests for overcommit, atomic-stop, and raw
+    watchdog cycle event checks.
+
+Architecture compatibility:
+  - Baseline: complies with the arm64 single-image model and runs on
+    ARMv8.0-A and later without compile-time architecture version gates.
+  - FEAT_PMUv3p5 (ARMv8.5+): arm_pmuv3 probes 64-bit counter support at
+    runtime via armv8pmu_has_long_event(). On pre-ARMv8.5 PMUs, standard
+    CPU_CYCLES events fall back to GP counters (requiring >= 2 GP
+    counters for 64-bit chained counters) while 64-bit direct user-read
+    (rdpmc) cycle events return -EOPNOTSUPP/-EAGAIN rather than
+    truncating; arm_pmuv3.reserve_cycle_for_watchdog=0 restores the
+    legacy PMCCNTR_EL0 allocation policy if needed.
+  - PV_TIME_ST / firmware / GIC: kvm_check_and_clear_guest_paused()
+    short-circuits via static_branch_unlikely(&paravirt_steal_enabled)
+    and pv_time_active on bare metal or hypervisors without SMCCC
+    PV_TIME_ST (such as Xen). GICv3 Pseudo-NMI, EL3 SDEI v1.0, and SBSA
+    GWDT are probed/enabled on demand and do not block platforms lacking
+    them.
+
+Testing:
+  - Build: 5-matrix arm64 cross-compile with KCFLAGS="-Werror" passed
+    cleanly across (1) Buddy + KUnit + ACPI + PREEMPT + DEBUG_PREEMPT
+    full Image/vmlinux, (2) Perf NMI + KUnit + ACPI + PREEMPT +
+    DEBUG_PREEMPT full Image, (3) SOFTLOCKUP_DETECTOR=n + KUNIT=n +
+    SYSCTL=n, (4) LOCKUP_DETECTOR=n + PARAVIRT=y + ARM_PMUV3=y + ACPI=y,
+    and (5) full arm64 defconfig.
+  - KUnit: watchdog-hardlockup-debug suite passed 11/11 on QEMU arm64
+    under CONFIG_DEBUG_PREEMPT=y (pass:11 fail:0 skip:0 total:11).
+  - Fault injection: 12 live QEMU arm64 EL3/SDEI/SBSA-GWDT scenarios
+    (13/13 total runs with KUnit, zero DEBUG_PREEMPT or atomic warnings)
+    verified WFI idle/tick diagnostics, no-pseudo-NMI buddy+SDEI,
+    nmi_watchdog=0 sysrq/GWDT, nohz_full=2-3 heartbeat stall detection
+    & clean unregistration, PMU pinned-buddy & perf PMCCNTR_EL0
+    reservation, early-boot GWDT handoff, cpuhp AP stall task dump +
+    NMI backtrace, s2idle suspend/resume GWDT, panic stop_on_panic +
+    ramoops persistence, touch-budget exhaustion & budget=0 negative
+    control, DAIF PSTATE.I/F SDEI penetration, and all-CPU freeze
+    WS0/EL3 FIQ/BERT recovery.
+  - Static checks: scripts/checkpatch.pl --strict (ignoring
+    FILE_PATH_CHANGES) passed on all 7 commits with 0 errors,
+    0 warnings, 0 checks; scripts/kernel-doc -none reported 0 warnings.
+
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
+
+ .../admin-guide/kernel-parameters.txt         |  48 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  33 +
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  32 +
+ arch/arm64/include/asm/paravirt.h             |   9 +
+ arch/arm64/include/uapi/asm/Kbuild            |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h        |  11 +
+ arch/arm64/kernel/paravirt.c                  | 168 ++++-
+ drivers/misc/lkdtm/bugs.c                     | 139 ++++
+ drivers/perf/arm_pmu.c                        |  39 +-
+ drivers/perf/arm_pmu_acpi.c                   |   1 +
+ drivers/perf/arm_pmuv3.c                      |  69 +-
+ drivers/watchdog/sbsa_gwdt.c                  |  12 +-
+ drivers/watchdog/watchdog_core.c              |  76 +++
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  52 ++
+ include/linux/perf/arm_pmu.h                  |   2 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/watchdog.h                      |  30 +
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 129 +++-
+ kernel/watchdog.c                             | 634 +++++++++++++++++-
+ kernel/watchdog_kunit.c                       | 452 +++++++++++++
+ kernel/watchdog_perf.c                        |  62 ++
+ lib/Kconfig.debug                             |  15 +
+ 25 files changed, 1982 insertions(+), 57 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
+
+-- 
+2.32.0
+
