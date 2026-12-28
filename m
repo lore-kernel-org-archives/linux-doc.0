@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462423;
-	b=f14i5Ad3obso8j/pxvcuIhWHRvByEJ1osxf1neoTShHgCV/oaTQWUvALSl4DdzJVVbFh
-	 UpgLxlMUjLaFAV6tkQSHgI+yY8/P/CmjXNHZsPaMT/mx8HK/YJgAXDfbFJCYIfptMwdey
-	 DfhDaWMmzYPiBnkFwQe5q92W+5znhg8KtNRokTm3HGREKAk6v6se/wFrJGU2SILLF68mH
-	 WKThQZkCyOMcNDAaP2PuGa2kqFPEkR7YyMXImOR+rbe1pbX8e89hwYnZbwe2ORGDRdNz8
-	 cu5pMCrXOxO3xnChqoQLqHu1MqDBgaJlLyZisT7jZDJvcbSA2GOjHOu5yGFz1dDZB4w==
+	t=1798462453;
+	b=hsl/romv+m0o/w5C1S97zFSGMokgTTwoP9C6nqikOBxoaaONTr6Exa6pYD36N58aCL80
+	 FNAoM8QazxPpMZYzn/cBvEUdRw6Kx1K4BoPz45s4xws+Fc0pE6EElesu/tnJOoy18SQ96
+	 zVJQpam0SPb3ZQVaqPD+8i7B3FWSiMNil9HAHueTK0eu+PaQA5Fzbayz2RtTCxr5pw54D
+	 2afAv9ZIHyrudZpcScEvd9z3a/57h+HBL13Wr3QtCLZVJgLutoi6SETJQaNwTXNC1R2Sr
+	 Mm+U53Y03gCBBxdk8aXXEcMeIX7CWOHYdapO7hazUcR846z7RC6H94y0gF03JDeQARg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462453;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=CnyI5/15yaeyZ3KqWuFHEfsJoAbXvaLG8f0Mc9thJKs=;
-	b=Nh/swR7J7pwp25vpCiJogRHDNCsRLoQwifDblj7FVLWqIDlzDUqvnj2O2TFPa2ZjgJzi
-	 uady1YoFcCmu8NRi22KVg2J0TEBGIjwofRwwSI443wYvcfBVq4oGKUFk2+2wGhKGnUOq5
-	 hZ3QRufDd9YNeq4t27bvmXxwGdCkw5Z8OtBc7UJyVWU7+MiXfSkVYt+LgX/LvRJOOpEYG
-	 qkqsJkJnekmsqpFBSbXbLYLLsr+01Oz0A49qbkyw9ew3Xit08G4rhzW4T2uMOP/0vUxOh
-	 ssRrXTFZDibxYO5dgNjpQ/9KnLSO6D6AUNcs4Ru8UHZWEV9N7zGgdlCfqHBCIcrRx+g==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=l9Z3N6He4Bxk+8XZfvBO/38FwL1salVjMYSUkxxw2vM=;
+	b=X0yBI2MsnUKzX4+WfJoKZaqA3JKceoOAZG0S4sGWPSLJIGbI7XNy+wUaED0TLSKo6fIt
+	 k2nwp5fz6CkXbITuxdTnIIAFZHzbReXtFnMCuK9JJR04SsjN9FmVJ9w92A7SZLlzSHxdE
+	 4o3zfM3OHvyRY//Jr1dlugOBfanBfrusRa15AQtc5YX1A3AJmh9wWxotZIxP83CeEMybm
+	 f4kCi3tuSPChKqjmLTBwZbAZZkyWiH2rQPySCwcNDw2WnKfdJPgSmWnRm48b7Dcx3vmSL
+	 prTuRLjjYwArEMvxh9VNC5eume8SDt/7KESA3nOoRdqNFAXh9FrRYgyLPMA8Zvpzr+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="l/styokT";
-	arc=none smtp.remote-ip=95.215.58.29
-Received: from out-29.mta1.migadu.com (out-29.mta1.migadu.com [95.215.58.29])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MDZvzYzp;
+	arc=none smtp.remote-ip=91.218.175.179
+Received: from out-179.mta0.migadu.com (out-179.mta0.migadu.com [91.218.175.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E68606A69E
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 12:53:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03E68606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CF8606A682
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 12:54:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12CF8606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l/styokT
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MDZvzYzp
 X-Envelope-To: linux-doc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=rUalcfLLeDRDDHwQXkPNoOcWDQ3fgE4K96J5BsKcQEs=;
+DKIM-Signature: a=rsa-sha256; bh=rdZAhL/UP6+XGH8PG3WqOT9f+PUYU3S42QMdrLh3Flo=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462420; v=1; x=1799067220;
- b=l/styokT076ZD/dO7I3izVpNp5e+1E2ZtfTIdIrROBICYW5YJq1nSTgnJYkUXAw9sHMpiv07
- LS/65PRjGJJbQH24kZUj45G19lIhd6OWH9nN8hJkvb0d43kKqnVKGaNNmoxwNbqm77lrSPTi0WF
- zDGBV+1SdlflpMOzMbQwCqEc=
+ t=1798462449; v=1; x=1799067249;
+ b=MDZvzYzpeOhwsNERVexnbrz/qBzmc86PiNFaRt7AUoP+Do7JjKetwqVqOOkFbYYvEIFx23oY
+ vrMnMUfivGOx49Kl7dO7VzV48Iyc6Am8NmmzkRVjDZZxe2Zy6dsQeEDUOMUEjdOVZQuiuFMVDtq
+ dcCM0rVJvI8K2yaeBySirXVA=
 X-Envelope-To: linux-doc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ee92bd0c24b90185;
-	Mon, 28 Dec 2026 12:53:40 +0000
-X-Mizu-Trace-ID: ee92bd0c24b90185
+Received: by smtp.migadu.com with ESMTPS id 90a5ab44b3bb9187;
+	Mon, 28 Dec 2026 12:54:09 +0000
+X-Mizu-Trace-ID: 90a5ab44b3bb9187
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 20:53:31 +0800
+Date: Mon, 28 Dec 2026 20:54:01 +0800
 From: Weijie Yuan <weijie.yuan@linux.dev>
 To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
 	Dongliang Mu <dzm91@hust.edu.cn>,
 	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
 Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 00/38] zh_TW process dir update
-Message-ID: <cover.1798459083.git.wy@wyuan.org>
+Subject: [PATCH 01/38] docs/zh_TW: process: sync 1.Intro.rst with the English
+ original
+Message-ID: <fb726e98d603a89cd695278dc880033c33299d9d.1798459083.git.wy@wyuan.org>
+References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -63,141 +66,91 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
 
-This series aims to replace these two series as it combines them with
-some tweaks for consistency:
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-1. https://lore.kernel.org/linux-doc/20261123110217.170025-1-chenyou910331@gmail.com/
-2. https://lore.kernel.org/linux-doc/20261123110637.172045-1-chenyou910331@gmail.com/
+Re-check the whole translation against the current English text.  The
+only English change since the last sync,
+commit 4a0be1a25d98 ("Documentation: process: Capitalize Git, Quilt, and
+Mercurial consistently"), capitalizes "Git", which the translation
+already does.
 
-All the tweaks are marked in the changelogs with Chen-Yu's ack via other
-channels. But of course yes, Chen-Yu will give an ack here, I assume :).
+While at it, fix a few translation errors:
 
-While I do have some thoughts about these kind of verbose changelogs,
-let's push this forward and leave them later, instead of nitpicking.
+ - "language" in "with, optionally, language allowing distribution
+   under later versions of the GPL" means license wording, not a
+   (natural) language; translate it as 條文.
+ - "false economy" was translated literally as 在經濟上是錯誤的;
+   use 因小失大 to convey the idiom.
+ - Restructure the broken sentence about code that cannot be
+   contributed.
+ - Add the missing "too" (也) in the embedded systems paragraph.
+ - "3-clause BSD" was carried over as 3子句BSD, which reads like a
+   literal translation; use 三條款BSD授權條款.
 
-Sending from my linux.dev address as my domain have a limit on the
-sending rate.
+update to commit 4a0be1a25d98 ("Documentation: process: Capitalize
+Git, Quilt, and Mercurial consistently")
 
- [01/38] docs/zh_TW: process: sync 1.Intro.rst with the English original
- [02/38] docs/zh_TW: process: sync 2.Process.rst with the English
-         original
- [03/38] docs/zh_TW: process: sync 4.Coding.rst with the English
-         original
- [04/38] docs/zh_TW: process: sync 5.Posting.rst with the English
-         original
- [05/38] docs/zh_TW: process: sync 6.Followthrough.rst with the English
-         original
- [06/38] docs/zh_TW: process: sync 7.AdvancedTopics.rst with the English
-         original
- [07/38] docs/zh_TW: process: sync 8.Conclusion.rst with the English
-         original
- [08/38] docs/zh_TW: process: sync code-of-conduct-interpretation.rst
-         with the English original
- [09/38] docs/zh_TW: process: sync code-of-conduct.rst with the English
-         original
- [10/38] docs/zh_TW: process: sync gdb-kernel-debugging.rst with the
-         English original
- [11/38] docs/zh_TW: process: sync development-process.rst with the
-         English original
- [12/38] docs/zh_TW: process: sync email-clients.rst with the English
-         original
- [13/38] docs/zh_TW: process: sync kernel-driver-statement.rst with the
-         English original
- [14/38] docs/zh_TW: process: sync kernel-enforcement-statement.rst with
-         the English original
- [15/38] docs/zh_TW: process: sync management-style.rst with the English
-         original
- [16/38] docs/zh_TW: process: sync security-bugs.rst with the English
-         original
- [17/38] docs/zh_TW: process: sync volatile-considered-harmful.rst with
-         the English original
- [18/38] docs/zh_TW: process: sync 3.Early-stage.rst with the English
-         original
- [19/38] docs/zh_TW: process: sync coding-style.rst with the English
-         original
- [20/38] docs/zh_TW: process: sync embargoed-hardware-issues.rst with
-         the English original
- [21/38] docs/zh_TW: process: sync howto.rst with the English original
- [22/38] docs/zh_TW: process: sync license-rules.rst with the English
-         original
- [23/38] docs/zh_TW: process: sync stable-api-nonsense.rst with the
-         English original
- [24/38] docs/zh_TW: process: sync submit-checklist.rst with the English
-         original
- [25/38] docs/zh_TW: process: sync submitting-patches.rst with the
-         English original
- [26/38] docs/zh_TW: process: add researcher-guidelines.rst translation
- [27/38] docs/zh_TW: process: add cve.rst translation
- [28/38] docs/zh_TW: process: add applying-patches.rst translation
- [29/38] docs/zh_TW: process: add maintainer-pgp-guide.rst translation
- [30/38] docs/zh_TW: process: add changes.rst translation
- [31/38] docs/zh_TW: process: add handling-regressions.rst translation
- [32/38] docs/zh_TW: process: add deprecated.rst translation
- [33/38] docs/zh_TW: process: add kernel-docs.rst translation
- [34/38] docs/zh_TW: process: add maintainer-handbooks.rst translation
- [35/38] docs/zh_TW: process: add contribution-maturity-model.rst
-         translation
- [36/38] docs/zh_TW: process: add conclave.rst translation
- [37/38] docs/zh_TW: process: add threat-model.rst translation
- [38/38] docs/zh_TW: process: add maintainers.rst translation
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Signed-off-by: Weijie Yuan <wy@wyuan.org>
+---
+ .../translations/zh_TW/process/1.Intro.rst     | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
- .../translations/zh_TW/process/1.Intro.rst    |  18 +-
- .../translations/zh_TW/process/2.Process.rst  | 180 ++--
- .../zh_TW/process/3.Early-stage.rst           | 192 ++--
- .../translations/zh_TW/process/4.Coding.rst   | 395 +++----
- .../translations/zh_TW/process/5.Posting.rst  | 117 +--
- .../zh_TW/process/6.Followthrough.rst         | 211 ++--
- .../zh_TW/process/7.AdvancedTopics.rst        |  49 +-
- .../zh_TW/process/8.Conclusion.rst            |  25 +-
- .../zh_TW/process/applying-patches.rst        | 390 +++++++
- .../translations/zh_TW/process/changes.rst    | 530 ++++++++++
- .../code-of-conduct-interpretation.rst        |  16 +-
- .../zh_TW/process/code-of-conduct.rst         |  54 +-
- .../zh_TW/process/coding-style.rst            | 286 ++++--
- .../translations/zh_TW/process/conclave.rst   |  35 +
- .../process/contribution-maturity-model.rst   |  83 ++
- .../translations/zh_TW/process/cve.rst        |  90 ++
- .../debugging/gdb-kernel-debugging.rst        | 108 +-
- .../translations/zh_TW/process/deprecated.rst | 361 +++++++
- .../zh_TW/process/development-process.rst     |  12 +-
- .../zh_TW/process/email-clients.rst           |  78 +-
- .../process/embargoed-hardware-issues.rst     |  53 +-
- .../zh_TW/process/handling-regressions.rst    | 969 ++++++++++++++++++
- .../translations/zh_TW/process/howto.rst      | 184 ++--
- .../translations/zh_TW/process/index.rst      |  35 +-
- .../zh_TW/process/kernel-docs.rst             | 353 +++++++
- .../zh_TW/process/kernel-driver-statement.rst |  24 +-
- .../process/kernel-enforcement-statement.rst  |  57 +-
- .../zh_TW/process/license-rules.rst           |  90 +-
- .../zh_TW/process/maintainer-handbooks.rst    |  20 +
- .../zh_TW/process/maintainer-pgp-guide.rst    | 793 ++++++++++++++
- .../zh_TW/process/maintainers.rst             | 125 +++
- .../zh_TW/process/management-style.rst        | 294 +++---
- .../zh_TW/process/researcher-guidelines.rst   | 134 +++
- .../zh_TW/process/security-bugs.rst           | 296 +++++-
- .../zh_TW/process/stable-api-nonsense.rst     | 229 +++--
- .../zh_TW/process/submit-checklist.rst        | 159 +--
- .../zh_TW/process/submitting-patches.rst      | 356 ++++---
- .../zh_TW/process/threat-model.rst            | 187 ++++
- .../process/volatile-considered-harmful.rst   | 115 ++-
- 39 files changed, 6165 insertions(+), 1538 deletions(-)
- create mode 100644 Documentation/translations/zh_TW/process/applying-patches.rst
- create mode 100644 Documentation/translations/zh_TW/process/changes.rst
- create mode 100644 Documentation/translations/zh_TW/process/conclave.rst
- create mode 100644 Documentation/translations/zh_TW/process/contribution-maturity-model.rst
- create mode 100644 Documentation/translations/zh_TW/process/cve.rst
- create mode 100644 Documentation/translations/zh_TW/process/deprecated.rst
- create mode 100644 Documentation/translations/zh_TW/process/handling-regressions.rst
- create mode 100644 Documentation/translations/zh_TW/process/kernel-docs.rst
- create mode 100644 Documentation/translations/zh_TW/process/maintainer-handbooks.rst
- create mode 100644 Documentation/translations/zh_TW/process/maintainer-pgp-guide.rst
- create mode 100644 Documentation/translations/zh_TW/process/maintainers.rst
- create mode 100644 Documentation/translations/zh_TW/process/researcher-guidelines.rst
- create mode 100644 Documentation/translations/zh_TW/process/threat-model.rst
-
+diff --git a/Documentation/translations/zh_TW/process/1.Intro.rst b/Documentation/translations/zh_TW/process/1.Intro.rst
+index 65c5ae095504..55d0e08dc4a7 100644
+--- a/Documentation/translations/zh_TW/process/1.Intro.rst
++++ b/Documentation/translations/zh_TW/process/1.Intro.rst
+@@ -95,8 +95,8 @@ Andrew Morton, Andrew Price, Tsugikazu Shibata 和 Jochen Voß 。
+ 有些公司和開發人員偶爾會想，為什麼他們要費心學習如何與核心社群合作，並將程
+ 式碼放入主線核心（“主線”是由Linus Torvalds維護的核心，Linux發行商將其用作
+ 基礎）。在短期內，貢獻程式碼看起來像是一種可以避免的開銷；維護獨立程式碼並
+-直接支援使用者似乎更容易。事實上，保持程式碼獨立（“樹外”）是在經濟上是錯誤
+-的。
++直接支援使用者似乎更容易。事實上，保持程式碼獨立（「樹外」）看似省事，其實是
++因小失大。
+ 
+ 為了說明樹外程式碼成本，下面給出核心開發過程的一些相關方面；本文稍後將更詳細地
+ 討論其中的大部分內容。請考慮：
+@@ -161,16 +161,16 @@ Andrew Morton, Andrew Price, Tsugikazu Shibata 和 Jochen Voß 。
+ 尤其是嵌入式系統的製造商，可能會傾向於忽視本節中所說的大部分內容；因為他們
+ 相信自己正在商用一種使用凍結核心版本的獨立產品，在發布後不需要再進行開發。
+ 這個論點忽略了廣泛的程式碼審查的價值以及允許使用者向產品添加功能的價值。但這些
+-產品的商業壽命有限，之後必須發布新版本的產品。在這一點上，程式碼在主線上並得到
+-良好維護的供應商將能夠更好地佔位，以使新產品快速上市。
++產品的商業壽命也是有限的，之後必須發布新版本的產品。在這一點上，程式碼在主線
++上並得到良好維護的供應商將能夠更好地佔位，以使新產品快速上市。
+ 
+ 許可
+ ----
+ 
+ 程式碼是根據一些許可證提供給Linux核心的，但是所有程式碼都必須與GNU通用公共許可
+ 證（GPLv2）的版本2相容，該版本是覆蓋整個核心分發的許可證。在實踐中，這意味
+-著所有程式碼貢獻都由GPLv2（可選地，語言允許在更高版本的GPL下分發）或3子句BSD
+-許可（New BSD License，譯者注）覆蓋。任何不包含在相容許可證中的貢獻都不會
++著所有程式碼貢獻都由GPLv2（可選地附帶允許在更高版本的GPL下分發的條文）或三條款BSD
++授權條款（New BSD License，譯者注）覆蓋。任何不包含在相容許可證中的貢獻都不會
+ 被接受到核心中。
+ 
+ 貢獻給核心的程式碼不需要（或請求）版權分配。合併到主線核心中的所有程式碼都保留
+@@ -182,9 +182,9 @@ Andrew Morton, Andrew Price, Tsugikazu Shibata 和 Jochen Voß 。
+ 
+ 所有貢獻給核心的程式碼都必須是合法的自由軟體。因此，不接受身分不明或匿名的
+ 貢獻者的程式碼。所有貢獻者都需要在他們的程式碼上“sign off（簽發）”，聲明程
+-式碼可以在GPL下與核心一起分發。無法提供未被其所有者許可為自由軟體的程式碼，
+-或可能為核心造成版權相關問題的程式碼（例如，由缺乏適當保護的反向工程工作派
+-生的程式碼）不能被接受。
++式碼可以在GPL下與核心一起分發。未被其所有者許可為自由軟體的程式碼，或可能
++為核心造成版權相關問題的程式碼（例如，由缺乏適當保護的反向工程工作派生的程
++式碼）都不能被貢獻。
+ 
+ 有關版權問題的提問在Linux開發郵件列表中很常見。這樣的問題通常會得到不少答
+ 案，但請記住，回答這些問題的人不是律師，不能提供法律諮詢。如果您有關於
 -- 
 2.98.0.224.gaa1675211e
 
