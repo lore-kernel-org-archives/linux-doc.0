@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436254;
-	b=dFwlqLifXaaNgOg6vX+qm8YsGzmC6hUHTrjxGXNCGJS9Pfsk1qX6s7W2PllJ7KRZ1gk9
-	 I8W/FM5WLowWfYHPOJS3Wl+sLQv6bD9LPXZH4tvlBuopekCLvQbIacxhNwDeE/lxRVnT0
-	 de3ehz4iIhVxTdgCCv7icdCUrVOTXo61WcnM5yTIjcXyIwR8w3CKPsksapNq8SHNDnVUP
-	 3GGai8ABBnigNDey7jWvQWJ0Sf4wKuSrc+7InwyFvk9utupxmJ/YW1VHtCmwOfYyLlmnx
-	 H9YF+HDi8hgxwHwbwBB0i7J2xlY2Q9J7SkEpzNwoWU9lNiYmodLEUezp/cLbNM4uV6w==
+	t=1798436263;
+	b=4AGSGaCCcY5BFQ1DdRtNjpk4T0NOrqpRSv1eBCd0W2Wi124tIlNdutqyEHC+WP1TJY46
+	 vLiqn5yDDMSyPBjz15EodB29U6Z+fTo/U74eyKyMyuPXvwX19AZLbdUh9frdjZ/X1AlrA
+	 g8XouSJz4EH7PcZ7WJG1m6IH296dt7XWlZFSjn5FbPzTFBOqR/pBrirSVcdCHTCryQXm3
+	 bpPcFLf8dpvoe7/WmB1qSoU6Il0EMu0vRVPOscpwwDwYkJQkafxXWMrDP1cUkfRoZyM4W
+	 t1VFkXvd6026pPt7xK3usJQDuTjiXBOz0T6dbMHsUZkNN9c15M8KhE8nQ66V6q2bmKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436263;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=Ps2vNXvobK/wcK8NlrPJEmmu+sDbeD+5mSQ3HtN4MZ8=;
-	b=prNdIJTOL6syTQh6mzscFpb+4tN57S0LMc3/dmJhlMicX3nzcdiAriRE7J6wQ3lVAlQi
-	 SlGp0gND+yNG0p6HHTL85RrAa+7EjRFmx5wC5SOFsUl3m3AqR5iimAXPAGl96FK5gPqbD
-	 BlVxThfdafwguh/aFhqBmNkgQ+hUuO5S9wRVd7sMOVdnlCKYX8ACJdsDtkgCaFHD1usS7
-	 02Lz9KnIwV2hF/YIt63mGFY7JZRrYxpd6q6jpFuh+QALVXHs+rAhxreif7nX2FQAZX55V
-	 YqRIcP/bIgoGzqiCBbCuVooSMdMlmkHqheA8CS5EKN43V3av/GB4HW0mi4DZSNAQi2A==
+	bh=m/H0sBZtu9ZwziZPL9jAiTuYKCYtKF1+a+5hITx/3Lg=;
+	b=eIpB0mFXzWcPkJP1Xz4LLveLZwd6ngm4axGbMdC3q8QLsJvDgylDuCK3uf0JnN+Ujweg
+	 rrNE1V29b5yP/hOFkY+MVs0nJqBn9L0GCEtCv2n4ZR2iUJq6/xAY3h4xJJ/w2f6SOZFOm
+	 DVPF4cqN4neuiAfVT2Pz67TSc/G/Jtw1aRAALDAlsWobGNC/906hDPAB48kz2GQ4ussuJ
+	 ZzJYZNAqAjLcgtba7ApbvdRFl8fP/5/xlIeT30Hm465CGjHxhMk49uqPl0s5HWOtymDzF
+	 ibtKWvfF9m3yqrfOvnScow6PtfzV5icMc1URYPiaQKgSryI8CpRB1ZGZ5zVCTpD5j5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P265xGoX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DwjncjZb;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X7y28TlU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="S1yHKH/e";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5894606A683
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:37:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5894606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262B2606A682
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:37:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 262B2606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P265xGoX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DwjncjZb
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3p2Ab041937
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:37:32 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X7y28TlU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S1yHKH/e
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3p46R4046443
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:37:42 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Ps2vNXvobK/wcK8NlrPJEmmu+sDbeD+5mSQ3HtN4MZ8=; b=P265xGoXBghjVA97
-	yhP89VQHYmgitABGwBrtB4gJbsBQ5A5g1XvmntReCzBiFHt+qA+ozImziwzD342r
-	AaZb1JaTjawa5uJOHvXWKuED8rnR+0UsCo61X/a06q6wY0IfuboCajEoy5tB7e9/
-	PmusjigABhISicduHIybM55l6dhbCSTPpAZDdLOtVTHoJLqbI821WHN8YKBYDnqi
-	qZpcdN7UqaC641VJ4NOI1FljO+OO5fqjE0Jc02dSXm7vDEvlKJIttGNDD/+90/E2
-	jWUJrYv6IpTrmSwz/vmIcvPFlHb50XF0Cgem1OzMwX83wM8HmPKnCbGvKgEG8tOH
-	GPsI2A==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6rjuwrf-1
+	m/H0sBZtu9ZwziZPL9jAiTuYKCYtKF1+a+5hITx/3Lg=; b=X7y28TlUWcPX3X8N
+	2fy4dfquprzAqWcB+akdFwYcoe26EJhBhMvvYznJtj4kCWr4a280yUVwXc+thVfR
+	JmLpRIpjdhlRqwANtnkANpvETGOMX9WJrKhq3nmkeTfOzXZQ5g/JPa2YQFiQHO2Y
+	UadUBFZfmmAcj2JjYnDr0aQD//mqAHpgEV2NNiEcbnZ1RMFHDP/hn8jCG6ufM/8y
+	U0of5UfehGNSNeqeDW8QQCehz3g3LtmyszOW7/6QjLt8ulMIpA5u1pQrSQqunY6A
+	gEJ/PS3da5Is3/7KaWWwU1xYOFPLfvIw7jKociD5opiKSqt6lIWZ7HLRULIO8z9q
+	0wbRYw==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns40u0-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:37:31 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bb94cdd277so4514631a91.2
-        for <linux-doc@vger.kernel.org>; Sun, 27 Dec 2026 21:37:31 -0800 (PST)
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 05:37:41 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f7b17fa68bso44735295ad.1
+        for <linux-doc@vger.kernel.org>; Sun, 27 Dec 2026 21:37:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798436251; x=1799041051; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798436261; x=1799041061; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ps2vNXvobK/wcK8NlrPJEmmu+sDbeD+5mSQ3HtN4MZ8=;
-        b=DwjncjZbuuddsK+AX2ELNebEzaowJ0hrzgFw4JUbvffVJ3xSh5uo8FQh1ztuK9M/kM
-         maUxRluRrtEeXaLYbcCJRfhI5Tb09ed0/2WYezPXWVNyi/wjI6+HlEbo6+HNLFxd2+C9
-         br5gBF7u//MJdD/Yv9nt41AvpWzk91ZulrmAD23Ty1sHaU7AwiTnQlCzWll7s20akcpY
-         TAbfe9Bxg2iITZGxDvHSdLJYQopYVvJleTrzGBt3lxbQbW7fYbZBkGYq2tQEAL7ewdzS
-         31tXEG1ysJjVWKbBF76V5fMEMPE2qgo/PqsLugmUnT74eUMLuJIazOePhttMUat7HJIX
-         13pA==
+        bh=m/H0sBZtu9ZwziZPL9jAiTuYKCYtKF1+a+5hITx/3Lg=;
+        b=S1yHKH/eots+DjqFaH5GIQjVYhr2r53aV8x3jo8cmgz1oIG1MlLd5Lffr3XchtjGm0
+         s6kuf3RFNqp2iCIFshc6gnv5VRKdUdCzCLaQo82UnhuMBhD/ChOWCaSOoE7BkS7DG8NI
+         /l3MuscHreMrcgN5gU5RTuWuaW1/eUOymnVd+BfO+vLpEdhiZ6IzweHg/PAJJfxlTYua
+         wBTdYeoJCJ0F2Xsy4gvJvvSCiJUv5DYuiN/ZnlQc8ek05L1YkVRc4smDv0OeiqS5EgoA
+         a5th/5zj+HYeoe28HnZuKRow197bPgVJdQ8aL3l3kFt6dxe4hJzso7sNGJVAvIqutceO
+         2KJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798436251; x=1799041051;
+        d=1e100.net; s=20260707; t=1798436261; x=1799041061;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ps2vNXvobK/wcK8NlrPJEmmu+sDbeD+5mSQ3HtN4MZ8=;
-        b=GPJBQvVmKIaWdp1QUoFHINMjsnGOrDCRDQJT+uDc3o6TimqpUM9m3wlnlnFa3/j3B4
-         6/mTVpMrZilfByhEgLYnMMtfyFys/0C+SZWVFoPVd7XjGVY62gLF4587cqtDhjti7AAA
-         5ck52PaFoux+SczrPYr2qww6auHvyjZnMePx28w638Iti40Dqwg3hDEOFeLQL37+Vsoe
-         VgV4eyv+8Da8D7W8qtMIQD0wZ7w8vTBUJh6OQuHnj22huG1HDGCAMXc7MJfxTer3tVbx
-         nVvDMTD3k9XtBbavDEO2xvkBTO+2YjsYSwGFc2Za6qC2sD45Kp32WqrbYV/fBjxN76Iv
-         3bIg==
-X-Forwarded-Encrypted: i=1; AL+hErHwMf5Dosf1nEScRRD+Kpg2OrIyV+9VVyUPVEL8A9xYshJ9iHchUfg8be3fnQlPPZOdJ6WZH4GHiw0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoiOBn/DqzHY3Xp8+CNMP0Se41S40l8fCDItAYkaRvnwG/32CS
-	6CUxAyhMwxc5D/NklX/62H4uzBDO8TNwn2/7pyv38vGX6nWzPA0bmpWlVYR8xdse5I/lXR/7paZ
-	zRYF6j9RzxMtHuex7dNHahJ2Q7spj5BHzDT6wLDKH0pckpRr8YjWN3KbkDWrx+jw=
-X-Gm-Gg: AZFdTZfhyKN49jc3uC/omW8jCyb/TCyNJyi1JFvEIIDWTd1jxV/AsnL/TnYTHvnVMnR
-	uvT6FUiyys5fZKbrfXD8mKLnL7fEJOxmuu+95tlVYh+wYZvM8BZBA5o1awZKHkEv2kDYqDH7vYL
-	FTIK1M+2x2nJEUg0cdwzbi09rXFi0B08rHTLBX0Ysuj+rJa9l9hbhB3zE+E3PvIGoP6aUiSv65a
-	1imohkoG/uFk/eoFc/CHKWKsXJTsyat5PRYjwAu3Nd8yGuXCdHjjEJTHwutbhvLD9hhZk2Ry1Ek
-	4fmRtN0/F63IYyo3CfkU5zClc9HoAzyI2uZ3akqKDjNc4mK8iTyt2QNumkjFHJmSTSUc02zliSJ
-	1BBfFux88xF4gR3pUGlTJJmmFvzdNmUaXFEssyiy5Z1OFalSiXCNt7EHe71xN1fibX0Fve8eb+5
-	KyJeDjkAcTSd8F0a8=
-X-Received: by 2002:a17:90b:4b8b:b0:3b0:9984:18c9 with SMTP id 98e67ed59e1d1-3bbbb0e7e96mr14408402a91.11.1798436250647;
-        Sun, 27 Dec 2026 21:37:30 -0800 (PST)
-X-Received: by 2002:a17:90b:4b8b:b0:3b0:9984:18c9 with SMTP id 98e67ed59e1d1-3bbbb0e7e96mr14408378a91.11.1798436249899;
-        Sun, 27 Dec 2026 21:37:29 -0800 (PST)
+        bh=m/H0sBZtu9ZwziZPL9jAiTuYKCYtKF1+a+5hITx/3Lg=;
+        b=eKcuc/dCDPqycq08qVQZAM+OfB+UFsC3wxL1f2HuVN4N1z/SDlvQa3R4cNEbHkghV2
+         koG1XSgTYQmLcpqUwTG9zuMwhpmhVMmE/7edVBW9I5Ay6R92y4rVZ+7Zg9fd8u6zsiRP
+         camCBf5svkERd118+1ggntfw16bPXY9pxWniq2cj5gY/TzP4ecLHC/wVDmy/AODlK70N
+         C0qefZGyUeebtztlYOUTsQptT9w/MZJ7FjyNVJGtZRV2/mz3aUUR5wwE/pkxwR6CWT4B
+         4WniNhazOd6Ss3rVfgDSp6Q1UZStlg2diIM6WrSoRz+GPmvNaZpAcvPf2SXpTOhqSTlB
+         AElA==
+X-Forwarded-Encrypted: i=1; AL+hErHMmP6RRwLRioBtHTw2gfTScWxFXsSkxMFY9UUL3/Y6PkogNCQGM//IArY4jG7pPVI3qxtZf/g2+aM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWbyS8T1N6IQfkyVcgVil5JZmjQkcZwyPj3auMFoRUeHrWH/nD
+	P84bpkCQqUYvwYzWpCrD1odAfwLRp5kDqCAqx+Q/jWRiX0ejJa2VJ2nKln3UDX1DNyVxq+2T0st
+	jNF8LOMljz3XWmDhfXZ9pHeg661bgoSgSDADpcaSaBuUyG7996QZ926fMvhLgMSI=
+X-Gm-Gg: AZFdTZfIcBfrgbN8NKlnBvEkjpuyRevx6CdSCUTSLQM3XfrU4qrU6pQUmCjFybs3gwF
+	Pe/R3pNNp0Nd5t1c8ttjq4dMklw6ud7FeUfSeEkZMG+hSsKn7PBJBCgZ0eBotMPm0SVI5dVWILi
+	vMMNXjJr3Z+D0q+pC8/5zdqwc1vGYVUI8Jx3qa4KVF8CnPVEZVu6yFst8YMyUGT6bHE5cmpQsBJ
+	ME9jqYpDmVV2jJizQsHsleQlAIo3LFmbdwOYPMNQ5tfZmqa1xGO/XMM5n4OP7eO8N/HqGuVzICb
+	XoeODo3ThYzV8HLvQBtH25GGpa3CMyo5SReAkJrS+Nj6FXcKUTn4Ovt4TLr4dJ/tHwtKZgG4TdB
+	5dV5ilnaST15huuIyysnGEXX3Ag95mbaunhmVpIuJQNG6zaR6QziklLrZ6OtMj7Cs/hOpzoYCxa
+	8VPKbyRSUSsC1mb9M=
+X-Received: by 2002:a17:90b:35cc:b0:3b9:568f:61b8 with SMTP id 98e67ed59e1d1-3bbbb7d4a2emr15137128a91.43.1798436260871;
+        Sun, 27 Dec 2026 21:37:40 -0800 (PST)
+X-Received: by 2002:a17:90b:35cc:b0:3b9:568f:61b8 with SMTP id 98e67ed59e1d1-3bbbb7d4a2emr15137106a91.43.1798436260312;
+        Sun, 27 Dec 2026 21:37:40 -0800 (PST)
 Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.37.19
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.37.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:37:29 -0800 (PST)
+        Sun, 27 Dec 2026 21:37:39 -0800 (PST)
 From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 11:04:43 +0530
-Subject: [PATCH v5 12/26] accel/qda: Add invocation argument validation and
- packing
+Date: Mon, 28 Dec 2026 11:04:44 +0530
+Subject: [PATCH v5 13/26] accel/qda: Add the invocation ioctl and teardown
+ on unplug
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qda-v2-v5-12-dedb074068b7@oss.qualcomm.com>
+Message-Id: <20261228-qda-v2-v5-13-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 In-Reply-To: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
@@ -150,1055 +150,316 @@ Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
         Bharath Kumar <quic_bkumar@quicinc.com>,
         Chenna Kesava Raju <quic_chennak@quicinc.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=35155;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=10289;
  i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
- bh=Pg4Cbfygea84M2mp+hsfZ0Upk9xghWtyzGnbVHKWYxM=;
- b=S5PTObs/j9gbZBck9Cg++ubsYwFBGR44bn1pmP5BkIy+G6LSyCmRmFx+CQIwUtHl1+NWY14Qf
- ETy/Va3qpT1BTryR2IaT6L6iI1SngbyXoyqUWsczLbRz0ewk6n1D4x3
+ bh=ko/8Q8yzQxDHZu+L6bVPiLHjc+ATRAWffWZpQJh+iWM=;
+ b=C5+ov8WaCam8ck4lzMjLw5rIgYEDSYbUA2Ho7tMHNHbxSh+vBewDddUJRTM00YZ4j2VGG7zHl
+ fksSTlFkJGNDqbBgC2uB/jZ8xe9eBavRRtYqPTt72ORdOMXkk7B5q5D
 X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
  pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX49yelih6onTn
- D+Aw7iAB0II6QvP5elg3AzDNRyCSKyaWumu4Ng+wa9ADD86gR+vJxip5WSZVMF+T6RCWdD5ezrU
- CcfDYDL9EGB2s6BjH2IQkymRGOtGT3k=
-X-Proofpoint-ORIG-GUID: hMe5I8D46LYQjgPMZY5OcmLlBSYTCYwx
-X-Proofpoint-GUID: hMe5I8D46LYQjgPMZY5OcmLlBSYTCYwx
-X-Authority-Analysis: v=2.4 cv=DYGCOftW c=1 sm=1 tr=0 ts=6b31f59b cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfXwRFN4iZs5P/0
+ 0bgZ1VvavX7g0MCLrnyzT/BTMJNdtMfx875gpZ4a5uSHcluqYvk2SOuoY8eKahBylae40LstnqY
+ 05vBvvKx6S22o3V2eRJojvbifCEsYjQ=
+X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b31f5a6 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=tPElv5mRLak2Bu3jhasA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX2n5g6qLqYlM5
- QtZeVUvodQyQJF6paSAx8NXubXw+FtuWC8XhPlmRxQicDE/xdPNNA3FwOPoSK0Tm0pCqkDrBbZe
- cMe+nZbpcKsrqyFvi/E035qHmKYh6xSbMnxnMIxgubUTfmSLUDX+DxQHpDC3+Cgxm3qAisX+ilR
- okFIGP+c3fHWSTrOrAS2VG+skASw0T94UmeXEfF8kvL2xu6hko6BCOPbfXt/0wdh1fmmkC+IyPN
- /XkiRhmhHnZ8GH1eRhhToRlAHQ6wHeeMN/xpToyw+xSqBIG3hPHjeMEIdcQNcMEXAobywSsFaED
- nrxQ8xTrnJPfVT4AP9eWl+ZWtwlyKXSZ28daeWIdTJjgs8HYxt8qg0IHBLrG8ZSjTc25WhUSByt
- I1ZNWMIQ4eJxNmS5CGiJt/oGEV1CcOAT7zWCd7nWgOiGIvpySM2013MiQWwdNgnLn6SAHSWxRLV
- G5hw8zbm21AgtJk1ewg==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=vY38KJAGt4qQ9b-F3R8A:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-GUID: 9Iht7tJOYhV1og0loNtLqI0zTmHaHib9
+X-Proofpoint-ORIG-GUID: 9Iht7tJOYhV1og0loNtLqI0zTmHaHib9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX04u6znN2x1V6
+ tNascln3RnqJPVtH9GBIsOvbaEY9iDnHikMpAiHs1Vq2tzIKcZfC5RnL34YhdXS1PtFvxsBRkOX
+ gb/2CexXn5fRgGsilYMQYClpGdryAMp0TKwBTmDHx4cAU9Y8CMRlJtg/ungVAHGfnEj7zpYYdsb
+ Gkuxbs951FM/IyM7TVHoFjH5IaBjCAXl1FXYGzdl27kElQcNKfl9wQfqWssOpwCr0bLY5cZ9LyY
+ RMZOSFZqy6ZFopgFkNK9zlNoeyJelOdBXFuAH3wCseLfVYyizU2EVfoMgxz0cbOzk8YOqo4T7Bt
+ OeRYzCoMmp26JUfQfrO8hds4y0KsfOVNBX5becpgqPBKFZ5s8KITMukuV0ycnHf23erq0gDxn/G
+ JkrnZEW162GN6tbIoUg/x5sei1VyDgGiB434OILcONt/zr6gAwBOoOjhcxO7adyAJBhvjZIcUwe
+ ioS0F77q8nPTbsENVsA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501
- phishscore=0 adultscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0
+ bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
+ suspectscore=0 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280021
 
-The DSP reads one buffer per invocation describing where every argument
-is. Build that buffer from the argument descriptors user space supplies.
+Tie the invocation pieces together behind an ioctl: allocate an
+invocation, take its arguments from user space, build the payload, send
+it to the DSP, wait, and act on the answer.
 
-A descriptor names a buffer by handle and a region of it by offset and
-length. Handles are resolved in the calling session's own table, and the
-buffer they name must be mapped in the context bank assigned to that
-session. The table alone is not enough: a buffer exported with
-DRM_IOCTL_PRIME_HANDLE_TO_FD and imported back on the same device
-resolves to the original object, still mapped in the exporting session's
-bank, and the DSP derives the bank from the address it is given. Without
-the second check one session could read and write in another's address
-space.
+The wait is interruptible, so a DSP that never answers does not leave
+the caller unkillable. An interrupted caller drops its own reference and
+returns, but the invocation lives on, because the DSP still owns the
+payload buffer and may write into it. It is freed once the DSP answers
+or the transport goes away.
 
-For a buffer argument the region is also checked against the buffer's
-real size. A region described as larger than its buffer would otherwise
-let the DSP read and write past the end of it, into whatever else is
-mapped in the same context bank.
+When the remote processor goes away, invocations may be waiting for
+answers that will never come. Those waiters are failed with -EPIPE and
+woken so they can release the buffers they hold. The flush runs after
+the device is unplugged, so nothing new can be sent while it walks the
+table.
 
-The DSP is given the exact address of each argument and the page-aligned
-region containing it, since it takes the offset within the page from the
-low bits of the address.
-
-The payload is cleared before use, so nothing left from a previous
-allocation is visible to the DSP, and a write barrier separates filling
-it in from telling the DSP about it.
-
-The same buffer carries a list the DSP writes into to say which buffers
-it has finished with, so releasing those is added here alongside the
-code that decides where the list lives. That memory is writable by the
-DSP, so its contents are not trusted: the walk is bounded by the region
-sized for it, stops at the first empty entry, and resolves each entry in
-the calling session's own handle table, so a bad value can at worst name
-a buffer that session already owns. It is only read once a barrier has
-made the DSP's writes visible.
-
-Buffers resolved for an invocation are held until it is freed, so an
-error part-way through releases what was already resolved.
-
-An invocation keeps a reference on the session that issued it. A caller
-that stops waiting for the DSP leaves the invocation behind, because the
-DSP still owns the payload buffer, and that buffer was allocated from
-the session's context bank. Holding the session keeps the bank assigned
-for as long as the DSP may still write into it, and keeps the handle
-table around for the list above.
-
-Payload buffers are kept per session rather than freed, and reused by a
-later invocation needing one no larger, since allocating and tearing
-down a DMA-coherent, IOMMU-mapped buffer for every invocation is wasteful
-for a workload that invokes the same handle repeatedly. The number kept
-is bounded, so a session cannot pin an unbounded number of buffers, and
-the rest are freed with the session.
+An invocation is findable from the moment it is allocated, which is
+before anything is sent, and the response handler may already have
+answered one whose waiter has not run yet. Neither holds the reference
+the send path takes for whoever finishes the invocation, so the flush
+does not assume it owns that reference: it and the response handler each
+claim it, and only the one that succeeds completes the waiter and drops
+it. Without that, a DSP crash racing an in-flight invocation would drop
+a reference nobody took, freeing a context the ioctl is still using.
 
 Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 ---
- drivers/accel/qda/qda_drv.c        |  49 +++-
- drivers/accel/qda/qda_drv.h        |  23 +-
- drivers/accel/qda/qda_fastrpc.c    | 539 +++++++++++++++++++++++++++++++++++++
- drivers/accel/qda/qda_fastrpc.h    | 118 ++++++++
- drivers/accel/qda/qda_legacy_ops.c |   2 +-
- include/uapi/drm/qda_accel.h       |  36 +++
- 6 files changed, 759 insertions(+), 8 deletions(-)
+ drivers/accel/qda/qda_drv.c     |   1 +
+ drivers/accel/qda/qda_fastrpc.c | 102 ++++++++++++++++++++++++++++++++++++++++
+ drivers/accel/qda/qda_fastrpc.h |   2 +
+ drivers/accel/qda/qda_ioctl.c   |  36 ++++++++++++++
+ drivers/accel/qda/qda_ioctl.h   |   1 +
+ drivers/accel/qda/qda_rpmsg.c   |   1 +
+ include/uapi/drm/qda_accel.h    |   3 ++
+ 7 files changed, 146 insertions(+)
 
 diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
-index 6955b98e18b0..2bc9fc5ab0cb 100644
+index 2bc9fc5ab0cb..a5a87f4074cd 100644
 --- a/drivers/accel/qda/qda_drv.c
 +++ b/drivers/accel/qda/qda_drv.c
+@@ -110,6 +110,7 @@ static const struct drm_ioctl_desc qda_ioctls[] = {
+ 	DRM_IOCTL_DEF_DRV(QDA_QUERY, qda_ioctl_query, 0),
+ 	DRM_IOCTL_DEF_DRV(QDA_GEM_CREATE, qda_ioctl_gem_create, 0),
+ 	DRM_IOCTL_DEF_DRV(QDA_GEM_MMAP_OFFSET, qda_ioctl_gem_mmap_offset, 0),
++	DRM_IOCTL_DEF_DRV(QDA_REMOTE_INVOKE, qda_ioctl_invoke, 0),
+ };
+ 
+ static const struct drm_driver qda_drm_driver = {
+diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fastrpc.c
+index 8badcfe513f5..b460aa5c7985 100644
+--- a/drivers/accel/qda/qda_fastrpc.c
++++ b/drivers/accel/qda/qda_fastrpc.c
 @@ -12,6 +12,7 @@
- #include <drm/qda_accel.h>
+ #include "qda_fastrpc.h"
+ #include "qda_gem.h"
+ #include "qda_memory_dma.h"
++#include "qda_rpmsg.h"
  
- #include "qda_drv.h"
-+#include "qda_fastrpc.h"
- #include "qda_ioctl.h"
- #include "qda_prime.h"
- 
-@@ -19,6 +20,8 @@
-  * qda_session_alloc() - Create a session on a device
-  * @qdev: Device to create the session on
-  *
-+ * The caller holds the initial reference and drops it with qda_session_put().
-+ *
-  * Return: The new session, or ERR_PTR on failure
-  */
- struct qda_session *qda_session_alloc(struct qda_dev *qdev)
-@@ -30,6 +33,14 @@ struct qda_session *qda_session_alloc(struct qda_dev *qdev)
- 		return ERR_PTR(-ENOMEM);
- 
- 	session->qda_dev = qdev;
-+	/*
-+	 * Wraps after 2^31 sessions on one device, which no real workload
-+	 * reaches: a session lasts as long as the file it was opened on.
-+	 */
-+	session->remote_session_id = atomic_inc_return(&qdev->session_id_seq);
-+	INIT_LIST_HEAD(&session->msg_buf_pool);
-+	mutex_init(&session->msg_buf_pool_lock);
-+	kref_init(&session->ref);
- 
- 	return session;
- }
-@@ -50,22 +61,47 @@ static int qda_open(struct drm_device *dev, struct drm_file *file)
+ /*
+  * The caller owns the returned reference and must drop it with
+@@ -612,6 +613,107 @@ int qda_fastrpc_invoke_pack(struct qda_fastrpc_invoke_ctx *ctx, struct qda_msg *
  	return 0;
  }
  
--/**
-- * qda_session_free() - Release a session and whatever it still holds
-- * @session: Session to release
-+/*
-+ * Runs once the owner and every invocation of the session are gone, so the
-+ * context bank is held for as long as the DSP may still write into a buffer
-+ * allocated from it.
-  */
--void qda_session_free(struct qda_session *session)
-+static void qda_session_release(struct kref *ref)
- {
-+	struct qda_session *session = container_of(ref, struct qda_session, ref);
-+
-+	qda_session_msg_buf_pool_destroy(session);
-+
- 	if (session->assigned_iommu_dev)
- 		qda_memory_manager_release_device(session->assigned_iommu_dev);
- 
-+	mutex_destroy(&session->msg_buf_pool_lock);
- 	kfree(session);
- }
--EXPORT_SYMBOL_FOR_MODULES(qda_session_free, "qda_fastrpc_shim");
-+
 +/**
-+ * qda_session_get() - Take a reference on a session
-+ * @session: Session to reference
-+ */
-+void qda_session_get(struct qda_session *session)
-+{
-+	kref_get(&session->ref);
-+}
-+EXPORT_SYMBOL_FOR_MODULES(qda_session_get, "qda_fastrpc_shim");
-+
-+/**
-+ * qda_session_put() - Drop a reference on a session
-+ * @session: Session to release
-+ */
-+void qda_session_put(struct qda_session *session)
-+{
-+	kref_put(&session->ref, qda_session_release);
-+}
-+EXPORT_SYMBOL_FOR_MODULES(qda_session_put, "qda_fastrpc_shim");
- 
- static void qda_postclose(struct drm_device *dev, struct drm_file *file)
- {
--	qda_session_free(file->driver_priv);
-+	qda_session_put(file->driver_priv);
- }
- 
- DEFINE_DRM_ACCEL_FOPS(qda_accel_fops);
-@@ -103,6 +139,7 @@ struct qda_dev *qda_alloc_device(struct device *dev)
- 	xa_init_flags(&qdev->ctx_xa, XA_FLAGS_ALLOC1);
- 	qdev->ctx_next = 1;
- 	atomic64_set(&qdev->ctx_seq, 0);
-+	atomic_set(&qdev->session_id_seq, 0);
- 
- 	return qdev;
- }
-diff --git a/drivers/accel/qda/qda_drv.h b/drivers/accel/qda/qda_drv.h
-index 01f79576c84f..36249e589384 100644
---- a/drivers/accel/qda/qda_drv.h
-+++ b/drivers/accel/qda/qda_drv.h
-@@ -9,6 +9,7 @@
- #include <linux/atomic.h>
- #include <linux/auxiliary_bus.h>
- #include <linux/device.h>
-+#include <linux/kref.h>
- #include <linux/list.h>
- #include <linux/mutex.h>
- #include <linux/rpmsg.h>
-@@ -59,6 +60,10 @@ enum qda_domain {
-  * FastRPC compatibility shim, one per open /dev/fastrpc-* file with no DRM
-  * file behind it at all. The core is keyed on this rather than on struct
-  * drm_file so that it can serve both.
++ * qda_fastrpc_flush_pending() - Fail every invocation still in flight
++ * @qdev: Device whose invocations should be failed
 + *
-+ * Reference counted because an invocation outlives the caller that issued it
-+ * when the DSP has not answered yet, and keeps using the session it belongs
-+ * to after the file it was opened on is closed.
-  */
- struct qda_session {
- 	/** @qda_dev: Back-pointer to device structure */
-@@ -71,6 +76,19 @@ struct qda_session {
- 	struct drm_file *file;
- 	/** @assigned_iommu_dev: Context bank owned by this session, or NULL */
- 	struct qda_iommu_device *assigned_iommu_dev;
-+	/** @remote_session_id: Identifies this session to the DSP */
-+	int remote_session_id;
-+	/**
-+	 * @msg_buf_pool: Invoke header buffers this session is done with,
-+	 * kept for its later invocations to reuse.
++ * The DSP has gone away and will never answer, so stand in for the response
++ * handler: wake each waiter with an error so it tears its invocation down and
++ * releases the buffers it holds.
++ *
++ * An invocation is findable here from the moment it is allocated, which is
++ * before anything is sent, and the response handler may already have answered
++ * one whose waiter has not run yet. Neither of those holds the reference the
++ * send path takes, so the reference is only dropped by whichever of this and
++ * the response handler claims it, and only the claimer completes the waiter.
++ *
++ * Must run after drm_dev_unplug() has drained the response handler, so that
++ * nothing new can be sent while this walks the table.
++ */
++void qda_fastrpc_flush_pending(struct qda_dev *qdev)
++{
++	struct qda_fastrpc_invoke_ctx *ctx;
++	unsigned long idx;
++
++	/*
++	 * The walk restarts from the beginning each time, because the lock has
++	 * to be dropped to complete an invocation and release it: the final
++	 * put erases the entry, which takes the same lock. Claiming the send
++	 * reference marks an invocation as dealt with, so a restarted walk
++	 * skips everything already handled and the loop still terminates.
 +	 */
-+	struct list_head msg_buf_pool;
-+	/** @msg_buf_pool_count: Number of entries in @msg_buf_pool */
-+	int msg_buf_pool_count;
-+	/** @msg_buf_pool_lock: Protects @msg_buf_pool and @msg_buf_pool_count */
-+	struct mutex msg_buf_pool_lock;
-+	/** @ref: Dropped by the owner of the session and by every invocation */
-+	struct kref ref;
- };
- 
- /**
-@@ -105,6 +123,8 @@ struct qda_dev {
- 	u32 ctx_next;
- 	/** @ctx_seq: Distinguishes invocations that reuse a context ID */
- 	atomic64_t ctx_seq;
-+	/** @session_id_seq: Hands out the session IDs the DSP is told */
-+	atomic_t session_id_seq;
- 	/** @soc_data: Per-SoC DSP integration parameters */
- 	const struct qda_soc_data *soc_data;
- 	/**
-@@ -147,6 +167,7 @@ void qda_unregister_device(struct qda_dev *qdev);
- 
- /* Sessions, shared with the legacy shim */
- struct qda_session *qda_session_alloc(struct qda_dev *qdev);
--void qda_session_free(struct qda_session *session);
-+void qda_session_get(struct qda_session *session);
-+void qda_session_put(struct qda_session *session);
- 
- #endif /* __QDA_DRV_H__ */
-diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fastrpc.c
-index cc8f4c374e8c..8badcfe513f5 100644
---- a/drivers/accel/qda/qda_fastrpc.c
-+++ b/drivers/accel/qda/qda_fastrpc.c
-@@ -1,9 +1,205 @@
- // SPDX-License-Identifier: GPL-2.0-only
- // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
- #include <linux/bitfield.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/limits.h>
-+#include <linux/mm.h>
- #include <linux/slab.h>
-+#include <linux/uaccess.h>
-+#include <drm/drm_gem.h>
-+#include <drm/drm_print.h>
- #include "qda_drv.h"
- #include "qda_fastrpc.h"
-+#include "qda_gem.h"
-+#include "qda_memory_dma.h"
++	do {
++		ctx = NULL;
 +
-+/*
-+ * The caller owns the returned reference and must drop it with
-+ * drm_gem_object_put().
-+ *
-+ * A handle naming a buffer mapped into another session's context bank is
-+ * rejected. Looking the handle up in the calling session's table is not
-+ * enough on its own: a buffer exported with DRM_IOCTL_PRIME_HANDLE_TO_FD and
-+ * imported back on the same device resolves to the original object, still
-+ * mapped in the exporting session's bank. The DSP derives the bank from the
-+ * address, so forwarding such a buffer would let one session read and write
-+ * in another's address space.
-+ */
-+static int get_gem_obj_from_handle(struct qda_fastrpc_invoke_ctx *ctx, u32 handle,
-+				   struct drm_gem_object **gem_obj)
-+{
-+	struct drm_gem_object *obj;
++		scoped_guard(spinlock_irqsave, &qdev->ctx_xa.xa_lock) {
++			struct qda_fastrpc_invoke_ctx *entry;
 +
-+	if (!ctx->session->file)
-+		return -EOPNOTSUPP;
++			xa_for_each(&qdev->ctx_xa, idx, entry) {
++				if (!entry->send_ref_held)
++					continue;
 +
-+	obj = drm_gem_object_lookup(ctx->session->file, handle);
-+	if (!obj)
-+		return -ENOENT;
++				/*
++				 * Claim it here, under the same lock the lookup
++				 * ran under, so the invocation cannot be freed
++				 * between being found and being completed.
++				 */
++				entry->send_ref_held = false;
++				ctx = entry;
++				break;
++			}
++		}
 +
-+	if (to_qda_gem_obj(obj)->iommu_dev != ctx->session->assigned_iommu_dev) {
-+		drm_dbg_driver(&ctx->qdev->drm_dev,
-+			       "Buffer %u belongs to another session\n", handle);
-+		drm_gem_object_put(obj);
-+		return -EACCES;
-+	}
-+
-+	*gem_obj = obj;
-+
-+	return 0;
-+}
-+
-+static void setup_pages_from_gem_obj(struct qda_gem_obj *qda_gem_obj,
-+				     struct qda_phy_page *pages)
-+{
-+	/* The DSP needs the stream ID folded in; see qda_gem_dsp_addr() */
-+	pages->addr = qda_gem_dsp_addr(qda_gem_obj);
-+	pages->size = qda_gem_obj->size;
-+}
-+
-+static u64 calculate_page_aligned_size(u64 addr, u64 len)
-+{
-+	u64 pg_start = (addr & PAGE_MASK) >> PAGE_SHIFT;
-+	u64 pg_end = ((addr + len - 1) & PAGE_MASK) >> PAGE_SHIFT;
-+
-+	return (pg_end - pg_start + 1) * PAGE_SIZE;
-+}
-+
-+/*
-+ * Each scalar argument is backed by exactly one contiguous DMA region: native
-+ * GEM objects are allocated contiguous and imported ones are rejected at
-+ * import time unless they are. So the metadata region needs exactly one
-+ * qda_remote_buf, one qda_invoke_buf and one qda_phy_page per scalar; unlike
-+ * drivers/misc/fastrpc.c, which supports multi-page buffers and so may need
-+ * several qda_phy_page entries per scalar. It ends with the handle list and
-+ * the CRC list.
-+ */
-+static size_t qda_fastrpc_get_meta_size(struct qda_fastrpc_invoke_ctx *ctx)
-+{
-+	return (sizeof(struct qda_remote_buf) +
-+		sizeof(struct qda_invoke_buf) +
-+		sizeof(struct qda_phy_page)) * ctx->nscalars +
-+		sizeof(u64) * QDA_FASTRPC_MAX_HANDLELIST +
-+		sizeof(u32) * QDA_FASTRPC_MAX_CRCLIST;
-+}
-+
-+/**
-+ * qda_fastrpc_cleanup_handlelist() - Release DMA handles the DSP no longer needs
-+ * @ctx: Invocation context whose response buffer contains the handle list
-+ *
-+ * The DSP signals handle release by writing GEM handles into the handle list
-+ * region of the response buffer. Walk the list and close each handle, which
-+ * drops the GEM reference and tears down the IOMMU mapping. This must be called
-+ * after dma_rmb() has made the DSP's writes visible.
-+ *
-+ * The list is memory the DSP writes, so its contents are not trusted: it is
-+ * bounded by the region qda_fastrpc_get_meta_size() sized for it, ends at the
-+ * first zero entry, and each entry is looked up in the calling session's own
-+ * handle table, so a bad value can at worst name a buffer that session
-+ * already owns.
-+ */
-+void qda_fastrpc_cleanup_handlelist(struct qda_fastrpc_invoke_ctx *ctx)
-+{
-+	u64 *handlelist;
-+	int i;
-+
-+	handlelist = (u64 *)(ctx->pages + ctx->nscalars);
-+	for (i = 0; i < QDA_FASTRPC_MAX_HANDLELIST; i++) {
-+		if (!handlelist[i])
++		if (!ctx)
 +			break;
-+		if (ctx->session->file)
-+			drm_gem_handle_delete(ctx->session->file, (u32)handlelist[i]);
-+	}
++
++		ctx->retval = -EPIPE;
++		complete(&ctx->work);
++		kref_put(&ctx->refcount, qda_fastrpc_context_free);
++	} while (true);
 +}
 +
 +/**
-+ * struct qda_msg_buf_pool_entry - One idle invoke header buffer
-+ */
-+struct qda_msg_buf_pool_entry {
-+	/** @node: Linkage in struct qda_session.msg_buf_pool */
-+	struct list_head node;
-+	/** @gem_obj: The buffer, holding the pool's reference on it */
-+	struct drm_gem_object *gem_obj;
-+};
-+
-+/*
-+ * Hand out one of the session's idle header buffers, so that a workload
-+ * invoking the same handle repeatedly does not allocate and tear down a
-+ * DMA-coherent, IOMMU-mapped buffer every time. The smallest buffer that
-+ * fits is picked, to keep a large one available for a later invocation that
-+ * needs it.
++ * qda_fastrpc_invoke_common() - Shared tail of a FastRPC invocation
++ * @qdev: Device to invoke on
++ * @ctx: Invocation whose arguments are already prepared
 + *
-+ * Returns NULL if the pool has nothing big enough, leaving the caller to
-+ * allocate.
-+ */
-+static struct drm_gem_object *qda_session_msg_buf_get(struct qda_session *session, size_t size)
-+{
-+	struct qda_msg_buf_pool_entry *entry, *best = NULL;
-+	struct drm_gem_object *gem_obj;
-+
-+	guard(mutex)(&session->msg_buf_pool_lock);
-+
-+	list_for_each_entry(entry, &session->msg_buf_pool, node) {
-+		size_t entry_size = to_qda_gem_obj(entry->gem_obj)->size;
-+
-+		if (entry_size >= size &&
-+		    (!best || entry_size < to_qda_gem_obj(best->gem_obj)->size))
-+			best = entry;
-+	}
-+
-+	if (!best)
-+		return NULL;
-+
-+	list_del(&best->node);
-+	session->msg_buf_pool_count--;
-+	gem_obj = best->gem_obj;
-+	kfree(best);
-+
-+	return gem_obj;
-+}
-+
-+/*
-+ * Keep a finished header buffer for the session's later invocations, or
-+ * release it if the session has reached its share already, so that a session
-+ * cannot pin an unbounded number of buffers.
-+ */
-+static void qda_session_msg_buf_put(struct qda_session *session, struct drm_gem_object *gem_obj)
-+{
-+	struct qda_msg_buf_pool_entry *entry = NULL;
-+
-+	scoped_guard(mutex, &session->msg_buf_pool_lock) {
-+		if (session->msg_buf_pool_count < QDA_MSG_BUF_POOL_MAX)
-+			entry = kzalloc_obj(*entry);
-+
-+		if (entry) {
-+			entry->gem_obj = gem_obj;
-+			list_add(&entry->node, &session->msg_buf_pool);
-+			session->msg_buf_pool_count++;
-+		}
-+	}
-+
-+	if (!entry)
-+		drm_gem_object_put(gem_obj);
-+}
-+
-+/**
-+ * qda_session_msg_buf_pool_destroy() - Release a session's pooled buffers
-+ * @session: Session being torn down
-+ *
-+ * Runs with the session's last reference gone, so no invocation can return a
-+ * buffer to the pool while it is being emptied.
-+ */
-+void qda_session_msg_buf_pool_destroy(struct qda_session *session)
-+{
-+	struct qda_msg_buf_pool_entry *entry, *tmp;
-+
-+	list_for_each_entry_safe(entry, tmp, &session->msg_buf_pool, node) {
-+		list_del(&entry->node);
-+		drm_gem_object_put(entry->gem_obj);
-+		kfree(entry);
-+	}
-+	session->msg_buf_pool_count = 0;
-+}
- 
- /**
-  * qda_fastrpc_context_free() - Release an invocation
-@@ -12,13 +208,33 @@
-  * Runs when the last reference goes. The invocation leaves the lookup table
-  * here and not earlier, so that its ID cannot be handed to a new invocation
-  * while this one can still be found and completed.
-+ *
-+ * The session is released last, since the buffers released before it were
-+ * allocated from its context bank.
-  */
- void qda_fastrpc_context_free(struct kref *ref)
- {
- 	struct qda_fastrpc_invoke_ctx *ctx =
- 		container_of(ref, struct qda_fastrpc_invoke_ctx, refcount);
-+	int i;
- 
- 	xa_erase(&ctx->qdev->ctx_xa, FIELD_GET(QDA_FASTRPC_CTXID_MASK, ctx->ctxid));
-+
-+	if (ctx->gem_objs) {
-+		for (i = 0; i < ctx->nscalars; ++i) {
-+			if (ctx->gem_objs[i])
-+				drm_gem_object_put(ctx->gem_objs[i]);
-+		}
-+		kfree(ctx->gem_objs);
-+	}
-+
-+	if (ctx->msg_gem_obj)
-+		qda_session_msg_buf_put(ctx->session, &ctx->msg_gem_obj->base);
-+
-+	if (ctx->session)
-+		qda_session_put(ctx->session);
-+
-+	kfree(ctx->args);
- 	kfree(ctx);
- }
- 
-@@ -150,3 +366,326 @@ struct qda_fastrpc_invoke_ctx *qda_fastrpc_context_alloc(struct qda_dev *qdev)
- 
- 	return ctx;
- }
-+
-+/*
-+ * Resolve the buffer an argument names, and check the region it describes
-+ * against that buffer's real size. A region described as larger than its
-+ * buffer would let the DSP read and write past the end of it, into whatever
-+ * else is mapped in the same context bank.
-+ *
-+ * Every argument that names a buffer goes through here, whichever form it
-+ * takes on the wire, so none of them can skip the check. The handle is looked
-+ * up in the calling session's own table, so a session cannot name another's
-+ * buffer, and an argument with no handle at all is rejected rather than
-+ * passed through: the DSP would otherwise be handed a region with nothing
-+ * backing it.
-+ *
-+ * On success @ctx->gem_objs[i] owns a reference, released when the invocation
-+ * is freed.
-+ */
-+static int resolve_arg_buffer(struct qda_fastrpc_invoke_ctx *ctx, int i,
-+			      struct qda_gem_obj **out)
-+{
-+	u64 len = ctx->args[i].length;
-+	struct qda_gem_obj *qda_gem_obj;
-+	struct drm_gem_object *gem_obj;
-+	int err;
-+
-+	if (!ctx->args[i].handle)
-+		return -EINVAL;
-+
-+	if (ctx->gem_objs[i]) {
-+		gem_obj = ctx->gem_objs[i];
-+	} else {
-+		err = get_gem_obj_from_handle(ctx, ctx->args[i].handle, &gem_obj);
-+		if (err)
-+			return err;
-+	}
-+
-+	qda_gem_obj = to_qda_gem_obj(gem_obj);
-+	if (ctx->args[i].offset > qda_gem_obj->size ||
-+	    len > qda_gem_obj->size - ctx->args[i].offset) {
-+		drm_dbg_driver(&ctx->qdev->drm_dev,
-+			       "Argument %d is out of bounds of its buffer\n", i);
-+		if (!ctx->gem_objs[i])
-+			drm_gem_object_put(gem_obj);
-+		return -EINVAL;
-+	}
-+
-+	ctx->gem_objs[i] = gem_obj;
-+	*out = qda_gem_obj;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Resolve the address of an in/out buffer argument. The buffer, and the
-+ * region of it this argument describes, are validated by
-+ * resolve_arg_buffer().
-+ */
-+static int process_msg_buffer(struct qda_fastrpc_invoke_ctx *ctx, int i,
-+			      union qda_remote_arg *rpra,
-+			      struct qda_phy_page *pages)
-+{
-+	u64 len = ctx->args[i].length;
-+	struct qda_gem_obj *qda_gem_obj;
-+	u64 unaligned_addr;
-+	int err;
-+
-+	err = resolve_arg_buffer(ctx, i, &qda_gem_obj);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * The DSP takes the in-page offset from the low bits of buf.addr; the
-+	 * IOVA keeps those bits and stays unique per buffer, as the user VA it
-+	 * replaces was. The stream ID sits far above the page mask, so masking
-+	 * for the page descriptor leaves it in place.
-+	 */
-+	unaligned_addr = qda_gem_dsp_addr(qda_gem_obj) + ctx->args[i].offset;
-+	rpra[i].buf.addr = unaligned_addr;
-+	pages[i].addr = unaligned_addr & PAGE_MASK;
-+	pages[i].size = calculate_page_aligned_size(unaligned_addr, len);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Resolve a DMA-handle argument. The kernel needs the physical page
-+ * descriptor, while the DSP identifies the buffer by its GEM handle and
-+ * resolves that itself.
-+ *
-+ * @dma.handle and @dma.offset alias the low and high halves of @buf.addr, so
-+ * writing an address here for an argument with no buffer would hand the DSP a
-+ * handle of user space's choosing, without the buffer ever having been
-+ * resolved or checked against the calling session's context bank. Nothing is
-+ * written for such an argument: resolve_arg_buffer() rejects a zero handle,
-+ * and the descriptor stays as qda_fastrpc_get_args() cleared it.
-+ */
-+static int process_dma_handle(struct qda_fastrpc_invoke_ctx *ctx, int i,
-+			      union qda_remote_arg *rpra,
-+			      struct qda_phy_page *pages)
-+{
-+	struct qda_gem_obj *qda_gem_obj;
-+	int err;
-+
-+	err = resolve_arg_buffer(ctx, i, &qda_gem_obj);
-+	if (err)
-+		return err;
-+
-+	setup_pages_from_gem_obj(qda_gem_obj, &pages[i]);
-+
-+	/*
-+	 * The DSP-facing offset and length fields are 32 bits wide by wire
-+	 * format, while the UAPI ones are 64. resolve_arg_buffer() has already
-+	 * checked both against the buffer's size, so reject anything that
-+	 * would not survive the narrowing rather than truncating it into a
-+	 * region the DSP would read differently from what was asked for.
-+	 */
-+	if (ctx->args[i].offset > U32_MAX || ctx->args[i].length > U32_MAX) {
-+		drm_dbg_driver(&ctx->qdev->drm_dev,
-+			       "Argument %d does not fit the 32-bit wire fields\n", i);
-+		return -EINVAL;
-+	}
-+
-+	rpra[i].dma.handle = ctx->args[i].handle;
-+	rpra[i].dma.len = (u32)ctx->args[i].length;
-+	rpra[i].dma.offset = (u32)ctx->args[i].offset;
-+
-+	return 0;
-+}
-+
-+/**
-+ * qda_fastrpc_get_header_size() - Compute the FastRPC message header size
-+ * @ctx: FastRPC invocation context
-+ *
-+ * Two sizes come out of this: the buffer is allocated page-aligned, which is
-+ * what the caller gets back, while @ctx->pkt_size keeps the unaligned size
-+ * the DSP is told about.
-+ *
-+ * Return: Page-aligned size of the message payload buffer in bytes
-+ */
-+static size_t qda_fastrpc_get_header_size(struct qda_fastrpc_invoke_ctx *ctx)
-+{
-+	ctx->pkt_size = ALIGN(qda_fastrpc_get_meta_size(ctx), QDA_FASTRPC_ALIGN);
-+
-+	return PAGE_ALIGN(ctx->pkt_size);
-+}
-+
-+static int qda_fastrpc_get_args(struct qda_fastrpc_invoke_ctx *ctx, struct qda_msg *msg)
-+{
-+	struct qda_invoke_buf *list;
-+	struct qda_phy_page *pages;
-+	union qda_remote_arg *rpra;
-+	int i, err;
-+
-+	msg->buf = ctx->msg_gem_obj->virt;
-+	/*
-+	 * The DSP reads the payload through this address, so it needs the
-+	 * stream ID of the context bank the payload was allocated from.
-+	 */
-+	msg->phys = qda_gem_dsp_addr(ctx->msg_gem_obj);
-+	/*
-+	 * The payload is handed to the DSP whole, including the regions it
-+	 * writes into, so clear it rather than rely on how it was allocated.
-+	 */
-+	memset(msg->buf, 0, ctx->msg_gem_obj->size);
-+
-+	/* One descriptor of each kind per argument, in three adjacent arrays */
-+	rpra = msg->buf;
-+	list = (struct qda_invoke_buf *)&rpra[ctx->nscalars];
-+	pages = (struct qda_phy_page *)&list[ctx->nscalars];
-+	/* Kept so the handle list, which follows the pages, can be found later */
-+	ctx->pages = pages;
-+
-+	for (i = 0; i < ctx->nbufs; ++i) {
-+		rpra[i].buf.addr = 0;
-+		rpra[i].buf.len = ctx->args[i].length;
-+		list[i].num = ctx->args[i].length ? 1 : 0;
-+		list[i].pgidx = i;
-+
-+		if (!ctx->args[i].length)
-+			continue;
-+
-+		err = process_msg_buffer(ctx, i, rpra, pages);
-+		if (err)
-+			return err;
-+	}
-+
-+	for (i = ctx->nbufs; i < ctx->nscalars; ++i) {
-+		list[i].num = ctx->args[i].length ? 1 : 0;
-+		list[i].pgidx = i;
-+
-+		err = process_dma_handle(ctx, i, rpra, pages);
-+		if (err)
-+			return err;
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * qda_fastrpc_invoke_pack() - Pack an invocation context into a QDA message
-+ * @ctx: FastRPC invocation context
-+ * @msg: QDA message to fill in
-+ *
-+ * Allocates the payload buffer the DSP reads, resolves every argument into
-+ * it, and fills in the wire message that points at it.
++ * Packs the invocation into a message, sends it, waits for the DSP, and acts
++ * on the answer. Common to the accel UAPI and the legacy shim, once each has
++ * prepared ctx->args and ctx->gem_objs by its own means.
 + *
 + * Return: 0 on success, negative error code on failure
 + */
-+int qda_fastrpc_invoke_pack(struct qda_fastrpc_invoke_ctx *ctx, struct qda_msg *msg)
++int qda_fastrpc_invoke_common(struct qda_dev *qdev, struct qda_fastrpc_invoke_ctx *ctx)
 +{
-+	struct qda_dev *qdev = ctx->qdev;
-+	struct drm_gem_object *gem_obj;
-+	size_t hdr_size;
++	struct qda_msg msg = {};
 +	int err;
 +
-+	hdr_size = qda_fastrpc_get_header_size(ctx);
-+
-+	gem_obj = qda_session_msg_buf_get(ctx->session, hdr_size);
-+	if (!gem_obj) {
-+		gem_obj = qda_gem_create_object(&qdev->drm_dev, qdev->iommu_mgr,
-+						hdr_size, ctx->session);
-+		if (IS_ERR(gem_obj))
-+			return PTR_ERR(gem_obj);
-+	}
-+
-+	ctx->msg_gem_obj = to_qda_gem_obj(gem_obj);
-+
-+	err = qda_fastrpc_get_args(ctx, msg);
++	err = qda_fastrpc_invoke_pack(ctx, &msg);
 +	if (err)
 +		return err;
 +
-+	/* Ensure the payload is visible to the DSP before the doorbell */
-+	dma_wmb();
-+
-+	msg->fastrpc.remote_session_id = ctx->session->remote_session_id;
-+	msg->fastrpc.tid = current->pid;
-+	msg->fastrpc.ctx = ctx->ctxid | QDA_USER_PD;
-+	msg->fastrpc.handle = ctx->handle;
-+	msg->fastrpc.sc = ctx->sc;
-+	msg->fastrpc.addr = msg->phys;
-+	msg->fastrpc.size = roundup(ctx->pkt_size, PAGE_SIZE);
-+	msg->fastrpc_ctx = ctx;
-+
-+	return 0;
-+}
-+
-+/*
-+ * INVOKE_DYNAMIC: the argument descriptors are supplied by user space, which
-+ * is also responsible for having imported every buffer to a GEM handle.
-+ */
-+static int qda_fastrpc_prepare_args_invoke(struct qda_fastrpc_invoke_ctx *ctx, void *argp)
-+{
-+	struct drm_qda_invoke_args *invoke_args = argp;
-+	struct drm_qda_fastrpc_invoke_args *args;
-+	u32 nscalars;
-+
-+	/*
-+	 * Handle 1 carries the process and protection domain management calls
-+	 * the kernel makes for itself. Letting user space invoke on it would
-+	 * let it release the session's DSP process, or unmap memory the DSP
-+	 * still has mapped, behind the driver's back.
-+	 */
-+	if (invoke_args->handle == QDA_FASTRPC_INIT_HANDLE)
-+		return -EPERM;
-+
-+	ctx->handle = invoke_args->handle;
-+	ctx->sc = invoke_args->sc;
-+
-+	nscalars = QDA_REMOTE_SCALARS_LENGTH(ctx->sc);
-+	if (!nscalars)
-+		return 0;
-+
-+	args = kzalloc_objs(*args, nscalars);
-+	if (!args)
-+		return -ENOMEM;
-+
-+	if (copy_from_user(args, u64_to_user_ptr(invoke_args->args),
-+			   nscalars * sizeof(*args))) {
-+		kfree(args);
-+		return -EFAULT;
-+	}
-+
-+	ctx->args = args;
-+
-+	return 0;
-+}
-+
-+/**
-+ * qda_fastrpc_prepare_args() - Prepare arguments for a FastRPC invocation
-+ * @ctx: FastRPC invocation context
-+ * @session: Session issuing the invocation
-+ * @argp: Kernel-side ioctl argument buffer owned by the DRM core
-+ *
-+ * Return: 0 on success, negative error code on failure
-+ */
-+int qda_fastrpc_prepare_args(struct qda_fastrpc_invoke_ctx *ctx,
-+			     struct qda_session *session, void *argp)
-+{
-+	int err;
-+
-+	/*
-+	 * Held until the invocation is freed, which may be after the file the
-+	 * session was opened on is closed: the DSP owns the payload buffer
-+	 * until it answers, and that buffer came from the session.
-+	 */
-+	qda_session_get(session);
-+	ctx->session = session;
-+
-+	err = qda_fastrpc_prepare_args_invoke(ctx, argp);
++	err = qda_rpmsg_send_msg(qdev, &msg);
 +	if (err)
 +		return err;
 +
-+	ctx->nscalars = QDA_REMOTE_SCALARS_LENGTH(ctx->sc);
-+	ctx->nbufs = QDA_REMOTE_SCALARS_INBUFS(ctx->sc) + QDA_REMOTE_SCALARS_OUTBUFS(ctx->sc);
++	err = qda_rpmsg_wait_for_rsp(ctx);
++	if (err)
++		return err;
 +
-+	if (ctx->nscalars && !ctx->gem_objs) {
-+		ctx->gem_objs = kzalloc_objs(*ctx->gem_objs, ctx->nscalars);
-+		if (!ctx->gem_objs)
-+			return -ENOMEM;
++	/* Ensure the results written by the DSP are visible before reading */
++	dma_rmb();
++
++	err = ctx->retval;
++	if (err) {
++		drm_dbg_driver(&qdev->drm_dev, "DSP returned status %d\n", ctx->retval);
++		return err;
 +	}
++
++	qda_fastrpc_cleanup_handlelist(ctx);
 +
 +	return 0;
 +}
++
+ /*
+  * INVOKE_DYNAMIC: the argument descriptors are supplied by user space, which
+  * is also responsible for having imported every buffer to a GEM handle.
 diff --git a/drivers/accel/qda/qda_fastrpc.h b/drivers/accel/qda/qda_fastrpc.h
-index 3d42d1d68b6c..c82ab1cf89ff 100644
+index c82ab1cf89ff..3f612510f5be 100644
 --- a/drivers/accel/qda/qda_fastrpc.h
 +++ b/drivers/accel/qda/qda_fastrpc.h
-@@ -11,8 +11,45 @@
- #include <linux/kref.h>
- #include <linux/types.h>
- #include <linux/workqueue.h>
-+#include <drm/qda_accel.h>
- 
-+struct drm_gem_object;
- struct qda_dev;
-+struct qda_gem_obj;
-+struct qda_session;
-+
-+/*
-+ * FastRPC scalar extraction macros
-+ *
-+ * These macros extract different fields from the scalar value that describes
-+ * the arguments passed in a FastRPC invocation.
-+ */
-+#define QDA_REMOTE_SCALARS_INBUFS(sc)		(((sc) >> 16) & 0x0ff)
-+#define QDA_REMOTE_SCALARS_OUTBUFS(sc)		(((sc) >> 8) & 0x0ff)
-+#define QDA_REMOTE_SCALARS_INHANDLES(sc)	(((sc) >> 4) & 0x0f)
-+#define QDA_REMOTE_SCALARS_OUTHANDLES(sc)	((sc) & 0x0f)
-+#define QDA_REMOTE_SCALARS_LENGTH(sc)		(QDA_REMOTE_SCALARS_INBUFS(sc) +    \
-+						 QDA_REMOTE_SCALARS_OUTBUFS(sc) +   \
-+						 QDA_REMOTE_SCALARS_INHANDLES(sc) + \
-+						 QDA_REMOTE_SCALARS_OUTHANDLES(sc))
-+
-+/* FastRPC configuration constants */
-+#define QDA_FASTRPC_ALIGN		128	/* Alignment the DSP expects of the payload */
-+#define QDA_FASTRPC_MAX_HANDLELIST	16	/* Handles the DSP can ask to release */
-+#define QDA_FASTRPC_MAX_CRCLIST		64	/* CRC list entries */
-+
-+/* Protection domain a session's invocations run in */
-+#define QDA_USER_PD			1
-+
-+/*
-+ * Remote handle the DSP reserves for the process and protection domain
-+ * management calls the kernel makes on a session's behalf. User space is
-+ * never allowed to invoke on it.
-+ */
-+#define QDA_FASTRPC_INIT_HANDLE		1
-+
-+/* Idle invoke header buffers a session keeps for reuse */
-+#define QDA_MSG_BUF_POOL_MAX		8
- 
- /*
-  * Layout of the context the DSP echoes back in its response:
-@@ -29,6 +66,58 @@ struct qda_dev;
- #define QDA_FASTRPC_CTXID_SEQ_MASK	GENMASK_ULL(63, 16)
- #define QDA_FASTRPC_CTXID_MAX		(QDA_FASTRPC_CTXID_MASK >> 8)
- 
-+/**
-+ * struct qda_remote_dmahandle - Remote DMA handle descriptor
-+ */
-+struct qda_remote_dmahandle {
-+	/** @handle: Handle of the buffer */
-+	s32 handle;
-+	/** @offset: Byte offset within the buffer object */
-+	u32 offset;
-+	/** @len: Length of the region in bytes */
-+	u32 len;
-+};
-+
-+/**
-+ * struct qda_remote_buf - Remote buffer descriptor
-+ */
-+struct qda_remote_buf {
-+	/** @addr: Address of the argument as the DSP sees it */
-+	u64 addr;
-+	/** @len: Length of the buffer in bytes */
-+	u64 len;
-+};
-+
-+/**
-+ * union qda_remote_arg - Remote argument (buffer or DMA handle)
-+ */
-+union qda_remote_arg {
-+	/** @buf: Buffer descriptor */
-+	struct qda_remote_buf buf;
-+	/** @dma: DMA handle descriptor */
-+	struct qda_remote_dmahandle dma;
-+};
-+
-+/**
-+ * struct qda_phy_page - Physical page descriptor
-+ */
-+struct qda_phy_page {
-+	/** @addr: Physical (IOMMU) address of the region */
-+	u64 addr;
-+	/** @size: Size of the contiguous region in bytes */
-+	u64 size;
-+};
-+
-+/**
-+ * struct qda_invoke_buf - Invoke buffer descriptor
-+ */
-+struct qda_invoke_buf {
-+	/** @num: Number of contiguous physical regions */
-+	u32 num;
-+	/** @pgidx: Index into the physical page array */
-+	u32 pgidx;
-+};
-+
- /**
-  * struct qda_fastrpc_msg - FastRPC wire message for remote invocations
-  *
-@@ -62,6 +151,10 @@ struct qda_msg {
- 	 * Must be the first member.
- 	 */
- 	struct qda_fastrpc_msg fastrpc;
-+	/** @buf: Kernel virtual address of the payload buffer */
-+	void *buf;
-+	/** @phys: Physical/DMA address of the payload buffer */
-+	u64 phys;
- 	/** @fastrpc_ctx: Back-pointer to the owning invocation context */
- 	struct qda_fastrpc_invoke_ctx *fastrpc_ctx;
- };
-@@ -72,10 +165,30 @@ struct qda_msg {
- struct qda_fastrpc_invoke_ctx {
- 	/** @qdev: Device the invocation was issued on */
- 	struct qda_dev *qdev;
-+	/** @session: Session that initiated this invocation */
-+	struct qda_session *session;
- 	/** @ctxid: Wire context with the protection domain bits clear */
- 	u64 ctxid;
- 	/** @retval: Status the DSP reported, or an error if it never answered */
- 	int retval;
-+	/** @nscalars: Total number of scalar arguments */
-+	int nscalars;
-+	/** @nbufs: Number of buffer arguments; the rest are handle arguments */
-+	int nbufs;
-+	/** @handle: Handle of the remote method being invoked */
-+	u32 handle;
-+	/** @sc: Scalars value encoding in/out buffer counts */
-+	u32 sc;
-+	/** @pkt_size: Total payload size in bytes */
-+	size_t pkt_size;
-+	/** @args: Invoke argument descriptors */
-+	struct drm_qda_fastrpc_invoke_args *args;
-+	/** @gem_objs: Buffer each argument resolved to, held until the end */
-+	struct drm_gem_object **gem_objs;
-+	/** @msg_gem_obj: GEM object backing the message payload buffer */
-+	struct qda_gem_obj *msg_gem_obj;
-+	/** @pages: Array of physical page descriptors inside the payload */
-+	struct qda_phy_page *pages;
- 	/** @work: Completed once the DSP has answered */
- 	struct completion work;
- 	/**
-@@ -112,5 +225,10 @@ struct qda_fastrpc_invoke_ctx *qda_fastrpc_context_alloc(struct qda_dev *qdev);
- void qda_fastrpc_context_free(struct kref *ref);
- bool qda_fastrpc_claim_send_ref(struct qda_fastrpc_invoke_ctx *ctx);
- struct qda_fastrpc_invoke_ctx *qda_fastrpc_claim_response(struct qda_dev *qdev, u64 wire_ctx);
-+void qda_fastrpc_cleanup_handlelist(struct qda_fastrpc_invoke_ctx *ctx);
-+void qda_session_msg_buf_pool_destroy(struct qda_session *session);
-+int qda_fastrpc_prepare_args(struct qda_fastrpc_invoke_ctx *ctx,
-+			     struct qda_session *session, void *argp);
-+int qda_fastrpc_invoke_pack(struct qda_fastrpc_invoke_ctx *ctx, struct qda_msg *msg);
+@@ -230,5 +230,7 @@ void qda_session_msg_buf_pool_destroy(struct qda_session *session);
+ int qda_fastrpc_prepare_args(struct qda_fastrpc_invoke_ctx *ctx,
+ 			     struct qda_session *session, void *argp);
+ int qda_fastrpc_invoke_pack(struct qda_fastrpc_invoke_ctx *ctx, struct qda_msg *msg);
++int qda_fastrpc_invoke_common(struct qda_dev *qdev, struct qda_fastrpc_invoke_ctx *ctx);
++void qda_fastrpc_flush_pending(struct qda_dev *qdev);
  
  #endif /* __QDA_FASTRPC_H__ */
-diff --git a/drivers/accel/qda/qda_legacy_ops.c b/drivers/accel/qda/qda_legacy_ops.c
-index 3566a10c6488..9639ea84b200 100644
---- a/drivers/accel/qda/qda_legacy_ops.c
-+++ b/drivers/accel/qda/qda_legacy_ops.c
-@@ -33,7 +33,7 @@ static void legacy_session_destroy(struct qda_session *session)
- {
- 	struct drm_device *drm_dev = &session->qda_dev->drm_dev;
+diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
+index 3f1415177ce2..e7993c3ae7c5 100644
+--- a/drivers/accel/qda/qda_ioctl.c
++++ b/drivers/accel/qda/qda_ioctl.c
+@@ -6,6 +6,7 @@
+ #include <drm/drm_gem.h>
+ #include <drm/qda_accel.h>
+ #include "qda_drv.h"
++#include "qda_fastrpc.h"
+ #include "qda_gem.h"
+ #include "qda_ioctl.h"
  
--	qda_session_free(session);
-+	qda_session_put(session);
- 	drm_dev_put(drm_dev);
+@@ -80,3 +81,38 @@ int qda_ioctl_gem_mmap_offset(struct drm_device *dev, void *data, struct drm_fil
+ 
+ 	return drm_gem_dumb_map_offset(file_priv, dev, args->handle, &args->offset);
  }
++
++static int qda_fastrpc_invoke(void *data, struct qda_session *session)
++{
++	struct qda_dev *qdev = session->qda_dev;
++	struct qda_fastrpc_invoke_ctx *ctx;
++	int err;
++
++	ctx = qda_fastrpc_context_alloc(qdev);
++	if (IS_ERR(ctx))
++		return PTR_ERR(ctx);
++
++	err = qda_fastrpc_prepare_args(ctx, session, data);
++	if (err)
++		goto out_put;
++
++	err = qda_fastrpc_invoke_common(qdev, ctx);
++
++out_put:
++	kref_put(&ctx->refcount, qda_fastrpc_context_free);
++
++	return err;
++}
++
++/**
++ * qda_ioctl_invoke() - Run a method on the DSP
++ * @dev: DRM device structure
++ * @data: User-space data (struct drm_qda_invoke_args)
++ * @file_priv: DRM file private data
++ *
++ * Return: 0 on success, negative error code on failure
++ */
++int qda_ioctl_invoke(struct drm_device *dev, void *data, struct drm_file *file_priv)
++{
++	return qda_fastrpc_invoke(data, file_priv->driver_priv);
++}
+diff --git a/drivers/accel/qda/qda_ioctl.h b/drivers/accel/qda/qda_ioctl.h
+index d1cbbfb6d965..3bb9cfd98370 100644
+--- a/drivers/accel/qda/qda_ioctl.h
++++ b/drivers/accel/qda/qda_ioctl.h
+@@ -11,5 +11,6 @@
+ int qda_ioctl_query(struct drm_device *dev, void *data, struct drm_file *file_priv);
+ int qda_ioctl_gem_create(struct drm_device *dev, void *data, struct drm_file *file_priv);
+ int qda_ioctl_gem_mmap_offset(struct drm_device *dev, void *data, struct drm_file *file_priv);
++int qda_ioctl_invoke(struct drm_device *dev, void *data, struct drm_file *file_priv);
  
+ #endif /* __QDA_IOCTL_H__ */
+diff --git a/drivers/accel/qda/qda_rpmsg.c b/drivers/accel/qda/qda_rpmsg.c
+index a99ca8fc28e7..7cf522b42afb 100644
+--- a/drivers/accel/qda/qda_rpmsg.c
++++ b/drivers/accel/qda/qda_rpmsg.c
+@@ -189,6 +189,7 @@ static void qda_rpmsg_remove(struct rpmsg_device *rpdev)
+ 	 */
+ 	drm_dev_unplug(&qdev->drm_dev);
+ 	qdev->rpdev = NULL;
++	qda_fastrpc_flush_pending(qdev);
+ 	qda_cb_unpopulate(qdev);
+ 	qda_deinit_device(qdev);
+ }
 diff --git a/include/uapi/drm/qda_accel.h b/include/uapi/drm/qda_accel.h
-index 825324a4e647..8149886cb56b 100644
+index 8149886cb56b..13a702a28afe 100644
 --- a/include/uapi/drm/qda_accel.h
 +++ b/include/uapi/drm/qda_accel.h
-@@ -89,6 +89,42 @@ struct drm_qda_gem_mmap_offset {
- 	__u32 pad;
- };
+@@ -15,6 +15,7 @@ extern "C" {
+ #define DRM_QDA_QUERY			0x00
+ #define DRM_QDA_GEM_CREATE		0x01
+ #define DRM_QDA_GEM_MMAP_OFFSET		0x02
++#define DRM_QDA_REMOTE_INVOKE		0x03
  
-+/**
-+ * struct drm_qda_fastrpc_invoke_args - FastRPC invocation argument descriptor
-+ * @offset: Byte offset within the buffer at which the argument starts
-+ * @length: Length of the argument data in bytes
-+ * @handle: GEM handle of the buffer holding the argument
-+ * @attr: Argument attributes and flags
-+ *
-+ * Describes a single argument of a FastRPC invocation. Every argument lives
-+ * in a buffer, named by the handle it was created or imported under, and
-+ * @offset and @length must describe a region within that buffer. Userspace
-+ * imports any DMA-BUF fd to a GEM handle before passing it here; the driver
-+ * never accepts DMA-BUF fds directly.
-+ */
-+struct drm_qda_fastrpc_invoke_args {
-+	__u64 offset;
-+	__u64 length;
-+	__u32 handle;
-+	__u32 attr;
-+};
-+
-+/**
-+ * struct drm_qda_invoke_args - Dynamic FastRPC invocation parameters
-+ * @handle: Remote handle to invoke on the DSP
-+ * @sc: Scalars value encoding the remote method and the argument counts
-+ * @args: User-space pointer to an array of struct
-+ *        drm_qda_fastrpc_invoke_args entries, one per argument @sc describes
-+ *
-+ * Runs a method on the DSP. Results are written directly into the argument
-+ * buffers, so there is nothing to read back from this structure.
-+ */
-+struct drm_qda_invoke_args {
-+	__u32 handle;
-+	__u32 sc;
-+	__u64 args;
-+};
-+
- #if defined(__cplusplus)
- }
- #endif
+ #define DRM_IOCTL_QDA_QUERY		DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_QUERY, \
+ 					 struct drm_qda_query)
+@@ -22,6 +23,8 @@ extern "C" {
+ 					 struct drm_qda_gem_create)
+ #define DRM_IOCTL_QDA_GEM_MMAP_OFFSET	DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_GEM_MMAP_OFFSET, \
+ 					 struct drm_qda_gem_mmap_offset)
++#define DRM_IOCTL_QDA_REMOTE_INVOKE	DRM_IOWR(DRM_COMMAND_BASE + DRM_QDA_REMOTE_INVOKE, \
++					 struct drm_qda_invoke_args)
+ 
+ /* Query type definitions for drm_qda_query */
+ #define QDA_QUERY_DSP_NAME		1
 
 -- 
 2.34.1
