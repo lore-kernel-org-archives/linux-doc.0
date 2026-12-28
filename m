@@ -1,87 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.70.93
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798476367;
-	b=L+uQexuNFt+pe2FxOAE1b5HWFkK0jkB5sFA0pPIK5Gq9zEKkyOG7uWD9y4mFRwAXKbAV
-	 WACLEosmXx/AQorKKzty4FOwS7DhlOPmrigPM4+AvxWLOx5j4F5VC026xPxDQafio29S3
-	 Jqc9E9IwxH4zSzR7FLbGQx/EaIi9I4Of2X0Dk9lCOz9JBDJyWeSNEJLySMIKqmS0AGxiQ
-	 f37lmrRR35UHXSYoTzPkWMGqDFvODfC0uGQe66go2QctuIjfFw6ju1kVik6Aa2f3U6fbj
-	 FqYM4b5tVozJlZ7DRapOUPLGPR3hCTkuGjK8cq4f8E5KLFxBccyjnE1JZLWBCNNlS5A==
+	t=1798478759;
+	b=UPBoYAbPdIroNU1T/fZHN9BdCFEfW+Mbt3MGTBtXg0/3YWQtZGgvQdo+pTitTnh6x60V
+	 4QYI1MymUa3P0CY7Zv33J/HCAa+jYNrAFv1qWPGYX3TYszC+A0U/uPfi6onG19b+w2gBJ
+	 GykKsCcFp9bP73fz8CCGzKV26M7lVO1aRBOYMftNctBK0Y+ZdzYzsEh7h35d8iB459ghR
+	 XVLYs3Q6QZ6Nhmo6Qlw2Qzyz+o3XLAs51Wg0chs87Oe9eMMgujT4agk6ekaumRdfjxORw
+	 2vyHVJTPOZnj3GKb+Z5RvWlU9qHZVn5LYV2bWJF84J/sU+jqa7e8Un7XMwUczrBQdSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476367;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=b9lHCqc1oxJgPyPFJuYwAecAodKkaEXn5KzM5p5w6T0=;
-	b=y8Nlvi61FITjumJiE83Pwi/PEtXS6VNgSQUWvTDOMFJF3GzG8ZixSF5SZmWL+hgB6k8L
-	 +kNkk0eiwxJJPJrJ1nDcpJRwLu1gGtNp0ZaOmiRoGKB+d59SWQb6dIGXi2vh5OdUg/4NU
-	 FtH/qeQN6X5vbinTqYAdKFM61ySmEcpZ0e43Jm2djhjqK1iyYS71iYRWSKiYxbLbVDvR8
-	 BabEugidHddPmV9m6+xvAdt7pYia2Z5yv3MdMaTjiSnTMsOI/i1p9hFDHiCTDthLs1olD
-	 wkmJ2AtdN3OklA1JReE8Drh4HDWA7QyI1DtYlvWY519rXCLkgg3wJnWer2wlzlsy6RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478759;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ:X-Apple-Category-Label;
+	bh=9OAI8GMMhx5oLu/UtpbgK11x01YU8ZrxJcJFMQyNcKE=;
+	b=UO8bj52VFxj6tqtlyhPgC7ZBRWrQuISEJNkp9yr6n975akmhHxCKAgEDMS6KMXKyySBh
+	 etxjH0dpxrPR/w/pD/SCr74xrSON0FtyhnXek3CFlMGYw7c6O42KwOMsYAZYhE9OFPyL9
+	 SQdvVp+3tChxB7AVDoDbN7jzepZ1ISnN45U7qAW4Dy2C2U6PkP5x7pkChxRDHFZDm5uWC
+	 v4DoPNtE+6aB4o80W60dqHT9X4UFtdCrPg3BbM9oh2ONQOogXwv+9RBWy4aheXJKkbtDW
+	 28NM64Y2yy0o/54mj5Z4l5fhfoNCcwSwYS/8996hB5yi9UxoJKI+PV87oF+LkQGdsMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFPk8OCB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=CzRTd3fs;
+	arc=none smtp.remote-ip=57.103.70.93
+Received: from outbound.mr.icloud.com (mr-2006i-snip4-11.eps.apple.com [57.103.70.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A98606A31F;
-	Mon, 28 Dec 2026 16:46:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA123606A31F
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 17:25:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA123606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFPk8OCB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CC1E1F000DA;
-	Mon, 28 Dec 2026 16:46:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798476367;
-	bh=b9lHCqc1oxJgPyPFJuYwAecAodKkaEXn5KzM5p5w6T0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JFPk8OCB1QXrK4YQYwIyiLWxo3oZdIE87Yz+ezK64p+NZKvmyZHIicA0Mhwy9sG0D
-	 fxeZdFXvhqO/dUetXCsybnIpBQxyu6Vc9wKSb1ql/wy7PDsKutBxs/5QqON+ycW5/x
-	 AA5cCGSoVYFEg5xlAdgqRP7hGDXRm0BSlr78630QjEEU/KWjVkrqJd9mggOne6WvAT
-	 kHVkoKyjXIMgI+RQSy/6XETu17Xzrxqscl7wQ5jJNBqoMlAOkF7XFDDU47QrvMeDkV
-	 t5+VtJqK0k+kmQ5Bi+ScYjLKlTDy8hK2kZMCh32CL++Xx6XFfyPvh8EVKxPdI8fNXG
-	 0WpVdDFT9iiwA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xiDrI-0000000FyZh-45Wa;
-	Mon, 28 Dec 2026 16:46:05 +0000
-Date: Mon, 28 Dec 2026 16:48:21 +0000
-Message-ID: <87mrppmjvu.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Haseeb Ashraf <haseebashraf091@gmail.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev,
-	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=CzRTd3fs
+Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-2a-10-percent-1 (Postfix) with ESMTPS id 6E07F1800845;
+	Mon, 28 Dec 2026 17:25:55 +0000 (UTC)
+X-ICL-RepId: 01a2bdaf-f609-7c85-826b-62090ebef437
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798478758; x=1830014758; bh=9OAI8GMMhx5oLu/UtpbgK11x01YU8ZrxJcJFMQyNcKE=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=CzRTd3fsCtu7zD49Guzaj6MMZUuiHxdpNX4TyRt7rxi/7kOC8jW3Bs9j9AB76vQZdFmtDwZqCu+7Hl4Nrp50Ue2fm1YAId6s5RDEoJwODStEisgVoFAaQgMPVC8coUEF+RMX/76Udt7InlbmvN5u5nm8OFzCe3ysBJrTqxnIv9j0/XJpuvZqGnI4TKH9W7LCSt3SQ+7/pGDufZhoi6BVzTBqvc/ITs/Z4n7u8rica0oNr9HzdQPLDmGCXaNWsOEi0YCf2fujjHmCLGLVKaxhLOWAT+N/+q8yiLbB2j0YOktALwDYSFaNEKUlxEAH060qn+cHeF/f4XuFWr+mk/y9Jw==
+Received: from Mercad-LOQ (unknown [17.156.200.36])
+	by p00-icloudmta-asmtp-us-west-2a-10-percent-1 (Postfix) with ESMTPSA id 3CEE2180085D;
+	Mon, 28 Dec 2026 17:25:51 +0000 (UTC)
+From: Mersad Shahidi <mercvd@icloud.com>
+To: Yushan Wang <wangyushan12@huawei.com>,
+	Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-arm-kernel@lists.infradead.org,
 	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] KVM: arm64: timer: Make the cycles to ns conversion overflow safe
-In-Reply-To: <f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
-References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
-	<f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Mersad Shahidi <mercvd@icloud.com>
+Subject: [PATCH] docs: perf: hisi-pmu: fix typos in HiSilicon PMU documentation
+Date: Mon, 28 Dec 2026 20:55:23 +0330
+Message-ID: <20261228172523.1083-1-mercvd@icloud.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -90,88 +62,87 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA2OCBTYWx0ZWRfXzwwUusCx3FHq
+ eNEPsyad1VmroSFEWDR1YtJiMG0hPvuf+mhjVP1pgUbhriE44maxOPE97jWFdHYr81uDNT+XvGm
+ 6VQeQ3+F/xAZ+07Qmfm72NlUyR/1hY9+buiuH1dl2vnkq1xS7LPkFLyC0mzUTj+w6fpiX0qre1Q
+ PVfbnwl7VDnOWiDK0KXDtCXwIXWhx1mv7KRGCqyrYL9jjY9M2QsDzGPNDJ1hQTQRq3ZgwUhGoOt
+ oirSc1dAJlNiEeoXodpHKMTdfDNB/F1qVHy7Yba/gDRsH+leqcRdrsWVcpiaElDpYEnLx3lJFmx
+ 2XFg8ksXUF9NPRCN9CvJEGf6DxO++xHWKT40F/WV4OAztSNgNfLK9mijFdEV+U=
+X-Proofpoint-GUID: bs9CDEFd6g0U3RX2BRAOSo3t_XXV74VZ
+X-Authority-Info-Out: v=2.4 cv=UfrE26SN c=1 sm=1 tr=0 ts=6b329ba4
+ cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
+ a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=J_htAEvrHoEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22
+ a=xMDwETJtoVPTnyRVXtnQ:22 a=v3ZZPjhaAAAA:8 a=hi18lvY-3_E2fSJ2jKgA:9
+X-Proofpoint-ORIG-GUID: bs9CDEFd6g0U3RX2BRAOSo3t_XXV74VZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA2OCBTYWx0ZWRfX7aT5Bue3WZSX
+ u6D7UVzrEjQmNxMREzZenBcV+euVEwsZzpMczY3pxWmcJ2uxDYpXiyNwFj/WQpnOVLdmfdSfdsC
+ kj8A+hgvQbb5g8mypq7NBR29jxiiDMA=
+X-JNJ: AAAAAAAB5B6Ef8LMnMbJitfj9jOBsmC/UbX1+AFI/wcRnk3G5NLi8RWA4i09xqTfl3L7qK
+ klBD6spyO8UEM2D/smBxIq/UDlQhaZR7Sw2ucYtRP7cyH/2lE3EjDDKY15R9t/AJ/Jqwh3
+ 8nxJ7HxE51vsvlQ/IIyVjDq44xDXbTrUsd6DGY4bZ64URmX+f59gwsNkkaSXDvcK6FJwIE
+ q97xRtm5VDr6ln2F+7is+GCSklc/ZoEZoRG7dr/50JStDwUGKI18Xp+nK+eNsLbe9XN6dn
+ 8kJ59lEp8PkUyDi8GGpMCPxRWb4KlrZ0o6YVkQrJfwH/sbFKdx0Fv2u2FbKO1WpE3rEZo4
+ R9ETxCM/EhtuAc2laWk8eiuqeTHLWRcm2/jR6JxswmRW0IIEveWJhQvB+RdjjTy94T4nV4
+ qRu7Tjh7u81hj2XrB9PTyW83BSlxgeh5Bs5R7cyDAMIttHnOI2w8pMnNp1CO0MCaor2ovr
+ iTLZjdAJoEPjhxXNSy/G8jxrRyTKAGMxkFGL+N2CR6ODhs4sJnHgy0qIFQyCn1ukELXWSs
+ Umk6yCRLKo6rzHL01YOk+WoWRbCmHA7h9ER3SgHPC78HHI8tlkd81QI01UaUTqTuO8sWpY
+ 7sCOpFz2Pra6edg0ArVOoL8niOq+V0lzlMrrnuwW1TZy1AE/mJux+eKlZxy8DW4rzrp2Yv
+ UL3J7NpcKl2bzv8EPMlc1Jn9u7RjrYGbOx4JpxUyJO3t1zFw2/pzj6EJ2rb/NKWCgpDFI8
+ 512S2B/1eZSXFgSH9fW802b4gfIOcqaeBdm9U79kR6FhogdDVCqpUZ3GiTLnuqaHOxt3lY
+ QukSq+wBK3l3cYrhCMt7xYl9Y+tKibkizlp8DWgFHtxA1KFk9lvQJNSpORasvx3WSilkBd
+ Wsv4+Ppmffnl9VkOImrB1Fp8WBKOjGnr2q5s/nU2vYMgvSyjGTFlobmRZVIUpziZDFez3T
+ cyrOTahIJQDsltoPoUVe/Q8Pmm0OOQUQDTQ9NqMt7FcZzRVtM43s3J1xsvVUOajfjut+RF
+ 6c52t15vK/glG8enpmvjHewZEDuMGows6VRnH4udJdxm5/8Ib6dk1yvCNutVocYwe5J3jm
+ HJ14a+ZrBGbHrWAa24vXZjpusfuNG5S87YVt7KrjbEXMrCXdtgW3m+T+e6FxZnXZZX8y62
+ gfbOHT2Gor8iYJREtRVSZwoKjIV09yMQjut6ONiKHVihoS0QyDUIOVd7q9YHitC+vBaNjA
+ F7wcsl6e5ggpZCPNViBVo2J3VtI86++wOW/4copVqLoZf5jS
+X-Apple-Category-Label: MjEwOTgwMDA2Mjc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-On Mon, 28 Dec 2026 07:04:12 +0000,
-Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
-> 
-> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-> 
-> kvm_counter_compute_delta() converts the distance to a guest deadline
-> from counter cycles to nanoseconds with cyclecounter_cyc2ns(), whose
-> 64-bit multiplication can wrap for a far-away deadline, such as an
-> all-ones CVAL. This can produce a short timeout or zero for an unexpired
-> timer. The nanoseconds may also not fit in a ktime_t.
-> 
-> Fall back to a wide multiplication when cyc2ns() would overflow, and
-> bound the result so that it is nonzero for an unexpired timer and can
-> be added to the current time. Preserve the existing conversion for
-> ordinary deadlines.
+Fix four typographical errors in the HiSilicon PMU documentation:
 
-This stuff kept nagging me, because in the end it is not just poor
-taste. It feels like a particular sort of wrong, see below.
+"userspaces" -> "userspace"
+"compatiblility" -> "compatibility"
+"chose" -> "choose"
+"parameeter" -> "parameter"
 
-> 
-> Fixes: 53e724067a4e ("ARM: KVM: arch_timers: Add guest timer core support")
-> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-> ---
->  arch/arm64/kvm/arch_timer.c | 43 +++++++++++++++++++++++++++++--------
->  1 file changed, 34 insertions(+), 9 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-> index b2c5ba4..da5546f 100644
-> --- a/arch/arm64/kvm/arch_timer.c
-> +++ b/arch/arm64/kvm/arch_timer.c
-> @@ -28,6 +28,7 @@ static unsigned int host_vtimer_irq;
->  static unsigned int host_ptimer_irq;
->  static u32 host_vtimer_irq_flags;
->  static u32 host_ptimer_irq_flags;
-> +static u64 cyc2ns_max_cycles;
->  
->  static DEFINE_STATIC_KEY_FALSE(has_gic_active_state);
->  DEFINE_STATIC_KEY_FALSE(broken_cntvoff_key);
-> @@ -239,20 +240,40 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
->  	return IRQ_HANDLED;
->  }
->  
-> +static u64 kvm_counter_cycles_to_ns(struct arch_timer_context *timer_ctx,
-> +				    u64 cycles, const struct timecounter *tc,
-> +				    u64 max_cycles)
-> +{
-> +	const struct cyclecounter *cc = tc->cc;
-> +	u64 ns;
-> +
-> +	if (cycles <= max_cycles) {
-> +		ns = cyclecounter_cyc2ns(cc, cycles, tc->mask,
-> +					 &timer_ctx->ns_frac);
-> +	} else {
-> +		u64 ns_per_cycle = (cc->mult + BIT_ULL(cc->shift) - 1) >> cc->shift;
+No functional changes.
 
-Why does this need to be recomputed on each use? Is it expected to
-change? What happens if the counter frequency is more than 1GHz, so
-that the number of ns per cycle is less than one?
+Signed-off-by: Mersad Shahidi <mercvd@icloud.com>
+---
+ Documentation/admin-guide/perf/hisi-pmu.rst | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-> +
-> +		/*
-> +		 * A far away deadline, for which cyc2ns() would overflow. Do
-> +		 * the multiplication wide instead, once the cycles have been
-> +		 * limited so that the result fits in 64 bits.
-> +		 */
-> +		cycles = min(cycles, div64_u64(U64_MAX, ns_per_cycle));
-> +		ns = mul_u64_u32_shr(cycles, cc->mult, cc->shift);
-
-Why do you think it is OK to get rid of the fractional ns that we
-carefully preserve in the non-overflowing case? What of the value left
-in the previous round?
-
-This feels pretty broken to me.
-
-	M.
-
+diff --git a/Documentation/admin-guide/perf/hisi-pmu.rst b/Documentation/admin-guide/perf/hisi-pmu.rst
+index 8cb4711c9..fa028635d 100644
+--- a/Documentation/admin-guide/perf/hisi-pmu.rst
++++ b/Documentation/admin-guide/perf/hisi-pmu.rst
+@@ -38,7 +38,7 @@ SCCL ID #1.
+ The driver also provides a "cpumask" sysfs attribute, which shows the CPU core
+ ID used to count the uncore PMU event. An "associated_cpus" sysfs attribute is
+ also provided to show the CPUs associated with this PMU. The "cpumask" indicates
+-the CPUs to open the events, usually as a hint for userspaces tools like perf.
++the CPUs to open the events, usually as a hint for userspace tools like perf.
+ It only contains one associated CPU from the "associated_cpus".
+ 
+ Example usage of perf::
+@@ -67,11 +67,11 @@ specified as a bitmap::
+ This will only count the operations from core/thread 0 and 1 in this cluster.
+ 
+ User should not use tt_core_deprecated to specify the core/thread filtering.
+-This option is provided for backward compatiblility and only support 8bit
++This option is provided for backward compatibility and only support 8bit
+ which may not cover all the core/thread sharing L3C.
+ 
+-2. Tracetag allow the user to chose to count only read, write or atomic
+-operations via the tt_req parameeter in perf. The default value counts all
++2. Tracetag allow the user to choose to count only read, write or atomic
++operations via the tt_req parameter in perf. The default value counts all
+ operations. tt_req is 3bits, 3'b100 represents read operations, 3'b101
+ represents write operations, 3'b110 represents atomic store operations and
+ 3'b111 represents atomic non-store operations, other values are reserved::
 -- 
-Jazz isn't dead. It just smells funny.
+2.47.3
+
