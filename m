@@ -1,90 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798487780;
-	b=V7RIxXC0xaJUL9993eqdoC6eXmFoX6/a7IHDQ8mE4l8u2S+TMPkR4H7RfUix0JxASNGY
-	 XhuQLg9LZsGSZldJTzEguKLykntXSU5MQTHB7Oiyws9n5lRMqic5lXDZy/aR5lOLo4Sd6
-	 ar97ZDGzdLdTMNuKBFX7Xn2U+9pLot3+wyYtBOGGt2vPQ+vIjBrthRAcoH5HKSaqjJiXv
-	 XyDH36H3w40nsMRPCQ17zAfRKOnLqbbJ1B8p1BUXLUnS/DIvRcdcuYFAtk5CRX7i9fFSn
-	 WRJMle0c/mP9F1VzppzFldDGzRoZ32yow4vzHOXXrIsmHNGP/X4noO01dC+guvsPHFw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798487780;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=hH2wfbDHoaIeNj1vG7wDZEPqxMwRly2vxtSbk2iq7aU=;
-	b=m4GZphRdJj7wR7t8Gr9WzQzRU3otphLNb9UvEchRuKbMJm4mEOJUNf7I3J6Cbtpwvwcx
-	 8k5+DWa7RYHMG0Ptor9ZyNSXnXo9w0laTwjOfhHU6I/UCeX1iVJd7kaunni5IODVcqDbW
-	 6XgG3kSPKW8FAHoCDTI3EP5DGC+qky7z1tYa2rBcTcSzkpGN2Z4LkzgrSV4sKdUA6ZmaU
-	 L6wKukYieiBcOHUlM7oXLhZ7UtoKyxrAJGxXo3QOhVZacSumZQxknlRdhGXuSsxe8M3Pj
-	 S5VQ1omnCXE33DD/4qTF8va5QbEk0B73vMlmsmsI443Yu2noHj6QZu/8cGg553RG9Kg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=LwlksqN1;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=140.113.235.121
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798488176;
+	b=jlJpyDl53CUOxf9JKkvOqKGKvHU4c7i2LXVsf1m6RX9oFfWYAn8zvTRq0xz4iZCgxMja
+	 gPghPNwd5iJDocvgztXJN6hWT3ahN7xS+OPOpmlxxP0AdEoazncc7CtoiydrDqSHI1Zn4
+	 ctkfByQBc0Oim+pjCyjsnJK/QBMgEsF0C6oow6x2jknzLjgeI1pSDpAao4mbC7zqGffMJ
+	 HwvoIPsWvfDNPt0GznE7rJJxWdsV/xWOX8pjgoHwu+dES+VlJH0pB0w7RaVXp7jb4XKj8
+	 bd7pYZnJvt1vWuKvZRJbgVJfhQN7EyASyxYZfYrVBxn25ZF98lSf5aKGOBOXrOpDJYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798488176;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Mailpolicy:X-Policy-Status;
+	bh=y9JYrYSv2KjNv8A+XqeU4v12I0FT8QFRrIgSFhEDyjU=;
+	b=u28J1GCBKZHKx3Bx3cAkgocmpZ6XaZ5oKgBux+xJK0fMphzOt5oqOu70Trzwz+sHv9Q+
+	 Edr/2Cotx9KjxVgZtG3V4Kp5cdElcWr3WP30NKrAxKU8TI4BO8xFiEu/xP+l289OasQDC
+	 x1QILRi7NhH1O0vtpNUQMHS9Shijcfa5uvvRpYTUcuCwIyrw+V83w39LVOU3K6pCERBpg
+	 /AaYylNv9SRVvzB3JYHEjtF3cuz1qf0ZsiCHcGUHxxqO/YhA846Xc6aHIrkFtcgs7zrMX
+	 /zkOJaKQahIhawM3nnNIJWj24WHG/1aGnRvRbPqqArUb/D+Ncg0FsKRqnQQwLwqSEWg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cs.nycu.edu.tw;
+	spf=pass smtp.mailfrom=cs.nctu.edu.tw;
+	dkim=pass header.d=cs.nycu.edu.tw header.i=@cs.nycu.edu.tw header.a=rsa-sha256 header.s=20211117.mailer1.cs.nycu header.b=cemQQg1a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=140.113.235.121
+Received: from mailer1.cs.nctu.edu.tw (mailer1.cs.nctu.edu.tw [140.113.235.121])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F79606A335
-	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 19:56:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F79606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758FC606A31F;
+	Mon, 28 Dec 2026 20:02:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 758FC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.nycu.edu.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.nctu.edu.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=LwlksqN1
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso6532821a12.2
-        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 11:56:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1798487777; x=1799092577; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hH2wfbDHoaIeNj1vG7wDZEPqxMwRly2vxtSbk2iq7aU=;
-        b=LwlksqN1yQYNoJWgdWSHN88o84c7jYrRK1I+IMHsLi6KX49eEC2AJeRaDayflrmiEQ
-         w2VFguv/czIzyosVjP5T0pFBGwR92b3PRxp51ziz6drstehE0C/V/50xlTaSp82dIe0F
-         7fKlbak5moe48Krty9QOP76TfT1mWzxfhRLd0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798487777; x=1799092577;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hH2wfbDHoaIeNj1vG7wDZEPqxMwRly2vxtSbk2iq7aU=;
-        b=bgc0BQ/4PGtjpfFYiZTXSuQIDfwRtRnYyrY2tuc+QrN/EtkvN5UidfZ7ZX4FqPXtWO
-         c8CGg5ZVND89cvxEuXv/CuPbn6B0+pgg3N0XSkP27e7AJLuN6hTyzR9bt1DMU81gwCDt
-         R2chAM969AQQo1W8pXR6CZok2MEXJ97Ut95kxVSeXs+n8D1oAnqgJ1PUScqQ0Nyo/EL6
-         AvHJNtmetpu+zftjv/RC90S5ZpHJ+aUTFZiKbGEJj0LcJPR0oJwTt+YMSePY1J/NEIC6
-         gVLEoqkHig3Idoo+xCjrTP/fzyVi4GJjqitwNZ8LsxkmNnrGsg1d8nxwQJ0thSAhlInb
-         mMuQ==
-X-Forwarded-Encrypted: i=1; AL+hErHgqzEGXe2LLD3U7NuMQRVL+3982nb/Ls7nugimd4nRmCrKyeo395GNO1wnhZ+0/hjVA5d5wqFOhMg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8HBW6IHSktyKxZ4kEmyF4v3d4ZRUoE39+BpBn3q2D/qn6+Fu8
-	lLDUslG//aA/8mE+Q+gghp4mt2PRfQF4lLjeCPm4KiqU6zz8HTg8AEczE9hqvjMtbkPUKDM0qsl
-	j5Bks9JA=
-X-Gm-Gg: AZFdTZf3OHysx7IXTkz9Ii5OMW40rKjMf6YqIpG4gChb/+Q82zvLriblzFAYY37sqHz
-	YE9L2Oy3f8+F7VSr2AKAo+sfdHCgeW/insIqSKZsK3czcT5g3iIRkTRIsiBFuxYLF+vKhC1IJto
-	bxgjxOOVxH6EzYJe0eBkoTSjXToN8luEgEeArZ3khLZcPfU9te4/UlAhkR/WIRLK15envRSCtcl
-	8bC3GrOQAYcd6qFX02nby3B//0EX+rVmlxcM5MKn+g1DMe8wd1fDWWfJTuf54SKdJaKr7xqss9j
-	qbEjjuFnBUVOiPj6jaeAIN1x8RWUCYW46LLlQei8U/uT1K+tbp05oHxOWolej81unxTzLA0Nj0L
-	q+6YA+6uSezEQ83iHq6FjkDnxLNJZw/UDzPQ9uQ61zYT3meGj5qRwdjW4N8+ZE8gDjBv3W46Z+o
-	TeiQzCHXuYnhmTMSMapyQrCrgd94cnuIEkSpptNo0KBes4B2zoyZnY/3JRziljS+qZXay+OmfgZ
-	+CslNdV9330OXCQlKgkiuqZq7VxjgN2OHHynfehPSrq7lFQM/2d0XDPNrZea6VX7PinGCGt40sr
-	9Q4qRuHxySqF72ZCMQ8MaqWqSWbgzBJNFNqs2GkVfMu+TPBsEMDd9ozRuaYTUGUTOF25JrqIjix
-	0lh1zgjKXekiEpUMZRtHtKixjFAbXLHC99I8tEqlV1x8/bQ==
-X-Received: by 2002:a05:6402:274e:b0:6d3:898c:3e5e with SMTP id 4fb4d7f45d1cf-6d3898c7c97mr11939147a12.44.1798487777393;
-        Mon, 28 Dec 2026 11:56:17 -0800 (PST)
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com. [209.85.208.44])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d65ae04cbfsm4059343a12.20.2026.12.28.11.56.16
-        for <linux-doc@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 11:56:16 -0800 (PST)
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so8933990a12.0
-        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 11:56:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEjZui/kvzDJ7L0ZT5ip8xWt2q6siH+qDiOz+sXWFm2LHmtv/j8fHg3huIdyy4BQUwp3Y9ad99jgY0=@vger.kernel.org
-X-Received: by 2002:a05:6402:1e88:b0:6d1:98ef:50f0 with SMTP id
- 4fb4d7f45d1cf-6d300d11283mr9424376a12.36.1798487776746; Mon, 28 Dec 2026
- 11:56:16 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cs.nycu.edu.tw header.i=@cs.nycu.edu.tw header.a=rsa-sha256 header.s=20211117.mailer1.cs.nycu header.b=cemQQg1a
+Received: from csmail9.cs.nctu.edu.tw (csmail9.cc.cs.nctu.edu.tw [10.1.9.26])
+	by mailer1.cs.nctu.edu.tw (Postfix) with ESMTP id 8346C1840A4;
+	Mon, 28 Dec 2026 20:02:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cs.nycu.edu.tw;
+	s=20211117.mailer1.cs.nycu; t=1798488169;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=y9JYrYSv2KjNv8A+XqeU4v12I0FT8QFRrIgSFhEDyjU=;
+	b=cemQQg1aEUSK4XkmjYTvyVrp1bBeMM/yqCpXDt7n6unw6awXiqTqQ7Z9xyQSdUxfz0mTmo
+	MQL2LdDaYAksoxvf+jXu/TVbTTmi2jrpZWFCrSB+GZ1xERwOLKbE0pX9fs+8GcL3UZ13GJ
+	hxs5kgBtzhKW3gnHjSgqxG2y/YRHmdw=
+ARC-Seal: i=1; s=20191018.mailer1; d=cs.nctu.edu.tw; t=1798488169;
+	a=rsa-sha256; cv=none;
+	b=2QgQ3l4Yn586TWub0LNPxgUDUEBPZ243mxHE2G5KSE5E1nKhvyKrUqcMffHoCLC6m6qOyp
+	7SV0zHi5HI0Yortp23h/8nhC2Gtie9KoZ1Yw0WHmDhMwDTwoPHWzQn5bLlUahX4yDRIr1v
+	+lDlc0PoqwNpA9/HlGjGsRn+1zbEEBRqEikAcM/z5uKmvVXG1BeakQqn5EoT+khsH0DFQF
+	31WD61wTN0VfO4iOndNlqsozLZulTvyUCpq/NX0EprPxeR9lD+S2IFD+wue4Bm83NOdOJB
+	m9FlhjNBROPYuWA7UzA5l2nfGJsvMOsr4vEuWJhtOMWzBSE78AYuaLLtb6MQLSTDCuflT/
+	wzn9DH0qQ+zrLQJQdMvkTGIo6AJhZURDmSYvKKbYRls5W9kvFsQB5xgDQ42pKsgZ9l0eij
+	7hIzR7cBIT+R/Ve9e4/C/DCPaVtr7Lofhe0OowtPun5Nlh9a+8cLj4latcCvgQfYRJmZpH
+	3PUVAQcUe4fyDBDzs08/TX44DVXOKG21l1ZH310B8LvijeRl/ZaMeuvczp7pxfut9vBUhW
+	xf7uPTD0vkvddnq3UHBQhTYBObVcu4+SgfLqtWeLqKDZpv6U5/04kTEoy8XY3zhY99mXN7
+	GH9P/LsBjRCKhXS2+MJwasGVNZqocBrOWdclJuRTYiX5Hed8THLuY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=cs.nctu.edu.tw;
+	s=20191018.mailer1; t=1798488169;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=y9JYrYSv2KjNv8A+XqeU4v12I0FT8QFRrIgSFhEDyjU=;
+	b=mXlRzvMpExNC73cZy6h7ZAxkQHLCG6JmuyDcfZx7hud5KymOhl34+9FPT2ulom+Xvy4DE8
+	YaFD2VHmvUOopbp0Ym/m6cbAddcJX1IgD6JLSKd4wJay/X+lDuWoIYEEogqFY7hiS1duzU
+	8kq4esiA2kbNRwmjk1VfGa6obOe65/8/KmR6KoOOlgjwefxaru8wPJEgE1QQmljAfcYiw0
+	WGELaXkHaulpPYuVifDdzW6JznkeNzelL+HD5A0Bg+fP9e0S8rXk3eKftyanac/Eayrh4/
+	AMESNCFuwNfXYTidtoS+gkkD+U7biWRlCb6b6ImgcHlNvOTd1PmCZO1XffaRo0RuscFBsZ
+	Y4it0woLDT3dQ5VRNyzpXz94IR94usxCbcKcL6iEVeNapUzD5umOYw17PgpKCPEF0wB1k9
+	SCahx5NwZmRz1xn5QNo2JEkjlOratlxnsnHeYJSFjMnYZ590u4FRO8irYDAXO2cdCVRho+
+	+9+g7tU9wFedhmvwboizvOP5P48QlM3WFYTck15oGsQ9D23BHIqaxBNwSc0sKxHX38dO9r
+	I9kBWm07HMiCf/0Rk7UwWpq/LxECP+kxkraUZuyyDCsGUXhlkFopkf2ifYS4eE/T+RvN0/
+	qC+a7+fbewuXOCXjncl8W2CjTrb+pVGC82vcqBT1WsY+cJlUrWIIU=
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	none
+Received: from localhost.localdomain (unknown [140.113.105.19])
+	(Authenticated sender: hctsai1006)
+	by csmail9.cs.nctu.edu.tw (Postfix) with ESMTPA id 519B713F64D;
+	Tue, 29 Dec 2026 04:02:49 +0800 (CST)
+From: Hsiu-Chi Tsai <hctsai1006@cs.nycu.edu.tw>
+To: dhowells@redhat.com,
+	jarkko@kernel.org
+Cc: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	keyrings@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hsiu-Chi Tsai <hctsai@linux.com>
+Subject: [PATCH] Documentation: security: keys: process and thread keyrings use quota
+Date: Tue, 29 Dec 2026 04:02:49 +0800
+Message-ID: <20261228200249.1455524-1-hctsai1006@cs.nycu.edu.tw>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -94,50 +103,46 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <87jykt5gxw.fsf@trenco.lwn.net>
-In-Reply-To: <87jykt5gxw.fsf@trenco.lwn.net>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Mon, 28 Dec 2026 11:56:00 -0800
-X-Gmail-Original-Message-ID: <CAHk-=whitYciZP__acsGft4ofZQQYQuSzt=MVwVHZgEtwwNqEA@mail.gmail.com>
-X-Gm-Features: Aa3M54qwRd_Nnz8Mcvs5h3rh7iiVQGKK-OFaJyW5qLYVsPhF6EuwVnxfBL6_65o
-Message-ID: <CAHk-=whitYciZP__acsGft4ofZQQYQuSzt=MVwVHZgEtwwNqEA@mail.gmail.com>
-Subject: Re: Acceptance criteria for documentation translations
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: ksummit@lists.linux.dev, linux-doc@vger.kernel.org, 
-	Konstantin Ryabitsev <mricon@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Mailpolicy: cs.nycu.edu.tw
+X-Policy-Status: accepted
 
-On Mon, 28 Dec 2026 at 11:44, Jonathan Corbet <corbet@lwn.net> wrote:
->
-> Whether these new translations should be accepted, though, is not
-> entirely obvious to me.  A translation effort that brings together a
-> community that works to create high-quality documents using consistent
-> terminology in the target language brings value to the kernel.  Somebody
-> who just uses an LLM to crank out a bunch of text in a different
-> language brings little that cannot be had by anybody with a web browser
-> now.  That kind of translation just seems like a way to fill
-> Documentation/ with low-quality text that quickly goes obsolete.
+From: Hsiu-Chi Tsai <hctsai@linux.com>
 
-Yes. I think in the current situation, we could actually go further -
-it would actually be a lot better to set up some kind of "automated
-translation" tree instead of having _any_ translations in the kernel
-and have it also exposed.
+core.rst says that process-specific and thread-specific keyrings are not
+counted towards a user's quota. That has not been true since commit
+7e047ef5fe2d ("[PATCH] keys: sort out key quota system").
 
-I'm not suggesting everybody would translate into their own language
-on their own - even though google will typically do it for you -
-because obviously that would be very wasteful and not everybody would
-have the resources to do a good translation anyway, but it feels
-actively silly to have multiple translations in the kernel sources at
-all given how good machine translation has become.
+install_process_keyring_to_cred() and install_thread_keyring_to_cred()
+pass KEY_ALLOC_QUOTA_OVERRUN. With that flag key_alloc() skips the limit
+check but still adds the keyring to qnkeys and qnbytes. On a 7.0 kernel,
+the key count in /proc/key-users goes up by one when a task creates its
+process keyring, and by one more when it creates its thread keyring.
 
-Adding Konstantin because docs.kernel.org would be the obvious place
-for it, and already has that language selector - but it would just be
-done slightly differently in the backend.
+Fixes: 7e047ef5fe2d ("[PATCH] keys: sort out key quota system")
+Signed-off-by: Hsiu-Chi Tsai <hctsai@linux.com>
+---
+ Documentation/security/keys/core.rst | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Creating a git tree of automated translations of our docs - perhaps by
-language, so that people could get only the version *they* care about
-and have them offline - and is incrementally updated every release
-would not seem to be overly complicated or necessarily need tons of
-token resources.
+diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
+index a60b2f7..76a5a4f 100644
+--- a/Documentation/security/keys/core.rst
++++ b/Documentation/security/keys/core.rst
+@@ -179,8 +179,9 @@ The key service provides a number of features besides keys:
+      files.  The root user may also alter the quota limits through sysctl files
+      (see the section "New procfs files").
+ 
+-     Process-specific and thread-specific keyrings are not counted towards a
+-     user's quota.
++     Process-specific and thread-specific keyrings are counted towards a
++     user's quota too, but creating one does not fail if that takes the user
++     over quota.
+ 
+      If a system call that modifies a key or keyring in some way would put the
+      user over quota, the operation is refused and error EDQUOT is returned.
 
-                   Linus
+base-commit: 902b6b938e50b59e47d86d701f9ad36f24d57a48
+-- 
+2.53.0
+
