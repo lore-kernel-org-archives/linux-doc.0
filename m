@@ -1,81 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798449944;
-	b=eHoUsLghdTF/ulGgAuGbPgyr2+p7mqk4rbE/HTyslNVUoNlGLhUgH3LwzWGZ4zImasQI
-	 CLc3xJQmKRqy3B3LlABiJwf1uozAvp9wnp1ydFU1lCY7VO774ga7eT3sS/0+CcSJv1den
-	 blV/NQ/CD7Dp/uqv/AfCAafEChlOyOHtN2JnhKpeBDNxHK46sTAnmlFKwm2EuIVkBmpvW
-	 KZLgce0pWQgaDNAqE9uYgbYoJGlks1a87KL0ffN7BrsDMuxT1nhiZPMrgTt/ZiQ0cuB9R
-	 +eutSV65SKyK9IMdq8WoCw17y2h9eBZb1EDvHcInUgBRplIOfBuszs+6U53E9pKbfDA==
+	t=1798450061;
+	b=k4yRYeoRFPLAc576GkNddjHrcO9lLL7jrXwrjfGtaPnfX1VBcIqx7EqgODB70iPXuPQw
+	 Xk7qBuGXDs5jf58fZg8IKuHngRRNlO2GeiMEUYF0F1SIIOGpcVaGBJ0eSQbdbqaGZeF/G
+	 6s2QexWlOUkN2RrH6yfShjvtLIjXTNBQuT0zpFI5jX1INbWjqAkzqukFDByEHNzlbfV6y
+	 kb1D42BixOLW7+Nrb9vzZyW4+lVts7A7B0gLWxO5LIrlRuRG+9LDda1iqiVMcztPaI3X9
+	 y6zMgbKMrtY1eW1++4xjwe5o7zjXwuz8EXT3qou34VEDGAz7X/BdzPq5AN8d2DSFJLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449944;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=JyTFvO/uUaZn9L+tsU0Ys7kjoZQxy/DFUEIZr8XuhBo=;
-	b=gcU7wy0yyJ5N7qF/RV/sJiuNulHIYxCulwj+FXB4PIXX8vN5SdsJmCgBURN9weURc4fq
-	 D2w+1luRY6nPaWZeUXmwLzky/1f6OndkBDhA5Hu7jzPCqRgaGePkBsv+30wkYRicCr4LC
-	 gD1/mUVDYJd7d/GFxRyA+Ic10iQwB0AjeS0vNW7zN0lydTM9kddrAIKV1kUDgR0S9Cf8g
-	 2zZiV7/tVcJQFsT1xOn50MtuBDjJhIZ4ICrd5prlgeRdLyb+eDcFQQ5OZ315xsJ/QfLGv
-	 KlYUxikZckTD5Ddp00F3XkvpBjXV0KEsLPZmQQXkDsZaF0eY5ROK3WdS7DKLIgSYzVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798450061;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=XmfT+PTRh/CFrhGN6aWhXyXdTfkvLDgGeyej8hxBzCU=;
+	b=DBU9LHrSIgrmMsZhk4VHt2Voibs9v1aWxiDu8dxp5sYJeh26jvdSxeEzn1clItFVvKKN
+	 l9Q/B8ZDOrWvohB+PvwF1dnah+U+NBQaOGYSwj7os4aDD3XbhawnikjXs18PNCtUT5Uyd
+	 Dt70uXWLZVWx1NVEX33R7JAs3JgJojEUavSnw7sxs3HIrLqd41UJeSVvu4w0WQyqmq9DB
+	 fuBAU5SDjj6WORxLapA5MMeiCny1CYXvmuO+lpz/X8lhhS3hs3y8kHGXcJX2DuP8+SGBA
+	 oJ+Ic+9DlZdFkkeHuliv8p9sMdl9MzPjU4+XA4sY4Ap4PxOndpnbVUBqNsXVstQjIvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FKtgythe;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=X4+f9B37;
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8A5606A31F;
-	Mon, 28 Dec 2026 09:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A8A5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2073D606A31F
+	for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 09:27:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2073D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FKtgythe
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80kpp352685;
-	Mon, 28 Dec 2026 09:25:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=JyTFvO
-	/uUaZn9L+tsU0Ys7kjoZQxy/DFUEIZr8XuhBo=; b=FKtgytheP7gJpvm9Ya6LqX
-	4jEvwMoehCeM9Whos0HXTmcasqZlln5el/iLvo1lBFEhO8EO++4rmA85h/VrSCt3
-	tZKKsNPFc3gXKs0wm8Zbq26hpxfpTigOsABcfp3WSy5tB5rPHmIx53dXqXIEn/n9
-	r09WCpNph13bdK15BE0p20lb1Uhl4JR7mQoXF8DFSRqYY+blOoXLHffrurBAXH+v
-	GKHAwyWla41lZzRHn3E3NkCBExoTUtnEne4uQGdjamJUZZRkQ//T4aDnKcO5EzIA
-	27cPzjv1ETrHAZ3VqGg0aIt4Z2N1XljRIEChvYzqvs9FFyq1UX2OfckmvGITGbmQ
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57up0sr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 09:25:11 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7nbRT400257;
-	Mon, 28 Dec 2026 09:25:10 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtr9w42h9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 09:25:10 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS9P9mx19005968
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 28 Dec 2026 09:25:09 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F28D858059;
-	Mon, 28 Dec 2026 09:25:08 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 97C2C5805B;
-	Mon, 28 Dec 2026 09:25:01 +0000 (GMT)
-Received: from [9.68.17.252] (unknown [9.68.17.252])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 28 Dec 2026 09:25:01 +0000 (GMT)
-Message-ID: <742cee57-2622-4ea8-9f89-d034bef238b0@linux.ibm.com>
-Date: Mon, 28 Dec 2026 10:25:00 +0100
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=X4+f9B37
+DKIM2-Signature:  i=1; m=1; t=1798450052;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:l1ET77BDeawvZX2gRYzLXEstqvJI
+   DUNtYf7lk/nDTj4bua10t+woXOcOJ17RV2ypNMHDjMWhYDF2q7Kb7RoGVWR0vuYYPC5sq5tyRrx
+   TRCBaxfMSkwoqlvsaMBHmD6a0dlATa1Do3IWXfH2NLz7C7NdchZut6xvx2TuWLfK/kVuFzv0rBV
+   f7VK0uMmQuO/VNbi+6TTEyCAhr33XKGWxY2MMd4QTdV06jfioIgvbMImKdX98g6G+yEO6U0PnY7
+   yXQrvCqXI2TK+uIIblAL70uio8UdiOMQryNzM6zyfrPTTEPX5BXPBIoQ94QB3/jaFdUN/w+EypJ
+   opwZ9itFkubS0Q==;
+Message-Instance:  m=1;
+ h=sha256:
+   Gkl77GGWvYpF4g10BT09fMCFnYQ0zNTbdzFqE4C/UVs=:
+   voVnmg21nSNeqqXtzop6TowqNNaGDsJf0yVRsyuFfYE=,
+  sha512:
+   MS/TzyVhcC9BJQPybGIOndNyiCFrg1tclZCCaATTZIKcc2wk1SNdyD0KrxXh2yLG0DlxOZ4/fQdMv/2oWgtSYw==:
+   8knVUf9/DdHbXSL0EGtKFwFm3agV4Fod36AQXDFJwIrZB/y35gPgJ1EcNlHjRQd42YmHuTbHuVz/bZa0tgoOSw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798450027; x=1799054827; i=markus.elfring@web.de;
+	bh=XmfT+PTRh/CFrhGN6aWhXyXdTfkvLDgGeyej8hxBzCU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=X4+f9B37XzciLMnVVrq7xgWhYNaFgBllKjmv1sGRMjThgM48hMxVCGywgRsNW+Y9
+	 AdXPDLLjaABtGg/Mpcu3r4Y3pw4aMLfR8l5fmKMnCMxkttEfmkJ5rBfewvwcxNWxQ
+	 ziY6wfgcL8Il5/foa9ZuvdCcUfamzPbOtsgVMqcdHE8dLJWYeZPkXv6oyZK3LbOh7
+	 CihjR1s1mHYa5CyFFzLhsBYbqZOfmswYLfvTELCFny/342lFO5GD0sNyeXpBKuVE7
+	 RtMlD8WRd3BmbAfoHOUhSdCToMYerRf5jlsynEeDzRWCoT5pnWJKaqlMwEtM4T8iq
+	 DC8d5f5mghFYltYD/g==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb106
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1N7xaT-1yLcXC2mY7-0161iP; Mon, 28
+ Dec 2026 10:27:05 +0100
+Message-ID: <7611aa18-3501-4f97-9bd3-3400576102de@web.de>
+Date: Mon, 28 Dec 2026 10:27:03 +0100
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -86,233 +80,145 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/6] virt: steal_governor: restart sampling immediately
- after CPU hotplug
-To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
-        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Yury Norov <yury.norov@gmail.com>,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-        Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
-        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Steven Rostedt
- <rostedt@goodmis.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Valentin Schneider <vschneid@redhat.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-6-ynorov@nvidia.com>
-Content-Language: en-US
-From: Mete Durlu <meted@linux.ibm.com>
-In-Reply-To: <20261215022449.1757605-6-ynorov@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: z_hCLJCQximfG3cA3edBuGU-xARKtmaV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzNCBTYWx0ZWRfX08WuTbIlrfKa
- FLao1P2XUUn6jOXJOYQXFqfUnqfh53Fx/z+Msc9SVd44dTSogvpUrgQxnXfsShv+h60dP6BSjB8
- CcMnXMbiZ8wbu7dGHK0eBGvSg+u5EUU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzNCBTYWx0ZWRfXyeLGh8yN6Vyo
- 5W+m0k2aTmGeMc9as4IEAKZlr6u5A7kmuApZIyp7cJScpkXXdcJCSDuToHdRgbjxLQVCBhWRF+O
- NOuQnoP4wcX2JDUHvIX2158QBX+41pIkbtKmUt3LUtOCUIjWzDAZfkPgxwZl6B7ITn/TlJaYz6Z
- +7RVadtkChvompFk03tyH90tfj273H/8MCpN92AwfU6KR5z1PmzmbPAUS1U3ZxCW0lnyVpJcqaL
- 3IhItjwjnMGTLLodaHuOSpfnA5OBaE2yEnX5xMayctIjEHuPOGhqrDRqQHs9yOdZ6qZugwV9dmC
- FA7C/L5Ctog6pLYeLRyfcHkUHZqR+V3T9GXQ8WRvM5wVGhbGyIHZhocqj3dJ9KTZWP0Ny4rdUuf
- 5qoJPpHAdwykmJ5GEalMKl+4nt83AMblcw3c5Foh0oE6o1ho1o7vWmfotK9uGJaNXNzivJ4xbLE
- Af5FsdDO0ueSV/2QycQ==
-X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b322af7 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
- a=VnNF1IyMAAAA:8 a=0HZJD8Sdi3QcteILL10A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: wByS08f-k0mvDI8tmbHklUHWMe7mmEo4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
- spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280034
+To: Sofia Schneider <sofia@schn.dev>, linux-hwmon@vger.kernel.org,
+ =?UTF-8?B?R8O8bnRlciBSw7Zjaw==?= <linux@roeck-us.net>,
+ Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>,
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261226-corsair-icue-link-v1-1-c79d274f3424@schn.dev>
+Subject: Re: [PATCH] hwmon: Add Corsair iCUE LINK System Hub driver
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261226-corsair-icue-link-v1-1-c79d274f3424@schn.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:DZEPmm7ANAu6djO5BSnJvnRiQu0YNdZci864Bc6G52FLdNXBIXF
+ XGL8rGlBMhrEwB1KTK/Gz0/KaM8MioQhIJiQiWtJlUmHo1ku9/r9d/7Vhf9OBX3ZIdOL5ZI
+ AxTL02xhYaFdFPRlvCL4Gs2lbYpExbjqn4XwVktfpOnMbKlofOk5lTlKQDFoCn7Bd3m7cas
+ BGl+oanBOffEN6L5Ygqzg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:CUTcjVM/BV8=;c6ZmqbT53r1fWiwtjXS2ocsc03p
+ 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
+ w/bSklM1pehEgU1d2QfohGmVmp5SP6D4F
 
-On 15/12/2026 03:24, Yury Norov wrote:
-> CPU hotplug between samples can distort the calculated steal ratio because
-> the governor divides accumulated steal time by the current active CPU
-> count, even when that count changed during the sampling interval.
-> 
-> Checking num_active_cpus() doesn't account for cases where CPUs go online
-> and offline such that the total number of active CPUs doesn't change. So,
-> implement the sampling restart on hotplug event.
-> 
-> Drop "stopping" from the error messages. The worker returns without
-> requeueing itself, but a later CPU hotplug event can queue it again
-> and restart sampling.
-> 
-> On my VM with four or eight vCPUs, steal normally hovers around 3%.
-> Offlining half the vCPUs repeatedly triggered the governor.
-> 
-> For example, assume a constant 3% steal rate on each CPU, with four active
-> CPUs for 900ms followed by two active CPUs for 100ms. The accumulated
-> steal time is:
-> 
->      4 * 900ms * 3% + 2 * 100ms * 3% = 108ms + 6ms = 114ms
-> 
-> The elapsed time is 1000ms. Using the final count of two active CPUs, the
-> governor calculates:
-> 
->      114ms / (2 * 1000ms) = 5.7%
-> 
-> This exceeds the default 5% high threshold, even though the actual steal
-> rate stayed at 3%. Using the CPU counts over the whole interval gives:
-> 
->      114ms / (4 * 900ms + 2 * 100ms) = 3%
-> 
-> To reproduce this, pin four busy vCPUs of a QEMU/KVM guest to separate
-> host CPUs and run a competing task on each host CPU for 3.4ms every
-> 100ms. Offline two vCPUs about 850ms into a one-second sampling
-> interval.
-> 
-> The following table shows the steal ratio calculated by the original
-> governor (Current), the ratio weighted by the time each CPU was active
-> (True), and the first complete sample after hotplug with the fix applied:
-> 
-> 	Current   True   This fix
->    1.	   5.98   3.24       3.42
->    2.	   6.01   3.32       3.52
->    3.	   6.40   3.46       3.31
->    4.	   6.11   3.35       3.27
->    5.	   6.34   3.43       3.42
-> 
-> The original governor dropped one of the two remaining preferred CPUs
-> in all five runs. With the fix applied, both remained preferred.
-> 
-> Fixes: 27d47ebce4d6 ("virt/steal_governor: Implement steal_governor policy loop")
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
->   drivers/virt/steal_governor.c | 41 ++++++++++++++++++++++++++++++-----
->   1 file changed, 36 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> index 311bd1ea0f20..3d35b242c863 100644
-> --- a/drivers/virt/steal_governor.c
-> +++ b/drivers/virt/steal_governor.c
-> @@ -14,6 +14,7 @@
->   #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->   
->   #include <linux/cleanup.h>
-> +#include <linux/cpuhotplug.h>
->   #include <linux/cpuhplock.h>
->   #include <linux/cpumask.h>
->   #include <linux/init.h>
-> @@ -41,6 +42,8 @@ struct steal_governor {
->   	unsigned long		delay;
->   	unsigned int		high_threshold;
->   	unsigned int		low_threshold;
-> +	int			hp_state;
-> +	bool			sample_invalidated;
->   	struct delayed_work	work;
->   };
->   
-> @@ -196,12 +199,12 @@ static bool preferred_cpus_valid(void)
->   	lockdep_assert_cpus_held();
->   
->   	if (cpumask_empty(cpu_preferred_mask)) {
-> -		pr_err("empty preferred mask. stopping\n");
-> +		pr_err("empty preferred mask\n");
->   		return false;
->   	}
->   
->   	if (!cpumask_subset(cpu_preferred_mask, cpu_active_mask)) {
-> -		pr_err("preferred: %*pbl is not subset of active: %*pbl, stopping\n",
-> +		pr_err("preferred: %*pbl is not a subset of active: %*pbl\n",
->   		       cpumask_pr_args(cpu_preferred_mask),
->   		       cpumask_pr_args(cpu_active_mask));
->   		return false;
-> @@ -210,6 +213,13 @@ static bool preferred_cpus_valid(void)
->   	return true;
->   }
->   
-> +static int hotplug_callback(unsigned int cpu)
-^
-
-Would it make sense to use a more descriptive and unique
-name for the hotplug callback?
-Something with "steal_governor_" prefix maybe?
-
+=E2=80=A6
+> +++ b/drivers/hwmon/corsair-icue-link.c
+> @@ -0,0 +1,1232 @@
+=E2=80=A6
+> +static int icue_link_send_command(struct icue_link_device *drvdata, con=
+st struct cmd *cmd, u8 *data,
+> +				  size_t data_len, u8 *input, size_t input_len)
 > +{
-> +	sg_ctx.sample_invalidated = true;
-> +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, 0);
-> +	return 0;
-> +}
-> +
->   static void steal_governor_loop(struct work_struct *work)
->   {
->   	u64 curr_steal, delta_steal, delta_ns, steal_ratio;
-> @@ -225,6 +235,11 @@ static void steal_governor_loop(struct work_struct *work)
->   	sg_ctx.steal = curr_steal;
->   	sg_ctx.time = now;
->   
-> +	if (sg_ctx.sample_invalidated) {
-> +		sg_ctx.sample_invalidated = false;
-> +		goto requeue_work;
-> +	}
-> +
->   	/*
->   	 * steal_ratio = (delta_steal * 100*100)/(delta_ns * num_cpus())
->   	 * To avoid possible overflow, divide the denominator early.
-> @@ -246,11 +261,14 @@ static void steal_governor_loop(struct work_struct *work)
->   		return;
->   	}
->   
-> -	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
-> +requeue_work:
-> +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, sg_ctx.delay);
->   }
->   
->   static int __init steal_governor_init(void)
->   {
-> +	int ret;
-> +
->   #ifdef CONFIG_XEN
->   	if (xen_initial_domain()) {
->   		pr_err("Cannot load in Xen Dom0 (Host OS). Driver is for guests only.\n");
-> @@ -265,8 +283,20 @@ static int __init steal_governor_init(void)
->   	}
->   
->   	INIT_DELAYED_WORK(&sg_ctx.work, steal_governor_loop);
-> -	sg_ctx.steal = get_system_steal_time();
-> -	sg_ctx.time = ktime_get();
-> +	/* Lock to prevent unobserved hotplug event during setup. */
-> +	scoped_guard(cpus_read_lock) {
-> +		sg_ctx.steal = get_system_steal_time();
-> +		sg_ctx.time = ktime_get();
-> +		sg_ctx.sample_invalidated = false;
-> +		ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_ONLINE_DYN,
-> +							 "virt/steal_governor:online",
-> +							 hotplug_callback,
-> +							 hotplug_callback);
+=E2=80=A6
+> +	spin_lock_irq(&drvdata->wait_input_lock);
+> +	drvdata->expected_cmd =3D cmd->bytes[0];
+> +	reinit_completion(&drvdata->wait_input);
+> +	spin_unlock_irq(&drvdata->wait_input_lock);
+=E2=80=A6
 
-^
-checkpatch.pl warns for alignment with parentheses here.
+Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
+rd(spinlock_irq, &drvdata->wait_input_lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/spinlock.h#L620=
+-L622
 
-With or without addressing the comments above,
-
-Reviewed-by: Mete Durlu <meted@linux.ibm.com>
+Regards,
+Markus
