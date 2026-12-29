@@ -1,69 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798577712;
-	b=yuI9zgC62scncohZhUBV/NxN1jZUNB7zuyFdIkLp40CbgATM2h20SlWZ/n1G5i1BVDy0
-	 fA0vYW6uT/u3FSOIpdYADdRZ9w/KvqHb8rcDWnE9Us86aCmSO2CCIvXcC9iw6fgUHaJ1x
-	 Tje/uwYQET/A6oUdGEopoeGG0J5BMbW4yBbhSeI0yaibtKh+yUWD6JLsy10Nk7QfODm+L
-	 2t1SG8a/Lrc38AWTutj6/1Z0UoA7T1kY4LzVpLSeKoifvh62m8peZkuALJj6seNmxSp3B
-	 1QlKkvTWAtHAONmCv9ShYlj93RBK4AoBWGt3ja85UhgVykGKYGFbJj16+KqgyYlQtTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798577712;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Vis3alZlpro8v7BWa/7CjQBq5kVqt7mpwnHHkQWLdKk=;
-	b=xF8YakzjF7WOPitUU1A5pq8ZV4yBJzG+prnHfQZtnnyWUyddqdBD2ihHBT2m0J2KFro9
-	 N2zqEyblnRIfT6ZkVlrbESSTVoVbEodf8YEaNi+7nfjVXdeyQmIbq2x/+G1kL6Uakf1BV
-	 +ZiAhiY348WiuWFAR8RBFKVUP4u5REdmO0TdYZ9HYnQY5Mcu1H/Y/ETRE/rjnQZi/+P6F
-	 V0oYHLmPZGadmqlj5wp0QKgeeqTFQK3GfwDD7n6VD8HMuo6cgf8/KOyCK22cJz9m9nO3n
-	 8RAeo1DsNPTbR+PzoczCcQ6RoJ0xziC5d0f5vw5HOkZVTo25IdhanNXp0tuGKFp4r4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=sKSif1cq;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798580549;
+	b=LpTcQ6sVeWsf3V9Q04U3svmqXl9gN8kW4dD6Bibg5Ebni/vrpj2W5j7Ti9i7h8UCR2hf
+	 1lMgBelAizo0pdl2fPjn4RjrbcI/j+CLL7Eb4B6CFiswghK2psZA+U+vp5MYIYpoPNROi
+	 Y2tzdXSlFhSQ79zA/a7cENY0s1ZbUw2vzvjfrEmgKZpMap4HXKnpME4+rXxQlNQ0E2Nr1
+	 LuXxB4cb+FVru94D6AMXt3nGcQeEbx2jV7s0ku51Ap0ZIQIhJsLklZTinak+1kc0yU29m
+	 l8+R8+nDZhpEFF5qLxL9UKC+wx5suY+hWyZYnSJjbcNEwA6S+7vz3T2/v11LVdiDn3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798580549;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=s0hfNDi5Fh5EVRh4/Q06H6tTU/LUaG6RyaF4pVYU3qU=;
+	b=tEv0oUMcK9DFGpJ5HNibDXPblGajLKB31NHwBg3T+1ifEnyRg4I8yPgHdRLdibtjNoNc
+	 Z6lR1YOLNTZ2HHZwvBrEn1R5XkgDe806CB8qxgh2aMOEWCo/OGyPtNclOPs6PwJOkR/7v
+	 mtITePofg0GPMFqBCiSWkImj7NUW2JRW01HbVjHHCd1MxIR0zKAmVj8oIBjcFmG0kTveG
+	 YBdmb7uQXrUOtUH5wUjEkCs5rT9N98BmoMdJER6oF0WY9HG/nQA44iAv6WiDTyMDwEfzA
+	 IFIl3NYYCFBn5kZnIPPlBjWgbv5pgS/dOEsylz998IXKRfV62Jqk+u3qNlouBpTYwzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qkQBOvMz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB79606A31F;
-	Tue, 29 Dec 2026 20:55:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DB79606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAB1606A335
+	for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 21:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CAB1606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=sKSif1cq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=Vis3alZlpro8v7BWa/7CjQBq5kVqt7mpwnHHkQWLdKk=;
-	t=1798577710; x=2113937710; b=sKSif1cq80fANhHv/wUo5ZAMtg7DOyemVrq5Adwq/qgAeyA
-	LTxXlwPSTo8gA3IrvxfJoX1k0R2/RGynknI0bXQ1cAJGGvATrBPcY6ZNLLXlxe+3XTER34ByghuhF
-	JRjY7bw6OMRI335CILJFvcU5EQ+tkCjhLop6HxA+vQ//tJn9dmDgaYyFDzZkz5yy55UhyXawuwekc
-	EBm76fFizGPw0/WHP7XTPO0Ib6b2j2DWAkplksiV+GBEFO1VIda+GLE7xD26F1dNDV5LiwaAA9YKV
-	6NkRBl5JHdnn+e6Ypb6xf788TWVvI7O0NRNZCHEgMepLilKSCDARu+iIF51aoKYw==;
-Received: from 200-207-32-218.dsl.telesp.net.br ([200.207.32.218] helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <gpiccoli@igalia.com>)
-	id 1xieDo-0000000B9c1-2jZy;
-	Tue, 29 Dec 2026 21:55:05 +0100
-From: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
-To: linux-trace-kernel@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	kernel@gpiccoli.net,
-	kernel-dev@igalia.com,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	Mauricio Faria de Oliveira <mfo@igalia.com>
-Subject: [PATCH V2] tracing: Add panic event trigger
-Date: Tue, 29 Dec 2026 17:42:19 -0300
-Message-ID: <20261229205447.317002-1-gpiccoli@igalia.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qkQBOvMz
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3adfe7a31dfso7435771fa.3
+        for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 13:42:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798580548; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ep1xuG60fszTVXGzEVFvCRZ9S8lDHqJhKtuc0EN3DuMncXw8fcwpDb42d8Wp9Zt7IY
+         qaA4KwXpwnh2DC69ObZGD4YSnT9zix2XMKVV2U02qsZGggHz+8G1Kx7Z1S6zuCms4Xb8
+         o8izatEmkf1TigU1YhZsmMOo/5quF3Qx3QJE3uZq2Xt7xSoImbk04A6P9JYpfNEeV+jg
+         lOAmA0lfUHArfjKUzlDD0u0LHgEF6unQ07ZnPCPWi/8oQH5jc2KbxQmLgSLgSjn7FrFt
+         1xSyEbVM7/0GViV+E90MpRrhmXgI7UCYnCDQGPWiyA7FQzpuNBjQQwaWWILWf+id71tn
+         nDJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=s0hfNDi5Fh5EVRh4/Q06H6tTU/LUaG6RyaF4pVYU3qU=;
+        fh=JYNKaDVjUCOojbwhyJ1cZ3rUz+9YKsEdLL8Gz0GIMa4=;
+        b=BCNJxcv2Lk5U1Gxa3CZ8SLNvpLjjAmjLm5sNuYLLahpp5YoC0IRE0d7TEk5vcYnzJu
+         FCIIxbm4fncLWA3b5t0MKv/+lA6UComyT1iWpZ4zJvtSvTt0LfeYW1il+Mh9UekbxKHh
+         eNrJ/w0WBUHd4jABAqJ2s8Z6SF8gaUAx7Jl2NergRiXvQmt2j9eFyPZGb/o6AEz/9i9d
+         2YZgPfuUHtMi/XhJpxCLZlpltOkplvL/SpEaTzRaz7DoxiHfES/U3JCuDv17Mc0fyUSL
+         l/EYcsBL7EGkKE0eI7cmbgfzUqXPUXLSFiot4J5gQPFu77pvB/FtXO/hSVfAKB+4VyVL
+         c0aA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798580548; x=1799185348; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=s0hfNDi5Fh5EVRh4/Q06H6tTU/LUaG6RyaF4pVYU3qU=;
+        b=qkQBOvMzEqgytYkWSDI3JsVeNkBoLP25ipZ6UttjlyeQ9DI/xkdL7KZQ8q77uLrvfC
+         SZkygDsh7nc8EaKbonyTPPndQJ2BXD+EChYKJCpmFGIW8MqOVspROSi1zQD3J6ddqw6F
+         TpkwAhf5EIdWnjYDq8SH0H6pDyKnkgMHB4StSJBUzxo5Omkfh9OVS45jndT9VHrdD5kW
+         t25fvcjHZt9SMx0rdeR6IoyAJaakpQjPOCjLcwZ5gk3GyAwe1NOhcBpZZniS/4emLaMu
+         g4szaDOQ0mZoAz8GDVS67+T6V32tVhRaEh4OWHtn2WJO47EdEneIDjJe7fy1GZxh3+Oz
+         fLBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798580548; x=1799185348;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s0hfNDi5Fh5EVRh4/Q06H6tTU/LUaG6RyaF4pVYU3qU=;
+        b=O2tbRpLjzfSqrnUXwf/ajYDKSeQMlAVYMVA1dIdw57NP2MtzX2bXc+s8HQd8AjgsHH
+         33N1Dz9h4hX5OIV0fgMoRtbax4f31HSyeJy0DhloHkPjyGvkdD4UzGKf3F6pAuXDZfDA
+         WQ7T7lMINULpi+TNJc1J/7VCIrMIC1SkRS7tD4o4boNWyJ6w+jOIYMIiPdAGg25xGok3
+         m4GRIer/yT8rTSl69dpQfMo7580KBH6LnBBueDZ5ow4VsXps87ypbSqvdl9z+ESgNGLI
+         8lh46/GDY/onwctJ8VZhuDbm36j4BE7/K0L6v2I8jOUMAMNBzQKTTO8v2aHSE5XT7Fgk
+         kd/g==
+X-Forwarded-Encrypted: i=1; AL+hErEF6Dcl5crnlD+qLc2bpSO/agqDhqn+tg6ABuQH6l0eY9ApUT+IIzdPUN810Z8hCncIMGSIrT56oUU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEueOP66x+SoFJMlR+EQN+G1E9fz/y5J1OAIHBmKbckng/SRVV4
+	xFQdDOdsRz2n1OoTZFCHqOhmgu+Ez0MUn5XRFkQnuLHaLKFIFCVA01qlUuTRKJqeya5t3nqU3o6
+	LGvpDkAlQv1hYj0Qo2UEKO6xIZJqIV9M=
+X-Gm-Gg: AZFdTZdMxkEGualaRNdU1ojEZ79NVj+LW3Pjo2KfyYWVYfRaCidfrgJ83nXoMaebFhh
+	qhArTmkI3RIgHtmgAvat9U4ex3Mo5i3MZeuPV5u1pHuwgvMIUnQx0z1yp6REO322MeVA890+OrD
+	1fDJKyU2yj/VVhopytWnOc1I7r/4d6DFXLzSl4HlO79+GuauBEVbmdkFiTtjavQOBLfr8UO9XFc
+	KhKHkIEWgxT0YXA9zi7+Dqn+MJqb4uH8QZMNJv9wqv74FvXNeKYR3+An7Tu5nloQytKAmEoboTw
+	7C0UrabflFDNLoTM9OAMJMQiW8/0bBA1W/PHC2sf+r/6IkvwmIutn1h0ZOKsnaCBiR10kaui4NK
+	T/DUs+FV1miXpqGYwVcTGG61mkBWRHB+ySmPRaCI3X0ZJ2CrzheF6dUMi6UfiIFN6f8S77mwyfz
+	sHaSo01296oyIhSYD42cvmAEIocqRwStksIq3SRb81KUcsHHgLNXc9K3BwCYrqLea3GeRw3koqQ
+	16Jemi3ZkQgHkobT1sd5UUQ0Duui2+y0sfDxcPqhOEIxPydoZzslXKZhVEeZFodb6b/OmGLaOt5
+	OpyHkakdSeBj/Yag
+X-Received: by 2002:a05:6512:31c1:b0:5c3:99ad:64cf with SMTP id
+ 2adb3069b0e04-5c5a401f811mr6767558e87.6.1798580547411; Tue, 29 Dec 2026
+ 13:42:27 -0800 (PST)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -73,306 +107,43 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <87jykt5gxw.fsf@trenco.lwn.net> <20261228235326.GM2550@sol> <87cxqk3we8.fsf@trenco.lwn.net>
+In-Reply-To: <87cxqk3we8.fsf@trenco.lwn.net>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 29 Dec 2026 22:42:15 +0100
+X-Gm-Features: Aa3M54oNCyMudNv12V_Zi2pd6ZyObGd2ir_mD2HWNLZSt-_-nGeAGvzipPAH7m0
+Message-ID: <CANiq72nRJYEp0O746ckEYL-9qMMVwwDNU3zhx-TOLphJ3UvbEw@mail.gmail.com>
+Subject: Re: Acceptance criteria for documentation translations
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: Eric Biggers <ebiggers@kernel.org>, ksummit@lists.linux.dev, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Event triggers let an action run when a trace event fires, gated by an
-optional filter on the event's fields - for example, there is the action
-"stacktrace" to show the call trace of such event. Being able to panic
-on a trigger is very useful to stop the system at the exact moment some
-filter-expressed (and potentially rare) condition occurs, so that the
-state can be captured by a kdump or pstore, for example. This can be
-useful as a form of soft watchdog, helpful when working with remote
-systems - just set the panic trigger in some places of potentially odd
-failures, and if the conditions ever occur, system panics and not only
-have the panic data collected, but automatically reboots as well, if
-that is configured by the remote operator.
+On Tue, Dec 29, 2026 at 5:05=E2=80=AFPM Jonathan Corbet <corbet@lwn.net> wr=
+ote:
+>
+> A good translation project, among other things, tries to maintain a
+> consistent set of technical terms; machine translations can be much more
+> variable in this regard.
 
-Add a new "panic" trigger command that calls panic() when the
-(optionally filtered) event fires, as the following example:
-  # echo 'f foo%return ret=$retval' >> dynamic_events
-  # echo 'panic if ret == 0' > events/fprobes/foo__exit/trigger
+I think one could have automated translations (at least LLMs can
+follow a given style, to some degree), while keeping maintainers in
+the loop and new people still welcome. For instance, it would still be
+good to review the most important documents to be accurate, to
+organize the set of technical terms you mention, to pick the right
+voice, to sample the automatically translated documents from time to
+time to find ways to keep improving them, etc.
 
-It is registered as a post trigger, so the triggering event is committed
-to the ring buffer before the panic happens (provided the event is also
-enabled for tracing). The command reuses the generic trigger helpers
-and, like the other simple commands, is limited to a single instance
-per triggering event. It can also be armed at boot time via the
-"trace_trigger=" kernel parameter (for events that exist at boot)
-or via boot-time tracing (bootconfig) for dynamic probe events. Finally,
-this trigger requires the CAP_SYS_BOOT capability, since it's possible
-for non-root users to make use of tracefs and panic() brings down the
-whole system.
+If wanted, one could still know which ones were fully automated / not
+reviewed by tagging them in the generated output. And, like today, one
+could still refer to the English original when needed, so it seems
+like a net win (at least from that angle).
 
-Suggested-by: Mauricio Faria de Oliveira <mfo@igalia.com>
-Tested-by: Mauricio Faria de Oliveira <mfo@igalia.com>
-Signed-off-by: Guilherme G. Piccoli <gpiccoli@igalia.com>
----
+In fact, by doing that kind of work, i.e. having an LLM go through
+docs, it is likely more issues would be found in the English
+originals, and thus it may be a good way to get improvements to the
+source too. So we could get a feedback loop. Plus more languages and
+thus possibly more people involved in general.
 
-
-Hi folks, Sashiko reviewed the patch and noticed many things to
-improve, so here is the V2. V1->V2 changes below, but first, some
-links:
-
-V1: https://lore.kernel.org/r/20261223234849.118957-1-gpiccoli@igalia.com/
-
-Sashiko review: https://lore.kernel.org/r/sashiko-outbox-286661@kernel.org/
-
-Thanks in advance for reviews / suggestions!
 Cheers,
-
-Guilherme
-
-
-V1->V2:
-
-* Guard against recursing into panic() when the triggering event fires
-  again from within the panic path on the same CPU.
-
-* Call nmi_panic() instead of panic() when in NMI context.
-
-* Require CAP_SYS_BOOT to arm the trigger, since panic() brings down
-  the machine and tracefs instances can be delegated to non-root users.
-
-* Reject an explicit :count parameter, since effectively panic() can
-  only run once (and then machine is crashed).
-
-* List "panic" in the trigger commands enumerated by tracefs' README
-  (readme_msg), matching every other trigger command.
-
-* Fix a doc cross-reference: ftrace_dump_on_oops is documented in
-  debugging.rst, not ftrace.rst.
-
-* Mention in the docs that the triggering event must also be enabled
-  (not just have the trigger armed) to appear in the panic dump, and
-  update the examples accordingly.
-
-* Document that the order of registering the triggers matter in this
-  case; if panic is registered as final trigger, it runs *first* and
-  well...it's a panic, no other trigger will run hehe. This is purely
-  documented and users might still do that, up to them.
-
-* Nice work Sashiko \o/
-
- Documentation/trace/events.rst      | 70 ++++++++++++++++++++++
- include/linux/trace_events.h        |  1 +
- kernel/trace/trace.c                |  1 +
- kernel/trace/trace_events_trigger.c | 91 +++++++++++++++++++++++++++++
- 4 files changed, 163 insertions(+)
-
-diff --git a/Documentation/trace/events.rst b/Documentation/trace/events.rst
-index 88a9099f1688..31ad1c9093b3 100644
---- a/Documentation/trace/events.rst
-+++ b/Documentation/trace/events.rst
-@@ -604,6 +604,76 @@ The following commands are supported:
-   Note that there can be only one traceon or traceoff trigger per
-   triggering event.
- 
-+- panic
-+
-+  This command causes a kernel panic whenever the triggering event
-+  occurs, as if panic() had been called at that point. It is meant to
-+  catch a rare condition, expressed as a filter, and stop the machine
-+  exactly when it happens so the state can be captured by kdump or a
-+  pstore, for example. A typical use is a return probe on a function
-+  that only occasionally fails, combined with a filter on its ret value.
-+
-+  Arming this trigger requires the CAP_SYS_BOOT capability (the same one
-+  reboot(2) requires), since unlike every other trigger command, it can
-+  bring the whole host down immediately and irrecoverably rather than
-+  just affecting the tracing subsystem - this matters in particular for
-+  a tracefs instance delegated to a non-root user.
-+
-+  This is a "post" trigger: the triggering event is committed to the ring
-+  buffer before the panic, so it is present in any trace dumped on panic
-+  (see ftrace_dump_on_oops in Documentation/trace/debugging.rst). Note
-+  that this only holds if the event is also enabled for tracing (e.g. via
-+  its "enable" file) - a trigger set on an otherwise-disabled event is
-+  processed, but the record itself is discarded before being committed,
-+  so it would not appear in the dump.
-+
-+  If more than one post trigger (such as stacktrace or traceoff) is
-+  attached to the same event, they run in the reverse of the order they
-+  were registered in - the most recently added trigger runs first. Since
-+  panic() never returns, any post trigger registered *before* panic on the
-+  same event will never run for that event. If you want other post
-+  triggers to also take effect before the crash, register the panic
-+  trigger first, then add the others afterwards.
-+
-+  Unlike the other trigger commands, panic does not support a :count
-+  parameter - since panic() never returns, it can only ever fire once,
-+  so a count has no meaningful effect and is rejected.
-+
-+  The following commands panic the kernel when a kmalloc request happens
-+  with a size >= 64K::
-+
-+	  # echo 1 > /sys/kernel/tracing/events/kmem/kmalloc/enable
-+	  # echo 'panic if bytes_req >= 65536' > \
-+		/sys/kernel/tracing/events/kmem/kmalloc/trigger
-+
-+  To remove the above command::
-+
-+	  # echo '!panic if bytes_req >= 65536' > \
-+		/sys/kernel/tracing/events/kmem/kmalloc/trigger
-+
-+  The panic trigger can also be armed at boot. For an event that already
-+  exists at boot time, use the "trace_trigger=" kernel command-line
-+  parameter, together with "trace_event=" to also enable the event so it
-+  is present in the dump::
-+
-+	  trace_event="sched_switch" trace_trigger="sched_switch.panic if prev_pid == 0"
-+
-+  For a dynamic event (kprobe/fprobe) the probe does not exist yet when
-+  boot triggers are applied, so "trace_trigger=" alone is not enough; use
-+  boot-time tracing (bootconfig) to create the probe and attach the action
-+  together. This needs CONFIG_BOOTTIME_TRACING and CONFIG_HIST_TRIGGERS.
-+  The "enable" line below both enables the event and arms the trigger::
-+
-+	  ftrace.event.fprobes.myprobe {
-+		  probes  = "some_func%return ret=$retval"
-+		  actions = "panic if ret == 0"
-+		  enable
-+	  }
-+
-+  See Documentation/trace/boottime-trace.rst for details.
-+
-+  Note that there can be only one panic trigger per triggering event.
-+
- - hist
- 
-   This command aggregates event hits into a hash table keyed on one or
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 0ece3cd03a79..095c964b3308 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -744,6 +744,7 @@ enum event_trigger_type {
- 	ETT_EVENT_HIST		= (1 << 4),
- 	ETT_HIST_ENABLE		= (1 << 5),
- 	ETT_EVENT_EPROBE	= (1 << 6),
-+	ETT_PANIC		= (1 << 7),
- };
- 
- extern int filter_match_preds(struct event_filter *filter, void *rec);
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index bcf2631dcb8f..71cceb022c6d 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -4388,6 +4388,7 @@ static const char readme_msg[] =
- 	"\t   trigger: traceon, traceoff\n"
- 	"\t            enable_event:<system>:<event>\n"
- 	"\t            disable_event:<system>:<event>\n"
-+	"\t            panic\n"
- #ifdef CONFIG_HIST_TRIGGERS
- 	"\t            enable_hist:<system>:<event>\n"
- 	"\t            disable_hist:<system>:<event>\n"
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index 34943c648fa8..d3c851268189 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -1666,6 +1666,96 @@ static __init int register_trigger_stacktrace_cmd(void)
- static __init int register_trigger_stacktrace_cmd(void) { return 0; }
- #endif /* CONFIG_STACKTRACE */
- 
-+static void
-+panic_trigger(struct event_trigger_data *data,
-+	      struct trace_buffer *buffer, void *rec,
-+	      struct ring_buffer_event *event)
-+{
-+	/*
-+	 * Avoid recursing into panic() if the triggering event fired again
-+	 * from within the panic path on this same CPU (e.g. the console
-+	 * tracepoint hit by panic()'s own pr_emerg() calls) - vpanic() only
-+	 * guards against *other* CPUs, not a reentrant call on the panicking
-+	 * CPU itself. Also, if we got here from NMI context use nmi_panic()
-+	 * instead so that path is handled correctly.
-+	 */
-+	if (panic_on_this_cpu())
-+		return;
-+
-+	if (in_nmi())
-+		nmi_panic(NULL, "event trigger\n");
-+	else
-+		panic("event trigger\n");
-+}
-+
-+static int
-+panic_trigger_print(struct seq_file *m, struct event_trigger_data *data)
-+{
-+	/*
-+	 * panic() never returns, so a :count is meaningless here (and would
-+	 * misleadingly suggest the trigger can fire more than once); print
-+	 * the command with no count suffix.
-+	 */
-+	seq_puts(m, "panic");
-+
-+	if (data->filter_str)
-+		seq_printf(m, " if %s\n", data->filter_str);
-+	else
-+		seq_putc(m, '\n');
-+
-+	return 0;
-+}
-+
-+static int
-+panic_trigger_reg(char *glob, struct event_trigger_data *data,
-+		  struct trace_event_file *file)
-+{
-+	/*
-+	 * Reject an explicit :count - see panic_trigger_print() above.
-+	 * The function trigger_data_alloc() leaves data->count at its
-+	 * "unlimited" default, so any other value here means :count was
-+	 * given.
-+	 */
-+	if (data->count != -1)
-+		return -EINVAL;
-+
-+	/*
-+	 * Unlike every other trigger command, panic brings the whole
-+	 * host down immediately. Given that tracefs supports delegating
-+	 * eventfs files to non-root users, let's require the same
-+	 * capability reboot(2)/kexec_load(2) do, otherwise unprivileged
-+	 * tracing users could crash the machine.
-+	 */
-+	if (!capable(CAP_SYS_BOOT))
-+		return -EPERM;
-+
-+	return register_trigger(glob, data, file);
-+}
-+
-+static struct event_command trigger_panic_cmd = {
-+	.name			= "panic",
-+	.trigger_type		= ETT_PANIC,
-+	.flags			= EVENT_CMD_FL_POST_TRIGGER,
-+	.parse			= event_trigger_parse,
-+	.reg			= panic_trigger_reg,
-+	.unreg			= unregister_trigger,
-+	.set_filter		= set_trigger_filter,
-+	.trigger		= panic_trigger,
-+	.print			= panic_trigger_print,
-+	.init			= event_trigger_init,
-+	.free			= event_trigger_free,
-+};
-+
-+static __init int register_trigger_panic_cmd(void)
-+{
-+	int ret;
-+
-+	ret = register_event_command(&trigger_panic_cmd);
-+	WARN_ON(ret < 0);
-+
-+	return ret;
-+}
-+
- static __init void unregister_trigger_traceon_traceoff_cmds(void)
- {
- 	unregister_event_command(&trigger_traceon_cmd);
-@@ -1998,6 +2088,7 @@ __init int register_trigger_cmds(void)
- 	register_trigger_traceon_traceoff_cmds();
- 	register_trigger_snapshot_cmd();
- 	register_trigger_stacktrace_cmd();
-+	register_trigger_panic_cmd();
- 	register_trigger_enable_disable_cmds();
- 	register_trigger_hist_enable_disable_cmds();
- 	register_trigger_hist_cmd();
--- 
-2.50.1
-
+Miguel
