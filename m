@@ -1,102 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571647;
-	b=YMHrRzrh4DBngYCDNEbA3zXMsJ/OT3C8Epda1Vz/efjZUi8A/jqaREl+pW8snVIaxB+S
-	 gJivFMOv7s+hFY5dVUGEP6nQngUUMuyn+uAKXY8N8ZvpROHd3oO8b9rJh3D5fPLMMMq+p
-	 BUR5esXKf7LM2zOGVPVoMwDa/hDwdrJPeys4C7PskzMUSNcyXoSyFxgAUsf+IFRehQQdu
-	 RqW6l73x8Fb4G9fPEJsbVIcw9URblAp/9zzX9Z33X7K4FueOStr7XgTQZ6pzqZ0iY8kow
-	 CSjR73/u0kNYa4M95v6/tjPqMvSR/3GiY0QClDADgLv9GFaUcN3CnixXtMH1+EprNww==
+	t=1798573774;
+	b=bGuUYcoY9l4EZjFTjSC+Q8XfsCByhIcKfZkRjlmLwhQEh5xRQsElwAyPMmDgrp7iZihS
+	 NMNhyTrw5i+5ub2qKHsAAqJMtkUVNntlgEh5nR5GcdavfsVvXaeg/dHD4Un68fjbgPCue
+	 bbRFzjMMlRMVng43dY3QYXFQIieggwqfHV7v8wR1uQMo9LdqX4qoNZQIw5sAvbzCCL1Bf
+	 nrgGr/4Z0TllHGONMAUlUQw4WJjT1uWKg9z/8lsizCbJ25AdjQwuuH11NqRgl9NYODugD
+	 s8hFqHhuZ6IPouxNwXMk9YhTadwaiT0Da1lDQ+S0IojqdDsBb9ukGcBIKkaSIb8oMqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571647;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=WppIX4jPuUtTDBgHMBaNC0HtBmms/oKhc1gBAeucEe8=;
-	b=5PP76hzFHW1gonz0n5z8fn7KzcAVmSdtwh9/Mfm/mVvSS63WoQYzTORKHVv1RnEVW34u
-	 C0CJRj3ndHR1LnIKydi7uN4d17O1ke3KcpnhKrmiPOMsQReNbnFhlQTFp/Oi/GYdiiD7Q
-	 HQst/nEJN6FQvp2MBCZHHlfq1EyUpeJNNw76+0rLD/L6/flTPL4kcQK3ie5nRpSR9s16Y
-	 eEi+wpVYEF/T0mohL79meFGOBbBLsUodWaX6YoFIcnFwz6LuXiP4NvQaqy9pqMRxBgLu2
-	 TNOfzVnjiKLhyYrJ9NvQ+9ICzmTU4OwPvI/D8TwNtj5Q0vzPUGkyrxJa8ipObPZY+QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573774;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9DN0EEBm0+0uvuv37AV+PRXlbjMoEYHVbRo2J8buGss=;
+	b=ugt+5lTExyiP2WzmPlkchL8Z50DlMMiH0W9c9XXQEDbl8fuzlBiApLztRX1Z0eo5GOSu
+	 KkTFiotEkbejXIX/ICNsBZ53zHCrwEvlwXbwITAoNxCppzZ3KB5EQAVeoFqcUFq7nVn58
+	 r19NeanMouBtqzrc87YEL53j1nLZC5AGrQ3ecCxEUANzd1AX4SerniVIxN7PE2whosiAz
+	 l2GcWyksShggHYUebB1RafWWR9DLr43Gsj1EDJSF3nyVSc20o2oEPnejPyuahJIrQpPzG
+	 i6MmentqME7EbDy/nBARaKHsWhGa9Kd8NgjwRLBeXJC0wb89AZOCuXqNtf3ytiQRUQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=apJpMNff;
-	arc=none smtp.remote-ip=209.85.160.226
-Received: from mail-qt1-f226.google.com (mail-qt1-f226.google.com [209.85.160.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0L1+4SC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF2C606A335
-	for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 19:14:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF2C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8654D606A31F;
+	Tue, 29 Dec 2026 19:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=apJpMNff
-Received: by mail-qt1-f226.google.com with SMTP id d75a77b69052e-55eafee7931so92883311cf.3
-        for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 11:14:06 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798571646; x=1799176446;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=WppIX4jPuUtTDBgHMBaNC0HtBmms/oKhc1gBAeucEe8=;
-        b=oBj4NKDfgyChv0WSQfAxLmy6OntvZleMO/XbtIvD4NdJxXBRMcZ49iCepMucVOxb5W
-         rDvWY/SqMAPVfxMhqQJ3jzvM21wk2SRAu63chC7DVq+UCHwz1ehkCzj2jQR5dqZ7aVuv
-         vYedBjIvPRZzoCF/oW8Mu6g7QMbMgg6Cb/sRBmiykNopqSs3vDSa8HotLVw8RM4xgHvf
-         QnE5g4BTQiAkVGcFBF/E98vKhZtpS4w3nFakm8U7VmsIbOslE5ki99447rXqRQECD4zH
-         7GkvQ0MXqyAp3FYVnp3aJoTzw22+jPgcU5zjGPpP/Cfrcn2IezUsN++kYLVpeIeD9kl2
-         aYFA==
-X-Forwarded-Encrypted: i=1; AL+hErFAYc/JV3FPPFTrd/cSorY+Pk0txfwegjvtFCtlvqb94tTwbRetEgAy7IqVcN0fAp04vTrVsL7jxOQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxJsj8DHCVbCPkUyxJgqx7v9Ycx5HN8gYE8FBslvZZ/tVygNE5
-	bAka43Ab3SwoXsTbu7qggm6DRw7XoV8woVOLUwoooWTmbqGTF1wnzIaDq4iEhGLXGNoCjwhkOaH
-	nNkZpoi2+ZRPfecWxoFfR7RrnmQ1MWfTQR3lE+mK4f4wvxvV7tosjW9fQDhqSfJcQGbyu5oaoF4
-	bJIdFlr+iA0uKhBkpkrypXGPRHm8L51GhaRlZGAQaPljQeQHP5GFP/RgTiQ/eAB2RIBiQRNd8UA
-	CaJ1AEw+4jsbPGZi21D
-X-Gm-Gg: AZFdTZcT+pQJYJ8e7dUw3rmlZOtbVZJrGW96iMxlR/wcf18ufz1+j0BBsMdayfe5rzt
-	dGFNM1hxQrArKloMEQTUnLo5w4x3z3YnAXxc+YULRHHg91MvVf57C3Tndpr5BGs3jT200l+FoXw
-	zfgxrCQefyjeCO8N2EhqoswyVSooXNUQERhnpz6UKUYEIG0WlYIYosjMdMqlLy9Fmrg7bKfdtw+
-	kGUNDtemK0q/uWtCdFMK+PTlySL0QZ0IY0z1hnr0wa0J6l95wenpLCLCLkhX1KxWnv7CV+qM926
-	y0zWDHexIXVvVOVMgxj40ivyTh9Sbvn/j9wWjPOy/c8bVmg6MddPHPC4E9BYb8MsUWB1gD18Ano
-	ZU57UcOlqXV3yHqA5+7S9i3klMBDvpmL7Ar2XmLb0tu9m0OZo91zyehcvAHW4g+Y+DKPKvA+ec3
-	5zvbK+8Ue4W6KdhV3/DyLOTDeVdTG+hvPVsx0KhrKIHE8dn3GPAXWDGg==
-X-Received: by 2002:a05:622a:8d0e:b0:560:73ed:280b with SMTP id d75a77b69052e-5608f4c3539mr319065981cf.16.1798571645601;
-        Tue, 29 Dec 2026 11:14:05 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id d75a77b69052e-5606a659eeasm4564301cf.14.2026.12.29.11.14.05
-        for <linux-doc@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 29 Dec 2026 11:14:05 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5f27b91so3049182c88.1
-        for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 11:14:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798571644; x=1799176444; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WppIX4jPuUtTDBgHMBaNC0HtBmms/oKhc1gBAeucEe8=;
-        b=apJpMNffMM27qwKxLDIO+zoUL2WLUDyx/q7CLI11YzEsc9w/o898CDcuhhPeduZrmo
-         KOr5xN1urLL0NjrrYgx3J2nOHc4dVjrGVPxutYhI5T/sLJgAEEfi42NRBHkAaZdzWdiG
-         Z9EqTsAOjJXU70b1cN0V0L+znVWocpjruHK84=
-X-Forwarded-Encrypted: i=1; AL+hErGFCPN00F2okH/sOLWzk/cA/4vAAk0maodDzt4YvJp3fEf2vW8X1UUCDH+FAbWjKH7rgXyis650/Yc=@vger.kernel.org
-X-Received: by 2002:a05:7022:b198:10b0:1c8:9a66:c458 with SMTP id a92af1059eb24-1c9b7f9cd82mr20547628c88.16.1798571644366;
-        Tue, 29 Dec 2026 11:14:04 -0800 (PST)
-X-Received: by 2002:a05:7022:b198:10b0:1c8:9a66:c458 with SMTP id a92af1059eb24-1c9b7f9cd82mr20547602c88.16.1798571643661;
-        Tue, 29 Dec 2026 11:14:03 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm92265987c88.14.2026.12.29.11.14.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 11:14:03 -0800 (PST)
-Message-ID: <d31045cf-389e-42f3-b894-e2458e39ee64@broadcom.com>
-Date: Tue, 29 Dec 2026 11:13:59 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0L1+4SC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBAAC1F000DA;
+	Tue, 29 Dec 2026 19:49:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798573774;
+	bh=9DN0EEBm0+0uvuv37AV+PRXlbjMoEYHVbRo2J8buGss=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Q0L1+4SCDYEKdCo8K/w26M1Hd3j0lHVIIrhho4Ma7yNbe8I/GuljKjR/j5TAhOL5W
+	 ztr+WME1D6Z+glK5w6jfDYVoTYKdvT8yUwz2YrL3GbRYV2AvUvKw0DLZM/olvoyloP
+	 6OF2xSGsM7BFW2As9s+456PxiYpLz7H9tT6T0K9zcpJi8LgmnGD3rMvpVq6UYBlNTE
+	 rg4KosBOPPB4vS8ck56cBQ86l6LBeMKiwSa/T3WWWrZi9+i92PQTDVUDrBKt2xmNJB
+	 uh2HsKFmRsR2QVb1ayCRFmThCVVnDe62IH4RAMeBtPQdKcA6Rt59d/WdFLwS+WAYg6
+	 JmvLA/5tt74DQ==
+Date: Tue, 29 Dec 2026 19:49:23 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Rodrigo Alencar via B4 Relay
+ <devnull+rodrigo.alencar.analog.com@kernel.org>
+Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
+ linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH v2 02/11] iio: frequency: admv1355: add driver
+Message-ID: <20261229194923.3075c23a@jic23-hlaptop>
+In-Reply-To: <20261221-admv1355-driver-v2-2-c8e081967204@analog.com>
+References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
+	<20261221-admv1355-driver-v2-2-c8e081967204@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -106,76 +68,341 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] firmware: raspberrypi: Register PMIC hwmon driver
- on Pi 5
-To: Sander Speetjens <sander.speetjens@gmail.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>,
- Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
- linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
-References: <20261119-hwmon-da9091-v2-0-d6c624272a9e@gmail.com>
- <20261119-hwmon-da9091-v2-2-d6c624272a9e@gmail.com>
-Content-Language: en-US
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261119-hwmon-da9091-v2-2-d6c624272a9e@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
+On Mon, 21 Dec 2026 10:15:57 +0000
+Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
 
-
-On 11/19/2026 11:02 AM, Sander Speetjens wrote:
-> Register the raspberrypi-pmic-hwmon platform device
-> on BCM2712-based Raspberry Pi 5 systems,
-> including the BCM2712 D0 revision.
+> From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 > 
-> Store the registered device in the firmware state
-> and unregister it during driver removal
-> to ensure proper resource cleanup.
+> Add support for the Analog Devices ADMV1355, a 17.7 GHz to 55 GHz
+> wideband microwave upconverter.
 > 
-> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
+> The driver follows the datasheet power-up sequence: the device is reset
+> and configured with CEN low, the factory calibration is reloaded from
+> NVM if the health check fails, the minimum recommended settings are
+> applied, and only then CEN is set. The LO tunable filters are configured
+> from the LO input frequency: the rate of the LO input clock, followed
+> through a clock notifier, or, as the LO source is not always a clock
+> provider, the value written to the LO frequency attribute when the
+> clock is absent. The clock notifier runs with the clock prepare lock
+> held, which SPI transfers can need, so it defers the LO filter update to
+> a work item.
+> 
+> The channels follow the signal chain:
+> 
+>   out_altvoltage0    RF output, with "band" selecting the low band
+>                      (17.7 GHz to 34 GHz) or high band (30 GHz to 55 GHz)
+>                      RF chain, and the RF attenuators DSA1/DSA2 combined
+>                      (hardwaregain)
+>   in_altvoltage0     LO input: frequency and mixer "sideband"
+>   in_altvoltage0_i/q LO I/Q phase trim (calibphase) and LO nulling
+>                      offsets (calibbias)
+>   in_altvoltage1     complex IF input, with "band" selecting the
+>                      1 GHz to 4 GHz or 3 GHz to 12 GHz path
+>   in_altvoltage1_i/q IF fine-adjust attenuators DSAI/DSAQ (hardwaregain)
+> 
+> Child channels point to their parent through the channel parent
+> attribute. The RF attenuators DSA1 and DSA2 are in the same RF signal
+> path, so they are set as a single gain of the RF output, following the
+> datasheet RF gain policy: attenuate with DSA1 first, then DSA2, to
+> optimize the output P1dB and IP3.
+> 
+> The attributes read the settings back from the readback registers,
+> which hold the values applied by the device.
+> 
+> Only one input can feed the mixer, and which one depends on how the
+> board is wired, so the input is selected by the adi,input-mode
+> property, and enabled at probe. The complex IF input channel carries
+> the attributes of the IF signal chain: its band only applies to the
+> complex IF input, returning -EOPNOTSUPP otherwise, while DSAI/DSAQ are
+> fed by the IF hybrid input as well. The baseband input bypasses the IF
+> signal chain, so the IF channels, which come last, are left out.
+> 
+> The sideband is left to userspace, as it depends on the IF frequency
+> plan, which is unknown to the driver.
+> 
+> The LO input runs at 8.85 GHz to 27.5 GHz, which does not fit the
+> unsigned long clock rates of 32-bit platforms, so an LO input clock is
+> rejected there, and the LO frequency has to be written instead.
+> 
+> Co-developed-by: George Mois <george.mois@analog.com>
+> Signed-off-by: George Mois <george.mois@analog.com>
+> Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
+Fairly minor stuff. For now the review is probably mainly going to be about
+the ABI so I focused on the documentation patches rather than every detail in
+here. I'm assuming you'll look at what sashiko had.
 
-Acked-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Jonathan
 
-if we want to get this change through the hwmon tree, otherwise I am 
-happy to take patch #1 through the Broadcom tree.
--- 
-Florian
+> ---
+>  MAINTAINERS                      |    1 +
+>  drivers/iio/frequency/Kconfig    |   15 +
+>  drivers/iio/frequency/Makefile   |    1 +
+>  drivers/iio/frequency/admv1355.c | 1381 ++++++++++++++++++++++++++++++++++++++
+>  4 files changed, 1398 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 4990c4430bc8..aa81bd248658 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -1898,6 +1898,7 @@ M:	Rodrigo Alencar <rodrigo.alencar@analog.com>
+>  S:	Supported
+>  W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
+> +F:	drivers/iio/frequency/admv1355.c
+>  
+>  ANALOG DEVICES INC ADMV8818 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> diff --git a/drivers/iio/frequency/Kconfig b/drivers/iio/frequency/Kconfig
+> index b3ed2e39e2fb..6f9b79885827 100644
+> --- a/drivers/iio/frequency/Kconfig
+> +++ b/drivers/iio/frequency/Kconfig
+> @@ -141,6 +141,21 @@ config ADMV1014
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called admv1014.
+>  
+> +config ADMV1355
+> +	tristate "Analog Devices ADMV1355 Microwave Upconverter"
+> +	depends on SPI && COMMON_CLK
+> +	select REGMAP
+> +	help
+> +	  Say yes here to build support for Analog Devices ADMV1355
+> +	  17.7 GHz to 55 GHz, Wideband, Microwave Upconverter.
+> +
+> +	  The LO input runs at 8.85 GHz to 27.5 GHz, so it can only be
+> +	  described as a clock on 64-bit platforms. Without an LO input
+> +	  clock, the LO frequency is set through sysfs.
+
+I'm still a little confused by this.  Seems like it is all about the filters
+and in practice those can be configure from the LUT.  Perhaps this description
+changes in a later patch. If it does ignore this comment.
+
+> +
+> +	  To compile this driver as a module, choose M here: the
+> +	  module will be called admv1355.
+> +
+
+> diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
+> new file mode 100644
+> index 000000000000..81c313f556cb
+> --- /dev/null
+> +++ b/drivers/iio/frequency/admv1355.c
+> @@ -0,0 +1,1381 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * ADMV1355 17.7 GHz to 55 GHz Wideband Microwave Upconverter
+> + *
+> + * Copyright (C) 2026 Analog Devices, Inc.
+> + */
+> +
+> +#include <asm/byteorder.h>
+
+That normally comes after main bock of linux headers
+as in some sense more specific (arch specific in this case).
+
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bitops.h>
+> +#include <linux/bits.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/clk.h>
+> +#include <linux/container_of.h>
+> +#include <linux/delay.h>
+> +#include <linux/device.h>
+> +#include <linux/devm-helpers.h>
+> +#include <linux/err.h>
+> +#include <linux/gpio/consumer.h>
+> +#include <linux/kstrtox.h>
+> +#include <linux/limits.h>
+> +#include <linux/math.h>
+> +#include <linux/math64.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/notifier.h>
+> +#include <linux/regmap.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/spi/spi.h>
+> +#include <linux/sysfs.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/units.h>
+> +#include <linux/workqueue.h>
+> +
+> +#include <linux/iio/iio.h>
+> +
+> +#define ADMV1355_REG_SPI_CONFIG			0x000
+> +/* Each field is mirrored in the upper nibble */
+> +#define   ADMV1355_SOFT_RESET_MSK		(BIT(7) | BIT(0))
+> +#define   ADMV1355_SDO_ACTIVE_MSK		(BIT(4) | BIT(3))
+This second one isn't a 2 bit field?  It's used as a value rather htan
+a mask which is unusual.
+
+
+
+> +
+> +static const char * const admv1355_bands[] = {
+> +	[ADMV1355_BAND_LOW] = "low",
+> +	[ADMV1355_BAND_HIGH] = "high",
+I talked about this in one of the docs patches.  For now let us keep
+ABI related discussion there.
+
+> +};
+
+> +static int admv1355_write_rf_gain(struct admv1355_state *st, int val,
+> +				  int val2)
+> +{
+> +	unsigned int atten, dsa1;
+> +	int ret, atten_udb;
+> +
+> +	ret = admv1355_gain_to_atten(val, val2, ADMV1355_RF_ATTEN_MAX_DB,
+> +				     &atten_udb);
+> +	if (ret)
+> +		return ret;
+> +
+> +	atten = DIV_ROUND_CLOSEST(atten_udb, ADMV1355_DSA_STEP_UDB);
+> +	if (atten > ADMV1355_RF_ATTEN_MAX_DB)
+> +		return -EINVAL;
+> +
+> +	dsa1 = min_t(unsigned int, atten, FIELD_MAX(ADMV1355_DSA1_MSK));
+
+Do you need to force the type?  I'd assume the last parameter is fairly small constant?
+Wherever possible just us min().
+
+
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	return regmap_update_bits(st->regmap, ADMV1355_REG_DSA_BYPASS,
+> +				  ADMV1355_DSA1_MSK | ADMV1355_DSA2_MSK,
+> +				  FIELD_PREP(ADMV1355_DSA1_MSK, dsa1) |
+> +				  FIELD_PREP(ADMV1355_DSA2_MSK, atten - dsa1));
+> +}
+
+
+> +static int admv1355_nvm_init(struct admv1355_state *st)
+> +{
+> +	struct device *dev = &st->spi->dev;
+> +	bool loaded;
+> +	int ret;
+> +
+> +	ret = admv1355_nvm_loaded(st, &loaded);
+> +	if (ret || loaded)
+> +		return ret;
+
+Split that so it is obvious there is one good and one bad exit path here.
+
+> +
+> +	ret = regmap_multi_reg_write(st->regmap, admv1355_nvm_load_seq,
+> +				     ARRAY_SIZE(admv1355_nvm_load_seq));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = admv1355_nvm_loaded(st, &loaded);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!loaded)
+> +		return dev_err_probe(dev, -EIO, "NVM calibration not loaded\n");
+> +
+> +	return 0;
+> +}
+
+> +static int admv1355_get_chip_addr(struct admv1355_state *st)
+> +{
+> +	struct device *dev = &st->spi->dev;
+> +	u32 addr = 0;
+
+Does this need initializing?  If the compiler isn't complaining without
+then drop this as you correctly handle the error that would indicate
+it hasn't been written.
+
+> +	int ret;
+> +
+> +	if (!device_property_present(dev, "spi-device-addr"))
+> +		return 0;
+> +
+> +	ret = device_property_read_u32(dev, "spi-device-addr", &addr);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to read spi-device-addr\n");
+> +
+> +	if (addr > ADMV1355_SPI_CHIP_ADDR_MAX)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "spi-device-addr %u out of range [0, %u]\n",
+> +				     addr, ADMV1355_SPI_CHIP_ADDR_MAX);
+> +
+> +	st->chip_addr = addr;
+> +
+> +	return 0;
+> +}
+
+> +
+> +static int admv1355_probe(struct spi_device *spi)
+> +{
+
+> +	if (clk) {
+> +		/* The LO input rates do not fit in an unsigned long */
+> +		if (!IS_ENABLED(CONFIG_64BIT))
+> +			return dev_err_probe(dev, -EOPNOTSUPP,
+> +					     "LO input clock not supported on 32-bit platforms\n");
+> +
+> +		rate = clk_get_rate(clk);
+> +		if (!admv1355_lo_rate_valid(rate))
+> +			return dev_err_probe(dev, -EINVAL,
+> +					     "LO input rate %lu Hz out of range\n",
+> +					     rate);
+> +
+> +		st->lo_clk = devm_kzalloc(dev, sizeof(*st->lo_clk), GFP_KERNEL);
+
+devm_kzalloc_obj()
+
+> +		if (!st->lo_clk)
+> +			return -ENOMEM;
+> +
+> +		st->lo_clk->st = st;
+> +		st->lo_clk->clk = clk;
+> +		st->lo_rate = rate;
+> +	}
+> +
+> +	/* Release reset, then wait for the digital logic to settle (t3) */
+> +	gpiod_set_value_cansleep(st->reset_gpio, 0);
+> +	fsleep(1);
+> +
+> +	ret = admv1355_setup(st);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to set up device\n");
+> +
+> +	/* The RF circuits are enabled only after the initialization (t16) */
+> +	gpiod_set_value_cansleep(st->enable_gpio, 1);
+> +
+> +	if (st->lo_clk) {
+> +		ret = devm_work_autocancel(dev, &st->lo_clk->work,
+> +					   admv1355_lo_clk_work);
+> +		if (ret)
+> +			return ret;
+> +
+> +		st->lo_clk->nb.notifier_call = admv1355_lo_clk_notifier;
+> +		ret = devm_clk_notifier_register(dev, clk, &st->lo_clk->nb);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "failed to register clock notifier\n");
+> +
+> +		/* Follow a rate change from before the notifier registration */
+> +		admv1355_lo_clk_work(&st->lo_clk->work);
+> +	}
+> +
+> +	indio_dev->name = "admv1355";
+> +	indio_dev->info = &admv1355_info;
+> +	indio_dev->channels = admv1355_channels;
+> +	/* The baseband input bypasses the IF signal chain */
+> +	if (st->input_mode == ADMV1355_INPUT_BASEBAND)
+> +		indio_dev->num_channels = ADMV1355_CHAN_IF_COMPLEX;
+> +	else
+> +		indio_dev->num_channels = ARRAY_SIZE(admv1355_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+ 
 
