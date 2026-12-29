@@ -1,55 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559373;
-	b=EIKvAX5flPtLMYb0TcG0JghIxH2YSyo8VjJc5rkifDFFD0OKwxRwxQN7GngBWiGejs1r
-	 4bJ18DwcwrtpLpwFr2ROLglkvK+poiDSMKRrmYD8g9BkgXd/FCc5dfTLkqY016t4ViaAs
-	 7V+aJ1vT9xFNsMxboPULwsZ8pCkX0udh8zPOIXis8Yp5o7/YuryJDchPDgnlmzzeGfrt7
-	 hhfMOvkWkyxuCNB3LA2jx/Wl9znB1GlKjxCKiSS1hXfTxoYNxV+wB2zPH7tSyikhqTHj9
-	 3TQGdFjZggxIm/DH9sNf5jaRzlXUGZWznRL+xPcDJQU3cy82pZ1n9Dtwi8Ui9RNQV0w==
+	t=1798560322;
+	b=FFvyVlTbyTaf+pGNYV3PRPHZb+hENJlaF+l/RAUNAiRWEcQUFkCg3FfHfXwEQtkc9VAd
+	 0BMUf76ENEtnEwoM0/va68PxI5as0wFQLzMPnelgRtf/RxWl/aQrrj7ULIoWClFuIGvgH
+	 9uwZD/WPM5cWSI8FRJkSUz7n2yPJ577qNmvzbsv7EkiNENI2aYDxus5v4x0Iew0eHXLsv
+	 P9hSwnMXdmhIu5rGsCRPr4i5glodTE0wgOVOfwa4l5I8neVS/28S2HP/K2Y8qdCZsKBfN
+	 qF44W8iXFYbroOeBY9gE1ZkB/Hei2dVGOzHgnlDZQ8EKV8eQiNcHiU64ejS7Mvwcg8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559373;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vyAOEuLpNPOophIRQCa6hy6zXyev55mrOre/JmQyyBM=;
-	b=Yr1eHaBRxbKz5mYFb/ljA5OVGf0uEWmJGAbryp01jwuH6iUvubF8yXzOTz4YhGwm/cPb
-	 MFDgS/6pjVfgsia1a8Q5qDcmwzqvFNVAhwxU8N6YIMecEsQQ5tkmJBVXi6gEWxoYKkucX
-	 zA44U9K/w2I6Tp2A5q1EviZLMCkkEiEv7tcKJy7tNA7Kn4n56Tqc3COkrO9XAQ9UL9PE5
-	 wzjuQGoy1cKf662Li828O/MnkhC71zUW+aaOVd0mHMF0Q+Il9o7yDAEIOg7JC3V5EFi0q
-	 FRr6BmLQh5O3d/kyQljz3WWZ3qagfe2PuAE4D26Pivi89rEcMx4QIFEm2q12ODhb/5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798560322;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=jMmbf83OvA0RehyLGLvunE71NExIcMQt2HDdrJlokgY=;
+	b=cjL4xCbttq13FDYqjKspsogMcc55Nve6CifAvRpARy/BBiGOzRTXnLmbNIEPRYUeirlx
+	 gzpbAIHhkZ+EARVO9mvCxAgrIrfdNuXr+kQFaQtVAGy6Ka5CG+hC0We0BMjdqfwHkHy7K
+	 wOuC0UZ0cxKjpQ+TLsR6jrZMs8j3Rbh++Dn2Cz2mwNDkM7gmvSq+NjVAVJWkXjl9eVKFF
+	 uwy0D5I3EgMXCMvmMrmf645AHeLGvQvewLcevQWC647NO+0LYePCBptc0lIVg2ddh3Fxv
+	 yo2iIJk6HDXiLwDmx8V0F7TDsMLIZR9C8EVD8Iaknx85Q0t6iUQ7YCNObjaBnSW6EHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+3wL4vq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=LjLtqZs8;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6738A606A31F;
-	Tue, 29 Dec 2026 15:49:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C108606A335
+	for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 16:05:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C108606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+3wL4vq
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A71BE1F000D9;
-	Tue, 29 Dec 2026 15:49:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798559373;
-	bh=vyAOEuLpNPOophIRQCa6hy6zXyev55mrOre/JmQyyBM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F+3wL4vqqyB9OB5cEVXOOU746Xg8Ys4eoAlQYZJh0N0lHBlVlYzyeTNuyI5JeoMcn
-	 kjupL3uoJsEimhWkRzOehoUj5vsbeZqgpEAJGGJUDfFt0BP3Bw8nL3HixnlEPcMJO3
-	 e6iLM8fTtq1Fx44XB+KCtcj6AuR4R7/8XCw+VWdMQ9kloYvnyR+k/wQyree2/lkxvG
-	 GBly0WrY8hR5SKS15k8BHQmUsqw/BmMi5V2G/CTt+lCCbntwMykGOYfze3RB0rxcQy
-	 /TA2I5dd2qn/oQblmaOXNx55VFIX4yo49fyBUWxwZYvRB8pu7WEPK/oPD5fMF5pO/z
-	 7Rde6r7GjgE0A==
-Date: Tue, 29 Dec 2026 17:49:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hsiu-Chi Tsai <hctsai1006@cs.nycu.edu.tw>
-Cc: dhowells@redhat.com, corbet@lwn.net, skhan@linuxfoundation.org,
-	rdunlap@infradead.org, keyrings@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	hctsai@linux.com
-Subject: Re: [PATCH v2] Documentation: keys: fix quota description for
- process and thread keyrings
-Message-ID: <azPWiYzQj1f3UawG@kernel.org>
-References: <20261228231420.1992325-1-hctsai1006@cs.nycu.edu.tw>
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=LjLtqZs8
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 5AB584091D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1798560320; bh=jMmbf83OvA0RehyLGLvunE71NExIcMQt2HDdrJlokgY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=LjLtqZs8B9ns30AxQKQNetX4dLBwgHbiywawI44GTebdXpPbduYFSl/zTkSLxMtB7
+	 0A/hH4mXC3MbFWjc+HaPIaEMf4MiLHPq6Udwk1p0cKOyXG8amPJzJ43LUqL8OBwMLS
+	 obEtgBRm5UDb7iwqLLr4jY9L5VY4Y9pmwTVUITnN04JDDVm10RJkUXn1UH5ctADKUK
+	 Cadh4abt9bt/XA33GCMs4Zu97Ev+P7vIwg1ZdMzFxMUKgSI/j3BgDYrJacPg7fSIeb
+	 Xdh1Rrgb41E/cf+hu3pMe1JkMSUGwPnXGpIzVgTD+gnHQTn/+ejF9uKifzd6Nk/fML
+	 p1FTve4iBIX5g==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 5AB584091D;
+	Tue, 29 Dec 2026 16:05:20 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: ksummit@lists.linux.dev, linux-doc@vger.kernel.org
+Subject: Re: Acceptance criteria for documentation translations
+In-Reply-To: <20261228235326.GM2550@sol>
+References: <87jykt5gxw.fsf@trenco.lwn.net> <20261228235326.GM2550@sol>
+Date: Tue, 29 Dec 2026 09:05:19 -0700
+Message-ID: <87cxqk3we8.fsf@trenco.lwn.net>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,55 +65,43 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228231420.1992325-1-hctsai1006@cs.nycu.edu.tw>
+Content-Type: text/plain
 
-On Tue, Dec 29, 2026 at 07:14:20AM +0800, Hsiu-Chi Tsai wrote:
-> From: Hsiu-Chi Tsai <hctsai@linux.com>
-> 
-> The kernel allocates process and thread keyrings with
-> KEY_ALLOC_QUOTA_OVERRUN, so key_alloc() skips the limit checks
-> but still updates qnkeys and qnbytes.
-> 
-> Fixes: 7e047ef5fe2d ("[PATCH] keys: sort out key quota system")
-> Signed-off-by: Hsiu-Chi Tsai <hctsai@linux.com>
-> ---
-> Changes in v2:
-> - Shorten the commit message and reword the quota paragraph.
-> 
-> v1: https://lore.kernel.org/all/20261228200249.1455524-1-hctsai1006@cs.nycu.edu.tw/
-> 
->  Documentation/security/keys/core.rst | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-> index a60b2f7..305c76b 100644
-> --- a/Documentation/security/keys/core.rst
-> +++ b/Documentation/security/keys/core.rst
-> @@ -179,8 +179,8 @@ The key service provides a number of features besides keys:
->       files.  The root user may also alter the quota limits through sysctl files
->       (see the section "New procfs files").
->  
-> -     Process-specific and thread-specific keyrings are not counted towards a
-> -     user's quota.
-> +     Process-specific and thread-specific keyrings count towards both
-> +     quotas.  The kernel does not enforce either limit when allocating them.
+Eric Biggers <ebiggers@kernel.org> writes:
 
-This is so much better, thank you.
+> I think translations only belong in-tree if:
+>
+> - They are maintained by real people at a higher quality than machine
+>   translations.
+>
+> - They are kept up-to-date for every kernel release (since documentation
+>   changes fast, and out-of-date docs are actively harmful).
 
-I.e., I get it now.
+That is an awfully high bar, given that the English documentation is not
+maintained to such a standard.  We have a *lot* of outdated stuff there.
 
->  
->       If a system call that modifies a key or keyring in some way would put the
->       user over quota, the operation is refused and error EDQUOT is returned.
-> 
-> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-> -- 
-> 2.53.0
-> 
+> - There is a clear and effective policy that regular kernel patches only
+>   update the authoritative English copy, leaving
+>   Documentation/translations/ strictly to the translation maintainers.
+>
+>   (Maybe that's already the policy.  However, in practice lots of
+>   patches update both the original and translations.  Clearly, people
+>   are spending time on it anyway.)
 
+There is certainly no *requirement* that patches update the
+translations.  It is not often that people do, but I don't see a reason
+to tell them not to if they want to...?
 
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+> It's a very high bar, especially considering how good machine
+> translations have gotten.  I'm not sure the existing translations meet
+> it, let alone new ones being submitted with LLM assistance.
 
-Br, Jarkko
+A good translation project, among other things, tries to maintain a
+consistent set of technical terms; machine translations can be much more
+variable in this regard.  I do think that the best translation projects
+bring value.  Having translated process documentation in particular
+(which is where these projects normally start) is, I think, a way of
+bringing people into our community and letting them know that they are
+welcome.
+
+jon
