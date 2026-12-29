@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574813;
-	b=MtDceehzCKCkO3CC15OuQmevVqKReholUvy14N1FotIgNgV732l7bJ/ri7JmPakfssa8
-	 h1zuvkUHoKEqiFBLkbYQWucYi/9LSCscoqoLJ4RRAU917F22SHRET7d56d1RmbJ39ax6j
-	 gi93WgYfO+64SUyH5ngVuGvubJGu7McBv3yVxKozgcPv5VtOdnkiNNPtA7E7D5T29jIrn
-	 Q98Fuw/KbPEHjVwFecbXJic/Zw6BCrfaHKSeiUTjcnF/ambsjXsXhsyKsZ7f3yKtA7Gyv
-	 XCoYYgsp0kvmEQh+fOjNjNvNOnOWbW/BsUiiGN89A8tqSE/KJY28POuSAbFajlZMRxg==
+	t=1798575481;
+	b=kOZ1t6RaqfIds74D9iTI5845Za6o5KFcrmZFkLRgyML1aTo6Y/r5A43hudDUGKrkSB8x
+	 IOPVE2luPqyoMXRljon0sBQ2Fk2gUzU9qywY8c+2ksL9yJgnWWxe9MC9Su0mTJtIrinKK
+	 qIYtguVZCtmWaM1LFXf44ZftO+J+cm/tjG+WLnc4uZjTBxESb/jl8rcs9Kh3roQqw+1yi
+	 nBWuXxvPVMyec38L2ZZ3v4DLEh9OIucHpw1IQt9sv0IWa9Wx8eBx83XvCe3c7T1mvckyJ
+	 +aMf5JJgHu1ecL96O4MfyvG3fY9EY8/Wql7vzlTKds3LG/mMczDUbNzCJG6wXgFeqsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575481;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=r5FQmJvovitOqxoL16DkXddA0ClRWUTnpEZm4qFc42I=;
-	b=yvc+ypVcKRhVVbeqIM4gzoo0JVn8ug8/w+PWf+zDumg9iqO6Tjn9F/EJIR5IBH2Hk35z
-	 akWfkUr841zWs8xvML5/2ArohKBPZx7bXeKHTklm/RGZmgfGCbZ490yXu66MRkU4l8q8h
-	 m+yNGShQFE1ynGs5a2+ow7PAdzAGULL8jxvHOBKBQcJKk6Qbhl1lW4ONbNtePQ9i1WUfq
-	 CsowwM2gH2JoeOtdCYqEOFLGlY6Zd7pJiVdRC53mVQ0V4H4+0XmFZaUZf39Y/pRk4yrHn
-	 2C8H2Po6oGHiT5BD9R/z/+FREi7A41qkxmvmd/0AGMCbx8d3FU+XRrkohoycHY/GdTg==
+	bh=6yNau5xK66ZTrM2cgTwmeK+aLlaakPuEVPxkYhIequQ=;
+	b=nFsNlP7kYVJr0EOJ6L4p0Im3MlMZrkilO1evCVIL814V+XcmJo2uTKmY7HafEI8gVPtT
+	 yVY96fihxog/2mOuFdYXz2LhUCSD1+DN07iYBJxGF/FMALxneCay0kv8IVveXjD9ro6hp
+	 4ddMUEPo2uQf1vcOYoICGp4kIMYukExP/4hQFh7IAUgDXXJh4yxlDQsU9Zt+JuYvpVHYN
+	 R/wOxsy7Qv0bWkvxcNr/YyhfNcKaHi4VVYBQjjz0P65gu4qbMNv44G2ACZob+FoOumXI3
+	 ns6Bt2tVzpBlq1aEJqjDHJTm+hrpVhEDYPsS+Wg5uzkSyiJglRwzyvYwEP7NLUl+eJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZwP/AmyN";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQuSqO8b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A45606A31F;
-	Tue, 29 Dec 2026 20:06:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE2F606A31F;
+	Tue, 29 Dec 2026 20:18:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwP/AmyN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF7E1F000D9;
-	Tue, 29 Dec 2026 20:06:46 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQuSqO8b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4580D1F000D9;
+	Tue, 29 Dec 2026 20:17:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798574813;
-	bh=r5FQmJvovitOqxoL16DkXddA0ClRWUTnpEZm4qFc42I=;
+	s=k20260515; t=1798575481;
+	bh=6yNau5xK66ZTrM2cgTwmeK+aLlaakPuEVPxkYhIequQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZwP/AmyNTHKH2SZGRchQ8k5+uOY1g5ykZaQHiwAhKUhnoWuWw1KBwaIZqXrbYwKN0
-	 /zF59u3tBOEU2MWMBAp/2akArLpz/zjVhvd1HsMX6S12pfJCoG2AvagkpSgCnusA5w
-	 fUsfRfyQtGOiFb5guhKl89J9R+vSxLAojibaHeIpodA4Y3fJ3RVK8tqE3e1JGU45p6
-	 Viq3NhU1lZ8WRKkQmRZfx9//bWbdJ+tTJWDdKFqkDAl36iliJdV5FzaGVU0VrDShRh
-	 pX7nmq8HRMqaaHlNaTL+qITVg4LOTEHd5odJ5UkVT/hfYBzerL87+Dtr+IK1yZZHwG
-	 7N9EEyKLLHk+A==
-Date: Tue, 29 Dec 2026 20:06:41 +0000
+	b=hQuSqO8b8i/siR4DxWjTZ3Os6dXD//DXR4VlNd8faREXen/KiNNSIh9PQrHyVXeIB
+	 rzJfoB5OWm1iR+Tb7jwOiM1ljKZhmFSpsTAb5Swwez9b2mYZuOZfA5Iv4ZbHswrBHZ
+	 MiTN07bREXMmEgWhL3FpwBGAIR2l8+YHgCYZxX5Q+NnMiGz+GTkKiYJihnIHhyNuLF
+	 ErNiTtI8Q3B1F6s9HreQhEsGxvnCxmJvfT5t9N7q+S0KE8op76sq6ITrWH3VzyikSb
+	 xLhjeHGz94NFXYEWI9DZ40HqCJxcKiQOEe8n2x9Ojkc6o88kJorZcXMY+FJJvy7/Wy
+	 4iSPP3KDiVxsA==
+Date: Tue, 29 Dec 2026 20:17:49 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Rodrigo Alencar via B4 Relay
  <devnull+rodrigo.alencar.analog.com@kernel.org>
@@ -53,12 +53,12 @@ Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
  Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
  Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH v2 07/11] iio: frequency: admv1355: add filter and gain
- LUT support
-Message-ID: <20261229200641.19e16a6e@jic23-hlaptop>
-In-Reply-To: <20261221-admv1355-driver-v2-7-c8e081967204@analog.com>
+Subject: Re: [PATCH v2 09/11] iio: frequency: admv1355: add RF filter
+ control
+Message-ID: <20261229201749.7ae10973@jic23-hlaptop>
+In-Reply-To: <20261221-admv1355-driver-v2-9-c8e081967204@analog.com>
 References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
-	<20261221-admv1355-driver-v2-7-c8e081967204@analog.com>
+	<20261221-admv1355-driver-v2-9-c8e081967204@analog.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
@@ -72,103 +72,48 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026 10:16:02 +0000
+On Mon, 21 Dec 2026 10:16:04 +0000
 Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
 
 > From: Rodrigo Alencar <rodrigo.alencar@analog.com>
 > 
-> The device has two lookup tables (LUTs) for fast switching of its
-> settings, with the entry selected by the ADD_F/ADD_G balls, an SPI
-> pointer, or an internal state machine stepped by the ADD_F4/ADD_G5 balls,
-> and optionally applied on the LOAD pin edges:
-> 
-> - the filter LUT, with two pages of 32 entries, each one covering the
->   LO filters, RF band, mixer band and sideband, LO phase and nulling
->   offsets, IF fine-adjust attenuators, RF filters and GPO_F outputs.
-> - the gain LUT, with 67 entries covering the DSA1/DSA2 states and the
->   GPO_G outputs.
-> 
-> Load the LUTs through the firmware upload interface, named
-> <iio device>:filter_lut and <iio device>:hardwaregain_lut. Each blob has
-> a header with a magic number, a CRC32 and a format version, followed by
-> the LUT configuration: the pointer source, the state machine parameters,
-> the LOAD pin usage and the GPO output enables. The header is followed by
-> all the LUT entries, both filter LUT pages included, so the blobs have a
-> fixed size.
-> 
-> Uploading only loads a LUT, and is rejected while the LUT is enabled.
-> Each LUT entry is a preset, selected and enabled through the filter_preset
-> device attribute, as the filter LUT controls settings of all the
-> channels, and the hardwaregain_preset attribute of the RF output:
+> The RF signal chains have tunable filters to help with sideband
+> rejection: a low-pass filter in both bands, with 16 settings, and a
+> high-pass filter in the high band, with 64 settings. The datasheet only
+> specifies that the cutoff frequency is inversely proportional to the
+> setting, with no characterization of the cutoff for each setting. The
+> driver kept them at the widest setting, unless set by the filter LUT.
 
-This bit about the preset needs to refer to the other control mechanisms.
-If it were just about doing things quickly I think we might implement
-double buffering but probably nothing beyond that.
+That's silly. I guess you had a go at getting answers from hardware folk
+in ADI?  I threw it at an LLM as I'm lazy when it comes to reading datasheets
+this long.  It said see figure 18 and figure 27 but that at best you can
+estimate them from those. It followed by saying ask Analog Devices or do
+a full characterization of the filter. 3db indeed looks hard on figure 18
+for the lower index values.
+
+I really don't like custom ABI like this. Our filter description is
+simplistic but I wonder if we can come up with something better that is generic.
+
+Jonathan
+
+
 
 > 
-> - writing a preset selects the entry through the SPI pointer, and the
->   filter LUT page for the filter presets 32 to 63, then enables the LUT.
->   With another pointer source, the entry selected by the pointer is
->   applied instead.
-> - writing a negative value disables the LUT.
-> - reading returns the entry being applied, from the LUT pointer
->   readback, whatever the pointer source, or -1 while the LUT is
->   disabled.
+> Add the filter_low_pass_raw and filter_high_pass_raw attributes to the
+> RF output channel, with their available ranges, to set the filters
+> through the bypass registers, which have the full resolution. As the
+> cutoff frequencies are not known, the standard 3dB frequency attributes
+> cannot be used, so add unscaled variants.
 > 
-> While a LUT is enabled, the channel attributes of the settings it
-> controls return the values applied by the LUT, read back from the
-> device, and writing them, or running the automatic LO nulling for the
-> filter LUT, returns -EBUSY. As temperature reads do not run the
-> automatic LO nulling again while the filter LUT is enabled, disabling
-> the filter LUT does, if it is in use.
+> Unlike the other settings controlled by the filter LUT, the RF filters
+> keep their bypass while the LUT is enabled: writing a filter setting
+> then overrides the LUT entry for that filter, until a filter preset is
+> written again, which takes the filters back to the LUT. Otherwise,
+> reading a filter setting while the LUT is enabled returns the setting
+> applied by the LUT, which the LUT entries hold with a lower resolution,
+> scaled back to the bypass register range.
 > 
 > Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
->  	  Say yes here to build support for Analog Devices ADMV1355
-> diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/admv1355.c
-> index cd707ce06b8e..dcfa547e9974 100644
-> --- a/drivers/iio/frequency/admv1355.c
-> +++ b/drivers/iio/frequency/admv1355.c
+> 
 
-> +
-> +static enum fw_upload_err admv1355_filter_fwu_write(struct fw_upload *fwl,
-> +						    const u8 *data, u32 offset,
-> +						    u32 size, u32 *written)
-> +{
-> +	const struct admv1355_filter_lut_fw *fw = (const void *)data;
-> +	struct admv1355_state *st = fwl->dd_handle;
-> +	unsigned int i, j;
-> +	int ret;
-> +
-> +	if (offset)
-> +		return FW_UPLOAD_ERR_INVALID_SIZE;
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	if (st->filter_fwu_cancel)
-> +		return FW_UPLOAD_ERR_CANCELED;
-> +
-> +	/* The LUT contents are only replaced while the LUT is disabled */
-> +	if (st->filter_lut_en)
-> +		return FW_UPLOAD_ERR_BUSY;
-> +
-> +	st->filter_lut_loaded = false;
-> +
-> +	for (i = 0; i < ADMV1355_FILTER_LUT_ENTRIES; i++) {
-> +		for (j = 0; j < ADMV1355_FILTER_LUT_ENTRY_SIZE; j++) {
-
-Where possible declare loop variables as
-		for (unsigned int j = 0; etc
-to keep the scope clear.
-
-> +			if (j == ADMV1355_FILTER_LUT_UNUSED)
-> +				continue;
-> +
-> +			ret = regmap_write(st->regmap,
-> +					   ADMV1355_REG_FILTER_LUT +
-> +					   i * ADMV1355_FILTER_LUT_ENTRY_SIZE + j,
-> +					   fw->entries[i][j]);
-> +			if (ret)
-> +				return FW_UPLOAD_ERR_RW_ERROR;
-> +		}
-> +	}
