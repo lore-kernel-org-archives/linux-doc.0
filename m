@@ -1,102 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565333;
-	b=5ktOEyg4lnoHtJGSLu1+3JLnEEkDCtT6aTj4x+M4MEk3Q6t45++5sljrO/XLHN02Yi5U
-	 98DjTk++hU2x/yJzHuVP0TVQi2+PD7jdDBUFKP67OiHWKxyCLN3jlyXx1U09RMslGPcuv
-	 kZTqGT2jgTdQJ0rrNqcvIBNaaaOIh7slnmNBctfVBs6owJ/lIC+pRjTbXLqxK+/3eXMAi
-	 uQBvxlckK5AMI2EH8ydHDCKLF2vSLeEm961XDP/BMydy1+QH/NLQnHKu+/zTjbIjKBbg5
-	 MBwPyrDzQmVhprKD6KN9iZlEePJfyuzs9ywnzNCDjhr0h4D4MJNOYMckp8+nMIGn9yw==
+	t=1798567272;
+	b=rKiKGacN+7t9B06E/3Dqtq6Qv+32YA0SNTbW4sU2QL0lOj4xZspQETsKRi9t1eoXwkkA
+	 ZBQ8QlgdgU6Vtj6fWkWfAqvKL+G17M6MWFdEwsabVnSRk2olQcz0fB+PDeULDcI+ed5n8
+	 wv3nWbvl0h24dsL4jVnhZ8DmXix72Wio0ZDsEjAtgl92NwdXhgkLCxOCM+xe4sYBEiF4E
+	 nDXxvy0gZOwgZ9pG8VxD+/7ArjhFJ4II6tnNjdEWOzdF2EzToz3xZ/SGsuvGvQIETSwgQ
+	 gADHBQftXTzJN3DRit7XFBux5APmkcC87Eh2WZOkkMbKMWTWpKzTb4VA6bR1thkx4dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565333;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=gQrqHa6hbReFf2W4Nj2eBNfpvmk/h6IQNMyTCV3+/PY=;
-	b=H1leqW/EzUYZdzZ9AHsVgG9+3G8QKBW1xKI5gC1LdNKYZSQqxVDR5BlrSsewJrTU9Km7
-	 7dyYWF4d0txP97SJ1ID2D8IlWfaudMh0mitIJgWfGyDfU7QcXfEunxjFCKSJnSq7SoCPZ
-	 mwqbokul2kn2ere5be7s2T37km6yPxF4BzyxuNM9JYbJXVuPX4ZCfUCa1f2eSC7aqSvtD
-	 /gOQuhOa1nEk2N7ZOS8e7JxcW4wccde0ymRkUZFDK54Hs1lsY0A+Onc1eirLVyVM2ZIRL
-	 z33QdHtnj4AQqyMNWsgoz2cPlqAHVDLBJWYdzCorwlMhOJUDGfuugirQli9yaFU5yLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=n/rYejdlsN1HuuU0PYKsI+hNQutHQWfjm1lddRBKeKs=;
+	b=K8l7HddiY2301gsbnWD35NuDzGIvJmS2UIgfVn2RFwDlvzadlmDKUvRnSsrdILepcmYo
+	 bIVe37jM1TlYTxZxDN5m3myJNcQzFoR/Rbi35OUIvSxk9hOOvSxvDaWF4NmunXtcQ1zhT
+	 TvVWHbXGmDpqqyZRLAfa3qqDSak9iv36zPMHY9KnZWcNeOkI2/vJjCb+RmuOVkoOR97YW
+	 2TD5j/XJOk99evszjwpgBzKrAV950cdcHrJXs9Ch5uacYtRtIPNbWX9VmA6mgPW71RIap
+	 /DVIWhfev8ZaNHHkpQ51yEd9rluTLYxnbhFI2uFBP+uSH5peKm82K9ziTj2Vgus65ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=A7JTLsXk;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VRDRn3aY;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96338606A685
-	for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 17:28:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96338606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E475606A31F
+	for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 18:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E475606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=A7JTLsXk
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3bb88bc379dso3135510a91.3
-        for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 09:28:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565332; x=1799170132;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=gQrqHa6hbReFf2W4Nj2eBNfpvmk/h6IQNMyTCV3+/PY=;
-        b=DZDd79M8dSCDB/LJPFxrtDD839AAotPcG4AM09lctj+5V8+5w/eU+3T7xWTC5Jou0s
-         BRbYpSuje0o29E75OxcatVeP41SjS8RGk9+3jPfNt9aPPS1dnjf+VN8VENef2yzGo3Vo
-         2CrAZUUrAtkFyuKkjjJ81DxNFUUSVG+GQrU1N+F/yNq7LDty9dgoMD7xBw//S756RxDl
-         K8h1F1O3kCfKlTnNPiBz2+Jjj3rh34qF2LDyh93uSGUN9iMSdO+8wbOnb8JBYsd4AEPM
-         hosSK+zkxkRKFysGQjFoDaBe2k49IS7dzV5Hem/7jDO2sjRumfL644/7nuFtNS3Q2Esi
-         3TQg==
-X-Forwarded-Encrypted: i=1; AL+hErHmYh6BYzi7pd7jo4emZ4ICShDWzUOGIIqTGYq5GKyoYOGb0bBMBqr3kMg1tUQoIkjQh68YK6dRelQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOabQrSJYwZIvZpj73Y2U/zuNrDZucxjIZRYoXyA+gPPFstUh5
-	wlvkn+5UHVmGGSCHPV4SN8hq8SFdGBC4/NgDz4NC0mAeKyZ8xuFvdsP4ZbFiSXvGxH0vqIMv2z0
-	V2J3SFJJRbYru8aSqPbcohN0tpLmMfFavJ4fr1Rbswk/bUqzZyTAWoKe+5Tp0FyGG8hacsR1ZB4
-	XVRIkiUkLXgQKtJidd2vu7ZqpxjhWrCPMirkdH0KpBYe5++Hh7mQRjg5Two92Nq7KYeLbAk8SoJ
-	QsHtd9IARvR4YIpA5d0
-X-Gm-Gg: AZFdTZeTNWkemu48YBKsVbFcKHPv5UEVc0FHt3YYNkXwnjhjSRcpcmEKy/A2jOD26tm
-	UntEUE6t7eSyTZGepPWK3kHOFNotaRYRUm86t5zqEt4yMbQlQJy2oSeSCGwKVPXb4B8KcFhe7xe
-	c4uCkioSbNdF7s2ga3LGWGN7VoMyyrrg+d2A1Et+9Ec+CWJZXC+3nLEqQkWZUyVMWF+GthDUXBe
-	rORxNznSs4f2QC2R4S+TJ0p8Hbnr6IssiXmJdPjtwmLCvUzFeivEP5zoabF0GKx6HhLsS9O45lV
-	qHVJ/7SbRSG29SM435ebM6c7zPtBPmZ9PIWu4akItj0zsdzzSArsvsSf7z6H9iX8tcXD9/m7wy+
-	uTDEmVKRYpj2rX7aM6iVUMl1YiBzR2A1oSLxad5acWj1RK+H4LrnnTRl8Bn5BkCcICLxkqMMCEj
-	/q4CWXd3U5dXtTH1oCCUIZnsCV7EhftMtG0YUmGe8aq7CH6kge
-X-Received: by 2002:a17:90b:2807:b0:3b9:ba79:fcd0 with SMTP id 98e67ed59e1d1-3bbbb0e7eb1mr16224731a91.15.1798565331963;
-        Tue, 29 Dec 2026 09:28:51 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bbab8b4abcsm17249569a91.6.2026.12.29.09.28.51
-        for <linux-doc@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:28:51 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38a9d455ee4so495227eec.0
-        for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 09:28:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VRDRn3aY
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f775b08c86so35848645ad.0
+        for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 10:01:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798565330; x=1799170130; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gQrqHa6hbReFf2W4Nj2eBNfpvmk/h6IQNMyTCV3+/PY=;
-        b=A7JTLsXkCdxLQy/PPYnbQuEo9osGjjF/Gp0gsKtFPQriCTMB0DQUZAdkZAubzQ2ghW
-         7lkVigBYmYhCFzCq2DCNn2XIYdfcmZ3RN90+3/th1JAKpXpqqiH6KorAenCozE1H0Eoi
-         5iNGv4lee+Y3i8zX4Kg1S0iyGsj8D2abi0FzI=
-X-Forwarded-Encrypted: i=1; AL+hErGkwyEbiyoVvhNbY3k4Ts1NNebvApX0oLljLLZQka19PcuE0OhAfzz4hspgXmic7mP2ddLGXxyxZK4=@vger.kernel.org
-X-Received: by 2002:a05:7300:2207:b0:38a:b255:3ca6 with SMTP id 5a478bee46e88-38b18205e59mr36533774eec.10.1798565330009;
-        Tue, 29 Dec 2026 09:28:50 -0800 (PST)
-X-Received: by 2002:a05:7300:2207:b0:38a:b255:3ca6 with SMTP id 5a478bee46e88-38b18205e59mr36533717eec.10.1798565329192;
-        Tue, 29 Dec 2026 09:28:49 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm79046831eec.15.2026.12.29.09.28.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:28:48 -0800 (PST)
-Message-ID: <852ba3c3-29cd-42d9-a321-bfca47e19426@broadcom.com>
-Date: Tue, 29 Dec 2026 09:28:45 -0800
+        d=gmail.com; s=20260707; t=1798567271; x=1799172071; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n/rYejdlsN1HuuU0PYKsI+hNQutHQWfjm1lddRBKeKs=;
+        b=VRDRn3aYshAhwC/Y5czRuszjluiOoKNSP9F/tUbWoKe4sILsPYdeYBTqdVVx5BVPaP
+         E5tiha844NM828v0kqw8i4Tiyy3jIaCWtI8ixWwBDUWi/Ko4L7AQdGy1OSA8awFSFXFz
+         HKSrSCevPNvaplXg83fiochm5NMWN3KoeSemesxlN3/vqWxkAmhE72oqMjK5+mqoCsf9
+         gQ/04wdomJstYk4Yj7pNSrO136cqlbNiUTIZgcRSLvUPypj0PCdN9zcSIilgkwAQGULL
+         +gaBMqUfbwFu1yYtAAvP1UkyXoCRRfoqrPipKQOTGznlOINsIRSdnW2iHDbhw/nVpLcq
+         Z2Mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798567271; x=1799172071;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=n/rYejdlsN1HuuU0PYKsI+hNQutHQWfjm1lddRBKeKs=;
+        b=t3FyehV/lo7lCo80nkVSzk1FN0gOYf6vPCJkczfqAvn+gS9aKF4lqbR1rg/GZdjcDn
+         4tqFnxBwYepELVDwrGks17w1qGy8bsowLQzsBfGHSYeS7Y9+gMWLcnksxJOswGHjvxNI
+         atyZM9YX+y55kjBXSw0d1KInspybDL9Sgm0nl+wcg7OV8Jmgv94WQUgaGtdh64dtObmy
+         qwyW0+yleZifWgax2DQj/BHe+l/gzsUClwgIxsksvLjJSTt7USFQMQAbVRSgLcKX+l7O
+         VaqacJ8p/1udeR1sWmUvhxZYKxixDOtexmSgMkD/oksVQ4zpRaFkdZhyR555/8PHMIFt
+         4krw==
+X-Forwarded-Encrypted: i=1; AL+hErFU6Tots4BLiTQ1pMbsZXsZWp8SXAmOezXlTyUtrgsIjsNXfZ4jNfucBqMFzVapg/RFm/aACr+z0+4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAVRAbxqNAjFmTM86J+32t4BX44Rkn+7oHmbyVg/rOukGItU73
+	TOqCJY89iDfiKSFYguZ5MvxUnsouJbYBuohqUxpb42yLXgpLcOlqxedT
+X-Gm-Gg: AZFdTZc+X45prIz4tgZZd2igT5VRYh/SD9Mv/kIiLr82jogDT0wHvNzL8BMxb0uocpa
+	I8iyGpHEPjPu63fXHtWs4HAo5Za+fdbtt5wAsDSbBmE3Z6SAlWsZzldQfYO/cGptiLNnvPM97Qu
+	UQHsdTENwsZbpamSvGK1WlWwaa4zjGVb3gRbPi6jiVNh1fZuWMBHqf1aKRfhV8TgUADYs1t8hvp
+	f8up7er+xetZeh+FWfD8SqGubt2k6g3nCo2+It8NL0CcM3a1pUlca22eeCyJ9lqDYDOCcSjxIYT
+	OSNizQrlo4HgFDTuCTXSp+6h28mqqeU1Lt2qALgluQUBaUslH4jTQnzyUtBbTQP37m0JiWMmwc0
+	4pLi1YMbtrBAWhRKoVTRbMj7SEMbu1OzCgcog1Nof0FK1nhaNJ2zIys2OIKJsX9SiGbThm6/AcZ
+	eVmFEX24OuGH0f2KuY8ttZSDxDpHUj/g2CQQG6gm9h1MEwf6RWjpI0ylL9jv+CZFK/bsb4Ebbbl
+	VtX3nk+5/b+znSVEPefNxs5DdlHx/M8nrRLY1gC6ucMvYbFkgMCS1YjASvQsztsDlzwTRPyVXe6
+	YO/iePx6BOYH5Fr21LfFlIHIi+rJdNLZdjCDrTOtq/sFrxBjFppipAh9eQ==
+X-Received: by 2002:a17:902:f790:b0:2f7:6f9a:34fc with SMTP id d9443c01a7336-2f7723f22b1mr173195915ad.69.1798567270791;
+        Tue, 29 Dec 2026 10:01:10 -0800 (PST)
+Received: from [192.168.0.160] ([76.135.114.51])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fc32sm22965400b3a.49.2026.12.29.10.01.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 10:01:10 -0800 (PST)
+From: Stanislav Kinsburskii <skinsburskii@gmail.com>
+Date: Tue, 29 Dec 2026 10:00:41 -0800
+Subject: [PATCH] mm/hmm: preserve range walk progress across mmap lock
+ drops
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -106,82 +92,214 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7/7] ARM: dts: broadcom: bcm47622: Add PMC
-To: Ho Jie Feng <hjf3108@gmail.com>, Lee Jones <lee@kernel.org>,
- Linus Walleij <linusw@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- William Zhang <william.zhang@broadcom.com>,
- Anand Gore <anand.gore@broadcom.com>, Kursad Oney
- <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, mfd@lists.linux.dev,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-pm@vger.kernel.org
-References: <20261224073316.285601-1-hjf3108@gmail.com>
- <20261224073316.285601-8-hjf3108@gmail.com>
-Content-Language: en-US
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261224073316.285601-8-hjf3108@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Message-Id: <20261229-hmm-resume-walk-v1-1-affdf780d8cf@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAEj1M2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyNL3YzcXN2i1OLS3FTd8sScbN3UlLQ0Q2PLJFNjI2MloK6CotS0zAq
+ widGxtbUAGVcXw2EAAAA=
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ David Melikidze <mezigore@gmail.com>, stable@vger.kernel.org, 
+ Stanislav Kinsburskii <skinsburskii@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798567269; l=7677;
+ i=skinsburskii@gmail.com; s=20260722; h=from:subject:message-id;
+ bh=mJnFcCqNUr/kWbjvUi0uivkMemmMLYo5MTLiX33sMTg=;
+ b=rSDPJ4tvfHPAo1Ns4k6cierQXZrFvz7EYwOBHH0eNNURwBswYEfrchq2QjKi5EpKpGlEjwA/Q
+ sCmvfGafOLZAfQySDqqWi/kkykwrub7jrzoEEs1iJbBiCFSDZn76fa0
+X-Developer-Key: i=skinsburskii@gmail.com; a=ed25519;
+ pk=bDpriHBYgeTdkIDweZDCemxsU93neJBOCn3YLIuJpnE=
 
+Faulting a large, previously untouched shared shmem mapping through Xe
+userptr causes quadratic page table walking. A reported 172 MiB mapping
+takes about five seconds to import, whereas prefaulting the same range
+reduces the import time to about two milliseconds.
 
+A shared write fault can drop mmap_lock in fault_dirty_shared_page()
+after installing the PTE. hmm_range_fault_unlocked_timeout() then retries
+hmm_range_fault_locked(), which initializes its walk cursor to the start
+of the range on every call. Each such fault causes HMM to walk all the
+previously collected PFNs again.
 
-On 12/23/2026 11:32 PM, Ho Jie Feng wrote:
-> The BCM47622 has a PMC3 complex with the Power Management Bus.
-> 
-> Add it with its own specific data.
-> 
-> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Keep the walk state across retries. Resume at the first uncollected PFN
+as long as the notifier sequence is unchanged. If the sequence changes,
+restart from the beginning so that previously collected PFNs are never
+reused under a new sequence. The caller still validates the sequence
+under its update lock before consuming the PFNs.
 
-OK, this one will have to go through the same tree as the binding, I 
-could take patches #1 and #7, or provide a tag for this one, which ever 
-way works best.
+A modified test_hmm ioctl requests write access to an entire shared
+memfd mapping in one call to hmm_range_fault_unlocked_timeout().
+The first call faults in the pages (fresh). The second walks the same
+mapping with the pages present (warm). Times in milliseconds:
 
-Acked-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+             Fresh              Warm
+  MiB     Before     After    Before    After
+   16     39.971     3.477     0.024    0.023
+   32    145.195     5.863     0.034    0.044
+   64    410.411    12.071     0.058    0.087
+  128   1648.053    23.640     0.110    0.161
+
+Doubling the fresh mapping from 64 to 128 MiB now doubles the fault
+time instead of quadrupling it.
+
+Codex assisted in preparing the fix and commit message from the report.
+
+Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support")
+Reported-by: David Melikidze <mezigore@gmail.com>
+Closes: https://lore.kernel.org/r/20261229142605.32508-1-mezigore@gmail.com
+Closes: https://github.com/droogie/bbhost/issues/242
+Cc: stable@vger.kernel.org # 7.3+
+Signed-off-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
+---
+ Documentation/mm/hmm.rst |  7 ++++---
+ mm/hmm.c                 | 43 ++++++++++++++++++++++++++++---------------
+ 2 files changed, 32 insertions(+), 18 deletions(-)
+
+diff --git a/Documentation/mm/hmm.rst b/Documentation/mm/hmm.rst
+index fc1b8dc19825..089859825a03 100644
+--- a/Documentation/mm/hmm.rst
++++ b/Documentation/mm/hmm.rst
+@@ -173,9 +173,10 @@ for VMAs whose fault handlers may release the mmap lock, for example regions
+ managed by ``userfaultfd``.
+ 
+ If the mmap lock is dropped or the range is invalidated, the function refreshes
+-``range->notifier_seq`` and restarts the walk internally. ``-EINTR`` is returned
+-if mmap lock acquisition is interrupted or a fatal signal is pending during
+-retry handling.
++``range->notifier_seq`` and resumes the walk internally, restarting from the
++beginning of the range if the notifier sequence has changed. ``-EINTR`` is
++returned if mmap lock acquisition is interrupted or a fatal signal is pending
++during retry handling.
+ 
+ The timeout is specified in jiffies; passing ``0`` means retry indefinitely. The
+ timeout exists to preserve caller policy for repeated mmu-notifier invalidation
+diff --git a/mm/hmm.c b/mm/hmm.c
+index 4d4d176253d7..d0ab315e634f 100644
+--- a/mm/hmm.c
++++ b/mm/hmm.c
+@@ -698,13 +698,9 @@ static int hmm_do_fault(struct mm_struct *mm,
+ 	return -EBUSY;
+ }
+ 
+-static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
++static int hmm_range_fault_locked(struct hmm_vma_walk *hmm_vma_walk)
+ {
+-	struct hmm_vma_walk hmm_vma_walk = {
+-		.range = range,
+-		.locked = locked,
+-		.last = range->start,
+-	};
++	struct hmm_range *range = hmm_vma_walk->range;
+ 	struct mm_struct *mm = range->notifier->mm;
+ 	int ret;
+ 
+@@ -715,8 +711,8 @@ static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
+ 		if (mmu_interval_check_retry(range->notifier,
+ 					     range->notifier_seq))
+ 			return -EBUSY;
+-		ret = walk_page_range(mm, hmm_vma_walk.last, range->end,
+-				      &hmm_walk_ops, &hmm_vma_walk);
++		ret = walk_page_range(mm, hmm_vma_walk->last, range->end,
++				      &hmm_walk_ops, hmm_vma_walk);
+ 		/*
+ 		 * When HMM_FAULT_PENDING is returned a walk callback
+ 		 * recorded a range that needs handle_mm_fault();
+@@ -726,7 +722,7 @@ static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
+ 		 * now-present entries.
+ 		 */
+ 		if (ret == HMM_FAULT_PENDING) {
+-			ret = hmm_do_fault(mm, &hmm_vma_walk);
++			ret = hmm_do_fault(mm, hmm_vma_walk);
+ 			if (ret == HMM_FAULT_UNLOCKED) {
+ 				if (fatal_signal_pending(current))
+ 					return -EINTR;
+@@ -735,7 +731,7 @@ static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
+ 		}
+ 		/*
+ 		 * When -EBUSY is returned the loop restarts with
+-		 * hmm_vma_walk.last set to an address that has not been stored
++		 * hmm_vma_walk->last set to an address that has not been stored
+ 		 * in pfns. All entries < last in the pfn array are set to their
+ 		 * output, and all >= are still at their input values.
+ 		 */
+@@ -769,7 +765,12 @@ static int hmm_range_fault_locked(struct hmm_range *range, bool *locked)
+  */
+ int hmm_range_fault(struct hmm_range *range)
+ {
+-	return hmm_range_fault_locked(range, NULL);
++	struct hmm_vma_walk hmm_vma_walk = {
++		.range = range,
++		.last = range->start,
++	};
++
++	return hmm_range_fault_locked(&hmm_vma_walk);
+ }
+ EXPORT_SYMBOL(hmm_range_fault);
+ 
+@@ -782,7 +783,8 @@ EXPORT_SYMBOL(hmm_range_fault);
+  * The caller must not hold the mmap lock. The function takes the mmap read
+  * lock internally and allows handle_mm_fault() to drop it during faults. If
+  * the mmap lock is dropped or the range is invalidated, the function refreshes
+- * range->notifier_seq and restarts the walk internally.
++ * range->notifier_seq and resumes the walk internally, restarting from the
++ * beginning of the range if the notifier sequence has changed.
+  *
+  * Passing 0 for @timeout retries indefinitely. A non-zero @timeout is a caller
+  * policy limit for repeated mmu-notifier invalidation retries. HMM does not
+@@ -799,9 +801,17 @@ int hmm_range_fault_unlocked_timeout(struct hmm_range *range,
+ 	struct mm_struct *mm = range->notifier->mm;
+ 	unsigned long deadline = 0;
+ 	bool locked = false;
++	struct hmm_vma_walk hmm_vma_walk = {
++		.range = range,
++		.locked = &locked,
++		.last = range->start,
++	};
+ 	int ret;
+ 
++	range->notifier_seq = 0;
+ 	do {
++		unsigned long seq;
++
+ 		/*
+ 		 * If the previous fault dropped mmap_lock, then the fault
+ 		 * handler made progress. Restart the retry timeout in that
+@@ -811,8 +821,11 @@ int hmm_range_fault_unlocked_timeout(struct hmm_range *range,
+ 		if (timeout && !locked)
+ 			deadline = jiffies + timeout;
+ 
+-		range->notifier_seq =
+-			mmu_interval_read_begin(range->notifier);
++		seq = mmu_interval_read_begin(range->notifier);
++		/* Retain collected PFNs only within the same notifier sequence. */
++		if (seq != range->notifier_seq)
++			hmm_vma_walk.last = range->start;
++		range->notifier_seq = seq;
+ 
+ 		ret = mmap_read_lock_killable(mm);
+ 		if (ret)
+@@ -824,7 +837,7 @@ int hmm_range_fault_unlocked_timeout(struct hmm_range *range,
+ 		}
+ 
+ 		locked = true;
+-		ret = hmm_range_fault_locked(range, &locked);
++		ret = hmm_range_fault_locked(&hmm_vma_walk);
+ 		if (locked) {
+ 			mmap_read_unlock(mm);
+ 			/* Only act on an expired deadline after an invalidation collision */
+
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261229-hmm-resume-walk-edff139b5323
+
+Best regards,
 -- 
-Florian
+Stanislav Kinsburskii <skinsburskii@gmail.com>
 
