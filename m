@@ -1,99 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.63
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798509494;
-	b=AFwVBxFHZVKORVYCR4+xGbvAxtihac3+cKlUpVGcsiyccYBODixmOSiw5GCnAJtJl1Bf
-	 664espGieBi08pN3fabuxprA5w+gKrYEliMZYo9jWtk3h6tbZqsjqzrPlryu3hL3mz40g
-	 999nIIBRsVbBAk3nRPxY//vuhYs40wPtdGzPyQHITc+dFZjHn0uPblY1v2NijlvUCpqU0
-	 E+U9xeUDsKPGbfigacjhddZYq8xa+SBRszaEwq/KymWpralszoJxWkcZi1SLup32gobkz
-	 4RqNTv9qytpgcczQQktjMhkRoR26AOyW/SoUQsXELGPi170SY0gyehv0QK7MRjamedQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798509494;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:CC:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=CeMMMdS5k5mai0S9FxXVxSI3KulPc1BUebbGn8NFddw=;
-	b=dCYEIefZD6NLmowHdbed2RxN2/CWaCI2kja5BvgTp0mKp2LoRON1nJOPATXfbUEDst58
-	 ktX88aem8EZm20Jz5VVZ3t8K+T69phJUOirLjJvmTlbCoan1cdQ4h3ld6kMBiDcdkTIlJ
-	 K29zdFtxJe+eh4FDq5+6i+T22X8QwVJLoJpG4lmArI+p/Q2YBsORnsal6AK1Vh1GT9nId
-	 yFaM3U++M4+mJO0GcINAFtAaRHMpAfNA3W16nfNfzM727QVi1pth6Xq9iEQXfJqGpCUGt
-	 QQOaNAvHpNd9COv0ZlG3chwjS9dZ+3NdJAcwV/8UTb+INdSfcFWYFWAdQz4Evsoahgw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nHh8cr5t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.63
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012063.outbound.protection.outlook.com [40.93.195.63])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798526180;
+	b=1FJ64XZ2/rU3SfpeWsWLS76ATEf1K0kXR5NVn72FeicdtM4wNMezl0QQ9dYBwRQCBM+Y
+	 F5t0wcnqOV6UjKbUBM4TXjbtAHvg+KHWHk8qX9/JoJWpj4wrd7uLEXqNPMuNotHCmgl4i
+	 hjT5puWiJ1fGYY/PeNOJJvejWKCfVKGZxY7TCznaizMv1ja+E24YlM/aK1ujka1QRtw5s
+	 w0JmIWcbbVg+gdSW0Ex2TOzSRRBKa8Uke6HkMzjzAp+q4P3GJKZAwetEyqZ+cdrbXfURg
+	 vE70xBK1AQZEafSl55LL7j6AVkbpETQR/Dd2QWwJ7bAWQfnvNt/3o9IzWg9DqX+C7Dg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526180;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=eCBKC/BCW/VloBzvdI0iX7r6Gbu4jIzeA1N8YVOSBwM=;
+	b=cfN3M7JmJGC1dglGAuqqSldafZPJFOcp9oeDf62VEPxHFLPkvT3thD0hLLwesaCTFu9y
+	 K4jhIAbxQDZ4Iuc2ArgsBfAXlixH76nk62FKUz923x0jhCTrr5b6Agz68pZbJUfM7VzLw
+	 nWAUy+5fhQHeF9Gdrvuel+Zsebz2UhialiPMeB5UiM7Bb2raVcDtCvaek2NeOloJeaJo4
+	 9TGp4okE+Hvimh92IlIQGNHaF70A8ct7uwbl32J/d5yYeB3BiGVF4xM9yBy+fQjXDOcZo
+	 Csg08giCETutU53B9P+Dan/hfKeaWjEVlA50L/NKntc7mXuEru2KeTvVvpCMvON4c5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B61606A68A;
-	Tue, 29 Dec 2026 01:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12B61606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nHh8cr5t
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NMdcNlkb/z61SOjcVVPPKxufsEeEcpwlFX/5LtaoCHBvvDprpenKwf+M+scilHJrks3eVrVW2K4k5C/h/NjMJas/7vR2hkpUwMVEOK5HzKrLvPJpoGBS1wfxAupRnzkLL2ucC8L1jZNMYFfMpi9tY8VsdcJ3ay9Utd6IIiFVSGM6+xu1JuFR60wwi0IuPcr0bMyxOx/MDkv+FMmCYyJuVqRlVezVAYmRrlMueE1YyLb43bvZzwpJSMcy9JHgD074LCM71vZf5IMqFkmE9jNu2u+E/Q4a/jOABandUYHXUtR6TVwUD9hV7/sM/PF1XgpZylfpL5uqXd/hkZ96rHZjUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CeMMMdS5k5mai0S9FxXVxSI3KulPc1BUebbGn8NFddw=;
- b=YBxQ1uJ7j7H6kkxpW4ViHkTOCSQZI76tQOh3O5QSfk0j6GK/SuMPebcFcQWyWjMmDaaSgDPV0Ki7Sxf97h9pxnVo+ZNDMm9Psdn7E6Cr+CxvUndHHymEc4Gy/9RruTEBpkAY/+4FCBarx+ZrK2odjhNy65qxW4VMjFHxGEZafS3Ry9+MmtCFF7ciNQ16AMJQs+EhYuCvDnViiKDSK9XUfOF+uymQAOfQ2OrUSVCpF1pA7BC41Xh/ONbl2NBLAdBmKTnlJzX8UCao8CWrIFFA5hkqGGkH5a2MGUSI48SSvemT/Ac/JUlM7RHBrDyPefEj/e/m7VKHX5yLrVxZSCARIg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lwn.net smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CeMMMdS5k5mai0S9FxXVxSI3KulPc1BUebbGn8NFddw=;
- b=nHh8cr5tlXEXSKoveJvJPYjLpEHghMO9c18Sr+V4V8s1vF6HE5jDhBfTBgbniko4lrkd+F8ybbVcC9Ml6nzcC5yesSlxqxmHhuqdRDyZPdusUB6oPZcZ6H5uSGLXraFlpvAsiIcDXFXitKM+ntbLU9vlsibAsx8N1140vbuU0T4=
-Received: from BY5PR17CA0054.namprd17.prod.outlook.com (2603:10b6:a03:1b8::29)
- by PH7PR12MB7188.namprd12.prod.outlook.com (2603:10b6:510:204::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 01:58:07 +0000
-Received: from PH4PEPF0000B60E.namprd21.prod.outlook.com
- (2603:10b6:a03:1b8:cafe::71) by BY5PR17CA0054.outlook.office365.com
- (2603:10b6:a03:1b8::29) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7 via Frontend
- Transport; Tue, 29 Dec 2026 01:58:06 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- PH4PEPF0000B60E.mail.protection.outlook.com (10.167.243.89) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.804.0 via Frontend Transport; Tue, 29 Dec 2026 01:58:06 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 28 Dec
- 2026 19:58:05 -0600
-Received: from [127.0.1.1] (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 28 Dec 2026 19:58:03 -0600
-From: Carl Lee <carl.lee@amd.com>
-Date: Tue, 29 Dec 2026 10:10:40 +0800
-Subject: [PATCH v2] hwmon: (pmbus/e50sn12051) Avoid spurious SMBALERT# on
- probe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4F2606A683
+	for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 06:36:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC4F2606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so2688656b3a.2
+        for <linux-doc@vger.kernel.org>; Mon, 28 Dec 2026 22:36:19 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798526179; x=1799130979;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eCBKC/BCW/VloBzvdI0iX7r6Gbu4jIzeA1N8YVOSBwM=;
+        b=J0YDBEtg2JHwvEEyJnR7sFEiTKJbDIyp+k86JpHPIOUaKD2+QJPj0kBH3ab7hOXRdS
+         6yLEDkZfW4vlkHHJ3f0Z+xhfkpd64TR9UQ4O/hvKuxqIr/XdfqKQBH6usEAm+OmyCtXK
+         u5uuhDGM7F7JSdayigkcs9eijKc0fPKiCACcl9COHULRza0DUfA+S34HJBYd4oRVYDnG
+         ThEuxtrwKBn9tPUt5MJBgl22+uQz3DsiGHzvZXDpVHhsjUcs9MfwA9FVqwBMRQq8a+Oh
+         BjICyhxF5i8bIkUJCHhktZkjTeKSnUR9G18j5n/u6It7+aRJUQ+6KIWH1Zo45xqH1Zcp
+         rJFw==
+X-Forwarded-Encrypted: i=1; AL+hErEdpXq32ezhUkJWYoSs52DdsoxXsFDWUefhoH0igDrdc5A0JHmztQMAxSsdqhKrBiuWe/7CA5DSzXE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyRybbHeOTTFA2dFTftz25h/xOORC+5/eirLE65OotYA6k2Xgh
+	q87faefaI/fad6ueLZ/M0Dxm1tWoCr8S6xCCkIVuu+PHFDuk+E/Xc+gg
+X-Gm-Gg: AZFdTZd3uYdxcs0JUu6XDr5aB6Om/QmxUTMVaOjMEvM1nvDmxpoea2dK9vO1iaUci0u
+	xuveJz51oq+bsYjq6R+pzLF/u4rTEXJwNGs+y6lAum8FDoxR/un7VWDbECNYQ+DtmHm3WJR5ao/
+	LLl0y8qcGM9AK9WO+joXoi1HuNtoZsKhsjVDFthozVyGzD1UbOmVmOPjpkyvP8Jqh7dIEADWyUH
+	Zbr/lrWn3KhSecPQrcF0opdLgJ17GRTF99T2afireaJ6pCrsU/1vVhxgJ8JxOroM/VBVroIma94
+	Z3NQmBDRTePRApIzPA5bSzDfa0bPwaExMBC9NzcHpXQ+nzqBi827EgqXZy4yQj+9Yj5G8jmmjTx
+	3hbeZ3bsOe1Y8jqD4M85tdk8AgoWNZ/MAaukIrM6eIZtsFnWBNG0/ZKx163oXlFC/cQnIqnffS5
+	Ag61JuLiXuuGb+PvD6lKl8UfQyh2Z8yfkPKjXGjDLaaDwpa3xLF03MFhPZcQYgva8XSI2YPkDfL
+	mx5S34mrh9wYA0g8CRYbJtk/gHqkO02A2bSdML8TNMjrk0/bzlKgp6qDwQ8Rk6BtdU7j9RB+Bbu
+	MVUKs002wjmPPDTWknC/tj5UXgfUawZUthgYokoNLp//NJe+QZgzr9Ft3vcbd6Ox9LCjoPw7Zfr
+	j
+X-Received: by 2002:a05:6a00:2d04:b0:8e0:8606:43d7 with SMTP id d2e1a72fcca58-8f274d89399mr16481569b3a.35.1798526178933;
+        Mon, 28 Dec 2026 22:36:18 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm22178098b3a.21.2026.12.28.22.36.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 22:36:18 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v4 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Tue, 29 Dec 2026 14:36:00 +0800
+Message-Id: <20261229063607.31193-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -103,246 +108,94 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261229-e50sn12051-avoid-spurious-smbalert-v2-1-8e6a13213ad5@amd.com>
-X-B4-Tracking: v=1; b=H4sIAJ8WM2sC/5WNQQ6DIBAAv2I4dxshYrEn/9F4AFzrJlUMq6SN8
- e+l/qDHmcPMLhgjIYt7sYuIiZjCnEFdCuFHOz8RqM8sVKlqqZQB1CXPUpVagk2BeuBlixQ2Bp6
- cfWFcYaiV8TftjK5qkUNLxIHe5+TRZR6J1xA/5zPJn/0rnyRIaFxlnfUNysG0duqvPkyiO47jC
- /SN4kzSAAAA
-X-Change-ID: 20261228-e50sn12051-avoid-spurious-smbalert-f628c75b8546
-To: Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
-CC: <linux-hwmon@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<kevin.chang2@amd.com>, <carl.lee@amd.com>, <colin.huang2@amd.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798510242; l=6883;
- i=carl.lee@amd.com; s=20260203; h=from:subject:message-id;
- bh=pb5SkiKZN43+tkp/smmIIcysxoC6O5RXFjC48+U4S/o=;
- b=UnyrIL3pA/1ipBU7VDoraRGzv+tW/U9KVbU+ALyhiuEnvlnBLGraatCrV4y7+2pywuCqzXcNk
- Fkpt7WQ9DA1CspSBdIn4sPZxgjUT3xkA6wz2ZJQXRDUwfsHEsxp6UkC
-X-Developer-Key: i=carl.lee@amd.com; a=ed25519;
- pk=pyq7QaQvoxMg806KVkRwpCbiah+7ncWr4MBpK1AEyjA=
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH4PEPF0000B60E:EE_|PH7PR12MB7188:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3b4571c7-6908-4bb9-9a60-08df654f2e8f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|376014|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|6133799003|3023799007|18002099003|260925021911599003|260925022911599003|260925021311599003|261022075727099003|261026121527099003|261021123027099003|261021121427099003|261021135927099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	qx11IkNyGfMdOFDJQvjSF7XRXIoBYyABPWgHEcO6Jm/TGFF+O5GqAj3qUNGsM+A9Z9lJIAt0ff4oGl6s1fM3OEhOmwFOQduKaq25StQ4dQAuoIm3vVQfDzR7YGuzORIIym/2wm+TKtFGQ6a7Tfw/Ex1t0wtgOUzk/acFNW0aiH/SRfYLT45Ps9AGNq2i52h2Bm0oZNvLb6pxvW2r7SqHslfoxIvXT2lGofAHyAEeroF27YBx0N9b96Ycgtnz58SbQhXONMRHFuMw4ZFSzFXOlviSvh5nmEOTbA3+QW3HD4VKs9nruOKyS/xPs5EiwWnlMz6rbNkioU4h7c5dNjl0LI8MaiZkgaCu++n+0OI5X1kidXekYFW6x/94Nsdcac+KvSS1E/Vtx51JxZo/5kl8RNlpqOxaGC3tokgZWt8KENOvSFVGv8urmC0Y1qY8eZGYIXg0f3cFK0MP/ES+DAgk+071v28NURWCgnt2sXzLqfoO1rYMKAaYetx//uVJybFm0+9Wcr3raH0smvWMS9qrn6MWH1ZWQTVqWXREvdVCVJ1dgRtmHj+qg+QYhKCnR+NVuAySGiAHix5/2l+MzsmO1iN3h+iXj6yf6MtY3FdGQTKqr0KS0Doh1EIBSBPTrPr6MsqMZJBIkXfpW9VsL+DYYg==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(6133799003)(3023799007)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(261022075727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261021135927099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	ci0/K7HR3l7Qamgxci93APaKCVMi6kNxljPjwCzpI5iuXtrXGILEeb46w9/1YwZsF68LOBsG5At3C4QFeZ7XEy6VXE9Q8p4xLEwNh0SoAJdsBLRURRN/elXb6fHRnUJCkMuhjkQryybIFzcKIz+ZHfUwrlX2UsnfpkHO1t15yf3b+ePY5DO15hptxEmPVG39PIAafbYhGKr/TE40bGncWqA9eY48woiwzBcCTJA621h9CGwSNCXOZm76776aTexkouMJseX2lUmHCdvmTpUGjUKkb1pzF6ibM1jvkbaV3z7Umooz0DXjL7XCBDlUHACsH+4aHkPgPKldPPYz960k54N5c1XE7AlsJCDM+xE2WBNoAv/9z8tfaFuOTbnRhV9pfeJwXfQDJJTYcELhfJCLQV3kT1tYr7bL54MrhVaW3rrZikvFD1tfRyuigW4l4ccb
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 01:58:06.5815
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3b4571c7-6908-4bb9-9a60-08df654f2e8f
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH4PEPF0000B60E.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7188
+Content-Transfer-Encoding: 8bit
 
-The E50SN12051 does not NACK PMBus commands it does not implement. It
-answers them with 0xff, sets the invalid command bit in STATUS_CML and
-asserts SMBALERT#. The module also powers up with WRITE_PROTECT set to
-0x80, and in that state it rejects CLEAR_FAULTS, sets the invalid data
-bit in STATUS_CML and asserts SMBALERT# as well.
+This v4 series addresses all 33 confirmed findings reported by sashiko-bot
+on v3 plus 7 additional issues caught by our upgraded per-patch blind
+multi-domain review pipeline:
 
-When the driver is probed, the PMBus core reads CAPABILITY and a number
-of optional limit and status registers which the module does not
-implement, and sends CLEAR_FAULTS after each of them. As a result,
-SMBALERT# is asserted as soon as the driver is bound although the
-module reports no power fault: STATUS_WORD reads 0x0002 and STATUS_CML
-reads 0xc0. It stays asserted until the module is power cycled because
-the fault cannot be cleared.
+- Patch 1 (watchdog touch budget): reset hrtimer_interrupts_missed on
+  touch-state reset, avoid persisting missed-adjusted consec on rejection,
+  preserve buddy monotonicity without fast-forwarding, fix buddy_grace
+  progress tracking, and close buddy hotplug RMW races with per-CPU check
+  locking and buddy-check disable before hrtimer_cancel().
+- Patch 2 (arm64 paravirt PV_TIME_ST): widen burst run-time gate for
+  timer jitter, refresh baseline at 1Hz during normal execution without
+  latching on cumulative steal, cap thresh_ns against rcu_cpu_stall_timeout,
+  align with x86 per-vCPU guest-paused semantics, drop unused export, and
+  define arm64_pv_steal_thresh_ns() before use for CONFIG_KUNIT=n builds.
+- Patch 3 (WDOG_STOP_ON_PANIC / sbsa_gwdt): publish WDOG_HW_RUNNING
+  before wdd->ops->start() (clearing on error) to close the cold-start
+  panic race window.
+- Patch 4 (cpu/hotplug AP stall): pass explicit ap_thread selector into
+  wait_for_ap_thread() so parked st->thread is not dumped when AP is still
+  in idle.
+- Patch 5 (arm_pmuv3 cycle counter reservation): fix signed-to-unsigned
+  cpu >= nr_cpu_ids bug killing cpu < 0 path, fix partial-NMI PMU check,
+  avoid stale hw.idx in chained-counter validation, replace sticky global
+  fallback flag with per-CPU state, serialize reconfigure/cpumask readers
+  locklessly via release/acquire counters, and add O(1) fast paths.
+- Patch 6 (cross-CPU idle diagnostics & nohz_full heartbeat): switch
+  monitor to unbound system_dfl_long_wq and unpinned mod_timer(), sample
+  jiffies inside mon->lock, return int (-EINVAL/-EBUSY) with kernel-doc,
+  validate !cpu_possible(cpu) across all APIs, document hotplug lock
+  ordering, and tighten EXPORT_SYMBOL_GPL hygiene.
+- Patch 7 (KUnit & LKDTM tests): use local_irq_disable() in
+  lkdtm_HARDLOCKUP_WFI() to preserve pseudo-NMI, eliminate all
+  migrate_disable() + cpus_read_lock() ABBA deadlocks via
+  smp_call_function_single() kicks and proper lock ordering, add mutex +
+  msleep_interruptible() in lkdtm_NOHZ_HB_STALL(), and align commit
+  message count (11 KUnit cases).
 
-Only pass the commands listed in the datasheet on to the module, set
-PMBUS_NO_CAPABILITY because the core reads CAPABILITY without going
-through the driver callbacks, and do not send CLEAR_FAULTS, writes to
-the status registers or SMBALERT_MASK. Describe this behavior in the
-driver documentation. Note that PEC is no longer enabled since it was
-only enabled by the 0xff returned for CAPABILITY.
+Verified on arm64 (CONFIG_KUNIT=y, CONFIG_KUNIT=n, and
+CONFIG_HARDLOCKUP_DETECTOR_PERF=y: 0 errors, 0 warnings), QEMU KUnit
+11/11 PASS, checkpatch 0 errors, and per-patch blind review 7/7 APPROVED.
 
-Fixes: 98be2444a645 ("hwmon: (pmbus) add support for Delta E50SN12051")
-Signed-off-by: Carl Lee <carl.lee@amd.com>
----
-Changes in v2:
-- Do not send writes to the status registers, which the PMBus core
-  issues to clear reported alarms.
-- Do not send SMBALERT_MASK, which the PMBus core writes when an
-  interrupt is configured.
-- Update the documentation and the commit message accordingly.
-- Add the Fixes tag.
-- Link to v1: https://lore.kernel.org/r/20261228-e50sn12051-avoid-spurious-smbalert-v1-1-9b4abac9e1f8@amd.com
----
- Documentation/hwmon/e50sn12051.rst |   9 ++++
- drivers/hwmon/pmbus/e50sn12051.c   | 103 +++++++++++++++++++++++++++++++++++++
- 2 files changed, 112 insertions(+)
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
 
-diff --git a/Documentation/hwmon/e50sn12051.rst b/Documentation/hwmon/e50sn12051.rst
-index cbbfa7895d82..7a3da3dbd951 100644
---- a/Documentation/hwmon/e50sn12051.rst
-+++ b/Documentation/hwmon/e50sn12051.rst
-@@ -32,6 +32,15 @@ The device provides measurements for:
- The driver is based on the PMBus core and exposes standard hwmon
- sysfs attributes.
- 
-+The module answers PMBus commands it does not implement instead of rejecting
-+them, latches a communication fault and asserts SMBALERT#. The driver therefore
-+only passes the commands the module implements on to the device.
-+
-+The module powers up write protected. While it is write protected it also
-+rejects CLEAR_FAULTS and writes to the status registers, so the driver does not
-+send them. The limit attributes are read-only, and latched faults and alarms
-+stay set until the module is power cycled.
-+
- Sysfs attributes
- ----------------
- 
-diff --git a/drivers/hwmon/pmbus/e50sn12051.c b/drivers/hwmon/pmbus/e50sn12051.c
-index abad39bdbd37..ad1b7d5f0830 100644
---- a/drivers/hwmon/pmbus/e50sn12051.c
-+++ b/drivers/hwmon/pmbus/e50sn12051.c
-@@ -5,8 +5,96 @@
- 
- #include <linux/i2c.h>
- #include <linux/module.h>
-+#include <linux/pmbus.h>
- #include "pmbus.h"
- 
-+/*
-+ * The module does not NACK commands it does not implement. It answers them
-+ * with 0xff, latches a CML fault and asserts SMBALERT#. Only let the PMBus
-+ * core access the commands the module is known to implement.
-+ */
-+static int e50sn12051_read_byte_data(struct i2c_client *client, int page,
-+				     int reg)
-+{
-+	switch (reg) {
-+	case PMBUS_OPERATION:
-+	case PMBUS_ON_OFF_CONFIG:
-+	case PMBUS_WRITE_PROTECT:
-+	case PMBUS_VOUT_MODE:
-+	case PMBUS_STATUS_VOUT:
-+	case PMBUS_STATUS_IOUT:
-+	case PMBUS_STATUS_INPUT:
-+	case PMBUS_STATUS_TEMPERATURE:
-+	case PMBUS_STATUS_CML:
-+	case PMBUS_REVISION:
-+		return -ENODATA;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+static int e50sn12051_read_word_data(struct i2c_client *client, int page,
-+				     int phase, int reg)
-+{
-+	if (reg >= PMBUS_VIRT_BASE)
-+		return -ENODATA;
-+
-+	switch (reg) {
-+	case PMBUS_VOUT_COMMAND:
-+	case PMBUS_VOUT_OV_FAULT_LIMIT:
-+	case PMBUS_VOUT_OV_WARN_LIMIT:
-+	case PMBUS_IOUT_OC_FAULT_LIMIT:
-+	case PMBUS_IOUT_OC_WARN_LIMIT:
-+	case PMBUS_OT_FAULT_LIMIT:
-+	case PMBUS_OT_WARN_LIMIT:
-+	case PMBUS_STATUS_WORD:
-+	case PMBUS_READ_VIN:
-+	case PMBUS_READ_VOUT:
-+	case PMBUS_READ_IOUT:
-+	case PMBUS_READ_TEMPERATURE_1:
-+		return -ENODATA;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+static int e50sn12051_write_byte(struct i2c_client *client, int page, u8 value)
-+{
-+	/*
-+	 * The module powers up with WRITE_PROTECT set to 0x80. It then rejects
-+	 * CLEAR_FAULTS, latches a CML fault and asserts SMBALERT#, so do not
-+	 * send it.
-+	 */
-+	return value == PMBUS_CLEAR_FAULTS ? -EOPNOTSUPP : -ENODATA;
-+}
-+
-+static int e50sn12051_write_byte_data(struct i2c_client *client, int page,
-+				      int reg, u8 value)
-+{
-+	/*
-+	 * The PMBus core writes to a status register to clear the bits it has
-+	 * reported. The write protected module rejects that as well, so do not
-+	 * send it and leave the bits set.
-+	 */
-+	switch (reg) {
-+	case PMBUS_STATUS_VOUT:
-+	case PMBUS_STATUS_IOUT:
-+	case PMBUS_STATUS_INPUT:
-+	case PMBUS_STATUS_TEMPERATURE:
-+	case PMBUS_STATUS_CML:
-+		return 0;
-+	default:
-+		return -ENODATA;
-+	}
-+}
-+
-+static int e50sn12051_write_word_data(struct i2c_client *client, int page,
-+				      int reg, u16 word)
-+{
-+	/* The module does not implement SMBALERT_MASK. */
-+	return reg == PMBUS_SMBALERT_MASK ? -EOPNOTSUPP : -ENODATA;
-+}
-+
- static struct pmbus_driver_info e50sn12051_info = {
- 	.pages = 1,
- 	.format[PSC_VOLTAGE_IN] = linear,
-@@ -17,6 +105,19 @@ static struct pmbus_driver_info e50sn12051_info = {
- 		   PMBUS_HAVE_VOUT | PMBUS_HAVE_STATUS_VOUT |
- 		   PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
- 		   PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP,
-+	.read_byte_data = e50sn12051_read_byte_data,
-+	.read_word_data = e50sn12051_read_word_data,
-+	.write_byte = e50sn12051_write_byte,
-+	.write_byte_data = e50sn12051_write_byte_data,
-+	.write_word_data = e50sn12051_write_word_data,
-+};
-+
-+/*
-+ * CAPABILITY is one of the commands the module does not implement, and the
-+ * PMBus core reads it without going through the driver callbacks.
-+ */
-+static struct pmbus_platform_data e50sn12051_pdata = {
-+	.flags = PMBUS_NO_CAPABILITY,
- };
- 
- static const struct i2c_device_id e50sn12051_id[] = { { "e50sn12051", 0 }, {} };
-@@ -30,6 +131,8 @@ MODULE_DEVICE_TABLE(of, e50sn12051_of_match);
- 
- static int e50sn12051_probe(struct i2c_client *client)
- {
-+	client->dev.platform_data = &e50sn12051_pdata;
-+
- 	return pmbus_do_probe(client, &e50sn12051_info);
- }
- 
+ .../admin-guide/kernel-parameters.txt         |  48 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  33 +
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  32 +
+ arch/arm64/include/asm/paravirt.h             |   9 +
+ arch/arm64/include/uapi/asm/Kbuild            |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h        |  11 +
+ arch/arm64/kernel/paravirt.c                  | 287 ++++++-
+ drivers/misc/lkdtm/bugs.c                     | 166 +++++
+ drivers/perf/arm_pmu.c                        |  36 +-
+ drivers/perf/arm_pmu_acpi.c                   |   1 +
+ drivers/perf/arm_pmuv3.c                      |  86 ++-
+ drivers/watchdog/sbsa_gwdt.c                  |  12 +-
+ drivers/watchdog/watchdog_core.c              |  76 ++
+ drivers/watchdog/watchdog_dev.c               |  10 +-
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  52 ++
+ include/linux/perf/arm_pmu.h                  |   2 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/watchdog.h                      |  30 +
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 132 +++-
+ kernel/watchdog.c                             | 698 +++++++++++++++++-
+ kernel/watchdog_kunit.c                       | 479 ++++++++++++
+ kernel/watchdog_perf.c                        | 119 ++-
+ lib/Kconfig.debug                             |  15 +
+ 26 files changed, 2282 insertions(+), 78 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261228-e50sn12051-avoid-spurious-smbalert-f628c75b8546
-
-Best regards,
 -- 
-Carl Lee <carl.lee@amd.com>
+2.32.0
 
