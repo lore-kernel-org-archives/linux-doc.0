@@ -1,102 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562528;
-	b=wx7ad/P6ZunfnTA+4lCyuBia6NwEKt+3wXd/md2u5K+4lCSx7KOq90S1guX0w4K1qfFc
-	 PvvwtAZYX4KczfIdJ2vw76MCtste940TQmjZlctYYAt4xjl4PcJ61sHbxqdju6jk+4w6B
-	 HzBeYcoOtKkFcP8f7045GKOF0rsWMGkyIce2/s8tsovMT5W+Eu653RBtPj/NbjfYocw5l
-	 s65AXPLutcZJfOn2Wi1rjizr7q8U+gdkjZqNJJDIfigKL2V8s5JwBKWibhp6y0yL+Ye9V
-	 kNRiDt7S0b3WRjnLpliuzAVHiztG0c+qdzmxb2zJIA7xVvIe4nvaSUcKkpALn2/ynOg==
+	t=1798563309;
+	b=h8uIsMWgd2QMMO7TXx1Ejdtejnc25wZImoQs/itd+reG3NKsKIRnQYJ8o63vmQysGPu+
+	 gDoIGQIcYgB6ENlbHRFkcvoM+xN2kkJmHgjEkwoC6wZz4wR2Mm35lkyJVELW8jDZN7ORk
+	 OELYHCXvGbN3nI1zfzQm7YOA54RlrDpWk46mB8AzfsvH35Xw1d5Ofbh0gSNGSdC5pH8g3
+	 7j6pDweAyoOmSG7Z1CBhfU8+OCgjN8BOJ5rljtdglZmRN0MjMZJJ9uT5yDDJrXpa+3DS5
+	 IWohj+YTEVE4R+1Q+gmO0zR7UsYQgZpLnKNaYDn7YzRDbhBL3Gz0Ue5GTBfASyuv3mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562528;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BxeffaiwwcFR7ZfK/6xPW4Q+3CvJ8NvBX2He5XsxDrY=;
-	b=ehwkUMxMb2kLd4Q8WeRfckMn5zSHKoTgBi5qua6aUYHIJyTk32EX8oR3g/Asx6mR+Wl9
-	 UthBhIY/clBNXEEhILNtrVhJ1cGPl1053yyZdbp0Dr5wKuoYtEPhaWfzIxSqLt1dYWe71
-	 aGfNqnUxyoJhgkym4pG6bV3vqnld9GRHzO3muP+mAM8dlGbyfQdcBErTSPR8WqGgHqZmq
-	 32paxZAmCesQnw3IuzPmIf79YYKUBeJlEE/Vq+v9IqsQO6ObPZbmEHqQh2AIE18oWnUWY
-	 XfQtfi4ahwq0dCmJ1HM2MyUzGEqULsSWfOOFHwFM+j4CTo4r9EgeA9PhEn8rbHn4Stw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563309;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=YNb3O4D9OkxAaRYRShfJ83nG1s8gbw/2lSJ7aOCG16k=;
+	b=jRDapdqkngMM6Ea6yiJySQ68OyO8K39QL+KLkkhWte9I/EO6zUOiLqCioRNra5tlfkTm
+	 jq8lwZtZ0NLj91lK6705k9gBR1YUAzKrj7BeO4IV17k5tX+vwt7lOuQ++p/0crHXB2yW3
+	 u+A1AsOMIxPUoyh6Hn5JpMzZUrhv4efojYOB7IjW3MAVyIh85mQ2+3gKVEYY1Rdj9b9mo
+	 PG+UMupqZjpXiaSGkscSZdtOZTd7nVE1D6xeoqjLDiqzUMUMeQRWrL5Pymvxk4jeZac86
+	 CMy54VtPVLG321ZqfoEIqasfCt5ld7dqO6Hsm2DZdpiLcbL50y8KP2syWZCrMwW/RCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2WSc3aL;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tgyy+RLS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04C1606A31F
-	for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 16:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C04C1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C61606A31F;
+	Tue, 29 Dec 2026 16:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2WSc3aL
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71dfc4d5104so3669827eaf.1
-        for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 08:42:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798562527; x=1799167327; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BxeffaiwwcFR7ZfK/6xPW4Q+3CvJ8NvBX2He5XsxDrY=;
-        b=X2WSc3aL/cKwPr7usw2TYikTjPYJXURloJ4sZST9mc0m5A4E1rtEybDUq7U5sxXivN
-         XKPcZGOB3HjevgevGI2UnagbJ8atwxvKQWef/fsmAkBto68gUQhM2yRQ5bMAuwzpJ/kh
-         lJuWTKaD//Sk4i40ncLidsMcMQMND70zC1vYMAcoaHQ9kPqQhHLmJVBf9hjIZwrhEVLC
-         cZHq4YInbpf5Tkxuv3FuxVifHfbB+5RRb7OIc2IBV8jgosSIr2T1Nx1/TG/4bWZs1ngy
-         ojM36C/kdECdfDAz+Go3D1LBBbPX+S0Bg2eLRRhvh3HOA0g+C/tJk39ZNPMsSFAjMPB3
-         3B+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798562527; x=1799167327;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BxeffaiwwcFR7ZfK/6xPW4Q+3CvJ8NvBX2He5XsxDrY=;
-        b=OMg79fuOmRjjGVxxFAPeEDWopqMJFYSGefd5QqecMI8G9U8v3x5IYJDt/pSK79u+70
-         EFIN3ptXqAlYXaTuhFjnQkH6BgxwIyCG6PTViNXVYLX3KfBSHB52VMJX58l+3zuAKLxQ
-         zR3QCchRPmq3gXkBdDbePS01PHvndO6o6g2X2dRp+81uXqj0RNDgzi/7Bz4CdYt4DcGT
-         RqGGdz/yOz9aTp5F2pGAYTqFonnqKVNWWnU2N0BBDU2sobswO2eWQeozJaOm6d03mOuK
-         ZHQtNmkXexJmWql/GddnVyCD95VZJLPV+cdsaLusPnS1EWo3ElpwtuPTi11b5OY8Rda7
-         FU1A==
-X-Forwarded-Encrypted: i=1; AL+hErHT0HiRcmjAkFDDTxWGCd0X154GzhiCPIefZeAzwTzHJ7klqkPS6HBV5yrpZtcSiXYycq9FL6amPA8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXquntILCOyFcu7J5vpAU2B7z5wUJNV1MvUSziyuMzgG24UfSU
-	gFkdUcuP0kREztAsr0M2z+ufHgt80juJyXrLBaLwJK20DYT4eQHDbrLd
-X-Gm-Gg: AZFdTZdlwPiblvAAbISi6qAZi8KxT7Akzzm6dqFCwrsEePLyXjR0KRXrb8bJ3QV1v3j
-	8CHVleGt3IixKN29FFfBh/5T1bz00rLgzL7Nih/uMvizAn5Oux073CFl9Y92qxP8UPxzuPUADTi
-	5AIKw1k17la6/3y4qIsBgiO77srl+s1egg+8exfv05VQb16xRlHtvXTDxfACJeh31cmOSnHVat+
-	IRnvkvpPBy/Na0zLOWDw7OSahunojgXTi66ifvRjY0mymad4YpXPCSnsJHg2jiDg3XmnPqLW/YT
-	Yz8qBElzhwxJLHy97ptnQu3cUA+0V+kk2C54MFhwQgMIBYNkGHDmdRglNvXFiGrDzvV4pAAn+wf
-	njQe1AFRlt/DusaRk5vCcr5++IXCBzX4vuM8KXouk0w7vP8HD4FtmTs5EUtzyhNR+V1YAjhvu5O
-	wooCVhsbJADVoHesHl06rWp8xZb3Wtv2gyTqHXlcUddyXzF5HDPISFGR+GEcTOMWPjF+ncybDbd
-	QQVQBBYHPGW1kEbho4BBe0Y/A2N7zNr/BuId9GpBFGV2DTQpJVNw8Lo733rFhNhWO8zxjFfxcWc
-	2gk2PyeYvWQkopoJi2gxnkWE8C6YWJYZAee2LXty5D9aLl9S00XFT+1Xya9W4D7C+/nnWVmpXDA
-	EbzVq8Owl4bu11zTpPBv0hnaGiAUzEz1YIRObIWtf+a2jxezQtaEvPn8e7zdo2nYCuuCt
-X-Received: by 2002:a05:6820:1891:b0:72f:a9e0:bbd0 with SMTP id 006d021491bc7-73ac695fcc5mr19246027eaf.48.1798562526652;
-        Tue, 29 Dec 2026 08:42:06 -0800 (PST)
-Received: from localhost.localdomain (c-69-141-67-19.hsd1.nj.comcast.net. [69.141.67.19])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm9056835fac.1.2026.12.29.08.42.04
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 08:42:06 -0800 (PST)
-From: Aditya Tipre <tipreaditya@gmail.com>
-To: ssaha2000@gmail.com
-Cc: louis.chauvet@bootlin.com,
-	dri-devel@lists.freedesktop.org,
-	oaroraetimis@gmail.com,
-	hamohammed.sa@gmail.com,
-	simona@ffwll.ch,
-	melissa.srw@gmail.com,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tipreaditya@gmail.com
-Subject: Re: [PATCH v3] drm/vkms: Keep composition enabled for concurrent users
-Date: Tue, 29 Dec 2026 11:42:02 -0500
-Message-ID: <20261229164202.56328-1-tipreaditya@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <cf707888-8379-4302-ad37-db8fcf4530ed@gmail.com>
-References: <cf707888-8379-4302-ad37-db8fcf4530ed@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tgyy+RLS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F149D1F000DB;
+	Tue, 29 Dec 2026 16:55:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798563309;
+	bh=YNb3O4D9OkxAaRYRShfJ83nG1s8gbw/2lSJ7aOCG16k=;
+	h=From:To:Cc:Subject:Date;
+	b=Tgyy+RLSh/jKp5lV4+ux4idZvRqQpzMssEivfQgbElmj7SADWD9BGFOSnnC8QK8+M
+	 bxFBkGwsxDi/hCDBh3cdm3zIKmzeIy96WhR9JL16mtCfX7SHtiIBhCO4qFLdmpBAHh
+	 97xB0soi4ssI5sZs5mzJio5Yy15oyoY3mGvFb41pPst5T2vJ+XG7bL/IgflaluVZ28
+	 rPyHiY1O0sYnqa7CdzlRFjCJ1SqCtEYWl2HUQQGQwsliZCblfwBmCX4lYRVEaW2RW0
+	 lRRNm2irQACGX+WKZJH7eHmz3WEsbzrQNGzMqGyYPZNVc+zMvU9TVC7hGUFvlL9NsV
+	 BYAdzyO3bjsUQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: [PATCH 00/26] fprobe: Fix registration, module teardown, locking, and parsing bugs
+Date: Wed, 30 Dec 2026 01:55:04 +0900
+Message-ID: <20261229155540.78182-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -106,18 +55,144 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi Sidharth,
+Hi,
 
-Thanks again for retesting v3.
+This series fixes a set of bugs uncovered during an audit of fprobe
+(kernel/trace/fprobe.c, include/linux/fprobe.h) and fprobe/tprobe
+events (kernel/trace/trace_fprobe.c), followed by minor cleanups and
+regression tests. It is based on linux-trace/probes/fixes
+(e9178a55763e).
 
-I've posted v4, which addresses the issue Sashiko reported
-with vblank acquisition when the CRTC is disabled.
+These issues were identified through code scanning assisted by AI agent.
+Most of the bugs come from the handling of corner cases and are unlikely to
+cause immediate problems; however, some are reproducible (for which I have
+added test cases).
 
-If you have time, I'd appreciate another round of testing.
+The series is ordered so that stable-bound bug fixes come first and
+follow-up cleanups and tests come last, with one logical change per
+patch:
 
-v4: https://lore.kernel.org/r/20261229163921.55589-1-tipreaditya@gmail.com/
+Patches 1-19 (Bug fixes, ordered by severity):
+  1) Guard __module_text_address() with RCU in filter_match_callback().
+  2) Retry get_ips_from_filter() on -EAGAIN when the matched symbol
+     count grows between the count and fill passes (fixing heap
+     out-of-bounds writes and module reference leaks), and cap the
+     counting pass with -E2BIG.
+  3) Track ftrace and fgraph IPs in separate lists during
+     fprobe_module_callback() so ftrace_set_filter_ips() does not abort
+     on mismatched IPs.
+  4) Skip already-removed nodes in unregister_fprobe_nolock() so module
+     unload teardown does not trigger filter removal errors.
+  5) Return -EBUSY when kprobe_running() skips the entry handler so the
+     exit handler is also skipped.
+  6) Respect FPROBE_FL_KPROBE_SHARED in fprobe_return() by checking
+     kprobe_running() and marking kprobe_busy around the exit handler.
+  7) Guard tuser->tpoint reads with tracepoint_user_mutex, skip
+     already-bound entries and already-registered tprobes on COMING,
+     and clear tuser->tpoint on failed re-registration.
+  8) Fix module COMING/LIVE races in tracepoint_user lookup: register
+     tracepoint_user under mutex before module lookup, skip coming
+     modules so only live pinned IPs register immediately, and bind
+     remaining unregistered tprobes on MODULE_STATE_LIVE.
+  9) Initialize fprobe_ip_table in early_initcall and guard
+     register_fprobe_ips() with an initialized flag.
+ 10) Validate fp->entry_data_size using size_t before ALIGN() to avoid
+     32-bit int truncation on 64-bit kernels.
+ 11) Avoid modifying fp->entry_data_size, fp->nmissed, and
+     fp->hlist_array on fprobe_init() failure.
+ 12) Deduplicate normalized ftrace_location() addresses in
+     fprobe_init() without mutating caller-owned addrs[].
+ 13) Pin owning live modules around register_fprobe_ips() in
+     register_fprobe_syms().
+ 14) Use rhashtable's default seeded jhash2() and comparison functions
+     instead of custom unseeded callbacks.
+ 15) Accept the %return suffix in trace_fprobe_match_command_head() so
+     deleting return probes with '-:GRP/EVT SYM%return' succeeds.
+ 16) Reject a bare '%return' target in parse_symbol_and_return().
+ 17) Tighten $retval detection in parse_symbol_and_return() to skip
+     immediate string literals and check all occurrences with both
+     identifier boundaries.
+ 18) Annotate concurrent accesses to fp->flags and fp->nmissed with
+     READ_ONCE()/WRITE_ONCE().
+ 19) Annotate concurrent accesses to fp->hlist_array with
+     READ_ONCE()/WRITE_ONCE().
 
-Thanks,
-Aditya
+Patches 20-24 (Follow-up cleanups):
+ 20) Use put_unaligned()/get_unaligned() for 64-bit shadow stack
+     headers on 32-bit kernels (avoiding CONFIG_UBSAN_ALIGNMENT
+     warnings).
+ 21) Replace SIZE_IN_LONG() with DIV_ROUND_UP().
+ 22) Clean up unused RETHOOK_MAXACTIVE_MAX, stale f[N] comment, and
+     CONFIG_HAVE_FUNCTION_ARG_ACCESS_API guard in trace_fprobe.c.
+ 23) Document in-place sorting of @syms in register_fprobe_syms()
+     kerneldoc.
+ 24) Update Documentation/trace/fprobe.rst for the 64-bit shadow stack
+     header and current nmissed semantics.
+
+Patches 25-26 (Tests):
+ 25) Extend ftrace dynevent selftests for module unload filter leaks,
+     SYM%return deletion, and bare '%return' rejection.
+ 26) Add KUnit tests for duplicate IPs, 64-bit entry_data_size
+     overflow/non-mutation, and FPROBE_FL_KPROBE_SHARED entry/exit
+     behavior.
+
+Tested on x86_64 QEMU with CONFIG_PROVE_LOCKING=y and CONFIG_LOCKDEP=y
+(KUnit fprobe_test 9/9 PASS; ftracetest *fprobe*.tc and *tprobe*.tc
+11/11 PASS; clean dmesg).
+
+Thank you,
+
+Masami Hiramatsu (Google) (26):
+  fprobe: Guard __module_text_address() with RCU in
+    filter_match_callback()
+  fprobe: Retry get_ips_from_filter() when symbol count grows
+  fprobe: Separate ftrace and fgraph IP lists on module unload
+  fprobe: Skip already-removed nodes in unregister_fprobe_nolock()
+  fprobe: Skip exit handler when entry is skipped by kprobe_running()
+  fprobe: Respect FPROBE_FL_KPROBE_SHARED in exit handler
+  tracing/fprobe: Fix tracepoint_user locking and duplicate registration
+    checks
+  tracing/fprobe: Fix module COMING/LIVE races in tracepoint_user lookup
+  fprobe: Initialize fprobe_ip_table in early_initcall
+  fprobe: Fix 64-bit entry_data_size truncation in fprobe_init()
+  fprobe: Avoid modifying fprobe fields on fprobe_init() failure
+  fprobe: Deduplicate ftrace location addresses on registration
+  fprobe: Pin owning modules in register_fprobe_syms()
+  fprobe: Use default rhashtable hash and cmp functions
+  tracing/fprobe: Accept %return suffix in
+    trace_fprobe_match_command_head()
+  tracing/fprobe: Reject bare %return target in
+    parse_symbol_and_return()
+  tracing/fprobe: Fix $retval detection in parse_symbol_and_return()
+  fprobe: Annotate concurrent accesses to fp->flags and fp->nmissed
+  fprobe: Annotate concurrent accesses to fp->hlist_array
+  fprobe: Use unaligned accessors for shadow stack header
+  fprobe: Use DIV_ROUND_UP() for SIZE_IN_LONG()
+  tracing/fprobe: Clean up unused macro, stale comment, and arg access
+    ifdef
+  fprobe: Document in-place sorting of @syms in register_fprobe_syms()
+  docs: fprobe: Update shadow stack header size and nmissed description
+  selftests/ftrace: Add fprobe module unload filter leak and syntax
+    tests
+  fprobe: Add KUnit tests for duplicate IPs, entry_data_size, and
+    kprobe-shared exit
+
+ Documentation/trace/fprobe.rst                |  19 +-
+ include/linux/fprobe.h                        |   8 +-
+ kernel/trace/bpf_trace.c                      |   4 +-
+ kernel/trace/fprobe.c                         | 363 +++++++++++-------
+ kernel/trace/trace_fprobe.c                   | 214 +++++++----
+ lib/tests/test_fprobe.c                       | 132 +++++++
+ .../test.d/dynevent/add_remove_fprobe.tc      |   2 +-
+ .../dynevent/add_remove_fprobe_module.tc      |  41 ++
+ .../test.d/dynevent/fprobe_syntax_errors.tc   |   1 +
+ 9 files changed, 569 insertions(+), 215 deletions(-)
+
+
+base-commit: e9178a55763e745f5508d9c20798f9a9128fd71e
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
