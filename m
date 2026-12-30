@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660989;
-	b=5YOlrVKL71a5aXr2X7v9XpbhZOm87fPqczwHZlVsZ4nwlSyzbFtovEgU+2vli8kITvKa
-	 7/ptkrstAB0qq2l0oCruBEYixCqrH9A1UXbuVV2UPHQ94fWvsyfq6ltshRgBzVjVk40Oz
-	 LF23XyLwyDGrt8vCZ1zxdAqjYyt/iZEBMTASXyTZIgM73M+gseZC5xbYWbIrjkpxot4HK
-	 2x9tMqVbHMCcq7AUaKETL8VMeV48gvAWiy4au3eT4xrQW+KsLPKBIjldKKe477CX8+5gH
-	 vECOENt11LiYiRxFsr29OWCofFyFUVJs+VH2tErrjSdCRmaIlLLunrLtTbne4kC4DCw==
+	t=1798661012;
+	b=rM3I5FzbskPBAf/TKWflHSmp4r0L21OxK9cOwYwI4kSytyxo4BQ0ff2WY1uxq1ltezpV
+	 qbUqCukmmVhWWamUMu8hs8xh/G14HeCUP5NvRQZXX1zjHXyemO8UDfKVFlwnPNdvJCRw/
+	 yHvN4yqjCbCr66NvFboA08Qcc9QAZuK7CsZVAINCRCcK3RZs1mRuQ/nM3hrLIIegdYwX1
+	 fIFZId1BeBo3B/1rKI7W/5Dx19c9j7CbISep0JUy6BzjggMHGlg9Ik6/qVzmBPlxBnyLx
+	 qTWu67gkJee8pJRfPN1+1TTK2ka3156wNEkut7PK5HZhGePfZV/ZlXy9VdEgSM4aK9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660989;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=6l6HdgzdEtQMxVnl9SmhNbe28RmAvg2jfNg9f+llNfM=;
-	b=bcBHPxqt+Cx+A/B1l5ve/fnBYh6uGdyS1yXchEz2YbadzgGioE8Yd/qGtPWEY9X6LOt/
-	 zzlOgD6+IZ9xM9SZdNebk0XtpU3PgLT+mnZru98Q1BcMUAS+7K9BSna7AmbUf9f90rkPZ
-	 YvZHz2vAO72gAqMap/ale9CKS0akD2VOViMkDyZkXGwTQDhv6VmG8FpaPGmThnhNE+wwB
-	 IuUgjJNWOMYWlQYyZBNHeDYYTuHz4Y+Eslfgx6QJ5T/whxywnE/jSTqUfkb48Yh5u83vM
-	 JiP7Onu7MTI8g/zX+1QYJLJANM4wvcPs6kDQxBGMBhRPcjDBLbhIwlCKIF+UFcZRQjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661012;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PloVCtjMi6ron4nZmSUalQ0BSZ19wQpqQzH+wN7mZRU=;
+	b=xNExd1swvXZX1zzW/209jLSHaxs/SYUbjRtM2SelDocjwgrEa77/At/ZViyUiaBQ2xvQ
+	 CCryv97mGy3+reNo+CSFZS+NQPyZEBdgFIdgvHYtnKWSiGtLvnE2z60f+izPUp7bNETO9
+	 AD17lCV2NscQmbdEEB3uXgmvcghPj+YBnZlSxSGTX6FDd4aDtCknpO7Ki+oqz8PdDDUNi
+	 7RVlzFM3HcpquVNz8N/0yShU8DZWseo9Xmi/PMAZBPB65o+xMWhSP/Cg/d+uwo4T4FQxK
+	 2ucL5qIvI3MWprgg6Pnf3ZJaxYRmz/YKbnoMiQ2vsCsQSVW2QCgCDMMXY8g74+3dVDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nlo5nhYJ;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=SjU6XSIl;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD05606A683;
-	Wed, 30 Dec 2026 20:03:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DD05606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDE0606A31F;
+	Wed, 30 Dec 2026 20:03:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEDE0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nlo5nhYJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798660988; x=1830196988;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=6l6HdgzdEtQMxVnl9SmhNbe28RmAvg2jfNg9f+llNfM=;
-  b=Nlo5nhYJ5H6hIotxPjuKNbKCFpWSYnQFWYvd6t7H/Lt/ei2mJb1HONfH
-   s+N8m6yCo5oSlQHwZ/LA2lr8UF5neS45dkelrFrsrIZIGygVYjzxnzdua
-   9OBoh10EfYYTgEpYCMRoQsT0I/i3ifaT7FWd0eVehE5KST/yRT9T6cSTv
-   vJwLOHiTkb3qwX2rF8Jx6zRFMfDtez2a+3cL6k1LWDOFKU6oPsb0/TUBq
-   uKYj3A8WvwltPj72I7tt5nb2/uEW4BEzxiJnbd+EZY9IRCjezvb+LXj1V
-   Afgt/CXXczixKVOxj2xAQD+twdnr+cpHaIiLFAe5C+5DpempILOozb4/E
-   Q==;
-X-CSE-ConnectionGUID: 6rPAH9Y2TMGxov0zvA1orw==
-X-CSE-MsgGUID: Agrf+rd+Rwufpsc8hr8Zgg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7478243"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7478243"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 12:03:07 -0800
-X-CSE-ConnectionGUID: cB+Jm829SaWwPX1bh+EOqw==
-X-CSE-MsgGUID: Us+RGVCqRCaEwKtjCRODBQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20417992"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 12:03:04 -0800
-Date: Wed, 30 Dec 2026 22:03:01 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: james.morse@arm.com, ben.horgan@arm.com, reinette.chatre@intel.com,
-	fenghuay@nvidia.com, gregkh@linuxfoundation.org, rafael@kernel.org,
-	dakr@kernel.org, johan@kernel.org, corbet@lwn.net,
-	ruanjinjie@huawei.com, driver-core@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, dinghao.liu@sdu.edu.cn,
-	guoshanqing@sdu.edu.cn
-Subject: Re: [PATCH v3 0/2] arm_mpam: Free per-CPU error IRQ dev_id on probe
- failure and disable
-Message-ID: <azVjdRdFjqLpoUVm@ashevche-desk.local>
-References: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=SjU6XSIl
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 45DB9E831F1;
+	Wed, 30 Dec 2026 21:03:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798661009;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=PloVCtjMi6ron4nZmSUalQ0BSZ19wQpqQzH+wN7mZRU=;
+	b=SjU6XSIlEu86puBnfFshC/pk9034kYA2ldf4fB+oi4XBYjZwmSkhZQ4fVblC3kTgahXoYT
+	hDJ9WtSNoDA9gfdYdXMgjF4EHeMd9EflRtVZvyTIwPR6viTldNQgqKyMa32oXjS+97PRho
+	jyYkw21T3HLW08MO6RLs/q1YSdo5XZMIWXKC2nlutGEYUyQtFlz4V6HA/dmuT0IMZTctbZ
+	TISpuvujMXDz3et3X7xp63iBLB47o1o+QedVq++MUEJQq3+Z9Rp28OINJDYX53iaZ1p6a9
+	k4iBtlNps0w4ZFgSRWC2lKNnN4+vRZNx8Vu1am88eymucTjLqxtH1/wZnSAhng==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id O3XN8bHmelSh; Wed, 30 Dec 2026 21:03:29 +0100 (CET)
+Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Wed, 30 Dec 2026 21:03:28 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: Lee Jones <lee@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Manuel Stocker <mensi@mensi.ch>,
+	Bevan Weiss <bevan.weiss@gmail.com>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	mfd@lists.linux.dev,
+	linux-watchdog@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/5] Add the Hasivo switch management MCU
+Date: Wed, 30 Dec 2026 21:03:03 +0100
+Message-ID: <20261230200308.1903379-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,30 +84,94 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 08:59:17PM +0800, Guangshuo Li wrote:
-> __setup_ppi() allocates msc->error_dev_id with alloc_percpu(), leaking
-> the per-CPU allocation both when probe fails after
-> mpam_msc_setup_error_irq() and when mpam_disable() tears down MPAM at
-> runtime while the platform driver remains bound.
-> 
-> As suggested by Ben Horgan, patch 1 restores devm_free_percpu(), and
-> patch 2 switches __setup_ppi() to devm_alloc_percpu() while explicitly
-> freeing msc->error_dev_id with devm_free_percpu() in mpam_msc_destroy().
+Many Hasivo Ethernet switches with a Realtek RTL930x or RTL931x SoC have
+a small STCmicro STC8 microcontroller on the I2C bus. It runs Hasivo
+firmware. The MCU resets the board unless the host pings it every few
+seconds. It also reads the board temperatures and drives the fan.
 
-Can somebody explain why do we need this revert? Wouldn't be better to follow
-the used pattern and add respective cleanup calls?
+OpenWrt supports these switches and has carried drivers for this MCU
+since mid-2026. This series brings them upstream:
 
-Using devm_*() and cleaning it explicitly should be well justified. Is the
-driver already using other devm_*() calls?
+  1-2: the vendor prefix and the DT binding
+  3:   an entry in simple-mfd-i2c with the watchdog and sensor cells
+  4:   the watchdog driver
+  5:   the hwmon driver for the temperatures and the fan
 
+The PoE LEDs on these boards are driven by a second MCU at a different
+address. I am sending its driver today as a separate RFC series, which
+depends on this one.
+
+Some points for review:
+
+- The MCU is a generic STC8 part with Hasivo firmware, and it has no
+  part number of its own. So each board gets its own compatible. I
+  tested on the S1300WP-8XGT-4S+, so the other boards use its
+  compatible as fallback. I am happy to use different names.
+
+- Some boards, for example the F1100WP-4SX-4XGT, have a single MCU
+  that is the watchdog and also drives the PoE LEDs. That is a third
+  kind of device. Neither this series nor the PoE LED series covers
+  it, and it can get its own compatible later.
+
+- The binding has no child nodes, because the functions have no
+  resources to describe.
+
+- The MCU cannot report whether it is armed, and its reset time is set
+  in the firmware and not known exactly. Patch 4 explains how the
+  driver handles this.
+
+- The fan can only be on or off, or left to the MCU. So the hwmon
+  driver offers only the manual and automatic modes, and pwm1 is 0 or
+  255.
+
+The patches touch MFD, watchdog and hwmon, plus the DT bindings. If
+the acks come in, it may be easiest for Lee to take all five through
+the MFD tree.
+
+Manuel Stocker co-developed the watchdog driver and found the 2 second
+ping interval of the stock firmware. Bevan Weiss wrote the first
+OpenWrt driver for the Hasivo MCUs, which this work started from.
+
+Testing: tested on a Hasivo S1300WP-8XGT-4S+. The board keeps running
+while user space pings the watchdog, a magic close disarms it, and the
+board resets when the pings stop. The temperatures read correctly, and
+the fan follows the manual and automatic modes. I also tested both
+drivers in QEMU, with a fake I2C bus that logs every access. There the
+watchdog sends the same commands as the OpenWrt driver and pings every
+2 seconds. Unbinding the drivers disarms the watchdog and gives the fan
+back to the MCU.
+
+Carlo Szelinsky (5):
+  dt-bindings: vendor-prefixes: Add Hasivo
+  dt-bindings: mfd: Add Hasivo switch management MCU
+  mfd: simple-mfd-i2c: Add Hasivo switch management MCU
+  watchdog: Add Hasivo switch management MCU watchdog
+  hwmon: Add driver for the Hasivo switch management MCU
+
+ .../mfd/hasivo,s1300wp-8xgt-4s-plus-mcu.yaml  |  58 +++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ Documentation/hwmon/hasivo-mcu-hwmon.rst      |  55 +++
+ Documentation/hwmon/index.rst                 |   1 +
+ .../watchdog/watchdog-parameters.rst          |  12 +
+ MAINTAINERS                                   |   8 +
+ drivers/hwmon/Kconfig                         |  11 +
+ drivers/hwmon/Makefile                        |   1 +
+ drivers/hwmon/hasivo-mcu-hwmon.c              | 390 ++++++++++++++++++
+ drivers/mfd/Kconfig                           |  12 +
+ drivers/mfd/simple-mfd-i2c.c                  |  11 +
+ drivers/watchdog/Kconfig                      |  19 +
+ drivers/watchdog/Makefile                     |   1 +
+ drivers/watchdog/hasivo_mcu_wdt.c             | 212 ++++++++++
+ 14 files changed, 793 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mfd/hasivo,s1300wp-8xgt-4s-plus-mcu.yaml
+ create mode 100644 Documentation/hwmon/hasivo-mcu-hwmon.rst
+ create mode 100644 drivers/hwmon/hasivo-mcu-hwmon.c
+ create mode 100644 drivers/watchdog/hasivo_mcu_wdt.c
+
+
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.43.0
 
