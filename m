@@ -1,75 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659674;
-	b=hbzWa9BD2VMPRnheym7GUa8AdWLMZ10ifVtK8vRhGEaWlVVF2vr6QkVYXAEeaW6swekh
-	 r8H00v34ED7wOlTn9y4vtAO6yfCGvtSTjJBDaVfV+m76sGlQzvhVVSFeot9TQxb52zUb2
-	 g9XjjovJf141yXgexNMDBbydtL+YzMd6z8nMvypHis3CYyB/VdovO4nfwUww1NfX2o0Ca
-	 lP/6GyHrUmfnM15Ee3bfiQeGLfzBLirKhyP1oo9mM5AiX28JalI4FKKlRaqqk0qDSaDAS
-	 T2/ZU2gMn/pmhgPr7F0j4rAlAa8z/IP0l1QIVAMNjIM8f4wF5hEnEtLfRRFCg1E8HKA==
+	t=1798659741;
+	b=iSzQe2c1tb0VCOO1n/KohxEqFMDRdsohzHk5X7N5VMZAGsgYVGlaiIX1H7ZNVZwsYlou
+	 83qKKJjQsTMuWAmRWqIqJ6LIZaNEZEDSiDqiKKO77dMIXkntnjlBVN4tIxy3gDth2W/FX
+	 WQnKChpZQ9/Ep8VCKbhdZLIstgUS7W9Uu3cV0XyJEoJvsAAujUlJjc94EqB3R/w3nJCcB
+	 KtvHo0M/LcFsOuD/UwpLX2QS1UNzX6yyWyBvUlDhmNiSozP0Hg++fiq+pazMXDKFM/Iqx
+	 geaNkwQVkaq0zbp3ayEzkjcsw5nfroBZ6o4oZqJQdBvFJcGJMuzegW43pfEIKZWvT7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659674;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rJr2YaztvUWnvMHTyl/mTx3035oOCWTz0NyqzLPwO6o=;
-	b=hRnN37qCogOERIhNvrHQy2CllPMXjLOBXm8/pkhCY7icdlH4r9LE3CGgpiC5K7c1dMMo
-	 mciv4hjWsOQv3Xf1Vo7tQdNkLbhoHpZyBv43nGVBnjf+z1SXb6cDFvJhJHURh1eQH9rz7
-	 Klwju5Z2fUy7HyoW34E5drqxnqjwJydRKTvoPv+2k3zP9QGQBD3p7IcGoxcuVTMhFTyB6
-	 VFXDTz7j2aqNuzm8k5BXtc36+pJtBfNIncRwf/3mVX7iogzjsaT2WXg/iqxn32hhELaor
-	 sphE3FJLxcbFlJ/x7PyXY8ZTTiXxLHP9Z1R/y3Bh3agJAfFVT6n5GvjFzeZILl1KR9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659741;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9FxO4UtlMOa4/wm6WSt03NShmwBoofHnFLKLHO40u+Q=;
+	b=O9Y37XB/pMA/DpX99LX7tmfx0ZnerhvnmROZRE2SCT/WW2JEWMkgQG1EfFI4i06SJT2i
+	 BxDP5CIWWlV35z+vSN+JFWBgxVPr6orjVZSHuCVXtsu+cga5uoGE1IhZyDTAsuH+m1/LM
+	 inNVlj2w2QluZzwNi/6uQlQU9nJGhVvGgiaFn8LfwEJDQEFM06fx1UDS4Znx/Rbt3n0PX
+	 Q9ZRSQW1zbZ5McZM7qrVpke3s/0IUV3/rQHXxGuk4ADJ4UHn2x/nos2jQrpeO+ZjsGn3F
+	 Nq0zhtE3oueSUGlD5xqqIOitFpl0BXyPkIQS7YxJc857+euf/v6MyQeRpunZ7s70A/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3mdifAj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5qTXQLm;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEA4606A31F;
-	Wed, 30 Dec 2026 19:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340E1606A683
+	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 19:42:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 340E1606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3mdifAj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433DA1F000DB;
-	Wed, 30 Dec 2026 19:41:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659674;
-	bh=rJr2YaztvUWnvMHTyl/mTx3035oOCWTz0NyqzLPwO6o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=a3mdifAj9Q/EmJM03EEB6seEkIZzi/R8WcsKmiR1Kl0vdEQULQi13yOK7wLpweP3B
-	 iTKLk/j+eRkWezLsl8L9xf0DeVw4u95J/fW9NGDQhV3420eeMacSK5PyFsQR8dPaH6
-	 /AuAqBetXF6MwwYMDLUnxvNdr3dUD3Gzz5NJM63qZQSXoWoPizofVXT6p1evYFBpv/
-	 CzgjZDSi6Wyv0iOgLGqBMwfOe0FIKSRoSpPgpDMwoC/MImHY/3AsY/Hxr05u+I14j1
-	 +xCRn2jv+wbXSwJrqs48NRKIepf9bAk2MA0ZeCaHA+art/MJiynSqq88Yhg8QmyqBk
-	 586a/QZHpJ/RA==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id BDCBC198003A;
-	Wed, 30 Dec 2026 14:41:10 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-01.internal (MEProxy); Wed, 30 Dec 2026 14:41:10 -0500
-X-ME-Sender: <xms:Vl41axWFSdXLr8FQuW-HZM0LJS2W2PRG0KSJ0UO3qonTY8bPBCeqNg>
-    <xme:Vl41a9IxctEKNqzmkaWPU6ufH2yIHdfCIw7uKtKQP02BXt5xaAlLlZcl7p_hAeify
-    DztniNLUjnZJj_VoJUohr_8m-E-a_Bmlxxpql-V733q6EwVh_ucGfVp>
-X-ME-Received: <xmr:Vl41a0osyQQtHRFEfDpSuVFY78dgiGcqXcyWJBci2RuqEIDTanXcmk6dO4ICackG0uw>
-X-ME-Proxy-Cause: dmFkZTEo+FDubNu8a9+HvIERA1wLU0ZMqpO/pV4xpvcLqNAj7r4fHpRCuJmkIzrGKvIpMK
-    HEl9FicqrpgtT5bot8bQDslVxiy9bYiSnwf9fA+3G81ImT5sS0aZqcwCTrkguJ0Pjwyx+3
-    Kr2DqTmUkKVYlUmDaSqrrGi0T/q7bQ33GW5wNcBfb4s1wyd/Ww3vFTSVw8g5FHW/e6iUek
-    uLeiRWhpiUEquCJAMJJd/oWKPr9YhlF72MunLwNbTlEuc6TCPXVxOy5c7N+7scWlGORNzM
-    NF2HIpnzet4isQIy9MHfjyd54ScVryr6iVOOtZ97vlomuqEHPUf5RemPaQqqJAm7K4axRb
-    Zs9tD6sQ03sJPAZ967E8BgLyST0QNeNoiQo5OSfB6987/K9rthDn83qb8FlkYU7D5Z6PUU
-    U+01RVjfxn5vNvlXorxxWwdmy1vUx1QcCcFui3a+3yU7//DsRT0r8EDNqlWfLOSCQUxT+J
-    AyJS74MU06NLR8MuSOXjEd/mx9njyGfvDURt3R4Tma2zzfi3t5NJYUdJEq+bH9tq1sN8T0
-    ysKWm2rjVxUFF1RwDmSfGfeTx7GO5JFCj5gMuVHyhf60aT1MfsEtBbuE+hKb+6Rr8cCLsN
-    S4ynWwOcEZfW4j1y2nn0mV4Sumymbz6Vbxd6Y6pmgyHgmy+1BGzGfU1OSNoA
-X-ME-Proxy: <xmx:Vl41a8uafheKiZC8zS4YmUNvQOh92xzlifbPzoOIgsBw1lHkYVi3qA>
-    <xmx:Vl41a3VQ8_UtDN2FCbg5PuxfjziBA2gWFuk4-4aL3VTp9Mw3MLtqow>
-    <xmx:Vl41aw3Uk6AbR69X6YDohBJO9_DFzexjJ7SEPg2BRuFAJ-mgw_ZxgA>
-    <xmx:Vl41awdVg4zO8iZeecM1R-Qo2QECnx9sQvneE_IZVuHF9U3UHVQKvA>
-    <xmx:Vl41a1WA5xmbqVwyDtLhEto_LJ9ZYO71EPG22iMVcu7ZXGstx_Njr6dK>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 14:41:04 -0500 (EST)
-Message-ID: <859eeef0-7818-4ff2-aa54-27940858897a@kernel.org>
-Date: Wed, 30 Dec 2026 20:41:03 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5qTXQLm
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38aa699ce1cso12584619eec.1
+        for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 11:42:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798659739; x=1799264539; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9FxO4UtlMOa4/wm6WSt03NShmwBoofHnFLKLHO40u+Q=;
+        b=V5qTXQLmWf0F02fiw+BgHn1Fg0o+PlomAm1G2Qr6ajcUoS75EFhAbfs/xzQVQjQBzS
+         AwrprsLBhCOKpmNhtANs80bUJwwbjSxi3tODCllpixpWzVGXJntKlnYl62a0YruokrkE
+         fnZAl8Trq/BJjz94gA3uuJnRtDiOV+DEgZSacCmAt13JiG6WQ1nVQCLLhdQtgMvrzADF
+         O8HcbRqgnhVe8tayTMUSrDz70jtXq3Ii8wHSAE4L8yw4TuzhlbBIkncRfzojVOT62mAC
+         ypFIVBCT90EmRWD2PPNtugH9/rKhDJr/KeS8mW8AMUaTs+VUbvAh3NNru9NNBO7b+JNR
+         BSoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798659739; x=1799264539;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9FxO4UtlMOa4/wm6WSt03NShmwBoofHnFLKLHO40u+Q=;
+        b=mAxx+Ol4+alaXAexrkNmZJsZAnVamMB8hnpmUoN4pZQTF+7CCX0L5j1zOzpmnpSBaI
+         6VLqv7uEbjDaT4XaVzjeDc5HuSAqk0QWwLuAGIZVqB0k/91m3kLgCnZ4aELuIzB6dkmh
+         A9LDMDs4kxIKJ/gHylITchSplQMb9RrHMj3DX6p8hCY4kHl17z+m64KAjDRhAFurKuvO
+         r5X8mYuCkUwWt/9ROShXyaup/t0/aPog+GqT2xhVQGvMz02hUv9gadIVXTrBhsMd9Kz2
+         G8qkGDreWDK0gGsW0a4aBe5JAmJdFXioGqtUYlM+QIUqMacwXeGJkNcYf0i/1xdBJak2
+         FvQw==
+X-Forwarded-Encrypted: i=1; AL+hErFZaWZEfk3j3PFbcrkbLqi8OOzTNh2nT5onSE9dHt8Bm9isQYBYBYZjEatpmJ5hga8Cmh8KJDbFn8Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUj3qGtARSFDeSBCi9FSgFHKHJZrnTIUUtuyVTz0BJjrTj5QXv
+	mm5XMMccdvMDTHw8qG13XiC/rEpTBEHmiJecrqvtLYUjm4EWm7IY2CaT
+X-Gm-Gg: AZFdTZeyBt5DRfOj0pZEe3YbpeLUSCkTYMACxH03Lj8TxGmtzR55YloGPP7/35he5Rj
+	4tCqz9dTwBcVDRqmSz7l/jGvatykHbFsKoHeXTBF7UDkpiAPXn1Yuhen8Qg4gvG0fZfzcwT9kTJ
+	pL0Y3LF+NhTgoDhzbdeDDRzrSNKkdd57atBr5wv3YM/wiZg5P+NPosrwrateCFn9g0FsrSzTTpw
+	OvSwi0nzZLSXxVKyF+33fYhSBPfDE/OQyNPSq++w40dJvCtbU0zzRsT+f4MZW4+CrD7dKAkmzNl
+	9SN5GPIm8KZCAeEPEhTud9R4KA65Fd6MaETp4xvLScbB6YZjTC+q61pcwxvEo4Y2FKADqYI5lSl
+	yFxNi4tXmpvmL4qymknLGU6ECB431R1g/JLVycJY2IKAjC63OHH575RACKV1Iprpi/gzZ3pvb2I
+	JD+gWr6K07PhGIGGBTO7JYaesDv5AWbBxP1K0jNCRVmstz3ToUDD8pv5MMO003OXF21HiDSlSNU
+	EmJwKiCyNbZTfw9WjM2Vr6VHTqobFgvHtVyImO03MqCfFc+vnU3LFOC5GhCUVT38pLzUGunomfk
+	snsEu5ugSb9F1agPwQa96KSqfW3c1jt89rseTgWGZxmC9Ce6D1FvG1mXtgQHjr5K0Z7z2TaK0NU
+	uMfnT/l/E/QJI45uv2EP/jX/CAhEynhNL+qSAnMnBt5x+afz6EAgQeyvYyLFOcxPlRdR+Nl4sn9
+	g7bgtXS1DvBWOIQIVuAR8vtdHWk8zEj71BuqtKpakTxt3+gkXuJBOh5KsP
+X-Received: by 2002:a05:7300:2302:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38b145b171cmr35646792eec.0.1798659739027;
+        Wed, 30 Dec 2026 11:42:19 -0800 (PST)
+Received: from seppy ([2600:8800:206:8e00::fc6f])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm50639480eec.21.2026.12.30.11.42.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 11:42:18 -0800 (PST)
+From: Ethan Jimmy <duhxu0@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH v4] hwmon: (acer-aspire14-ec) Add platform profile support
+Date: Wed, 30 Dec 2026 12:42:17 -0700
+Message-ID: <20261230194217.26073-1-duhxu0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -79,43 +98,411 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
- brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
- alison.schofield@intel.com, iweiny@kernel.org, mst@redhat.com,
- jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com,
- jgross@suse.com, sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
- baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
- robin.murphy@arm.com, driver-core@lists.linux.dev,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-spi@vger.kernel.org, linux-gpio@vger.kernel.org,
- nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, xen-devel@lists.xenproject.org, iommu@lists.linux.dev
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org> <azGentFhSLAJfC2u@monoceros>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <azGentFhSLAJfC2u@monoceros>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/28/26 12:28 AM, Uwe Kleine-König wrote:
-> I didn't review the individual drivers in detail, but on a quick glance
-> they all seem reasonable. I wonder how you found those.
+The embedded controller exposes a performance profile that selects the
+firmware fan curves. The EC reports three modes: silent, normal, and
+performance.
 
-Thanks for taking a look!
+Register a platform profile handler that maps quiet, balanced, and
+performance to those EC modes. Reading the profile sends the
+performance-mode command as a GET; writing it sends the same command as
+a SET with the requested mode.
 
-I found the SPI one while preparing the PR summary. When I wrote "preserve
-overrides for spidev", I remembered SPI's new_device() sysfs interface, got
-curious, looked it up and found the issue.
+Fan and profile access both use a SET_REPORT followed by a GET_REPORT,
+and their callbacks can run concurrently. Move that exchange into a
+shared helper and serialize it with the hwmon lock.
 
-For the others, I mostly dug through the git history and documentation (e.g.
-Documentation/ABI/testing/sysfs-bus-vdpa is very explicit about how
-driver_override is used for this bus) and then asked my clanker to look for
-similar cases.
+The driver does not use ACPI, but the platform profile interface lives
+in drivers/acpi/platform_profile.c and is available only when
+CONFIG_ACPI is enabled. Select ACPI_PLATFORM_PROFILE only when ACPI is
+enabled, and guard the platform profile handler with
+IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE) so the driver still builds and
+exposes the fan sensor with CONFIG_ACPI=n. Skip registering the handler
+when ACPI is disabled at boot, since the platform profile core is not
+initialized in that case.
 
-> Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+Runtime tested on an Acer Aspire A14-52MT.
+
+Signed-off-by: Ethan Jimmy <duhxu0@gmail.com>
+---
+Changes in v4:
+- Skip platform profile registration when ACPI is disabled at boot
+  (acpi=off); the platform profile core is not initialized in that case.
+
+Changes in v3:
+- Drop the hard "depends on ACPI" dependency.
+- Select ACPI_PLATFORM_PROFILE only when ACPI is enabled, and guard the
+  platform profile handler with IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE)
+  so the driver still builds with CONFIG_ACPI=n.
+- Document the platform profile ACPI dependency.
+- Document the performance-mode frame, use a named mode offset, and
+  clarify the platform profile class device wording.
+- Comment the lock sharing with hwmon and the manual teardown order.
+
+Changes in v2:
+- Use the hwmon lock instead of a private mutex.
+- Unregister the platform profile handler before stopping the HID device.
+
+ Documentation/hwmon/acer-aspire14-ec.rst |  36 ++++-
+ drivers/hwmon/Kconfig                    |   9 +-
+ drivers/hwmon/acer-aspire14-ec.c         | 184 ++++++++++++++++++++---
+ 3 files changed, 206 insertions(+), 23 deletions(-)
+
+diff --git a/Documentation/hwmon/acer-aspire14-ec.rst b/Documentation/hwmon/acer-aspire14-ec.rst
+index 73acfb181c39..6630eed8bbeb 100644
+--- a/Documentation/hwmon/acer-aspire14-ec.rst
++++ b/Documentation/hwmon/acer-aspire14-ec.rst
+@@ -24,11 +24,41 @@ and A14-52MT). The embedded controller is an I2C HID device (vendor
+ 
+ The device is autodetected on those models. The same product id is used
+ by other Acer keyboards; those machines stay with hid-generic. On the
+-Aspire A14-52M and A14-52MT this driver provides both the keyboard and
+-the fan sensor.
++Aspire A14-52M and A14-52MT this driver provides the keyboard and the
++fan sensor, and exposes the performance profile described below.
+ 
+ Fan speed is reported in RPM through the standard hwmon attribute
+-``fan1_input``. The driver does not change fan speed.
++``fan1_input``. The driver does not set fan speed directly.
++
++When ACPI platform profile support is enabled (``CONFIG_ACPI_PLATFORM_PROFILE``,
++selected automatically when ACPI is enabled), the driver also exposes
++the performance profile of the embedded controller as a platform
++profile handler. The available profiles are ``quiet``, ``balanced`` and
++``performance``, mapped to the EC's ``silent``, ``normal`` and
++``performance`` modes. The mode selects the firmware fan curves used
++by the EC. The fan sensor works without ACPI platform profile support.
++
++Platform profile
++----------------
++
++The handler is registered as a ``platform-profile`` class device whose
++``name`` attribute is ``acer-aspire14-ec``. The ``choices`` attribute
++lists the supported profiles and the ``profile`` attribute reads or
++changes the active one::
++
++  /sys/class/platform-profile/platform-profile-X/choices
++  /sys/class/platform-profile/platform-profile-X/profile
++
++The platform profile core also exposes the registered handlers
++through the ACPI interface::
++
++  /sys/firmware/acpi/platform_profile_choices
++  /sys/firmware/acpi/platform_profile
++
++When more than one handler is registered, the ACPI interface only
++lists the profiles common to all of them, and shows ``custom`` while
++they are set to different profiles. See
++Documentation/userspace-api/sysfs-platform_profile.rst for details.
+ 
+ Sysfs entries
+ -------------
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 2513ad19b0f5..93233c689ab7 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -68,11 +68,12 @@ config SENSORS_ABITUGURU3
+ 	  will be called abituguru3.
+ 
+ config SENSORS_ACER_ASPIRE14_EC
+-	tristate "Acer Aspire 14 AI EC fan sensor"
++	tristate "Acer Aspire 14 AI EC fan sensor and performance profile"
+ 	depends on HID
+ 	depends on X86 || COMPILE_TEST
+ 	depends on DMI || COMPILE_TEST
+ 	depends on I2C_HID_ACPI || I2C_HID_OF || COMPILE_TEST
++	select ACPI_PLATFORM_PROFILE if ACPI
+ 	help
+ 	  If you say yes here you get support for reading the fan
+ 	  speed from the embedded controller on the Acer Aspire 14 AI
+@@ -80,6 +81,12 @@ config SENSORS_ACER_ASPIRE14_EC
+ 	  device (vendor 0x1025, product 0x174b) that also provides the
+ 	  keyboard. Fan speed is read-only.
+ 
++	  The embedded controller also provides the performance profile
++	  (quiet, balanced or performance), which selects the firmware
++	  fan curves. The profile is exposed when ACPI platform profile
++	  support is enabled (selected when ACPI is enabled); the fan
++	  sensor works without it.
++
+ 	  The same product id is used by other Acer keyboards. This driver
+ 	  registers only on the Aspire A14-52M and A14-52MT, where it also
+ 	  provides the keyboard. Other machines stay with hid-generic.
+diff --git a/drivers/hwmon/acer-aspire14-ec.c b/drivers/hwmon/acer-aspire14-ec.c
+index 58a60f1c6d4d..84b66426aa10 100644
+--- a/drivers/hwmon/acer-aspire14-ec.c
++++ b/drivers/hwmon/acer-aspire14-ec.c
+@@ -11,12 +11,19 @@
+  *
+  * Fan speed is read with one feature report: A0 00 A0 08 00 02 02. The
+  * reply carries a little-endian status word, command id, and RPM.
++ *
++ * The performance mode command (0x0001) shares the frame: byte 5 holds
++ * the operation (SET or GET), byte 6 the mode argument for SET, and the
++ * current mode is returned in byte 5 of the reply.
+  */
+ 
++#include <linux/acpi.h>
++#include <linux/bitops.h>
+ #include <linux/dmi.h>
+ #include <linux/hid.h>
+ #include <linux/hwmon.h>
+ #include <linux/module.h>
++#include <linux/platform_profile.h>
+ #include <linux/string.h>
+ #include <linux/unaligned.h>
+ 
+@@ -24,30 +31,42 @@
+ #define ACER_ASPIRE14_PID 0x174b
+ #define ACER_ASPIRE14_REPORT_ID 0xa0
+ #define ACER_ASPIRE14_PREFIX 0xa0
+-#define ACER_ASPIRE14_CMD_MARK 0x02
++#define ACER_ASPIRE14_MODE_OFFSET 5
+ #define ACER_ASPIRE14_RPM_OFFSET 8
+ #define ACER_ASPIRE14_MIN_REPLY (ACER_ASPIRE14_RPM_OFFSET + sizeof(u16))
+ #define ACER_ASPIRE14_STATUS_OK 0xe000
++#define ACER_ASPIRE14_CMD_PERF_MODE 0x0001
+ #define ACER_ASPIRE14_CMD_FAN_RPM 0x0008
+ 
++#define ACER_ASPIRE14_OP_SET 0x01
++#define ACER_ASPIRE14_OP_GET 0x02
++#define ACER_ASPIRE14_FAN_TACH 0x02
++
++#define ACER_ASPIRE14_MODE_PERFORMANCE 0x00
++#define ACER_ASPIRE14_MODE_NORMAL 0x01
++#define ACER_ASPIRE14_MODE_SILENT 0x02
++
+ struct acer_aspire14_data {
+ 	struct hid_device *hdev;
+ 	struct device *hwmon_dev;
++#if IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE)
++	struct device *ppdev;
++#endif
+ 	u8 *buf;
+ 	u32 report_len;
+ };
+ 
+-static int acer_aspire14_fan_rpm(struct acer_aspire14_data *data, long *val)
++static int acer_aspire14_exchange(struct acer_aspire14_data *data, u16 command,
++				  u8 op, u8 arg)
+ {
+-	u16 status, command_id;
+ 	int ret;
+ 
+ 	memset(data->buf, 0, data->report_len);
+ 	data->buf[0] = ACER_ASPIRE14_REPORT_ID;
+ 	data->buf[2] = ACER_ASPIRE14_PREFIX;
+-	put_unaligned_le16(ACER_ASPIRE14_CMD_FAN_RPM, &data->buf[3]);
+-	data->buf[5] = ACER_ASPIRE14_CMD_MARK;
+-	data->buf[6] = ACER_ASPIRE14_CMD_MARK;
++	put_unaligned_le16(command, &data->buf[3]);
++	data->buf[5] = op;
++	data->buf[6] = arg;
+ 
+ 	ret = hid_hw_raw_request(data->hdev, ACER_ASPIRE14_REPORT_ID, data->buf,
+ 				 data->report_len, HID_FEATURE_REPORT,
+@@ -67,12 +86,23 @@ static int acer_aspire14_fan_rpm(struct acer_aspire14_data *data, long *val)
+ 	if (ret < ACER_ASPIRE14_MIN_REPLY)
+ 		return -EIO;
+ 
+-	status = get_unaligned_le16(&data->buf[1]);
+-	command_id = get_unaligned_le16(&data->buf[3]);
+-	if (status != ACER_ASPIRE14_STATUS_OK ||
+-	    command_id != ACER_ASPIRE14_CMD_FAN_RPM)
++	if (get_unaligned_le16(&data->buf[1]) != ACER_ASPIRE14_STATUS_OK ||
++	    get_unaligned_le16(&data->buf[3]) != command)
+ 		return -EIO;
+ 
++	return 0;
++}
++
++static int acer_aspire14_fan_rpm(struct acer_aspire14_data *data, long *val)
++{
++	int ret;
++
++	ret = acer_aspire14_exchange(data, ACER_ASPIRE14_CMD_FAN_RPM,
++				     ACER_ASPIRE14_OP_GET,
++				     ACER_ASPIRE14_FAN_TACH);
++	if (ret)
++		return ret;
++
+ 	*val = get_unaligned_le16(&data->buf[ACER_ASPIRE14_RPM_OFFSET]);
+ 	return 0;
+ }
+@@ -106,6 +136,93 @@ static const struct hwmon_chip_info acer_aspire14_chip_info = {
+ 	.info = acer_aspire14_info,
+ };
+ 
++/*
++ * Platform profile support lives in drivers/acpi and is only built when
++ * CONFIG_ACPI is enabled. Guard the handler with CONFIG_ACPI_PLATFORM_PROFILE
++ * so the fan sensor driver also builds and works without ACPI.
++ */
++#if IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE)
++static int acer_aspire14_profile_probe(void *drvdata, unsigned long *choices)
++{
++	set_bit(PLATFORM_PROFILE_QUIET, choices);
++	set_bit(PLATFORM_PROFILE_BALANCED, choices);
++	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
++
++	return 0;
++}
++
++static int acer_aspire14_profile_get(struct device *dev,
++				     enum platform_profile_option *profile)
++{
++	struct acer_aspire14_data *data = dev_get_drvdata(dev);
++	u8 mode;
++	int ret;
++
++	/*
++	 * hwmon callbacks are serialized by the hwmon lock, but platform
++	 * profile callbacks are only serialized by profile_lock. Take the
++	 * hwmon lock as well to protect the shared EC buffer.
++	 */
++	guard(hwmon_lock)(data->hwmon_dev);
++
++	ret = acer_aspire14_exchange(data, ACER_ASPIRE14_CMD_PERF_MODE,
++				     ACER_ASPIRE14_OP_GET, 0);
++	if (ret)
++		return ret;
++
++	mode = data->buf[ACER_ASPIRE14_MODE_OFFSET];
++
++	switch (mode) {
++	case ACER_ASPIRE14_MODE_SILENT:
++		*profile = PLATFORM_PROFILE_QUIET;
++		break;
++	case ACER_ASPIRE14_MODE_NORMAL:
++		*profile = PLATFORM_PROFILE_BALANCED;
++		break;
++	case ACER_ASPIRE14_MODE_PERFORMANCE:
++		*profile = PLATFORM_PROFILE_PERFORMANCE;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int acer_aspire14_profile_set(struct device *dev,
++				     enum platform_profile_option profile)
++{
++	struct acer_aspire14_data *data = dev_get_drvdata(dev);
++	u8 mode;
++
++	switch (profile) {
++	case PLATFORM_PROFILE_QUIET:
++		mode = ACER_ASPIRE14_MODE_SILENT;
++		break;
++	case PLATFORM_PROFILE_BALANCED:
++		mode = ACER_ASPIRE14_MODE_NORMAL;
++		break;
++	case PLATFORM_PROFILE_PERFORMANCE:
++		mode = ACER_ASPIRE14_MODE_PERFORMANCE;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	/* Serialize with hwmon reads; see acer_aspire14_profile_get(). */
++	guard(hwmon_lock)(data->hwmon_dev);
++
++	return acer_aspire14_exchange(data, ACER_ASPIRE14_CMD_PERF_MODE,
++				      ACER_ASPIRE14_OP_SET, mode);
++}
++
++static const struct platform_profile_ops acer_aspire14_profile_ops = {
++	.probe = acer_aspire14_profile_probe,
++	.profile_get = acer_aspire14_profile_get,
++	.profile_set = acer_aspire14_profile_set,
++};
++#endif
++
+ static const struct dmi_system_id acer_aspire14_dmi_table[] = {
+ 	{
+ 		.matches = {
+@@ -144,7 +261,6 @@ static int acer_aspire14_probe(struct hid_device *hdev,
+ 			       const struct hid_device_id *id)
+ {
+ 	struct acer_aspire14_data *data;
+-	struct device *hwmon_dev;
+ 	long rpm;
+ 	u32 report_len;
+ 	int ret;
+@@ -187,15 +303,37 @@ static int acer_aspire14_probe(struct hid_device *hdev,
+ 	else
+ 		hid_dbg(hdev, "initial fan speed %ld RPM\n", rpm);
+ 
+-	hwmon_dev =
++	data->hwmon_dev =
+ 		hwmon_device_register_with_info(&hdev->dev, "aspire14_ec", data,
+ 						&acer_aspire14_chip_info, NULL);
+-	if (IS_ERR(hwmon_dev)) {
+-		ret = PTR_ERR(hwmon_dev);
+-		hid_warn(hdev, "failed to register hwmon: %pe\n", hwmon_dev);
++	if (IS_ERR(data->hwmon_dev)) {
++		ret = PTR_ERR(data->hwmon_dev);
++		hid_warn(hdev, "failed to register hwmon: %pe\n",
++			 data->hwmon_dev);
+ 		goto stop;
+ 	}
+-	data->hwmon_dev = hwmon_dev;
++
++#if IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE)
++	/*
++	 * The platform profile core is not initialized when ACPI is disabled
++	 * at boot; registering would touch the missing ACPI kobject. Skip it
++	 * and keep the fan sensor working.
++	 */
++	if (!acpi_disabled) {
++		data->ppdev =
++			platform_profile_register(&hdev->dev,
++						  "acer-aspire14-ec",
++						  data,
++						  &acer_aspire14_profile_ops);
++		if (IS_ERR(data->ppdev)) {
++			ret = PTR_ERR(data->ppdev);
++			hid_warn(hdev, "failed to register platform profile: %pe\n",
++				 data->ppdev);
++			hwmon_device_unregister(data->hwmon_dev);
++			goto stop;
++		}
++	}
++#endif
+ 
+ 	return 0;
+ 
+@@ -208,8 +346,16 @@ static void acer_aspire14_remove(struct hid_device *hdev)
+ {
+ 	struct acer_aspire14_data *data = hid_get_drvdata(hdev);
+ 
+-	if (data && data->hwmon_dev)
+-		hwmon_device_unregister(data->hwmon_dev);
++	/*
++	 * Tear down in reverse order of registration: the profile handler and
++	 * the hwmon device both talk to the EC, so both must be gone before
++	 * hid_hw_stop(). This cannot use devm because devres is released only
++	 * after .remove() returns, once HID has already been stopped.
++	 */
++#if IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE)
++	platform_profile_remove(data->ppdev);
++#endif
++	hwmon_device_unregister(data->hwmon_dev);
+ 	hid_hw_stop(hdev);
+ }
+ 
+@@ -251,5 +397,5 @@ late_initcall(acer_aspire14_init);
+ module_exit(acer_aspire14_exit);
+ 
+ MODULE_AUTHOR("Ethan Jimmy <duhxu0@gmail.com>");
+-MODULE_DESCRIPTION("Acer Aspire 14 AI EC fan driver");
++MODULE_DESCRIPTION("Acer Aspire 14 AI EC driver");
+ MODULE_LICENSE("GPL");
+
+base-commit: cc857992480e1d4a9a945bbdcc3c63770cac488e
+-- 
+2.98.0
+
