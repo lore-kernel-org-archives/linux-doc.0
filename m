@@ -1,108 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622726;
-	b=HXMyGDj4TxvopvQbYDDFMHNyStt+qv+ehA06+6fzu1qyR93o1sM9lHj5TOq2wB9vGJWz
-	 Ywm/ATozgkqUyqgPEwteaO7XbuOP2kf/mUdK1WulqrLU2KluHOmerMeR6yfoGRuBIEf7z
-	 4D4Cq2EMIbBOMslyLdFVFBHUQOHifKmTRQTzuFfp7B9Wy64pFmPfhCQpOIZdkt2jMtb2z
-	 VTrC0U2iDVSr9licHSJAr+SlIz99ZOAGaQBRLBcL5G2boL2n+HuO4y6kH6Em0Os5SD++V
-	 VOc4aV7+MTc8JHwqNzR+6U5fyPgCjnlrQcGF8D4uPICZA0Vi1GUtMBrv36o6VJvkl6w==
+	t=1798622759;
+	b=LuN+C9Y6NlWSz8ouAqwLs3AWPvJCJeH1fMNmHQfD/BnwIue7BuYo1bN9IfFT3Gr5TPTI
+	 G9j3QoEc3dfOIFD+rwS84BlGmSt4+3oyCKpaxhsYzQxdRIb6ePcHjCydiYietX2/afOou
+	 HqQYZOwVke0mN9o2zWAUQdxZ6gOBZIWMF3BCzwnrc6jXhSmqZYEhnwuwAPBMujcrCbi2t
+	 YDpX1GeHPuMFI1VQM4jJ+K5m3cAyRsjKb+9XhJ5hGs6DwhDBkmCLs37JKmodaPUtkuVU0
+	 N/Cwy5RQSvRapO4aLkEyvpMvvj80+tI9la+dmxS7DH8QXvG4HFL9pS14zHv6bA0h+1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622759;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
 	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UTaBt9FccPouBLnjqqjnpjXbNcK7cEBSGqYGcrqIDbY=;
-	b=b878xop/PzgBX3gobN4x1gbPy9Vl+XdALOqP+BBwAjHMGrQ/ZNGgCYFdM6IHuZJJiDuL
-	 A04bCxnXGr/O1bP9wr+LVI8IBHubU0KbMNQ6KmdjOlQ/2Qk2k+iMb3fhc/pm8V0y+FNMI
-	 YPDSrQ8O2tZN6dXKuRWaAnzTPaLCzJW3+vb86W/LvWGAw4PEUXqY5fNLEqKcl+tLvPqjK
-	 RSmcuMncHVf3sYX+dB7kyOkiC915bv7CiqL6Rx5ek/y68Eiv29bq2NhpX98H6lcv04e7m
-	 TwmBMcO8BXHxtM4TwJaYTmObJ0951/jMFin/K8j3VYjObcYr/lm2bKoG2wVm2yvBeKg==
+	bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
+	b=rYaLEWlN3F7qjEIsDh6bTkzJy1J08Thg2rjIqefc3pKMQ+dyXWgyxqpQgnwOtUpJbNnC
+	 OpNhYoQYx1mAvTqcee7MOw5E9xQKqWo5dmB9QDGwWrYHd37ZFDTcVrkwnzqswSJbjnQHe
+	 QVPbEJVBrkPQEE3Piw6jMIqYiZXU4tm2UT3NT6StqiZ8PScxE0aK0gJHKfGOVPXMfD0hh
+	 ITnE1U22MHtDaTr8Ble4DWFS72RIKsRV1HDbnQ8ElywDb2zSf++q3p8kif23wuWfWaOJ2
+	 zfBMksvYJu+UbvifkwHE4n8eTXun82WtntEjew308PVLanMKE5Rpp5FEKnsQDKRsh0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TLAJ1r31;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Dx6jTvMU;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WMOmyxlB;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=daP1LuIs;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1F3606A687
-	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 09:25:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E1F3606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF7D606A689
+	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 09:25:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF7D606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TLAJ1r31;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Dx6jTvMU
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WMOmyxlB;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=daP1LuIs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798622725;
+	s=mimecast20190719; t=1798622757;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=UTaBt9FccPouBLnjqqjnpjXbNcK7cEBSGqYGcrqIDbY=;
-	b=TLAJ1r316G7AYcc9vf4QvF/kEEAnbWV7lff076ZBuuKMS6P5Q32e59e4V/TNHLDMMZSm3W
-	I/Kyyri0FlE2DgJ7SN9GED88S8qWPH+dOY+3tY7gsr2zu2WUcYsdf6AJsvpukHf7H4DTGx
-	CKsho0BnnXNoGAEFAga1QSF12yh+rfE=
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
- [209.85.214.200]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
+	b=WMOmyxlBotkrxaurBwL3pY2d9/+Ex3MRPSHkqPInHoXSn3a4O5Q8FWQ06BrFlsjhnszSgd
+	/lGvUmWQlaT2iGrwosjAq+Kdy7XfKFx7a6baeBV7a5YrIwYpMpIsHPLzEIqhNZCWw/30X7
+	JT+9+Cy+ltmIa0Xcq9Y2A273z5Ijh3A=
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
+ [209.85.210.197]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-692-SWQoNDlANc2ccwwnJq3GYQ-1; Wed, 30 Dec 2026 09:25:23 +0000
-X-MC-Unique: SWQoNDlANc2ccwwnJq3GYQ-1
-X-Mimecast-MFC-AGG-ID: SWQoNDlANc2ccwwnJq3GYQ_1798622722
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f71af31576so64662575ad.3
-        for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 01:25:22 -0800 (PST)
+ us-mta-421-bxfqyFajMne7-AxUxloUwQ-1; Wed, 30 Dec 2026 09:25:55 +0000
+X-MC-Unique: bxfqyFajMne7-AxUxloUwQ-1
+X-Mimecast-MFC-AGG-ID: bxfqyFajMne7-AxUxloUwQ_1798622754
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8ea828e2415so4132727b3a.1
+        for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 01:25:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798622722; x=1799227522; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1798622754; x=1799227554; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UTaBt9FccPouBLnjqqjnpjXbNcK7cEBSGqYGcrqIDbY=;
-        b=Dx6jTvMUDYuDHg8fesbnacBJl0R5wdPoQ4RNyQPCI+JSuXol1PlorBkhdc7sC8Odb8
-         665Lxz4F5Fmgf4s7AUHLTwtJDw2GpbDsaP1eGnyXZ+MUr+89zfByAAcwxuklx2NxXMZy
-         YUVxIn4YMCuJrYcbya81/SnCCnyFj4V9TO/S4HOebikNLTISb7kAwNu+6Wrwh8DvIcE8
-         DbLDlVjNBUCXwaFYfzx3ljsBUz20nYq+3ic2QZlbf4g6Q+46zz/m1rJP4Sa4AJQUipsh
-         Eohuq2TNX3gKgGwiCS9MDqCl1fd2gCQCyYBTzyTnC31b8bZpV3NKA7EJSgVS4ddPv9Wu
-         omvg==
+        bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
+        b=daP1LuIs5O+Lw3BZCWUTspMt2a2nUX0A3BD/2kYlxWETkj/5NOTAUAyiBtmZ6uqtVC
+         Mox1xxtqyw1sicmn3Wjn9EvKSUBIL1vRpd+eGx3WERxsQ5IKTjP/uilFQao2VwO/17Bl
+         /iWFt7CP/X0tv8+UM3sZlcIbYr0pjih3oSu6KaVb6cdFG7yJFbrlX7wbqoFIXyhuD1r6
+         SsysDDUuR80RKih3aIGeA4mPmvrSDYtx/sBdwjsvUtCzyHj4aPRw2swb5ShxXVFisK6W
+         DRRrGbgMe0L0Kxqp+jLpAz8ihvyDxEcJDIBJrpHFNJGd3YWnO5kg2UgYke5JNXkvOtuJ
+         /LYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622722; x=1799227522;
+        d=1e100.net; s=20260707; t=1798622754; x=1799227554;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UTaBt9FccPouBLnjqqjnpjXbNcK7cEBSGqYGcrqIDbY=;
-        b=VeGX9jueCYJ/lH8ZhOR+/CzDIkBy8oPdI40HD2YCdJrXetqexsjR1jpzKKVbdwRXOs
-         X3A/+O8FT+qlSx/GgHFIk+qleQaaxhLMg/LCu//Fw0c3tOJWNamm1LTZyUaUww5FZK0t
-         9lD2DA5Hj6+AxVu1UyR9mjfvO8ZeD1mQe4OyOrOQ8hETcCUa+QflpvxgRTpiK7Ss0eMt
-         J3YJKAUP6u6YGlH2BtjxlnWKeXFwslFjl60w8Ez9vo9UHO10p1pJ9cENM4U8eno+dJXG
-         F3pLgUneNCD+SNlEeWLqRmZt59uV+ScXyjGABXsSg6jIrDYxwDoZvm2uMK6i2MW3tjIp
-         nFdg==
-X-Forwarded-Encrypted: i=1; AL+hErH+R0rWv/6s0XxhXDu0ZkQXfycZu2aas5hQGBN1i1ODdSVG7VGaz+4bHd/l3eKSgd5/C+efUDqcI2c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXMWJy6FajgDZsscuaNisTX1jlJ1HesmH4j8mBNrwq5WPCUZvc
-	DONxteibsDSPiHggBdQcqs3TGrimmpDAS8WSESsGyJMwnTcFZLrrn1Gg2gAICaZcteQdTmUw7Cg
-	A5vNNjeyUwX7n/N6sLi308cz4fDQXrAhPdi9WDltGMxhxAXe8HF0j1aLsPaNUHg==
-X-Gm-Gg: AZFdTZdLkWlWDkaxiY5ldG15zVvoQzpwsSAEcuFF1G7aAGcEe9+deMN4JN7WQHrJvW0
-	iTSCivF9sVg2WKCykpCBNwnhXjltyXg2Y97JApGwX3bV40V+KBm4UfoqPVB+Li/d6gZgpBNIeFX
-	+SNJvRFmm8XdRKjSRDVet9579CN7YGIHL4DbsEjQgWjV23lJRqrsowxauTJa2IFvvXLz0SCHl+D
-	31h0CYz9I632FblrpuQdqvlV7MZf3YeyWIkKeB6Gzk62yKzZ1DBpZ2aCRMSaSFBrTHjV17ZmJxX
-	pHUC8msyJbxqXTQ71oilLjpYob95K+WEHsI0D1sDL3l11bTX9l+xfly49vBph7anDzyJ+HfYqoR
-	3EO30J3Cms4CmwbOv5wtop9n9zTRb5Sy49MSLf1jzJxNCO/YS5zrfbW8NkSJM1d8eCaX4NChpyE
-	BFGxWaFqjH1pO4kzupSqi7Ly50QoM5yTdPPhVk74z1w3KTyA6KNQgd/Uw=
-X-Received: by 2002:a17:903:1905:b0:2f7:e9b2:5b4d with SMTP id d9443c01a7336-2f7e9b262a2mr119212005ad.10.1798622721870;
-        Wed, 30 Dec 2026 01:25:21 -0800 (PST)
-X-Received: by 2002:a17:903:1905:b0:2f7:e9b2:5b4d with SMTP id d9443c01a7336-2f7e9b262a2mr119211685ad.10.1798622721383;
-        Wed, 30 Dec 2026 01:25:21 -0800 (PST)
+        bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
+        b=QQNfPqEPHFAihbywXC4AINNyuLUhJzyp7irQ2w5+zQHYHU1tnMZ9VEcsCS6WbieQPQ
+         tZrXvL8nPr2sAgIHNjIH/yVA6w6gs6kWm77RpIVgmoZ6OEMgmPZbBNYTIKTmqGZKJDSH
+         l9CU10Cc7V+WARwkume+362eMMSVVNdC8hftJ9JPx7Ufu0PIS+mjyyXA3OafRiY36bNH
+         mxmaR6zGo1IsVKVPpNzGBK+Vb2J5laQUbqCklApmdr+UIwdsls7OpB9WprB2zUyizwsX
+         iJ8H8anImpzCGeL4Y9GAySApBhASFeaU9Suetjj/5So6Nabpkg+C0g6Oismcn3k9HuPp
+         10Cg==
+X-Forwarded-Encrypted: i=1; AL+hErHkNRZ9BO52jBkrQIqO9HsV/t28JAuzIDObkykSl42uwgYoKUTVfBAbgGivE6CWhtKN9hDQlvpIKKs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAl2meUDDg3iQXUULVLKjpkuA0dsgOOAvtqeapgctYHh/oR1Ti
+	e9YJlEH7ZcYjenHCl5t16H+vs7NzVEAjg4AmEupDwLftHDS540RiOn1zo63UeGkLxq0hRtakruJ
+	AUPHjrAsSfl2MrqVfgepUtn7neifacqe883JZhC6tQ3E36ETcmaULRTTJqUUEyQ==
+X-Gm-Gg: AZFdTZe/36ByCWPv6Q0Jw/nGWz9YYzmy36bCQdoHHYtDbl7jnvcQCD8edElHtiDDFxq
+	Ln5lfbYUq5xqvJ2UCs7pkcIlWzG/oAatr9tAZh/cScfn9Wy7TbhsgwRGJ8tI98ppJG9i7bIJ9H9
+	AH28MBI7xDk7ohsNpQ3ScmS8jbmzgGveY51piTjIqO3WzorPFQmhlrAij2p4yyGPt3uoPLVKGNB
+	JUwv1bAZOPg0MfIEnfhx4iQc8uO693g8es8Fbj6Y5glp0Q+KfLByJgY5I1rJqGTcGQqFh20uvee
+	XjLtsxqIvv9OWT0PMbbsW1mXlGBdqjEl5FcITkWMaQqlolQ5AqLeaYZJZIV2Sppd2imPuTMaMYS
+	IXC1zjDVaKBYhI9QH5fJXMBDJva64OL83VMm/I/9FuRf4BymK5JqOYXM8eyvfjXjjItIGRxvxbb
+	4RA/jc7/PSDtoyuNhTjcMytIOyo+d/fjhNVyd/WpYbfXlwqEqhDg9hpLg=
+X-Received: by 2002:a05:6a00:801a:b0:8f2:406f:9a91 with SMTP id d2e1a72fcca58-8f274d87c41mr19572908b3a.33.1798622754272;
+        Wed, 30 Dec 2026 01:25:54 -0800 (PST)
+X-Received: by 2002:a05:6a00:801a:b0:8f2:406f:9a91 with SMTP id d2e1a72fcca58-8f274d87c41mr19572887b3a.33.1798622753770;
+        Wed, 30 Dec 2026 01:25:53 -0800 (PST)
 Received: from ?IPV6:2401:4900:1cc5:c01a:49d5:9548:e34f:8f57? ([2401:4900:1cc5:c01a:49d5:9548:e34f:8f57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f792a6050dsm151489215ad.5.2026.12.30.01.25.12
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fd41sm23818708b3a.50.2026.12.30.01.25.44
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 01:25:20 -0800 (PST)
-Message-ID: <12d2b189-5b10-4b5d-9c01-acbbab9f5afb@redhat.com>
-Date: Wed, 30 Dec 2026 14:55:10 +0530
+        Wed, 30 Dec 2026 01:25:53 -0800 (PST)
+Message-ID: <f4d1b9f8-cbb5-42d4-9444-4fb8f51de998@redhat.com>
+Date: Wed, 30 Dec 2026 14:55:43 +0530
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -113,8 +113,8 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 7/8] liveupdate: expose the sequence number for
- consecutive live updates
+Subject: Re: [PATCH v4 8/8] selftests/liveupdate: check handover revival,
+ sequence and memory stats
 To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
  Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>
 Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
@@ -129,122 +129,224 @@ Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
  kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
  sashiko-bot@kernel.org
 References: <cover.1798561164.git.chris@chrisdown.name>
- <2682c6cf962dd8423b5d49d63a38130cebc72f73.1798561164.git.chris@chrisdown.name>
+ <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
 Content-Language: en-US
 From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <2682c6cf962dd8423b5d49d63a38130cebc72f73.1798561164.git.chris@chrisdown.name>
+In-Reply-To: <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 29/12/26 9:50 pm, Chris Down wrote:
-> Export LUO's live update sequence number, so that fleet monitoring can
-> compare hosts on their first live update with hosts that have been
-> through several.
+> Extend the handover stats test to cover the new files. On the first
+> boot, kho/incoming/state should be none, liveupdate_num 0, and both KHO
+> sizes 0. After the kexec, the handover should be revived and
+> liveupdate_num should be 1.
 > 
-> We want this because some bugs, like memory corruption, may only show up
-> after several live updates in a row.
-> 
-> LUO already logs the number when it boots after a live update, but our
-> collector can't rely on kernel logs from every host. Add it as
-> incoming/liveupdate_num, next to the incoming state.
+> restored_size should grow by at least a page each time a memfd is
+> retrieved or dropped. The memfd in the unclaimed session is retrieved
+> last, once everything else is done.
 > 
 > Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 > Signed-off-by: Chris Down <chris@chrisdown.name>
 Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 
 > ---
->  Documentation/ABI/testing/sysfs-kernel-liveupdate | 9 +++++++++
->  Documentation/userspace-api/liveupdate.rst        | 2 ++
->  kernel/liveupdate/luo_core.c                      | 5 +++++
->  kernel/liveupdate/luo_internal.h                  | 2 ++
->  kernel/liveupdate/luo_sysfs.c                     | 8 ++++++++
->  5 files changed, 26 insertions(+)
+>  .../selftests/liveupdate/luo_handover_stats.c | 78 ++++++++++++++++---
+>  1 file changed, 69 insertions(+), 9 deletions(-)
 > 
-> diff --git a/Documentation/ABI/testing/sysfs-kernel-liveupdate b/Documentation/ABI/testing/sysfs-kernel-liveupdate
-> index 26f27c94990b..3d222c49d1f7 100644
-> --- a/Documentation/ABI/testing/sysfs-kernel-liveupdate
-> +++ b/Documentation/ABI/testing/sysfs-kernel-liveupdate
-> @@ -24,6 +24,15 @@ Description:	read only
->  		the underlying KHO handover.
->  Users:		system monitoring
+> diff --git a/tools/testing/selftests/liveupdate/luo_handover_stats.c b/tools/testing/selftests/liveupdate/luo_handover_stats.c
+> index 4c23ad0c140d..8e6ca20448b8 100644
+> --- a/tools/testing/selftests/liveupdate/luo_handover_stats.c
+> +++ b/tools/testing/selftests/liveupdate/luo_handover_stats.c
+> @@ -10,6 +10,7 @@
+>  #include <libliveupdate.h>
 >  
-> +What:		/sys/kernel/liveupdate/incoming/liveupdate_num
-> +Date:		Dec 2026
-> +Contact:	liveupdate@lists.linux.dev
-> +Description:	read only
-> +		LUO sequence number passed by the previous kernel. Reads 0
-> +		if no LUO state was handed over, 1 after the first live
-> +		update in a sequence, and increments with each update.
-> +Users:		system monitoring
-> +
->  What:		/sys/kernel/liveupdate/incoming/sessions/count
->  What:		/sys/kernel/liveupdate/incoming/files/count
->  Date:		Dec 2026
-> diff --git a/Documentation/userspace-api/liveupdate.rst b/Documentation/userspace-api/liveupdate.rst
-> index d9d7b5f9a39b..1093406743d5 100644
-> --- a/Documentation/userspace-api/liveupdate.rst
-> +++ b/Documentation/userspace-api/liveupdate.rst
-> @@ -50,6 +50,8 @@ Monitoring
+>  #define LUO_DIR "/sys/kernel/liveupdate/"
+> +#define KHO_INCOMING_DIR "/sys/kernel/kho/incoming/"
 >  
->  ``/sys/kernel/liveupdate/incoming`` allows monitoring of incoming session
->  and file retrievals without opening ``/dev/liveupdate``.
-> +``incoming/liveupdate_num`` gives the LUO sequence number for the current
-> +boot.
->  See Documentation/ABI/testing/sysfs-kernel-liveupdate for the sysfs ABI.
+>  #define SESSION_CLAIMED "stats-claimed"
+>  #define SESSION_UNCLAIMED "stats-unclaimed"
+> @@ -34,13 +35,13 @@ static struct {
+>  	unsigned long long files;
+>  } before_open;
 >  
->  See Also
-> diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
-> index 27289ad969d2..1f526b445453 100644
-> --- a/kernel/liveupdate/luo_core.c
-> +++ b/kernel/liveupdate/luo_core.c
-> @@ -212,6 +212,11 @@ static int __init luo_late_startup(void)
->  }
->  late_initcall(luo_late_startup);
->  
-> +u64 luo_liveupdate_num(void)
-> +{
-> +	return luo_global.liveupdate_num;
-> +}
-> +
->  /* Public Functions */
->  
->  /**
-> diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_internal.h
-> index d25ea4be76b9..24e488d0614e 100644
-> --- a/kernel/liveupdate/luo_internal.h
-> +++ b/kernel/liveupdate/luo_internal.h
-> @@ -118,6 +118,8 @@ struct luo_incoming {
->  
->  extern struct luo_incoming luo_incoming;
->  
-> +u64 luo_liveupdate_num(void);
-> +
->  static inline struct liveupdate_session *luo_session_from_file_set(struct luo_file_set *file_set)
+> -static void read_luo(const char *name, char *buf, size_t len)
+> +static void read_sysfs(const char *dir, const char *name, char *buf, size_t len)
 >  {
->  	struct luo_session *session;
-> diff --git a/kernel/liveupdate/luo_sysfs.c b/kernel/liveupdate/luo_sysfs.c
-> index ab3f0f84b49a..a3adb3a7aa5a 100644
-> --- a/kernel/liveupdate/luo_sysfs.c
-> +++ b/kernel/liveupdate/luo_sysfs.c
-> @@ -23,8 +23,16 @@ static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
+>  	char path[128];
+>  	ssize_t n;
+>  	int fd;
+>  
+> -	snprintf(path, sizeof(path), LUO_DIR "%s", name);
+> +	snprintf(path, sizeof(path), "%s%s", dir, name);
+>  	fd = open(path, O_RDONLY);
+>  	if (fd < 0)
+>  		fail_exit("open %s", path);
+> @@ -60,6 +61,11 @@ static void read_luo(const char *name, char *buf, size_t len)
+>  		buf[n - 1] = '\0';
 >  }
->  static struct kobj_attribute state_attr = __ATTR_RO(state);
 >  
-> +static ssize_t liveupdate_num_show(struct kobject *kobj,
-> +				   struct kobj_attribute *attr, char *buf)
+> +static void read_luo(const char *name, char *buf, size_t len)
 > +{
-> +	return sysfs_emit(buf, "%llu\n", luo_liveupdate_num());
+> +	read_sysfs(LUO_DIR, name, buf, len);
 > +}
-> +static struct kobj_attribute liveupdate_num_attr = __ATTR_RO(liveupdate_num);
 > +
->  static struct attribute *incoming_attrs[] = {
->  	&state_attr.attr,
-> +	&liveupdate_num_attr.attr,
->  	NULL
->  };
+>  static void expect_state(const char *state, const char *expected)
+>  {
+>  	if (strcmp(state, expected))
+> @@ -67,13 +73,13 @@ static void expect_state(const char *state, const char *expected)
+>  				   expected);
+>  }
 >  
+> -static unsigned long long read_number(const char *name)
+> +static unsigned long long read_number(const char *dir, const char *name)
+>  {
+>  	unsigned long long val = 0;
+>  	char buf[32];
+>  	char *p;
+>  
+> -	read_luo(name, buf, sizeof(buf));
+> +	read_sysfs(dir, name, buf, sizeof(buf));
+>  	for (p = buf; *p >= '0' && *p <= '9'; p++) {
+>  		if (val > (ULLONG_MAX - (*p - '0')) / 10)
+>  			break;
+> @@ -81,19 +87,45 @@ static unsigned long long read_number(const char *name)
+>  	}
+>  	if (p == buf || *p)
+>  		ksft_exit_fail_msg("%s%s reads '%s', not a 64-bit unsigned number\n",
+> -				   LUO_DIR, name, buf);
+> +				   dir, name, buf);
+>  	return val;
+>  }
+>  
+>  static void expect_count(const char *name, unsigned long long expected)
+>  {
+> -	unsigned long long val = read_number(name);
+> +	unsigned long long val = read_number(LUO_DIR, name);
+>  
+>  	if (val != expected)
+>  		ksft_exit_fail_msg("%s is %llu, expected %llu\n", name, val,
+>  				   expected);
+>  }
+>  
+> +static void expect_kho_state(const char *expected)
+> +{
+> +	char state[16];
+> +
+> +	read_sysfs(KHO_INCOMING_DIR, "state", state, sizeof(state));
+> +	if (strcmp(state, expected))
+> +		ksft_exit_fail_msg("kho/incoming/state is '%s', expected '%s'\n",
+> +				   state, expected);
+> +}
+> +
+> +static unsigned long long kho_size(const char *name)
+> +{
+> +	return read_number(KHO_INCOMING_DIR, name);
+> +}
+> +
+> +static unsigned long long expect_more_restored(unsigned long long prev)
+> +{
+> +	unsigned long long restored = kho_size("restored_size");
+> +
+> +	if (restored < prev + getpagesize() ||
+> +	    restored > kho_size("preserved_size"))
+> +		ksft_exit_fail_msg("restored_size went from %llu to %llu\n",
+> +				   prev, restored);
+> +	return restored;
+> +}
+> +
+>  static void expect_counts(unsigned long long retrieved,
+>  			  unsigned long long dropped)
+>  {
+> @@ -118,8 +150,8 @@ static void read_before_open(void)
+>  	}
+>  
+>  	read_luo("incoming/state", before_open.state, sizeof(before_open.state));
+> -	before_open.sessions = read_number("incoming/sessions/count");
+> -	before_open.files = read_number("incoming/files/count");
+> +	before_open.sessions = read_number(LUO_DIR, "incoming/sessions/count");
+> +	before_open.files = read_number(LUO_DIR, "incoming/files/count");
+>  }
+>  
+>  static void expect_before_open(const char *state, unsigned long long sessions,
+> @@ -145,6 +177,10 @@ static void run_stage_1(int luo_fd)
+>  
+>  	ksft_print_msg("[STAGE 1] Checking state on a cold boot...\n");
+>  	expect_before_open("none", 0, 0);
+> +	expect_count("incoming/liveupdate_num", 0);
+> +	expect_kho_state("none");
+> +	if (kho_size("preserved_size") || kho_size("restored_size"))
+> +		ksft_exit_fail_msg("KHO sizes aren't 0 on a cold boot\n");
+>  
+>  	create_state_file(luo_fd, STATE_SESSION_NAME, STATE_MEMFD_TOKEN, 2);
+>  
+> @@ -178,11 +214,16 @@ static void run_stage_1(int luo_fd)
+>  
+>  static void run_stage_2(int luo_fd, int state_session_fd)
+>  {
+> -	int claimed_fd, err, mfd, stage;
+> +	int claimed_fd, unclaimed_fd, err, mfd, stage;
+> +	unsigned long long restored;
+>  
+>  	ksft_print_msg("[STAGE 2] Checking state before and after the first open...\n");
+>  	expect_before_open("pending", 3, 4);
+>  	expect_counts(0, 0);
+> +	expect_count("incoming/liveupdate_num", 1);
+> +	expect_kho_state("revived");
+> +	if (!kho_size("preserved_size"))
+> +		ksft_exit_fail_msg("kho/incoming/preserved_size is 0\n");
+>  
+>  	restore_and_read_stage(state_session_fd, STATE_MEMFD_TOKEN, &stage);
+>  	if (stage != 2)
+> @@ -197,6 +238,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
+>  	if (claimed_fd < 0)
+>  		fail_exit("luo_retrieve_session for '%s'", SESSION_CLAIMED);
+>  
+> +	restored = kho_size("restored_size");
+>  	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
+>  				       MFD_RETRIEVED_DATA);
+>  	if (mfd < 0)
+> @@ -204,6 +246,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
+>  			  MFD_RETRIEVED_TOKEN);
+>  	close(mfd);
+>  	expect_counts(2, 0);
+> +	restored = expect_more_restored(restored);
+>  
+>  	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
+>  				       MFD_RETRIEVED_DATA);
+> @@ -225,6 +268,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
+>  	close(claimed_fd);
+>  
+>  	expect_counts(2, 1);
+> +	expect_more_restored(restored);
+>  
+>  	ksft_print_msg("[STAGE 2] Finishing the state session...\n");
+>  	if (luo_session_finish(state_session_fd) < 0)
+> @@ -233,6 +277,22 @@ static void run_stage_2(int luo_fd, int state_session_fd)
+>  
+>  	/* Finishing the state session must not drop anything. */
+>  	expect_counts(2, 1);
+> +	restored = kho_size("restored_size");
+> +
+> +	ksft_print_msg("[STAGE 2] Retrieving the memfd in '%s'...\n",
+> +		       SESSION_UNCLAIMED);
+> +	unclaimed_fd = luo_retrieve_session(luo_fd, SESSION_UNCLAIMED);
+> +	if (unclaimed_fd < 0)
+> +		fail_exit("luo_retrieve_session for '%s'", SESSION_UNCLAIMED);
+> +	mfd = restore_and_verify_memfd(unclaimed_fd, MFD_UNCLAIMED_TOKEN,
+> +				       MFD_UNCLAIMED_DATA);
+> +	if (mfd < 0)
+> +		fail_exit("restore_and_verify_memfd for token %#x",
+> +			  MFD_UNCLAIMED_TOKEN);
+> +	close(mfd);
+> +	close(unclaimed_fd);
+> +	expect_counts(3, 1);
+> +	expect_more_restored(restored);
+>  
+>  	ksft_print_msg("\n--- HANDOVER STATS TEST PASSED ---\n");
+>  }
 
 -- 
 Regards,
