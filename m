@@ -1,45 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584095;
-	b=SeAzaGrRKxs2jgrAnjGkBtvzHOI1UgPQufGX3fSULUzB+dnEWkOIcpzJLEkPsqCAZdJz
-	 YUXzBizPE4W1fUNRD2W1x0eOef1gTVtjkremoo4l0V7zxX240YgCGp545AWHIAzLoiFNI
-	 Nm6ngm788x9Z+nax7c2Tm3FrRntA1pOt881zxHOzhDKaza4/3VlDQIU4WCCetT6O7Onxm
-	 G9ApmBro9IxT7FDyMb0O1grSGDxYtDLFVKmAxKoxdmg4lcXc0xahBQBAyJo2OLuX2jTu7
-	 QvH6sj5jSrxFIK/TlpBQACdG9SB8YdtmMulvWKyHX2P//PLVIB9MsYAI1nIr2/UXFOQ==
+	t=1798594583;
+	b=h4qanNOxFWwk0Ry/wGwuAegd5yC295Es2lhVIHA8ZHqp29MVJzdxwDGmOXmdVndoLa++
+	 Lnb3vhCtQqcR51avwoSloETMJkiA/QInPnYoNLmlR/LyoD4vqtoUzRM7WR1jTSJUQ84mM
+	 KiOZhlbOYuSAB4D42Fnp2jAJZvG0NUsBdtLk9x78iN5oFR5XheYLo81O503mLe5g/do3+
+	 2m/wIPr378I5uvMwBtI2lPvlCugQah8vgTWhNFINhlVVp3VbTh6Q6feu+vmlHKhDz+Q6u
+	 4jza1StBve0eb5QFWCd8yHDo893R3leSWKSPxc6CLyp0GCvFeX/Ups67ZpzcDVIPeFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584095;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=fuDgx31jkL71s1tAYT2h/odqskrRp5vHE2IEvfR96Xg=;
-	b=kApihUcTHqh7zUZPdALL1Z/XA9ioMzxGlLOXdd9EAkpGSwJu7bpghv+LoxJScmdXzQWu
-	 khp4WM57LxBuEv55esTJNkTVidl0QDDs2/3WyxlNO6d+cRSSpLYRZxMQ68APFsKhDqUwe
-	 9O8HYJdgqLgdeUdT75qEvkWicyGVQddHybeHJw0jfe02loh8xBlbdtud6GoL1alrLwW9Q
-	 mwhDJ9sVj7RCY3a/pdsoLVPQpnwSrms0XkpNdG9g3VC7uWuHwdGCXWo9LDLKmBNv7vG0t
-	 4uCR8kXeLkDnA1Y2E3ZUhJSZyw9/nt+2thfsL7MRSOlQVPMLwU4TCyyFzN/ND0VHfwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798594583;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YXVsbpPdP3ttlkf6A6zx0JfapNaD79u7MGHxIjdzZXM=;
+	b=4aM9bydwDc6SGh7nsvYpnnVocdjCEbhk1Fsasfmfvsmg6dzMSyOFzpksPTVpQNKJbCcs
+	 mhjCJ38HRyruAWt0meYKxD/s8vT45ghijA1Lnl85DqgfbWvj0Ayw+ac0ceZEB/11vFzTw
+	 V1Oufc7k7PTcEZpNAlqXkYjtdsWcgs8gHfm2/afocylZLDevOVz+fzdTRXDpYeAIJhr49
+	 Y71GM9IX6iYaju/Pg8izVG7H0q+D67eT616LQ7jwxzC49Cc9aVXEQ61Eavb72TMx4A5CY
+	 8X2ZzY5LpFbCZ5Gek9Tq9OWTCX4VvsRfZ/N13VZoaZtWZXN7qcLBM1mxKZ97B6NmpkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPe6eiG4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCXiRHWT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5559E606A335;
-	Tue, 29 Dec 2026 22:41:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A105F606A31F;
+	Wed, 30 Dec 2026 01:36:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPe6eiG4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93FB01F000D9;
-	Tue, 29 Dec 2026 22:41:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCXiRHWT
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 92AE61F000DA;
+	Wed, 30 Dec 2026 01:36:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584094;
-	bh=fuDgx31jkL71s1tAYT2h/odqskrRp5vHE2IEvfR96Xg=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To;
-	b=TPe6eiG4r9SDf/Q/40DCXQggMhMhvYf8PYCocbmNCkdlBPdyJCv46rNgFgn3ADCmq
-	 M7kjmSLrAgokMMSTtcyPhA+AcydGEApblVy6c6T+hbr1Vlju00kKuYWve3zS68Cz4u
-	 t/AflZlJsYv8A8wHuqU2pFtrhoxhLZqsl4xZZLO4h41NrVKjKZ0tsrAqxT+NzSurab
-	 j6CPT5MU8CcH1XlAmieW4FieNnqkZoj9CalhhsyWF2OA+K9pg94LI4fnoXfxcsTYhk
-	 G0tqJK9UgBhsCblmKwskzu2Sfr1vJqQ37U1Qde/wzyIFz2QDTN0a7nm8SG2qekgcVO
-	 nQSJfbv/S+gXA==
+	s=k20260515; t=1798594583;
+	bh=YXVsbpPdP3ttlkf6A6zx0JfapNaD79u7MGHxIjdzZXM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cCXiRHWTwblVsRAoIL0nSyBOjtLDbNKemV6uxYvKgLL+FdUcDEwjdviz0QubStPS6
+	 iq8FV7d82XpYcAbSB6FMJIWgzH69RZX/WscyKTOt/XxqGr5015VvW0bLOePNtrvcXg
+	 t4voo4EMVQDrqQt1BbExStsm+2JFQQTTybT25Lx+gCObs4Kh5KFl7QDMaxakvlkEEA
+	 t66nKlT3PiOngl08z3r1YygKfA04a2n6DSBl1VqrE12oSwfbGwK8GqkPHBOuq0+EsX
+	 SPtk85BSzh+2EhXsvXokIBjXxsKDS7hC6xPu/axIBq4vagOex4YjOi50l44cRn2HxV
+	 MNPpZ3sSJZw+w==
+Date: Wed, 30 Dec 2026 03:36:19 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Hsiu-Chi Tsai <hctsai1006@cs.nycu.edu.tw>
+Cc: dhowells@redhat.com, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, keyrings@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	hctsai@linux.com
+Subject: Re: [PATCH v2] Documentation: keys: fix quota description for
+ process and thread keyrings
+Message-ID: <azRgE2OLhYyut6c0@kernel.org>
+References: <20261228231420.1992325-1-hctsai1006@cs.nycu.edu.tw>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -48,63 +58,52 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 29 Dec 2026 17:41:33 -0500
-Message-Id: <DNXKUM57DP5U.P4N5XX4XX7LB@kernel.org>
-Cc: "Eric Biggers" <ebiggers@kernel.org>, <ksummit@lists.linux.dev>,
- <linux-doc@vger.kernel.org>
-Subject: Re: Acceptance criteria for documentation translations
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>, "Jonathan Corbet"
- <corbet@lwn.net>
-X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
-References: <87jykt5gxw.fsf@trenco.lwn.net> <20261228235326.GM2550@sol>
- <87cxqk3we8.fsf@trenco.lwn.net>
- <CANiq72nRJYEp0O746ckEYL-9qMMVwwDNU3zhx-TOLphJ3UvbEw@mail.gmail.com>
-In-Reply-To: <CANiq72nRJYEp0O746ckEYL-9qMMVwwDNU3zhx-TOLphJ3UvbEw@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228231420.1992325-1-hctsai1006@cs.nycu.edu.tw>
 
-On Tue Dec 29, 2026 at 4:42 PM EST, Miguel Ojeda wrote:
-> On Tue, Dec 29, 2026 at 5:05=E2=80=AFPM Jonathan Corbet <corbet@lwn.net> =
-wrote:
->>
->> A good translation project, among other things, tries to maintain a
->> consistent set of technical terms; machine translations can be much more
->> variable in this regard.
->
-> I think one could have automated translations (at least LLMs can
-> follow a given style, to some degree), while keeping maintainers in
-> the loop and new people still welcome. For instance, it would still be
-> good to review the most important documents to be accurate, to
-> organize the set of technical terms you mention, to pick the right
-> voice, to sample the automatically translated documents from time to
-> time to find ways to keep improving them, etc.
->
-> If wanted, one could still know which ones were fully automated / not
-> reviewed by tagging them in the generated output. And, like today, one
-> could still refer to the English original when needed, so it seems
-> like a net win (at least from that angle).
->
-> In fact, by doing that kind of work, i.e. having an LLM go through
-> docs, it is likely more issues would be found in the English
-> originals, and thus it may be a good way to get improvements to the
-> source too. So we could get a feedback loop. Plus more languages and
-> thus possibly more people involved in general.
+On Tue, Dec 29, 2026 at 07:14:20AM +0800, Hsiu-Chi Tsai wrote:
+> From: Hsiu-Chi Tsai <hctsai@linux.com>
+> 
+> The kernel allocates process and thread keyrings with
+> KEY_ALLOC_QUOTA_OVERRUN, so key_alloc() skips the limit checks
+> but still updates qnkeys and qnbytes.
+> 
+> Fixes: 7e047ef5fe2d ("[PATCH] keys: sort out key quota system")
+> Signed-off-by: Hsiu-Chi Tsai <hctsai@linux.com>
+> ---
+> Changes in v2:
+> - Shorten the commit message and reword the quota paragraph.
+> 
+> v1: https://lore.kernel.org/all/20261228200249.1455524-1-hctsai1006@cs.nycu.edu.tw/
+> 
+>  Documentation/security/keys/core.rst | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
+> index a60b2f7..305c76b 100644
+> --- a/Documentation/security/keys/core.rst
+> +++ b/Documentation/security/keys/core.rst
+> @@ -179,8 +179,8 @@ The key service provides a number of features besides keys:
+>       files.  The root user may also alter the quota limits through sysctl files
+>       (see the section "New procfs files").
+>  
+> -     Process-specific and thread-specific keyrings are not counted towards a
+> -     user's quota.
+> +     Process-specific and thread-specific keyrings count towards both
+> +     quotas.  The kernel does not enforce either limit when allocating them.
+>  
+>       If a system call that modifies a key or keyring in some way would put the
+>       user over quota, the operation is refused and error EDQUOT is returned.
+> 
+> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+> -- 
+> 2.53.0
+> 
 
-I suspect a model performing the translation should be guardrailed to
-focus on accurate translation rather than judging the factual
-correctness of the source. That said, having LLM agents keep the docs
-factually correct is a good idea, though those would probably be the
-same ones that help with implementing or reviewing the code.
+Applied. Thank you.
 
-From my personal experience, automated translation is very high quality
-nowadays. Keeping the source documents in English (since the critical
-mass of developers understands it), auto-translating them into various
-languages with in-tree guardrails for language-specific quirks and Linux
-terminology, and auto-publishing them on docs.kernel.org would be the
-preferable way to ensure translations do not get out of sync, while
-still giving language maintainers room to manage translation quality.
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
---=20
-Pasha
+Br, Jarkko
