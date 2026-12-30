@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798597202;
-	b=Ag4z8u6msnMHImccuIJh+fkXVxW6wUVYzWc+m2M/00Uksn8s3tZY2/4kjL9uaKDBuqPs
-	 8VMU/3cM6LaluWOdFzPWzKYBZHzwj3MdFQT3yQ8m7Qv8HS76PZCZRdB9NpMlstLMsZ7xa
-	 Xbrbj2rooCqZau5lRCbeeat0i2WH0K8IYN/Wr1DByuyU32v3l+UZk6mrf7S7Pwq1eA/5W
-	 n4pKKvdJGVvukWNC6RYcjdyE0r9VyLHsS4YpzUBG/NLFAqXrKcXYGwVPDAdYeru0MpCyt
-	 QkNmGRXvioWSjZzPgoOBIoZAFt29E3x/5/KluFlBG7g7G9ig8gEzvu8BUpN7qklxBuw==
+	t=1798599803;
+	b=0VZyp/wD8SvaELCVHupu1A8/dJYKxpfJat7tIPUSPUmcfE3NmwoWS9D0dxpe28Iy1JTT
+	 GxK8deCeo7Sl+6FCJz4xLHW5LwJQqsrD6ylCnF5urkkaa+1BBvcSm5GllMfpDujvOSC3G
+	 k6Mfr1pjNLvAPEzt1Fs44hMyiEOb95sZJDbUczIpQ8rPNN6s2eUwaBxI57F5b8ocbG/xi
+	 hO3vJ4/AWR5oD4mwz6MYZ/Kx9AR/ridfOczPejtSlEwTPXkMQgLoxHOmWJzA+qo5EG3wt
+	 eTcezgVEjRJfBrYysM/2zJH8KzW6Up14QLEK6ExhlbQZFDpOT1HL+a9MeYNyOWiVfHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798597202;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=;
-	b=fbwV31B0OaDtMXewaH5sTyANWWEJhcd+2bGA4NUhcQg89NCSguCnGFuRgT9C/dCtk/eX
-	 vT2Awht4RkssOw8B5mlqvDsuJ7f6ViacvKo+Jbqa2KQFXJX7B5nZEpBT6cDc1dmy9tue6
-	 P7AAI3cUrY/dguiZJONu3Yinq8d1AUOu1SO1nwsIzkofMBiL0iS1lDW2sY/5fkytdtEmz
-	 zUdk1yx/X0MxdH9EJ9Tw4RsKuXdtKLWxHsaPYQv6hQQ7MUhpgyKxvgpq3whZEaS7DQuvh
-	 udA04Ws3m2GwInaVrarWKcx/LeXmcsnGMrJ17DzGU4UE9ej31s91Q2/P48PqtDtbGlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798599803;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BQYB3JfWMbzYIS3M7xpzKSGrOSHxEAFsSKth3uSSlsg=;
+	b=4LCiPHj8fREtPYL7LiGOnmZZINy2oF+VFYM8PmT+35uMMnPsrHprgz/lw8wCypBT0Zwi
+	 QQ24GmMDTrgFDMD81DWVQXdr5gRtC7rPvGVOuOXc4WFmkNvwpGaG4uhsl8TkbAK26Ru3v
+	 GHghmnTkr/d9rRLoVNRmLt8UVsOW3IR7Ba9xU4RLyYKBKcI456Te3VeTdXYlpRumEqWd9
+	 4Lx/mbhNYowW90zpjB32P5Bnjkj8V7wSPqj6q6/Noin19APyVo/DlZjMugiUc526qicwb
+	 kQjoc/hGf9b3524S+Gp//Ic/B+D1qdAilDR5a+vEFJSDx2n9qn/D9QxiS+x+fTkAUAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=astolfo.dev;
-	spf=pass smtp.mailfrom=astolfo.dev;
-	dkim=pass header.d=astolfo.dev header.i=@astolfo.dev header.a=rsa-sha256 header.s=fm1 header.b=Lrs4BVFy;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YoNjW2+A;
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QGtpuds/";
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DAE606A31F
-	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 02:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2DAE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=astolfo.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astolfo.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E753606A31F
+	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 03:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E753606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=astolfo.dev header.i=@astolfo.dev header.a=rsa-sha256 header.s=fm1 header.b=Lrs4BVFy;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YoNjW2+A
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id B4B1C7A0108
-	for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 21:19:59 -0500 (EST)
-Received: from phl-imap-17 ([10.202.2.105])
-  by phl-compute-04.internal (MEProxy); Tue, 29 Dec 2026 21:19:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astolfo.dev; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1798597197;
-	 x=1798683597; bh=zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=; b=
-	Lrs4BVFywXFWNIMqXtzU35cfhxPCc+WtZdrEf1dB25sAsBERefVXuofRqgElNPNM
-	eDrcCpRC9BddzhI1iT/v/5mPKL1ePaukHnn//EVZKKusW0jzMqO/UrAeiVhyBOdc
-	evwMYkXmd4wl6VoilMrs7oa3i3a6ZGEn1W+SW80Qf5RAj4AePBZPCi5U/bIZEo35
-	Lvpz/CkRXdMLW9dXANO2+XV+HeHEHG+xsKqoC2Q03ZKC9aZHuqADlSBOxbcMUOO8
-	KJNcRvzFIgpMoubneyaXS445dbvCliHFhyWuv9nct1XDKFtN8cg2a07Lw6XiF7FX
-	wruthBV1F+M7sYImkaoiMQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798597197; x=
-	1798683597; bh=zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=; b=Y
-	oNjW2+AYRyYf31w5vyH9mNKvQOABQLbip7prSkghQ8Do25KHlrY78McIscCAmexT
-	WsJ9tc+c9vfRhNC5u2bftPPDXp9ewvoobEH85F6Avy6D7kyHqCNgOmCkpra+JL6D
-	2TCE7irV+BOlddyxTMDKfyJys7Bm8YgWI5wgIMpFUcGC7yMzXBrVRv1PB7yNLLIZ
-	gaeh3Z8v7lgYLsoKxbjgRNMFgu+xPzUqI4LCcyzg15NVstiioWolkgrBtQt+Smrt
-	yAW3gaBUY/Im+s0QUJXMVfEVTDkkd9c/afdCn0Vg8ubGwRiL+EVpzBEr4tdcAb/5
-	qvMDnGs+N2b4JQTT0ac3g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=astolfo.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798597197; d=astolfo.dev;
-	mf=PGdpdEBhc3RvbGZvLmRldj4=;
-	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:CXTjFklN4FrfpTegD6y6PtBe8HxFxuVB/BA9m+bz40nccEh
-	diZVP2j+dzczRGF6raPe92P6nruMytM1X+47cF02Kw0+VGAyve6GrpR0IXCN2ukL
-	Hxyf3NsMVFFWAKpEe/q4VD4Rm9bfE5G2LbTPRfRp2c0Uycgu9p2ftLn5VdTtDEfT
-	lZ714WlwpSTdHprZzHbN/oAmqAMvyzJi9/4eVlU81XyKD8x5oEp4MBr2HBcveXzW
-	p/4i8I1H3VSMA77mz1Cb3x567BcgeOPnO7n0hgUp4zIIc/UlkYqn6Wk/JxuN4bot
-	eDQUoz1zsbG8b1DAzxg6YJiDqVdCS1u00QCqYEw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SWEvHsF9uUV5MVVI471vnyj8ykzm//WO96PHD9+YGKs=:zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=;
-X-ME-Sender: <xms:TGo0a92J0O7kYUO6aAMaQIpoRbavJDuy8Qk7qhDlFNs9lAJLZYfz9w>
-    <xme:TGo0a-4U8qMm3pAivlCdNXMqhr-Eb5ENHIjdHIj4E60KTBUxpES9SNNdJLP609sBT
-    yc9mvOZCk5474twzcoESZR7lWDozD6xVdXb0RV_rV2Os8LQg7fJ5xnO>
-X-ME-Proxy-Cause: dmFkZTFS5CWRz2Y0ZROTSOjaaInQ1hyVnGYo8QFUmM3yUX5KsC8bmL/iGh4hk5CLkgZ2Qk
-    DlvKJ1XEmJX8NiJwPHv6dbOKNeX4MUPjw9AW7FrxfyO2DU1L3yyZoQQ8/5jwOOrsoUiJLD
-    a2GNPI9RXbM7mqrj5SZ+ybwSte/qFWjUBLHD/aFtBLL5vYu3jUw0faEB2sbdWJ1y2xXVt3
-    QkHofyEW/V/S5JiV1kG62x/OZthXzOiUNHYodtA3l2UY7R2f8/Lg1cq4StnN3aY3/lLe4y
-    lAZBovXS0u9fd8KngmIsGXkBJZVmkZOQi0H3+ciKwpEOU+qcP8FXLT9APwSCC6Sm4y2+df
-    tN0xB1M++I17RJyLUNs9z2hb3PSLVrMfB0WhnBY5zhohkTx4czR+ogFilKObVoOUcQrAWb
-    JbyYxL9lUJf2HXxVbc6b5ICZFSbiRwdYgzw77h+34eVoAngNt5KXQCGRwVqkEqvbw9RStv
-    THgQ+vtyIBNlN8vYXMSGIc8hvmu6Utz15MJk9UdXZ8eTxUIImyteBwYvIkum6QCPTpfgd9
-    bpjgmf5t3FJ4q1UZOXiXl4GBMtZIr2s9dP5ovmYEBi2a3HFS2zfLwjgQ8Ww3GtYcTtZ12j
-    YQGqdz9IMNTYrmU4O8UR8pwKxVuTLCO+ZnCgl9WkYuJ+INwr1KHm2IBL3VeQ
-X-ME-Proxy: <xmx:TGo0a08kAYWLeCHEEJIN9dTw5yzg6Q1MmEcpRPjkog5PlWVyQdHraw>
-    <xmx:TGo0a4jaIGAzWMEwOX2hlb2FjNpkHxK_wTra-08rBPBbxYOE05YA1A>
-    <xmx:TGo0a1Z1BKAh02A-8xU-4GawBaYAoI9-UX1KD8ve3WcY3Y_I5AwV3A>
-    <xmx:TGo0a992RxVROOzNw-WhGn5zEdS5XfdNL-M2poGZ32LGM6QInt6d_g>
-    <xmx:TWo0a5hDkwIA7kvX3qxDBScICs-5uzN38baqEZsXOELHbx7gy-h9rDuh>
-Feedback-ID: i353e4863:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id B4454C40071; Tue, 29 Dec 2026 21:19:56 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QGtpuds/
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so7177332b3a.0
+        for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 19:03:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798599803; x=1799204603; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BQYB3JfWMbzYIS3M7xpzKSGrOSHxEAFsSKth3uSSlsg=;
+        b=QGtpuds/TOVjenqbDPdpneLEtEoVby1uPeDWLn4er+jPblEGgjQ1U7gRxOyV3MgOI9
+         wrqN6A4bMikw9HVT9m9Dr7jf16VUfu+qI026SIXfogvmSRjM/kQE1ZXIwhdnNpu7FlfY
+         /GdCzSejhchSdMnnni54shOQ9DDQcKuK2acd6CzUqPxWwO7on70JCyAr2gVr2P3bj04i
+         PBBZMseK2enaLGu0W7nhBje9JP/WL+Yi7n3kClDIlx83+wfHr2Rg5JKrSSgYdrD5J5AD
+         sXT5+t5cXsurHGI83pBU2FNCBhPukryc1YV5QRPfCklmrQ52Hm9Ke0Tq5e7ZJnSEc6V5
+         ROdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798599803; x=1799204603;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BQYB3JfWMbzYIS3M7xpzKSGrOSHxEAFsSKth3uSSlsg=;
+        b=bkd/bNpws3p0N4E8Lu3VsmT89OsxiW5+Q7EpNn0EGke+bDJO/M8Dt913GtrznLXmKj
+         QFwzRxcXHquGEvNC4vLSnV41vP/UxisUPRJXeUPzsv5+cwMCAmrzIIxHaWzWU6JtNSth
+         mfhT1qr3v+XJH4nIrtnvASHmdyQcwJ05GAvujLp8GHoWaUauaJBk+OlbQDeL9v44cn/S
+         1gF/Do2lOaSctLIsxhtix2L5BBHpRafY/VhrbE0VM15k5scfWKTEI8NFssJZ4CNAvpMs
+         hHjZpn6zuCERLaje8YM699YZlq3K6MZ+6My20WlxYS30E2IQ1svoUGMbeCBSPm6t8cVI
+         B8eQ==
+X-Forwarded-Encrypted: i=1; AL+hErHjQ/ImO/FvHhAFZ6fO9p20r77jfKeF8QoeRU7jSlhwe1WZKPXwR2q4puyGwq7fO5EYCrEV8PqdD9c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHp6zowKohoNrMichm0DpnBQG4Lkt5e06K+wi4RPWc4d0auJBH
+	0DIoJ/J+w4ndhFDCpWQRbYaQAlTbYy6cnS+1EfPeORVZLzYoXvJu6jba
+X-Gm-Gg: AZFdTZeWz1KbOOmtG5LSQd1FKgrkKkEW5M3Fb1h8libye4+JXepzrSNJw/D04xt6Y0L
+	N0VSc+/zZ0WCSMU5gbY5Mu/A+EJjcc5mY6tuwjiKY5cFcQw3fCyK/luo+3qALuha0A0jP5W+S9f
+	7yzMIs3WqRUhmUBINbDWAYrz7qBk00lej5b3nCJskek4mUFjOxZ14/ZeF4AdoRInGIbjVPpd1am
+	2SKJU5ygdNdjVkot7gXXKU4h5ujHx6aa69sfp1j9ZsMZJ6ZnYYfqUeuzwC8kwQQubAmqEFrawmW
+	6XwSrTkvgtYzDvsCzG7CrEwaSF/c5si6WVbvpDoQZ+ubAfrviRsT85X+DbUoN3HP3yFO0eaqxC3
+	o76K5yZMI38mmrITvao6J1M7SeGBJPUWHGJa7a5pxSCY9Qi3cyJuqXcIzdAqL3cm5jfT0UaCPc1
+	bf7c5BtabgssJqx3bLuxBT7PdxfaClmWGq9p+ZDvlh/za0v8WN3Am+plC5qg8M2S61PcdAfmr8V
+	PVUJoY8BSAlU4gOmBmuFwRSWiEc3vs6LQjqQtWA8D0t4ZkKvzQwnyCdNdBaT4FoZCY3rKiz1LRk
+	TuX7gL9QRYVrSCCOdR8lW1hLH/CuntKviFBPmO5djIZQHwvG23LibA==
+X-Received: by 2002:a05:6a00:4f93:b0:879:2178:b312 with SMTP id d2e1a72fcca58-8f274dca539mr19183440b3a.21.1798599802645;
+        Tue, 29 Dec 2026 19:03:22 -0800 (PST)
+Received: from celestia ([2402:1980:846:e5c8:7b96:8583:f824:fb9e])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f245d9c3a2sm23458473b3a.0.2026.12.29.19.03.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 19:03:22 -0800 (PST)
+From: Liew Rui Yan <aethernet65535@gmail.com>
+To: Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>
+Cc: Liew Rui Yan <aethernet65535@gmail.com>,
+	linux-mm@kvack.org,
+	linux-doc@vger.kernel.org
+Subject: [RFC PATCH] mm/zsmalloc: show objs_per_zspage in class stats
+Date: Wed, 30 Dec 2026 11:02:30 +0800
+Message-ID: <20261230030253.658145-1-aethernet65535@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -115,55 +105,92 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 21:19:36 -0500
-From: Astolfo <git@astolfo.dev>
-To: "Harry Yoo" <harry@kernel.org>
-Cc: linux-mm@kvack.org, "Andrew Morton" <akpm@linux-foundation.org>,
- vbabka@kernel.org, hannes@cmpxchg.org, nat@pixelcluster.dev,
- arunpravin.paneerselvam@amd.com, corbet@lwn.net,
- dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
- linux-fsdevel@vger.kernel.org
-Message-Id: <0417d141-c815-4265-be90-ccb4cc541c9f@app.fastmail.com>
-In-Reply-To: <azOcmZFU3T1QxeIC@kernel.org>
-References: <110961a5-bc9e-4be2-bed2-10c3d8895a23@app.fastmail.com>
- <azOcmZFU3T1QxeIC@kernel.org>
-Subject: Re: [RFC PATCH] mm: include shrinkable GPU pool pages in MemAvailable
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 12:15:11PM +0000, Harry Yoo wrote:
-> You cannot contribute to the Linux kernel as an anime character.
-> Please provide your real identity (as mentioned in the process
-> documentation).
+A huge class is identified by pages_per_zspage and objs_per_zspage both
+being 1.  The classes debugfs file only shows the former.  Print the
+latter as well so the huge class boundary is visible without deriving it
+from size and PAGE_SIZE.
 
-Thank you for your response. I believe you may be referring to an
-earlier version of the submission guidelines.
+Also update Documentation/mm/zsmalloc.rst.
 
-The explicit requirement to use real names was removed by Linus
-Torvalds in February 2023, in commit d4563201f33a [1].
+Signed-off-by: Liew Rui Yan <aethernet65535@gmail.com>
+---
 
-In particular, Linus explains that "we've
-always accepted nicknames".
+objs_per_zspage can be calculated using only the original output
+parameters - all we need is the device's PAGE_SIZE.
 
-The current documentation only requires "a known identity".
+    objs_per_zspage = (pages_per_zspage * PAGE_SIZE) / size
 
-Astolfo is my persistent online identity, which I use for my
-development work. The domain associated with my email address,
-astolfo.dev, has been registered since August 26, 2020, as can
-be verified through WHOIS. You can also find me under this
-identity on GitHub and GitLab.
+This patch shows this value directly.
 
-Accepting contributions under established pseudonyms is an
-existing practice in the Linux kernel community, with examples
-including Asahi Lina [2] and lollipopkit [3].
+---
+ Documentation/mm/zsmalloc.rst | 10 ++++++----
+ mm/zsmalloc.c                 | 12 ++++++------
+ 2 files changed, 12 insertions(+), 10 deletions(-)
 
-Is there an additional requirement that I have overlooked?
+diff --git a/Documentation/mm/zsmalloc.rst b/Documentation/mm/zsmalloc.rst
+index 8132cd70a61f..178cd8b74c02 100644
+--- a/Documentation/mm/zsmalloc.rst
++++ b/Documentation/mm/zsmalloc.rst
+@@ -42,12 +42,12 @@ With CONFIG_DEBUG_FS, we could see zsmalloc internal information via
+ 
+  # cat /sys/kernel/debug/zsmalloc/zram0/classes
+ 
+- class  size       10%       20%       30%       40%       50%       60%       70%       80%       90%       99%      100% obj_allocated   obj_used pages_used pages_per_zspage freeable
++ class  size       10%       20%       30%       40%       50%       60%       70%       80%       90%       99%      100% obj_allocated   obj_used  objs_per_zspage pages_used pages_per_zspage freeable
+     ...
+     ...
+-    30   512         0        12         4         1         0         1         0         0         1         0       414          3464       3346        433                1       14
+-    31   528         2         7         2         2         1         0         1         0         0         2       117          4154       3793        536                4       44
+-    32   544         6         3         4         1         2         1         0         0         0         1       260          4170       3965        556                2       26
++    30   512         0         0         0         0         0         0         0         0         0         0         0             0          0                8          0                1        0
++    31   528         0         0         0         0         0         0         0         0         0         0         0             0          0               31          0                4        0
++    32   544         0         0         0         0         0         0         0         0         0         0         0             0          0               15          0                2        0
+     ...
+     ...
+ 
+@@ -82,6 +82,8 @@ obj_allocated
+ 	the number of objects allocated
+ obj_used
+ 	the number of objects allocated to the user
++objs_per_zspage
++	the number of objects to make a zspage
+ pages_used
+ 	the number of pages allocated for the class
+ pages_per_zspage
+diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+index d055dc1d07ef..e2cdc1553e6c 100644
+--- a/mm/zsmalloc.c
++++ b/mm/zsmalloc.c
+@@ -587,11 +587,11 @@ static int zs_stats_size_show(struct seq_file *s, void *v)
+ 	unsigned long total_freeable = 0;
+ 	unsigned long inuse_totals[NR_FULLNESS_GROUPS] = {0, };
+ 
+-	seq_printf(s, " %5s %5s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %13s %10s %10s %16s %8s\n",
++	seq_printf(s, " %5s %5s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %13s %10s %16s %10s %16s %8s\n",
+ 			"class", "size", "10%", "20%", "30%", "40%",
+ 			"50%", "60%", "70%", "80%", "90%", "99%", "100%",
+-			"obj_allocated", "obj_used", "pages_used",
+-			"pages_per_zspage", "freeable");
++			"obj_allocated", "obj_used", "objs_per_zspage",
++			"pages_used", "pages_per_zspage", "freeable");
+ 
+ 	for (i = 0; i < ZS_SIZE_CLASSES; i++) {
+ 
+@@ -617,9 +617,9 @@ static int zs_stats_size_show(struct seq_file *s, void *v)
+ 		pages_used = obj_allocated / objs_per_zspage *
+ 				class->pages_per_zspage;
+ 
+-		seq_printf(s, "%13lu %10lu %10lu %16d %8lu\n",
+-			   obj_allocated, obj_used, pages_used,
+-			   class->pages_per_zspage, freeable);
++		seq_printf(s, "%13lu %10lu %16d %10lu %16d %8lu\n",
++			   obj_allocated, obj_used, class->objs_per_zspage,
++			   pages_used, class->pages_per_zspage, freeable);
+ 
+ 		total_objs += obj_allocated;
+ 		total_used_objs += obj_used;
+-- 
+2.98.0
 
-Thank you, and happy holidays!
-
-Best regards,
-Astolfo
-
-[1] https://github.com/torvalds/linux/commit/d4563201f33a022fc0353033d9dfeb1606a88330
-[2] https://github.com/torvalds/linux/commit/80df573af9ef3aa63e1bacb6e17d57a7cd69afe2
-[3] https://github.com/torvalds/linux/commit/3a3d93070c5ec8b8049d57025987ba313420bda9
