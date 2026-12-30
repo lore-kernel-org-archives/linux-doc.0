@@ -1,66 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666785;
-	b=E2dL4RP0N2gZAOPTYah27OzfoKsI85zJnzz1MYSGk59xFy36gOt1EuJ/+ho+3CR08ngC
-	 1PrUKt05946lUprYUnCZoAEofRV8U3NcjI4kw6QJVQ+bo5TWWP2n/zByV5Qdm+FnZJAVf
-	 6XiaRhQ37YXZXd4ukPO5e8ciakghzssZi8B2qa0TFuylm3dSHMcaV56r8FhGf8NxBi5UB
-	 tplncdNpQqPHPzBHH/+FUawFmoMyReqTT1cQqIiaUO2TJuSoLy6Q0oRZlFwkh0UKSG3yF
-	 FnyQKx9WyE9W83BcEOtoGnRj34iriyiNa1/24jGWXiLjgp28QvogZ/LLt1F3+pV7qBQ==
+	t=1798669856;
+	b=tXwA/9rAE9jNerp+HteKdIQgFH4uHdisr4Azh5SDsI2cbMDrBYHa4PU3YXFcOC93962L
+	 zPHZyNarpqTgh0/zBlGn3jcUQOwvY1RumD4FFDf9APXNtogvV7ceINQmVDbllUOfJGex/
+	 MPkbtzNJorHs3K05hAyeGAptUOt9CWtDge2q5eTmUbjroLR3fe6ab2sqNWR+vbxHVrBXP
+	 cXlpUE53ViHq6JhlfxEkMTUEFuEwrZdQkxaJ7R7vwVBPj9GyEDg7lnWMjr18PYuxSToE9
+	 IQTCkbPfWXKITJ/VOq1WgUOy0/COUUV4VpWu7rgw3zViMRfVPnayN7b47l5Mm0qUHGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666785;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=GpnKMm5oTVJ6EcEfUU+P4EUcUngfdtSUsDvjoyEmqp4CPn3sxpcL+X3x+0UBibG/ABm6
-	 OGL52LguJG7ZICMUo631xBVmfadXetog8+Pj8Kh2jrIbPzsQaR/in4nE6rZ5ClRnNwgrf
-	 Htwtok0T3/PZoiMqf0qzZQZ2JQiWAhf1VWtwShvKxnhEaNAprcM0hShDH/6gilEFckhUY
-	 ScHRkUkCOM+1VLw/1QFBzd1lNNWvlZHlAt6hOOHsLHtiTz7i2GSTrU/H5fuTgfsX6QJra
-	 uUTj6O68qAjBtk81mH31Rikp3aRWzarfVl2UYm+xxAPPQzvSmXSYxao9G1MM7qjDoWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798669856;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=bfl+Zpd8V1SBv+cAdRG+TLeKXA9t+0Z6xWeVztsDTvE=;
+	b=jgTMyHKXPgQEL4UnyL2svSXHxR0EGiTKS7X9yYm5yxo6iQCyAXn29o2YhsOzokrjDvqw
+	 kfPQB/YNbPCWkw+m/ALMHbsT4NJ2Ui2rtQ/JP4onY/s/7L4Gz54fxMS7cQyI8TU/9pehR
+	 Vcx6s+cAo8OlQP5TFOHpmGGB1rxg9SSrf6X6Ms5vj9aIVxnGjcbitaRiKo+HtOk3dDQrt
+	 EAdh9HDKuvBJdQRhYnySLhY0lxt9ahGrYOooeg3laaB1WY9vASV2X8bsOdSlb1Q+uLADY
+	 9m81CQ3s2qBlYAs4vJteeimtbnvwsDkpX7pmG41aixhLWpKPgIUyS7TKLJxLpm3Sv4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bvul2LHn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MQox7vfn;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3DD606A31F;
-	Wed, 30 Dec 2026 21:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE4D606A683
+	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 22:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE4D606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bvul2LHn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A7CB1F000DB;
-	Wed, 30 Dec 2026 21:39:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798666785;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bvul2LHnApVSAWZdhBl9KMlqI17qFSB66XWoOGr/Cgmgdd3Isdgsz9AzPIVUt5Mk/
-	 vv37IWHzN9DFiUE+FiT1D6MeDZGBtTly1/NH1P9U8Nr+6IJk5BAXg1RaSYsYCiAc5w
-	 o9bAZnHSMccgmDuidZmJ+lf8uRrjC4GlHC1cq9jXfIaqdlw/etRiOp5Glk6AjkabBb
-	 b9bJLHgpy9E7mUh0uPlYe+VsGjFrPhSyVFPzPIhv7SJeNwmRK9CKMOdqMdtDVENVT5
-	 Rijq+nSgZzYFmUNke2iXyNzP2KjbzjlqKlD03et+xcKimFRKIr6VYkjieoqQ3YTlJN
-	 z8g0HF8x+wcmw==
-From: netdev-bot+sinfo@kernel.org
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Carolina Jubran <cjubran@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
- Gal Pressman <gal@nvidia.com>, Jiri Pirko <jiri@nvidia.com>,
- Jiri Pirko <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
- Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
- linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
- Randy Dunlap <rdunlap@infradead.org>, Saeed Mahameed <saeedm@nvidia.com>,
- Shuah Khan <skhan@linuxfoundation.org>, Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net V3 0/3] devlink: Shared devlink locking fixes
-Date: Wed, 30 Dec 2026 21:39:43 +0000
-Message-ID: <179866678394.3287.9592749435328220201@kernel.org>
-In-Reply-To: <20261230213327.2076142-1-tariqt@nvidia.com>
-References: <20261230213327.2076142-1-tariqt@nvidia.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MQox7vfn
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f151f8c807so4507767f8f.3
+        for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 14:30:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798669853; x=1799274653; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bfl+Zpd8V1SBv+cAdRG+TLeKXA9t+0Z6xWeVztsDTvE=;
+        b=MQox7vfnIDn8/5QQYXO166BkyjWlEEZ7Uqw0pWUHNywNRK+MQySO0MwCC4LE/jHXGO
+         odg6Fd6D1SYJQezAi8BjehOiyEcKWKIJd/CZ9d7lN3cPucc7w899ItVney8r75esDwWU
+         NrWbhcAjefaqtZvEs9/nfXQCwJuDOYABNTJFgF57bBbC/J6l8yAaqg9DRNDS59I4wtnq
+         GIn257Z1NvVzy70gdQi6kGXSNmK3mFyGld5JCnD4wiPFEMzd2eTlNqlkv+tKdLdRUOn3
+         pyZ1V9ELNs7lkyko7Bbxycdq5YilBDqDt/FufNf92HUDhsVRWICGT98IyWiCkQZ7sEp9
+         AgpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798669853; x=1799274653;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bfl+Zpd8V1SBv+cAdRG+TLeKXA9t+0Z6xWeVztsDTvE=;
+        b=02HETLk0VlZT6hCKTcJX3/rfe8ioHNKF8+1z2Y6ajWtwzj/M6JH8XOUlOMlX2nci9g
+         yn0TB4pp8pOZPWEsvI1MMNjRIx3isFMsuH9XhtV6QcevphGB/rTz7o3WafTPnUk2UPZz
+         DpON2S6Pa+HeMh2jbUXEJI75nP22YOcyX7MkkG6QEFDHmBnn46msUOF0ROfHD/aTsuMj
+         xPb1kbKxiAyzM4YCN9cjCRcR4CIj1H1aEO7VomaR4By3ROcbKKNNEOKu6aiClnW3+DFo
+         vV6pTWzE2Orn634lRLzRvgE3tqWkWwF5IMftU3ma1xAouSmpRqHVp3/LSmK2wZaLidrB
+         sK1Q==
+X-Forwarded-Encrypted: i=1; AL+hErFHqJIQtpe2YP6z3Bqkj8kCz9noW7NKn7tXwLiifG9FHkvGd+gWJV+zqX0qGyp433bX+jH+uYIRl9I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBFTyiMK6OQuVsbC+4kcUN3MREt9yVS0/WPDRkJMeJGtopkZvG
+	9PZ0HjKNNS9vi1zSFkSD2FPhuHhW7esea/ESZfKWIjFkLdIt9SDOF5hixPjMzQwcPOs=
+X-Gm-Gg: AZFdTZcXXviA1A9lr5CJb3GF/bZt7BMx7xLasCiIqancp/S5uOcdK+m0OEkQiAEgktQ
+	tr83Z/qAqOf1DZ3ONxjmTkt5yyFi+Nn8VL7uRAIMIo2nUAxzAbHHKz/Tk6D1Umjs4PT8FZPA4az
+	58wb9R/IwajyGCET9JSnw2UaVYkUHMNc0Lv9lApxlZuGtwgpV6Hk7QRBzLu+b9NBxiavZl4QkCa
+	maCo5VHyezMyUxS3OOTPLGfM3/nUbrdK+9xir8NYXxG8Ee5frgf8xiqKSZjj6zd3zGt5Mw6XVdP
+	d5Hs5aXfxMFM0Z6eZ4N2vDyGLKr+QMgvM4VOEaTZDHZl+f35YeuuuA/+JJ3bzOrPLbagJf1FUMb
+	5SFyd2Ha//BO6Pmc9ddc3bZIZaW+kcVKLfHHIia8ghYolVrVlTpYkjeC/t845uiZpYndgkiyVIy
+	HrAqqZAw5SBn2VrKpUAwAfYEuCFmiOmYMODu/qSi4coX/YuNsu+0YZNEIFBshp0Vv8SzRhM1xK3
+	UH1k15DvG+VoqnP3V7U0SvPr29A/DuBgzLZexMlbiz4+8ff46P4q1k5jDET1togD1+hSxcPhEM1
+	7UdI1e8oSMFoO/Q0DGvTSDWjuWtoHvejsy8Ds3HyoGyK14Ve1ORviFlr8qtjcBdbMQhJEQ==
+X-Received: by 2002:adf:e189:0:b0:4ed:86d:59e3 with SMTP id ffacd0b85a97d-4f00e1d50eamr43582226f8f.46.1798669853103;
+        Wed, 30 Dec 2026 14:30:53 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134464036sm53498252f8f.10.2026.12.30.14.30.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 14:30:51 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+Subject: [PATCH v2 00/15] clk: core rate propagation fixes
+Date: Wed, 30 Dec 2026 23:30:35 +0100
+Message-Id: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -70,22 +92,131 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBBGr0K6toYOoODKexgW7TiVUaSkBSIh3
+ N2CB3D58r6fRQTyTEFckkV4mjiw6yLAIRHY6O5Bku+RBaRwUqBKie1LIlrpd2n5M/ZBVgSlrTI
+ wCChitfcUzT57q38cRvMkHLatLdFwGJyf999Jbbk/F5OSqcywUIVOc322+dXouWXj6YjuLep1X
+ b/8wu7szQAAAA==
+X-Change-ID: 20261218-clk-ccf-range-fixups-9e28f932bc2c
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ James Hogan <jhogan@kernel.org>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Kishon Vijay Abraham I <kishon@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
+ Tero Kristo <t-kristo@ti.com>, Russell King <linux@armlinux.org.uk>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, Jian Hu <jian.hu@amlogic.com>, 
+ Yu Tu <yu.tu@amlogic.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-doc@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+ stable+noautosel@kernel.org
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4343; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=XOAAbL3mjCQwoXDBiVOLlHnbfCTvwTW5hUp0WN1ALFE=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbZLtUvpeWtER88U/Tn1YeevBYYMpXwSn/2pfeGrNg
+ fZlpkFGHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZiIXDXDX/HZpx4uLPvS+87m
+ sKP0mXKp+8Jb3CQ6vvHoyb5SzLYxkmdkOHZjNdeX6rms8dKHahznvMt11vheLcl3OPzj2eAw1W0
+ 72QE=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-Hi!
+This series fixes problems in the clk core that I found while working on
+the rate propagation topic discussed in [1], [2] and [3], or that the
+review of v1 brought up. It does not change how rates propagate. The goal
+is to have a core that behaves correctly before more is built on it.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+The core assumes that a clock with CLK_SET_RATE_PARENT and no
+determine_rate() runs at the rate of its parent. This series relies on it
+more than before, but a few drivers did not respect it. They are fixed
+here, and the core now gives a warning for such clocks. I only searched
+the sources for them, so other platforms may still show the warning.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Things to be aware of:
+- clk_set_rate() and clk_set_rate_range() can now return errors that were
+  silent: a range that cannot be respected, a rate that cannot be rounded,
+  or a parent switch that the hardware refuses. In the last case, the rest
+  of the rate change is still applied.
+- clk_get_rate() can now return 0, for unknown, when a clock cannot be
+  resumed to read its rate. Before, it was a guess based on the parent.
+- A clock can still keep a parent that is unregistered, for example if the
+  clock is protected. This only gets a warning for now. How to handle it
+  properly is a separate topic.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Tests:
+- KUnits.
+- Runs on Libre Computer AML-S905X-CC V2 and Khadas VIM3.
+- The mtmips and Rockchip changes are compile tested only. Tests on
+  these platforms are welcome.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+[1]: https://lore.kernel.org/r/20260327-clk-scaling-v8-0-86cd0aba3c5f@redhat.com
+[2]: https://lore.kernel.org/r/20261021-ge-clk-lcm-v1-0-246cc35b5ffb@bootlin.com
+[3]: https://lore.kernel.org/r/1jtsmch5id.fsf@starbuckisacylon.baylibre.com
+
+Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+---
+Changes in v2:
+- New patches 1, 2, 3, 7 and 15 reviewing sashiko feedback.
+- Patch 4: add Fixes tag. Check the clk pointers in the tests.
+- Patches 5 and 6: split from a single patch.
+- Patch 5: clarify the req_rate description (Miquel).
+- Patch 6: do not record a request on a clock that another consumer
+  protects. Fix a use-after-free in a test.
+- Patch 9: correct a Fixes tag, document a limit of ABORT_RATE_CHANGE.
+- Patch 12: report the real rate when the PLL does not change.
+- Patch 13: add Fixes tags.
+- Patch 14: correct the recalc_rate() description (Miquel).
+- Add stable or noautosel tags to the fixes (Miquel).
+- Collect Reviewed-by tags.
+- Link to v1: https://patch.msgid.link/20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com
+
+---
+Jerome Brunet (15):
+      clk: unlink the registered clk from the consumers in clk_unregister()
+      clk: report a rate of 0 when a clock cannot be resumed
+      clk: return the rounding error from clk_set_rate()
+      clk: apply the range of pass-through clocks in clk_set_rate()
+      clk: do not take the current rate as a request
+      clk: only record the rate requests of the consumers
+      clk: do not follow a reparented clock in clk_change_rate()
+      clk: use __clk_set_parent() to switch parents in clk_change_rate()
+      clk: report a refused parent switch from clk_set_rate()
+      clk: move the protection a clock carries when it is reparented
+      clk: ralink: mtmips: drop the recalc_rate() of peripheral clocks
+      clk: rockchip: cpu: add determine_rate() to the cpu clock
+      clk: meson: drop CLK_SET_RATE_PARENT from the read-only vid_pll_div
+      clk: warn about pass-through clocks with recalc_rate()
+      clk: warn when a child keeps its unregistered parent
+
+ Documentation/driver-api/clk.rst   |   7 +
+ drivers/clk/clk.c                  | 313 ++++++++++++++++++++++------------
+ drivers/clk/clk_test.c             | 340 +++++++++++++++++++++++++++++++++++++
+ drivers/clk/meson/g12a.c           |   2 +-
+ drivers/clk/meson/gxbb.c           |   2 +-
+ drivers/clk/meson/s4-peripherals.c |   1 -
+ drivers/clk/ralink/clk-mtmips.c    |  10 +-
+ drivers/clk/rockchip/clk-cpu.c     |  21 +++
+ include/linux/clk-provider.h       |   5 +-
+ include/linux/clk.h                |   4 +-
+ 10 files changed, 584 insertions(+), 121 deletions(-)
+---
+base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
+change-id: 20261218-clk-ccf-range-fixups-9e28f932bc2c
+
+Best regards,
+--  
+Jerome
+
