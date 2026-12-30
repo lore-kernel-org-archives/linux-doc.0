@@ -1,55 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798594583;
-	b=h4qanNOxFWwk0Ry/wGwuAegd5yC295Es2lhVIHA8ZHqp29MVJzdxwDGmOXmdVndoLa++
-	 Lnb3vhCtQqcR51avwoSloETMJkiA/QInPnYoNLmlR/LyoD4vqtoUzRM7WR1jTSJUQ84mM
-	 KiOZhlbOYuSAB4D42Fnp2jAJZvG0NUsBdtLk9x78iN5oFR5XheYLo81O503mLe5g/do3+
-	 2m/wIPr378I5uvMwBtI2lPvlCugQah8vgTWhNFINhlVVp3VbTh6Q6feu+vmlHKhDz+Q6u
-	 4jza1StBve0eb5QFWCd8yHDo893R3leSWKSPxc6CLyp0GCvFeX/Ups67ZpzcDVIPeFg==
+	t=1798597202;
+	b=Ag4z8u6msnMHImccuIJh+fkXVxW6wUVYzWc+m2M/00Uksn8s3tZY2/4kjL9uaKDBuqPs
+	 8VMU/3cM6LaluWOdFzPWzKYBZHzwj3MdFQT3yQ8m7Qv8HS76PZCZRdB9NpMlstLMsZ7xa
+	 Xbrbj2rooCqZau5lRCbeeat0i2WH0K8IYN/Wr1DByuyU32v3l+UZk6mrf7S7Pwq1eA/5W
+	 n4pKKvdJGVvukWNC6RYcjdyE0r9VyLHsS4YpzUBG/NLFAqXrKcXYGwVPDAdYeru0MpCyt
+	 QkNmGRXvioWSjZzPgoOBIoZAFt29E3x/5/KluFlBG7g7G9ig8gEzvu8BUpN7qklxBuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798594583;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YXVsbpPdP3ttlkf6A6zx0JfapNaD79u7MGHxIjdzZXM=;
-	b=4aM9bydwDc6SGh7nsvYpnnVocdjCEbhk1Fsasfmfvsmg6dzMSyOFzpksPTVpQNKJbCcs
-	 mhjCJ38HRyruAWt0meYKxD/s8vT45ghijA1Lnl85DqgfbWvj0Ayw+ac0ceZEB/11vFzTw
-	 V1Oufc7k7PTcEZpNAlqXkYjtdsWcgs8gHfm2/afocylZLDevOVz+fzdTRXDpYeAIJhr49
-	 Y71GM9IX6iYaju/Pg8izVG7H0q+D67eT616LQ7jwxzC49Cc9aVXEQ61Eavb72TMx4A5CY
-	 8X2ZzY5LpFbCZ5Gek9Tq9OWTCX4VvsRfZ/N13VZoaZtWZXN7qcLBM1mxKZ97B6NmpkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798597202;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=;
+	b=fbwV31B0OaDtMXewaH5sTyANWWEJhcd+2bGA4NUhcQg89NCSguCnGFuRgT9C/dCtk/eX
+	 vT2Awht4RkssOw8B5mlqvDsuJ7f6ViacvKo+Jbqa2KQFXJX7B5nZEpBT6cDc1dmy9tue6
+	 P7AAI3cUrY/dguiZJONu3Yinq8d1AUOu1SO1nwsIzkofMBiL0iS1lDW2sY/5fkytdtEmz
+	 zUdk1yx/X0MxdH9EJ9Tw4RsKuXdtKLWxHsaPYQv6hQQ7MUhpgyKxvgpq3whZEaS7DQuvh
+	 udA04Ws3m2GwInaVrarWKcx/LeXmcsnGMrJ17DzGU4UE9ej31s91Q2/P48PqtDtbGlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCXiRHWT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=astolfo.dev;
+	spf=pass smtp.mailfrom=astolfo.dev;
+	dkim=pass header.d=astolfo.dev header.i=@astolfo.dev header.a=rsa-sha256 header.s=fm1 header.b=Lrs4BVFy;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YoNjW2+A;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A105F606A31F;
-	Wed, 30 Dec 2026 01:36:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DAE606A31F
+	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 02:20:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2DAE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=astolfo.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astolfo.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCXiRHWT
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 92AE61F000DA;
-	Wed, 30 Dec 2026 01:36:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798594583;
-	bh=YXVsbpPdP3ttlkf6A6zx0JfapNaD79u7MGHxIjdzZXM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cCXiRHWTwblVsRAoIL0nSyBOjtLDbNKemV6uxYvKgLL+FdUcDEwjdviz0QubStPS6
-	 iq8FV7d82XpYcAbSB6FMJIWgzH69RZX/WscyKTOt/XxqGr5015VvW0bLOePNtrvcXg
-	 t4voo4EMVQDrqQt1BbExStsm+2JFQQTTybT25Lx+gCObs4Kh5KFl7QDMaxakvlkEEA
-	 t66nKlT3PiOngl08z3r1YygKfA04a2n6DSBl1VqrE12oSwfbGwK8GqkPHBOuq0+EsX
-	 SPtk85BSzh+2EhXsvXokIBjXxsKDS7hC6xPu/axIBq4vagOex4YjOi50l44cRn2HxV
-	 MNPpZ3sSJZw+w==
-Date: Wed, 30 Dec 2026 03:36:19 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hsiu-Chi Tsai <hctsai1006@cs.nycu.edu.tw>
-Cc: dhowells@redhat.com, corbet@lwn.net, skhan@linuxfoundation.org,
-	rdunlap@infradead.org, keyrings@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	hctsai@linux.com
-Subject: Re: [PATCH v2] Documentation: keys: fix quota description for
- process and thread keyrings
-Message-ID: <azRgE2OLhYyut6c0@kernel.org>
-References: <20261228231420.1992325-1-hctsai1006@cs.nycu.edu.tw>
+	dkim=pass (2048-bit key, unprotected) header.d=astolfo.dev header.i=@astolfo.dev header.a=rsa-sha256 header.s=fm1 header.b=Lrs4BVFy;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YoNjW2+A
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id B4B1C7A0108
+	for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 21:19:59 -0500 (EST)
+Received: from phl-imap-17 ([10.202.2.105])
+  by phl-compute-04.internal (MEProxy); Tue, 29 Dec 2026 21:19:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astolfo.dev; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1798597197;
+	 x=1798683597; bh=zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=; b=
+	Lrs4BVFywXFWNIMqXtzU35cfhxPCc+WtZdrEf1dB25sAsBERefVXuofRqgElNPNM
+	eDrcCpRC9BddzhI1iT/v/5mPKL1ePaukHnn//EVZKKusW0jzMqO/UrAeiVhyBOdc
+	evwMYkXmd4wl6VoilMrs7oa3i3a6ZGEn1W+SW80Qf5RAj4AePBZPCi5U/bIZEo35
+	Lvpz/CkRXdMLW9dXANO2+XV+HeHEHG+xsKqoC2Q03ZKC9aZHuqADlSBOxbcMUOO8
+	KJNcRvzFIgpMoubneyaXS445dbvCliHFhyWuv9nct1XDKFtN8cg2a07Lw6XiF7FX
+	wruthBV1F+M7sYImkaoiMQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798597197; x=
+	1798683597; bh=zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=; b=Y
+	oNjW2+AYRyYf31w5vyH9mNKvQOABQLbip7prSkghQ8Do25KHlrY78McIscCAmexT
+	WsJ9tc+c9vfRhNC5u2bftPPDXp9ewvoobEH85F6Avy6D7kyHqCNgOmCkpra+JL6D
+	2TCE7irV+BOlddyxTMDKfyJys7Bm8YgWI5wgIMpFUcGC7yMzXBrVRv1PB7yNLLIZ
+	gaeh3Z8v7lgYLsoKxbjgRNMFgu+xPzUqI4LCcyzg15NVstiioWolkgrBtQt+Smrt
+	yAW3gaBUY/Im+s0QUJXMVfEVTDkkd9c/afdCn0Vg8ubGwRiL+EVpzBEr4tdcAb/5
+	qvMDnGs+N2b4JQTT0ac3g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=astolfo.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798597197; d=astolfo.dev;
+	mf=PGdpdEBhc3RvbGZvLmRldj4=;
+	rt=PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:CXTjFklN4FrfpTegD6y6PtBe8HxFxuVB/BA9m+bz40nccEh
+	diZVP2j+dzczRGF6raPe92P6nruMytM1X+47cF02Kw0+VGAyve6GrpR0IXCN2ukL
+	Hxyf3NsMVFFWAKpEe/q4VD4Rm9bfE5G2LbTPRfRp2c0Uycgu9p2ftLn5VdTtDEfT
+	lZ714WlwpSTdHprZzHbN/oAmqAMvyzJi9/4eVlU81XyKD8x5oEp4MBr2HBcveXzW
+	p/4i8I1H3VSMA77mz1Cb3x567BcgeOPnO7n0hgUp4zIIc/UlkYqn6Wk/JxuN4bot
+	eDQUoz1zsbG8b1DAzxg6YJiDqVdCS1u00QCqYEw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SWEvHsF9uUV5MVVI471vnyj8ykzm//WO96PHD9+YGKs=:zYk5+gI/CH3n7GUNbvYwU0nLV7UbgISJzMd7ENffZ9Y=;
+X-ME-Sender: <xms:TGo0a92J0O7kYUO6aAMaQIpoRbavJDuy8Qk7qhDlFNs9lAJLZYfz9w>
+    <xme:TGo0a-4U8qMm3pAivlCdNXMqhr-Eb5ENHIjdHIj4E60KTBUxpES9SNNdJLP609sBT
+    yc9mvOZCk5474twzcoESZR7lWDozD6xVdXb0RV_rV2Os8LQg7fJ5xnO>
+X-ME-Proxy-Cause: dmFkZTFS5CWRz2Y0ZROTSOjaaInQ1hyVnGYo8QFUmM3yUX5KsC8bmL/iGh4hk5CLkgZ2Qk
+    DlvKJ1XEmJX8NiJwPHv6dbOKNeX4MUPjw9AW7FrxfyO2DU1L3yyZoQQ8/5jwOOrsoUiJLD
+    a2GNPI9RXbM7mqrj5SZ+ybwSte/qFWjUBLHD/aFtBLL5vYu3jUw0faEB2sbdWJ1y2xXVt3
+    QkHofyEW/V/S5JiV1kG62x/OZthXzOiUNHYodtA3l2UY7R2f8/Lg1cq4StnN3aY3/lLe4y
+    lAZBovXS0u9fd8KngmIsGXkBJZVmkZOQi0H3+ciKwpEOU+qcP8FXLT9APwSCC6Sm4y2+df
+    tN0xB1M++I17RJyLUNs9z2hb3PSLVrMfB0WhnBY5zhohkTx4czR+ogFilKObVoOUcQrAWb
+    JbyYxL9lUJf2HXxVbc6b5ICZFSbiRwdYgzw77h+34eVoAngNt5KXQCGRwVqkEqvbw9RStv
+    THgQ+vtyIBNlN8vYXMSGIc8hvmu6Utz15MJk9UdXZ8eTxUIImyteBwYvIkum6QCPTpfgd9
+    bpjgmf5t3FJ4q1UZOXiXl4GBMtZIr2s9dP5ovmYEBi2a3HFS2zfLwjgQ8Ww3GtYcTtZ12j
+    YQGqdz9IMNTYrmU4O8UR8pwKxVuTLCO+ZnCgl9WkYuJ+INwr1KHm2IBL3VeQ
+X-ME-Proxy: <xmx:TGo0a08kAYWLeCHEEJIN9dTw5yzg6Q1MmEcpRPjkog5PlWVyQdHraw>
+    <xmx:TGo0a4jaIGAzWMEwOX2hlb2FjNpkHxK_wTra-08rBPBbxYOE05YA1A>
+    <xmx:TGo0a1Z1BKAh02A-8xU-4GawBaYAoI9-UX1KD8ve3WcY3Y_I5AwV3A>
+    <xmx:TGo0a992RxVROOzNw-WhGn5zEdS5XfdNL-M2poGZ32LGM6QInt6d_g>
+    <xmx:TWo0a5hDkwIA7kvX3qxDBScICs-5uzN38baqEZsXOELHbx7gy-h9rDuh>
+Feedback-ID: i353e4863:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id B4454C40071; Tue, 29 Dec 2026 21:19:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -59,51 +115,55 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228231420.1992325-1-hctsai1006@cs.nycu.edu.tw>
+Date: Tue, 29 Dec 2026 21:19:36 -0500
+From: Astolfo <git@astolfo.dev>
+To: "Harry Yoo" <harry@kernel.org>
+Cc: linux-mm@kvack.org, "Andrew Morton" <akpm@linux-foundation.org>,
+ vbabka@kernel.org, hannes@cmpxchg.org, nat@pixelcluster.dev,
+ arunpravin.paneerselvam@amd.com, corbet@lwn.net,
+ dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org
+Message-Id: <0417d141-c815-4265-be90-ccb4cc541c9f@app.fastmail.com>
+In-Reply-To: <azOcmZFU3T1QxeIC@kernel.org>
+References: <110961a5-bc9e-4be2-bed2-10c3d8895a23@app.fastmail.com>
+ <azOcmZFU3T1QxeIC@kernel.org>
+Subject: Re: [RFC PATCH] mm: include shrinkable GPU pool pages in MemAvailable
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 29, 2026 at 07:14:20AM +0800, Hsiu-Chi Tsai wrote:
-> From: Hsiu-Chi Tsai <hctsai@linux.com>
-> 
-> The kernel allocates process and thread keyrings with
-> KEY_ALLOC_QUOTA_OVERRUN, so key_alloc() skips the limit checks
-> but still updates qnkeys and qnbytes.
-> 
-> Fixes: 7e047ef5fe2d ("[PATCH] keys: sort out key quota system")
-> Signed-off-by: Hsiu-Chi Tsai <hctsai@linux.com>
-> ---
-> Changes in v2:
-> - Shorten the commit message and reword the quota paragraph.
-> 
-> v1: https://lore.kernel.org/all/20261228200249.1455524-1-hctsai1006@cs.nycu.edu.tw/
-> 
->  Documentation/security/keys/core.rst | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-> index a60b2f7..305c76b 100644
-> --- a/Documentation/security/keys/core.rst
-> +++ b/Documentation/security/keys/core.rst
-> @@ -179,8 +179,8 @@ The key service provides a number of features besides keys:
->       files.  The root user may also alter the quota limits through sysctl files
->       (see the section "New procfs files").
->  
-> -     Process-specific and thread-specific keyrings are not counted towards a
-> -     user's quota.
-> +     Process-specific and thread-specific keyrings count towards both
-> +     quotas.  The kernel does not enforce either limit when allocating them.
->  
->       If a system call that modifies a key or keyring in some way would put the
->       user over quota, the operation is refused and error EDQUOT is returned.
-> 
-> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-> -- 
-> 2.53.0
-> 
+On Tue, Dec 29, 2026 at 12:15:11PM +0000, Harry Yoo wrote:
+> You cannot contribute to the Linux kernel as an anime character.
+> Please provide your real identity (as mentioned in the process
+> documentation).
 
-Applied. Thank you.
+Thank you for your response. I believe you may be referring to an
+earlier version of the submission guidelines.
 
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+The explicit requirement to use real names was removed by Linus
+Torvalds in February 2023, in commit d4563201f33a [1].
 
-Br, Jarkko
+In particular, Linus explains that "we've
+always accepted nicknames".
+
+The current documentation only requires "a known identity".
+
+Astolfo is my persistent online identity, which I use for my
+development work. The domain associated with my email address,
+astolfo.dev, has been registered since August 26, 2020, as can
+be verified through WHOIS. You can also find me under this
+identity on GitHub and GitLab.
+
+Accepting contributions under established pseudonyms is an
+existing practice in the Linux kernel community, with examples
+including Asahi Lina [2] and lollipopkit [3].
+
+Is there an additional requirement that I have overlooked?
+
+Thank you, and happy holidays!
+
+Best regards,
+Astolfo
+
+[1] https://github.com/torvalds/linux/commit/d4563201f33a022fc0353033d9dfeb1606a88330
+[2] https://github.com/torvalds/linux/commit/80df573af9ef3aa63e1bacb6e17d57a7cd69afe2
+[3] https://github.com/torvalds/linux/commit/3a3d93070c5ec8b8049d57025987ba313420bda9
