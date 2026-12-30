@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645067;
-	b=1crhPRIPsQ8/TwIy8BR5WU96HaI2XpfHsR5mJ6FgAQlpIlx6XFcvoFbxPiYqwhnI5JLP
-	 nq53RCv0Jkdvq4f7Hw6/gxZDw+/ravCJi8y1+NJgMXfix9udObbRP/pATpv07l5EGXodk
-	 pnhaJbqhIkHB4U+p64Qt/qrxPkcGJvYpJKzLCRk/Nm3/Oqmxm/aGEaeELJnBHdX5dEPmx
-	 9AxyuTbaF/6XsHqUOEIf0U1HfDrf4ywFkan7Qaw86BfUAWYrwKBNDoAiI4ZJCd+GBZ/J2
-	 qTsW4qyjR76FCxlRIkAuROc52oWNYPgYE1aTzrESZW4SSIWt6FEJMBIIjx8YlMa/G9g==
+	t=1798645941;
+	b=29SrRERr4S3dNLsNru+Cp+qkxiRPKC+3dOJnihsP+r2cBtLoAOXtd1ynYnuA/HbbvTtt
+	 Ek3VaT1XylsCMv0b/7l9k3erAT91g3pzm5EXOGRizZUf4WPPlV7vt3dKR+T7y9IDPFqEH
+	 osqS7ev3qTUOOVc+RCA1t9heCBC8LBW/xcCvt7YLHun0MvJtwuAye83QgCV9mGCavFBFy
+	 igKnNhzMgWp13qpjlM8u5U/pxPsVQFrcPhzMIynK6y42Rs0ulKexI+iuTgDj6ffCil5zj
+	 hzdLJ0vS0nRm28Ow+GbPUqZnuxUp4BC98sre6NmGF6GEsYfzov5NpviErmuhT81DFHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645067;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IfBfLKBqyWWPbDpfE8qs0KnMQZ7JI+/Z8atMPheN7OM=;
-	b=0KAc7gpUIx8OnP2k1Ns2Rc34v3sIAdlQefOazGMpRFNrLbxZ5NxdQwa2HkrGNaOvzlig
-	 3qSmBJCBN3i7CwiAs4NVm+u6JlvjrO3ABbgPYOJ6wZOl5NXtNYNT4b1ab5/m257Lk/6wY
-	 vwOP2IsjuSHnDdUj0P8KeJMLo0RbdZdb4z/ZpAeriMlx4oEVmuFEIzUPFD9xYG3BpWigP
-	 9eyf3Jq/HUn7c4BJm+qDbX8nrfuPg+D3oHZzSTWQNWYtMDdpWQSiKBBW3JN+VQg1EX4HV
-	 FicNuauM2zkAD3624qPQJEyvF5RwugiXxB1ZFhnaBypaDMZ65srdoI5s68ZW/fsDUWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645941;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/BxAscgpkjKDwnuz5zrLQ2CdUsU/aAsR9OUN1uEVjas=;
+	b=yr5ea/omPZ90IxnkAhs2BKfLLolYE/3QWBIj2I4zlfWcrFM3rtkQvp1IgXYLHc7h9Iz/
+	 jvt/1rkEfSQcBFRNNjubtDcs5Vshg38/8F4KGGGOMSRf8thEASztDvDgyTieVPk8VLGqr
+	 tzfWdLf5ePIOMEUoUekhxsgIcg/FWma6N90T3q17tIJ7ktySo5POGMTGp0dOrIh7SdXE8
+	 Ix0zddtTImKYt8Gv3V3cEEhh61UA51Rj0Xs5cQRJwO8y8ZMwnbbC2+3ROw9BfLsq0rP75
+	 STyA8PxQG6+jIaowcelPQlgknCV4c8iz5xrw7GCkS244FrQjPdMIElrlHOHeeXSLV7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAPlPRSK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3664606A31F;
-	Wed, 30 Dec 2026 15:37:46 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b91MHHAs;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CCC6606A31F;
+	Wed, 30 Dec 2026 15:52:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CCC6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAPlPRSK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE63B1F000DA;
-	Wed, 30 Dec 2026 15:37:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798645066;
-	bh=IfBfLKBqyWWPbDpfE8qs0KnMQZ7JI+/Z8atMPheN7OM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kAPlPRSKRbNrJuJMpW1YDqeviL6+rV2IWdEMxVYc4UH4QwdD+FI7QGbaQawqpRkym
-	 5tlO3jb6X1E/0eBmrnwVibITO+TL9MQrtRV9FsLqvadamqVDx1GCeMtpPxLfnFrY9e
-	 CkGv56teN2s+uOzfwS/M2s5rey88gTjYKh3ZVQYwEbskw6LPeqjdXLJC9CMoR85XCE
-	 4UwYe5uqIXpF7Lvq8REZWEht7uOHZoWFOiKxn2Fe5JNbUVtE2e4VHuJxhspjBubtbN
-	 bK77p+eGAl702XHitJoCuC4rOZCFhVDlgnL8PAxnNfx0zTPp0GkEIvkmjVxXABqWUm
-	 YOBd4zJMTs69g==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v2 26/26] fprobe: Add KUnit tests for duplicate IPs, entry_data_size, and kprobe-shared exit
-Date: Thu, 31 Dec 2026 00:37:42 +0900
-Message-ID: <20261230150245.82233-27-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261230150245.82233-1-mhiramat@kernel.org>
-References: <20261230150245.82233-1-mhiramat@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b91MHHAs
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8EF55497;
+	Wed, 30 Dec 2026 07:52:16 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6800E3F673;
+	Wed, 30 Dec 2026 07:52:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798645939; bh=avCp38z1ypgZ/r4TQ1DrePHOXzs+KQRllaVqmbZYesE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=b91MHHAsuAGZcq/Wmmswe8Gr4jW9Q8UYod50R4YL4Ob0W6/WZjQbAe33d29cB/+sR
+	 nv1gbWy6t8uAefKqg6sNGuTFOQDZoB6lTYFRt2WyPcZsTE7N0PYyxqeFfG4toYINdK
+	 Yqo5Fi/ZCCKTz4sT9fzmr06xtHSicwosTnWCGLb4=
+Date: Wed, 30 Dec 2026 15:52:12 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Linu Cherian <linu.cherian@arm.com>
+Cc: Will Deacon <will@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	David Hildenbrand <david@kernel.org>, Dev Jain <dev.jain@arm.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Nick Piggin <npiggin@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH 1/2] mm: Clarify size/leaf level assumptions for
+ flush_tlb_page
+Message-ID: <azUorM4zp9D7Sefb@arm.com>
+References: <20261222044404.275475-1-linu.cherian@arm.com>
+ <20261222044404.275475-2-linu.cherian@arm.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -58,206 +73,63 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222044404.275475-2-linu.cherian@arm.com>
 
-Extend lib/tests/test_fprobe.c with KUnit test cases covering:
+On Tue, Dec 22, 2026 at 10:14:03AM +0530, Linu Cherian wrote:
+> The existing wording describes a PAGE_SIZE-sized translation,
+> although the cached translation covering the requested page may
+> be larger.
+> 
+> Clarify that the flush_tlb_page API name does not imply
+> size or page table leaf level of the cached translation
+> on the TLB.
+> 
+> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
 
-- Deduplication of duplicate IPs passed to register_fprobe_ips().
-- Rejection of entry_data_size values exceeding MAX_FPROBE_DATA_SIZE,
-  including 64-bit values that previously truncated to a small int,
-  without modifying fp.entry_data_size on failure.
-- FPROBE_FL_KPROBE_SHARED protection on both entry and exit paths,
-  verifying that kprobe_running() skips both entry and exit on entry
-  recursion and skips exit on return-time recursion.
+I would add a bit more information here on which cases flush_tlb_page()
+needs to go beyond PAGE_SIZE. Otherwise I'm fine with the patch.
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
- lib/tests/test_fprobe.c | 132 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 132 insertions(+)
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 
-diff --git a/lib/tests/test_fprobe.c b/lib/tests/test_fprobe.c
-index 108c7aa33cb4..28f9f62f6cfa 100644
---- a/lib/tests/test_fprobe.c
-+++ b/lib/tests/test_fprobe.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/kernel.h>
- #include <linux/fprobe.h>
-+#include <linux/kprobes.h>
- #include <linux/random.h>
- #include <kunit/test.h>
- 
-@@ -18,8 +19,10 @@ static u32 entry_only_count, entry_count, exit_count;
- /* Use indirect calls to avoid inlining the target functions */
- static u32 (*target)(u32 value);
- static u32 (*target2)(u32 value);
-+static u32 (*kbusy_target)(u32 value);
- static unsigned long target_ip;
- static unsigned long target2_ip;
-+static unsigned long kbusy_target_ip;
- static int entry_return_value;
- 
- static noinline u32 fprobe_selftest_target(u32 value)
-@@ -32,6 +35,12 @@ static noinline u32 fprobe_selftest_target2(u32 value)
- 	return (value / div_factor) + 1;
- }
- 
-+static noinline u32 fprobe_selftest_kbusy_target(u32 value)
-+{
-+	kprobe_busy_begin();
-+	return value / div_factor;
-+}
-+
- static notrace int fp_entry_handler(struct fprobe *fp, unsigned long ip,
- 				    unsigned long ret_ip,
- 				    struct ftrace_regs *fregs, void *data)
-@@ -286,6 +295,124 @@ static void test_fprobe_multi(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, 0, unregister_fprobe(&fp2));
- }
- 
-+static void test_fprobe_duplicate_ips(struct kunit *test)
-+{
-+	unsigned long ips[] = { target_ip, target_ip };
-+	struct fprobe fp = {
-+		.entry_handler = fprobe_entry_multi_handler,
-+		.exit_handler = fprobe_exit_multi_handler,
-+	};
-+
-+	current_test = test;
-+	entry_count = exit_count = 0;
-+
-+	KUNIT_EXPECT_EQ(test, 0, register_fprobe_ips(&fp, ips, ARRAY_SIZE(ips)));
-+	target(rand1);
-+	KUNIT_EXPECT_EQ(test, 1, entry_count);
-+	KUNIT_EXPECT_EQ(test, 1, exit_count);
-+	KUNIT_EXPECT_EQ(test, 0, unregister_fprobe(&fp));
-+}
-+
-+static void test_fprobe_data_size_overflow(struct kunit *test)
-+{
-+	struct fprobe fp = {
-+		.entry_handler = fp_entry_handler,
-+		.exit_handler = fp_exit_handler,
-+		.entry_data_size = MAX_FPROBE_DATA_SIZE + 1,
-+	};
-+	int ret;
-+
-+	current_test = test;
-+	ret = register_fprobe_ips(&fp, &target_ip, 1);
-+	KUNIT_EXPECT_EQ(test, -E2BIG, ret);
-+	if (!ret)
-+		unregister_fprobe(&fp);
-+	KUNIT_EXPECT_EQ(test, MAX_FPROBE_DATA_SIZE + 1, fp.entry_data_size);
-+
-+#if BITS_PER_LONG > 32
-+	{
-+		size_t huge = ((size_t)1 << 32) + sizeof(long);
-+
-+		fp.entry_data_size = huge;
-+		ret = register_fprobe_ips(&fp, &target_ip, 1);
-+		KUNIT_EXPECT_EQ(test, -E2BIG, ret);
-+		if (!ret)
-+			unregister_fprobe(&fp);
-+		KUNIT_EXPECT_EQ(test, huge, fp.entry_data_size);
-+	}
-+#endif
-+}
-+
-+static bool entry_kprobe_running, exit_kprobe_running;
-+
-+static notrace int kprobe_shared_entry_handler(struct fprobe *fp, unsigned long ip,
-+					       unsigned long ret_ip,
-+					       struct ftrace_regs *fregs, void *data)
-+{
-+	entry_kprobe_running = !!kprobe_running();
-+	entry_count++;
-+	return 0;
-+}
-+
-+static notrace void kprobe_shared_exit_handler(struct fprobe *fp, unsigned long ip,
-+					       unsigned long ret_ip,
-+					       struct ftrace_regs *fregs, void *data)
-+{
-+	exit_kprobe_running = !!kprobe_running();
-+	exit_count++;
-+}
-+
-+static void test_fprobe_kprobe_shared(struct kunit *test)
-+{
-+	struct fprobe fp = {
-+		.flags = FPROBE_FL_KPROBE_SHARED,
-+		.entry_handler = kprobe_shared_entry_handler,
-+		.exit_handler = kprobe_shared_exit_handler,
-+	};
-+
-+	if (!IS_ENABLED(CONFIG_KPROBES))
-+		kunit_skip(test, "CONFIG_KPROBES is not enabled");
-+
-+	current_test = test;
-+
-+	KUNIT_EXPECT_EQ(test, 0, register_fprobe_ips(&fp, &target_ip, 1));
-+
-+	/* Normal call runs both entry and exit under kprobe_busy. */
-+	entry_count = exit_count = 0;
-+	entry_kprobe_running = exit_kprobe_running = false;
-+	target(rand1);
-+	KUNIT_EXPECT_TRUE(test, entry_kprobe_running);
-+	KUNIT_EXPECT_TRUE(test, exit_kprobe_running);
-+	KUNIT_EXPECT_EQ(test, 1, entry_count);
-+	KUNIT_EXPECT_EQ(test, 1, exit_count);
-+	KUNIT_EXPECT_EQ(test, 0, fp.nmissed);
-+
-+	/* Calling while kprobe_running() must skip both entry and exit. */
-+	entry_count = exit_count = 0;
-+	kprobe_busy_begin();
-+	target(rand1);
-+	kprobe_busy_end();
-+	KUNIT_EXPECT_EQ(test, 0, entry_count);
-+	KUNIT_EXPECT_EQ(test, 0, exit_count);
-+	KUNIT_EXPECT_EQ(test, 1, fp.nmissed);
-+
-+	KUNIT_EXPECT_EQ(test, 0, unregister_fprobe(&fp));
-+
-+	/* If kprobe becomes active before return, exit must be skipped. */
-+	KUNIT_EXPECT_EQ(test, 0, register_fprobe_ips(&fp, &kbusy_target_ip, 1));
-+	entry_count = exit_count = 0;
-+	entry_kprobe_running = exit_kprobe_running = false;
-+	kbusy_target(rand1);
-+	kprobe_busy_end();
-+	KUNIT_EXPECT_TRUE(test, entry_kprobe_running);
-+	KUNIT_EXPECT_FALSE(test, exit_kprobe_running);
-+	KUNIT_EXPECT_EQ(test, 1, entry_count);
-+	KUNIT_EXPECT_EQ(test, 0, exit_count);
-+	KUNIT_EXPECT_EQ(test, 1, fp.nmissed);
-+
-+	KUNIT_EXPECT_EQ(test, 0, unregister_fprobe(&fp));
-+}
-+
- static unsigned long get_ftrace_location(void *func)
- {
- 	unsigned long size, addr = (unsigned long)func;
-@@ -301,8 +428,10 @@ static int fprobe_test_init(struct kunit *test)
- 	rand1 = get_random_u32_above(div_factor);
- 	target = fprobe_selftest_target;
- 	target2 = fprobe_selftest_target2;
-+	kbusy_target = fprobe_selftest_kbusy_target;
- 	target_ip = get_ftrace_location(target);
- 	target2_ip = get_ftrace_location(target2);
-+	kbusy_target_ip = get_ftrace_location(kbusy_target);
- 
- 	return 0;
- }
-@@ -314,6 +443,9 @@ static struct kunit_case fprobe_testcases[] = {
- 	KUNIT_CASE(test_fprobe_data),
- 	KUNIT_CASE(test_fprobe_skip),
- 	KUNIT_CASE(test_fprobe_multi),
-+	KUNIT_CASE(test_fprobe_duplicate_ips),
-+	KUNIT_CASE(test_fprobe_data_size_overflow),
-+	KUNIT_CASE(test_fprobe_kprobe_shared),
- 	{}
- };
- 
+(a bit more below)
+
+> diff --git a/Documentation/core-api/cachetlb.rst b/Documentation/core-api/cachetlb.rst
+> index 889fc84ccd1b..835f596e1da0 100644
+> --- a/Documentation/core-api/cachetlb.rst
+> +++ b/Documentation/core-api/cachetlb.rst
+> @@ -72,13 +72,16 @@ changes occur:
+>  
+>  4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+>  
+> -	This time we need to remove the PAGE_SIZE sized translation
+> -	from the TLB.  The 'vma' is the backing structure used by
+> +	This time we need to remove the cached translation from the
+> +	TLB covering [start, start + PAGE_SIZE - 1] where start is the
+> +	page aligned 'addr'. The 'vma' is the backing structure used by
+>  	Linux to keep track of mmap'd regions for a process, the
+>  	address space is available via vma->vm_mm.  Also, one may
+>  	test (vma->vm_flags & VM_EXEC) to see if this region is
+>  	executable (and thus could be in the 'instruction TLB' in
+> -	split-tlb type setups).
+> +	split-tlb type setups). Implementations should not make assumptions
+> +	about the size or page table leaf level of the cached translation
+> +	that covers the requested range.
+
+I passed it by Claude and it spotted an SVA conflict.
+
+With 7ee96fdb091f ("iommu/arm-smmu-v3: Change how the tlbi describes the
+invalidation") in 7.5, the SMMUv3 SVA notifier infers
+PTE-only from the one-page range. arm_smmu_compute_range_ttl() then
+returns 3. A range-capable SMMU emits TTL=3/Leaf=0 which is not
+required to invalidate a stale level-2 PMD block in its IOTLB.
+
+Of course, it's not a bug introduced by your patch but given the CoW/zap
+case and the cachetlb.txt clarification, we should fix the SMMU code as
+well to invalidate all leaf levels.
+
+(adding Jason)
+
 -- 
-2.53.0
-
+Catalin
