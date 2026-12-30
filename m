@@ -1,101 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798599803;
-	b=0VZyp/wD8SvaELCVHupu1A8/dJYKxpfJat7tIPUSPUmcfE3NmwoWS9D0dxpe28Iy1JTT
-	 GxK8deCeo7Sl+6FCJz4xLHW5LwJQqsrD6ylCnF5urkkaa+1BBvcSm5GllMfpDujvOSC3G
-	 k6Mfr1pjNLvAPEzt1Fs44hMyiEOb95sZJDbUczIpQ8rPNN6s2eUwaBxI57F5b8ocbG/xi
-	 hO3vJ4/AWR5oD4mwz6MYZ/Kx9AR/ridfOczPejtSlEwTPXkMQgLoxHOmWJzA+qo5EG3wt
-	 eTcezgVEjRJfBrYysM/2zJH8KzW6Up14QLEK6ExhlbQZFDpOT1HL+a9MeYNyOWiVfHw==
+	t=1798604034;
+	b=A4Cwepr2E6pEqV4biaswHRCnUz/uT93yPybTG6lLKDqijVGdPZyt0ISk2SGrzmsTTlHh
+	 ezFchgAcZa9p5zUpNUMEjy60SF7llhiEY3YWSFwJfjl57bA8YjhRBlQcCUsirrNFS4St0
+	 1+S58ohNretJFFNEbtUVzvMHX65oRI4+MmvzGcEMVWXc/WI9Kh1ENJZSUxXntmpBi9COD
+	 zLL082kr/MUmCjOzG4sFlW7gr0nhyx2rT2D7z6LO+JFnQEuzIV/cMGyNL+wX3l6GaqKIj
+	 E2igdZ9vjLS/fwaW5NKp8kclliBFuelWQOMbfG+dCVzxUG9ccuKG0/5sL3XCNfBDqjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798599803;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BQYB3JfWMbzYIS3M7xpzKSGrOSHxEAFsSKth3uSSlsg=;
-	b=4LCiPHj8fREtPYL7LiGOnmZZINy2oF+VFYM8PmT+35uMMnPsrHprgz/lw8wCypBT0Zwi
-	 QQ24GmMDTrgFDMD81DWVQXdr5gRtC7rPvGVOuOXc4WFmkNvwpGaG4uhsl8TkbAK26Ru3v
-	 GHghmnTkr/d9rRLoVNRmLt8UVsOW3IR7Ba9xU4RLyYKBKcI456Te3VeTdXYlpRumEqWd9
-	 4Lx/mbhNYowW90zpjB32P5Bnjkj8V7wSPqj6q6/Noin19APyVo/DlZjMugiUc526qicwb
-	 kQjoc/hGf9b3524S+Gp//Ic/B+D1qdAilDR5a+vEFJSDx2n9qn/D9QxiS+x+fTkAUAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798604034;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=zXxhs8dwuRgQUaDZhWj7X6qII4lJyXFbevKn1hbz6JY=;
+	b=V2UHiG2Tg59hf9cxzn6rU3eAwKadGjSEE1TSF4Cnin+AhvNO9o12I8B15n9xhBRhoGXB
+	 7LAZgtZHmbGBxZ3Bcl8oyxpgz4akPZBWsOFfATgNbAWzamyeCbLtKEJfVRFlkJ+q51jH1
+	 lgMNAslU1VyEpgfYrW+1TCQlrKi9H92VSoCYdeY8dOZiDTwi6Y38/gvpfF8ns3g2MnLrf
+	 LQJGQ2E7012rJFbKBGvZcVoDljzTbK6f7AFa3yicL3yMnCF32ag1F4o2UqtLwT2Chs32T
+	 PW6MYuuv/UxzmUTFt3rkH0BxDDLq7dKDhtUUAH+6/ceaSIyGoe9KWidte+dQ09hIUug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QGtpuds/";
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=WzcN3uEB;
+	arc=none smtp.remote-ip=91.218.175.219
+Received: from out-219.mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E753606A31F
-	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 03:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E753606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E8E606A335
+	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 04:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34E8E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QGtpuds/
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so7177332b3a.0
-        for <linux-doc@vger.kernel.org>; Tue, 29 Dec 2026 19:03:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798599803; x=1799204603; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BQYB3JfWMbzYIS3M7xpzKSGrOSHxEAFsSKth3uSSlsg=;
-        b=QGtpuds/TOVjenqbDPdpneLEtEoVby1uPeDWLn4er+jPblEGgjQ1U7gRxOyV3MgOI9
-         wrqN6A4bMikw9HVT9m9Dr7jf16VUfu+qI026SIXfogvmSRjM/kQE1ZXIwhdnNpu7FlfY
-         /GdCzSejhchSdMnnni54shOQ9DDQcKuK2acd6CzUqPxWwO7on70JCyAr2gVr2P3bj04i
-         PBBZMseK2enaLGu0W7nhBje9JP/WL+Yi7n3kClDIlx83+wfHr2Rg5JKrSSgYdrD5J5AD
-         sXT5+t5cXsurHGI83pBU2FNCBhPukryc1YV5QRPfCklmrQ52Hm9Ke0Tq5e7ZJnSEc6V5
-         ROdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798599803; x=1799204603;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BQYB3JfWMbzYIS3M7xpzKSGrOSHxEAFsSKth3uSSlsg=;
-        b=bkd/bNpws3p0N4E8Lu3VsmT89OsxiW5+Q7EpNn0EGke+bDJO/M8Dt913GtrznLXmKj
-         QFwzRxcXHquGEvNC4vLSnV41vP/UxisUPRJXeUPzsv5+cwMCAmrzIIxHaWzWU6JtNSth
-         mfhT1qr3v+XJH4nIrtnvASHmdyQcwJ05GAvujLp8GHoWaUauaJBk+OlbQDeL9v44cn/S
-         1gF/Do2lOaSctLIsxhtix2L5BBHpRafY/VhrbE0VM15k5scfWKTEI8NFssJZ4CNAvpMs
-         hHjZpn6zuCERLaje8YM699YZlq3K6MZ+6My20WlxYS30E2IQ1svoUGMbeCBSPm6t8cVI
-         B8eQ==
-X-Forwarded-Encrypted: i=1; AL+hErHjQ/ImO/FvHhAFZ6fO9p20r77jfKeF8QoeRU7jSlhwe1WZKPXwR2q4puyGwq7fO5EYCrEV8PqdD9c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHp6zowKohoNrMichm0DpnBQG4Lkt5e06K+wi4RPWc4d0auJBH
-	0DIoJ/J+w4ndhFDCpWQRbYaQAlTbYy6cnS+1EfPeORVZLzYoXvJu6jba
-X-Gm-Gg: AZFdTZeWz1KbOOmtG5LSQd1FKgrkKkEW5M3Fb1h8libye4+JXepzrSNJw/D04xt6Y0L
-	N0VSc+/zZ0WCSMU5gbY5Mu/A+EJjcc5mY6tuwjiKY5cFcQw3fCyK/luo+3qALuha0A0jP5W+S9f
-	7yzMIs3WqRUhmUBINbDWAYrz7qBk00lej5b3nCJskek4mUFjOxZ14/ZeF4AdoRInGIbjVPpd1am
-	2SKJU5ygdNdjVkot7gXXKU4h5ujHx6aa69sfp1j9ZsMZJ6ZnYYfqUeuzwC8kwQQubAmqEFrawmW
-	6XwSrTkvgtYzDvsCzG7CrEwaSF/c5si6WVbvpDoQZ+ubAfrviRsT85X+DbUoN3HP3yFO0eaqxC3
-	o76K5yZMI38mmrITvao6J1M7SeGBJPUWHGJa7a5pxSCY9Qi3cyJuqXcIzdAqL3cm5jfT0UaCPc1
-	bf7c5BtabgssJqx3bLuxBT7PdxfaClmWGq9p+ZDvlh/za0v8WN3Am+plC5qg8M2S61PcdAfmr8V
-	PVUJoY8BSAlU4gOmBmuFwRSWiEc3vs6LQjqQtWA8D0t4ZkKvzQwnyCdNdBaT4FoZCY3rKiz1LRk
-	TuX7gL9QRYVrSCCOdR8lW1hLH/CuntKviFBPmO5djIZQHwvG23LibA==
-X-Received: by 2002:a05:6a00:4f93:b0:879:2178:b312 with SMTP id d2e1a72fcca58-8f274dca539mr19183440b3a.21.1798599802645;
-        Tue, 29 Dec 2026 19:03:22 -0800 (PST)
-Received: from celestia ([2402:1980:846:e5c8:7b96:8583:f824:fb9e])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f245d9c3a2sm23458473b3a.0.2026.12.29.19.03.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 19:03:22 -0800 (PST)
-From: Liew Rui Yan <aethernet65535@gmail.com>
-To: Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Cc: Liew Rui Yan <aethernet65535@gmail.com>,
-	linux-mm@kvack.org,
-	linux-doc@vger.kernel.org
-Subject: [RFC PATCH] mm/zsmalloc: show objs_per_zspage in class stats
-Date: Wed, 30 Dec 2026 11:02:30 +0800
-Message-ID: <20261230030253.658145-1-aethernet65535@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=WzcN3uEB
+X-Envelope-To: linux-doc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hUkyy57wK99XlHXE3d21dEzyruEnr7RB7+5U2mWOK3A=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798604031; v=1; x=1799208831;
+ b=WzcN3uEBZCYh/4Ili/4OM8uzV+LzBHGkRu6iRBYvrpChwtjySPFyjOHyaIXaxInHgYyOU+NV
+ oJHEbOmntH89fSOwmmewYy5u3Iw4C6wAYr1N03DPWCrJxtytV+Ur7FEan46zDexVTwH9idwZZaT
+ ru6t+KzXwpWkYXCw2DRUIDt72ZO2/HoZvSi/zDI9Mfi/sR9/bKW3OUqEB/5LErUNqL/fw/j73eU
+ EDhVc1IkQdIY2RmXxcJezeiap7mM3oHi/KXZcclM5x53wNMtB4hx1qYQZEwqbGmS9bvLnyhbpPl
+ TUneX5nD/9Cbe+QrGBFvKsSYbh7XBBGzwPY1alvh24Wfg==
+X-Envelope-To: linux-doc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f51d9c3506e76187;
+	Wed, 30 Dec 2026 04:13:50 +0000
+X-Mizu-Trace-ID: f51d9c3506e76187
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 30 Dec 2026 12:13:46 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>,
+	ksummit@lists.linux.dev, linux-doc@vger.kernel.org
+Subject: Re: Acceptance criteria for documentation translations
+Message-ID: <azSE-kw6Gw1QfUr8@wyuan.org>
+References: <87jykt5gxw.fsf@trenco.lwn.net>
+ <20261228235326.GM2550@sol>
+ <87cxqk3we8.fsf@trenco.lwn.net>
+ <CANiq72nRJYEp0O746ckEYL-9qMMVwwDNU3zhx-TOLphJ3UvbEw@mail.gmail.com>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,92 +69,72 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANiq72nRJYEp0O746ckEYL-9qMMVwwDNU3zhx-TOLphJ3UvbEw@mail.gmail.com>
 
-A huge class is identified by pages_per_zspage and objs_per_zspage both
-being 1.  The classes debugfs file only shows the former.  Print the
-latter as well so the huge class boundary is visible without deriving it
-from size and PAGE_SIZE.
+On Tue, Dec 29, 2026 at 10:42:15PM +0100, Miguel Ojeda wrote:
+> On Tue, Dec 29, 2026 at 5:05 PM Jonathan Corbet <corbet@lwn.net> wrote:
+> >
+> > A good translation project, among other things, tries to maintain a
+> > consistent set of technical terms; machine translations can be much more
+> > variable in this regard.
+> 
+> I think one could have automated translations (at least LLMs can
+> follow a given style, to some degree), while keeping maintainers in
+> the loop and new people still welcome. For instance, it would still be
+> good to review the most important documents to be accurate, to
+> organize the set of technical terms you mention, to pick the right
+> voice, to sample the automatically translated documents from time to
+> time to find ways to keep improving them, etc.
+> 
+> If wanted, one could still know which ones were fully automated / not
+> reviewed by tagging them in the generated output. And, like today, one
+> could still refer to the English original when needed, so it seems
+> like a net win (at least from that angle).
 
-Also update Documentation/mm/zsmalloc.rst.
+Yes, I think we should make a mark on each page to say "It's fully
+automated so something might be wrong" or "Though it's
+auto-generated, our friendly maintainers/reviewer/local community
+memebers think it's good", *if* we are going to adopt this idea or
+Linus'.  We were planning to do an auto notice like "This page is
+out-of-date, please notice" in current translations, but
+sadly didn't have a chance to start yet.
 
-Signed-off-by: Liew Rui Yan <aethernet65535@gmail.com>
----
+> In fact, by doing that kind of work, i.e. having an LLM go through
+> docs, it is likely more issues would be found in the English
+> originals, and thus it may be a good way to get improvements to the
+> source too. So we could get a feedback loop. Plus more languages and
+> thus possibly more people involved in general.
 
-objs_per_zspage can be calculated using only the original output
-parameters - all we need is the device's PAGE_SIZE.
+I have a bit of a impression on this. When just double-checking if
+there's something missing in my review of a new translation,
+sometimes LLM would told me: "hey, I think it could be better to say
+like this ... But it's not on the translator, it's because the
+English version is not that accurate. I (llm) checked the source
+code foo.c line 10, so it's better to write like this ..."  But
+still, we have to take a closer look at whether the llm is really
+finding an issue or just nitpicking.
 
-    objs_per_zspage = (pages_per_zspage * PAGE_SIZE) / size
+It seems the topic has been expanded a little bit, but of course I
+appreciate all the inputs about improving our translations, as the
+bandwith of reviewing is truly limited, compared with generating new
+stuff.
 
-This patch shows this value directly.
+So back to Jon's question, any requirements for accepting new
+languages. Should we consider how many potential readers will read
+that translation? How can we believe the new self-recommended
+maintainers will take their responsibility? (Actually that friendly
+author of those initial Vietnamese patches emailed me privately,
+said: "Yes, I am the Vienamese translation maintainer.", without
+directly replying to Jon's concern publicly on list.)
 
----
- Documentation/mm/zsmalloc.rst | 10 ++++++----
- mm/zsmalloc.c                 | 12 ++++++------
- 2 files changed, 12 insertions(+), 10 deletions(-)
+If we are introducing auto-generated system, which languages will we
+pick? Do we need to provide translations for all English documents
+or only some of them? What if the current maintainers do not want to
+/ can not handle all the translations? Considering it needs tokens,
+will k.org self-host a model or depend on others like how sashiko
+does?
 
-diff --git a/Documentation/mm/zsmalloc.rst b/Documentation/mm/zsmalloc.rst
-index 8132cd70a61f..178cd8b74c02 100644
---- a/Documentation/mm/zsmalloc.rst
-+++ b/Documentation/mm/zsmalloc.rst
-@@ -42,12 +42,12 @@ With CONFIG_DEBUG_FS, we could see zsmalloc internal information via
- 
-  # cat /sys/kernel/debug/zsmalloc/zram0/classes
- 
-- class  size       10%       20%       30%       40%       50%       60%       70%       80%       90%       99%      100% obj_allocated   obj_used pages_used pages_per_zspage freeable
-+ class  size       10%       20%       30%       40%       50%       60%       70%       80%       90%       99%      100% obj_allocated   obj_used  objs_per_zspage pages_used pages_per_zspage freeable
-     ...
-     ...
--    30   512         0        12         4         1         0         1         0         0         1         0       414          3464       3346        433                1       14
--    31   528         2         7         2         2         1         0         1         0         0         2       117          4154       3793        536                4       44
--    32   544         6         3         4         1         2         1         0         0         0         1       260          4170       3965        556                2       26
-+    30   512         0         0         0         0         0         0         0         0         0         0         0             0          0                8          0                1        0
-+    31   528         0         0         0         0         0         0         0         0         0         0         0             0          0               31          0                4        0
-+    32   544         0         0         0         0         0         0         0         0         0         0         0             0          0               15          0                2        0
-     ...
-     ...
- 
-@@ -82,6 +82,8 @@ obj_allocated
- 	the number of objects allocated
- obj_used
- 	the number of objects allocated to the user
-+objs_per_zspage
-+	the number of objects to make a zspage
- pages_used
- 	the number of pages allocated for the class
- pages_per_zspage
-diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index d055dc1d07ef..e2cdc1553e6c 100644
---- a/mm/zsmalloc.c
-+++ b/mm/zsmalloc.c
-@@ -587,11 +587,11 @@ static int zs_stats_size_show(struct seq_file *s, void *v)
- 	unsigned long total_freeable = 0;
- 	unsigned long inuse_totals[NR_FULLNESS_GROUPS] = {0, };
- 
--	seq_printf(s, " %5s %5s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %13s %10s %10s %16s %8s\n",
-+	seq_printf(s, " %5s %5s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %13s %10s %16s %10s %16s %8s\n",
- 			"class", "size", "10%", "20%", "30%", "40%",
- 			"50%", "60%", "70%", "80%", "90%", "99%", "100%",
--			"obj_allocated", "obj_used", "pages_used",
--			"pages_per_zspage", "freeable");
-+			"obj_allocated", "obj_used", "objs_per_zspage",
-+			"pages_used", "pages_per_zspage", "freeable");
- 
- 	for (i = 0; i < ZS_SIZE_CLASSES; i++) {
- 
-@@ -617,9 +617,9 @@ static int zs_stats_size_show(struct seq_file *s, void *v)
- 		pages_used = obj_allocated / objs_per_zspage *
- 				class->pages_per_zspage;
- 
--		seq_printf(s, "%13lu %10lu %10lu %16d %8lu\n",
--			   obj_allocated, obj_used, pages_used,
--			   class->pages_per_zspage, freeable);
-+		seq_printf(s, "%13lu %10lu %16d %10lu %16d %8lu\n",
-+			   obj_allocated, obj_used, class->objs_per_zspage,
-+			   pages_used, class->pages_per_zspage, freeable);
- 
- 		total_objs += obj_allocated;
- 		total_used_objs += obj_used;
--- 
-2.98.0
-
+Thanks.
