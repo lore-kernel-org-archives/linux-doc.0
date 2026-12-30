@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798669868;
-	b=pe3DskFCNfN7/in0A/Mi9tSWw0r6EX64QHNm2EjmXEf7x+3RAlzo3DqqRRSKzB784wF0
-	 anNyzdPIa5flrXqMn7TtJbiB395ye6crQlZkicsTFOB8Vkux+zKy8kTFIcG88M25bPN5l
-	 Cj6b3GN/GFo6z8KfYxIZS/bPVwYi66uZctxYOzSpapZrB7LC43t1qJ+iTiXULaj8/Zgj0
-	 HeJw0Rt2Fv8vPZ0lWKNIYIFS5iz3SZ8fbt5AFS2qG56UbU7t5ZXVANzhJ4+Kz5dsZFG0e
-	 Rs3woQ5s1fwzNDx0j4fN8yAQjx/NcXi7/gqpGCw1oyg2kfc+GJq2AHnSS8NL7KlTDDw==
+	t=1798669872;
+	b=14d0iWLY2LR66gc+N5iPmKRr9rWQgA++rgOBs+SnyA/lLfgAPTCwZ8XkWawkeiQ6o6Th
+	 AdXIq8EqwembkWM6/GaLfLBiddXSUMsBIv8plzQuhnUNnjIGuQZm8kXDRJgR0qoaVsu9H
+	 Ew6Vakm9DcUCXwMpvzUaU6II9LFblUfpZ+wUkYo8J4rGbAeOeeevnMnlfrAGAFt+XzMRU
+	 4pr0QKSSk9hSsU5AReg++8yJxBNLV9ACpc2LCipVQotuvt9cRGQNcYsml41+J+MjBOycB
+	 6ypydXKJV25npc3icSP1XQFSoJPHt6TN4PiVOTxGFn+qPxuYexjiKmrxWctTd1sLevA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798669868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798669872;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=Ib6/dh/iPq52dFV4QxqlEY+6Yc08eQQ8eU6kq4P9FPA=;
-	b=HJ7sEqp1xkbe/9CKwbMIhXKzjJJlfHqziZgl7WeDxWL3ccpDH2yBlzP/INk49UxeA6mv
-	 WohfGUG8u1PZr+9OedqsXg3KkpP9eI646aJyf9ZGOo3CenZb5ct8RdzAaRa/ZSbF8eHyN
-	 y5BQgb0oKnrQ4hhnHvE73u+VEnybkHsVEg+7Vk4zAhfCabSDrCh0vwyrHwl3+eISC0Q32
-	 lApvvxJXb7rbjGnRxvyInVs4x7fhkqFir+menhZT+skRjon22IUqOGDUw4OvXK1Q9mL1e
-	 OYWsW92/E2xIR/1c4qi74wlQpvmUOxA4Meuda0uRq3oXtoDRgCJV5suDDK/7Zcl36Ig==
+	bh=DBb12LdyRaPMMvnK3aDYWgfM4dU1kqXhQGGZQtXwVJ4=;
+	b=eQOs1HV+yheNiwrRcGcYSiHZXt6pUnUfrNRvg2H1iLE1Zzx6roMA96KnyxwwI1qhN74s
+	 7HLN4aTQlCc9pyZrKJR+O749jt54OwXxHbbyAactvTYwpOjrFqNcdOfh5eH/IcZdZtRLQ
+	 m83jT/80T8KSFd7T7+CCX2P14Nas/6oeBlvN9AZr9TeAUa3q+slM1c6cPQaOKUJycV5bH
+	 Xoahto+xfGhr/fJMTjVJv3UcYzmEddyBKJkmkh0Lxxc8zYlWZaUm+S1pUT40Nyh6gciIt
+	 aewjrzcldhR32flADBfAB2VPUNHHmgyDpo82Bf0rfckDUGE+mLOTheEeQHljVrAUTpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Qez8Gu8L;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lYkH2myL;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D40C606A68F
-	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 22:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D40C606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 460D160A3802
+	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 22:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 460D160A3802
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Qez8Gu8L
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so2477944f8f.0
-        for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 14:31:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lYkH2myL
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f16f23042fso1715256f8f.0
+        for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 14:31:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798669867; x=1799274667; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1798669870; x=1799274670; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ib6/dh/iPq52dFV4QxqlEY+6Yc08eQQ8eU6kq4P9FPA=;
-        b=Qez8Gu8LCcBnNTYH3N3KpE6Jcfdg6XBEyD3S/mXodvGuD6xUuVbiKoQptbKA3yMnEJ
-         vDAUUsb7AS1Eh81CkujqaF28DV4FT3r2+P62RkMCOfwmY4t3nnmKdV/1iS3DlRf8ejfZ
-         Dz8JLtWaum4Vl9h1x7s/EZex2Ga6cyb6uuMuKGpas1ykZBn6pXE/8Kd33n2Dzr1e75AQ
-         kcKadIx/XkXPoN6zf6d6lecysWna8n6vrxXvDDx0ne/VPAXFOH/XQ8FlJxIYV91iHAz1
-         XcwacwySOpKiDK6FE9+UIrGqg0qsRj3BMutV9Ac0fLZZjV6KRptRZ1ztRnsRPJRbmlsU
-         4vpA==
+        bh=DBb12LdyRaPMMvnK3aDYWgfM4dU1kqXhQGGZQtXwVJ4=;
+        b=lYkH2myLsuDGFREHArZPUpg53R8vYWq1qLq+0ZzYBA4FnEMqDLKsiMI5tDZWSE/8f2
+         D4hElyJbnogpVEQlDn2zSCGJI2P8FOPu6jnRNjcX8hKllvgnVUPj3ueLjcspyH0sOcpb
+         qMg6MU8UsP07y5U4CG4jXISacEoAWXa60rEHvb+dTtSe7luXhANYhJl+xYrjDfmSILTc
+         wRlfNgJ8aSIBx62aSdvynXO6iF6RGmSODOkF3xhlUCnA7wQgR4cD+Mvx2l56drXBmoN8
+         VYhC07UuQfWGETkcudPXTAF9M//USMyePbT6dpj+igmMARegM6Prr0OH2ur5vmAsLCgX
+         e8sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798669867; x=1799274667;
+        d=1e100.net; s=20260707; t=1798669870; x=1799274670;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ib6/dh/iPq52dFV4QxqlEY+6Yc08eQQ8eU6kq4P9FPA=;
-        b=iVLf+OLMGf06lAGqugrcX7py+kUGQ7b0Hipg/T3lHE7VYtWq/es5+YVZKJL3p3kwrO
-         bsP2iUdet644bRRWNDWmgThHrcnX3VKLN8q4JIj0JDG8FBAae2HfAKJYrmRV7sdZQlOG
-         mWNfnsc69Nft6V1WoTnCzHgA+wdCLJgfarYBm+YmNM1FNBNyltOaZgDW0cDAc6HZxT7h
-         JFFAy7JnEZReALozhoM7VRC+0++tvLf98XAN8On5wRPDHnIynaMouqcsvOYAebOtpj35
-         wh2tudP/gliSoI2zG+hTfOMfiiBRPsS5px+hGQl/Doj1nHbi3wao86sKKmbwZVYJzdTs
-         xSLg==
-X-Forwarded-Encrypted: i=1; AL+hErETsrXhPOFnPV+bFU+CqYLaLvwWJdkL9oZhy56NXNEv9iOaBTxMVuBTe/V39l/H8Hz9Gunco2AEb8M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEn7A3Ia0t86XDfcbBA3dxLEpQ9JuN8Mcjye2ZlXNj4spBEx+7
-	vqAJ6e3BjK2Vo0E41mu/VlCPWJ3LSfCTtqMe8XfNlNBBRYa9OY3jhyFvO7IAAnJPp0k=
-X-Gm-Gg: AZFdTZcO3EWr0qDTgGOMgru9SyPiJXjKbO6a8v+wIVWi+ZscwGLO4HQ8bhCUQhBW+yk
-	sd6/Pw1Fa5pqpZez4NeJM0gdvtS70gV2Qi7kMLIGbady8Tw1bR8DehrC59c8/kMyYTavMpmudW+
-	APHvVfXwTj2HRdT1e6c6j6+DXpJy6jfHuV7pQ/1cHcsY5X8sKLUQfPeIKoHVB1VaE30hADriPLe
-	xtGnXwvlHjReTIi8xMH44optlBmLHfG1OvhamnI1wSQGx2TMy6fj/OUhecA6PmFcp+MuHtvHoIb
-	46F7lmzkxl3eL/iWA5ODbGUFT6G3oVOoQZZX2uHw/P0755l7V1Gi2+qktFdh8EcvsXclbQen/z+
-	WNxLeOLU5dagkn97DviFpFh2DBefgu9UFtigAfvgu55w2Bz5CV5tI9zIT3syUjlb7+ePywGR261
-	sDdiS2dtE4XSHh8n/xlgs7LVnt7IXiBNYf+zPYdWN1vh7PrGNDcULzZNh4X+QNcVXf/AMy28d7c
-	DNd48F7LyGJ/tHyJS/yeO+tBEFDt0J35faxdSOSdbjKqtUPDFsDfAbOCx6I3CA9x+f2uAsDGQE8
-	AwaOA3BRDhaajqjXrM19WwMrrGuG/hDPJNEiHk6kPZiBj2qQZsco1nx1M93MJGEdz6hUwA==
-X-Received: by 2002:a05:6000:4283:b0:4ef:dfb5:d641 with SMTP id ffacd0b85a97d-4effb79715emr41995439f8f.4.1798669867143;
-        Wed, 30 Dec 2026 14:31:07 -0800 (PST)
+        bh=DBb12LdyRaPMMvnK3aDYWgfM4dU1kqXhQGGZQtXwVJ4=;
+        b=iVuCBCoT4IQQSDmRISokxg/pYts/ls6ytk2jlBP7zbiri4eR+msVuCbXdHiAXHGINb
+         wqvwkppgPAEPpBUr5RoQYoRMsDF1Yg6+tfLrf3SJ69Npa7f3numWtU3l6f646ucdKgCx
+         d7uJ0tKX8i+UK5BWAZ7GHd9pq5Z2OZr45h4brfJMvsCWCsOLMfGXpEbBL4MLxgWbphtJ
+         Jr4I1GN8fPFLIqbfnjY03wAvje5C1LSVUFcR+Sq1IXZMqp9WtDo4nRmLkv6OThic1Qkn
+         /9nxNn1fEl0mNxK9k24bpRFkrJBXuW368Gaz9lfV10/SAl5F8kq773qFlGvWpGSXBjfI
+         O27g==
+X-Forwarded-Encrypted: i=1; AL+hErE9vOLp8umen6Pg2E9jsy56d32pgs2u8KrDTyCiIEl+U1AuHrW1N4jdF4gnrY8aKZ6URWnmEMwohgo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcp+zHCYFvJtQnfo/ECx8U688KOZRwp4B9Bf6Sjp9YXTD7A4fE
+	cvxRoRCGkElhFfHdLMKaYZJAdI7YSjBx74mByazL2csC8pRJ6ajEuJERRT/iy8O4/Bc=
+X-Gm-Gg: AZFdTZc/bn9qFmNr/H/t8ZQv9HuhHswy5PNBMHmROnpR4CjXW5bvM5KSFJ9LCrANSRH
+	Xp3qr9btjbQZgXE73O37phDGm2G59jYsjiVJu7bmqVcxFNsxLcIc/AgCF5h0YyIRkQEEkZvnrR6
+	+q4lEhKydU3lrZS7FJVoCr9cIutwnGdkZr4BQi6fQmHG9l0xePIXRkpSPxvyT+Kqsf0Z24dMl4D
+	XXPOfHLK8nxZyDga10ndXh/61Xs9H3ZIQ2Yj6NT9sNZ+8NjPkm9621MIPfyiQtgQa0CS8Bx7+7e
+	nZZLP5DAW40wzE2fFpbmzJvA6rOscPAtnfC24ofh1CWzEWEkv2JdndKDseBU7ZfSUXihTQl7oAq
+	fullq8BFx7KwHmtAuIqCsxuRrudcloiI5dMSugLZdyImeYbxuilKynQmMf1c1gm/EsqoxecArDF
+	4Tv7F7jnpG2HZAcc74H8U6tnaYxjhyfodb1sNLDpB51zr4zLjTa/KR8GE3e1l5Io9mIhvgVMjQt
+	YwEalzXEOsvMel5bwFNZkUOI2ppkeARPrbCMb7FilLbgH84B1F2zu/igpxc2zslvSW+ejlTamyY
+	JiiBmYqRCMeDgc/CvY85DFsMGYuHt1XvKHos3t1GxShYgDMuduFGUPxTAA0DwcLpe0iLzA==
+X-Received: by 2002:a05:6000:240e:b0:4f1:559b:4f83 with SMTP id ffacd0b85a97d-4f1559b5039mr26428607f8f.9.1798669869691;
+        Wed, 30 Dec 2026 14:31:09 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm20249956f8f.22.2026.12.30.14.31.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm59887653f8f.26.2026.12.30.14.31.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:31:06 -0800 (PST)
+        Wed, 30 Dec 2026 14:31:08 -0800 (PST)
 From: Jerome Brunet <jbrunet@baylibre.com>
-Date: Wed, 30 Dec 2026 23:30:43 +0100
-Subject: [PATCH v2 08/15] clk: use __clk_set_parent() to switch parents in
- clk_change_rate()
+Date: Wed, 30 Dec 2026 23:30:44 +0100
+Subject: [PATCH v2 09/15] clk: report a refused parent switch from
+ clk_set_rate()
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-clk-ccf-range-fixups-v2-8-bfa55375deb0@baylibre.com>
+Message-Id: <20261230-clk-ccf-range-fixups-v2-9-bfa55375deb0@baylibre.com>
 References: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
 In-Reply-To: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -122,111 +122,312 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  linux-doc@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>, 
  stable+noautosel@kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3650; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=V9IUkH7bJBReHThLFG8aWrzrzlh4mQ32kpY4ZzDErBE=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbZIxh++ETjy568gMG8lT716kecjkbdpYpSNp/lcre
- 2WxfXZIRykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACayeAXD/7BLh3/f4Zddd4BJ
- eP733DpBBn05bYMk7xd9N6YFvijYkszI8NC/YF7QwlBz0ZRpE+pi3y7W7ngUnLOtUesbvxBDp2I
- DMwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10085; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=3gg8M37JBPfSGsuHSV2CpTjfjXed+D87lGXlsfi0Wh8=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbVL97D6ZlS/i+M7F8x38P3tvz1Sro6dXcvN9C5jpF
+ TvXsdy9o5SFQYyLQVZMkaWGu1r8naTWl1nTdW7DzGFlAhnCwMUpABNJUWD4n32ztnzKg9ehz79f
+ UJiw4sFkl8WydwzXXd7lrjAn6uRtsw0Mf+Uj2ByY/NX+9ct+fiX/tUjxk/oH8Yk7Vtc+YXjuNvf
+ gTS4A
 X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
  fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-clk_change_rate() has its own copy of the parent switch sequence of
-__clk_set_parent(). This copy has no error handling. If the hardware
-refuses the switch, the framework continues as if the clock has the new
-parent.
+The hardware can refuse a parent switch during a rate change. In this
+case, clk_change_rate() continues as if the clock has the new parent,
+and clk_set_rate() returns 0. A failure of clk_pm_runtime_get() is also
+silent. In the two cases, the notifiers that got PRE_RATE_CHANGE get
+POST_RATE_CHANGE for a change that did not occur, or get no other event.
 
-Use __clk_set_parent() in clk_change_rate(). When the clock has
-set_rate_and_parent(), __clk_set_parent() can now program the rate
-together with the parent.
+Return the first error from clk_change_rate(). The clock that cannot
+change and the clocks below it get ABORT_RATE_CHANGE. The remaining part
+of the plan is still applied, and the rates are then recalculated.
 
-If the hardware refuses the switch, the clock tree now keeps the old
-parent, as the hardware does. clk_change_rate() still does not report
-the error.
+A clock that gets ABORT_RATE_CHANGE can still have a new rate, if a clock
+above it did change. The notifiers have no event for this. Document this
+limit.
 
-Fixes: 3fa2252b7a78 ("clk: Add set_rate_and_parent() op")
-Cc: <stable+noautosel@kernel.org> # incomplete without the error report that follows
+The parent that CLK_OPS_PARENT_ENABLE enables is now released before the
+clock is gated again. This has no effect on the hardware, because an
+enabled clock keeps its parent enabled.
+
+Fixes: 71472c0c06cf ("clk: add support for clock reparent on set_rate")
+Fixes: 588fb54b0cc5 ("clk: Manage proper runtime PM state in clk_change_rate()")
+Cc: <stable+noautosel@kernel.org> # clk_set_rate() behaviour change
 Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 ---
- drivers/clk/clk.c | 34 +++++++++++++++++-----------------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+ drivers/clk/clk.c      | 108 +++++++++++++++++++++++++++++++++++--------------
+ drivers/clk/clk_test.c |  36 +++++++++++++++++
+ include/linux/clk.h    |   4 +-
+ 3 files changed, 117 insertions(+), 31 deletions(-)
 
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 5f1c2a8ca3dd..4a854d00e8c4 100644
+index 4a854d00e8c4..2372b53995b1 100644
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
-@@ -2235,8 +2235,16 @@ static void __clk_set_parent_after(struct clk_core *core,
+@@ -2484,18 +2484,57 @@ static struct clk_core *clk_propagate_rate_change(struct clk_core *core,
+ 	return fail_clk;
+ }
+ 
++/* Program the new parent and the new rate of one clock */
++static int __clk_change_rate(struct clk_core *core, struct clk_core *parent,
++			     unsigned long best_parent_rate)
++{
++	bool skip_set_rate = false;
++	int ret;
++
++	if (core->new_parent && core->new_parent != core->parent) {
++		ret = __clk_set_parent(core, core->new_parent,
++				       core->new_parent_index, true);
++		if (ret)
++			return ret;
++
++		if (core->ops->set_rate_and_parent)
++			skip_set_rate = true;
++	}
++
++	if (core->flags & CLK_OPS_PARENT_ENABLE)
++		clk_core_prepare_enable(parent);
++
++	trace_clk_set_rate(core, core->new_rate);
++
++	if (!skip_set_rate && core->ops->set_rate)
++		core->ops->set_rate(core->hw, core->new_rate, best_parent_rate);
++
++	trace_clk_set_rate_complete(core, core->new_rate);
++
++	core->rate = clk_recalc(core, best_parent_rate);
++
++	if (core->flags & CLK_OPS_PARENT_ENABLE)
++		clk_core_disable_unprepare(parent);
++
++	return 0;
++}
++
+ /*
+- * walk down a subtree and set the new rates notifying the rate
+- * change on the way
++ * Walk down a subtree and set the new rates, notifying the rate change on the
++ * way.
++ *
++ * A clock that cannot be changed stays as it is, and it and the clocks below
++ * it are told the change is aborted. The rest of the subtree is still
++ * programmed. The first error met is returned.
+  */
+-static void clk_change_rate(struct clk_core *core)
++static int clk_change_rate(struct clk_core *core)
+ {
+ 	struct clk_core *child;
+ 	struct hlist_node *tmp;
+ 	unsigned long old_rate;
+ 	unsigned long best_parent_rate = 0;
+-	bool skip_set_rate = false;
+ 	struct clk_core *parent = NULL;
++	int ret, err;
+ 
+ 	old_rate = core->rate;
+ 
+@@ -2507,40 +2546,26 @@ static void clk_change_rate(struct clk_core *core)
+ 		best_parent_rate = core->parent->rate;
  	}
+ 
+-	if (clk_pm_runtime_get(core))
+-		return;
++	ret = clk_pm_runtime_get(core);
++	if (ret)
++		goto abort;
+ 
+ 	if (core->flags & CLK_SET_RATE_UNGATE) {
+ 		clk_core_prepare(core);
+ 		clk_core_enable_lock(core);
+ 	}
+ 
+-	if (core->new_parent && core->new_parent != core->parent) {
+-		__clk_set_parent(core, core->new_parent, core->new_parent_index,
+-				 true);
+-		if (core->ops->set_rate_and_parent)
+-			skip_set_rate = true;
+-	}
+-
+-	if (core->flags & CLK_OPS_PARENT_ENABLE)
+-		clk_core_prepare_enable(parent);
+-
+-	trace_clk_set_rate(core, core->new_rate);
+-
+-	if (!skip_set_rate && core->ops->set_rate)
+-		core->ops->set_rate(core->hw, core->new_rate, best_parent_rate);
+-
+-	trace_clk_set_rate_complete(core, core->new_rate);
+-
+-	core->rate = clk_recalc(core, best_parent_rate);
++	ret = __clk_change_rate(core, parent, best_parent_rate);
+ 
+ 	if (core->flags & CLK_SET_RATE_UNGATE) {
+ 		clk_core_disable_lock(core);
+ 		clk_core_unprepare(core);
+ 	}
+ 
+-	if (core->flags & CLK_OPS_PARENT_ENABLE)
+-		clk_core_disable_unprepare(parent);
++	if (ret) {
++		clk_pm_runtime_put(core);
++		goto abort;
++	}
+ 
+ 	if (core->notifier_count && old_rate != core->rate)
+ 		__clk_notify(core, POST_RATE_CHANGE, old_rate, core->rate);
+@@ -2559,7 +2584,9 @@ static void clk_change_rate(struct clk_core *core)
+ 		if (child->new_parent && child->new_parent != core)
+ 			continue;
+ 
+-		clk_change_rate(child);
++		err = clk_change_rate(child);
++		if (!ret)
++			ret = err;
+ 
+ 		/* The change may have moved the next child: pick it again */
+ 		if (child->parent == core)
+@@ -2567,10 +2594,20 @@ static void clk_change_rate(struct clk_core *core)
+ 	}
+ 
+ 	/* handle the new child who might not be in core->children yet */
+-	if (core->new_child)
+-		clk_change_rate(core->new_child);
++	if (core->new_child) {
++		err = clk_change_rate(core->new_child);
++		if (!ret)
++			ret = err;
++	}
+ 
+ 	clk_pm_runtime_put(core);
++
++	return ret;
++
++abort:
++	clk_propagate_rate_change(core, ABORT_RATE_CHANGE);
++
++	return ret;
+ }
+ 
+ static int clk_core_req_round_rate_nolock(struct clk_core *core,
+@@ -2648,7 +2685,14 @@ static int clk_core_set_rate_nolock(struct clk_core *core,
+ 	}
+ 
+ 	/* change the rates */
+-	clk_change_rate(top);
++	ret = clk_change_rate(top);
++
++	/*
++	 * A clock that refused to move sits below a parent this change may
++	 * have reprogrammed, so its rate is not the one cached anymore.
++	 */
++	if (ret)
++		__clk_recalc_rates(top, false, 0);
+ 
+ err:
+ 	clk_pm_runtime_put(core);
+@@ -2692,6 +2736,10 @@ static int clk_core_request_rate_nolock(struct clk_core *core,
+  * Rate changes are accomplished via tree traversal that also recalculates the
+  * rates for the clocks and fires off POST_RATE_CHANGE notifiers.
+  *
++ * When the hardware refuses part of a rate change, the clocks it refused it
++ * for keep their parent and an error is returned, but the rest of the change
++ * is still applied: clk's parents and siblings may run at a new rate.
++ *
+  * Returns 0 on success, -EERROR otherwise.
+  */
+ int clk_set_rate(struct clk *clk, unsigned long rate)
+diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
+index 428694a9868b..91656f3d987b 100644
+--- a/drivers/clk/clk_test.c
++++ b/drivers/clk/clk_test.c
+@@ -156,6 +156,7 @@ struct clk_multiple_parent_ctx {
+ 	struct clk_dummy_context parents_ctx[2];
+ 	struct clk_hw hw;
+ 	u8 current_parent;
++	bool refuse_set_parent;
+ };
+ 
+ static int clk_multiple_parents_mux_set_parent(struct clk_hw *hw, u8 index)
+@@ -166,6 +167,9 @@ static int clk_multiple_parents_mux_set_parent(struct clk_hw *hw, u8 index)
+ 	if (index >= clk_hw_get_num_parents(hw))
+ 		return -EINVAL;
+ 
++	if (ctx->refuse_set_parent)
++		return -EIO;
++
+ 	ctx->current_parent = index;
+ 
+ 	return 0;
+@@ -2609,6 +2613,7 @@ struct clk_mux_notifier_ctx {
+ 	struct notifier_block clk_nb;
+ 	struct clk_mux_notifier_rate_change pre_rate_change;
+ 	struct clk_mux_notifier_rate_change post_rate_change;
++	bool rate_change_aborted;
+ };
+ 
+ #define NOTIFIER_TIMEOUT_MS 100
+@@ -2635,6 +2640,9 @@ static int clk_mux_notifier_callback(struct notifier_block *nb,
+ 		wake_up_interruptible(&ctx->post_rate_change.wq);
+ 	}
+ 
++	if (action & ABORT_RATE_CHANGE)
++		ctx->rate_change_aborted = true;
++
+ 	return 0;
+ }
+ 
+@@ -2733,8 +2741,36 @@ static void clk_mux_notifier_set_parent_test(struct kunit *test)
+ 	clk_put(clk);
  }
  
 +/*
-+ * Switch a clock to a new parent. If the hardware refuses, put the tree
-+ * back on the old parent.
-+ *
-+ * If rate_change is true, the switch is part of a rate change and
-+ * core->new_rate is valid. The clock then gets its new rate together with
-+ * its new parent if it has set_rate_and_parent().
++ * Test that clk_set_rate() reports a parent switch that the hardware refuses.
++ * The mux stays on its parent, and the notifier gets ABORT_RATE_CHANGE and no
++ * POST_RATE_CHANGE.
 + */
- static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
--			    u8 p_index)
-+			    u8 p_index, bool rate_change)
- {
- 	unsigned long flags;
- 	int ret = 0;
-@@ -2247,7 +2255,10 @@ static int __clk_set_parent(struct clk_core *core, struct clk_core *parent,
- 	trace_clk_set_parent(core, parent);
++static void clk_mux_notifier_set_rate_refused_test(struct kunit *test)
++{
++	struct clk_mux_notifier_ctx *ctx = test->priv;
++	struct clk_hw *hw = &ctx->mux_ctx.hw;
++	int ret;
++
++	/* The mux must move to get this rate, but the hardware refuses */
++	ctx->mux_ctx.refuse_set_parent = true;
++	ret = clk_set_rate(ctx->clk, DUMMY_CLOCK_RATE_2);
++	KUNIT_EXPECT_EQ(test, ret, -EIO);
++
++	/* The framework and the hardware still have the first parent */
++	KUNIT_EXPECT_PTR_EQ(test, clk_hw_get_parent(hw),
++			    &ctx->mux_ctx.parents_ctx[0].hw);
++	KUNIT_EXPECT_EQ(test, ctx->mux_ctx.current_parent, 0);
++
++	/* The notifier gets the abort and no POST_RATE_CHANGE */
++	KUNIT_EXPECT_TRUE(test, ctx->pre_rate_change.done);
++	KUNIT_EXPECT_TRUE(test, ctx->rate_change_aborted);
++	KUNIT_EXPECT_FALSE(test, ctx->post_rate_change.done);
++}
++
+ static struct kunit_case clk_mux_notifier_test_cases[] = {
+ 	KUNIT_CASE(clk_mux_notifier_set_parent_test),
++	KUNIT_CASE(clk_mux_notifier_set_rate_refused_test),
+ 	{}
+ };
  
- 	/* change clock input source */
--	if (parent && core->ops->set_parent)
-+	if (parent && rate_change && core->ops->set_rate_and_parent)
-+		ret = core->ops->set_rate_and_parent(core->hw, core->new_rate,
-+						     parent->rate, p_index);
-+	else if (parent && core->ops->set_parent)
- 		ret = core->ops->set_parent(core->hw, p_index);
- 
- 	trace_clk_set_parent_complete(core, parent);
-@@ -2484,7 +2495,6 @@ static void clk_change_rate(struct clk_core *core)
- 	unsigned long old_rate;
- 	unsigned long best_parent_rate = 0;
- 	bool skip_set_rate = false;
--	struct clk_core *old_parent;
- 	struct clk_core *parent = NULL;
- 
- 	old_rate = core->rate;
-@@ -2506,20 +2516,10 @@ static void clk_change_rate(struct clk_core *core)
- 	}
- 
- 	if (core->new_parent && core->new_parent != core->parent) {
--		old_parent = __clk_set_parent_before(core, core->new_parent);
--		trace_clk_set_parent(core, core->new_parent);
--
--		if (core->ops->set_rate_and_parent) {
-+		__clk_set_parent(core, core->new_parent, core->new_parent_index,
-+				 true);
-+		if (core->ops->set_rate_and_parent)
- 			skip_set_rate = true;
--			core->ops->set_rate_and_parent(core->hw, core->new_rate,
--					best_parent_rate,
--					core->new_parent_index);
--		} else if (core->ops->set_parent) {
--			core->ops->set_parent(core->hw, core->new_parent_index);
--		}
--
--		trace_clk_set_parent_complete(core, core->new_parent);
--		__clk_set_parent_after(core, core->new_parent, old_parent);
- 	}
- 
- 	if (core->flags & CLK_OPS_PARENT_ENABLE)
-@@ -3053,7 +3053,7 @@ static int clk_core_set_parent_nolock(struct clk_core *core,
- 		goto runtime_put;
- 
- 	/* do the re-parent */
--	ret = __clk_set_parent(core, parent, p_index);
-+	ret = __clk_set_parent(core, parent, p_index, false);
- 
- 	/* propagate rate an accuracy recalculation accordingly */
- 	if (ret) {
+diff --git a/include/linux/clk.h b/include/linux/clk.h
+index c4c55c91cb83..b74732776a13 100644
+--- a/include/linux/clk.h
++++ b/include/linux/clk.h
+@@ -30,7 +30,9 @@ struct of_phandle_args;
+  * ABORT_RATE_CHANGE: called if the rate change failed for some reason
+  *     after PRE_RATE_CHANGE.  In this case, all registered notifiers on
+  *     the clk will be called with ABORT_RATE_CHANGE. Callbacks must
+- *     always return NOTIFY_DONE or NOTIFY_OK.
++ *     always return NOTIFY_DONE or NOTIFY_OK.  If the change failed
++ *     halfway, a parent may already have a new rate. The clk may then run
++ *     at another rate than before, without further notification.
+  *
+  * POST_RATE_CHANGE - called after the clk rate change has successfully
+  *     completed.  Callbacks must always return NOTIFY_DONE or NOTIFY_OK.
 
 -- 
 2.53.0
