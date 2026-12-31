@@ -1,113 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693423;
-	b=3VR1MYTT/apqbz5ZEgpGp0a/ftkKwB26Xpf245pBOsJqB61kqLkaCV0468nTgQ9hjg3x
-	 +9xktym0yiFQpDUSp6gafz3M59RsOPdTA07fwNIB9zwLxfV4zk21cpr/M8uNM7XKbjZap
-	 9K0t4yEgnCg5ugYySUprYcKG10uhEQli8v3bthdznEK0Y0tohHtcKcpa8hdTJzaf0/mgX
-	 /1bIwkmldC9/K+RXxgnRYN4k5Iz2ZkBW/xru19mw4qj0YdwhUAVDTLkWZOm1lg4FE0IpO
-	 1xbgQfRMlPq9fI+2eZzpBuCZ7ov6b/lqpCl5Wr9Ua77Zg44lxfpb3HARnji7aWXtIFQ==
+	t=1798696629;
+	b=42p/Hp3vDQDqA3WguO35b5XmJsjVhMQaD/wRmWYBlWSh+HA1W5ydDl59j9TnEKp4OPz7
+	 /DkXqvc/FeVpzjAUCbFlyOmW1CJEppVbtzg7QP/7NG63RCNkUNM6W/xPYmBx4XVNWIWs4
+	 +EKwRqWORnl9ff7uIBp1Q/nCSxWAM2lQZVcjxOZpci0tXltRkg92YZyuXvmTb30mhu1hl
+	 nbEfP3PIN/JKXzleQCqcHbHBXTl2u/m8KS5DubOz3pTtUJzKEPRZwcR1QY0+mM4VGI/Dc
+	 JfhxEmckpl3Lp5nShJwO+OJy0OCKD9EyIgj/lxHlU5CtSbX7Qs2bq3qTl20LIVVx45w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696629;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=y4houGD/up6mBQ0SlgPdv+mJqR6uPRy/OpJvElkKdoc=;
-	b=RyhWslFzWlj1Lsjy3IxKIbBHZKPJeLnmdHSensXs6iQSYNnI6hhIsmkQI25HG+ucta89
-	 bz7fULNvgacxSQB6u8w2HebvFlckZqDZrFtwxVYyGtbggDDOpZ4yQpmNOG/ICv5Qk7QTN
-	 6/mH/JHUYmdYgRKYZec1lqDB0f50jdfS4eKxsaq63wOUTZHw5VG8/Lhsq98NO6xzjLdqa
-	 rFfZf6j8LHqnpq1QNTXVjj7TDptv0/gd+7RHjnjrKCavm1nJkzDpjlFeLXoxkPr4CrGzd
-	 irXA/E0CB/DONTJ2gDzHp3wQ18sw2SmMcLi7QtmYzoK5m0ntTJlyW05VztKXy5l7Idg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uSWh/UPmUzsj0EPUGB3QhbmeFZU1tnxAmet928okpMI=;
+	b=wmfcpWRxqnGVCosyPBJWQbVhj1W6ZmxhO70GRppcDYC7t47QtEJeM267RXyl70hWsdxH
+	 MyGohNq4FXEiJcna9twg/zg9XZVie6J1g31LmY2mW2lSfuYS4S9uGClmt75yg4K418vN9
+	 RaWrlW7oQP1oiN0An+6eqVVG2uO79mIANm0L7O4rMDBOeTeM5/gBQL9VjMxxfUGEOL+CE
+	 g0j2z9mKvqAtYgYNguKDtDiCYjYGtIP2skjDRoLdGnix+uEx/erUDyyNBfE7osAzNJQUM
+	 IS5AVWhMTLWsMxSCTpKg7CFoftaAPi1NIc5HiOTlfZRpUv+Nt1XVeri8lODygDWooYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rF5L/pga";
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MKGWZhCb;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C81606A689
-	for <linux-doc@vger.kernel.org>; Thu, 31 Dec 2026 05:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C81606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC8E606A683
+	for <linux-doc@vger.kernel.org>; Thu, 31 Dec 2026 05:57:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AC8E606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rF5L/pga
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bb73499772so5075210a91.0
-        for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 21:03:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MKGWZhCb
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386bd881d39so12933780eec.1
+        for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 21:57:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798693423; x=1799298223; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y4houGD/up6mBQ0SlgPdv+mJqR6uPRy/OpJvElkKdoc=;
-        b=rF5L/pgajrKTxJnR9/gdG19uDjOHUM/kAiFBCjIXavr5fmvL4ZZ1Xlxsi9cuk/xpJG
-         4CMiYw9peJPueIr9n/HREXe3HSPoUbc7Rgd73rmjaOSe408TFKecWOvgofu5aZgQW2RJ
-         0+vLtNLFldGwTrt75ySKDXRjQuVw7f84pixAdFIrjkzXxJwYauD5VBJIp7leGSX0XY+w
-         VlpgEahBTI8JYwIcABeBkB8bZSmTPaaJ6lHMH/XPZU6EBbOvKhGRxapJZXn7ANe2KKea
-         pWT8dUmx1yjuZvHrPP6jQiGvOJhPk15CjQKTZ3UL9fM/1UsnHuHtc1pwLMRYuRS5r4VI
-         cEdQ==
+        d=gmail.com; s=20260707; t=1798696628; x=1799301428; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uSWh/UPmUzsj0EPUGB3QhbmeFZU1tnxAmet928okpMI=;
+        b=MKGWZhCbR8ZabnFxn4x9by27QUZBqU6QVK8UqXN0XYZTM3298bFpftVDFXXqUyjj6d
+         r2Q5fASAdCHiVqKV9KVSsdw7nmRDaNv7yjx+VVLqX1HrNGydaeorvuXVqlKyQuiRvKNL
+         nqXXnn2Z1zQaDACUqcVbZut1M9+VJP7EhiE+tZdkingj6t01SjJ0rlTWWaD9VA3LCH84
+         ycPP1YkwnM48X6VGzXWh8auVDKv7KDOuY0TjtotoUxJB952mrUU0/+l2a7c/59cHzN8M
+         LeVCaqctjVosSg2LL/0xy2f96ILIpIe520qmj8Wu6WiWo2nynRn1CaY4EZysUzEfxgmV
+         lM4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798693423; x=1799298223;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y4houGD/up6mBQ0SlgPdv+mJqR6uPRy/OpJvElkKdoc=;
-        b=v+KnIMU+KPhQY+ZesRxlSRCAtIFkWwyYE0ueh2jYN4u2760SGmyFrGhteN48nhq/ID
-         U8YBo6wA4zCfX49Pfz1He//FNOzxj4kONTno2OhBkwCUqbnHzpA874LQ/MwqBD7NAGr+
-         7dApBcdgUefF0Pwo8qClZnNcZEslPqVd/tn16lAg44DLgqb9c3dzKvPh/lAIxOIZrVqd
-         EMPJh7nXWPfXXpeKh4Yk0n+Ztd3bfGv9NWAeg3Opk4rSluXSi/31+BQRAyi5huynTFJr
-         oZ/zElSlv1dDPFiJ4EqmC1x3nAq7eVHKyvLNspSVpHnraLMiUDF/xRiVrExOeCH52sA0
-         ddSg==
-X-Forwarded-Encrypted: i=1; AL+hErE21B4WXDU05hGVq4bL7OIGnoEMlNPA0bGrB28VXlEb/B8BO+VTxz4Rn7Y3HU63nUllJ0Fs4yRbdvI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsRSzlIXIPGi2zTineiBfQVrlubb297NWceJvfXex/OUOGvA5G
-	+TNwRGd6IzX6MCLDU24QfgR6WST8tfI0IJR+JhXVJBnFJgMwcCA2FvRc
-X-Gm-Gg: AZFdTZcwIWh012QYOl29yGVHJYyOzAyAOvQBhX8BhX1IAVzJknGSkD/bU2herW13rj5
-	zazysBEPVDOXpNM/PWCG/pQx/MYCuomzxGPuTh05VUsYXnBa9uFFU1N6Rgy9LdphoYg7y0I63G4
-	hEImCwOpwZNgMOhhDz7WDwrWJEgxh6uZ/7BDKlWZP/ryjqpyH8nF7DYp3lwklfzyJC4jGqeHsPO
-	rn74xdY+VAwellRIbL1ObEOzUwlOtvueNiNIUGxlwxNxWuFoE/aicZ5OjeCicjuxvtqgh79TjF3
-	T90mO9ePtPZKrGUgZR/BCqRFwEmc+0DreO+Eq/D4sG3+WCTrJ+g6pQkKhVwfrb/VdMvAD1gOHKD
-	gUj5ngiMCgAh9gDBY5ddC0JmIjB+ljZPkol7WXOXVzxxbH/SXCVKlU4joUVnP9i8WgeCB0f/Y+f
-	r/Difu7hW7+4tO15IV+gd744QCiM7sqFP/CeZorJoiLWY/QMcboQGKX1StmvffjAJnc/ysdWaXO
-	ffzXwkytL51K75OjM4KcCXvtNLvnPl2ktzXK6RMRXjUluzQIMsCkjsL0G7cHpHL0vGsoEsDRSq9
-	1lbWtlCWIaDamTc0/5aHG81szaf1ZhHwCdXbgG3R6AGsyUfRWCK6OrcZ/62+gRpqqLZ/PbKzrf+
-	gHY2K0kiDQQf/BsbThciR1eWXzGmluAtv1mDNZAJtzfeGbcHBiUEcU75F49LpOvLdiNIP01sAPe
-	DrLpW1wRTiTjQo771mGQA+d11Mzpqs0/iLH2Obc7iNuVpbXSRS8/qT3yHJgALusMzmh596N51Zr
-	asFu5vfvJakFbO13BDFXI/CwzFacqdV/w==
-X-Received: by 2002:a17:90b:35c3:b0:3b9:53f5:da24 with SMTP id 98e67ed59e1d1-3bbbb7d8dabmr24489597a91.45.1798693422556;
-        Wed, 30 Dec 2026 21:03:42 -0800 (PST)
-Received: from desktop-ukjw9at.dns (ec2-18-136-141-157.ap-southeast-1.compute.amazonaws.com. [18.136.141.157])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm25463690a91.1.2026.12.30.21.03.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:03:42 -0800 (PST)
-From: Bin Luo <luob87709@gmail.com>
-To: hch@lst.de,
-	sagi@grimberg.me,
-	kch@nvidia.com,
-	cel@kernel.org,
-	kbusch@kernel.org,
-	hare@suse.de
-Cc: john.fastabend@gmail.com,
-	sd@queasysnail.net,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	corbet@lwn.net,
-	linux-nvme@lists.infradead.org,
-	kernel-tls-handshake@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] nvmet-tcp: cancel pending TLS handshakes on teardown
-Date: Thu, 31 Dec 2026 13:03:17 +0800
-Message-ID: <20261231050317.452-3-luob87709@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261231050317.452-1-luob87709@gmail.com>
-References: <20261231050317.452-1-luob87709@gmail.com>
+        d=1e100.net; s=20260707; t=1798696628; x=1799301428;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uSWh/UPmUzsj0EPUGB3QhbmeFZU1tnxAmet928okpMI=;
+        b=GrX1h/2Vivo/jfrKg+sKiZhJTPNr0iHdi+dBSOBODjxEyhOo9QLg8yOH/qqlqvCNF4
+         X2Y+b9KxEXdrQyrcB8q0LMxpWJbFDFxMKgNzamB2uoJTpPBgj6yU1DpDl0l/rrFS7f1d
+         Yg/KC9U5raeSY/IXMg6RarKpYLnjRVLx4vyMryhWWFDjLNSVHrXvuVKWlWVaGLdqAcxN
+         ax8b3011OZwOg5+Y2WyJwKDiU9TDrOlAwqmBfWemG/U/tAISD0lq6pJ7l8n4AvkFR0NV
+         bNPg/VizUvxNtyuUqJ1nGKTLp/s0JPDplwWXmiCGYqZH6GjUqYOEK3UQ7bgJ7qdtNDOw
+         8KSg==
+X-Forwarded-Encrypted: i=1; AL+hErEzpXeHL8AYpLJKkXHR0rZVX03gxPfGd+gM9dOTV/DJwMYuuK+ZF+Mzp+t7k3q2PM+N2oU9eEZ3GYI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8CyzWq9NywDnnf44GA138EXM1z7K8Zvd6JOKl+EVQqYVNgXlH
+	2IU8/Ye+BBE8ajn9QsiFGGw8HO1H26H4ZXyI1rjtN6ho9pvgQRVm6SFd
+X-Gm-Gg: AZFdTZcOfuuXp5VWt5ctyj0lcrMpaj7irFk9oWJTpx4tRCFMZ5lw2+BQ5gXYSQIcZAk
+	0G26BKWqYW50MKh5v43bE4/ii2p6y043RctLCAp8ouXJsZRx2Brbo5R/mcdFdSEYQbWPWhLVKF7
+	jNK4SkYkH+gm33/NoOzvK2Ar9dSnwxr0FzE7wV+uLy+AwXItiCkGPdBABd/t8loRlNWqvTrkirK
+	cL//6oyZulXk9S3T3gZk0EWYdF/2YC/0XQrcVibudJE9W/lGmqluOp9tsSOvqhD7IIZy/ek53w3
+	L26wk1Zu1GLGdWZChYdSAWsLw01HOM41ngXiCMT8K7xCCTIjeotjpYX/BenXHr3+/hbINnvM8y+
+	W1fFWOCJboniJzqwFqDhRE3VviEGbH+26netpNxGPMSvVMoWyoes58bJjDpXpPr5iew+AnzPY8N
+	3/6AWIaTD2YPA61qUAoS3YlcmYw8K5021PtRvvfsmqiu6hum1YVyAm/gJoxps5B2EzZWT6cDx/i
+	SDUKgO9BleF7eacy1Fs9PrjFMnu9ZubZ+21l8Fbgt5JdkiBt6TZvtR4ZW8Qwk+yMSaDWgiNQApM
+	uZ5q//8JoCS3fqVdKkJlRZRJ8oJVOIc82slerMjUjwMswmps3nUtv45gtzvJSs9sZewYFaz8CBM
+	Nuq6gohZqKSbsaBzTTpw0TMyyU3uW
+X-Received: by 2002:a05:7301:4181:b0:38a:3d57:ad5 with SMTP id 5a478bee46e88-38b2785b111mr44700467eec.11.1798696628531;
+        Wed, 30 Dec 2026 21:57:08 -0800 (PST)
+Received: from ?IPV6:2600:8800:1aa1:b100:4170:27d3:67b4:3067? ([2600:8800:1aa1:b100:4170:27d3:67b4:3067])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm89406646eec.0.2026.12.30.21.57.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 21:57:08 -0800 (PST)
+Message-ID: <44e09d15-935e-484d-a18b-75be549b0012@gmail.com>
+Date: Wed, 30 Dec 2026 22:57:07 -0700
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -117,220 +93,37 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] drm/vkms: Keep composition enabled for concurrent
+ users
+To: Aditya Tipre <tipreaditya@gmail.com>, louis.chauvet@bootlin.com
+Cc: dri-devel@lists.freedesktop.org, oaroraetimis@gmail.com,
+ hamohammed.sa@gmail.com, simona@ffwll.ch, melissa.srw@gmail.com,
+ corbet@lwn.net, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261229163921.55589-1-tipreaditya@gmail.com>
+Content-Language: en-US
+From: Sidharth Saha <ssaha2000@gmail.com>
+In-Reply-To: <20261229163921.55589-1-tipreaditya@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Queues waiting in NVMET_TCP_Q_TLS_HANDSHAKE do not have
-nvmet_tcp_state_change() installed and hold an extra handshake kref
-along with a delayed timeout work (tls_handshake_tmo_work) queued on
-nvmet_wq.
+On 12/29/2026 9:39 AM, Aditya Tipre wrote: 
+> Writeback alone can trigger the same bug. DRM signals a job's fence
+> before scheduling cleanup. Even if userspace waits for that fence,
+> the next job can enable composition before the first job's cleanup
+> disables it. Userspace can then time out waiting for the second fence.
+Hi Aditya,
 
-nvmet_tcp_destroy_port_queues() and nvmet_tcp_exit() only call
-kernel_sock_shutdown(), which neither cancels pending TLS handshakes
-nor disarms tls_handshake_tmo_work, allowing nvmet_tcp to unload while
-the delayed work still points into unloaded module memory.  Also,
-nvmet_tcp_tls_handshake() queues tls_handshake_tmo_work after
-tls_server_hello_psk() publishes the request without holding a local
-queue reference or rechecking queue->state, so an immediate handshake
-failure can release and free the queue before queue_delayed_work() runs.
+I tested v4 on drm-misc-next faad4f9ccddb with the same IGT runs as for
+v3, against an unpatched build from the same base:
 
-Fix this by:
-- Calling nvmet_tcp_schedule_release_queue() after
-  kernel_sock_shutdown() in a unified nvmet_tcp_shutdown_queue() helper
-  used by both nvmet_tcp_destroy_port_queues() and nvmet_tcp_exit(),
-  and guarding nvmet_tcp_tls_key_lookup() against overwriting
-  NVMET_TCP_Q_DISCONNECTING.
-- Checking the return value of tls_handshake_cancel() in
-  nvmet_tcp_schedule_release_queue() (now reachable via
-  nvmet_tcp_shutdown_queue()) and dropping the extra handshake reference
-  only when cancellation succeeds.
-- Holding a local queue reference across tls_server_hello_psk() and
-  arming tls_handshake_tmo_work under queue->state_lock only while the
-  queue is still in NVMET_TCP_Q_TLS_HANDSHAKE, and propagating the
-  handshake submission error in nvmet_tcp_alloc_queue().
-- Holding lock_sock() around the sk_state check and callback setup in
-  nvmet_tcp_set_queue_sock() so inet_shutdown() cannot race past
-  callback installation.
-- Waiting for nvmet_tcp_queue_list to drain in nvmet_tcp_exit() via
-  wait_event() with lockless list_empty_careful() before flushing
-  nvmet_wq.
+- writeback-fb-id,writeback-check-output on a fresh load: stock fails
+  3/3 and stays broken until reload; v4 passes 3/3.
+- full kms_writeback, 3 runs: stock fails writeback-check-output every
+  time; v4 passes all 4 subtests (the 2 XRGB2101010 ones skip).
+- CRC capture still works after writeback, and vkms unloads cleanly.
 
-Fixes: 675b453e0241 ("nvmet-tcp: enable TLS handshake upcall")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/nvme/target/tcp.c | 63 ++++++++++++++++++++++++++++++++++-----
- 1 file changed, 55 insertions(+), 8 deletions(-)
+Tested-by: Sidharth Saha <ssaha2000@gmail.com>
 
-diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-index d8c59ca..9047d37 100644
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -246,6 +246,7 @@ struct nvmet_tcp_port {
- static DEFINE_IDA(nvmet_tcp_queue_ida);
- static LIST_HEAD(nvmet_tcp_queue_list);
- static DEFINE_MUTEX(nvmet_tcp_queue_mutex);
-+static DECLARE_WAIT_QUEUE_HEAD(nvmet_tcp_queue_wq);
- 
- static struct workqueue_struct *nvmet_tcp_wq;
- static const struct nvmet_fabrics_ops nvmet_tcp_ops;
-@@ -1484,16 +1485,33 @@ static void nvmet_tcp_release_queue(struct kref *kref)
- 
- static void nvmet_tcp_schedule_release_queue(struct nvmet_tcp_queue *queue)
- {
-+	bool canceled = false;
-+
- 	spin_lock_bh(&queue->state_lock);
- 	if (queue->state == NVMET_TCP_Q_TLS_HANDSHAKE) {
--		/* Socket closed during handshake */
--		tls_handshake_cancel(queue->sock->sk);
-+		/*
-+		 * If tls_handshake_cancel() fails, either no request is
-+		 * pending or we lost the race with
-+		 * nvmet_tcp_tls_handshake_done() or
-+		 * nvmet_tcp_tls_handshake_timeout().  Callers reaching here
-+		 * in NVMET_TCP_Q_TLS_HANDSHAKE have already shut down
-+		 * queue->sock, so a winning completion will fail in
-+		 * nvmet_tcp_set_queue_sock() and release the queue.
-+		 */
-+		if (!tls_handshake_cancel(queue->sock->sk)) {
-+			spin_unlock_bh(&queue->state_lock);
-+			return;
-+		}
-+		canceled = true;
- 	}
- 	if (queue->state != NVMET_TCP_Q_DISCONNECTING) {
- 		queue->state = NVMET_TCP_Q_DISCONNECTING;
- 		kref_put(&queue->kref, nvmet_tcp_release_queue);
- 	}
- 	spin_unlock_bh(&queue->state_lock);
-+
-+	if (canceled)
-+		kref_put(&queue->kref, nvmet_tcp_release_queue);
- }
- 
- static inline void nvmet_tcp_arm_queue_deadline(struct nvmet_tcp_queue *queue)
-@@ -1692,6 +1710,8 @@ static void nvmet_tcp_release_queue_work(struct work_struct *w)
- 
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_del_init(&queue->queue_list);
-+	if (list_empty(&nvmet_tcp_queue_list))
-+		wake_up(&nvmet_tcp_queue_wq);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
- 
- 	nvmet_tcp_restore_socket_callbacks(queue);
-@@ -1813,6 +1833,7 @@ static int nvmet_tcp_set_queue_sock(struct nvmet_tcp_queue *queue)
- 		ip_sock_set_tos(sock->sk, inet->rcv_tos);
- 
- 	ret = 0;
-+	lock_sock(sock->sk);
- 	write_lock_bh(&sock->sk->sk_callback_lock);
- 	if (sock->sk->sk_state != TCP_ESTABLISHED) {
- 		/*
-@@ -1833,6 +1854,7 @@ static int nvmet_tcp_set_queue_sock(struct nvmet_tcp_queue *queue)
- 		queue_work_on(queue_cpu(queue), nvmet_tcp_wq, &queue->io_work);
- 	}
- 	write_unlock_bh(&sock->sk->sk_callback_lock);
-+	release_sock(sock->sk);
- 
- 	return ret;
- }
-@@ -1896,7 +1918,8 @@ static int nvmet_tcp_tls_key_lookup(struct nvmet_tcp_queue *queue,
- 		pr_warn("%s: queue %d failed to lookup key %x\n",
- 			__func__, queue->idx, peerid);
- 		spin_lock_bh(&queue->state_lock);
--		queue->state = NVMET_TCP_Q_FAILED;
-+		if (queue->state != NVMET_TCP_Q_DISCONNECTING)
-+			queue->state = NVMET_TCP_Q_FAILED;
- 		spin_unlock_bh(&queue->state_lock);
- 		status = PTR_ERR(tls_key);
- 	} else {
-@@ -1972,6 +1995,13 @@ static int nvmet_tcp_tls_handshake(struct nvmet_tcp_queue *queue)
- 		return -EINVAL;
- 	}
- 
-+	/*
-+	 * Take one reference for the handshake callback and one local
-+	 * reference to keep @queue alive across tls_server_hello_psk() and
-+	 * timeout arming in case completion and release finish before
-+	 * submission returns.
-+	 */
-+	kref_get(&queue->kref);
- 	kref_get(&queue->kref);
- 	pr_debug("queue %d: TLS ServerHello\n", queue->idx);
- 	memset(&args, 0, sizeof(args));
-@@ -1983,11 +2013,17 @@ static int nvmet_tcp_tls_handshake(struct nvmet_tcp_queue *queue)
- 
- 	ret = tls_server_hello_psk(&args, GFP_KERNEL);
- 	if (ret) {
-+		kref_put(&queue->kref, nvmet_tcp_release_queue);
- 		kref_put(&queue->kref, nvmet_tcp_release_queue);
- 		pr_err("failed to start TLS, err=%d\n", ret);
- 	} else {
--		queue_delayed_work(nvmet_wq, &queue->tls_handshake_tmo_work,
--				   (unsigned long)timeout * HZ);
-+		spin_lock_bh(&queue->state_lock);
-+		if (queue->state == NVMET_TCP_Q_TLS_HANDSHAKE)
-+			queue_delayed_work(nvmet_wq,
-+					   &queue->tls_handshake_tmo_work,
-+					   (unsigned long)timeout * HZ);
-+		spin_unlock_bh(&queue->state_lock);
-+		kref_put(&queue->kref, nvmet_tcp_release_queue);
- 	}
- 	return ret;
- }
-@@ -2065,7 +2101,8 @@ static void nvmet_tcp_alloc_queue(struct nvmet_tcp_port *port,
- 		sk->sk_data_ready = port->data_ready;
- 		write_unlock_bh(&sk->sk_callback_lock);
- 		if (!nvmet_tcp_try_peek_pdu(queue)) {
--			if (!nvmet_tcp_tls_handshake(queue))
-+			ret = nvmet_tcp_tls_handshake(queue);
-+			if (!ret)
- 				return;
- 			/* TLS handshake failed, terminate the connection */
- 			goto out_destroy_sq;
-@@ -2083,6 +2120,8 @@ static void nvmet_tcp_alloc_queue(struct nvmet_tcp_port *port,
- out_destroy_sq:
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_del_init(&queue->queue_list);
-+	if (list_empty(&nvmet_tcp_queue_list))
-+		wake_up(&nvmet_tcp_queue_wq);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
- 	nvmet_sq_destroy(&queue->nvme_sq);
- out_free_connect:
-@@ -2221,6 +2260,12 @@ err_port:
- 	return ret;
- }
- 
-+static void nvmet_tcp_shutdown_queue(struct nvmet_tcp_queue *queue)
-+{
-+	kernel_sock_shutdown(queue->sock, SHUT_RDWR);
-+	nvmet_tcp_schedule_release_queue(queue);
-+}
-+
- static void nvmet_tcp_destroy_port_queues(struct nvmet_tcp_port *port)
- {
- 	struct nvmet_tcp_queue *queue;
-@@ -2228,7 +2273,7 @@ static void nvmet_tcp_destroy_port_queues(struct nvmet_tcp_port *port)
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_for_each_entry(queue, &nvmet_tcp_queue_list, queue_list)
- 		if (queue->port == port)
--			kernel_sock_shutdown(queue->sock, SHUT_RDWR);
-+			nvmet_tcp_shutdown_queue(queue);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
- }
- 
-@@ -2369,8 +2414,10 @@ static void __exit nvmet_tcp_exit(void)
- 	flush_workqueue(nvmet_wq);
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_for_each_entry(queue, &nvmet_tcp_queue_list, queue_list)
--		kernel_sock_shutdown(queue->sock, SHUT_RDWR);
-+		nvmet_tcp_shutdown_queue(queue);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
-+	wait_event(nvmet_tcp_queue_wq,
-+		   list_empty_careful(&nvmet_tcp_queue_list));
- 	flush_workqueue(nvmet_wq);
- 
- 	destroy_workqueue(nvmet_tcp_wq);
--- 
-2.43.0
-
+Thanks,
+Sidharth
