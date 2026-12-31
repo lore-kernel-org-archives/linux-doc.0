@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798754836;
-	b=hHPZ+lXBZ5z4LIUech+dQTmFhwla30Br1YL0cj0JbHyjbKj+f40peuRMSH+BNb5qp3TU
-	 r1Wwr8oWCYj3swJ+yzZ+dv8rvyqRgz2BUyAu6xYMzcaYggLRKVJQTZtNYssQ3RHa/cbAH
-	 t83fOlozv9DLECproBoy5y4sgA6H5dmnlEVRYcz07E0Rmgohumx+eJaWf/O2flgeC1H5t
-	 AM9xdThlX3IMiwSUZTxaBTUDFkFfpkKHV/YCa5Ficl9igLjoww/PLkRWx2GWyefV5gAmn
-	 MI9VLf2gmVYHrGDsqAmZZAFER5BfMaXwZVRFUprOMPkrF+TbFPu8xVfsnkcL/JS3I+Q==
+	t=1798754837;
+	b=k7PjoSVIpKOUcxhkK7fb5TcMdibDB2JSjqnjNdxY667ehJCa3faWUCtwpTKVi1J0mW5V
+	 +ph4dpJjQTm2AlN/mlsCJgLLDkdXmo/e1GdhSKRvP69IQf3PAtkty6iXnds51lJVgivVP
+	 Yrhl4niqirf5HnQykLrltOrNABGX65fe70bb8o2q1sZg+j+hAwSTOeDETUs4Z+PIJf8uz
+	 yjFyLM7c08Lr4GY7Te8KtyScQPlWinPMl41URuWfmz784/GM0DYYcUN7uJAUcG5N3SmjV
+	 L1hXQpSmdsTKonmXuROj+bDLBs/aOnvW8A84JsCE3tc+mv3skbGarJfggo6Osk8GCzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798754836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798754837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nTg+AnbkVP7KlZD7JJU09feHgBmaubPYWgtmoRuWBlU=;
-	b=JUt3Fya0LqmOzZzno/Mc4V1MFXrYoPVmFOf6mhhD8Xh3MghGXWqy/9Qec6NuM3GWBBMP
-	 v36Y+tPztno33Ytm9rgqgs5+A8Ho2ynTP9GCb4p61hQmgHI3DogRI3QfD0R9bjj3LLCMf
-	 HXe/Ek82cqcLWbf1YylnSBQwfRxmTDqcpPl88TWVdCu5kIHUez92IJCHTlRK2wCigjaC2
-	 6acCyk3BeLcuIJvyat0B5uqDNYa95Pd/bNTjdFr7/T7aSxxG//oRf7jbDIq8L7TNDdnU3
-	 rmvzKDYMOr8pvA8F1CbrBwZFs5UMbMqGmxWwlmhptU2udAKqWikvaLd7IkkYqddYnzw==
+	bh=aTXQKM+6bcIMwlvouJIFd+IhvELhqftTwWXCWErfPTc=;
+	b=Jphj0/Hu7Wc5tSnY3PZpl3gj09RVFCaf2t1sBVQtyZr5EzeotJBUx5kRsM65DaVNiryq
+	 37vk2fEqwv/dEP2hvlGQX2Q42YrkpZwWTinJVs+gVq6uVrncKaRPg9auXiEMdaFYgPqeT
+	 W3h8bnamL0oxs2z6xJMH13YuF1UahovNeEWLUCud3Qid9j2F21FbFvKdh0kTsnxmSksDk
+	 t/NRalvBhHJUyGrra+iNM5g3L39HP8tG4UkqMs0Wzh4qw7yfhBanuj6zJEEUeICoe6/Y/
+	 DoHqnf4ATwIbDD2Gv2OBTv30NHcaSjD/kHiud0346LRxGV24kNcyNxqULGwIrDReshw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b="OIv5y1/Y";
-	arc=none smtp.remote-ip=209.85.214.227
-Received: from mail-pl1-f227.google.com (mail-pl1-f227.google.com [209.85.214.227])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=fxqjm6Ts;
+	arc=none smtp.remote-ip=209.85.214.228
+Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13989606A688
-	for <linux-doc@vger.kernel.org>; Thu, 31 Dec 2026 22:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13989606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE5B606A686
+	for <linux-doc@vger.kernel.org>; Thu, 31 Dec 2026 22:07:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE5B606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=OIv5y1/Y
-Received: by mail-pl1-f227.google.com with SMTP id d9443c01a7336-2f7a7d28898so56205725ad.0
-        for <linux-doc@vger.kernel.org>; Thu, 31 Dec 2026 14:07:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=fxqjm6Ts
+Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f76f7542edso59116235ad.1
+        for <linux-doc@vger.kernel.org>; Thu, 31 Dec 2026 14:07:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798754834; x=1799359634; darn=vger.kernel.org;
+        d=purestorage.com; s=google2022; t=1798754836; x=1799359636; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nTg+AnbkVP7KlZD7JJU09feHgBmaubPYWgtmoRuWBlU=;
-        b=OIv5y1/YefBiT8s0iBU9opIEF28uV0vfNSz6FuP9LnlDexXbH6JJcGZF7Zq6sRp4Kl
-         kzP1qNqQhptFUZlA2XQRzNLtznaIUhzwhYfSduYRpuMhp/9vhzdlwObbJqSFX+i4/lmV
-         QbyP/7Kdo8QALZbU5sGspVQ7tFd4p/6uiuA97l/UvAp249Lbbf/ZIzmKKqrKpQgJJkpZ
-         ouVAVZWAV1yth1LD1XB6zUSB6Aigcwf4kKwbLzcfdl/ctWl7eLuB9IgA2UGKTursW3Gw
-         KhSsjbvKeRAHhlHwFonnupkbUwnjV44DvkOADTHn0+75G49Ynt623npV8/32esg74GHd
-         vfMg==
+        bh=aTXQKM+6bcIMwlvouJIFd+IhvELhqftTwWXCWErfPTc=;
+        b=fxqjm6TsK1rsArpUmp6yx7JEqUKz4Un0we10X8J72SpA221A7IuL9mPuGwKTR4i+0d
+         1AZRmCpTAa3Cs+BTHyQV1ZZor1iT76mIUNDFJmW9IRaB7OGWQ8auTzLmBXcYTCbdS+65
+         0DFor9pfUMd/SfKPMuLEheJ96vrLb/OBku3SOl2P6pKgOvaIuWILIQeOhZhS6sLE9X6b
+         9uR38bNlBGzvHamxYav1lQf5T9vKdHiqOfN6CWAcw/6Gz2tXN5dErrCWwfLc5GMcbZrG
+         bHlKd7lLLcRRPUAYG3WLASVVubN5riy+tub11FHlrqpVnprO64qwM7PBxk2iUGbiRvCA
+         XLcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798754834; x=1799359634;
+        d=1e100.net; s=20260707; t=1798754836; x=1799359636;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nTg+AnbkVP7KlZD7JJU09feHgBmaubPYWgtmoRuWBlU=;
-        b=Msaf4L+DSnHaQRqFvVK6EenfsbjtxtwmoXY9/g2tk188AlE7khmR3smsucXvCpN8Mw
-         xQygs03nf68WBqle7F/QTCqrJHUbnmgbfEeAAHSu9NrHYpmkv8uEHI/jkfIOx2cgAiq9
-         ElGP7DiNb1XGf3nPCfsDmJn5QqZnD61zg2iSQCRdBckOrP6awRflPPZGBijSMoFK5XwD
-         hk7qT5hl78NAmItslGVdu6qe86YzT14tenbrufzgdl25RQsesxT8i4eTEGtff8+Xjo4N
-         z0AE3MS84xXmAUhXbTDf+CNMGrLZfRdxNAVt1PObtaTpU+YQVdMNfWgdneZ7K6r8Upv6
-         wQMA==
-X-Forwarded-Encrypted: i=1; AL+hErETiIm5yzpFfPyV6NhospNjWgXkeRwOnW8Jx0vx1vyKiGEg2U1mjiMovzW49B5EZnUS1e0VOsKAbig=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfYbk+Awq8GcflKigkVokAepUyAYqU+pGwa2zuJg1fcb0gZkfJ
-	4dvadKV3bWq+EE0xCqINjobdBEp68yP7kSeEtRdw1QEFl5VY793fkiU5ki1RvMrqk/FRWS5PVET
-	RvYY9f0OmTMePULAbcrxKfhlWAH48LCJXpnWr
-X-Gm-Gg: AZFdTZcZ/6h/OLeMefdaL7/W4pPjdWTfPmVZ5YJiivUCf9w30Cy4TDp7C95mqh+tWQn
-	5cEl9z/YptJidYi0Dco/vFUbokyiys1Cd90CvSb0/AYp2JnPDaMwngSkuTuP9pbGAPqsU3vR/qC
-	wUINrbOysoPto2bdBIZkoztZzCNzgX0mPbbOfVJ/MX1+QrZRSxbjEJAiSRqrombOznXbcOb67gB
-	+f31kceosFGAoG3AU4L/GU2M39y6kBDiBzoY0O995PRh4Bhz+brMtWLI9sHORLL2eNVURIdZfN8
-	f1fHekQw8Y/xJ6BBbot0Lb3BEQ5GrLxpo7Why3VFHIUEzyvbL3tfvRIMkynvdkx5t5+BgCdKXaw
-	Ptnu+4A4QnFqjob8RyzQuH7JYlrv/alwPFUGZKlxStpYKSg==
-X-Received: by 2002:a17:90b:4f89:b0:3bd:1aa7:3122 with SMTP id 98e67ed59e1d1-3bd1aa7341cmr1873421a91.21.1798754834347;
-        Thu, 31 Dec 2026 14:07:14 -0800 (PST)
-Received: from c7-smtp-2026.dev.purestorage.com ([208.88.159.129])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bc472005a8sm7079778a91.2.2026.12.31.14.07.14
+        bh=aTXQKM+6bcIMwlvouJIFd+IhvELhqftTwWXCWErfPTc=;
+        b=b6yCC0lsiK0mODUxhKnI+ypM8kgtmZ5uJXo1OeheENvJejQ1Iqf1H2nf+exGBkK3ZY
+         4meh1Ge3NQH1JWICFWPf8bq2hZ5ptm1N1pW3HkCljCuZFawlzKc0kDBSMsMfsWQotSSE
+         PaTii8MZLGsUb8Lh9+LVYJPOP19eiKpkzw5yfR5WpYydi1mU/KLAWqBe5iwktLfe3Thq
+         1VJfDkbNDsG7Z1Sd+fToMc3NbNcIb75G8xfMOnB3m4DBm/NEjrWDQtGJklX7BVSeBagZ
+         ZjKDBWjAHvlRODWWB2Vu04UZRlgcnlVnBVI0HiSWimIVT6aVroRbPutyQesyfkYklveU
+         V2aw==
+X-Forwarded-Encrypted: i=1; AL+hErGQcapWIGeRXnC0vhSE6phX4e5HX+I0m9Xys3yflcFxZoUXcE/DAa7GSfQteD2h373jx3nAKDeaYBk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGsTy4S6GsVWCcgBfAc0Q3Q53tWm4MgETuVbY0102jI5HLsRAb
+	KLsNWON8ZqXxvC8vxGuRb7Q3II5LdQkIhMmyruETzkuhofMFP6VvXUWoiHUDs7ZyVLQcwo1efap
+	STFfSwTmFE9rWGUXHLIG4uTWc59EDnAVEN/ua32By3jHFAZvFWm8C
+X-Gm-Gg: AZFdTZdX6LHEubDXBozux5UTXcwcANtumwgeGPkr6pwASvjOmAe1DgBVzJdVmBlyZsE
+	zfdlvbLpO4NT4iw4E0HsnQ3dIqDoBUZjc6QfPFk79IS4GH5osmz4/LPUsXpLqZ7GbcPbRq53a+n
+	1mgJjzaGEKQfZ0gCKqSJjSYLwnhP3AY0IGu8hXDP6EE69g+GiswjvG3BG9noaI8jPlvmMAHGy/i
+	6ThBKNfq9FJoKFHhs5J0S+QqnDkVmt/X6gVvF0EGl/i+EKX7lRep+ikAVkABh9CmWMSQpKZEp79
+	6x7DVDyuiDcsANvQSILWdmlSyRu+0OA/qpW/A5nQ+KzL9kY27YtXjRKqy7P9aVqZOBp2EDCrU9o
+	Zp3/wMnpuh3pua2D2cijsFeQQNsjlgw==
+X-Received: by 2002:a17:902:ec8a:b0:2f0:4200:7bae with SMTP id d9443c01a7336-2f77210e768mr278759505ad.7.1798754836462;
+        Thu, 31 Dec 2026 14:07:16 -0800 (PST)
+Received: from c7-smtp-2026.dev.purestorage.com ([2620:125:9017:12:36:3:6:0])
+        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f75fd67c68sm10768995ad.19.2026.12.31.14.07.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 14:07:14 -0800 (PST)
+        Thu, 31 Dec 2026 14:07:16 -0800 (PST)
 X-Relaying-Domain: purestorage.com
-Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 9871140115;
-	Thu, 31 Dec 2026 15:07:13 -0700 (MST)
+Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [10.17.2.234])
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 21C4A40115;
+	Thu, 31 Dec 2026 15:07:15 -0700 (MST)
 Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
-	id 951C7DC08EA; Thu, 31 Dec 2026 15:07:13 -0700 (MST)
+	id 1F6F8DC08EA; Thu, 31 Dec 2026 15:07:15 -0700 (MST)
 From: Rishikesh Jethwani <rjethwani@purestorage.com>
 To: netdev@vger.kernel.org
 Cc: Jakub Kicinski <kuba@kernel.org>,
@@ -104,15 +104,10 @@ Cc: Jakub Kicinski <kuba@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	Rishikesh Jethwani <rjethwani@purestorage.com>,
-	stable@vger.kernel.org,
-	Jay Vosburgh <jv@jvosburgh.net>,
-	Potnuri Bharat Teja <bharat@chelsio.com>,
-	Ilya Lesokhin <ilyal@mellanox.com>,
-	Boris Pismenny <borisp@mellanox.com>,
-	Aviad Yehezkel <aviadye@mellanox.com>
-Subject: [PATCH net v6 03/10] tls: device: don't let the NIC encrypt fallback output again
-Date: Thu, 31 Dec 2026 15:03:40 -0700
-Message-ID: <20261231220634.2990932-4-rjethwani@purestorage.com>
+	Shuah Khan <shuah@kernel.org>
+Subject: [PATCH net v6 04/10] selftests: net: py: reap helpers on readiness and exit failures
+Date: Thu, 31 Dec 2026 15:03:41 -0700
+Message-ID: <20261231220634.2990932-5-rjethwani@purestorage.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261231220634.2990932-1-rjethwani@purestorage.com>
 References: <20261231220634.2990932-1-rjethwani@purestorage.com>
@@ -127,158 +122,181 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Fallback ciphertext still belongs to the offloaded socket. Checking
-the socket alone can make the NIC encrypt it again and expose plaintext.
-Require skb_is_decrypted() in tls_is_skb_tx_device_offloaded().
+A TLS bond test left a helper running when it failed to report ready.
+bkg() can also leave a child behind if context exit times out.
 
-Move the socket check into tls_skb_tx_device_bound() and use it for
-bond member selection and cxgb4 TX queue selection. Checking the skb
-mark there could steer pure ACKs and data from the same connection to
-different bond members or TX queues.
+Kill and reap the child on timeout. On ready-pipe EOF or an aborted
+context, try SIGTERM first. Bound cleanup even if the child is stuck
+in the kernel or descendants hold its output pipes open.
 
-Drivers no longer count pre-offload data in tx_tls_skip_no_sync_data.
+Do not resume a helper during teardown: both a byte and EOF release
+ksft_wait(). If the helper exits before resume, collect its status
+despite EPIPE. Use poll() for ready FDs at or above FD_SETSIZE.
 
-Backport "tcp: stop plaintext writers once TLS device offload owns TX"
-and "tls: device: keep tls_sw_fallback() from encrypting its own output"
-first so only offload plaintext carries the mark.
+With a sleeping child, context exit still raised TimeoutExpired but
+reaped the child and closed the wait FD.
 
-Sashiko flagged the upper-device case during review. On mlx5 (TLS 1.2
-AES-GCM-128), rerouting through an upper device corrupted the echo
-before the fixes and passed with the series. Other drivers were checked
-by inspection only.
-
-Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
-Cc: <stable@vger.kernel.org> # 6.1.x: 7a4b2f431908: net: don't fragment decrypted skbs
-Cc: <stable@vger.kernel.org> # 6.1.x
+Fixes: 71477137994f ("selftests: drv-net: add a way to wait for a local process")
 Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
 ---
- Documentation/networking/tls-offload.rst      | 20 ++++++++++++++-----
- drivers/net/bonding/bond_main.c               |  4 ++--
- .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |  2 +-
- include/net/tls.h                             |  7 ++++++-
- net/tls/tls_device.c                          |  4 ++--
- 5 files changed, 26 insertions(+), 11 deletions(-)
+ tools/testing/selftests/net/lib/py/utils.py | 98 +++++++++++++++++----
+ 1 file changed, 79 insertions(+), 19 deletions(-)
 
-diff --git a/Documentation/networking/tls-offload.rst b/Documentation/networking/tls-offload.rst
-index cf0e599c06a1..e35165874218 100644
---- a/Documentation/networking/tls-offload.rst
-+++ b/Documentation/networking/tls-offload.rst
-@@ -38,10 +38,10 @@ intercepts them, inserts record framing, performs encryption (in ``TLS_SW``
- mode) and then hands the modified scatter list to the TCP layer. From this
- point on the TCP stack proceeds as normal.
+diff --git a/tools/testing/selftests/net/lib/py/utils.py b/tools/testing/selftests/net/lib/py/utils.py
+index 72c5af28cc7e..b022a53cd26d 100644
+--- a/tools/testing/selftests/net/lib/py/utils.py
++++ b/tools/testing/selftests/net/lib/py/utils.py
+@@ -27,9 +27,17 @@ class CmdExitZeroFailure(CmdExitFailure):
+     """ Command succeeded (returned zero exit code), but expected failure. """
  
--In ``TLS_HW`` mode the encryption is not performed in the TLS ULP.
--Instead packets reach a device driver, the driver will mark the packets
--for crypto offload based on the socket the packet is attached to,
--and send them to the device for encryption and transmission.
-+In ``TLS_HW`` mode, the TLS ULP leaves encryption to the NIC. The driver
-+uses ``tls_is_skb_tx_device_offloaded()`` to check that the socket is
-+bound for TLS TX offload and that ``skb->decrypted`` is set. On TX, this
-+bit means the packet still needs encryption.
  
- RX
- --
-@@ -138,6 +138,14 @@ through the driver and which belong to the offloaded socket will be after
- the expected sequence number and will have kernel record information.
- In particular, already encrypted data may have been queued to the socket
- before installing the connection state in the kernel.
-+Such segments do not have ``skb->decrypted`` set, and
-+``tls_is_skb_tx_device_offloaded()`` returns false for them, as it does for
-+the output of the software fallback. Drivers must not apply TLS offload to
-+them.
++def _check_wait_timeout(timeout):
++    if timeout is not None and timeout < 0:
++        raise ValueError("timeout must be non-negative")
 +
-+Use ``tls_skb_tx_device_bound()`` for TX queue or bond member selection.
-+It checks the socket's TX offload binding regardless of whether the skb
-+needs encryption, so pure ACKs and data use the same selection policy.
- 
- RX
- --
-@@ -518,7 +526,9 @@ by the driver:
-  * ``tx_tls_skip_no_sync_data`` - number of TX packets which were part of
-    a TLS stream and arrived out-of-order, but skipped the HW offload routine
-    and went to the regular transmit flow as they were retransmissions of the
--   connection handshake.
-+   connection handshake. Such packets do not have ``skb->decrypted`` set, so
-+   ``tls_is_skb_tx_device_offloaded()`` keeps them from the offload routine
-+   and this counter no longer increments.
-  * ``tx_tls_drop_no_sync_data`` - number of TX packets which were part of
-    a TLS stream dropped, because they arrived out of order and associated
-    record could not be found.
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 6692583044c9..9aec35ef33b8 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -5632,7 +5632,7 @@ static netdev_tx_t bond_tls_device_xmit(struct bonding *bond, struct sk_buff *sk
- {
- 	struct net_device *tls_netdev = rcu_dereference(tls_get_ctx(skb->sk)->netdev);
- 
--	/* tls_netdev might become NULL, even if tls_is_skb_tx_device_offloaded
-+	/* tls_netdev might become NULL, even if tls_skb_tx_device_bound()
- 	 * was true, if tls_device_down is running in parallel, but it's OK,
- 	 * because bond_get_slave_by_dev has a NULL check.
- 	 */
-@@ -5651,7 +5651,7 @@ static netdev_tx_t __bond_start_xmit(struct sk_buff *skb, struct net_device *dev
- 		return NETDEV_TX_OK;
- 
- #if IS_ENABLED(CONFIG_TLS_DEVICE)
--	if (tls_is_skb_tx_device_offloaded(skb))
-+	if (tls_skb_tx_device_bound(skb))
- 		return bond_tls_device_xmit(bond, skb, dev);
- #endif
- 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-index e21162a86f38..e4c8985e8453 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-@@ -1175,7 +1175,7 @@ static u16 cxgb_select_queue(struct net_device *dev, struct sk_buff *skb,
- 		txq = netdev_pick_tx(dev, skb, sb_dev);
- 		if (xfrm_offload(skb) || is_ptp_enabled(skb, dev) ||
- 		    skb->encapsulation ||
--		    tls_is_skb_tx_device_offloaded(skb) ||
-+		    tls_skb_tx_device_bound(skb) ||
- 		    (proto != IPPROTO_TCP && proto != IPPROTO_UDP))
- 			txq = txq % pi->nqsets;
- 
-diff --git a/include/net/tls.h b/include/net/tls.h
-index 1df534117b2d..4b4b8d10abe7 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -358,7 +358,7 @@ struct sk_buff *
- tls_validate_xmit_skb_sw(struct sock *sk, struct net_device *dev,
- 			 struct sk_buff *skb);
- 
--static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
-+static inline bool tls_skb_tx_device_bound(const struct sk_buff *skb)
- {
- #ifdef CONFIG_TLS_DEVICE
- 	struct sock *sk = skb->sk;
-@@ -371,6 +371,11 @@ static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
- #endif
- }
- 
-+static inline bool tls_is_skb_tx_device_offloaded(const struct sk_buff *skb)
-+{
-+	return tls_skb_tx_device_bound(skb) && skb_is_decrypted(skb);
-+}
 +
- static inline struct tls_context *tls_get_ctx(const struct sock *sk)
- {
- 	const struct inet_connection_sock *icsk = inet_csk(sk);
-diff --git a/net/tls/tls_device.c b/net/tls/tls_device.c
-index 8f0287c591a7..7a5d9e7337b6 100644
---- a/net/tls/tls_device.c
-+++ b/net/tls/tls_device.c
-@@ -1197,8 +1197,8 @@ int tls_set_device_offload(struct sock *sk)
- 	WRITE_ONCE(ctx->tx_conf, TLS_HW);
- 	tls_device_attach(ctx, sk, netdev);
- 	/* following this assignment tls_is_skb_tx_device_offloaded
--	 * will return true and the context might be accessed
--	 * by the netdev's xmit function.
-+	 * will return true for skbs marked decrypted, and the context
-+	 * might be accessed by the netdev's xmit function.
- 	 */
- 	smp_store_release(&sk->sk_validate_xmit_skb, tls_validate_xmit_skb);
- 	up_read(&device_offload_lock);
+ def fd_read_timeout(fd, timeout):
+-    rlist, _, _ = select.select([fd], [], [], timeout)
+-    if rlist:
++    _check_wait_timeout(timeout)
++    # select() rejects FDs >= FD_SETSIZE.
++    poller = select.poll()
++    poller.register(fd, select.POLLIN)
++    if poller.poll(None if timeout is None else timeout * 1000):
+         return os.read(fd, 1024)
+     raise TimeoutError("Timeout waiting for fd read")
+ 
+@@ -75,6 +83,7 @@ class cmd:
+             pass_fds = []
+             env = os.environ.copy()
+             if ksft_wait is not None:
++                _check_wait_timeout(ksft_wait)
+                 wait_fd, self.ksft_term_fd = os.pipe()
+                 pass_fds.append(wait_fd)
+                 env["KSFT_WAIT_FD"]  = str(wait_fd)
+@@ -91,23 +100,67 @@ class cmd:
+                 os.close(wait_fd)
+             if ksft_ready is not None:
+                 os.close(ready_fd)
+-                msg = fd_read_timeout(rfd, ksft_wait)
+-                os.close(rfd)
++                try:
++                    msg = fd_read_timeout(rfd, ksft_wait)
++                    if not msg:
++                        self._reap(kill=False, timeout=1)
++                except TimeoutError:
++                    msg = None
++                    self._reap(kill=True, timeout=1)
++                except (KeyboardInterrupt, SystemExit):
++                    self._reap(kill=True, timeout=1)
++                    raise
++                finally:
++                    os.close(rfd)
+                 if not msg:
+-                    terminate = self.proc.poll() is None
+-                    self._process_terminate(terminate=terminate, timeout=1)
+                     raise CmdInitFailure("Did not receive ready message", self)
+         if not background:
+             self.process(terminate=False, fail=fail, expect_fail=expect_fail,
+                          timeout=timeout)
+ 
++    def _reap(self, kill, timeout):
++        """Reap without releasing a helper waiting in ksft_wait().
++
++        Bound waits: descendants may hold pipes open and a stuck task
++        may not exit even after SIGKILL.
++        """
++        if self.proc.poll() is None:
++            if kill:
++                self.proc.kill()
++            else:
++                self.proc.terminate()
++        try:
++            stdout, stderr = self.proc.communicate(timeout=timeout)
++        except subprocess.TimeoutExpired as e:
++            stdout, stderr = e.stdout or b"", e.stderr or b""
++            self.proc.kill()
++            try:
++                self.proc.wait(timeout=1)
++            except subprocess.TimeoutExpired:
++                pass
++            if self.proc.returncode is not None:
++                try:
++                    stdout, stderr = self.proc.communicate(timeout=1)
++                except subprocess.TimeoutExpired as e:
++                    stdout, stderr = e.stdout or b"", e.stderr or b""
++        self.stdout = stdout.decode("utf-8", "replace")
++        self.stderr = stderr.decode("utf-8", "replace")
++        self.proc.stdout.close()
++        self.proc.stderr.close()
++        self.ret = self.proc.returncode
++        self._close_term_fd()
++
++    def _close_term_fd(self):
++        """EOF resumes a helper in ksft_wait()."""
++        if self.ksft_term_fd is not None:
++            os.close(self.ksft_term_fd)
++            self.ksft_term_fd = None
++
+     def _process_terminate(self, terminate, timeout):
+         if terminate:
+             self.proc.terminate()
+         stdout, stderr = self.proc.communicate(timeout=timeout)
+-        if self.ksft_term_fd is not None:
+-            os.close(self.ksft_term_fd)
+-            self.ksft_term_fd = None
++        self._close_term_fd()
+         self.stdout = stdout.decode("utf-8")
+         self.stderr = stderr.decode("utf-8")
+         self.proc.stdout.close()
+@@ -120,8 +173,13 @@ class cmd:
+         if fail is None:
+             fail = not terminate
+ 
+-        if self.ksft_term_fd:
+-            os.write(self.ksft_term_fd, b"1")
++        # A resume byte can race SIGTERM.
++        if self.ksft_term_fd and not terminate:
++            try:
++                os.write(self.ksft_term_fd, b"1")
++            except BrokenPipeError:
++                # Still collect the child's exit status.
++                pass
+ 
+         stdout, stderr = self._process_terminate(terminate=terminate,
+                                                  timeout=timeout)
+@@ -188,7 +246,6 @@ class bkg(cmd):
+                          ns=ns, host=host, ksft_ready=ksft_ready,
+                          ksft_wait=ksft_wait)
+         self.terminate = not exit_wait and not ksft_wait
+-        self._exit_wait = exit_wait
+         self.check_fail = fail
+         self.expect_fail = expect_fail
+ 
+@@ -200,13 +257,16 @@ class bkg(cmd):
+         return self
+ 
+     def __exit__(self, ex_type, ex_value, ex_tb):
+-        terminate = self.terminate
+-        # Force termination on exception, but only if bkg() didn't already exit
+-        # since forcing termination silences failures with fail=None
+-        if self.proc.poll() is None:
+-            terminate = terminate or (self._exit_wait and ex_type is not None)
+-        return self.process(terminate=terminate, fail=self.check_fail,
+-                            expect_fail=self.expect_fail)
++        try:
++            # Preserve the exception unless the command already exited.
++            if ex_type is not None and self.proc.poll() is None:
++                self._reap(kill=False, timeout=20)
++                return
++            return self.process(terminate=self.terminate, fail=self.check_fail,
++                                expect_fail=self.expect_fail)
++        except (subprocess.TimeoutExpired, KeyboardInterrupt, SystemExit):
++            self._reap(kill=True, timeout=1)
++            raise
+ 
+ 
+ GLOBAL_DEFER_QUEUE = []
 -- 
 2.50.1
 
