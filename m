@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798677356;
-	b=iLLBFd39fH391ugEfMraD63XcDMRp54X75urWU/iBEjJKKuhLPQ/q8NGkvryebHAU8Z7
-	 oZWIb0mNzdgf/lghyLNXPHEUyrUou6pzG0u8wT/M9RzRhPGE8trO/gMyOHzzUyfCrFAJZ
-	 r1sXQLt+c2hr8VXQ848zP2fN1pu1Bx6r4ltbznc9CpOYLhFgWXcFoZFPrUJ0Y8fst4oYg
-	 Y3NRISOkkP1IevVSiEhymx91+GtLVKfaKFgTWVmyjft4t19p/m1kJ8PqcICL8HtnUushO
-	 eATa/MAh34P8ENGxvCfY34ltqNGijWNOIR/ZyvThBzYKCUfJCuoSASy4ztEe8YYuEFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798677356;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1mfTG/OX0Wx/wOYWFX3X4cfR70JkP4tIgpuzEzNRR48=;
-	b=JQfHQO7E3DHxtX5Lwu8nllK5hQLEd8OKrD/ryA9Il9M/Q5W/S0nAwNzobdqtYxq/Llv2
-	 NYNh9YcuMcuNjiEGVas9i1TlD27bOcXpORcTSJR6FzLj5HUrCMTdjKdR9UTjg5BO6srpV
-	 mclko7eO4cMPPJ7xrA8DXtmkakrJRYJwUZHS6iXb4W0eOoU6NoyF/y5j2yFsW94sjOsJK
-	 XeWP4xNZseMu+GBde0qLoi4t1k/pEWCikIRwSMkyfyQBGkVHiUuEuNB93E5SvjFdtHLoJ
-	 iAWvis45BmQxGT0sM41ZZ48/cSpevk5z8nkDlyrS4N5ynKGsJuv4H/v8HFCygt3F7cg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8emBf7x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72671606A698;
-	Thu, 31 Dec 2026 00:35:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8emBf7x
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798677356;
-	b=HW6bd9/9VYBmt2sBtkeuSTFQu37299fZeMDiNO2AxHCV9bBhpKhKz2c1CbSPAOTJHu1X
-	 saB9WP7bIlxj26XfmmvGoFF1GT+FG3iqS/RDO3poRjATzLw/jtDdqiTy+5r8rtHKSZNh8
-	 AF7ez4MPjTWLoaQewPs3oTN186XwwNUTYmclGZSygx3QUj6VDtyveS/P+nvOymaWGUi+e
-	 qljrkFwTldtaw2HJBZa9SGuPE6fFcV7HT3W5h843T3atxYhnLM04+aoerqAZheBIq6hFb
-	 U9vneCSu0205GM69DeKvR7wejVnX+PNVrBpjWxINV9nVOzHSQ2WJmhE/SxIW/5KqwHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798677356;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1mfTG/OX0Wx/wOYWFX3X4cfR70JkP4tIgpuzEzNRR48=;
-	b=HFXPmLijj/0gnnz2+rGisHqAcjPQBtxejwAbO1GXgyRLJ6uHrz09J5lDKjj7nUKYsoDH
-	 cuYJV+8vJwMnPM3jepG3Xb4+Lp8lLcHNiQfJSvVK2yyX0DAaNMGdTn8+Hr6oB1xoSafMf
-	 Ig16cdEFJa2ZZWgp0jmPx6fcDhr/3k1mdr7yIBfe9imxgBKATiKCO0ngI+Fcr7Ki/qkBB
-	 TmpEbQPG88IJ+bROyi6nxQ6HOA+vrkBCNltW6VVDi9/9Jme6bTy5Vnh2sFBsye7/3xWi+
-	 3+6SOyn8OjhkCKmkvCateAt3mooywmWpL7taAUyaaE+TqnJsE0QBsqm4lvxfBgZPuyA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798679723;
+	b=fr00OrAscTNIGmu6FAOX+CRAPPjT/+AePinaxhG+Mec1VQk0V6ZoWha0TDnTlw4CC53u
+	 /zEpHs0EUU6xx4R2DIvyzUFR3AHkQfmiDZVvOkPKKtdoKiMtv2BbqGWZpubyFsr0/VlNk
+	 Z02YLQX7cSPc1LsZ2ExcoTpYJ37hESYPusCKj5LEB67ebeUP4Hxpnt61Bj9m4ScpKglFB
+	 +lx0f2PEDLpbo5c4d0vu260motMGZH4sq6h+fiyTn5QASQ80SH8gu4s6ffh2Gs/iPq29F
+	 g2uqpyabXx4ApmBy9SfMTEsyNd+qKL1R2HRxt3zLxqY3VpSGRWtsgc+8vP2QP3z3iiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679723;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=vKWc1Eq4kXCa4phDr8EPXBd1Mj8Mxiy8IIJUHgNyrO4=;
+	b=smwDsihjx14C/p1BYFuOZWWrksWcIRBVkMnPJNRiHK7bQyxI5dIctnUFiu1au/k9aiTD
+	 U4ufuqVSb+/JOWYlefbTJHUrqwmXjH6qmPpXIYq+vhcEOQaTf0s7O6poeTVsBm6jVvlq1
+	 GYp9Ce/WO1evD+iKKMXTURUwTL+0DkLZI8qZ9jd0R+gXN7CRWYP4s0ZH4x7FPvUeTXf7X
+	 VEMNAvsc+nNYnBwpBb5fHQluRfESS/DI46BJWMAVgFQinAk56PDdFp42O45l26TkJDaUd
+	 5aSMnCa4QHMPTEjmG6+jnClEq2FfQkMUMdp7ap7EanlqF6BLMfxdgkYZLdUXKmuQAWQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qX5a0QhV;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 526861F000E4;
-	Thu, 31 Dec 2026 00:35:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798677356;
-	bh=1mfTG/OX0Wx/wOYWFX3X4cfR70JkP4tIgpuzEzNRR48=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=D8emBf7xBQNObPZll8hU6HRzS00bnXneOuAg/GV10Kv/uqP1F9oVchm6KdMQRg/mO
-	 ug/LSWRx9EsiKOLRH6K+NkbxehhFix3XnJJ/pMKtmYFCEn7l6GgKcHKenNRgN0LJnv
-	 E66Z7jZVbT8PPqHtvCkKaaw6njhF6hVJegbznl/hzzBRLhnTbnu36QQjVjHvRzVBBU
-	 9+CWaf9yYVhBTd0GYEIug4OHN5AX/9gGL9z7r5hxF/tmK0nEc+gGpwGjob95pb/R5r
-	 rjgerEhS2UDMK+PcNaZOKrg6oTqDIlTZ1ycXN3+thfssYBhpMWN3MKeRvQe5/hvOz0
-	 baAo5d3rMd2Rg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D311758CEB;
-	Thu, 31 Dec 2026 00:35:53 +0000 (UTC)
-From: Alexander Arnold via B4 Relay <devnull+alexanderjarnold.icloud.com@kernel.org>
-Date: Thu, 31 Dec 2026 00:35:55 +0000
-Subject: [PATCH RFC 3/3] selftests/sud, docs: add
- PR_SYS_DISPATCH_TRAMPOLINE_ON tests and docs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1586606A683;
+	Thu, 31 Dec 2026 01:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1586606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qX5a0QhV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1798679715;
+	bh=d38mfs3Lu/jHprvAOz/f1hdkgSXAKJLXgI4+gAQWgYQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=qX5a0QhVuEf9ijuwnPj3BwoiQ/xs41xbic2E2tRigtSP7pMEgfxm47PgVEUIdYYFS
+	 g88bcllOM66QrCgJf4MnyY5VNFBWLUYeYOHzLHyhgji+YyhfzRoLG1VftcfJvVLVBQ
+	 V+Rf9wJd8X5PHm91yKRV+uP2BgEJjyuX9T3c0mQpPUXugccvwwYL3cjxpfXnDj3BNc
+	 EG0kH9U4fHr8+gHL9+seE2cLfnP2tg+b09frKsLse3MzENbvhVBMFJUzaLKD/Td7u+
+	 OsM16wRdGfIC9wjtQR71q/zWOSokqJBPPVuwvqkc3/NqjuAWN5is9+5UT728cZRlf4
+	 0I/C951b8lZ3g==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 61AC317E0E6F;
+	Thu, 31 Dec 2026 02:15:15 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Date: Thu, 31 Dec 2026 03:14:12 +0200
+Subject: [PATCH 01/11] video/hdmi: Add HDMI Forum Vendor Specific InfoFrame
+ (HF-VSIF) support
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -84,671 +64,452 @@ List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-sud-trampoline-v1-3-450f07bf57c2@icloud.com>
-References: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
-In-Reply-To: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
-To: Gabriel Krisman Bertazi <krisman@suse.de>, 
- Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
- Borislav Petkov <bp@alien8.de>, Peter Zijlstra <peterz@infradead.org>, 
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261231-hdmi21-allm-v1-1-e7318ba37732@collabora.com>
+References: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
+In-Reply-To: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
+To: Helge Deller <deller@gmx.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, 
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
- Kees Cook <kees@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
- Elizabeth Figura <zfigura@codeweavers.com>, 
- Paul Gofman <pgofman@codeweavers.com>, x86@kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-doc@vger.kernel.org, Alexander Arnold <alexanderjarnold@icloud.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798677352; l=21662;
- i=alexanderjarnold@icloud.com; h=from:subject:message-id;
- bh=CNhW56FmVD6U8DK7ZvPXjYQvImLBZNA3Nes66A8wMfQ=;
- b=csbweoQ79LDCWesnJoNXe3Tnwf+mnWzjpZvTd8Hd0L9Nhm1ah7p76ehejnSCgTJv4864wbY7D
- LxpTduH96VeDEhouUaBsD+hHxxX2lQJmIzn5JM2EximQKv5vlBiS+IS
-X-Developer-Key: i=alexanderjarnold@icloud.com; a=ed25519;
- pk=tzFBo81ORhridbhPGaRQw86eHYpxfRuXgYGoQB1JCKQ=
-X-Endpoint-Received: by B4 Relay for alexanderjarnold@icloud.com/default
- with auth_id=2056
-X-Original-From: Alexander Arnold <alexanderjarnold@icloud.com>
-Reply-To: alexanderjarnold@icloud.com
-Content-Transfer-Encoding: 7bit
+Cc: Daniel Stone <daniel.stone@collabora.com>, 
+ Marius Vlad <marius.vlad@collabora.com>, kernel@collabora.com, 
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-From: Alexander Arnold <alexanderjarnold@icloud.com>
+Provide support for the HDMI Forum Vendor Specific InfoFrame (HF-VSIF)
+introduced in HDMI 2.0 and extended by HDMI 2.1, which is required to
+signal features such as Auto Low-Latency Mode (ALLM), colour content bit
+depth (CCBPC) and extended 3D structures.
 
-Add kselftest coverage in sud_test.c for PR_SYS_DISPATCH_TRAMPOLINE_ON:
-- trampoline_bad_param: validates NULL/unmapped control blocks, non-zero
-  reserved fields, invalid flags, NULL-page/non-canonical trampoline_rip,
-  bad selector_ptr, and range overflow checks.
-- trampoline_ptrace_config: verifies legacy 32-byte GET/SET returns
-  -EOPNOTSUPP / -EINVAL while trampoline mode is active, and verifies
-  48-byte struct ptrace_sud_config_v2 CRIU checkpoint, disarm, and
-  restore round-trip with live trampoline dispatch in the tracee.
-- trampoline_fork_reset: verifies fork() clears trampoline state in the
-  child.
-- trampoline_dispatch_and_return (x86-64): verifies zero-SIGSYS SYSRETQ
-  dispatch, selector auto-ALLOW on arrival, RAX/RCX ABI, and live XMM0
-  preservation across kernel entry/exit.
-- trampoline_async_signal_no_restart (x86-64): verifies pending
-  SA_RESTART SIGALRM signals during RAX == -512 (-ERESTARTSYS) do not
-  rewind trampoline_rip by 2 bytes.
-- trampoline_ptrace_syscall_no_spurious_exit (x86-64): verifies
-  PTRACE_SYSCALL with PTRACE_O_TRACESYSGOOD receives zero unpaired
-  syscall-exit stops for trampoline-dispatched syscalls.
+Add the corresponding data structures, enums and the init/check/pack
+helpers, mirroring the existing hdmi_vendor_infoframe API.  The new HDMI
+Forum OUI is routed through hdmi_vendor_any_infoframe_check() and
+hdmi_vendor_any_infoframe_pack_only() so that callers can transparently
+emit either the legacy HDMI VSIF or the HF-VSIF.
 
-All new tests probe support first and cleanly SKIP on older kernels,
-architectures without trampoline support, or x86-64 tasks with CET User
-Shadow Stack enabled.
+The infoframe log and unpack helpers do not yet decode HF-VSIF content;
+this is handled in subsequent patches.
 
-Also document PR_SYS_DISPATCH_TRAMPOLINE_ON, struct
-syscall_user_dispatch_trampoline, struct ptrace_sud_config_v2, x86-64
-SYSRETQ register semantics, and fork()/execve() reset in
-Documentation/admin-guide/syscall-user-dispatch.rst.
-
-Signed-off-by: Alexander Arnold <alexanderjarnold@icloud.com>
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- .../admin-guide/syscall-user-dispatch.rst          |  50 +-
- .../selftests/syscall_user_dispatch/sud_test.c     | 503 +++++++++++++++++++++
- 2 files changed, 552 insertions(+), 1 deletion(-)
+ drivers/video/hdmi.c | 248 +++++++++++++++++++++++++++++++++++++++++++++++++--
+ include/linux/hdmi.h |  88 ++++++++++++++++++
+ 2 files changed, 328 insertions(+), 8 deletions(-)
 
-diff --git a/Documentation/admin-guide/syscall-user-dispatch.rst b/Documentation/admin-guide/syscall-user-dispatch.rst
-index c1768d9e8..968eb088c 100644
---- a/Documentation/admin-guide/syscall-user-dispatch.rst
-+++ b/Documentation/admin-guide/syscall-user-dispatch.rst
-@@ -82,6 +82,54 @@ Additionally, a tasks syscall user dispatch configuration can be peeked
- and poked via the PTRACE_(GET|SET)_SYSCALL_USER_DISPATCH_CONFIG ptrace
- requests. This is useful for checkpoint/restart software.
- 
-+Zero-SIGSYS Trampoline Dispatch (PR_SYS_DISPATCH_TRAMPOLINE_ON)
-+---------------------------------------------------------------
-+
-+On supported architectures (currently x86-64), a thread can opt into
-+zero-SIGSYS trampoline dispatch by passing ``PR_SYS_DISPATCH_TRAMPOLINE_ON``
-+(3) as ``<op>`` and a pointer to a per-thread
-+``struct syscall_user_dispatch_trampoline`` control block as ``[selector]``::
-+
-+  struct syscall_user_dispatch_trampoline {
-+      __u64 flags;           /* PR_SYS_DISPATCH_EXCLUSIVE_ON or INCLUSIVE_ON */
-+      __u64 selector_ptr;    /* Userspace per-thread selector byte */
-+      __u64 saved_rip;       /* Written by kernel: return PC (syscall + 2) */
-+      __u64 saved_rflags;    /* Written by kernel: saved RFLAGS */
-+      __u64 trampoline_rip;  /* Canonical userspace trampoline address */
-+      __u64 reserved;        /* Must be 0 */
-+  };
-+
-+``flags`` selects whether ``[<offset>, <offset>+<length>)`` is evaluated as an
-+exclusive or inclusive memory region.  ``reserved`` must be zero.  On
-+architectures without trampoline support, or on x86-64 when Intel CET User
-+Shadow Stack (SHSTK) is active, registration returns ``-EOPNOTSUPP``.
-+
-+When a blocked native 64-bit syscall traps on x86-64 with ``TF`` and ``RF``
-+clear and standard 64-bit user ``CS``/``SS`` segments:
-+
-+- The kernel rolls back ``orig_ax`` into ``RAX`` and clears ``orig_ax`` to
-+  ``-1`` so pending asynchronous signals cannot trigger Linux syscall restart
-+  rewinding on ``trampoline_rip``.
-+- The kernel writes the exact return ``RIP`` (``syscall + 2``) and ``RFLAGS``
-+  into ``saved_rip`` and ``saved_rflags``, and sets
-+  ``*selector_ptr = SYSCALL_DISPATCH_FILTER_ALLOW``.
-+- The kernel redirects ``RIP`` and ``RCX`` to ``trampoline_rip`` with
-+  ``R11 = saved_rflags`` and returns directly via hardware ``SYSRETQ`` without
-+  constructing a ``SIGSYS`` frame or clearing FPU/AVX/AVX-512 register state.
-+
-+If any hardware ``SYSRETQ`` precondition is not met (for example single-step
-+``TF``/``RF``, 32-bit compat syscalls, or CET SHSTK enabled after
-+registration), the kernel transparently falls back to standard ``SIGSYS``
-+delivery.
-+
-+Legacy 32-byte ``PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG`` rejects
-+``PR_SYS_DISPATCH_TRAMPOLINE_ON`` with ``-EINVAL``, and 32-byte
-+``PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG`` returns ``-EOPNOTSUPP`` while
-+trampoline mode is active on the tracee.  Checkpoint/restore tools such as
-+CRIU may pass ``sizeof(struct ptrace_sud_config_v2)`` (48 bytes, adding
-+``trampoline_tls`` and ``trampoline_rip``) to both ptrace requests to inspect
-+and restore ``PR_SYS_DISPATCH_TRAMPOLINE_ON`` state directly.
-+
- Security Notes
- --------------
- 
-@@ -96,4 +144,4 @@ address and modify the selector value.  If the use case requires any
- kind of security sandboxing, Seccomp should be used instead.
- 
- Any fork or exec of the existing process resets the mechanism to
--PR_SYS_DISPATCH_OFF.
-+PR_SYS_DISPATCH_OFF and clears any registered trampoline control block.
-diff --git a/tools/testing/selftests/syscall_user_dispatch/sud_test.c b/tools/testing/selftests/syscall_user_dispatch/sud_test.c
-index b855c6000..f6907e9f4 100644
---- a/tools/testing/selftests/syscall_user_dispatch/sud_test.c
-+++ b/tools/testing/selftests/syscall_user_dispatch/sud_test.c
-@@ -6,12 +6,19 @@
-  */
- 
- #define _GNU_SOURCE
-+#include <linux/types.h>
- #include <sys/prctl.h>
-+#include <sys/ptrace.h>
- #include <sys/sysinfo.h>
- #include <sys/syscall.h>
-+#include <sys/time.h>
-+#include <sys/user.h>
-+#include <sys/wait.h>
- #include <signal.h>
- #include <stdbool.h>
-+#include <stdint.h>
- #include <stdlib.h>
-+#include <unistd.h>
- 
- #include <asm/unistd.h>
- #include "kselftest_harness.h"
-@@ -28,6 +35,40 @@
- # define PR_SYS_DISPATCH_INCLUSIVE_ON	2
- #endif
- 
-+#ifndef PR_SYS_DISPATCH_TRAMPOLINE_ON
-+# define PR_SYS_DISPATCH_TRAMPOLINE_ON	3
-+
-+struct syscall_user_dispatch_trampoline {
-+	__u64 flags;
-+	__u64 selector_ptr;
-+	__u64 saved_rip;
-+	__u64 saved_rflags;
-+	__u64 trampoline_rip;
-+	__u64 reserved;
-+};
-+#endif
-+
-+#ifndef PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG
-+# define PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG	0x4210
-+# define PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG	0x4211
-+#endif
-+
-+struct sud_ptrace_config {
-+	__u64 mode;
-+	__u64 selector;
-+	__u64 offset;
-+	__u64 len;
-+};
-+
-+struct sud_ptrace_config_v2 {
-+	__u64 mode;
-+	__u64 selector;
-+	__u64 offset;
-+	__u64 len;
-+	__u64 trampoline_tls;
-+	__u64 trampoline_rip;
-+};
-+
- #ifndef SYS_USER_DISPATCH
- # define SYS_USER_DISPATCH	2
- #endif
-@@ -377,4 +418,466 @@ TEST(dispatch_range)
- 	SYSCALL_DISPATCH_OFF(glob_sel);
+diff --git a/drivers/video/hdmi.c b/drivers/video/hdmi.c
+index 7eeadac2de69..72ee7411df84 100644
+--- a/drivers/video/hdmi.c
++++ b/drivers/video/hdmi.c
+@@ -685,6 +685,233 @@ ssize_t hdmi_vendor_infoframe_pack(struct hdmi_vendor_infoframe *frame,
  }
+ EXPORT_SYMBOL(hdmi_vendor_infoframe_pack);
  
-+static bool probe_trampoline_support(struct __test_metadata *_metadata,
-+				     unsigned long tramp_rip)
++/**
++ * hdmi_forum_vendor_infoframe_init() - initialize an HDMI Forum Vendor
++ *                                      Specific InfoFrame (HF-VSIF)
++ * @frame: HDMI Forum Vendor InfoFrame
++ *
++ * Initializes @frame to the minimal valid HF-VSIF, as defined by the
++ * HDMI 2.1 specification. The caller is expected to fill in the
++ * feature-specific fields (e.g. @allm, @ccbpc or the 3D fields)
++ * before passing the frame to hdmi_forum_vendor_infoframe_pack().
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++int hdmi_forum_vendor_infoframe_init(struct hdmi_forum_vendor_infoframe *frame)
 +{
-+	struct syscall_user_dispatch_trampoline cfg = {
-+		.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON,
-+		.selector_ptr = (uintptr_t)&glob_sel,
-+		.trampoline_rip = tramp_rip,
-+	};
++	memset(frame, 0, sizeof(*frame));
++
++	frame->type = HDMI_INFOFRAME_TYPE_VENDOR;
++	frame->version = 1;
++
++	frame->oui = HDMI_FORUM_IEEE_OUI;
++	frame->hf_vsif_ver = 1;
++
++	frame->s3d_f_struct = HDMI_3D_STRUCTURE_INVALID;
++	frame->length = HDMI_FORUM_VENDOR_INFOFRAME_SIZE;
++
++	return 0;
++}
++EXPORT_SYMBOL(hdmi_forum_vendor_infoframe_init);
++
++static size_t hdmi_forum_vendor_infoframe_length(const struct hdmi_forum_vendor_infoframe *frame)
++{
++	size_t length = HDMI_FORUM_VENDOR_INFOFRAME_SIZE;
++
++	if (!frame->s3d_valid)
++		return length;
++
++	length++;
++
++	/* For side by side (half) we also need to provide 3D_Ext_Data */
++	if (frame->s3d_f_struct >= HDMI_3D_STRUCTURE_SIDE_BY_SIDE_HALF)
++		length++;
++
++	if (frame->s3d_addinfo_present)
++		length++;
++
++	if (frame->s3d_dispdata_present)
++		length += frame->s3d_dispdata_length + 1;
++
++	if (frame->s3d_metadata_present)
++		length += frame->s3d_metadata_length + 1;
++
++	return length;
++}
++
++static int hdmi_forum_vendor_infoframe_check_only(const struct hdmi_forum_vendor_infoframe *frame)
++{
++	if (frame->type != HDMI_INFOFRAME_TYPE_VENDOR ||
++	    frame->version != 1 ||
++	    frame->oui != HDMI_FORUM_IEEE_OUI ||
++	    frame->hf_vsif_ver != 1)
++		return -EINVAL;
++
++	/* CCBPC values above 9 (16 bpc) are reserved */
++	if (frame->ccbpc > 9)
++		return -EINVAL;
++
++	if (frame->s3d_valid) {
++		size_t data_len = 0;
++
++		if (frame->s3d_f_struct == HDMI_3D_STRUCTURE_INVALID)
++			return -EINVAL;
++		if (frame->s3d_dispdata_present) {
++			if (!frame->s3d_dispdata_length)
++				return -EINVAL;
++			data_len += frame->s3d_dispdata_length;
++		}
++		if (frame->s3d_metadata_present) {
++			if (!frame->s3d_metadata_length)
++				return -EINVAL;
++			data_len += frame->s3d_metadata_length;
++		}
++		if (data_len > sizeof(frame->s3d_data))
++			return -EINVAL;
++	}
++
++	if (frame->length != hdmi_forum_vendor_infoframe_length(frame) ||
++	    frame->length > HDMI_MAX_INFOFRAME_SIZE)
++		return -EINVAL;
++
++	return 0;
++}
++
++/**
++ * hdmi_forum_vendor_infoframe_check() - check a HF-VSIF
++ * @frame: HDMI Forum Vendor InfoFrame
++ *
++ * Validates that the infoframe is consistent and updates derived fields
++ * (e.g. length) based on other fields.
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++int hdmi_forum_vendor_infoframe_check(struct hdmi_forum_vendor_infoframe *frame)
++{
++	frame->length = hdmi_forum_vendor_infoframe_length(frame);
++
++	return hdmi_forum_vendor_infoframe_check_only(frame);
++}
++EXPORT_SYMBOL(hdmi_forum_vendor_infoframe_check);
++
++/**
++ * hdmi_forum_vendor_infoframe_pack_only() - write an HF-VSIF to binary buffer
++ * @frame: HDMI Forum Vendor InfoFrame
++ * @buffer: destination buffer
++ * @size: size of buffer
++ *
++ * Packs the information contained in the @frame structure into a binary
++ * representation that can be written into the corresponding controller
++ * registers. Also computes the checksum as required by section 5.3.5 of the
++ * HDMI 1.4 specification, which is preserved for the HF-VSIF by HDMI 2.1
++ * specification.
++ *
++ * Return: the number of bytes packed into the binary buffer or a negative
++ * error code on failure.
++ */
++ssize_t hdmi_forum_vendor_infoframe_pack_only(const struct hdmi_forum_vendor_infoframe *frame,
++					      void *buffer, size_t size)
++{
++	u8 *ptr = buffer;
++	size_t length;
 +	int ret;
 +
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+	ret = prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+		    PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg);
-+	if (ret != 0) {
-+		if (errno == EINVAL || errno == EOPNOTSUPP) {
-+			SKIP(return false,
-+			     "Kernel or CPU mode does not support PR_SYS_DISPATCH_TRAMPOLINE_ON (errno=%d)",
-+			     errno);
++	ret = hdmi_forum_vendor_infoframe_check_only(frame);
++	if (ret)
++		return ret;
++
++	length = HDMI_INFOFRAME_HEADER_SIZE + frame->length;
++
++	if (size < length)
++		return -ENOSPC;
++
++	memset(buffer, 0, size);
++
++	ptr[0] = frame->type;
++	ptr[1] = frame->version;
++	ptr[2] = frame->length;
++	ptr[3] = 0; /* checksum */
++
++	/* HDMI Forum OUI */
++	ptr[4] = 0xd8;
++	ptr[5] = 0x5d;
++	ptr[6] = 0xc4;
++
++	ptr[7] = frame->hf_vsif_ver;
++
++	ptr[8] = ((frame->ccbpc & 0xf) << 4) | (frame->allm << 1) | frame->s3d_valid;
++
++	if (frame->s3d_valid) {
++		ptr[9] = ((frame->s3d_f_struct & 0xf) << 4) |
++			 (frame->s3d_addinfo_present << 3) |
++			 (frame->s3d_dispdata_present << 2) |
++			 (frame->s3d_metadata_present << 1);
++
++		ptr += 10;
++		if (frame->s3d_f_struct >= HDMI_3D_STRUCTURE_SIDE_BY_SIDE_HALF)
++			*ptr++ = (frame->s3d_f_ext_data & 0xf) << 4;
++
++		if (frame->s3d_addinfo_present)
++			*ptr++ = (frame->s3d_dualview << 4) |
++				 ((frame->s3d_view_depend & 0x3) << 2) |
++				 (frame->s3d_pref_2d_view & 0x3);
++
++		if (frame->s3d_dispdata_present) {
++			*ptr++ = ((frame->s3d_dispdata_version & 0x7) << 5) |
++				 (frame->s3d_dispdata_length & 0x1f);
++			memcpy(ptr, frame->s3d_data, frame->s3d_dispdata_length);
++			ptr += frame->s3d_dispdata_length;
 +		}
-+		ASSERT_EQ(0, ret);
-+	}
 +
-+	EXPECT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_OFF, 0, 0, 0));
-+	return true;
-+}
++		if (frame->s3d_metadata_present) {
++			const u8 *meta = frame->s3d_data;
 +
-+TEST(trampoline_bad_param)
-+{
-+	struct syscall_user_dispatch_trampoline cfg;
-+	unsigned long valid_rip = (uintptr_t)&setup_sigsys_handler;
-+	char sel = SYSCALL_DISPATCH_FILTER_ALLOW;
++			if (frame->s3d_dispdata_present)
++				meta += frame->s3d_dispdata_length;
 +
-+	if (!probe_trampoline_support(_metadata, valid_rip))
-+		return;
-+
-+	/* NULL or unmapped control block */
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, NULL, EFAULT);
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, (void *)-1, EFAULT);
-+
-+	/* Non-zero reserved field */
-+	memset(&cfg, 0, sizeof(cfg));
-+	cfg.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+	cfg.selector_ptr = (uintptr_t)&sel;
-+	cfg.trampoline_rip = valid_rip;
-+	cfg.reserved = 1;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EINVAL);
-+
-+	/* Invalid flags */
-+	cfg.reserved = 0;
-+	cfg.flags = PR_SYS_DISPATCH_OFF;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EINVAL);
-+	cfg.flags = PR_SYS_DISPATCH_TRAMPOLINE_ON;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EINVAL);
-+
-+	/* Missing selector_ptr or trampoline_rip */
-+	cfg.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+	cfg.selector_ptr = 0;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EINVAL);
-+	cfg.selector_ptr = (uintptr_t)&sel;
-+	cfg.trampoline_rip = 0;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EINVAL);
-+
-+	/* NULL-page and non-canonical / kernel trampoline_rip */
-+	cfg.trampoline_rip = 0x100;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EFAULT);
-+	cfg.trampoline_rip = ~0ULL;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EFAULT);
-+
-+	/* Invalid selector_ptr address */
-+	cfg.trampoline_rip = valid_rip;
-+	cfg.selector_ptr = ~0ULL;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg, EFAULT);
-+
-+	/* Bad range bounds under EXCLUSIVE and INCLUSIVE modes */
-+	cfg.selector_ptr = (uintptr_t)&sel;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 1, -1L, &cfg, EINVAL);
-+	cfg.flags = PR_SYS_DISPATCH_INCLUSIVE_ON;
-+	prctl_invalid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 1, 0, &cfg, EINVAL);
-+
-+	/* Valid registration followed by clean disarm */
-+	cfg.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+	prctl_valid(_metadata, PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg);
-+	prctl_valid(_metadata, PR_SYS_DISPATCH_OFF, 0, 0, NULL);
-+}
-+
-+#ifdef __x86_64__
-+struct syscall_user_dispatch_trampoline tramp_cb;
-+unsigned long tramp_hits;
-+unsigned long tramp_seen_rax;
-+unsigned long tramp_seen_rcx;
-+unsigned char tramp_seen_sel;
-+static sig_atomic_t tramp_sigalrm_hits;
-+
-+static void handle_tramp_sigalrm(int sig)
-+{
-+	(void)sig;
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+	tramp_sigalrm_hits++;
-+}
-+
-+static __attribute__((naked)) void sud_test_trampoline(void)
-+{
-+	__asm__ volatile("incq tramp_hits(%rip)\n\t"
-+			 "movq %rax, tramp_seen_rax(%rip)\n\t"
-+			 "movq %rcx, tramp_seen_rcx(%rip)\n\t"
-+			 "movq tramp_cb+8(%rip), %rcx\n\t"
-+			 "movzbl (%rcx), %eax\n\t"
-+			 "movb %al, tramp_seen_sel(%rip)\n\t"
-+			 "movb $1, (%rcx)\n\t"
-+			 "movq tramp_cb+16(%rip), %rcx\n\t"
-+			 "movq tramp_cb+24(%rip), %r11\n\t"
-+			 "movl $0x1337c0de, %eax\n\t"
-+			 "jmp *%rcx\n\t");
-+}
-+#endif
-+
-+TEST(trampoline_ptrace_config)
-+{
-+#ifdef __x86_64__
-+	unsigned long valid_rip = (uintptr_t)&sud_test_trampoline;
-+#else
-+	unsigned long valid_rip = (uintptr_t)&setup_sigsys_handler;
-+#endif
-+	struct sud_ptrace_config pcfg;
-+	struct sud_ptrace_config_v2 pcfg2, saved2;
-+	pid_t pid;
-+	int status;
-+	long ret;
-+
-+	if (!probe_trampoline_support(_metadata, valid_rip))
-+		return;
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+
-+	if (pid == 0) {
-+#ifdef __x86_64__
-+		struct syscall_user_dispatch_trampoline *cb = &tramp_cb;
-+		unsigned long sret;
-+#else
-+		struct syscall_user_dispatch_trampoline local_cb;
-+		struct syscall_user_dispatch_trampoline *cb = &local_cb;
-+#endif
-+
-+		memset(cb, 0, sizeof(*cb));
-+		cb->flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+		cb->selector_ptr = (uintptr_t)&glob_sel;
-+		cb->trampoline_rip = valid_rip;
-+
-+		SYSCALL_DISPATCH_OFF(glob_sel);
-+		if (ptrace(PTRACE_TRACEME, 0, NULL, NULL) != 0)
-+			_exit(2);
-+		if (prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			  PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, cb) != 0)
-+			_exit(3);
-+		raise(SIGSTOP);
-+
-+#ifdef __x86_64__
-+		/* Verify CRIU-restored trampoline actually dispatches */
-+		tramp_hits = 0;
-+		SYSCALL_DISPATCH_ON(glob_sel);
-+		__asm__ volatile("syscall\n\t"
-+				 : "=a"(sret)
-+				 : "a"((unsigned long)MAGIC_SYSCALL_1)
-+				 : "rcx", "r11", "memory");
-+		SYSCALL_DISPATCH_OFF(glob_sel);
-+		if (sret != 0x1337c0deUL || tramp_hits != 1)
-+			_exit(4);
-+#endif
-+		_exit(0);
-+	}
-+
-+	ASSERT_EQ(pid, waitpid(pid, &status, 0));
-+	ASSERT_TRUE(WIFSTOPPED(status));
-+
-+	/* Legacy 32-byte GET_CONFIG must fail with -EOPNOTSUPP */
-+	memset(&pcfg, 0, sizeof(pcfg));
-+	errno = 0;
-+	ret = ptrace(PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+		     (void *)sizeof(pcfg), &pcfg);
-+	EXPECT_EQ(-1, ret);
-+	EXPECT_EQ(EOPNOTSUPP, errno);
-+
-+	/* Legacy 32-byte SET_CONFIG must reject TRAMPOLINE_ON with -EINVAL */
-+	memset(&pcfg, 0, sizeof(pcfg));
-+	pcfg.mode = PR_SYS_DISPATCH_TRAMPOLINE_ON;
-+	errno = 0;
-+	ret = ptrace(PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+		     (void *)sizeof(pcfg), &pcfg);
-+	EXPECT_EQ(-1, ret);
-+	EXPECT_EQ(EINVAL, errno);
-+
-+	/* Extended 48-byte GET_CONFIG returns full trampoline metadata */
-+	memset(&saved2, 0, sizeof(saved2));
-+	ret = ptrace(PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+		     (void *)sizeof(saved2), &saved2);
-+	ASSERT_EQ(0, ret);
-+	EXPECT_EQ((__u64)PR_SYS_DISPATCH_TRAMPOLINE_ON, saved2.mode);
-+	EXPECT_EQ((uintptr_t)&glob_sel, saved2.selector);
-+	EXPECT_EQ(valid_rip, saved2.trampoline_rip);
-+	EXPECT_NE(0ULL, saved2.trampoline_tls);
-+
-+	/* Disarm via v2 SET_CONFIG, verify OFF, then restore via v2 SET_CONFIG */
-+	memset(&pcfg2, 0, sizeof(pcfg2));
-+	pcfg2.mode = PR_SYS_DISPATCH_OFF;
-+	ASSERT_EQ(0, ptrace(PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+			    (void *)sizeof(pcfg2), &pcfg2));
-+
-+	memset(&pcfg2, 0, sizeof(pcfg2));
-+	ASSERT_EQ(0, ptrace(PTRACE_GET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+			    (void *)sizeof(pcfg2), &pcfg2));
-+	EXPECT_EQ((__u64)PR_SYS_DISPATCH_OFF, pcfg2.mode);
-+	EXPECT_EQ(0ULL, pcfg2.trampoline_tls);
-+	EXPECT_EQ(0ULL, pcfg2.trampoline_rip);
-+
-+	/* Restore saved trampoline state (CRIU restore flow) */
-+	ASSERT_EQ(0, ptrace(PTRACE_SET_SYSCALL_USER_DISPATCH_CONFIG, pid,
-+			    (void *)sizeof(saved2), &saved2));
-+
-+	ptrace(PTRACE_CONT, pid, NULL, NULL);
-+	ASSERT_EQ(pid, waitpid(pid, &status, 0));
-+	EXPECT_TRUE(WIFEXITED(status));
-+	EXPECT_EQ(0, WEXITSTATUS(status));
-+}
-+
-+TEST(trampoline_fork_reset)
-+{
-+	unsigned long valid_rip = (uintptr_t)&setup_sigsys_handler;
-+	struct syscall_user_dispatch_trampoline cfg = {
-+		.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON,
-+		.selector_ptr = (uintptr_t)&glob_sel,
-+		.trampoline_rip = valid_rip,
-+	};
-+	pid_t pid;
-+	int status;
-+
-+	if (!probe_trampoline_support(_metadata, valid_rip))
-+		return;
-+
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &cfg));
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+
-+	if (pid == 0) {
-+		struct sysinfo info;
-+
-+		/* Child must not inherit trampoline SUD after fork() */
-+		SYSCALL_DISPATCH_ON(glob_sel);
-+		if (syscall(__NR_sysinfo, &info) != 0)
-+			_exit(1);
-+		_exit(0);
-+	}
-+
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_OFF, 0, 0, 0));
-+	ASSERT_EQ(pid, waitpid(pid, &status, 0));
-+	EXPECT_TRUE(WIFEXITED(status));
-+	EXPECT_EQ(0, WEXITSTATUS(status));
-+}
-+
-+#ifdef __x86_64__
-+TEST(trampoline_dispatch_and_return)
-+{
-+	uint64_t xmm_in[2] = { 0x1122334455667788ULL, 0x99aabbccddeeff00ULL };
-+	uint64_t xmm_out[2] = { 0, 0 };
-+	unsigned long ret;
-+
-+	if (!probe_trampoline_support(_metadata, (uintptr_t)&sud_test_trampoline))
-+		return;
-+
-+	memset(&tramp_cb, 0, sizeof(tramp_cb));
-+	tramp_cb.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+	tramp_cb.selector_ptr = (uintptr_t)&glob_sel;
-+	tramp_cb.trampoline_rip = (uintptr_t)&sud_test_trampoline;
-+	tramp_hits = 0;
-+	tramp_seen_rax = 0;
-+	tramp_seen_rcx = 0;
-+	tramp_seen_sel = 0xff;
-+
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &tramp_cb));
-+
-+	/* Allowed syscall bypasses trampoline */
-+	EXPECT_EQ(-1, syscall(MAGIC_SYSCALL_1));
-+	EXPECT_EQ(0UL, tramp_hits);
-+
-+	/* Blocked syscall lands at trampoline with live XMM0 preserved */
-+	SYSCALL_DISPATCH_ON(glob_sel);
-+	__asm__ volatile("movdqu (%[in]), %%xmm0\n\t"
-+			 "syscall\n\t"
-+			 "movdqu %%xmm0, (%[out])\n\t"
-+			 : "=a"(ret)
-+			 : "a"((unsigned long)MAGIC_SYSCALL_1),
-+			   [in] "r"(xmm_in),
-+			   [out] "r"(xmm_out)
-+			 : "rcx", "r11", "xmm0", "memory");
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+
-+	EXPECT_EQ(0x1337c0deUL, ret);
-+	EXPECT_EQ(1UL, tramp_hits);
-+	EXPECT_EQ((unsigned long)MAGIC_SYSCALL_1, tramp_seen_rax);
-+	EXPECT_EQ((unsigned long)&sud_test_trampoline, tramp_seen_rcx);
-+	EXPECT_EQ(SYSCALL_DISPATCH_FILTER_ALLOW, tramp_seen_sel);
-+	EXPECT_EQ(xmm_in[0], xmm_out[0]);
-+	EXPECT_EQ(xmm_in[1], xmm_out[1]);
-+
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_OFF, 0, 0, 0));
-+}
-+
-+TEST(trampoline_async_signal_no_restart)
-+{
-+	struct sigaction sa;
-+	struct itimerval it;
-+	unsigned long erestartsys_nr = (unsigned long)-512L;
-+	unsigned long i;
-+
-+	if (!probe_trampoline_support(_metadata, (uintptr_t)&sud_test_trampoline))
-+		return;
-+
-+	memset(&sa, 0, sizeof(sa));
-+	sa.sa_handler = handle_tramp_sigalrm;
-+	sa.sa_flags = SA_RESTART;
-+	ASSERT_EQ(0, sigaction(SIGALRM, &sa, NULL));
-+
-+	memset(&tramp_cb, 0, sizeof(tramp_cb));
-+	tramp_cb.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+	tramp_cb.selector_ptr = (uintptr_t)&glob_sel;
-+	tramp_cb.trampoline_rip = (uintptr_t)&sud_test_trampoline;
-+	tramp_hits = 0;
-+	tramp_seen_rax = 0;
-+	tramp_sigalrm_hits = 0;
-+
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &tramp_cb));
-+
-+	/*
-+	 * Arm a periodic SA_RESTART SIGALRM while trapping RAX == -512
-+	 * (-ERESTARTSYS). Because the kernel clears orig_ax = -1 after
-+	 * syscall_rollback(), pending async signals must not rewind
-+	 * trampoline_rip by 2 bytes.
-+	 */
-+	memset(&it, 0, sizeof(it));
-+	it.it_interval.tv_usec = 200;
-+	it.it_value.tv_usec = 200;
-+	ASSERT_EQ(0, setitimer(ITIMER_REAL, &it, NULL));
-+
-+	for (i = 0; i < 200000; i++) {
-+		unsigned long ret;
-+
-+		SYSCALL_DISPATCH_ON(glob_sel);
-+		__asm__ volatile("syscall\n\t"
-+				 : "=a"(ret)
-+				 : "a"(erestartsys_nr)
-+				 : "rcx", "r11", "memory");
-+		EXPECT_TRUE(ret == 0x1337c0deUL ||
-+			    ret == (unsigned long)-ENOSYS);
-+		if (i >= 4000 && tramp_sigalrm_hits >= 5)
-+			break;
-+	}
-+	SYSCALL_DISPATCH_OFF(glob_sel);
-+
-+	memset(&it, 0, sizeof(it));
-+	ASSERT_EQ(0, setitimer(ITIMER_REAL, &it, NULL));
-+	ASSERT_EQ(0, prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			   PR_SYS_DISPATCH_OFF, 0, 0, 0));
-+
-+	EXPECT_GT(tramp_hits, 2000UL);
-+	EXPECT_EQ(erestartsys_nr, tramp_seen_rax);
-+	EXPECT_GT(tramp_sigalrm_hits, 0);
-+}
-+
-+TEST(trampoline_ptrace_syscall_no_spurious_exit)
-+{
-+	int sys_stops = 0;
-+	int spurious_stops = 0;
-+	pid_t pid;
-+	int status;
-+
-+	if (!probe_trampoline_support(_metadata, (uintptr_t)&sud_test_trampoline))
-+		return;
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+
-+	if (pid == 0) {
-+		unsigned long ret;
-+
-+		memset(&tramp_cb, 0, sizeof(tramp_cb));
-+		tramp_cb.flags = PR_SYS_DISPATCH_EXCLUSIVE_ON;
-+		tramp_cb.selector_ptr = (uintptr_t)&glob_sel;
-+		tramp_cb.trampoline_rip = (uintptr_t)&sud_test_trampoline;
-+		tramp_hits = 0;
-+
-+		SYSCALL_DISPATCH_OFF(glob_sel);
-+		if (ptrace(PTRACE_TRACEME, 0, NULL, NULL) != 0)
-+			_exit(2);
-+		raise(SIGSTOP);
-+
-+		if (prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			  PR_SYS_DISPATCH_TRAMPOLINE_ON, 0, 0, &tramp_cb) != 0)
-+			_exit(3);
-+
-+		SYSCALL_DISPATCH_ON(glob_sel);
-+		__asm__ volatile("syscall\n\t"
-+				 : "=a"(ret)
-+				 : "a"((unsigned long)MAGIC_SYSCALL_1)
-+				 : "rcx", "r11", "memory");
-+		SYSCALL_DISPATCH_OFF(glob_sel);
-+
-+		if (prctl(PR_SET_SYSCALL_USER_DISPATCH,
-+			  PR_SYS_DISPATCH_OFF, 0, 0, 0) != 0)
-+			_exit(4);
-+		if (ret != 0x1337c0deUL || tramp_hits != 1)
-+			_exit(5);
-+		raise(SIGSTOP);
-+		_exit(0);
-+	}
-+
-+	ASSERT_EQ(pid, waitpid(pid, &status, 0));
-+	ASSERT_TRUE(WIFSTOPPED(status));
-+	ASSERT_EQ(0, ptrace(PTRACE_SETOPTIONS, pid, NULL,
-+			    (void *)PTRACE_O_TRACESYSGOOD));
-+	ASSERT_EQ(0, ptrace(PTRACE_SYSCALL, pid, NULL, NULL));
-+
-+	while (waitpid(pid, &status, 0) == pid) {
-+		if (WIFEXITED(status) || WIFSIGNALED(status))
-+			break;
-+		if (WIFSTOPPED(status)) {
-+			int sig = WSTOPSIG(status);
-+
-+			if (sig == (SIGTRAP | 0x80)) {
-+				struct user_regs_struct regs;
-+
-+				if (ptrace(PTRACE_GETREGS, pid, NULL, &regs) == 0 &&
-+				    (regs.rip == (unsigned long)&sud_test_trampoline ||
-+				     (long)regs.orig_rax == -1L ||
-+				     regs.rax == (unsigned long)MAGIC_SYSCALL_1))
-+					spurious_stops++;
-+				sys_stops++;
-+				ptrace(PTRACE_SYSCALL, pid, NULL, NULL);
-+			} else if (sig == SIGSTOP) {
-+				ptrace(PTRACE_CONT, pid, NULL, NULL);
-+			} else {
-+				ptrace(PTRACE_SYSCALL, pid, NULL, (void *)(long)sig);
-+			}
++			*ptr++ = ((frame->s3d_metadata_type & 0x7) << 5) |
++				 (frame->s3d_metadata_length & 0x1f);
++			memcpy(ptr, meta, frame->s3d_metadata_length);
 +		}
 +	}
 +
-+	EXPECT_TRUE(WIFEXITED(status));
-+	EXPECT_EQ(0, WEXITSTATUS(status));
-+	EXPECT_EQ(0, spurious_stops);
-+	EXPECT_EQ(0, sys_stops & 1);
-+}
-+#endif
++	hdmi_infoframe_set_checksum(buffer, length);
 +
- TEST_HARNESS_MAIN
++	return length;
++}
++EXPORT_SYMBOL(hdmi_forum_vendor_infoframe_pack_only);
++
++/**
++ * hdmi_forum_vendor_infoframe_pack() - check an HF-VSIF and write it to
++ *                                      binary buffer
++ * @frame: HDMI Forum Vendor infoframe
++ * @buffer: destination buffer
++ * @size: size of buffer
++ *
++ * Validates that the infoframe is consistent and updates derived fields
++ * (e.g. length) based on other fields, after which it packs the information
++ * contained in the @frame structure into a binary representation that can be
++ * written into the corresponding controller registers. This function also
++ * computes the checksum as required by section 5.3.5 of the HDMI 1.4
++ * specification, which is preserved for the HF-VSIF by the HDMI 2.1
++ * specification.
++ *
++ * Return: the number of bytes packed into the binary buffer or a negative
++ * error code on failure.
++ */
++ssize_t hdmi_forum_vendor_infoframe_pack(struct hdmi_forum_vendor_infoframe *frame,
++					 void *buffer, size_t size)
++{
++	int ret;
++
++	ret = hdmi_forum_vendor_infoframe_check(frame);
++	if (ret)
++		return ret;
++
++	return hdmi_forum_vendor_infoframe_pack_only(frame, buffer, size);
++}
++EXPORT_SYMBOL(hdmi_forum_vendor_infoframe_pack);
++
+ static int
+ hdmi_vendor_any_infoframe_check_only(const union hdmi_vendor_any_infoframe *frame)
+ {
+@@ -851,11 +1078,13 @@ hdmi_vendor_any_infoframe_check(union hdmi_vendor_any_infoframe *frame)
+ 	if (ret)
+ 		return ret;
+ 
+-	/* we only know about HDMI vendor infoframes */
+-	if (frame->any.oui != HDMI_IEEE_OUI)
+-		return -EINVAL;
++	if (frame->any.oui == HDMI_IEEE_OUI)
++		return hdmi_vendor_infoframe_check(&frame->hdmi);
+ 
+-	return hdmi_vendor_infoframe_check(&frame->hdmi);
++	if (frame->any.oui == HDMI_FORUM_IEEE_OUI)
++		return hdmi_forum_vendor_infoframe_check(&frame->hdmi_forum);
++
++	return -EINVAL;
+ }
+ 
+ /*
+@@ -871,11 +1100,14 @@ hdmi_vendor_any_infoframe_pack_only(const union hdmi_vendor_any_infoframe *frame
+ 	if (ret)
+ 		return ret;
+ 
+-	/* we only know about HDMI vendor infoframes */
+-	if (frame->any.oui != HDMI_IEEE_OUI)
+-		return -EINVAL;
++	if (frame->any.oui == HDMI_IEEE_OUI)
++		return hdmi_vendor_infoframe_pack_only(&frame->hdmi, buffer, size);
+ 
+-	return hdmi_vendor_infoframe_pack_only(&frame->hdmi, buffer, size);
++	if (frame->any.oui == HDMI_FORUM_IEEE_OUI)
++		return hdmi_forum_vendor_infoframe_pack_only(&frame->hdmi_forum,
++							     buffer, size);
++
++	return -EINVAL;
+ }
+ 
+ /*
+diff --git a/include/linux/hdmi.h b/include/linux/hdmi.h
+index 7d96821b486d..489dbd9720ff 100644
+--- a/include/linux/hdmi.h
++++ b/include/linux/hdmi.h
+@@ -76,6 +76,7 @@ enum hdmi_infoframe_type {
+ #define HDMI_AUDIO_INFOFRAME_SIZE  10
+ #define HDMI_DRM_INFOFRAME_SIZE    26
+ #define HDMI_VENDOR_INFOFRAME_SIZE  4
++#define HDMI_FORUM_VENDOR_INFOFRAME_SIZE 5
+ 
+ /*
+  * HDMI 1.3a table 5-14 states that the largest InfoFrame_length is 27,
+@@ -86,6 +87,14 @@ enum hdmi_infoframe_type {
+  */
+ #define HDMI_MAX_INFOFRAME_SIZE    27
+ 
++/*
++ * Upper bound for the combined HF-VSIF 3D disparity data and metadata
++ * content: the maximum payload minus the fixed HF-VSIF fields (PB1-PB5),
++ * the 3D flags byte (PB6) and at least one disparity/metadata header byte.
++ */
++#define HDMI_FORUM_VENDOR_3D_DATA_SIZE \
++	(HDMI_MAX_INFOFRAME_SIZE - HDMI_FORUM_VENDOR_INFOFRAME_SIZE - 2)
++
+ #define HDMI_INFOFRAME_SIZE(type)	\
+ 	(HDMI_INFOFRAME_HEADER_SIZE + HDMI_ ## type ## _INFOFRAME_SIZE)
+ 
+@@ -385,6 +394,21 @@ enum hdmi_3d_structure {
+ 	HDMI_3D_STRUCTURE_SIDE_BY_SIDE_HALF = 8,
+ };
+ 
++/* Preferred 2D view for HF-VSIF 3D content */
++enum hdmi_3d_pref_2d_view {
++	HDMI_3D_PREF_2D_VIEW_NONE = 0,
++	HDMI_3D_PREF_2D_VIEW_RIGHT,
++	HDMI_3D_PREF_2D_VIEW_LEFT,
++	HDMI_3D_PREF_2D_VIEW_ANY,
++};
++
++/* View-dependent 2D rendering for HF-VSIF 3D content */
++enum hdmi_3d_view_depend {
++	HDMI_3D_VIEW_DEPEND_NONE = 0,
++	HDMI_3D_VIEW_DEPEND_RIGHT,
++	HDMI_3D_VIEW_DEPEND_LEFT,
++	HDMI_3D_VIEW_DEPEND_BOTH,
++};
+ 
+ struct hdmi_vendor_infoframe {
+ 	enum hdmi_infoframe_type type;
+@@ -396,6 +420,62 @@ struct hdmi_vendor_infoframe {
+ 	unsigned int s3d_ext_data;
+ };
+ 
++/**
++ * struct hdmi_forum_vendor_infoframe - HDMI Forum Vendor Specific InfoFrame
++ *
++ * Represents an HF-VSIF as defined by the HDMI 2.1 specification. The HF-VSIF
++ * is used to signal HDMI 2.1 features (e.g. Auto Low-Latency Mode, colour
++ * content bit depth) and the extended 3D structures introduced in HDMI 2.0.
++ *
++ * @type: infoframe type, always %HDMI_INFOFRAME_TYPE_VENDOR
++ * @version: infoframe version, always 1
++ * @length: payload length in bytes, computed by
++ *	hdmi_forum_vendor_infoframe_check()
++ * @oui: vendor IEEE OUI, always %HDMI_FORUM_IEEE_OUI
++ * @hf_vsif_ver: HF-VSIF version (currently 1)
++ * @s3d_valid: %true if the 3D fields are valid
++ * @allm: %true to request Auto Low-Latency Mode on the sink
++ * @ccbpc: colour content bits per component, encoded as the number of
++ *	meaningful bits per component minus 7, or 0 if not indicated
++ * @s3d_metadata_present: %true if 3D metadata is appended
++ * @s3d_dispdata_present: %true if 3D disparity data is appended
++ * @s3d_addinfo_present: %true if 3D additional info is appended
++ * @s3d_f_struct: extended 3D transmission format
++ * @s3d_f_ext_data: 3D_Ext_Data field, only for side-by-side (half)
++ * @s3d_pref_2d_view: preferred 2D view when rendering 3D as 2D
++ * @s3d_view_depend: which views are view-dependent
++ * @s3d_dualview: %true for dual-view content
++ * @s3d_dispdata_length: length of disparity data in @s3d_data
++ * @s3d_dispdata_version: disparity data version
++ * @s3d_metadata_length: length of metadata in @s3d_data
++ * @s3d_metadata_type: 3D metadata type
++ * @s3d_data: storage for the disparity data, if present, immediately
++ *	followed by the 3D metadata content, if present
++ */
++struct hdmi_forum_vendor_infoframe {
++	enum hdmi_infoframe_type type;
++	unsigned char version;
++	unsigned char length;
++	unsigned int oui;
++	unsigned char hf_vsif_ver;
++	bool s3d_valid;
++	bool allm;
++	unsigned char ccbpc;
++	bool s3d_metadata_present;
++	bool s3d_dispdata_present;
++	bool s3d_addinfo_present;
++	enum hdmi_3d_structure s3d_f_struct;
++	unsigned int s3d_f_ext_data;
++	enum hdmi_3d_pref_2d_view s3d_pref_2d_view;
++	enum hdmi_3d_view_depend s3d_view_depend;
++	bool s3d_dualview;
++	unsigned char s3d_dispdata_length;
++	unsigned char s3d_dispdata_version;
++	unsigned char s3d_metadata_length;
++	unsigned char s3d_metadata_type;
++	unsigned char s3d_data[HDMI_FORUM_VENDOR_3D_DATA_SIZE];
++};
++
+ /* HDR Metadata as per 861.G spec */
+ struct hdr_static_metadata {
+ 	__u8 eotf;
+@@ -430,6 +510,13 @@ ssize_t hdmi_vendor_infoframe_pack_only(const struct hdmi_vendor_infoframe *fram
+ 					void *buffer, size_t size);
+ int hdmi_vendor_infoframe_check(struct hdmi_vendor_infoframe *frame);
+ 
++int hdmi_forum_vendor_infoframe_init(struct hdmi_forum_vendor_infoframe *frame);
++ssize_t hdmi_forum_vendor_infoframe_pack(struct hdmi_forum_vendor_infoframe *frame,
++					 void *buffer, size_t size);
++ssize_t hdmi_forum_vendor_infoframe_pack_only(const struct hdmi_forum_vendor_infoframe *frame,
++					      void *buffer, size_t size);
++int hdmi_forum_vendor_infoframe_check(struct hdmi_forum_vendor_infoframe *frame);
++
+ union hdmi_vendor_any_infoframe {
+ 	struct {
+ 		enum hdmi_infoframe_type type;
+@@ -438,6 +525,7 @@ union hdmi_vendor_any_infoframe {
+ 		unsigned int oui;
+ 	} any;
+ 	struct hdmi_vendor_infoframe hdmi;
++	struct hdmi_forum_vendor_infoframe hdmi_forum;
+ };
+ 
+ /**
 
 -- 
-2.56.1
-
+2.56.0
 
