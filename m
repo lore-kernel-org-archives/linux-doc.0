@@ -1,119 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798736559;
-	b=4f/TzxzfHKvIEilVvdD7kaDPnqIfBTAMo6w0rC2cCWwHDFTd+qV3dPOY7FJNbWcIPMss
-	 co/Y8jhF1lxBxSYxWllu9UKpPyBVmjCpW1XdmVsAt9qa2wk7beIu9KeE4n9cXGP+XL06g
-	 crGDEGUG4JVgPETvoyjZlRz7ijk/oI3XceXCAfpJQCjGUgoK2aQqKtI03TjsX3qHumVuX
-	 P7Qzoe7Sm9pZ8eRKtLxB8h2GdCPqDMveMCXZijx4BTLcMwzIv/0Du6oxvonie7r4EVxP8
-	 VW4XEIJQtL96eNUZa80wRSyxqbZk1ety+5YmfIXzjBaYNUDk5FGZxVaobXzwihg+ctg==
+	t=1798737301;
+	b=FU/IjVZno8gCt4XOqgv5VXGbVe2LNFBbE6ewn37ruQMbntnLx4zAWufxt5BX3fWDgn5K
+	 FSklXLrHf5qnOA1shBvbdiZEc47M+3w+7NDA0EPgTWtKxebUT8anvXv922p0kAU9l01lI
+	 2uKkT4aD82wHoJ1igLfSciWKgoo52gbwoHTpD3dU/QgZwOBSTwZ4qAm8+S3ebRmlmFNnO
+	 QYFH/OON5WpjtV3xi/M7xAIPMesKXC8evBYoByZ3TdtoX1NK31wl+4uZpIcFIDHn1E1ca
+	 WYGGF4q/9Kp9/wvSZPVWJY3+DRn0yOnOw+DA55ZVn9ALr4XRcnci4fQZU2gl9YY4wNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798736559;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:In-Reply-To:
-	 Organization:References:Date:Message-ID:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
-	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=Td9IlXHI7Yavn6OWLWyfE7UFI0G99hRcNmBvpNU0mhM=;
-	b=G27lR2P+zcsK7oBVY2nP+C1VdhkJ68V244yq2ZAPvuvGNwSI8YG52gTdiKpTWl0okfNw
-	 mE4aqZE7vxBBl06Z94gLzY+tlXMUat/+4UR6wONdSk+2oa5968Ds8AyP26O3uj0eCj6rl
-	 UqdCprMya70Q5xsmSTiM99GsuzYA+trF/DDN8lgiIZwNLPf/y4QuVhsLCNHfDyi2x0tL5
-	 bcgESD7fLu251jeDhVpgOdcA8m0Z5W3+5Vzma/F3n8o6P5IC9D6q5rUKaidN9SGxzgtTC
-	 O93JPbc7Y+8Pf9XR1hkW+v62BH7H+GMscm/nNP1QBylrA/hYtLAH11hE0nD4v34hQ3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798737301;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NrBvOTexQCVF9509shzlnjcbKSON73qIzhXLp7OgYio=;
+	b=swdcqNyX6pNPku9Kxx2U8pXtAGNxGP5dS5x2lGpNf1WmXczfQPn8F6vXGBvEPwcH6DuB
+	 XbukmPzlqq1/KGEBvpkTjjX4OFfbJoURiTXr5J9NEc6+tgOwPrZInxBdkrABQPOHW32wV
+	 jgH+edS0eEHRgPjwpM5nvLII2OErCb+rWsqa3MHqpnI+L0JVL4JT1xRnzpJ2v1xcLG/J0
+	 KrRLMo0unwPWt6m8GkxeFuCfUUwK5Z2KnaYi8DepeEpKH5arF7e0bi9ha0cYGc090sVxF
+	 FYE8NMAeiIc7yUHEhZeJErx85LD0tnnCTlH6V0dvkJEoK529Xlx0Y2hvGJDbpyAg9iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HhWfKKZr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FMJTgYms;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HhWfKKZr;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FMJTgYms;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rBb/Kg+f";
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 187A5606A31F;
-	Thu, 31 Dec 2026 17:02:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 187A5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6B49606A684
+	for <linux-doc@vger.kernel.org>; Thu, 31 Dec 2026 17:15:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6B49606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HhWfKKZr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FMJTgYms;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HhWfKKZr;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FMJTgYms
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 83B3F2240D;
-	Thu, 31 Dec 2026 17:02:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1798736550; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Td9IlXHI7Yavn6OWLWyfE7UFI0G99hRcNmBvpNU0mhM=;
-	b=HhWfKKZrC9qobc7jHYwSWDGgcTWtzzNfMROxgRrqpyFL36qBLXW5m1JhEs4+6//aVxPaZr
-	IDPb1rXj0vDnq0d0ugMAEEnyuxOYBL1aDWzM6Znpw9IqPlKGZZb/4XhhrPYGtKy5mCM6uP
-	v6WAEogjMh3CPTV5RfHMk4LPRBmT9qc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1798736550;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Td9IlXHI7Yavn6OWLWyfE7UFI0G99hRcNmBvpNU0mhM=;
-	b=FMJTgYmsKs3nlc/0GqqOVz1usnnVi7WQHn0nFT+LprQVjlx+rJxuqerXvvFFEuMZMfwumh
-	JXBwaxRGTMvkDdBg==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=HhWfKKZr;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=FMJTgYms
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1798736550; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Td9IlXHI7Yavn6OWLWyfE7UFI0G99hRcNmBvpNU0mhM=;
-	b=HhWfKKZrC9qobc7jHYwSWDGgcTWtzzNfMROxgRrqpyFL36qBLXW5m1JhEs4+6//aVxPaZr
-	IDPb1rXj0vDnq0d0ugMAEEnyuxOYBL1aDWzM6Znpw9IqPlKGZZb/4XhhrPYGtKy5mCM6uP
-	v6WAEogjMh3CPTV5RfHMk4LPRBmT9qc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1798736550;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Td9IlXHI7Yavn6OWLWyfE7UFI0G99hRcNmBvpNU0mhM=;
-	b=FMJTgYmsKs3nlc/0GqqOVz1usnnVi7WQHn0nFT+LprQVjlx+rJxuqerXvvFFEuMZMfwumh
-	JXBwaxRGTMvkDdBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E2788134A7;
-	Thu, 31 Dec 2026 17:02:29 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 4a8AI6WKNmsAYAAAD6G6ig
-	(envelope-from <krisman@suse.de>); Thu, 31 Dec 2026 17:02:29 +0000
-From: Gabriel Krisman Bertazi <krisman@suse.de>
-To: Alexander Arnold via B4 Relay
- <devnull+alexanderjarnold.icloud.com@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, Borislav Petkov
- <bp@alien8.de>, Peter Zijlstra <peterz@infradead.org>, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>, Dave Hansen
- <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, Kees Cook
- <kees@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Elizabeth Figura
- <zfigura@codeweavers.com>, Paul Gofman <pgofman@codeweavers.com>,
- x86@kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, Alexander
- Arnold <alexanderjarnold@icloud.com>
-Subject: Re: [PATCH RFC 1/3] entry/sud: add PR_SYS_DISPATCH_TRAMPOLINE_ON
- core plumbing
-In-Reply-To: <20261231-sud-trampoline-v1-1-450f07bf57c2@icloud.com>
-Organization: SUSE
-References: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
- <20261231-sud-trampoline-v1-1-450f07bf57c2@icloud.com>
-Date: Thu, 31 Dec 2026 12:02:27 -0500
-Message-ID: <87tsjt4c4c.fsf@cartola>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rBb/Kg+f
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-89d6bd67045so4476128b3a.0
+        for <linux-doc@vger.kernel.org>; Thu, 31 Dec 2026 09:15:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798737300; x=1799342100; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NrBvOTexQCVF9509shzlnjcbKSON73qIzhXLp7OgYio=;
+        b=rBb/Kg+fkhgJN6+D7eULr8LYU4GZWOiof/4rOeGmZygOJkV/2OQS/PavmYxkZyLsPE
+         PY6cOqakyZpbj62uyxOClIIHPibyiUNnuvEs7Kw4SPyyunKwVHB2zNQSt4++6ll/m3kO
+         eOwGFy7w+UkN2AZ1Q6F8thMe541nN1ITFvdB319HsmimKvqTPR+/iMrBZmc7IGS5Kik2
+         DHkdVrHj5IppS1D6GAm6bTrCub/i3kmWLYWIB+x1jOufkYaN2lO76GGguliRmPjZodA+
+         FaWblI2kWyQoW/1+utXxqQZPdG0m8MBhhKLiktnGRa6PnFVQ19F41QMokZs9uCyTPufU
+         /M3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798737300; x=1799342100;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NrBvOTexQCVF9509shzlnjcbKSON73qIzhXLp7OgYio=;
+        b=2tIvT541NH7uFsqrnE7T8vYoJduR3RSEKtPuIXfB2BizgazPnQJgqBAIMSeAo4nj/s
+         n2JwKnSkHU6R/HM2Qn5YDct1beY8MlD66ICGaXPY9Y4u6XwV/DjAGRnWXWBUXKyV4oW4
+         8fwNSGBC8gQROkXzXspe4fSAKuzV/4+cOxcfrbAQIn6Ii96cgVZ38J3sSooz5LtQ2xS2
+         5DNNFYCzHchQABXHKm8obp/Di9Ln7hBrWSwuJQNo9ryiYYCUjPu+T/0rMH8TMypBuPtR
+         nJrTDo68+QVPL6ryBt5TrxFkdUmxqO+mhlE5Osbq57J7qSWWF3HnzSzdEJ0gLj3Q5qwX
+         rsGA==
+X-Forwarded-Encrypted: i=1; AL+hErGC1JZYqzRFWl0xPmj8zTRzGpMjnLoJ3VY4DbKCJB7Yqwc5PwFBeTpKXTSt44iQvgYDFzgvMJsIVIY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAuk10Zd+K4PVAqOL46meNrsD7YzoE8k1fQJ/wp1L/7iEXzV9d
+	AxrmfFb/cUnAAqAvXflD3ByXSXmEBHEwXIC2sqiCVOaM3us+77alJPqu
+X-Gm-Gg: AZFdTZdZE9n0P48ctIezIos2m4HzebBK2kwifiVBUpSmvhjIN6WVpO+hTlkZxgZz3sH
+	2yPmWGOYpK7pYf0B6V7PIvv2iqw78ux05Wqp9AWssV1g9Ns9fiPP2pkigBfv/o2w26jLLrWCuAL
+	3cv3vI91Jr+f0rekLO59cD3PD3t3tnqvxdzddzHOrPWXLCPCetyAOe7l1r2uTasxf5SC4M0c8N3
+	HSw4h0W70IzT1iW/rI7/hTwFW6DO6f4oEXRbX7UaaJv4N4gHC5ssxPkeyutNBju/nfJUhBuIZKd
+	0id5QDBxm/xfjeGXMTNTq8s4DvyX8iCdm5bqENPnLeSiCpPz1Ex2ZFPYKZjX/+XBqWM1qpt/4ID
+	GgSseS9C/FpHHXT2391yGmNp/4KWxQ/UUJvbHQeyKNJ5FfTqavU7Xd8JgLr4aeLm2xfS14rKNFw
+	1tgRq9KXLmtierufKLjqGx9y5lH25+7qXo5k8JjUTSejPZmTjElIjQYDIEzSZpPF6jf1Pn4VJJn
+	Bh+wJtAbFZju6Rma4xHljWiWH4+t2pB3Ed6VIdrJxp5zqDyezb6cG43m+9X3Xq2nCn15c3eAMGL
+	KMNltB2p/Ub6B1xR5VC+D3dG50pxkgljAluBnURY0y2cYIe5oEKP3FCHkdJ3O7OrT4KQFVCNIOx
+	KSt7MK149hN9sChFFY794LXXHw8oxg2Ica29jB0VO+haWjZo+8h9VM+PvqDSotEWv
+X-Received: by 2002:a05:6a00:aa89:b0:8df:d313:9f44 with SMTP id d2e1a72fcca58-8f26fc40030mr18441497b3a.34.1798737300068;
+        Thu, 31 Dec 2026 09:15:00 -0800 (PST)
+Received: from fedora ([103.42.228.222])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246253116sm27502151b3a.25.2026.12.31.09.14.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 09:14:59 -0800 (PST)
+From: sifat <hakim.shifat@gmail.com>
+To: shuah@kernel.org
+Cc: sifat <hakim.shifat@gmail.com>,
+	linux-kselftest@vger.kernel.org,
+	corbet@lwn.net,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	workflows@vger.kernel.org
+Subject: [PATCH] docs: kselftest: fix nanosleep test selector
+Date: Thu, 31 Dec 2026 23:14:21 +0600
+Message-ID: <20261231171422.41502-1-hakim.shifat@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -123,90 +99,35 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Spamd-Result: default: False [-11.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[20];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	HAS_ORG_HEADER(0.00)[];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[icloud.com];
-	FREEMAIL_CC(0.00)[redhat.com,linux.intel.com,zytor.com,kernel.org,codeweavers.com,vger.kernel.org,icloud.com];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[alexanderjarnold.icloud.com];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -11.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 83B3F2240D
-X-Spam-Flag: NO
+Content-Transfer-Encoding: 8bit
 
-Alexander Arnold via B4 Relay
-<devnull+alexanderjarnold.icloud.com@kernel.org> writes:
+The installed selftest runner rejects timer:nanosleep because nanosleep
+belongs to the timers collection. Use timers:nanosleep so the example
+can select both timer tests.
 
-> From: Alexander Arnold <alexanderjarnold@icloud.com>
->
-> On architectures with costly signal delivery (such as x86-64, where
-> SIGSYS setup_rt_frame() saves extended FPU/AVX/AVX-512 state and calls
-> fpu__clear_user_states()), Syscall User Dispatch (SUD) incurs ~1.5-1.6 us
-> of kernel entry overhead per intercepted syscall even when userspace
-> avoids rt_sigreturn() on exit.
+I identified the mismatch with assistance from Codex and verified both
+selectors with --dry-run after building and installing the timers
+collection.
 
-Is the overhead solely from setup_rt_frame?  If so, could we have a
-faster signal delivery only for SUD that doesn't save FPU/AVX/AVX-512,
-by assuming the signal handler won't touch it?  I'd much rather we make
-signal delivery faster for SUD instead of adding the complexity of a
-separate return path.  I understand there are other problems for games
-with sigreturn but it is not clear to me what they are.
+Fixes: 4c8511317b4e ("doc: dev-tools: kselftest.rst: Update examples and paths")
+Signed-off-by: sifat <hakim.shifat@gmail.com>
+---
+ Documentation/dev-tools/kselftest.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Either way, I was asking Wine devs on another thread if Wine could
-implement their critical Windows syscalls semantics using eBPF. If that
-is at all possible, having SUD call an eBPF hook instead of jumping back
-to userspace would be a cleaner approach. 
-
->  static void trigger_sigsys(struct pt_regs *regs)
->  {
->  	struct kernel_siginfo info;
-> @@ -46,6 +62,7 @@ bool syscall_user_dispatch(struct pt_regs *regs)
->  
->  	if (likely(sd->selector)) {
->  		if (unlikely(get_user(state, untagged_addr(sd->selector)))) {
-> +			sd->on_dispatch = true;
->  			force_exit_sig(SIGSEGV);
->  			return true;
->  		}
-> @@ -54,6 +71,7 @@ bool syscall_user_dispatch(struct pt_regs *regs)
->  			return false;
->  
->  		if (state != SYSCALL_DISPATCH_FILTER_BLOCK) {
-> +			sd->on_dispatch = true;
->  			force_exit_sig(SIGSYS);
->  			return true;
->  		}
-
-From a quick look, this looks fishy.  These checks handle
-unexpected values in the SUD variable and the case where the pointer is
-invalid. Both cases are a bug in the application and not a dispatch
-attempt.  Doesn't make any sense to set on_dispatch here.
-
-
+diff --git a/Documentation/dev-tools/kselftest.rst b/Documentation/dev-tools/kselftest.rst
+index 0772525..68d0f27 100644
+--- a/Documentation/dev-tools/kselftest.rst
++++ b/Documentation/dev-tools/kselftest.rst
+@@ -219,7 +219,7 @@ To see the list of available tests, the `-l` option can be used::
+ The `-c` option can be used to run all the tests from a test collection, or
+ the `-t` option for specific single tests. Either can be used multiple times::
+ 
+-   $ ./run_kselftest.sh -c size -c seccomp -t timers:posix_timers -t timer:nanosleep
++   $ ./run_kselftest.sh -c size -c seccomp -t timers:posix_timers -t timers:nanosleep
+ 
+ For other features see the script usage output, seen with the `-h` option.
+ 
 -- 
-Gabriel Krisman Bertazi
+2.56.1
+
