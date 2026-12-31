@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798679723;
-	b=E+IGb9dkdazpt/QoRg7MPAxpatg4OBkttjwEYfY2KWHJmtU2NLXo8U3Z4HBkiXA2M7GS
-	 CLif0Vcif9tXfNb4Fm4VlVrenhWsH/x4HeS3C+JIjuZF62fcgqmatiAGR3qNgoS0/k/8X
-	 hmOvFZ84dips/E4Ov0/iLqn7Ur97dBPl1638beZyUOuprdoUo/Ow+zPTiA0i0VHOI2X8A
-	 ljHZB/eVLWxXXsZOvlOx9t24JOUeHaN8MWGI0J9oatvfboUDyq8BpPplOxixpMN029M1q
-	 UuGe3BtNptVKKRl6IeSPn2Ok5JhISuCeDtTuayHO6pKbBhl3M+Gn86VjJWRFldTpgKw==
+	t=1798686204;
+	b=OPCrN9JK7fSYIW7q7gExRnbUsoFFloh/ar4ld5QvPEJaBFVLh2s8+bo4oHVjYw612QeV
+	 H4YtkvG2XgYj80sHkBCgqylZUXV21IE9Et5hmihVHkMSbTPKWxMgQNwyA4rwPHHeOI8kO
+	 iBK2zYPnvtJv78o5LL6eQLYZPeB/U0ghUdOykF2VphdA1Trs/EogfhRrZt3tc5/49fZjr
+	 1yFfBEmGSZQzXg5bpcYkzhplc/rWeZljUM0X5akg3sNliXMYTyNz0ZgB4u951VRRo3q3P
+	 kKWDbfPrh7HGvpXaZnx0G4rqyr9wcDo4MOrwvXjRmlyrPpXL7liKQgICXssaxCRZUDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679723;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=JKgiXbWAnDlhC6lBy892E0tJu50tF1AoD4KS4aNFCjE=;
-	b=tawgRcuVpLtJiUiufbhIJH8tx0Pvs9pwhmkBiU+98ZSvrYe+2zsVLm6KZQEHQ30UBYHo
-	 xpd/EiuJrJsArvIwxZ2NiHmQ/CpI6XvBhRZ3aJQAiUUFoRNo+iAHBVvxqDfEiqGo+L2QI
-	 ZEap0xFJsYG1GtZpR7e5zu+PK/nNDnXmc7cusgg6WSmjhA1gnXKZKTYhVTyoJBrZUtTy4
-	 TUXIE+u5D9Ikif9MEqcsK9X7L4Wvg1GSdLcFpADgqhq4dvCaqF7qHwD5tVgWNRtsVBEF5
-	 YX0mrCGNvRPdGM9FYyS3EmPoLGjBt2WcsOD+66BzUY+Re/ljkUk88T2syiM1yt8z5Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798686204;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fAPX0A8UZyu/vJI9jV1z9bJVpBd/DleRPvnOFxR1MEM=;
+	b=S2L7+rSiSVzgRg1RdWy1hyW0vHIeiqSriXe7cEbJX2xRaJgrhMA+wgkhmFv5m37c2pyJ
+	 3vIoTSwNos/oWi/DWj3eqvSWT7PRltxb3krYVQtCmzj12gqlkgaoxGJXUg0PBLsGmdX72
+	 7CZtuixQD1H6BsiGGbHYe8wES0k5ljUUVHMNycTkUsWEfP8faV0MuW0YmEEBfZyK3FujI
+	 amr8rG4BTIqu1XyFGdE5h3V4BG7P/JSJ8wmHrNwqID43V7KYmNl2OD111KViAFOQVfCXS
+	 eMNUz5ricjMCpYe1Ydl0QBfUjb6suZVVu2KQgd6VZ/Nd5z7YOvV43gH8WoSj1xjUaMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eSMNTRBU;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEr9HSQw;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F150F606A31F;
-	Thu, 31 Dec 2026 01:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F150F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13A2606A683
+	for <linux-doc@vger.kernel.org>; Thu, 31 Dec 2026 03:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B13A2606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eSMNTRBU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798679714;
-	bh=kzyoFCYUNwbsMcCq0OEJxdy13Qc1IHAPGfYavnf9AiE=;
-	h=From:Subject:Date:To:Cc:From;
-	b=eSMNTRBUjN0d+9Sm5kHlRq330ghqdj1lGYDOcdYcj3O229v32xBP8p94dJ6yqZWNu
-	 SB67TQ5mrCnr3EgJLGkgwvYz5AKh9ApYC+S2Z9ihlDDuid4d8+znjA6OIqsotnuMAo
-	 NPeFeuXy85Ftd7PlF20yubokxNWRKTnHbuZNZimqK9ezoRbEgx14aSMjmgVYeGWXTr
-	 HhIO7X+rng5J4CbHJpTIPHY1bSajYvgmgT/UrcnsWljMLe+D78Uwhg83YhEd/zAJpK
-	 iJZ6DvWDi7VjbCeZDYccBJ0v2kNg5RlCyS3Xz4luqVSbJW50UCHYZMPOZ7P5Kii/IZ
-	 jfYYUXpuuDLpA==
-Received: from localhost (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 951C417E04D0;
-	Thu, 31 Dec 2026 02:15:14 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Subject: [PATCH 00/11] drm: Add HDMI Auto Low-Latency Mode (ALLM) support
-Date: Thu, 31 Dec 2026 03:14:11 +0200
-Message-Id: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KEr9HSQw
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so4334344a12.1
+        for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 19:03:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798686203; x=1799291003; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fAPX0A8UZyu/vJI9jV1z9bJVpBd/DleRPvnOFxR1MEM=;
+        b=KEr9HSQwG0HJrBZX/i8YoUkEDewzZev4H5F640tnx+37CTkCtC9Eupa82v2UaBKH4e
+         sw73v3Bv4QNdj9obEAOOnsN4C0SW3IjobQG7kLZuzERnh25TPIU2F2RQ33l5VE2xlq88
+         oi/6cC0w7SiYzdCLfqnbkWOT8JP+e0b5PzGyRgepB9jB2yjZ/Ar87Le3FHZ4bYSxXzHk
+         D9BAM+NcngDKubsBHXxTUAdTMAxX1G2zyIYt4iaiZ5W9sIGG106D4lcPtfB3JP0QkVv/
+         DQmUNWMTqhyYr0EQW/+N2DkpMBNHvvyjQxRh/58RXh4qWbdRABPfzEAB/O92B3/18D4e
+         IgUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798686203; x=1799291003;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fAPX0A8UZyu/vJI9jV1z9bJVpBd/DleRPvnOFxR1MEM=;
+        b=kC5BDE/sIh43OYxzKITcbHiX6cI7ZRRd9KjzA+FQ0CzhNWVLcslJ1oo0Dju8OxZqLT
+         rW+lk89BpsgmszjGugN2+G65Jh+udqLZhd1jjtfzxqjDKZl5LvkuubNZ6Br6WYI4qTcg
+         DXjxWbiJQLfAAfMInmOMLLgkAlBVgda9IEgwuQkUeSU/bT9FvHVUqVWGz47B8u4FTlFD
+         Wlgxh5DvBZwBSi3eLWrsLFNkVk+SElsL1G9EzBlA2mP8FxlGX9EewL9g03v5uBn7/E3G
+         Y7bQAn1fQx354QyX2CgY+3JfrX6b618z/qP0nhtlUM2JK3Vm5YkzbiZ8zkl5+pNR9zVL
+         BmeA==
+X-Forwarded-Encrypted: i=1; AL+hErF9oxY2u8FBxMEmxExBypJF5fotgKFzQcBmIGxtiha1eOjlrIuc2L9iL3LABM4mhErsQvoQ1iIrsxU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3o6pwadcxBe68VNhjx8wBEOstzsrKdtTzaOFMXvrm4RD1XiF8
+	k7w8KUXXNsMRHLvK5D6Z3hXKLpjUcta5EEZoE6dbZw1Rm54SkiDlTjUH
+X-Gm-Gg: AZFdTZc77WtJlouJD6ffPhxC4g/14qMMtuFpRVtxaD9rno1cyKiUL01T4G1TJpHIncT
+	ptoaWlJ6LtLxSbApSIbK3EhX9lU2+th5vGZ1lzvEj1wVnQcLZSU2LPmRp8cpB9RT28ygXqaswz1
+	ZSC0L6ySM0TqeLs31jucNSY0njWLjTSybwK0Vofbqzrw4lZ4HPVjhXwGz6l8yeX3RHAkNpZVI4i
+	BDBYtqUtPKkKRDGBsjcn7PzWUxOPnlTtp6lqox12U9l0UYIzTQ2yvstQ4rCBb/JsiivddE55WLY
+	0fPIyOww/0lcma3ZCiRiCk3ozm9l2iiLpot2UR6VP0FPMA3mVR77o3zNyjcXRQJrPbmZxxwMDLH
+	F/a83joTlr+q/2p1QUieTgJMoiyWv4T9gl2YRVxH9e0seGBINia6kMyRzcsZ23DvlmYg0Vs3pYg
+	/nxsw3dfcbm7GaJgfkxaV6pNcdNH7w2Hw+DQXLIMvl07c1nXyewH1QvsZk6jd9hWz7mf9Stu8/n
+	juiJRbd5to2v8OSrzayotJi3PAuYX4SsMbAKHqHcCUJgHjg50b5qBNVJifW4rOowQGC7JswIrUW
+	S70RvFaD2xTJqrLDnkDpSrAbs864peopX4SnXG3nK1mgJssN3rP/dHkPxdViJ1uDeUfr9QvZ/cR
+	d5EvTUeuAcw==
+X-Received: by 2002:a05:6a21:8a87:b0:428:329a:5bd0 with SMTP id adf61e73a8af0-430dabefd61mr24921887637.1.1798686202809;
+        Wed, 30 Dec 2026 19:03:22 -0800 (PST)
+Received: from localhost.localdomain ([112.10.199.210])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a091b852sm4847823a12.1.2026.12.30.19.03.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 19:03:22 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org
+Cc: mathieu.desnoyers@efficios.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] tracing/boot: Allow disabling events in the bootconfig events list
+Date: Thu, 31 Dec 2026 03:03:16 +0000
+Message-ID: <20261231030316.481940-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -63,199 +101,76 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBBA0V+RWWui4xV+RSxapox4pUUk4t8Vy
- 7O49wJHlslBGVxg6WDHy+whwwCaXs0dCW69ASPMJGIh+nZilEKN4ySMLrRO4yQ3uQRfrJYMn9+
- tqn+7XQ/UbO8C7vsBu9k1SW8AAAA=
-X-Change-ID: 20261229-hdmi21-allm-fb9bb5347f71
-To: Helge Deller <deller@gmx.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Daniel Stone <daniel.stone@collabora.com>, 
- Marius Vlad <marius.vlad@collabora.com>, kernel@collabora.com, 
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-This series adds support for the HDMI Auto Low-Latency Mode (ALLM) to
-the DRM HDMI connector framework, allowing the source to request the
-sink's low-latency presentation mode, commonly labelled "Game Mode" on
-TVs.
+Tracing a subsystem except for one noisy event currently requires
+listing the events to enable individually. For example, writing
+"sched:*" followed by "!sched:sched_switch" to set_event works, but
+using the same entries in ftrace.events leaves sched_switch enabled.
 
-ALLM is signalled via the HDMI Forum Vendor Specific InfoFrame
-(HF-VSIF), introduced in HDMI 2.0 and extended by HDMI 2.1.  Since the
-HDMI infoframe library had no HF-VSIF support so far, the series starts
-by adding the related pack, unpack and logging helpers.
+This also makes boot-time tracing behave differently from replaying
+the same bootconfig with bconf2ftrace.sh, which appends each entry
+to set_event.
 
-Userspace controls ALLM via a new "allm_mode" connector property,
-automatically attached by drmm_connector_hdmi_init() for controllers
-supporting HDMI 2.0 or later.  The supported values are:
+Handle a leading ! as set_event does and pass the remaining selector
+and the requested state to ftrace_set_clr_event(). Process entries in
+order so a later entry can re-enable a previously disabled event.
 
-- "Auto" (default): follow Gaming VRR, as required by the HDMI 2.1 spec
-- "Disabled": never signal ALLM; may be rejected while Gaming VRR is
-  enabled
-- "Enabled": always signal ALLM
+Made with an AI coding assistant, reviewed by the submitter.
 
-ALLM is only signalled to sinks advertising support for it in their
-EDID.  When enabled, the HF-VSIF replaces the legacy HDMI VSIF, hence
-the AVI InfoFrame carries the equivalent CTA-861-G VIC for the HDMI 1.4b
-4Kx2K modes, which cannot be identified via an HDMI VIC in that case.
-
-Relation to other work
-======================
-
-The uAPI is modelled on the "allm_mode" property proposed for amdgpu
-[1], but with different values and semantics: "Auto" follows the HDMI
-2.1 Gaming VRR requirement rather than the content type hint, and no
-separate "allm_capable" property is exposed, as sink support can be
-determined from the EDID.
-
-The "Auto" mode is meant to be coupled with HDMI Gaming VRR, i.e. the
-VRR_EN signalling via the VTEM, as being introduced for drivers using
-the HDMI state helper by the VRR target rate limiter series [2].  Until
-such support lands, "Auto" doesn't signal ALLM and "Disabled" is never
-rejected.
-
-Although the ALLM bit was only defined in HDMI 2.1, it is carried by the
-HF-VSIF introduced in HDMI 2.0.  Therefore, this series doesn't depend
-on any of the FRL support patches [3].
-
-Weston gained ALLM support via a dedicated merge request [4], which
-allows enabling ALLM when the client sets the content type to game, i.e.
-by configuring 'allm-mode=game-content-type'.  Additionally, it can be
-forced to 'enabled' or 'disabled'.
-
-Known limitations
-=================
-
-The HDMI state helper cannot update infoframes without a full modeset,
-as drivers only reprogram them from their enable path.  Since userspace
-doesn't expect "allm_mode" changes to require a modeset, the updated
-HF-VSIF only reaches the sink on the next modeset, as it is already the
-case for HDR output metadata changes.  The VTEM handling in [2] is
-subject to the same limitation.
-
-Patch series structure
-======================
-
-Patch 1 adds the HF-VSIF data structures and the init/check/pack helpers
-to the HDMI infoframe library, routing the HDMI Forum OUI through the
-generic vendor infoframe helpers.
-
-Patch 2 adds a DRM helper to build an HF-VSIF from a display mode.
-
-Patch 3 adds the "allm_mode" connector property, attached by
-drmm_connector_hdmi_init() for HDMI 2.0+ controllers.
-
-Patch 4 adds a helper to map the HDMI 1.4b 4Kx2K modes to their
-equivalent CTA-861-G VICs.
-
-Patch 5 resolves the ALLM state in the HDMI state helper and emits the
-HF-VSIF accordingly, including the AVI VIC override.
-
-Patches 6-7 extend the infoframe logging and unpacking helpers to handle
-HF-VSIF, allowing e.g. HDMI receiver drivers to decode them.
-
-Patches 8-11 add KUnit coverage for the HF-VSIF helpers, a 4K@60Hz EDID
-with HDMI 1.4b VICs, ALLM and VRR, and tests for the ALLM handling and
-AVI VIC override in the HDMI state helper and bridge connector.
-
-Testing
-=======
-
-The series provides DRM KUnit tests, which include coverage for the new
-HF-VSIF, ALLM and AVI VIC override.
-
-I also validated this on my Radxa ROCK 5B (RK3588) board with an
-ALLM-capable display, the Acer XV275K P3.  Unfortunately, the monitor
-cannot show the current ALLM status via its OSD, nor does it provide any
-sort of game mode indicator, so I resorted to edid-decode to check the
-generated infoframe.
-
-- Using modetest
-
-This is a quick method to set the allm_mode property.  In the example
-below, 86 is the connector ID and 2 is the 'Enabled' value of the DRM
-property:
-
-  $ modetest -M rockchip -w 86:allm_mode:2
-  $ edid-decode -c -I /sys/kernel/debug/dri/1/HDMI-A-1/infoframes/hdmi
-
-  edid-decode InfoFrame (hex):
-
-  81 01 05 7d d8 5d c4 01 02
-
-  ----------------
-
-  HDMI InfoFrame Checksum: 0x7d
-
-  Vendor-Specific InfoFrame (HDMI Forum), OUI C4-5D-D8
-    Version: 1
-    Length: 5
-    Color Content Bits Per Component: No Indication
-    Auto Low-Latency Mode: Yes
-
-  ----------------
-
-  edid-decode 1.33.0
-
-  Vendor-Specific InfoFrame (HDMI Forum), OUI C4-5D-D8 conformity: PASS
-
-- Using Weston
-
-As mentioned above, the MR [4] exposes an 'allm-mode' setting that
-allows controlling the related DRM property, e.g.:
-
-  [output]
-  allm-mode=enabled
-
-Those patches are a bit outdated, though, and require a fixup [5] to
-sync with the current allm_mode property values.
-
-[1] https://lore.kernel.org/all/20260216164516.36803-26-tomasz.pakula.oficjalny@gmail.com/
-[2] https://lore.kernel.org/all/20261105-vrr-limiter-uapi-v2-0-55f4215be2c2@collabora.com/
-[3] https://lore.kernel.org/all/20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com/
-[4] https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/2189
-[5] https://gitlab.freedesktop.org/cristicc/weston/-/commits/allm
-
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 ---
-Cristian Ciocaltea (11):
-      video/hdmi: Add HDMI Forum Vendor Specific InfoFrame (HF-VSIF) support
-      drm/edid: Add helper to build HF-VSIF from display mode
-      drm/connector: Add allm_mode property for HDMI Auto Low-Latency Mode
-      drm/edid: Add helper to map HDMI 1.4b 4Kx2K modes to CTA-861-G VIC
-      drm/display/hdmi: Emit HF-VSIF when ALLM is enabled
-      video/hdmi: Decode HF-VSIF in hdmi_infoframe_log()
-      video/hdmi: Unpack HF-VSIF in hdmi_infoframe_unpack()
-      drm/tests: Add KUnit tests for HF-VSIF helpers
-      drm/tests: edid: Add 4K@60Hz EDID with HDMI 1.4b VICs, ALLM and VRR
-      drm/tests: hdmi: Add ALLM and AVI VIC override coverage
-      drm/tests: bridge: Check allm_mode property exposure on HDMI bridges
+Tested on x86-64 under QEMU with lockdep enabled, using:
 
- Documentation/gpu/drm-kms.rst                      |   6 +
- drivers/gpu/drm/display/drm_hdmi_state_helper.c    | 104 ++++-
- drivers/gpu/drm/drm_atomic.c                       |   3 +
- drivers/gpu/drm/drm_atomic_uapi.c                  |   4 +
- drivers/gpu/drm/drm_connector.c                    | 117 +++++
- drivers/gpu/drm/drm_crtc_internal.h                |   2 +
- drivers/gpu/drm/drm_edid.c                         |  72 +++
- drivers/gpu/drm/tests/Makefile                     |   1 +
- drivers/gpu/drm/tests/drm_bridge_test.c            |  79 +++-
- drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c    | 353 ++++++++++++++
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 482 +++++++++++++++++++
- drivers/gpu/drm/tests/drm_kunit_edid.c             | 142 ++++++
- drivers/gpu/drm/tests/drm_kunit_edid.h             |   1 +
- drivers/video/hdmi.c                               | 510 ++++++++++++++++++---
- include/drm/drm_connector.h                        |  49 ++
- include/drm/drm_edid.h                             |   6 +
- include/linux/hdmi.h                               |  88 ++++
- 17 files changed, 1959 insertions(+), 60 deletions(-)
----
-base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
-change-id: 20261229-hdmi21-allm-fb9bb5347f71
+  ftrace.instance.demo.events = "initcall:*", "!initcall:initcall_start"
 
+The demo instance recorded no initcall_start events and retained all
+231 initcall_finish events. A control instance tracing initcall:*
+recorded 230 starts and 231 finishes. Also verified re-enabling an
+event later in the list and cancelling a pending :mod: entry before
+loading trace-events-sample.ko.
+
+ Documentation/trace/boottime-trace.rst | 6 +++++-
+ kernel/trace/trace_boot.c              | 7 +++++--
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/Documentation/trace/boottime-trace.rst b/Documentation/trace/boottime-trace.rst
+index b366559bb1..939263b424 100644
+--- a/Documentation/trace/boottime-trace.rst
++++ b/Documentation/trace/boottime-trace.rst
+@@ -79,7 +79,11 @@ ftrace.[instance.INSTANCE.]cpumask = CPUMASK
+    Set CPUMASK as trace cpu-mask.
+ 
+ ftrace.[instance.INSTANCE.]events = EVENT[, EVENT2[...]]
+-   Enable given events on boot. You can use a wild card in EVENT.
++   Process events in order, using the same syntax as ``set_event``.
++   Prefix an event with ``!`` to disable it. For example, to enable all
++   scheduler events except ``sched_switch``::
++
++      ftrace.events = "sched:*", "!sched:sched_switch"
+ 
+ ftrace.[instance.INSTANCE.]tracer = TRACER
+    Set TRACER to current tracer on boot. (e.g. function)
+diff --git a/kernel/trace/trace_boot.c b/kernel/trace/trace_boot.c
+index 2517759e79..7578e22da8 100644
+--- a/kernel/trace/trace_boot.c
++++ b/kernel/trace/trace_boot.c
+@@ -89,13 +89,16 @@ trace_boot_enable_events(struct trace_array *tr, struct xbc_node *node)
+ 	const char *p;
+ 
+ 	xbc_node_for_each_array_value(node, "events", anode, p) {
++		bool enable = *p != '!';
++
+ 		if (strscpy(buf, p, ARRAY_SIZE(buf)) < 0) {
+ 			pr_err("String is too long: %s\n", p);
+ 			continue;
+ 		}
+ 
+-		if (ftrace_set_clr_event(tr, buf, 1, false) < 0)
+-			pr_err("Failed to enable event: %s\n", p);
++		if (ftrace_set_clr_event(tr, buf + !enable, enable, false) < 0)
++			pr_err("Failed to %s event: %s\n",
++			       enable ? "enable" : "disable", p);
+ 	}
+ }
+ 
