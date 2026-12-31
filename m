@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798669882;
-	b=wPPxIlf5F/X0xegrrI9RMoI2Fq93TinGKtK+OS2Abzwo2uTyQCIH2Zkxh567z5yIRA2s
-	 aodVQpt7VSXtY7tWrNbfYNd/kfk71TQGkZMt6EcrcwVgrzDXc9DH/xz2Z1Bn027/dnYgd
-	 7L0cnCU1XG3wIsoIbCGr+x0x5qVlG+2FjpKtY/4P982CJ6LkyJLMPB3d8LqKy4kxWrObU
-	 99pLKp758kDq03ZGCcmL5RxTsywYdL/24tPjla8jx5aj3vchSnblA56Xpl21XkP5Uo3W+
-	 oO0BJv1drIPSwUZzIB7NSw1tENsGRYE6p6Di+qu9HMoVgWXRqhX72hEDS7540rWICqQ==
+	t=1798676383;
+	b=OkWugOBbEaGReG0HGJ7OA9FS2PAplDAEvh1P5mPE7CAKrdjDqKG2NmDOkbEnOhxyspDh
+	 +FiHvoLO6fl5EZRv8cDdBh9jNgdsHQmGMyglR7Q4G7Ge+Xa3a36UhO2YzbaeLjWj5tf1P
+	 TbIZXERP91xs2/+3HUi+tS1oe5yBphF6jjS+y8jGqJj2eQ59Xr1GpjhqT+mDO0x1By5xf
+	 Ez3UKIvVPXVBIHsuP6QUR9mJoNVKso+owZcpTqqC6CWewwiXb17roai7CHvHnE4Hg0QGz
+	 qUPGDstzxLFv28Bs9k8QwQ1U/J4DUNuAcbwQp2xswyJUR169+2aFVRuLoDSSmzzFr8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798669882;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=m08tK2zVrcRR+LLeiy0vBj3MlX4fChOXk3FVLx2XaaI=;
-	b=pXuaRAN0/pAB0eCu7acydAQyZ0D5CSd9sR55HKWUpbVMHm8KypuBCH9GMdk6y27cCUXC
-	 VVfoEjIxAQeo46+oaO5XyAnpEoZ+siBoKVGSNWe3KclNS/N4juOp6Nm0rhZ+DrTCHN0C1
-	 pVdhNntgrDOV2UnC3VglonSpJE//AbDy7nWGbACvKzInXMvrpLD1yaQ8Odaw55oZKsJrS
-	 njmZmoKTnJcjfWiLZiRBHf7iKPE/5/zdUVnIF8bmrX0YJJrgjhytPMHigppHazo4JpxWP
-	 Pcfe45hd6JM4SQ8704dbQGJHFZqrFZVCscx2aTO1ibSfuQCHBq2U6BbMf04PS+i16OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798676383;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uaLE+EFdNvR1qlnJI7zamIbhRHg5QQjUVgaBBOBrROY=;
+	b=V+EgMwRFXiVM0vgnX95zLJ5laBe2QGw3pVkVxDpssI38A94ZOgS/nPxYPhaiWLWntlHW
+	 BJKYGnzjkRL59U6TARPu63LXsvTVLyjDntaPz3UBCCUFNMZ4dVIL735dq1hlOpS9XC6kv
+	 xjY9P2OV2fyvP7szWv/ngnw4VyPkV22SLyh5GAapTDGwfAgjWr0qsWX9+oGcIpKWs2X6W
+	 tZ0Z/a6Nhm8mL/w6+7cOADzRaZp716YrndGZDJD9LcbSDG8OnDwyKLZN3l76Hpzd6QpOK
+	 D6YS/He76KSWXkCGXFplIUnMnpfRZ1gd44wde40PWw0ch/pje6aqhHnjhG9fxToV5+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Lk2Tb39C;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lxo/ljdS";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C88DC60A5BC3
-	for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 22:31:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C88DC60A5BC3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC74E606A31F;
+	Thu, 31 Dec 2026 00:19:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Lk2Tb39C
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f1540b4945so2693442f8f.1
-        for <linux-doc@vger.kernel.org>; Wed, 30 Dec 2026 14:31:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798669880; x=1799274680; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m08tK2zVrcRR+LLeiy0vBj3MlX4fChOXk3FVLx2XaaI=;
-        b=Lk2Tb39C5ouVuiWoTeeJtEXxlb8li0RgcgyaBQTisxj2ybMfNzzIMKc4DQO+JKkilo
-         VSQyPU+tB5Vas7e6kiRQ6qIbzXiv3wnX8M7orTdOUvSSCmwiR527sEuagHfxquIuu/7w
-         6i+emRy3aTjWYhq70hWi+ql1jneA6db9Bm3KA9OvL6+OrxBv3t1WYmjEyph6GZVGiGaT
-         g2kJSw8r+cr887HIv3MMA2EdQdK3RvNIfGqiptMg4FNWu6BAkTV+gozOVNfq0M7F7ghR
-         NS6QLlnja4yeNRvhnvpkOB0zY4xQus/a8gOk1waDcNbyMt+bl0oqWKt3qhFVOxjYtyu+
-         m2SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798669880; x=1799274680;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m08tK2zVrcRR+LLeiy0vBj3MlX4fChOXk3FVLx2XaaI=;
-        b=nzkZRWxIGB8fplLuX/W3+cWDmUuEJt6dUWuBJJ5dSTjabujmU26K+MhrjmZqoxkpKM
-         iSHEBg6JtGGoKy6ksgjQnQrbKMXjWpzYRyJ3qULOs8yu9iSAsAZ+QpKu6Qw7Xs2Cz0K0
-         0bHr74SkcVOh3f6irL1EOHX2Ilb5b9kwr6hAtvK1NpvWkMlakuBfLxflpbfOeI/GOQzT
-         q5djznQs7zLXn0THrK7tX04oxhG1YUgrgFiEZ73yVYKFC6oraDhNh+YDT5OcJPHqoKxm
-         MwLnmKdF+uJhiexClvJxL50IFPy3i8MdtYfs5UKadMpxBGCSETttYzHGd9t3ybVdZDJW
-         7CyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGXZ0XuMZLCO+3PwTrzhRfXILYoJC82w+NFoxVIEnEWAdFBKX41fW32L7xsDgVjGFHfjd+L/QJEm9w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFae05TCCtzXmG4JcpIfj/gHVPN5kvaFGl1Ab08fdV1oVQLHQ/m
-	T/vFy1CkOCDnbI7Bwo/RvG2BjDOMO0frLcRNLJXoKzsE57EofVsSNnpPSKZcxzWyaJk=
-X-Gm-Gg: AZFdTZe6DfJLwIgN52KnHHuFwQxQd3Y+MqZfDojLodcLvFbiHpz3z4H+8OQ4fYkDX/r
-	HbkwkXQkNN9m1rZW8oGMH1jfzVMzPrVTL38BDi+FiMGKfvxVjXssaSycfytJIKUK4nkg6W9PIZv
-	Z1OCBGXWoSCUNkd2y2lEKitMqgEAQRmeUfcmpH/gFIEkhue7g63rfayMJ2CKHMNlFnbCji7LjpU
-	e7Jp26EvuApjd5+YRtbGWjZ19mJqGLPCQGs3jPtM/kSsWgkf8kAKy/ioR1b04XYR5nL3M15zS5N
-	XxODi6MY178jfGbU8/kxRuEgI7jC3AacqAWnBG+jIT5AzaBrgkLHwhsQV6FnJ0psBXOJlR9zGDK
-	auF9N8MDuXE8ABkMMEva0fWGpZ8iSmIV/F8O2M5vYDpmIWc+K1oQMEZKNQ4RnCS9Dif1yWpVRE1
-	RDsqnXIJc71yFlvHmyAuPqAc7PCBhKJgNQdTqeoStUyFW7cMl8UUmwFoDatiGwVZM+Gb2zQR50g
-	KVJqeZpgt9OOrC15aBO0TcO1niSz+bFRrN4LcR6qQJHL170e4LOxPODKV1EHVF2OljSbN5eD3F5
-	g+QescIt+fqOWoDi+bhx1MGv9XuJ1qCVCnI3hzIGAiZvGNNdXX+ImomVnq8CiWoUCdis/Q==
-X-Received: by 2002:a5d:5d82:0:b0:4ef:9595:62bb with SMTP id ffacd0b85a97d-4f00def14f7mr46356051f8f.32.1798669880316;
-        Wed, 30 Dec 2026 14:31:20 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm56762549f8f.48.2026.12.30.14.31.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:31:19 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-Date: Wed, 30 Dec 2026 23:30:50 +0100
-Subject: [PATCH v2 15/15] clk: warn when a child keeps its unregistered
- parent
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxo/ljdS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C01971F000DC;
+	Thu, 31 Dec 2026 00:19:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798676382;
+	bh=uaLE+EFdNvR1qlnJI7zamIbhRHg5QQjUVgaBBOBrROY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lxo/ljdScbKdfFrluvehzn+U9sEPrUl1tnWKm6yFM3dMThcleMHwiPIxwYSHtzPnz
+	 PqD0iqeIKUgRrrSVTl7NmSe8JJeePC13c1qoVRnG2V/Bs9hk1R0PgidEMmqRgptCFw
+	 od8+DNsocjHP19Pp3QZwzGFfe6SLiNfEQ/VIWIyAtzcdGd12nMWH6Ws5Cu0pT+ChYY
+	 BWGVvjgofADcECSY3gPrUiCE1flZneENK9kBN229NXagGFi6HEwxoKv/eERCfAfSQR
+	 s9uAcb25cZe8fGV9QX5Oyg5Rn9Ih1VQpWJJ5EmIy0TD5Vne62TMwURNzPyyDu+Xfk/
+	 hPB1DCqqkEyUw==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	johan@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	broonie@kernel.org,
+	geert+renesas@glider.be,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	vishal.l.verma@intel.com,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	iweiny@kernel.org,
+	mst@redhat.com,
+	jasowangio@gmail.com,
+	eperezma@redhat.com,
+	xuanzhuo@linux.alibaba.com,
+	jgross@suse.com,
+	sstabellini@kernel.org,
+	oleksandr_tyshchenko@epam.com,
+	baohua@kernel.org,
+	xiaqinxin@huawei.com,
+	m.szyprowski@samsung.com,
+	robin.murphy@arm.com,
+	u.kleine-koenig@baylibre.com,
+	driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+Date: Thu, 31 Dec 2026 01:19:32 +0100
+Message-ID: <20261231001932.2318970-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+X-Patch-Reply: applied
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -93,71 +95,40 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-clk-ccf-range-fixups-v2-15-bfa55375deb0@baylibre.com>
-References: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
-In-Reply-To: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- James Hogan <jhogan@kernel.org>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, Ulf Hansson <ulfh@kernel.org>, 
- Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Kishon Vijay Abraham I <kishon@kernel.org>, 
- Linus Walleij <linusw@kernel.org>, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
- Tero Kristo <t-kristo@ti.com>, Russell King <linux@armlinux.org.uk>, 
- Chanwoo Choi <cw00.choi@samsung.com>, Jian Hu <jian.hu@amlogic.com>, 
- Yu Tu <yu.tu@amlogic.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-doc@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1033; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=UspSywDX+cfRLGEQlM+eNjln4odrP6oXjcoImTUDV5E=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbVITt8erqScvjN0o/40jc/mPJ/+3HAuKNMps/Paln
- +XQ26w3HaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZiImD4jw0U14c+X6sKe9sVy
- F911ehO0IOXntYIgyzkHJZkPnRDT28PIMKVpy+2JiVHPNdcdkpz0je+x2FINq75u6wMn3N6bmy9
- 4wwcA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-clk_unregister() moves the children of the clock to the orphan list with
-clk_core_set_parent_nolock(). This can fail, for example when the child is
-protected, and the error is ignored. The child then keeps a pointer to a
-parent that is about to be freed.
+On Mon, 21 Dec 2026 00:15:44 +0100, Danilo Krummrich wrote:
+> [PATCH 00/10] driver core: Follow-up fixes for driver_override
 
-Give a warning when this happens.
+Applied, thanks!
 
-Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
----
- drivers/clk/clk.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+  Branch: driver-core-linus
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 032de2731408..c5e4be1f8910 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -4780,7 +4780,9 @@ void clk_unregister(struct clk *clk)
- 		/* Reparent all children to the orphan list. */
- 		hlist_for_each_entry_safe(child, t, &clk->core->children,
- 					  child_node)
--			clk_core_set_parent_nolock(child, NULL);
-+			if (clk_core_set_parent_nolock(child, NULL))
-+				pr_warn("%s: %s still has %s as parent\n",
-+					__func__, child->name, clk->core->name);
- 	}
- 
- 	clk_core_evict_parent_cache(clk->core);
+[1/10] driver core: fix allow_driver_override in the workaround comment
+      commit: 3a9abc0857d2
+[2/10] docs: driver-model: document driver_override restrictions
+      commit: dc7080be850d
+[3/10] nvdimm: ramdax: Allow untainted use of driver_override
+      commit: 7b99e1a53afb
+[4/10] gpio: aggregator: Allow untainted use of driver_override
+      commit: 6126861e7144
+[5/10] bus: simple-pm-bus: Allow untainted use of driver_override
+      commit: 66348918af27
+[6/10] vdpa: Allow untainted use of driver_override
+      commit: 7d765b8c520a
+[7/10] xen/pciback: Allow untainted use of driver_override
+      commit: 6231549185b5
+[8/10] dma-mapping: benchmark: Allow untainted use of driver_override
+      commit: b8abacb23b6a
+[9/10] driver core: Add device_driver_override_excludes()
+      commit: 45be613bdec4
+[10/10] spi: Fix driver matching for devices created via new_device
+      commit: c773cf0e4928
 
--- 
-2.53.0
+The patches will appear in the next linux-next integration (typically within 24
+hours on weekdays).
 
+The patches are queued up for Linus's tree and should land in the next -rc
+release.
