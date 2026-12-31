@@ -1,49 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798723788;
-	b=ID+wmk73p32lKc/K989JPkBnVKokxmH8SMagfZUPe7ZGrx3VOQgZftyjdEG0CYsWjMKi
-	 PKLrx0WgXfoV8FYbX42XhaLB4HtMW4vjAwZgcRhDYBW4DOS0O0ernmndvaZVw/n2Py3CL
-	 dSAKugUiVX0xOU2V3ZBfGg8NakCMVDtQLYxq8+HTJzOycw5jQbQioMDjnpvll2zO7rx5o
-	 AAID0Vz9EYVQIkUuVi1u3asedejrvYSHgHHtOASuPH9uqVJjonjES7yGnx4ihTZmFUznj
-	 SObkbQoZGZWxQBNnCElg95i+7BsShhrDMMYbuoi1/OmUi0m/qQhiNIWezB9LrWzkIIA==
+	t=1798736559;
+	b=4f/TzxzfHKvIEilVvdD7kaDPnqIfBTAMo6w0rC2cCWwHDFTd+qV3dPOY7FJNbWcIPMss
+	 co/Y8jhF1lxBxSYxWllu9UKpPyBVmjCpW1XdmVsAt9qa2wk7beIu9KeE4n9cXGP+XL06g
+	 crGDEGUG4JVgPETvoyjZlRz7ijk/oI3XceXCAfpJQCjGUgoK2aQqKtI03TjsX3qHumVuX
+	 P7Qzoe7Sm9pZ8eRKtLxB8h2GdCPqDMveMCXZijx4BTLcMwzIv/0Du6oxvonie7r4EVxP8
+	 VW4XEIJQtL96eNUZa80wRSyxqbZk1ety+5YmfIXzjBaYNUDk5FGZxVaobXzwihg+ctg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723788;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Yp3oFhRUuMxI2TkHAu8XtOBWK9ONvm2y2We1Rk5QTw0=;
-	b=temwafUiaqkHZHpGggspKiAlcq2Hv8QiDJ5CHeCp0solaUDX+quF0Bk/6QKChbzQpNcu
-	 AMwOUssckx3mAjzSLkVnIrKIuhSXVzKzZ4HjDc4GKzW9ebCZlk5pD93yiEVcDd46rHrsS
-	 +6OQmnMvY5Ny3uqcflHpK06NYpc9roJYd5EBddkyr7jLCZLUuwLokpFQLE5sd8H/Ih4Ix
-	 6lVpWdbCtnmB3x2zIOXWmHopQ3jBmzKxs+SQwur/bXFTk2r5z28U3ZDqVq8N2o1eAYuWd
-	 vW2vj8RSynmCTLD6hqstR0MTVjbaAacxXi/J7Z6TKN4HHBAdL1lZcWY9vDU6Ed4Eh0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736559;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:In-Reply-To:
+	 Organization:References:Date:Message-ID:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:
+	 X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=Td9IlXHI7Yavn6OWLWyfE7UFI0G99hRcNmBvpNU0mhM=;
+	b=G27lR2P+zcsK7oBVY2nP+C1VdhkJ68V244yq2ZAPvuvGNwSI8YG52gTdiKpTWl0okfNw
+	 mE4aqZE7vxBBl06Z94gLzY+tlXMUat/+4UR6wONdSk+2oa5968Ds8AyP26O3uj0eCj6rl
+	 UqdCprMya70Q5xsmSTiM99GsuzYA+trF/DDN8lgiIZwNLPf/y4QuVhsLCNHfDyi2x0tL5
+	 bcgESD7fLu251jeDhVpgOdcA8m0Z5W3+5Vzma/F3n8o6P5IC9D6q5rUKaidN9SGxzgtTC
+	 O93JPbc7Y+8Pf9XR1hkW+v62BH7H+GMscm/nNP1QBylrA/hYtLAH11hE0nD4v34hQ3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N2r0hqek;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93403606A683;
-	Thu, 31 Dec 2026 13:29:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93403606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HhWfKKZr;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FMJTgYms;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HhWfKKZr;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FMJTgYms;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 187A5606A31F;
+	Thu, 31 Dec 2026 17:02:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 187A5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N2r0hqek
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E814B497;
-	Thu, 31 Dec 2026 05:29:43 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.83.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 827F43F85F;
-	Thu, 31 Dec 2026 05:29:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798723786; bh=Get2deloRMsCh7yS+K6oPir4kaG0Gk29/c3mQUGZZBU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=N2r0hqekCesTSVs06QE90Jj2RW7sthR2t2jolA7KBrecFK+Ifxx7/2M/Ll6IhELUx
-	 mRpG/Htrujtqw0XpSPeCZqtYORHPdrCnXYj0NXHrMoYBiI3VznhqVsVmpDg2AqmJkr
-	 wI9EkxuUtDSECudb5+2MaZOKVjFgpIBh9TMZKGe0=
-Message-ID: <7226259e-058e-4db0-b7ac-b00c679f4d06@arm.com>
-Date: Thu, 31 Dec 2026 13:29:40 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HhWfKKZr;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FMJTgYms;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HhWfKKZr;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FMJTgYms
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 83B3F2240D;
+	Thu, 31 Dec 2026 17:02:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1798736550; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Td9IlXHI7Yavn6OWLWyfE7UFI0G99hRcNmBvpNU0mhM=;
+	b=HhWfKKZrC9qobc7jHYwSWDGgcTWtzzNfMROxgRrqpyFL36qBLXW5m1JhEs4+6//aVxPaZr
+	IDPb1rXj0vDnq0d0ugMAEEnyuxOYBL1aDWzM6Znpw9IqPlKGZZb/4XhhrPYGtKy5mCM6uP
+	v6WAEogjMh3CPTV5RfHMk4LPRBmT9qc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1798736550;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Td9IlXHI7Yavn6OWLWyfE7UFI0G99hRcNmBvpNU0mhM=;
+	b=FMJTgYmsKs3nlc/0GqqOVz1usnnVi7WQHn0nFT+LprQVjlx+rJxuqerXvvFFEuMZMfwumh
+	JXBwaxRGTMvkDdBg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=HhWfKKZr;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=FMJTgYms
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1798736550; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Td9IlXHI7Yavn6OWLWyfE7UFI0G99hRcNmBvpNU0mhM=;
+	b=HhWfKKZrC9qobc7jHYwSWDGgcTWtzzNfMROxgRrqpyFL36qBLXW5m1JhEs4+6//aVxPaZr
+	IDPb1rXj0vDnq0d0ugMAEEnyuxOYBL1aDWzM6Znpw9IqPlKGZZb/4XhhrPYGtKy5mCM6uP
+	v6WAEogjMh3CPTV5RfHMk4LPRBmT9qc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1798736550;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Td9IlXHI7Yavn6OWLWyfE7UFI0G99hRcNmBvpNU0mhM=;
+	b=FMJTgYmsKs3nlc/0GqqOVz1usnnVi7WQHn0nFT+LprQVjlx+rJxuqerXvvFFEuMZMfwumh
+	JXBwaxRGTMvkDdBg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E2788134A7;
+	Thu, 31 Dec 2026 17:02:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 4a8AI6WKNmsAYAAAD6G6ig
+	(envelope-from <krisman@suse.de>); Thu, 31 Dec 2026 17:02:29 +0000
+From: Gabriel Krisman Bertazi <krisman@suse.de>
+To: Alexander Arnold via B4 Relay
+ <devnull+alexanderjarnold.icloud.com@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, Borislav Petkov
+ <bp@alien8.de>, Peter Zijlstra <peterz@infradead.org>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>, Dave Hansen
+ <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, Kees Cook
+ <kees@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Elizabeth Figura
+ <zfigura@codeweavers.com>, Paul Gofman <pgofman@codeweavers.com>,
+ x86@kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, Alexander
+ Arnold <alexanderjarnold@icloud.com>
+Subject: Re: [PATCH RFC 1/3] entry/sud: add PR_SYS_DISPATCH_TRAMPOLINE_ON
+ core plumbing
+In-Reply-To: <20261231-sud-trampoline-v1-1-450f07bf57c2@icloud.com>
+Organization: SUSE
+References: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
+ <20261231-sud-trampoline-v1-1-450f07bf57c2@icloud.com>
+Date: Thu, 31 Dec 2026 12:02:27 -0500
+Message-ID: <87tsjt4c4c.fsf@cartola>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -53,61 +123,90 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH v3 0/2] arm_mpam: Free per-CPU error IRQ dev_id on probe
- failure and disable
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: james.morse@arm.com, reinette.chatre@intel.com, fenghuay@nvidia.com,
- gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, corbet@lwn.net, ruanjinjie@huawei.com,
- driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- dinghao.liu@sdu.edu.cn, guoshanqing@sdu.edu.cn
-References: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
- <azVjdRdFjqLpoUVm@ashevche-desk.local>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <azVjdRdFjqLpoUVm@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_TWELVE(0.00)[20];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	HAS_ORG_HEADER(0.00)[];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[icloud.com];
+	FREEMAIL_CC(0.00)[redhat.com,linux.intel.com,zytor.com,kernel.org,codeweavers.com,vger.kernel.org,icloud.com];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[alexanderjarnold.icloud.com];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -11.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 83B3F2240D
+X-Spam-Flag: NO
 
-Hi Andy,
+Alexander Arnold via B4 Relay
+<devnull+alexanderjarnold.icloud.com@kernel.org> writes:
 
-On 30/12/2026 20:03, Andy Shevchenko wrote:
-> On Wed, Dec 30, 2026 at 08:59:17PM +0800, Guangshuo Li wrote:
->> __setup_ppi() allocates msc->error_dev_id with alloc_percpu(), leaking
->> the per-CPU allocation both when probe fails after
->> mpam_msc_setup_error_irq() and when mpam_disable() tears down MPAM at
->> runtime while the platform driver remains bound.
->>
->> As suggested by Ben Horgan, patch 1 restores devm_free_percpu(), and
->> patch 2 switches __setup_ppi() to devm_alloc_percpu() while explicitly
->> freeing msc->error_dev_id with devm_free_percpu() in mpam_msc_destroy().
-> 
-> Can somebody explain why do we need this revert? Wouldn't be better to follow
-> the used pattern and add respective cleanup calls?
+> From: Alexander Arnold <alexanderjarnold@icloud.com>
+>
+> On architectures with costly signal delivery (such as x86-64, where
+> SIGSYS setup_rt_frame() saves extended FPU/AVX/AVX-512 state and calls
+> fpu__clear_user_states()), Syscall User Dispatch (SUD) incurs ~1.5-1.6 us
+> of kernel entry overhead per intercepted syscall even when userspace
+> avoids rt_sigreturn() on exit.
 
-You mean just keep the alloc_per_cpu() and add the required free_percpu()? Certainly doable but I don't know whether it
-is better.
-> 
-> Using devm_*() and cleaning it explicitly should be well justified. Is the
-> driver already using other devm_*() calls?
+Is the overhead solely from setup_rt_frame?  If so, could we have a
+faster signal delivery only for SUD that doesn't save FPU/AVX/AVX-512,
+by assuming the signal handler won't touch it?  I'd much rather we make
+signal delivery faster for SUD instead of adding the complexity of a
+separate return path.  I understand there are other problems for games
+with sigreturn but it is not clear to me what they are.
 
-devm_kzalloc() is used in at probe in do_mpam_msc_drv_probe() to allocate the struct mpam_msc. This allocation last for
-the whole usable lifetime of the driver. The complication is that the driver can become unusable until reboot as the
-result of an MPAM error (e.g. an MPAM error interrupt or a communication failure with the MPAM firmware). As this isn't
-a probe failure or detach the cleanup on MPAM error needs to be explicit. On MPAM error, mpam_disable() is scheduled the
-msc are added to a garbage list in mpam_msc_destroy() and then free'd with devm_free() in free_garbage(). The garbage
-handling avoids multiple waits for the srcu grace period. (The synchronize_srcu() in mpam_msc_destroy() is a mistake and
-I will remove it shortly.) This error handling strategy is more complicated then I'd like so if you have any suggestions
-on how to do it better they would be very welcome. Perhaps I could look into calling platform_unregister_driver() on
-MPAM error.
+Either way, I was asking Wine devs on another thread if Wine could
+implement their critical Windows syscalls semantics using eBPF. If that
+is at all possible, having SUD call an eBPF hook instead of jumping back
+to userspace would be a cleaner approach. 
 
-Anyhow, for the moment do you think it is best to stick with alloc_per_cpu() or it is worth reinstating devm_free_per_cpu()?
+>  static void trigger_sigsys(struct pt_regs *regs)
+>  {
+>  	struct kernel_siginfo info;
+> @@ -46,6 +62,7 @@ bool syscall_user_dispatch(struct pt_regs *regs)
+>  
+>  	if (likely(sd->selector)) {
+>  		if (unlikely(get_user(state, untagged_addr(sd->selector)))) {
+> +			sd->on_dispatch = true;
+>  			force_exit_sig(SIGSEGV);
+>  			return true;
+>  		}
+> @@ -54,6 +71,7 @@ bool syscall_user_dispatch(struct pt_regs *regs)
+>  			return false;
+>  
+>  		if (state != SYSCALL_DISPATCH_FILTER_BLOCK) {
+> +			sd->on_dispatch = true;
+>  			force_exit_sig(SIGSYS);
+>  			return true;
+>  		}
 
-> 
+From a quick look, this looks fishy.  These checks handle
+unexpected values in the SUD variable and the case where the pointer is
+invalid. Both cases are a bug in the application and not a dispatch
+attempt.  Doesn't make any sense to set on_dispatch here.
 
-Thanks,
 
-Ben
+-- 
+Gabriel Krisman Bertazi
