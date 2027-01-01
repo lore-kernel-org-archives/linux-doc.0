@@ -1,96 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798805766;
-	b=ZF1zcPb1IfIpOEHrsMtmN6ZugHv2ZwYIRfwsOO0i+AtbzBYc8sIVcTZAqrVm75udly/G
-	 55rRBA8D/Hkh7Ka0d3hAMB1R5a+vajUVsEl/y6qWMdLaS8+03QNETAKYmht8cmOakYL7B
-	 2Xx+qGx8iB8ZW/GRavhir3fMM6mg6Ih5uMBUJu+0XYJ9fSH2kJID3XfhJpLSFug0Ivve+
-	 2vcSEvnLCNPVtdf8CuMZTZp0XjRzNhCORhmDeBxeg3bbq6FwGTy19SBoidTQEb+Dg00BV
-	 7N7bC75/BRPCyvIkPYMzJ3npFK21NmBfZYRXqHnvWO29McQoIo4I8ZOMuqZv42sG8vQ==
+	t=1798816872;
+	b=s6SUxfROd52caW8KO2gfwxP12z0vzRcDRQh7iwtxNo6VwCbXxJd+kyU8oWl8xdQY+qOW
+	 KrKvpkjSlh1nvyx4tlWGVNZL9ubYjOK4OIeQvd/nlMdh2mvw9d+Pcbd/K3774ZznyIRMY
+	 fpGSrvS/7M3QOsMoc8JrDa5+iWb2b2Uc/xrOKvrJHsESGGLA0FaNHyafDXwxHZXwHu3M9
+	 KiP/9U42DxGTU520CYdmmGO4OWlsr8a6zJb4VnuCy897cHq1PVLsKtAsqBaEhq2y1uSUE
+	 +E44GjZw6ObcppVDVhag4KqXiaES7b8vkVBw0GryGf7AuwoCpcP1OkarR/7GVIj8h7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798805766;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+cyg+0AXG/PmwOrMn/f2WIt4cOBlay13ne0rTbVeICE=;
-	b=bLymgcVitstdnpQAMMAFpK9+ffpWze63KjNxxXklZyu8u+Nx399oB8DSL0ZAJ2gEsYqX
-	 28Ztub7GOLVakWxKEMHoKPVU2KDbSsCsXka1Oi328nBO0YGnjagQ7bh30J0eUx+/YZZod
-	 OAcFHF0p9nbRM14KH8dJskQSTDkqeHnBRmKXM8ILVOwwJUl420lHMq1YinCStGByYY9Ee
-	 9ItLBQUBFcZQrInDdHaT6APhN9deIPi8S/SSXw0+gRlieDYxEXlpOGbvMeOcQUeqPvOeP
-	 r2DERZ597xRXAaBB+WRL7jcVe4SFmUjpihSVnJgEhZ3FEWAUG5qwzZaJIGY1h1hyhsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798816872;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
+	b=LkMtBkswL87IOaOkZrsJlIdxh8bI6qk7z095zET96BwNVTiR9feb3tEN1uUuzC8dk+gE
+	 bTiTI8/XIxSpoFW8mtnDs8x5onhPWwNmYN4bih8QtMbl7UvknbRhkiQR8w7QditPkQcNL
+	 JjAZdMRsa4LxvNicvXOindj8C001/Y9FoikQq561nUorlTrRF5xM67HjXyz3vCV1aUZS3
+	 n5GdYrwhJFZWce3TBfXL/6JxOmynXFRXOZfqiB+ZpzTm8L4LWNIVofXj99d665b/DIxKk
+	 vQ02vpGdINjL8fqUmgRuHzcZ24FY2OEeo++ffuRni6pTObQOVQJs2mqBvpm43YE3Z5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K3OQdaKk;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D78606A684
-	for <linux-doc@vger.kernel.org>; Fri,  1 Jan 2027 12:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D78606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4C3606A31F;
+	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K3OQdaKk
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so4545426a12.3
-        for <linux-doc@vger.kernel.org>; Fri, 01 Jan 2027 04:16:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798805766; x=1799410566; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+cyg+0AXG/PmwOrMn/f2WIt4cOBlay13ne0rTbVeICE=;
-        b=K3OQdaKkXnUPgQ7PgguHGWCp0UfDRCUOaNfwzqa6TnRkx2gtCSxVU+FmmZslCCeQrp
-         nODF4+v/9HDdUbpY1sIuCXhC0+KCJLQRmMZ1AtmzdnV41X0KHMvv0XsdfGlyBcm7/fUe
-         GxhVCoBT3qXe1s6K1obpY7Srq1tzT98PeqdJ9eRDDUCMC6wX/KK0Y1aecJdwz9dOjHj1
-         kag22sECWpdk6wpT/w3mPV14KbC7WUEoN8W1R5gG3qDMAmAvjI5KdYutiQf8zJBmIqbp
-         pIaqLZwIT1sogS5shEMUiUvDkOSBgNPJCP0sRk3RRWrBJQ3AqlkwJaQ9d3MDWt8nnBkA
-         e6tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798805766; x=1799410566;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+cyg+0AXG/PmwOrMn/f2WIt4cOBlay13ne0rTbVeICE=;
-        b=EUdrALo07neXBjkxVnsgmNp8oU2Ri8Aqu9DaILSRWes2TpAMVby0wdhkQSCeLsvOi+
-         FG9KffZDL0cslEhukZYFQZxBjC6zZo9pPgwEAmbi7yAqcucTTjeYlx84i3xnCGOnZV3S
-         7jOyD6MZ5W8xuR6fBNg5EOyNPARhbLvKxFWkZV6eFZx8o9kqUOP1Vr2mbbwaW+y+9Dtd
-         lo3uHIzF4aRNzoHcKrk+Y2mujOm1IZlRJ1WqulkqFY8p91ATs8y8VJovw/gh1v807qAn
-         c1FmfK/8XUDzKOrcwHfwgxGdPwqmOGO4CASiRd3TPyb4N4uTlZvpcH7/jR1sjciFwuFF
-         3cgw==
-X-Forwarded-Encrypted: i=1; AL+hErGHGeCyISx372nSwqHkzN59uughcCqnjOVhG0DJtBCL4rIiAg+5m+AJ5EwsXSb0Wc8J4Zxa5NXqYhY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFx7tXl3bgVNyeA7+CdoXSN/i1cKr5lG1OhwmzzRdByHiSiRjR6
-	kUIP77ok5Q12r7Y1aCsbxa4tmXj/3+fNVwNbEOe5+YC+xhdFwrFi6BRS
-X-Gm-Gg: AZFdTZdLFvH56eE9XHAMXNMomqjJ45sY6xbD0SXMuFSrD95CDns6f8t1AwliYz4DEGO
-	+WlwgdcXZXI79bsTYufKCJR1bQd9CJLi2IGmbj8f94kGzUpHB+OrJch+4/uFc7A7bI0eKR9FrkC
-	jm0Og9W+nw86v66bXcVcpWit7nVqIIrDX5SFwToKcaxeT+5VTrnIe/RlDzGzin7JmK8X4RfwJLK
-	TVq5B7xNLiP0CM32OPlngf6A8M7vhN2Ml6eItVCc3O8qMsg9e3jsUEvgq/RGaYm2nlhjXtiinq+
-	fE+dgNz5gVVcfXQljg0ZRfNEcJLAI5eAwrU8jeV1wQhLFGXTzjrxKnf+CCfmA0Vp5QNuia3WlZF
-	v9N4sTJccX/NFZNQs3hQmUtoUwjHqO6m29X1V//i6zN1c53hvz0XYjNA+RpVsVZWGvYGJew66yz
-	JOrbTNLhG3W0QZw0UOKm3IacN7jioVYlbfzVffXqXPFBLBJktjN5KZGgFEB5armKr8FTysMyy16
-	pfsFPKh6wXWm472KlCmJ82SwUOBVVYzVFxuQ+YdiMu8U9QFvKce705DzDIKvrkk1dOcXu80IWnt
-	GX3dqyK+Azrj2HYETjXjxweUQr4tlGVwTS7BuWHPCXQ2VIT4Q5tIk8Qj3Dw1eOWt
-X-Received: by 2002:a05:6a20:a124:b0:400:b04a:1798 with SMTP id adf61e73a8af0-430ddd05893mr29292865637.64.1798805765411;
-        Fri, 01 Jan 2027 04:16:05 -0800 (PST)
-Received: from localhost.localdomain ([112.10.199.210])
-        by smtp.googlemail.com with ESMTPSA id 41be03b00d2f7-ce41d156767sm27545810a12.21.2027.01.01.04.16.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 04:16:05 -0800 (PST)
-From: Qijun Xie <xqjun0315@gmail.com>
-To: linux@roeck-us.net
-Cc: linux-hwmon@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzoW75xL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAD61F000C4;
+	Fri,  1 Jan 2027 15:21:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798816872;
+	bh=6VzCKz/Nxu/wKBBFnZD8PhCMQHTz1SiUcPFJco9oaJM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZzoW75xLluKlCAfoUDuvCHYNFB1ELMtrZtNRwY2s/6H3UZmk9UNB441Zm742nlryq
+	 lU2VFlCQUf7fv6BdpmLKfySjdREqfko7m/mCjAuWJvSNhCvEdV1nZj26P26vYhIhu/
+	 yiQP55k/uhXl6Xxe9TfCY+PUQhbVzKZB25P6NjS0Uw+VbQAnWBVeeRUhepyPLNxfbn
+	 axPiLvljVnkhWiJoEylN0ut1Elipi4GaAH5E1mx2rCppF+oNwdiWbrH2aMlRbwP3TG
+	 PPrDPWIgbCNZoY/v6qhQXHHwaoqDBtV7WlGwxze02YueIX+7XZl1c5V6pvHKFD5XNG
+	 4/Rcni+K4rJkQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xjeRJ-0000000GssJ-2n5G;
+	Fri, 01 Jan 2027 15:21:09 +0000
+Date: Fri, 01 Jan 2027 15:23:26 +0000
+Message-ID: <87h5fsf95d.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Haseeb Ashraf <haseebashraf091@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev,
+	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Quentin Perret <qperret@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	D Scott Phillips <scott@os.amperecomputing.com>,
+	Zaid Alali <zaidal@os.amperecomputing.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sean Christopherson <seanjc@google.com>,
 	linux-doc@vger.kernel.org,
-	nmalwade@nvidia.com,
-	thierry.reding@kernel.org,
-	nicoleotsuka@gmail.com
-Subject: [PATCH] hwmon: (ina3221) Fix update_interval writes with averaging enabled
-Date: Fri,  1 Jan 2027 12:15:58 +0000
-Message-ID: <20270101121558.953968-1-xqjun0315@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3 1/4] KVM: arm64: timer: Don't report an unexpired timer as expired
+In-Reply-To: <20261230091347.346701-2-haseebashraf091@gmail.com>
+References: <20261230091347.346701-1-haseebashraf091@gmail.com>
+	<20261230091347.346701-2-haseebashraf091@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -99,95 +90,132 @@ List-Subscribe: <mailto:linux-doc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, linux-arm-kernel@lists.infradead.org, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-With three channels enabled and samples set to 4, writing 2 to
-update_interval selects 140 us each for the bus and shunt conversions.
-The resulting interval is 840 us and reads back as 1 ms. The same
-request with samples set to 1 selects 332 us, giving 1992 us as
-expected.
+On Wed, 30 Dec 2026 09:13:44 +0000,
+Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
+> 
+> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> 
+> kvm_counter_compute_delta() returns the time left before a guest
+> deadline in ns, and 0 means that the timer has expired:
+> kvm_hrtimer_expire() raises the interrupt, read_timer_ctl() sets
+> ISTATUS, and kvm_bg_timer_expire() wakes the vCPU.
+> 
+> cyclecounter_cyc2ns() multiplies the distance by mult in 64 bits. When
+> the deadline is further than 2^(64 - shift) ns away (about 37 minutes
+> with a 1GHz counter), such as an all-ones CVAL, the product wraps and
+> the result is the remaining time modulo that period. This is only ever
+> too short, and the callers cope by checking the deadline again and
+> rearming the timer. But it is 0 when the distance is a multiple of the
+> period, and the timer is then taken for expired. With a 1GHz counter
+> and an all-ones CVAL this happens for one counter tick every 2^41
+> ticks.
+> 
+> Without a wrap, a distance of 2^32 cycles or more cannot convert to 0
+> ns, so a 0 for such a distance is a wrap. Return the longest delay
+> cyc2ns() can express instead. The timer then fires early, as it already
+> does for any other far away deadline, and the callers check again. Every
+> other result, and the fractional ns carried in ns_frac, is unchanged.
+>
+> Fixes: 1c5631c73fc2 ("KVM: arm/arm64: Handle forward time correction gracefully")
+> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+> ---
+>  arch/arm64/kvm/arch_timer.c | 17 ++++++++++++++++-
+>  1 file changed, 16 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+> index b2c5ba4..f18c0f1 100644
+> --- a/arch/arm64/kvm/arch_timer.c
+> +++ b/arch/arm64/kvm/arch_timer.c
+> @@ -245,12 +245,27 @@ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+>  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+>  
+>  	if (now < val) {
+> +		u64 cycles = val - now;
+>  		u64 ns;
+>  
+>  		ns = cyclecounter_cyc2ns(timecounter->cc,
+> -					 val - now,
+> +					 cycles,
+>  					 timecounter->mask,
+>  					 &timer_ctx->ns_frac);
+> +
+> +		/*
+> +		 * 0 means "expired", but cyc2ns() can also return 0 for a
+> +		 * timer that is far from its deadline: it multiplies in 64
+> +		 * bits, and the product wraps for a very distant deadline.
+> +		 *
+> +		 * A distance of 2^32 cycles or more cannot convert to 0 ns
+> +		 * otherwise, so 0 here is a wrap. Return the longest delay
+> +		 * cyc2ns() can express instead. It is shorter than needed,
+> +		 * but the callers check again when it expires.
+> +		 */
+> +		if (ns == 0 && (cycles >> 32))
+> +			ns = U64_MAX >> timecounter->cc->shift;
+> +
+>  		return ns;
+>  	}
+>  
 
-The INA3221 updates its output after each measurement. The averaging
-factor scales the difference between the new measurement and the
-previous output, not the time between updates (TI SBOS576C, sections
-7.4.1 and 7.4.2.2).
+If 64bit arithmetic is the issue, why can't we just use 128bit? It's
+not like it is a new thing, nor that it is so costly on any
+architecture from the past 20 years. Even the VDSO uses 128bit
+arithmetic for this exact purpose...
 
-Stop dividing by the averaging factor when programming the conversion
-times, matching the existing readback calculation. Keep the conversion
-from milliseconds to microseconds and correct the documented formula.
+My intuition is that the following hack should solve this particular
+problem more elegantly.
 
-Made with an AI coding assistant, reviewed by the submitter.
+	M.
 
-Fixes: 023912dbb80f ("hwmon: (ina3221) Add voltage conversion time settings")
-Link: https://lore.kernel.org/r/20221108050029.24576-1-nmalwade@nvidia.com
-Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
----
-Ninad Malwade previously pointed out the extra divisor in the linked
-thread. This version retains the factor of 1000 that Thierry and
-Guenter asked about.
-
-TI SBOS576C, section 7.3.2.2, describes when the averaged shunt value
-is updated. Section 7.4.2.1 gives the duration of a three-channel scan.
-
-With three channels enabled, setting update_interval to 2 and then
-samples to 4 gave CONFIG 0x7297 (2 ms). Reversing the writes gave
-0x7207 (1 ms). With this change both orders give 0x7297.
-
-Tested in x86-64 QEMU with an emulated SMBus adapter, not on physical
-hardware. For all seven nonempty channel masks, eight averaging settings
-and requests from 0 to 50 ms, checked the CONFIG word and sysfs readback.
-The number of cases selecting different conversion times from samples=1
-for the same mask and request fell from 2440 to 0 out of 2856.
-Also built the driver with W=1 on i386 and arm64.
-
- Documentation/hwmon/ina3221.rst | 6 +++---
- drivers/hwmon/ina3221.c         | 4 +---
- 2 files changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/Documentation/hwmon/ina3221.rst b/Documentation/hwmon/ina3221.rst
-index 8c12c54d2c..b47843f989 100644
---- a/Documentation/hwmon/ina3221.rst
-+++ b/Documentation/hwmon/ina3221.rst
-@@ -53,7 +53,8 @@ curr4_crit              Critical alert current(mA) setting for sum of current
-                         value for their shunt resistors)
- curr4_crit_alarm        Critical alert current limit exceeded for sum of
-                         current measurements.
--samples                 Number of samples using in the averaging mode.
-+samples                 Averaging factor. This controls the weight of each new
-+                        measurement without changing the update interval.
- 
-                         Supports the list of number of samples:
- 
-@@ -61,10 +62,9 @@ samples                 Number of samples using in the averaging mode.
- 
- update_interval         Data conversion time in millisecond, following:
- 
--                          update_interval = C x S x (BC + SC)
-+                          update_interval = C x (BC + SC)
- 
-                           * C:	number of enabled channels
--                          * S:	number of samples
-                           * BC:	bus-voltage conversion time in millisecond
-                           * SC:	shunt-voltage conversion time in millisecond
- 
-diff --git a/drivers/hwmon/ina3221.c b/drivers/hwmon/ina3221.c
-index 35aa255b8c..6a890d740c 100644
---- a/drivers/hwmon/ina3221.c
-+++ b/drivers/hwmon/ina3221.c
-@@ -186,11 +186,9 @@ static const int ina3221_avg_samples[] = {
- static inline u32 ina3221_interval_ms_to_conv_time(u16 config, int interval)
- {
- 	u32 channels = hweight16(config & INA3221_CONFIG_CHs_EN_MASK);
--	u32 samples_idx = INA3221_CONFIG_AVG(config);
--	u32 samples = ina3221_avg_samples[samples_idx];
- 
- 	/* Bisect the result to Bus and Shunt conversion times */
--	return DIV_ROUND_CLOSEST(interval * 1000 / 2, channels * samples);
-+	return DIV_ROUND_CLOSEST(interval * 1000 / 2, channels);
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index 93111161b7d39..82b2065110d95 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -239,19 +239,32 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
  }
  
- /* Converting CONFIG register value to update_interval in usec */
--- 
-2.47.3
++/* Yes, this is a copy of cyclecounter_cyc2ns(), using 128bit math */
++static u128 cyclecounter_cyc2ns_u128(const struct cyclecounter *cc,
++				     u64 cycles, u64 mask, u64 *frac)
++{
++	u128 ns = cycles;
++
++	ns = (ns * cc->mult) + *frac;
++	*frac = ns & mask;
++	return ns >> cc->shift;
++}
++
+ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+ 				     u64 val)
+ {
+ 	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
+ 
+ 	if (now < val) {
+-		u64 ns;
++		u128 ns;
++
++		ns = cyclecounter_cyc2ns_u128(timecounter->cc,
++					      val - now,
++					      timecounter->mask,
++					      &timer_ctx->ns_frac);
+ 
+-		ns = cyclecounter_cyc2ns(timecounter->cc,
+-					 val - now,
+-					 timecounter->mask,
+-					 &timer_ctx->ns_frac);
+-		return ns;
++		/* Cap the delta to the largest ns range we handle */
++		return (u64)min_t(u128, ns, S64_MAX);
+ 	}
+ 
+ 	return 0;
 
+-- 
+Jazz isn't dead. It just smells funny.
