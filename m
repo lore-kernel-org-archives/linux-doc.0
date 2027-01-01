@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798826644;
-	b=NUMW6UB8soGwAwzmRhMwXeHjoJgNWg8DwteseV3VMdv6XKXht0lIslBkzKs9WUvuaZ1a
-	 uwy0H5NFpiOEE38u8OB+Pq3WgKlNkKXpo/kqICKP9d2nMA2d84H90FPODPKd+gmIb5fhM
-	 EhmbgpM3IpMOKSDxhWL1N86AqBuocW2nLwvTu9+jVQzyFMosH4JzOo5bi8SKVFvwFp1is
-	 S5cPKWti4n3XkBTjr2uN3NomFdmpjDUtGxEZeEIUbEDLdQxgJKOXLcDEw+u170de+G5S6
-	 xKdotXrT8w8hMxxvY9ZqPG9eHwm7Vb88U2rFohRGcT+brfhzl4+uPiTFxLDtXz4g+Pw==
+	t=1798835400;
+	b=g0oYOePxRTYPEMzgssjcZjyB4glNxDdJFc4uYeqvDb/G78L59MEaQC1WcSQD18zJ4oLk
+	 fQ91/kpqnQevQ7gyn34aznSlHjln+fsYP5/tyTG5hRGbbuFFT5sHzlQOlwLOYGeuVhLqy
+	 r/8a2KzF8mLt8Hw/A4vDkFpDbxu0QYwIvm3HaLHmXL939b8bsVL7FUyrRxHUUkaOG6rEz
+	 /+Uf2gqSYiydBv74XDSK54j0emqNz1cheYSNbsYHf80ZmH+FH1KnKohiBijyvA2pgpE9O
+	 o1hNUhzzD2oVXjY51+KuoXqogd90DQuKyJYVXaKoVJZZ4kdKFyZFU6aBlJLrUwvoNOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798826644;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KdNgSiXMWV/tv/Cm9ntbZG5X6/Nb1lwNyPz70sQyDe4=;
-	b=1CWMqZmXcO4V19UVkHJWoA1PX03dcpN2YiW0dHtOyR3CVpFX5Qn6HaHmN/n0IcMieIwQ
-	 +/4iuw+lsCmFsWBSWsR4m1c359DoE8/oWi2ZUAPYXg835mQzrxa4DM+v6ppuhvU6llMy2
-	 g38TihxSXzPapHvusLOk93QTf1OaN4juybNf0HTRwRuDmGdwraAPVY8hMQuZjF/1871VK
-	 Xcyvmd+/EwxA9mmcyW4P7BjeSGZKqOTutwTw9T4+UCt/sMbK05vvQ3Vf4Er/SKuHtFxEc
-	 ZPceqFMJUkroGUKYnwJgur1I1IXpHtUvK85It7yMtXMb4uV0pgdI41zMlS04sEBWTyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835400;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=ys9rJK7zYvBjnYzNIJ+RTFdVfHsxVjKyVhKMLUiIzl4=;
+	b=AeQ/3tuiSMvGgBDdqsCsUYXLE+74YUk7TwuSvZHpKQFFuFZ8ea0R9+aPKc6O2KwkvDIg
+	 s1jf3aeeCqMfxPatJkM9b5JKIF0F7FBXC9k77+qEF90wxR5SHk0+OiPkYh2ezLzOQLGxM
+	 /e3FPxO6WvOIuU+i3830JmExtMrhpi3FHUZv61tpob4Gj6vAZ7Z6f+yW4xOrBELmtYg/n
+	 wBYRwsS3c574RsqPH8E2FHbbFk0WGhjvELSn3vQ8QwQJi0qZbWd8UaxH8as47DQpLzaDB
+	 ZjwuX9J/Wkk88YDwvgUKGTBgkwnIRvgTpVHDaDnWfIBekIqy2e/o7XlJTerK7j1wn4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XaIIGqBi;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=reusswig.codes;
+	spf=pass smtp.mailfrom=reusswig.codes;
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b="QA6TNI/4";
+	arc=none smtp.remote-ip=185.70.43.170
+Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3399606A683
-	for <linux-doc@vger.kernel.org>; Fri,  1 Jan 2027 18:04:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3399606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBEA606A68C;
+	Fri,  1 Jan 2027 20:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FBEA606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XaIIGqBi
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso6529264f8f.0
-        for <linux-doc@vger.kernel.org>; Fri, 01 Jan 2027 10:04:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798826642; x=1799431442; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KdNgSiXMWV/tv/Cm9ntbZG5X6/Nb1lwNyPz70sQyDe4=;
-        b=XaIIGqBipWmLs6ZkWmPlTdGy+wHHoYhr4eobOarOdZ9ceOu79RHaDK5iiPRnv5lqRe
-         MPy88K8nef8V/YbA91Cg4IJhk6wtPbMZfvaP/SCSIXtBj4jeotZFGkSuskS1xVCzdhuv
-         SFDWcHkMqoIzpXfyj5vSkXY/Rbx7pJb3vcyzFJB9cvEjr65F+xv/URNyesDs7BS/FBfw
-         tNc0J5wORZ7aIoJ7iBGdg9VrEA6ApuJbjH6Rt5aYkZ1t6uxJpo9vht+Qt4g/5fsQKLA8
-         zDWmn+4y3asJhYffq6Rk0GUcHHi3Z90tDmZllauOgs6e1RrD8Wrjh4IMaCvNNMCQKKy/
-         YO6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798826642; x=1799431442;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KdNgSiXMWV/tv/Cm9ntbZG5X6/Nb1lwNyPz70sQyDe4=;
-        b=MRSzzEQXhBgzREXGpNfTRZsxXBmGO5NjyDzb0Ehwd/iRWPswLn+zG5iFxBwkI2e2dx
-         9S+r4LFJibW0YKPSN8W4OVpDRAMF233h30wKLA9FfHkbY7mro0FOlN1+AI+JzTP6WjJD
-         g/iRIPzdvoFisAouBRByGd3vIZ/mxWmfw9EFRlfQMKFSVKytoP8DeaGq5mAO+ngcjmUO
-         M0jE4hYYa5w46X7yTnH/od5naLFPDbSmTFwKBzoFPLaZrRSFGYuPRPaakNCReVXpZ8rp
-         R56Xq7rrW2HNPZfSKRqAdbtrSF7qplU6X1qlXnhMtzKqkW5iPUIWT6bQEMuopfW6TmAQ
-         Hg3w==
-X-Forwarded-Encrypted: i=1; AL+hErHKcVDzEjmdmLNHeBvv+6ejr37n3HhpmgwS9cyyUL/ljQ38g7tZPLraswmsPJ6Alqi1z2APguEk0hw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGhobzg95HKfNeaBZiE1iNT6iaDdf3geyyO4vjTy4nsYSBwfEx
-	2Ho0erJudjQBU4z0EfKzBMU4LcQjkWBXSJl2aMrwGc+fOK++UexeQjY+
-X-Gm-Gg: AZFdTZe7N2SttOEcvzBG9tyRmaEVvsuQLiB1I1DZpEv59U189iGxWKB+cHGQsADvQ/Y
-	LLSMXAUK9BGxqQ0ywqklR7Q2q4HRxkaAUdLyVoYPeXKjt+Co8cNTc38mJtmegM0YYUWgK8ejLb8
-	m3BTV6C3Y/RNhAyY9zBuMdrnFu/QlDJyQ99QbrSEu2k0FuMQnufJIxbHuNhLsUU59hkp+dTQRUv
-	DcxIbMdwzmFT/BuzyTOloBsoAe2yBi2WHypRvmpJ/mD04lqguD+DyYQPx1YTBpXBpojDMkNKUaW
-	ewdnercyPSLTjTTb0TedbbXD1jrkv/EDtroHKB5hbWl7AuFakHBeLGdFP/R1WQ+sayxAoXlt/kl
-	TunEvHPo0kD/ig8xayw3z+Qv4KEz6b+VAWY3lut4/wdmuDSZ/JGACuCluCWwnmV28whhPGf7eYG
-	1zpw//jlzUCB9RG+U4MLsRGf+SDzyzajiUwmPZ0Qopg6/1U4ofbTOeM5DDJ4+oHjCq8lQh+popu
-	CxGhcaP8OGFmDhF6S8AJ4TexM6oy7wpnklmhuWDa28HNeP8mgC9Qsts/tMbRbJMBOLSpY5jWroW
-	vBnqp3KV6n5bKoavpy+yL3zbqkmakKsRqwHCiILHJK6/dgNmCEdMbZlm00pYqNrp4T2Ru/KWzMk
-	3vAvFQ7Mz66Ls5h70/N/s
-X-Received: by 2002:a5d:5f88:0:b0:4aa:e105:381a with SMTP id ffacd0b85a97d-4f00e1d6a2emr53500399f8f.51.1798826642318;
-        Fri, 01 Jan 2027 10:04:02 -0800 (PST)
-Received: from scxry (mm-173-40-215-37.mfilial.dynamic.pppoe.byfly.by. [37.215.40.173])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm60576776f8f.45.2027.01.01.10.03.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:04:01 -0800 (PST)
-From: Ivan Yanush <vanaanus45@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: tony.luck@intel.com,
-	reinette.chatre@intel.com,
-	x86@kernel.org,
-	ben.horgan@arm.com,
-	Dave.Martin@arm.com,
-	james.morse@arm.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org
-Subject: [PATCH] resctrl: Fix occupancy paths in monitoring examples
-Date: Fri,  1 Jan 2027 21:03:45 +0300
-Message-ID: <20270101180345.42578-1-vanaanus45@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=QA6TNI/4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
+	s=protonmail3; t=1798835396; x=1799094596;
+	bh=ys9rJK7zYvBjnYzNIJ+RTFdVfHsxVjKyVhKMLUiIzl4=;
+	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=QA6TNI/48DvAOm/Fdulkhoovc1gz4IDu/zNs58hpGUKDLFAGE7mfGYC0YORJYbIu4
+	 8pVP7r5u0XSepqR9aVfYu+H3PvXp7mJ89gvAJvjr2qGqImcleC6YXN05XrmXMYipx4
+	 0caeV/so7eEtaw9uEU3BeWj8tkYoRAR6sJF9LSmdsY1U87bo3NeW0rB1h7WKTxz+ix
+	 oq0/G8ibg0Jgwp4gB/fs/gU9B4TGwvi21XNhi9YGnrEMQ4YVr7c1wEvR+ZQrLaiFtY
+	 1BLKgn0zjACz6GcRku8O31DLvgw+mxRrB2KqLf4xPFkFdamD0MwSfqcrtSSa5pgDtR
+	 yu+lYIbWwkMvg==
+X-Pm-Submission-Id: 4k1FmG5mXCz1DDKv
+From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
+Date: Fri, 01 Jan 2027 21:29:00 +0100
+Subject: [PATCH v3 01/12] KVM: nVMX: Allow CET entry/exit controls with
+ enlightened VMCS
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -105,65 +59,219 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20270101-nested-sss-v3-1-ec62e7267cd1@reusswig.codes>
+References: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
+In-Reply-To: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
+To: Sean Christopherson <seanjc@google.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Jon Kohler <jon@nutanix.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Chao Gao <chao.gao@intel.com>, Maxim Levitsky <mlevitsk@redhat.com>, 
+ Vitaly Kuznetsov <vkuznets@redhat.com>, 
+ Panayotis Katsaloulis <panayotis@panayotis.com>, 
+ Nathan Sawyer <nathan@nathan2.com>, 
+ =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8022; i=dennis@reusswig.codes;
+ h=from:subject:message-id; bh=T9LiE7GoVwVVN5qiE9BxcdzfYXW9bQxTWv1dEfO6zm4=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAyvKRQFuoAW3XkaKIk3hIF1/ZhkySRctmubU
+ 0YFK3fj2+KJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMrwAKCRBgbnKEZUxr
+ ghOuD/4kP9Rmk6U8kqnaGS0Z8m36ghCx94SCAuxZV8LtjbjyInZ7rTyp6JgWhdYXBIfQuf+xCdS
+ GAG+Z+BnUXFVFCTBo7zB3Awk9WA5i9h6bbIpMnewsENR7bPtMLZ20/DtC2KQleDpe1b/3tH2fnh
+ dAGQS5KzYXoTJkpd5DZXXZjdaV4K7Rqx6rih2p2Nira0tYJFck+r0VlwC6ceo9DLK8YDSbCTEaR
+ Oh6uppHqUXmfebXpXhoMif1mQ1Hs1u6VpMJLH7Wk4n5pzxY1SNazUGBCamza765X+Of+6S06mJ8
+ IRqjhuIlB7NnYrJdoGTZoJaCDikCJPTWHzUEM2pK+Uz+tCuKleKJu17K6/HDkHiUC5NGehFnZCx
+ AFTfR9QUTfYUHUh0aveu8oRWBA7zFsSg2ztMxB0yyiLikLLxIr/dkx9/fh/+hK7TF8aHj7fZV7J
+ LtPbzAcMr08HzzoQuixDFXggQAeGoToKYC09fxs3k/tG2TD/CMp1kV26ENTi+CQjdkco3Mwphfi
+ Fbad7U+ARPEm88GnvP3YvwFoSFuiiRMgIbyY6OAskHSE3wF6p1p/9ZosBM/QaN6rGzxMSnDxwMx
+ KdEbvCnZXcgnkCpVEzmYNIfVMZMDoXVF1ffD6KASF+YDFANRuPp5XFFSl2l3edbWn2cRCHD7jfh
+ cePF0LKSH9fy2Tg==
+X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
+ fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-The examples for reading LLC occupancy use mon_l3_00 in two paths,
-while the L3 monitoring directories are named mon_L3_XX. Four paths
-for child monitoring groups also omit the mon_data directory.
-Following these examples therefore fails to find the counter files.
+Since commit 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS"), L1 is
+offered mode-based execute control also when it uses the enlightened
+VMCS.  Windows Hyper-V then enables CET for its guests and needs the
+VM-entry and VM-exit controls that load CET state.  With eVMCS,
+nested_evmcs_filter_control_msr() hides them from L1, because they are
+missing from EVMCS1_SUPPORTED_VMENTRY_CTRL and
+EVMCS1_SUPPORTED_VMEXIT_CTRL, and the CET fields of the eVMCS are
+neither in vmcs_field_to_evmcs_1[] nor copied to and from vmcs12.
 
-Use mon_data/mon_L3_XX consistently in the six affected commands.
+Add the CET fields (GUEST_S_CET, GUEST_SSP, GUEST_INTR_SSP_TABLE,
+HOST_S_CET, HOST_SSP, HOST_INTR_SSP_TABLE) to the field table, using
+the clean-field groups of the entries that were commented out, copy
+them in copy_enlightened_to_vmcs12() and the guest fields back in
+copy_vmcs12_to_enlightened(), and allow the two controls.
 
-An AI coding assistant helped identify the issue and prepare the patch,
-commit message and verification script.
-The paths were checked against the directory creation code and tested
-using a temporary directory hierarchy. No hardware test was performed.
+This alone does not make Windows boot: Hyper-V also needs supervisor
+shadow-stack control for nested EPT, which is added later in this
+series.
 
-Fixes: 1640ae9471ae ("x86/intel_rdt/cqm: Documentation for resctrl based RDT Monitoring")
-Signed-off-by: Ivan Yanush <vanaanus45@gmail.com>
+Fixes: 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS")
+Reported-by: Panayotis Katsaloulis <panayotis@panayotis.com>
+Closes: https://lore.kernel.org/kvm/58dcd595e3187d335e103a042d196cb7@panayotis.com/
+Tested-by: Panayotis Katsaloulis <panayotis@panayotis.com>
+Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
- Documentation/filesystems/resctrl.rst | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ arch/x86/kvm/vmx/hyperv_evmcs.c | 24 ++++++++++++------------
+ arch/x86/kvm/vmx/hyperv_evmcs.h |  6 ++++--
+ arch/x86/kvm/vmx/nested.c       | 31 +++++++++++++------------------
+ 3 files changed, 29 insertions(+), 32 deletions(-)
 
-diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-index b52795e03..b1110057c 100644
---- a/Documentation/filesystems/resctrl.rst
-+++ b/Documentation/filesystems/resctrl.rst
-@@ -1701,7 +1701,7 @@ fetch data (data shown in bytes)
- The parent ctrl_mon group shows the aggregated data.
- ::
+diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.c b/arch/x86/kvm/vmx/hyperv_evmcs.c
+index cc728c9a3de5..f00e4edf1e6c 100644
+--- a/arch/x86/kvm/vmx/hyperv_evmcs.c
++++ b/arch/x86/kvm/vmx/hyperv_evmcs.c
+@@ -128,23 +128,23 @@ const struct evmcs_field vmcs_field_to_evmcs_1[] = {
+ 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
+ 	EVMCS1_FIELD(TSC_MULTIPLIER, tsc_multiplier,
+ 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
++	EVMCS1_FIELD(GUEST_S_CET, guest_ia32_s_cet,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
++	EVMCS1_FIELD(GUEST_SSP, guest_ssp,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
++	EVMCS1_FIELD(GUEST_INTR_SSP_TABLE, guest_ia32_int_ssp_table_addr,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
++	EVMCS1_FIELD(HOST_S_CET, host_ia32_s_cet,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
++	EVMCS1_FIELD(HOST_SSP, host_ssp,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
++	EVMCS1_FIELD(HOST_INTR_SSP_TABLE, host_ia32_int_ssp_table_addr,
++		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
+ 	/*
+ 	 * Not used by KVM:
+ 	 *
+-	 * EVMCS1_FIELD(0x00006828, guest_ia32_s_cet,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
+-	 * EVMCS1_FIELD(0x0000682A, guest_ssp,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
+-	 * EVMCS1_FIELD(0x0000682C, guest_ia32_int_ssp_table_addr,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
+ 	 * EVMCS1_FIELD(0x00002816, guest_ia32_lbr_ctl,
+ 	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
+-	 * EVMCS1_FIELD(0x00006C18, host_ia32_s_cet,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
+-	 * EVMCS1_FIELD(0x00006C1A, host_ssp,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
+-	 * EVMCS1_FIELD(0x00006C1C, host_ia32_int_ssp_table_addr,
+-	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
+ 	 */
  
--  # cat /sys/fs/resctrl/p1/mon_data/mon_l3_00/llc_occupancy
-+  # cat /sys/fs/resctrl/p1/mon_data/mon_L3_00/llc_occupancy
-   31234000
+ 	/* 64 bit read only */
+diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.h b/arch/x86/kvm/vmx/hyperv_evmcs.h
+index 052b62b8ed8e..a6e9210e4fa5 100644
+--- a/arch/x86/kvm/vmx/hyperv_evmcs.h
++++ b/arch/x86/kvm/vmx/hyperv_evmcs.h
+@@ -104,7 +104,8 @@
+ 	 VM_EXIT_LOAD_IA32_EFER |					\
+ 	 VM_EXIT_CLEAR_BNDCFGS |					\
+ 	 VM_EXIT_PT_CONCEAL_PIP |					\
+-	 VM_EXIT_CLEAR_IA32_RTIT_CTL)
++	 VM_EXIT_CLEAR_IA32_RTIT_CTL |					\
++	 VM_EXIT_LOAD_CET_STATE)
  
- Example 2 (Monitor a task from its creation)
-@@ -1721,7 +1721,7 @@ below is monitored from its creation.
+ #define EVMCS1_SUPPORTED_VMENTRY_CTRL					\
+ 	(VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR |				\
+@@ -115,7 +116,8 @@
+ 	 VM_ENTRY_LOAD_IA32_EFER |					\
+ 	 VM_ENTRY_LOAD_BNDCFGS |					\
+ 	 VM_ENTRY_PT_CONCEAL_PIP |					\
+-	 VM_ENTRY_LOAD_IA32_RTIT_CTL)
++	 VM_ENTRY_LOAD_IA32_RTIT_CTL |					\
++	 VM_ENTRY_LOAD_CET_STATE)
  
- Fetch the data::
+ #define EVMCS1_SUPPORTED_VMFUNC (0)
  
--  # cat /sys/fs/resctrl/p1/mon_data/mon_l3_00/llc_occupancy
-+  # cat /sys/fs/resctrl/p1/mon_data/mon_L3_00/llc_occupancy
-   31789000
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index d0e09d59c416..1a3a30608ea9 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -1730,10 +1730,7 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
+ 		vmcs12->guest_rflags = evmcs->guest_rflags;
+ 		vmcs12->guest_interruptibility_info =
+ 			evmcs->guest_interruptibility_info;
+-		/*
+-		 * Not present in struct vmcs12:
+-		 * vmcs12->guest_ssp = evmcs->guest_ssp;
+-		 */
++		vmcs12->guest_ssp = evmcs->guest_ssp;
+ 	}
  
- Example 3 (Monitor without CAT support or before creating CAT groups)
-@@ -1749,13 +1749,13 @@ below its apparent that the tasks are mostly doing work on
- domain(socket) 0.
- ::
+ 	if (unlikely(!(hv_clean_fields &
+@@ -1781,12 +1778,9 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
+ 		vmcs12->host_gs_selector = evmcs->host_gs_selector;
+ 		vmcs12->host_tr_selector = evmcs->host_tr_selector;
+ 		vmcs12->host_ia32_perf_global_ctrl = evmcs->host_ia32_perf_global_ctrl;
+-		/*
+-		 * Not present in struct vmcs12:
+-		 * vmcs12->host_ia32_s_cet = evmcs->host_ia32_s_cet;
+-		 * vmcs12->host_ssp = evmcs->host_ssp;
+-		 * vmcs12->host_ia32_int_ssp_table_addr = evmcs->host_ia32_int_ssp_table_addr;
+-		 */
++		vmcs12->host_s_cet = evmcs->host_ia32_s_cet;
++		vmcs12->host_ssp = evmcs->host_ssp;
++		vmcs12->host_ssp_tbl = evmcs->host_ia32_int_ssp_table_addr;
+ 	}
  
--  # cat /sys/fs/resctrl/mon_groups/m01/mon_L3_00/llc_occupancy
-+  # cat /sys/fs/resctrl/mon_groups/m01/mon_data/mon_L3_00/llc_occupancy
-   31234000
--  # cat /sys/fs/resctrl/mon_groups/m01/mon_L3_01/llc_occupancy
-+  # cat /sys/fs/resctrl/mon_groups/m01/mon_data/mon_L3_01/llc_occupancy
-   34555
--  # cat /sys/fs/resctrl/mon_groups/m02/mon_L3_00/llc_occupancy
-+  # cat /sys/fs/resctrl/mon_groups/m02/mon_data/mon_L3_00/llc_occupancy
-   31234000
--  # cat /sys/fs/resctrl/mon_groups/m02/mon_L3_01/llc_occupancy
-+  # cat /sys/fs/resctrl/mon_groups/m02/mon_data/mon_L3_01/llc_occupancy
-   32789
+ 	if (unlikely(!(hv_clean_fields &
+@@ -1904,11 +1898,11 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
+ 		vmcs12->guest_activity_state = evmcs->guest_activity_state;
+ 		vmcs12->guest_sysenter_cs = evmcs->guest_sysenter_cs;
+ 		vmcs12->guest_ia32_perf_global_ctrl = evmcs->guest_ia32_perf_global_ctrl;
++		vmcs12->guest_s_cet = evmcs->guest_ia32_s_cet;
++		vmcs12->guest_ssp_tbl = evmcs->guest_ia32_int_ssp_table_addr;
+ 		/*
+ 		 * Not present in struct vmcs12:
+-		 * vmcs12->guest_ia32_s_cet = evmcs->guest_ia32_s_cet;
+ 		 * vmcs12->guest_ia32_lbr_ctl = evmcs->guest_ia32_lbr_ctl;
+-		 * vmcs12->guest_ia32_int_ssp_table_addr = evmcs->guest_ia32_int_ssp_table_addr;
+ 		 */
+ 	}
  
+@@ -2018,6 +2012,9 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
+ 	 * evmcs->vm_entry_msr_load_count = vmcs12->vm_entry_msr_load_count;
+ 	 * evmcs->guest_ia32_perf_global_ctrl = vmcs12->guest_ia32_perf_global_ctrl;
+ 	 * evmcs->host_ia32_perf_global_ctrl = vmcs12->host_ia32_perf_global_ctrl;
++	 * evmcs->host_ia32_s_cet = vmcs12->host_s_cet;
++	 * evmcs->host_ssp = vmcs12->host_ssp;
++	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ssp_tbl;
+ 	 * evmcs->encls_exiting_bitmap = vmcs12->encls_exiting_bitmap;
+ 	 * evmcs->tsc_multiplier = vmcs12->tsc_multiplier;
+ 	 *
+@@ -2026,13 +2023,7 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
+ 	 * evmcs->exit_io_instruction_esi = vmcs12->exit_io_instruction_esi;
+ 	 * evmcs->exit_io_instruction_edi = vmcs12->exit_io_instruction_edi;
+ 	 * evmcs->exit_io_instruction_eip = vmcs12->exit_io_instruction_eip;
+-	 * evmcs->host_ia32_s_cet = vmcs12->host_ia32_s_cet;
+-	 * evmcs->host_ssp = vmcs12->host_ssp;
+-	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ia32_int_ssp_table_addr;
+-	 * evmcs->guest_ia32_s_cet = vmcs12->guest_ia32_s_cet;
+ 	 * evmcs->guest_ia32_lbr_ctl = vmcs12->guest_ia32_lbr_ctl;
+-	 * evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ia32_int_ssp_table_addr;
+-	 * evmcs->guest_ssp = vmcs12->guest_ssp;
+ 	 */
  
+ 	evmcs->guest_es_selector = vmcs12->guest_es_selector;
+@@ -2126,6 +2117,10 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
+ 
+ 	evmcs->guest_bndcfgs = vmcs12->guest_bndcfgs;
+ 
++	evmcs->guest_ia32_s_cet = vmcs12->guest_s_cet;
++	evmcs->guest_ssp = vmcs12->guest_ssp;
++	evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ssp_tbl;
++
+ 	return;
+ #else /* CONFIG_KVM_HYPERV */
+ 	KVM_BUG_ON(1, vmx->vcpu.kvm);
 
-base-commit: 4eda883fd24d2c663211d61c23f9daa8fc8ef98f
+-- 
+2.53.0
+
