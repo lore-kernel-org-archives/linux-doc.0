@@ -1,88 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798878411;
-	b=vryr/QuDG2ye00r/camn+0R7JwWG4/y6T2ewO/6hXvGbk2wDrDxkbvQX/a0IoRFCzCAr
-	 tdbgNQ7rxfGqsHhQB8ghcEBOFReeW1c+2i0lGWq+pmdMvqEyl/9PgyvZP/OxrxHzSBGK1
-	 ch2d5HVZtLRVuFfCyMR/iMStNjmU+xWhRZ+LQnRH6jJM7v69AO+NvTCR0a6rt+YbEVh76
-	 32nw2JNxZ5lDN92HAkf9vTrRZhLRIcFDNnpWv3gWtveat+8pr1cgS4hj7EaOzGZoOjWwq
-	 +OWIcj+/hifxaTZIjvWrQKYRiMjR6tKM9M7zMtjw1O3nrIHsWFuHxVAwO/WpT1J8hIg==
+	t=1798884997;
+	b=obkm060CXJ35b7TElcYRr65DmKWYbp3Kdkp4AxOP9C1Jf2WjK+8FehxKQmIU+XXfXePj
+	 2kHA6DzvSfdyFpFvgLMpJ15dkOlCCYrFXa1N7K40iDWLCv9lNOyxdxg2DpTIFdLXKdBl7
+	 faosKWhRE904IgRNWybmMW79mSjt+4rirKXcGKi3r3/GOa1nBD9Y0ZgveEOV00+eRjo1Z
+	 QGVIjrqybXqL6G/f2S5xgvzpitHL9mBj0CrWyznltDHLl1Hda3yUi379DT2GE/MCgB7Wt
+	 AVAXNIFNeFbyP0yUX7IoKJvqcUeAQByDpB/b8e8RebJIIc8Vzc9TUYKAon91gB+tuyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798878411;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R5h9xPRGIh84UH1M4LQg38Y+c4PgJkOJ3+dY3lIvtII=;
-	b=gI+d3BqgwGvTycljaCSNeRK76wmNDrvRdXfJAC+o/U3U7HxxxN+ZZbjdvWMkErLNDoGs
-	 Jyj93+bY3QMWMoMF5aMLy8IdqqIJ1pSQEB0bb+rpO1GuUgtd3Ws3f/a7MQvAGFOqMi/Gi
-	 mqKeaNPG1lEE+tllYFWe5FtktqbmgL7rh9rd6KqgWqzRIr73dub5+HHjopqRWV8rgw7VW
-	 j2irfUj8jZTtO+erXPmLFdxW1t0MInxNRgqzPkpQ299hHSj+AIl9h8qgWmK3fPnxZ/qg2
-	 si4C/wIfJ+F4dm2HWoNMHgBDJgfug0ILHJeXaYA7aCiz+TDkD4SG7qo213b2w4COuyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884997;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wKn1ZzhDFxFfC82t6zla+t6i9VTLbOJCJNEuU2mhj50=;
+	b=RxefEoNnVLRH2UExflxqSjVDdfblS5P8BmH9X8W1WpuPuktCz5Fdsjb5dkSqyAybI7QO
+	 5w9427Ah23VZNstPs1qDufJdWWOSDAbuvfQdVDDhwRRY8RBiyYUzN/AyGsxgsYeTG7N7s
+	 n2Sd6oyEKiKjELDHlJV27Y7ehy6DCG2ITS0ob7lfpzsqWgGB7+De21A1SMXNzfc8v+mMq
+	 JAg9RHwtytePoqh1W4iwJOXTR/TXF9VQ9zHdwPGMnNHCVleLBlFjP3kJS0fBn4JOtqwe0
+	 oGVNDOmJGOSTo1h5PFjOTQYGX8Hioxy1rjC/KiPRuHtldo4DYJ+IaEjc0v3tBhLTe4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=IjsiBBjG;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ardPmibN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E116606A31F
-	for <linux-doc@vger.kernel.org>; Sat,  2 Jan 2027 08:26:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E116606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9E793606A31F;
+	Sat,  2 Jan 2027 10:16:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=IjsiBBjG
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bf4d6d11e4so5426895e9.2
-        for <linux-doc@vger.kernel.org>; Sat, 02 Jan 2027 00:26:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1798878409; x=1799483209; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R5h9xPRGIh84UH1M4LQg38Y+c4PgJkOJ3+dY3lIvtII=;
-        b=IjsiBBjGteu9j+KDPlEOkwmtqzHySnL85R4P6pHAFwg7ZdzZwdbrcjGwaBJOQZCadV
-         FMGeg1Cp8gj0gohZ2uXdkf5jg1EtLHTzq4ry9Ly+AYlt1SQ2eTEKn4w7dTXwKaGB8gDc
-         7hRX40z7jVj5WVH95scQFp0cbaXfWkQ4hcgt+xPGqxtjDshM/apgGbDf9Ccj9WolbYYO
-         l60v35/E3haV4n/Rmd7qJN3PnCojZeeVkvZweMXRBDPYvZAik3GC1EDWGhD8ZhfXCw0k
-         gh9FSFq6F6AGP5J3jE+GBequzftUF9twzTmFxObmTp/9ZKNHzBRRxo9/SzWQzXRYXY0z
-         XRkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798878409; x=1799483209;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R5h9xPRGIh84UH1M4LQg38Y+c4PgJkOJ3+dY3lIvtII=;
-        b=igCUmg0rs57JDx9EMpCHXazoGVF9DvhVDx5aUqlHKlPWvxbl7S5JK2W5+1il+8hfxI
-         k0cLilwEjm8yAyia1A7a96QxVFGK6oU9+2/H342NB6d4V418NQSgJJfZ6Mvr87ByNwgk
-         7wW6ZKDREzK9KD7O4ynwPixDQzpfBgTL4j3CDL4xbYFaql+5nEIzJVM0hGESqGY9d4BY
-         VlHA7gENB6q1GmwaSpORQ/WKYC2yeyrXvtjadNTW4qhdarmKeuRP5MntfRRMdurbOznb
-         tkGWbfM7dlmmuY1U/gDP9aLe6jhmEiC5MvIdvlLD6my6Pmw3g8WpK59ZIjA8x4MJjV6G
-         mmkQ==
-X-Forwarded-Encrypted: i=1; AL+hErE2xjobmBBMWhjIHNY+rMYJVfE67I055E5Lt/qbmWYJtpc2OrDGVj+snCB8kBm94Kzk88wGoR13lIc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEl+5WHAXOAJkwdlzkoxHRAFDO1tLuKfOdJTGlksQe7BrkHghcq
-	0ht66jqLzYHmiZPUsVbtj/piw65TEtb3aS5uB5gCSbrfjCpGU/CFc2kcODcq4M3G63M=
-X-Gm-Gg: AZFdTZe2zHvqTVPnOXPoY5VBvH2XmFxDci6urvytuidtZ+Pwgmfu4K7hDjYvmCRM6IO
-	NFQoXIrrP+P6nDvOC8t6PVQnl6e8DnRsy1HGEEZ+EMV05QwIjJZbsrr65kzsZlqdvZ6v5EyORus
-	tGmVRXIEf7Bh3FrlQKMdGwIaAH7hjAfhiZmu/7gIvQuCkvkZbpwzhbPtFNCiisicEckyJ54eNtq
-	e1LvG6W/ek5CJFsmfC0qaFF6fGqxq33lpDbLaEAnRU9eTcbhXYE4b7gQV5yqoJS+vQyRLhaCiBR
-	y8iEof0LIrbShMIxa4Ik+v8G58oQ/ThNX5atohPoUY9FPhszDoFnsB9SuZMAYz19VSn/nnuwvMd
-	qx10u8PbM1QB8Kzh5QJN0px4O0/2npQz2spXw0X8dVcpqQZpylgRO5SnkIB6Q7+jXvU5L2FruJB
-	PziwDE/MkDEUaDx2ISTQ2bxstkjiTl2jDlVRgJ4uYEwwQWvR9Gxa8YBMzwpHm9jkgCvcgqzhyxo
-	Erjh2rVZ3wRs8ATdQr2jF1U5MJ8tv2rWUdBfdhpYmuGjCnweSHpLrqesaXjEHOlQl1p3RuQShCD
-	UyII4UIcLsQB3yufWM9fKY0p/uuc+Z8hte+epOB0D0Uer1ACMptd79ix/33ny2TfQRiT58HgrIg
-	WQeHSC4mHbhDozBsfgtImWXMO
-X-Received: by 2002:a05:600c:6a90:b0:4bd:b9c9:550 with SMTP id 5b1f17b1804b1-4bdcf8bfdbfmr382996625e9.33.1798878408742;
-        Sat, 02 Jan 2027 00:26:48 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm1105109815e9.5.2027.01.02.00.26.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 02 Jan 2027 00:26:48 -0800 (PST)
-Message-ID: <f91559d4-dca5-43e2-a1b9-8bd3cf420851@blackwall.org>
-Date: Sat, 2 Jan 2027 10:26:46 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ardPmibN
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AC0AE1F000C4;
+	Sat,  2 Jan 2027 10:16:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798884997;
+	bh=wKn1ZzhDFxFfC82t6zla+t6i9VTLbOJCJNEuU2mhj50=;
+	h=From:To:Cc:Subject:Date;
+	b=ardPmibN1hR5s6siGaPh2JXwK8DB3EAvnlaa+qQ6YGwSr6tzJiToPTp7GtAklhSnk
+	 tYyvZoHuQeqCjOuC6GBXdYueStp01Au1oNAeqfmMjPsUIECRdJhmK19DoEND/j/3M4
+	 VcPVCinIJLmumXFJWJ3kBtou8TpUYe5qH/9knbx94NhOQuTI+OJcalvgdC2LimrsBO
+	 I4O0Urp060X9YSbwxVLXV2KQoZHISZCclE9PpkOoG4xEQt7Quk82F6Nis5QajZrUjY
+	 HA1/zhJYnN7SlL8FHDweBLXYLjW490uxOEDtH90p+AoAvqp0oqMGSsY29Wwnthu1Rl
+	 Zatqo0U/U7Bvg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-doc@vger.kernel.org,
+	linux-efi@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	x86@kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Stefan Berger <stefanb@linux.ibm.com>
+Subject: [PATCH v5 00/10] tpm: vtpm_proxy: vTPM proxy driver refurbishment
+Date: Sat,  2 Jan 2027 12:16:17 +0200
+Message-ID: <20270102101627.2103016-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -92,464 +72,137 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v4 3/3] net: dsa: index port MDB entries in an
- rhashtable
-Content-Language: en-US, bg
-To: admin@wizle.tech, Jiri Pirko <jiri@resnulli.us>,
- Ivan Vecera <ivecera@redhat.com>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Cc: netdev@vger.kernel.org, bridge@lists.linux.dev,
- linux-doc@vger.kernel.org, Florian Fainelli <f.fainelli@gmail.com>,
- =?UTF-8?Q?Jens_Emil_Schulz_=C3=98stergaard?=
- <jensemil.schulzostergaard@microchip.com>
-References: <20270101-mdb-pair-v4-0-d83b0911ad3f@wizle.tech>
- <20270101-mdb-pair-v4-3-d83b0911ad3f@wizle.tech>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20270101-mdb-pair-v4-3-d83b0911ad3f@wizle.tech>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 02/01/2027 00:08, Anatoliy Oleinikov via B4 Relay wrote:
-> From: Anatoliy Oleinikov <admin@wizle.tech>
-> 
-> DSA looks up the MDB entries of a port, and the bridge memberships of a
-> user port, by walking a list. The bridge replays the deletions for a port
-> that leaves it in the reverse order of the additions, so each of them
-> walks both lists to the end, under rtnl_lock. An addition walks them to
-> the end too, as it finds nothing. A bridge can have thousands of groups,
-> and the time for all of them grows with the square of their number.
-> 
-> Look both up in rhashtables: the entries by MAC address, VID and database,
-> and the memberships by cookie. Keep the lists for the walks over all
-> entries, such as the one in dsa_mdb_present_in_other_db(), which looks for
-> an address in any database. What is counted and when the driver is called
-> does not change.
-> 
-> The key of an entry includes a struct dsa_db, which cannot be hashed as a
-> whole: it is a union with padding, and struct dsa_bridge in it has a
-> refcount that changes from one call to another. Hash and compare only the
-> members that dsa_db_equal() looks at.
-> 
-> Insert into the tables before calling the driver, as the insertion can
-> fail.
-> 
-> Time in br_switchdev_mdb_replay() under rtnl_lock in an arm64 virtme-ng
-> VM (TCG, dsa_loop with no-op port_mdb_add/del ops, median of 3 runs via
-> function_graph) when a port joins a bridge with N host groups (replay)
-> and when a port with N port groups leaves it (teardown), with patch 2
-> only (list) and with this patch (rhashtable):
-> 
->    groups   replay (list / rht)      teardown (list / rht)
->    ------   ----------------------   ----------------------
->        16      2.5 ms /   2.4 ms        1.3 ms /   2.4 ms
->       256     28.7 ms /  17.1 ms        8.2 ms /  14.7 ms
->      1024     63.7 ms /  64.4 ms       39.2 ms /  55.9 ms
->      4096    383.7 ms / 236.9 ms      311.7 ms / 200.7 ms
->      8192   2230.3 ms / 490.0 ms     1132.5 ms / 395.5 ms
-> 
+OVERVIEW
+========
 
-VLAN deletion still scans the entire port mdb per vid with rtnl held.
-The replay and teardown measurements don't cover the cost of deleting a
-range of VLANs while mdb entries remain. Please measure the rtnl hold time
-for that case before and after the series.
+The vTPM proxy driver is used in SoC development on FPGA prototypes [1],
+but it has two problems there:
 
-> With the hash tables both paths scale linearly with the number of groups,
-> cutting the RTNL hold time at 8192 groups by 4.6x on replay and 2.9x on
-> teardown. Under TCG emulation the per-lookup constant of rhashtable makes
-> it slightly slower below ~1024 entries, where absolute times are still
-> tens of milliseconds.
-> 
-> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
-> ---
->   include/net/dsa.h |  14 +++++---
->   net/dsa/dsa.c     |  20 +++++++++++
->   net/dsa/port.c    |  36 ++++++++++++++-----
->   net/dsa/port.h    |   1 +
->   net/dsa/switch.c  | 103 ++++++++++++++++++++++++++++++++++++++++++++++++++----
->   net/dsa/switch.h  |   1 +
->   6 files changed, 156 insertions(+), 19 deletions(-)
-> 
-> diff --git a/include/net/dsa.h b/include/net/dsa.h
-> index 9d9a398c05dd3..31bb9e7721ccd 100644
-> --- a/include/net/dsa.h
-> +++ b/include/net/dsa.h
-> @@ -11,6 +11,7 @@
->   #include <linux/if_ether.h>
->   #include <linux/list.h>
->   #include <linux/notifier.h>
-> +#include <linux/rhashtable-types.h>
->   #include <linux/timer.h>
->   #include <linux/workqueue.h>
->   #include <linux/of.h>
-> @@ -327,13 +328,16 @@ struct dsa_port {
->   	struct mutex		addr_lists_lock;
->   	struct list_head	fdbs;
->   	struct list_head	mdbs;
-> +	/* The entries of @mdbs by address, VID and database */
-> +	struct rhashtable	mdb_ht;
+1. TPM initialization is slow because the driver polls for responses. I
+   ran into this a few years ago while working on a RISC-V SoC.
+2. The emulator cannot be deployed at boot time. It is started from
+   userspace, which is too late for IMA.
 
-Drop this comment. The hash and compare callbacks define the key.
+On a RISC-V SoC in the FPGA pre-production phase, a TPM can sometimes run
+in machine mode, hosted by OpenSBI. The firmware then uses the Physical
+Memory Protection (PMP) registers to keep the kernel from accessing the
+TPM's private memory.
 
->   
-> -	/* The bridge MDB memberships that this port has accepted. Each holds
-> -	 * one reference on @mdbs of this port or, for a host join, of the CPU
-> -	 * port, and of the DSA links on the way. Valid only on user ports,
-> -	 * under rtnl_lock.
-> +	/* The bridge MDB memberships that this port has accepted, and the same
-> +	 * by cookie. Each holds one reference on @mdbs of this port or, for a
-> +	 * host join, of the CPU port, and of the DSA links on the way. Valid
-> +	 * only on user ports, under rtnl_lock.
->   	 */
->   	struct list_head	bridge_mdbs;
-> +	struct rhashtable	bridge_mdb_ht;
->   
->   	struct mutex		vlans_lock;
->   	union {
-> @@ -391,6 +395,8 @@ struct dsa_mac_addr {
->   	 */
->   	bool installed;
->   	struct list_head list;
-> +	/* Used only on dsa_port::mdbs */
-> +	struct rhash_head ht_node;
->   	struct dsa_db db;
->   };
->   
-> diff --git a/net/dsa/dsa.c b/net/dsa/dsa.c
-> index 09d7104aa3b9d..b099cd03fede6 100644
-> --- a/net/dsa/dsa.c
-> +++ b/net/dsa/dsa.c
-> @@ -13,6 +13,7 @@
->   #include <linux/list.h>
->   #include <linux/module.h>
->   #include <linux/netdevice.h>
-> +#include <linux/rhashtable.h>
->   #include <linux/slab.h>
->   #include <linux/rtnetlink.h>
->   #include <linux/of.h>
-> @@ -1097,6 +1098,12 @@ static struct dsa_port *dsa_port_touch(struct dsa_switch *ds, int index)
->   	if (!dp)
->   		return NULL;
->   
-> +	if (dsa_port_mdb_ht_init(dp))
-> +		goto err_free_port;
-> +
-> +	if (dsa_port_bridge_mdb_ht_init(dp))
-> +		goto err_destroy_mdb_ht;
-> +
->   	dp->ds = ds;
->   	dp->index = index;
->   
-> @@ -1110,6 +1117,12 @@ static struct dsa_port *dsa_port_touch(struct dsa_switch *ds, int index)
->   	list_add_tail(&dp->list, &dst->ports);
->   
->   	return dp;
-> +
-> +err_destroy_mdb_ht:
-> +	rhashtable_destroy(&dp->mdb_ht);
-> +err_free_port:
-> +	kfree(dp);
-> +	return NULL;
->   }
->   
->   static int dsa_port_parse_user(struct dsa_port *dp, const char *name)
-> @@ -1507,6 +1520,13 @@ static void dsa_switch_release_ports(struct dsa_switch *ds)
->   			kfree(a);
->   		}
->   
-> +		/* Stops the resizing, which looks at the entries, before they
-> +		 * are freed
-> +		 */
-> +		rhashtable_destroy(&dp->mdb_ht);
-> +		/* Emptied when the port left its last bridge */
-> +		rhashtable_destroy(&dp->bridge_mdb_ht);
-> +
->   		list_for_each_entry_safe(a, tmp, &dp->mdbs, list) {
->   			dev_info(ds->dev,
->   				 "Cleaning up multicast address %pM vid %u from port %d\n",
-> diff --git a/net/dsa/port.c b/net/dsa/port.c
-> index f07a049587866..355f540f7f92d 100644
-> --- a/net/dsa/port.c
-> +++ b/net/dsa/port.c
-> @@ -11,6 +11,7 @@
->   #include <linux/notifier.h>
->   #include <linux/of_mdio.h>
->   #include <linux/of_net.h>
-> +#include <linux/rhashtable.h>
->   #include <linux/rtnetlink.h>
->   
->   #include "dsa.h"
-> @@ -436,6 +437,7 @@ static void dsa_port_switchdev_unsync_attrs(struct dsa_port *dp,
->    * tells which of them holds a reference on it.
->    */
->   struct dsa_bridge_mdb {
-> +	struct rhash_head ht_node;
->   	struct list_head list;
->   	u64 cookie;
->   	unsigned char addr[ETH_ALEN];
-> @@ -443,16 +445,23 @@ struct dsa_bridge_mdb {
->   	bool host;
->   };
->   
-> +static const struct rhashtable_params dsa_bridge_mdb_rht_params = {
-> +	.head_offset = offsetof(struct dsa_bridge_mdb, ht_node),
-> +	.key_offset = offsetof(struct dsa_bridge_mdb, cookie),
-> +	.key_len = sizeof_field(struct dsa_bridge_mdb, cookie),
-> +	.automatic_shrinking = true,
-> +};
-> +
-> +int dsa_port_bridge_mdb_ht_init(struct dsa_port *dp)
-> +{
-> +	return rhashtable_init(&dp->bridge_mdb_ht, &dsa_bridge_mdb_rht_params);
-> +}
-> +
->   static struct dsa_bridge_mdb *dsa_port_bridge_mdb_find(struct dsa_port *dp,
->   						       u64 cookie)
->   {
-> -	struct dsa_bridge_mdb *entry;
-> -
-> -	list_for_each_entry(entry, &dp->bridge_mdbs, list)
-> -		if (entry->cookie == cookie)
-> -			return entry;
-> -
-> -	return NULL;
-> +	return rhashtable_lookup_fast(&dp->bridge_mdb_ht, &cookie,
-> +				      dsa_bridge_mdb_rht_params);
->   }
->   
->   static struct dsa_db dsa_port_bridge_mdb_db(const struct dsa_port *dp)
-> @@ -509,10 +518,16 @@ static int dsa_port_bridge_mdb_add(struct dsa_port *dp,
->   	entry->vid = mdb->vid;
->   	entry->host = host;
->   
-> +	/* Can fail, so do it while there is nothing to undo in the drivers */
-> +	err = rhashtable_insert_fast(&dp->bridge_mdb_ht, &entry->ht_node,
-> +				     dsa_bridge_mdb_rht_params);
-> +	if (err)
-> +		goto err_free;
-> +
->   	if (host) {
->   		err = dev_mc_add(conduit, mdb->addr);
->   		if (err)
-> -			goto err_free;
-> +			goto err_remove;
->   	}
->   
->   	err = dsa_port_notify_robust(dp, e_up, e_down, &info);
-> @@ -526,6 +541,9 @@ static int dsa_port_bridge_mdb_add(struct dsa_port *dp,
->   err_mc_del:
->   	if (host)
->   		dev_mc_del(conduit, mdb->addr);
-> +err_remove:
-> +	rhashtable_remove_fast(&dp->bridge_mdb_ht, &entry->ht_node,
-> +			       dsa_bridge_mdb_rht_params);
->   err_free:
->   	kfree(entry);
->   	return err;
-> @@ -558,6 +576,8 @@ static int dsa_port_bridge_mdb_del(struct dsa_port *dp,
->   	/* The membership ends here in any case. A port whose driver fails keeps
->   	 * the entry without references, see dsa_port_mdb_retry_del().
->   	 */
-> +	rhashtable_remove_fast(&dp->bridge_mdb_ht, &entry->ht_node,
-> +			       dsa_bridge_mdb_rht_params);
->   	list_del(&entry->list);
->   	kfree(entry);
->   
-> diff --git a/net/dsa/port.h b/net/dsa/port.h
-> index f7584b4f62cc3..0baefda6fccc6 100644
-> --- a/net/dsa/port.h
-> +++ b/net/dsa/port.h
-> @@ -63,6 +63,7 @@ int dsa_port_lag_fdb_add(struct dsa_port *dp, const unsigned char *addr,
->   int dsa_port_lag_fdb_del(struct dsa_port *dp, const unsigned char *addr,
->   			 u16 vid);
->   int dsa_port_fdb_dump(struct dsa_port *dp, dsa_fdb_dump_cb_t *cb, void *data);
-> +int dsa_port_bridge_mdb_ht_init(struct dsa_port *dp);
->   int dsa_port_mdb_add(struct dsa_port *dp,
->   		     const struct switchdev_obj_port_mdb *mdb);
->   int dsa_port_mdb_del(struct dsa_port *dp,
-> diff --git a/net/dsa/switch.c b/net/dsa/switch.c
-> index 299bffcd94cc7..d18aa70279992 100644
-> --- a/net/dsa/switch.c
-> +++ b/net/dsa/switch.c
-> @@ -6,10 +6,13 @@
->    *	Vivien Didelot <vivien.didelot@savoirfairelinux.com>
->    */
->   
-> +#include <linux/hash.h>
->   #include <linux/if_bridge.h>
-> +#include <linux/jhash.h>
->   #include <linux/netdevice.h>
->   #include <linux/notifier.h>
->   #include <linux/if_vlan.h>
-> +#include <linux/rhashtable.h>
->   #include <net/switchdev.h>
->   
->   #include "dsa.h"
-> @@ -164,6 +167,78 @@ static struct dsa_mac_addr *dsa_mac_addr_find(struct list_head *addr_list,
->   	return NULL;
->   }
->   
-> +struct dsa_mdb_key {
-> +	const unsigned char *addr;
-> +	u16 vid;
-> +	const struct dsa_db *db;
-> +};
-> +
-> +/* Hash only what dsa_db_equal() compares: the rest of struct dsa_db, such as
-> + * the refcount in struct dsa_bridge, can differ between equal databases.
-> + */
-> +static u32 dsa_mdb_hash(const unsigned char *addr, u16 vid,
-> +			const struct dsa_db *db, u32 seed)
-> +{
-> +	u32 id = 0;
-> +
-> +	if (db->type == DSA_DB_PORT)
-> +		id = hash_ptr(db->dp, 32);
-> +	else if (db->type == DSA_DB_BRIDGE)
-> +		id = db->bridge.num;
-> +
-> +	return jhash_3words(vid, db->type, id, jhash(addr, ETH_ALEN, seed));
-> +}
-> +
-> +static u32 dsa_mdb_key_hashfn(const void *data, u32 len, u32 seed)
-> +{
-> +	const struct dsa_mdb_key *key = data;
-> +
-> +	return dsa_mdb_hash(key->addr, key->vid, key->db, seed);
-> +}
-> +
-> +static u32 dsa_mdb_obj_hashfn(const void *data, u32 len, u32 seed)
-> +{
-> +	const struct dsa_mac_addr *a = data;
-> +
-> +	return dsa_mdb_hash(a->addr, a->vid, &a->db, seed);
-> +}
-> +
-> +static int dsa_mdb_obj_cmpfn(struct rhashtable_compare_arg *arg,
-> +			     const void *obj)
-> +{
-> +	const struct dsa_mdb_key *key = arg->key;
-> +	const struct dsa_mac_addr *a = obj;
-> +
-> +	return !ether_addr_equal(a->addr, key->addr) || a->vid != key->vid ||
-> +	       !dsa_db_equal(&a->db, key->db);
-> +}
-> +
-> +static const struct rhashtable_params dsa_mdb_rht_params = {
-> +	.head_offset = offsetof(struct dsa_mac_addr, ht_node),
-> +	.hashfn = dsa_mdb_key_hashfn,
-> +	.obj_hashfn = dsa_mdb_obj_hashfn,
-> +	.obj_cmpfn = dsa_mdb_obj_cmpfn,
-> +	.automatic_shrinking = true,
-> +};
-> +
-> +int dsa_port_mdb_ht_init(struct dsa_port *dp)
-> +{
-> +	return rhashtable_init(&dp->mdb_ht, &dsa_mdb_rht_params);
-> +}
-> +
-> +static struct dsa_mac_addr *
-> +dsa_port_mdb_find(struct dsa_port *dp, const struct switchdev_obj_port_mdb *mdb,
-> +		  const struct dsa_db *db)
-> +{
-> +	struct dsa_mdb_key key = {
-> +		.addr = mdb->addr,
-> +		.vid = mdb->vid,
-> +		.db = db,
-> +	};
-> +
-> +	return rhashtable_lookup_fast(&dp->mdb_ht, &key, dsa_mdb_rht_params);
-> +}
-> +
->   /* With @refresh, the caller holds a reference already and does not get another
->    * one, but the driver programs the entry again. An error leaves the references
->    * as they were.
-> @@ -179,7 +254,7 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
->   
->   	mutex_lock(&dp->addr_lists_lock);
->   
-> -	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
-> +	a = dsa_port_mdb_find(dp, mdb, &db);
->   	if (a) {
->   		if (refresh || !a->installed) {
->   			err = ds->ops->port_mdb_add(ds, port, mdb, db);
-> @@ -211,18 +286,29 @@ static int dsa_port_do_mdb_add(struct dsa_port *dp,
->   		goto out;
->   	}
->   
-> +	ether_addr_copy(a->addr, mdb->addr);
-> +	a->vid = mdb->vid;
-> +	a->db = db;
-> +	refcount_set(&a->refcount, 1);
-> +	a->installed = true;
-> +
-> +	/* Can fail, so do it while there is nothing to undo in the driver */
-> +	err = rhashtable_insert_fast(&dp->mdb_ht, &a->ht_node,
-> +				     dsa_mdb_rht_params);
-> +	if (err) {
-> +		kfree(a);
-> +		goto out;
-> +	}
-> +
->   	err = ds->ops->port_mdb_add(ds, port, mdb, db);
->   	trace_dsa_mdb_add_hw(dp, mdb->addr, mdb->vid, &db, err);
->   	if (err) {
-> +		rhashtable_remove_fast(&dp->mdb_ht, &a->ht_node,
-> +				       dsa_mdb_rht_params);
->   		kfree(a);
->   		goto out;
->   	}
->   
-> -	ether_addr_copy(a->addr, mdb->addr);
-> -	a->vid = mdb->vid;
-> -	a->db = db;
-> -	refcount_set(&a->refcount, 1);
-> -	a->installed = true;
->   	list_add_tail(&a->list, &dp->mdbs);
->   
->   out:
-> @@ -246,7 +332,7 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
->   
->   	mutex_lock(&dp->addr_lists_lock);
->   
-> -	a = dsa_mac_addr_find(&dp->mdbs, mdb->addr, mdb->vid, db);
-> +	a = dsa_port_mdb_find(dp, mdb, &db);
->   	if (!a) {
->   		trace_dsa_mdb_del_not_found(dp, mdb->addr, mdb->vid, &db);
->   		err = -ENOENT;
-> @@ -268,6 +354,7 @@ static int dsa_port_do_mdb_del(struct dsa_port *dp,
->   		goto out;
->   	}
->   
-> +	rhashtable_remove_fast(&dp->mdb_ht, &a->ht_node, dsa_mdb_rht_params);
->   	list_del(&a->list);
->   	kfree(a);
->   
-> @@ -314,6 +401,8 @@ void dsa_port_mdb_retry_del(struct dsa_port *dp, struct dsa_db db, bool forget)
->   				"port %d failed to delete %pM vid %d from mdb: %pe\n",
->   				port, mdb.addr, mdb.vid, ERR_PTR(err));
->   
-> +		rhashtable_remove_fast(&dp->mdb_ht, &a->ht_node,
-> +				       dsa_mdb_rht_params);
->   		list_del(&a->list);
->   		kfree(a);
->   	}
-> diff --git a/net/dsa/switch.h b/net/dsa/switch.h
-> index 2fe9b0818ddd6..1e2babdd706ff 100644
-> --- a/net/dsa/switch.h
-> +++ b/net/dsa/switch.h
-> @@ -121,6 +121,7 @@ struct dsa_notifier_conduit_state_info {
->   struct dsa_vlan *dsa_vlan_find(struct list_head *vlan_list,
->   			       const struct switchdev_obj_port_vlan *vlan);
->   
-> +int dsa_port_mdb_ht_init(struct dsa_port *dp);
->   void dsa_port_mdb_retry_del(struct dsa_port *dp, struct dsa_db db, bool forget);
->   
->   int dsa_tree_notify(struct dsa_switch_tree *dst, unsigned long e, void *v);
-> 
+BREAKDOWN
+=========
+
+  01    Use atomic bit operations on proxy_dev->state.
+  02-04 Allow retries after -EFAULT, honor O_NONBLOCK in read() and
+        report EPOLLOUT only while waiting for a response.
+  05-06 Cancel pending proxy_dev->work on close and queue it only after
+        copy_to_user() succeeds in vtpmx_ioc_new_dev().
+  07    Wait for a response on proxy_dev->wq instead of polling.
+  08-10 Register tpm0 before ima_init() on x86-64 (RFC).
+
+REFERENCES
+==========
+
+[1] https://lore.kernel.org/r/ayezc_NFWte7eKo7@kernel.org/
+
+CHANGES
+=======
+
+v5:
+- Use the vtpm_proxy name throughout patches 08-10. Rename
+  LINUX_EFI_VTPM_GUID to LINUX_EFI_VTPM_PROXY_GUID without changing the
+  GUID itself. Rename /vtpm on the emulator's ramfs to /vtpm_proxy.
+- Accept vtpm_proxy_elf= when the firmware does not support Secure Boot.
+  v4 stopped the boot if the SecureBoot variable did not exist.
+- Use the last vtpm_proxy_elf= option if it is repeated, so that the boot
+  loader can override CONFIG_CMDLINE. v4 stopped the boot.
+- Do not use the emulator when AMD SME is active. The EFI stub writes it
+  to memory before encryption is enabled, so the kernel would read
+  garbage.
+- Release the server file with __fput_sync(). In v4, if the emulator
+  exited right after registration, tpm0 stayed registered and IMA waited
+  for up to two command timeouts of 120 seconds each.
+- Mount the emulator's root without SB_KERNMOUNT so that Landlock accepts
+  rules on it.
+- Set the mode of /dev/null to 0666, as init_mknod() applies the umask.
+- Add vtpm_proxy_elf= to kernel-parameters.txt and document that the
+  emulator runs as UID 0 without capabilities.
+
+v4:
+- Drop v3 patch 08. Using WQ_UNBOUND for tpm-vtpm did not reduce the
+  median time to start eight vTPMs concurrently.
+- Add RFC patches 08-10 to test IMA with a vTPM before mounting the
+  root device.
+
+v3:
+- Retain the dedicated tpm-vtpm workqueue. Registrations waiting for
+  userspace could exhaust the active slots on system_dfl_long_wq and
+  stall unrelated work. Use alloc_workqueue() with WQ_UNBOUND so that
+  registrations queued on the same CPU can run concurrently.
+
+v2:
+- Report EPOLLWRNORM alongside EPOLLOUT and wake pollers waiting only
+  for POLLWRNORM when read() consumes a request.
+- Return EPOLLERR alongside EPOLLHUP so that select() with only writefds
+  set does not block indefinitely if tpm_chip_register() fails.
+- Use wait_event_idle_timeout() so that khungtaskd does not report the
+  sender as hung while waiting for a response. TPM2_CreatePrimary can
+  take up to 300 seconds.
+
+VERSIONS
+========
+
+[v4] https://lore.kernel.org/r/20261224122500.2024904-1-jarkko@kernel.org/
+[v3] https://lore.kernel.org/r/20261220174406.2545901-1-jarkko@kernel.org/
+[v2] https://lore.kernel.org/r/20261220164551.1836126-1-jarkko@kernel.org/
+[v1] https://lore.kernel.org/r/20261220155457.1497298-1-jarkko@kernel.org/
+
+Cc: linux-doc@vger.kernel.org
+Cc: linux-efi@vger.kernel.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-riscv@lists.infradead.org
+Cc: x86@kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Stefan Berger <stefanb@linux.ibm.com>
+
+Jarkko Sakkinen (10):
+  tpm: vtpm_proxy: Use atomic bit operations on proxy_dev->state
+  tpm: vtpm_proxy: Allow /dev/vtpmx after -EFAULT
+  tpm: vtpm_proxy: Honor O_NONBLOCK in vtpm_proxy_fops_read()
+  tpm: vtpm_proxy: Gate EPOLLOUT on STATE_WAIT_RESPONSE_FLAG
+  tpm: vtpm_proxy: Cancel proxy_dev->work instead of flushing it
+  tpm: vtpm_proxy: Queue proxy_dev->work after copy_to_user()
+  tpm: vtpm_proxy: Wait for the response in vtpm_proxy_tpm_op_send()
+  efi/libstub: Install the LINUX_EFI_VTPM_PROXY_GUID configuration table
+  x86/efi: Reserve the pages allocated by efi_vtpm_proxy_load()
+  tpm: vtpm_proxy: Register tpm0 synchronously in vtpm_module_init()
+
+ Documentation/admin-guide/efi-stub.rst        |  31 +-
+ .../admin-guide/kernel-parameters.txt         |   9 +
+ arch/x86/platform/efi/efi.c                   |  75 ++++
+ drivers/char/tpm/Kconfig                      |  14 +
+ drivers/char/tpm/tpm_vtpm_proxy.c             | 422 +++++++++++-------
+ .../firmware/efi/libstub/efi-stub-helper.c    |  15 +
+ drivers/firmware/efi/libstub/efistub.h        |   8 +
+ drivers/firmware/efi/libstub/file.c           |  80 +++-
+ drivers/firmware/efi/libstub/x86-stub.c       |  16 +
+ include/linux/efi.h                           |  16 +
+ 10 files changed, 515 insertions(+), 171 deletions(-)
+
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+--
+2.47.3
 
