@@ -1,116 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798873955;
-	b=PKykf6TyMzdrKlqc8dFmCpet9akVG6fSgQtirFyAq8EbVMW52OS0rd70g9umpWnkzYvO
-	 Mf7PgGlInaOyr0gDZtb4QU6i2NSiaOJ3YdNYaDouUHBI1PkAs2Edy0w8U+SF2uUwJLynW
-	 zMloQTeExLQ8jHkEUmm7zyhiVjfHQfXyOcijlkxSEIFK/06vMnovRW/If/yVAgb1jvNKP
-	 HkCRadVF6+EbrNQLDvx8XRMQqYLWT3KAYVk74gYrMJ90CBYDvL6zhsjoiCBrtDsU1l0kY
-	 6KXdEUITi7DYW5oXbQ3MYQWKafPQHT97r6+/mi1H4NMmx100bxm23vn8eoZG+VmZxRg==
+	t=1798876281;
+	b=dTXwjtzrEn5iX49MRVwpaXXegqerN4v1lUUnbM2bSMx9Wa6A+HGE+mrUX90VDho7Xrka
+	 tJ+Z5t7N9LAw1xCp9UlGipN9q8PhBGBZuztoteLby0OgN1KCyoY/OMUJbQZevepiElEwd
+	 buqA7PJaKflTVYkidcD4psPr4CJlh5/NrTv9OA/iclcLFQIZXIpOozRlf9I3pAKaUli3Q
+	 iUUaL2OukQOxF3l8wC2EMYvtLIcawEqgmnchpGKTY6ydXUCZcoRnSy5Cpc1/eW1OZwVK3
+	 3Wbl1FAg1I3hfpCCbQMdVIE4T6fNFFQi1dzzGPDPWk805ub/0aW1yb5PFF8WJLK5rdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798873955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798876281;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CqYDTf+MHSGGE354uAa/aLTxaRNUZlhEGH4uk9uz6J8=;
-	b=EdrOPUBl9/2dTFFDFyP1fNngiWi15zK2p0iUBmP2Rqv9e3Y2Db/PBMXofrhGgAUekOIJ
-	 Ah3jD6dk8jhIC0cjyQRpL8MaEHqh7LsZXR8DcvxpRIXOHKAKldGqlgCub6WQWlEOcelhG
-	 Hl+M2cFtx9hszkHbnMMHqTkzx1WR/MT4yyZwXjH6VAlA5znEWYPYtXVZFMr1amum3Groz
-	 Nm3RhsP71kXCV3KkDWddLhtLrnNwgFLGlpoV+fYEJs796tT4ciT3OglQLNWMHSf9RxFa8
-	 YlH8Gp/Ck1QiC90xUNQt0gPsDNn2UQLR+yuYYSWd+ZRdwpinAZs4XyhRaj09L+JwmPg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=03BZHh9tYRP2T7wvlgLFPeCHTd8eLTOfCjPapJD7c3A=;
+	b=FRnwa4/oPcRVXYdlN6mYbTBhTvtCzkGyNxTBINUj7c78voXg4XIdyWrFCjC87GdeR3Ru
+	 SNY7c/WmOmc3fzV/AUIzqAsjj2Vkar+gLtodkgH5HI0oOjqn33k+1ZApWSP+3ZSFpyHJR
+	 CM1J8PSZEs5G8mqeA5pO08sfoStEJaN0hSkz/AornoUCFyPPskdXe7SJKXk6JQU76NoEr
+	 zg6ap2u9JtX74u9oqO2WyVPkgH15b0BnWGHtuNq5Erx+sry1f12MY3H5K6eS9rohocpIm
+	 MUB+OqVTjrGq8+kXpTqQ+r+ExzLYNOl7A982blwpyE6Zd3K/ur8RMCLIELfksercOnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rHy9f9mF;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=AaRloITa;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23948606A684
-	for <linux-doc@vger.kernel.org>; Sat,  2 Jan 2027 07:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23948606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE05606A683
+	for <linux-doc@vger.kernel.org>; Sat,  2 Jan 2027 07:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFE05606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rHy9f9mF
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so83251425e9.1
-        for <linux-doc@vger.kernel.org>; Fri, 01 Jan 2027 23:12:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=AaRloITa
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so13419795e9.3
+        for <linux-doc@vger.kernel.org>; Fri, 01 Jan 2027 23:51:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798873953; x=1799478753; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CqYDTf+MHSGGE354uAa/aLTxaRNUZlhEGH4uk9uz6J8=;
-        b=rHy9f9mFAD3J/rqS0oiQtodtH+f7CbJa5GEhwT6S7SA4wmTEu3LMaTzOL3+AsW62e4
-         bmyOgLeaJTH9VpGhgESxGn3dpz/ZEyTkfg/cLrovJcAURNSWPOvMCeKWcQSI5tuLdNZv
-         1PAUDp/w+C+IrlY0zadrNJHA17b9QBzoXlltuOP1qgNetM0GEDOZ9d/AT81GbrS10sV/
-         NZVqbLgSKRJTNg0VfyPx3puxmJEhWYT+xqgK7m0Yfy7Pkw4T4gfMPX1Sro4I6/NTNi4F
-         TNZx4+XhdMOiHaKaAF0OWqX5WIIIxFq2KcqEpuqq2jI/JtsNh8rlaeg6mCvIuaSJrQIG
-         /ydw==
+        d=blackwall.org; s=google; t=1798876279; x=1799481079; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=03BZHh9tYRP2T7wvlgLFPeCHTd8eLTOfCjPapJD7c3A=;
+        b=AaRloITaBj6wa9eXo5SY3162HOnBCCb+iuUIMqecF4Krb7fIn9qnbQwu4EcIWKf8qQ
+         E8UzFsGwUkSXQSG/Khum8E7jvx5faKMf/fVhZ+jPbsVx0cioYBOfXc0whyoB+jcZDbv5
+         qOm+phcswiF/E0qxNU6rlFxxgqrzJZoFRwVSOkbii2qM6v4YIPWgd/E0NwM4IcKTJUsS
+         a57T+mvSu0DQIMVf+CX/9KobSkM0enqJZYKAz7afSVDxedZfX14rZEDpOgAlyyX2kw3A
+         beCaCWMnSxHHNcMkSfbSt+gW250JgF0jWGW76TFuyWOZ9iUqIxSPwlHg84gd4I8WKN3q
+         GbYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798873953; x=1799478753;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CqYDTf+MHSGGE354uAa/aLTxaRNUZlhEGH4uk9uz6J8=;
-        b=onn18XLir3pAKDDcxXNbwSfwgqxlKNh1kp5Qa9f6yFB9xOqcbNH1htVEyKw3zlZhda
-         TOPD3pfTXQI/RAfLc4HVX5CmC8Adc9+0lXALuHmriHz2XcUgdV89yJVlIduI2puXAVTq
-         12E6eJQC86dlu1zldvO4z7+AzZXf+ZvKcPRqVG7sHS8PJmOdQl5Un+HREOCQo86NpeDU
-         r1721YQdKgdjBL2Q+NR75jyBaI9WEX2W/+mXSITqPB0a3OHTFfKuRJW8yI23h6taXIZ7
-         OtFeqbySUSAN6qg45IBAgu/3FTAoYdRo9i0EV0g2H/hRYpA8Y0JBu2PyoXVeTBjMje2U
-         NCSw==
-X-Forwarded-Encrypted: i=1; AL+hErEF5WBVNOjvtNB26rDBImA41Kgbg7YXPjEXWgmPTCk4X3vIneCYd0q2YbbvtenvyYu4jtmddU+UlLU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4SP95yUdIyZmk0+DtbikhTibo6Qu8HA4JalMaXZjyoFwGVMbB
-	5JCJGjqgFVWqsU2p2EjW4HQ145zaMTl5SHVSzBpY0XRLtq8/ZtD/Lg2w
-X-Gm-Gg: AZFdTZdV8wvcuLEC2wwvx4trQuQmBpahorU35mzERElg/g+Qm/atub0/omyAB0aXos1
-	rKWOh/QiLql+0Xgde8LIOCON9N7LErjN+pC5DvuyruPlUMadijaaqhzsJ3Vq73P+SQIRJQ6VepW
-	pe8stxC7y6uX6g88V32SeCIlkYd9UUcw2lvyyCdnsJx5cr+nVK4AAYBL/8fZcYdKTnX2F2xHkdJ
-	BQ1LKaWFThoaVLGkSUIbuGUSdu/KcUX6VncCa/giU29fAql2hUy0Us37SzqaADLe0lkypuqVOP2
-	nuvP0hwJfXNREEKt3Qp5ZAaWNuuipYcnpuIhP6055lCPYMhaXnRjXzYO88rznawNRY6jGx/FNKL
-	Z1lF2u4klrr7qYoEpP99mz14CNsCHd1XWgnfeit+yh1lfJoHO4w7UjmOCYlIQWD78rd5AwH7tO2
-	oblUqtKmjPkfXvgmQ2Ft0IW818fJBQu/rXX8NzHaFC7GzIz+RQf4nIPs5P+8GvdzDve/O/woXMN
-	ryzJ/5S+h/73sC1c49rr38CpbDgtAG0acTjMy+IfeCxz7HcVbeAmxSmJhsfQwq5/7/ZV8qusnkl
-	q+DtZta1rvWbhg5i9eZwlplG8O76eKIJ78sFNaU9EReLJ4IwYJVifxmzJgXEB3zRkrqIxsc8BqY
-	NqkRuYzz6w2+rWTI=
-X-Received: by 2002:a05:600c:3111:b0:4bf:4458:fe7f with SMTP id 5b1f17b1804b1-4bf4459027dmr141531725e9.3.1798873953435;
-        Fri, 01 Jan 2027 23:12:33 -0800 (PST)
-Received: from PKL-HASEEBA-LT.. ([39.36.16.242])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm728456775e9.0.2027.01.01.23.12.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 23:12:32 -0800 (PST)
-From: Haseeb Ashraf <haseebashraf091@gmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev
-Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v4 4/4] KVM: selftests: arm64: Test timer deadlines 2^63 counts ahead
-Date: Sat,  2 Jan 2027 12:11:58 +0500
-Message-ID: <20270102071158.347246-5-haseebashraf091@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20270102071158.347246-1-haseebashraf091@gmail.com>
-References: <20270102071158.347246-1-haseebashraf091@gmail.com>
+        d=1e100.net; s=20260707; t=1798876279; x=1799481079;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=03BZHh9tYRP2T7wvlgLFPeCHTd8eLTOfCjPapJD7c3A=;
+        b=wZVClshgeY7hWVj7ZRDmYm8W2PPebaqMxq6J7yLuz3DCCc20ghimmxm1b2CU4I17cv
+         HSbargojPbEqt8VHxk/vf3AxhHX8m9Hj6QXCqnEKOQuxktjad3pJLWRfYcWPPyZ8XP5S
+         +413IgaGmALncsv9PUq3+EoicWWEttBzFm1dVwLvvSpUbfQW5qHSgnIxkHg7iuGpnSUv
+         IT4F6rac4uRMU2kbwQ7vOld30KnLFVid8ONoAKKDn9OGlQINO+wdNNdBShZ+wV9BLLb2
+         IXlK2HODFVye0HE+f74/1Z0nxlUIVniUSGpuJhlQ+YFl28+jEctpAXy+26nqsq4leL3P
+         RbmA==
+X-Forwarded-Encrypted: i=1; AL+hErGjUog6DclBr/mDhPHY610b/8keqlHpH4ydaMO/zfg5zqr0skImmghoc83uZdNurWJIhZV46pJZ5KU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEONs4O3JcT2KbMNNaD1uB7xgtgxhhCHe0t0uqVr49KVLSPIHz4
+	dklXACSiKn2TaWQpSiKjuQwzEzgTNFMUfVQgsz5p3z2cdJztjrZYbQ2iyIN6A1LnUek=
+X-Gm-Gg: AZFdTZfEPY28CZbiGEhi5jOnq9rgaCi6fYJx5uQPMrlzj8OiSwDjnz44KVX6jFy/0jh
+	kiuWSp1FFW/eqe2CJAG850ev9V4q+h3j2+D28NBkZuXTgT74Vlxz8BqhNhNEj9LeP+/gFxrh1Gm
+	YHyazMXw9G65eJiClTwYW4Jj2UBOgD9GR1qrjFD7puS5edcBpkqv8btkyG64LCDRJEWe+iDU3JO
+	RahJp7r5fIrMGmOT1ztdGRF7gWFZWai/WwKwiaWy66GorQIqXjiNRbbCRhQI54Mje3chV0nZI4f
+	GEiyxc3Ms08iLhKaw8U/cGgCFV/GjukiShvrR3NSbarmc2Yz8KTUbYaLTzNnuHXXHGwugrpQVqj
+	BLslW5+7vCy+Y4bQyCQM320VoJXqClW9TX6ZMyoW8QMNvr+Scsb+ydyj9aG/uu7a3VFkcij0nWF
+	HxTMNzjVZzoeHvCWDUCjAbsblBzAXUN7xC/Mp5vb7ejj2ruHdv3gEY4fVwVjDMPVGBmRtT3UwlJ
+	x2eqXja4r8W4AewyON05uJ+JSFE8HsI7wa+DiFz9wuRhpckf38+PAAWnUHAqKyjtJbDbacSKAFO
+	5iMR7QfnYZNIIQHv8R6zAPe8y8q91y/aT5TXXBi+WpZl27TcwI7REJwpw/TSniM6OrTuHt5z9wX
+	T/Bg=
+X-Received: by 2002:a05:600c:6287:b0:4bd:9759:e14 with SMTP id 5b1f17b1804b1-4bdcf85c5cdmr531493645e9.4.1798876278995;
+        Fri, 01 Jan 2027 23:51:18 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm730908265e9.0.2027.01.01.23.51.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 01 Jan 2027 23:51:18 -0800 (PST)
+Message-ID: <afd5274e-670c-491e-9a08-e60ac09b5ad9@blackwall.org>
+Date: Sat, 2 Jan 2027 09:51:17 +0200
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -120,221 +92,196 @@ List-Unsubscribe: <mailto:linux-doc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-doc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v4 0/3] net: bridge, dsa: track MDB memberships
+ by cookie
+Content-Language: en-US, bg
+To: admin@wizle.tech, Jiri Pirko <jiri@resnulli.us>,
+ Ivan Vecera <ivecera@redhat.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: netdev@vger.kernel.org, bridge@lists.linux.dev,
+ linux-doc@vger.kernel.org, Florian Fainelli <f.fainelli@gmail.com>,
+ =?UTF-8?Q?Jens_Emil_Schulz_=C3=98stergaard?=
+ <jensemil.schulzostergaard@microchip.com>
+References: <20270101-mdb-pair-v4-0-d83b0911ad3f@wizle.tech>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20270101-mdb-pair-v4-0-d83b0911ad3f@wizle.tech>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+On 02/01/2027 00:08, Anatoliy Oleinikov via B4 Relay wrote:
+> A switch whose multicast entries are keyed by MAC address and VID cannot
+> tell apart IP groups that share a MAC address: when a port leaves one of
+> them, its driver removes the port from the entry the other group still
+> needs. Jens Emil Schulz Østergaard showed in a review of the lan9645x
+> driver [1] that the driver cannot count its way out of it, as the bridge
+> also notifies switchdev of changes to an existing port group.
+> 
+> Nikolay Aleksandrov suggested to give each membership a cookie. Patch 1
+> gives each port group and each host join one, and passes it in the MDB
+> object. Patch 2 makes DSA count the MDB entries on all ports and hold one
+> reference per cookie, on lists. Patch 3 replaces the lookups in these
+> lists with rhashtables and changes nothing else, so patches 2 and 3
+> compare the same implementation without and with the hash tables.
+> 
+> Patch 2 keeps two questions apart:
+> 
+> - Who needs an entry: the references. A repeated addition does not take
+>    another one, and the deletion of a membership that the port has not
+>    accepted does not drop the one of another group.
+> - What the hardware has: a repeated addition always calls the driver
+>    again. So if two groups share an entry and the hardware loses it because
+>    the VLAN is deleted and added back, a replace of either group installs
+>    it again, and the count stays at two.
+> 
+> If a driver fails a deletion or the rollback of an addition, the port that
+> failed keeps the entry without references. The next group with that
+> address takes it over. Otherwise the deletion is retried when a port
+> leaves the bridge, only on the ports where it had failed.
+> 
+> Drivers other than DSA see one new field, which they can ignore. DSA
+> drivers can now get a repeated port_mdb_add() on CPU ports and DSA links
+> as well, as they always have on user ports.
+> 
+> br_switchdev_mdb_replay() still stops at the first deletion that fails.
+> DSA deletes the memberships that this leaves behind when the port leaves
+> the bridge. A patch that makes the replay go on follows separately, as it
+> is not specific to DSA.
+> 
+> Time in br_switchdev_mdb_replay() under rtnl_lock in an arm64 virtme-ng
+> VM (TCG, dsa_loop with no-op port_mdb_add/del ops, median of 3 runs via
+> function_graph) when a port joins a bridge with N host groups (replay)
+> and when a port with N port groups leaves it (teardown), before (patch 2,
+> list) and after patch 3 (rhashtable):
+> 
+>    groups   replay (list / rht)      teardown (list / rht)
+>    ------   ----------------------   ----------------------
+>        16      2.5 ms /   2.4 ms        1.3 ms /   2.4 ms
+>       256     28.7 ms /  17.1 ms        8.2 ms /  14.7 ms
+>      1024     63.7 ms /  64.4 ms       39.2 ms /  55.9 ms
+>      4096    383.7 ms / 236.9 ms      311.7 ms / 200.7 ms
+>      8192   2230.3 ms / 490.0 ms     1132.5 ms / 395.5 ms
+> 
+> Tested in an arm64 virtme-ng VM on net-next (all three patches build
+> cleanly with W=1 individually):
+> 
+> - bridge_mdb.sh, bridge_mdb_host.sh (3/3), bridge_mdb_port_down.sh (1/1),
+>    bridge_igmp.sh (17/17) and bridge_mld.sh (15/15) all pass.
+>    bridge_mdb_max.sh passes 73/79; the 6 failures are in
+>    test_maxgroups_too_low() on ctl4/ctl6, where the test script itself
+>    calls bridge_maxgroups_errmsg_check_cfg instead of ..._${CFG} on a
+>    control-plane add that has no netlink extack.
+> - On veth with ftrace on switchdev_port_obj_{add,del}: IGMPv3 EXCLUDE {},
+>    BLOCK {S1}, ALLOW {S2} followed by delete still notifies on state
+>    changes (6 additions and 3 deletions), as before this series.
+> - On dsa_loop with test-only MDB ops (supporting -ENOSPC injection on
+>    port_mdb_add and -EIO injection on port_mdb_del) and a test-only knob
+>    to skip the deletion replay, traced with dsa_mdb_* events:
+>    - two groups sharing one MAC (239.1.1.1, 239.129.1.1) on VLAN 10
+>      produce add_hw and add_bump (refcount 2); deleting and re-adding
+>      VLAN 10 followed by a replace of G1 calls add_hw again without
+>      bumping the refcount; deleting G1 then drops refcount 2->1 (del_drop)
+>      and deleting G2 calls del_hw;
+>    - failed port_mdb_del (-EIO) keeps the entry on the port without
+>      references; when the port leaves the bridge, the deletion is retried
+>      and succeeds (del_hw err 0) before DSA_NOTIFIER_BRIDGE_LEAVE;
+>    - failed add of G1 (-ENOSPC), successful add of G2 on the same MAC,
+>      then del of G1 leaves G2 untouched (no driver call); del of G2 calls
+>      del_hw;
+>    - host join + port join on an L2 group (01:00:5e:02:02:02, VLAN 10):
+>      deleting the port triggers br_multicast_sg_del_exclude_ports(),
+>      which now notifies of the host leave and retires its cookie; a second
+>      join/leave cycle starts from a fresh add_hw with no leaked references;
+>    - port leave with the deletion replay skipped flushes both references
+>      cleanly (del_drop + del_hw), with no kernel warnings in dmesg.
+> 
+> The code, the changelogs and this letter were drafted with Claude
+> (Anthropic).
+> 
+> [1] https://lore.kernel.org/netdev/DN4BH0TO8KZ0.1PCZKO375ZQNV@microchip.com/
+> 
+> Changes in v4 (after the review by Nikolay Aleksandrov):
+> - Track what the hardware has separately from the memberships. A replace of
+>    a known cookie calls the driver again instead of being a no-op, and does
+>    not change the count. A new group with the same address calls it too if
+>    the last call failed or the VLAN has been deleted since.
+> - Keep an entry whose deletion or rollback failed, without references, on
+>    the port that failed, so that the deletion can be retried. v3 forgot it.
+> - Retire the cookie when the host leaves an L2 group because a port left
+>    it: br_multicast_sg_del_exclude_ports() now notifies of that leave, so
+>    repeated joins do not add up references.
+> - Drop v3's patch 2 and keep the notifications for IGMPv3 and MLDv2 state
+>    changes, so that these can still retry an addition that had failed.
+> - Move all hash tables to the last patch, and measure the replay and the
+>    teardown with and without them.
+> - Link to v3: https://lore.kernel.org/netdev/20261227-mdb-pair-v3-0-689979a9b9e6@wizle.tech/
+> 
+> Changes in v3:
+> - Identify memberships by a u64 cookie in struct switchdev_obj_port_mdb
+>    instead of counting per MAC address and VID (Nikolay Aleksandrov).
+> - Compare the cookie in the replay's check for queued additions and on
+>    the completion of an offload.
+> - Notify switchdev of a replace again, with the same cookie, so that it
+>    still retries a failed offload, as mlxsw needs. The changes of the
+>    offload flags in v2's patch 1 are gone with that.
+> - Do not pass the host joins that (S, G) entries inherit from (*, G) to
+>    switchdev, neither in the replay nor in a deletion through netlink.
+> - Drop v2's patch 2. The replay stays off while snooping is disabled, as
+>    lan966x and mlxsw need.
+> - Look up the MDB entries of DSA ports in an rhashtable instead of a list.
+> - Undo an addition on the other switches of the tree and on the conduit if
+>    one of them refuses it, and let a deletion reach all switches even if
+>    one fails it.
+> - Delete the leftovers of a port before DSA_NOTIFIER_BRIDGE_LEAVE, also
+>    when joining the bridge fails, and delete them from the DSA links of
+>    other switches, the CPU port and the conduit too.
+> - Update all comments on the address tracepoints, and dsa.rst.
+> - Link to v2: https://lore.kernel.org/netdev/20261211-mdb-pair-v2-0-fff1f724b311@wizle.tech/
+> 
+> ---
+> Anatoliy Oleinikov (3):
+>        net: switchdev, bridge: add membership cookie to MDB objects
+>        net: dsa: track bridge MDB memberships by cookie on all ports
+>        net: dsa: index port MDB entries in an rhashtable
+> 
+>   Documentation/networking/dsa/dsa.rst |  18 ++-
+>   include/net/dsa.h                    |  20 ++-
+>   include/net/switchdev.h              |   6 +
+>   net/bridge/br_mdb.c                  |   3 +-
+>   net/bridge/br_multicast.c            |  30 +++-
+>   net/bridge/br_private.h              |   3 +
+>   net/bridge/br_switchdev.c            |  28 +++-
+>   net/dsa/dsa.c                        |  25 +++
+>   net/dsa/port.c                       | 289 +++++++++++++++++++++++++++--------
+>   net/dsa/port.h                       |   9 +-
+>   net/dsa/switch.c                     | 254 ++++++++++++++++++++++++++----
+>   net/dsa/switch.h                     |  11 ++
+>   net/dsa/trace.h                      |  27 ++--
+>   net/dsa/user.c                       |   2 +-
+>   net/switchdev/switchdev.c            |   1 +
+>   15 files changed, 605 insertions(+), 121 deletions(-)
+> ---
+> base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+> change-id: 20261208-mdb-pair-65233035bfbc
+> 
+> Best regards,
+> --
+> Anatoliy Oleinikov <admin@wizle.tech>
+> 
+> 
 
-CVAL is compared with the counter as an unsigned 64-bit value, so a
-deadline is not met before the counter reaches it, however far away it
-is. AmpereOne erratum AC04_CPU_14 inverts the condition when CVAL is
-2^63 or more counts ahead, so that, for example, an all-ones CVAL fires
-at once.
+Thanks, there are a few nits (I'll reply in the patches), but otherwise the set looks good.
+I think net-next is closed now though (https://netdev.bots.linux.dev/net-next.html)
+you should re-send once it opens.
 
-Program enabled, unmasked timers just below and above 2^63 counts ahead
-and at all ones, with the counter at 0 and at 2^55. Check that CVAL
-reads back, that ISTATUS stays clear, and that no interrupt is taken
-when the vCPU is migrated to another physical CPU and reloaded. The
-condition is evaluated as soon as the timer is enabled, so the test
-does not wait.
+Cheers,
+  Nik
 
-When the host supports NV, the selftest library runs the guest at EL2,
-so this also covers the timers of a guest hypervisor.
-
-The test is skipped if CVAL reads back narrower than 64 bits, which the
-architecture permits for a counter that is narrower.
-
-Also run it in a VM whose counter offsets are set to zero with
-KVM_ARM_SET_COUNTER_OFFSET, as AC04_CPU_14 has code of its own for that
-case. The virtual counter offset is not zero by default.
-
-Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
----
- .../kvm/arm64/arch_timer_edge_cases.c         | 114 ++++++++++++++++--
- 1 file changed, 107 insertions(+), 7 deletions(-)
-
-diff --git a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-index d46799f..6d9fb71 100644
---- a/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-+++ b/tools/testing/selftests/kvm/arm64/arch_timer_edge_cases.c
-@@ -605,6 +605,73 @@ static void test_set_cnt_after_tval_max(enum arch_timer timer, irq_wait_method_t
- 	local_irq_enable();
- }
- 
-+/* Enable the timer with 'cval', which must not be met, and check it holds */
-+static void check_cval_unmet(enum arch_timer timer, u64 cval)
-+{
-+	set_cval_irq(timer, cval, CTL_ENABLE);
-+	isb();
-+	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+	GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+
-+	/*
-+	 * Exit and reload the timer on another physical CPU. A HW timer that
-+	 * wrongly fired is injected on the way back, and taken as soon as IRQs
-+	 * are unmasked.
-+	 */
-+	local_irq_enable();
-+	userspace_migrate_vcpu();
-+	isb();
-+	assert_irqs_handled(0);
-+	GUEST_ASSERT_EQ(timer_get_cval(timer), cval);
-+	GUEST_ASSERT(!(timer_get_ctl(timer) & CTL_ISTATUS));
-+	timer_set_ctl(timer, CTL_IMASK);
-+}
-+
-+/*
-+ * CVAL is compared with the counter as an unsigned 64-bit value, so a
-+ * deadline is not met before the counter reaches it, however far away it
-+ * is. Some HW (AmpereOne AC04_CPU_14) inverts the condition when CVAL is
-+ * 2^63 or more counts ahead. That is visible as soon as the timer is
-+ * enabled, so nothing needs to wait here.
-+ */
-+static void check_far_ahead(enum arch_timer timer)
-+{
-+	u64 margin = msec_to_cycles(1000);
-+	u64 cnt;
-+
-+	/* CVAL may be narrower than 64 bits if the counter is: nothing to test */
-+	timer_set_cval(timer, UINT64_MAX);
-+	if (timer_get_cval(timer) != UINT64_MAX)
-+		return;
-+
-+	/* Just below 2^63 counts ahead */
-+	local_irq_disable();
-+	cnt = timer_get_cntct(timer);
-+	check_cval_unmet(timer, cnt + BIT_ULL(63) - margin);
-+
-+	/* Just above */
-+	local_irq_disable();
-+	cnt = timer_get_cntct(timer);
-+	check_cval_unmet(timer, cnt + BIT_ULL(63) + margin);
-+
-+	/* All ones */
-+	local_irq_disable();
-+	check_cval_unmet(timer, UINT64_MAX);
-+}
-+
-+static void test_timers_far_ahead(enum arch_timer timer)
-+{
-+	/* Valid counter values for any counter width */
-+	u64 cnts[] = { 0, BIT_ULL(55) };
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cnts); i++) {
-+		local_irq_disable();
-+		reset_timer_state(timer, cnts[i]);
-+		check_far_ahead(timer);
-+	}
-+}
-+
- /* Test timers set for: cval = now + TVAL_MAX + wait_ms / 2 */
- static void test_timers_above_tval_max(enum arch_timer timer)
- {
-@@ -831,6 +898,7 @@ static void guest_run_iteration(enum arch_timer timer)
- 	test_timers_sanity_checks(timer);
- 
- 	test_timers_past_counter_wrap(timer);
-+	test_timers_far_ahead(timer);
- 	test_timers_above_tval_max(timer);
- 	test_timers_in_the_past(timer);
- 
-@@ -844,10 +912,8 @@ static void guest_run_iteration(enum arch_timer timer)
- 	test_timer_control_masks(timer);
- }
- 
--static void guest_code(enum arch_timer timer)
-+static void guest_init(void)
- {
--	int i;
--
- 	local_irq_disable();
- 
- 	gic_init(GIC_V3, 1);
-@@ -858,6 +924,13 @@ static void guest_code(enum arch_timer timer)
- 	gic_irq_enable(vtimer_irq);
- 	gic_irq_enable(ptimer_irq);
- 	local_irq_enable();
-+}
-+
-+static void guest_code(enum arch_timer timer)
-+{
-+	int i;
-+
-+	guest_init();
- 
- 	for (i = 0; i < test_args.iterations; i++) {
- 		GUEST_SYNC(i);
-@@ -868,6 +941,15 @@ static void guest_code(enum arch_timer timer)
- 	GUEST_DONE();
- }
- 
-+/* AC04_CPU_14 has code of its own for a zero counter offset */
-+static void guest_code_zero_offset(enum arch_timer timer)
-+{
-+	guest_init();
-+
-+	check_far_ahead(timer);
-+	GUEST_DONE();
-+}
-+
- static cpu_set_t default_cpuset;
- 
- static u32 next_pcpu(void)
-@@ -958,9 +1040,9 @@ static void test_init_timer_irq(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
- }
- 
- static void test_vm_create(struct kvm_vm **vm, struct kvm_vcpu **vcpu,
--			   enum arch_timer timer)
-+			   enum arch_timer timer, void *guest_fn)
- {
--	*vm = vm_create_with_one_vcpu(vcpu, guest_code);
-+	*vm = vm_create_with_one_vcpu(vcpu, guest_fn);
- 	TEST_ASSERT(*vm, "Failed to create the test VM\n");
- 
- 	vm_init_descriptor_tables(*vm);
-@@ -982,6 +1064,22 @@ static void test_vm_cleanup(struct kvm_vm *vm)
- 	kvm_vm_free(vm);
- }
- 
-+/* The virtual counter offset is not zero by default, so set both to zero */
-+static void test_zero_offset(enum arch_timer timer)
-+{
-+	struct kvm_arm_counter_offset offset = {};
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	if (!kvm_has_cap(KVM_CAP_COUNTER_OFFSET))
-+		return;
-+
-+	test_vm_create(&vm, &vcpu, timer, guest_code_zero_offset);
-+	vm_ioctl(vm, KVM_ARM_SET_COUNTER_OFFSET, &offset);
-+	test_run(vm, vcpu);
-+	test_vm_cleanup(vm);
-+}
-+
- static void test_print_help(char *name)
- {
- 	pr_info("Usage: %s [-h] [-b] [-i iterations] [-l long_wait_ms] [-p] [-v]\n"
-@@ -1068,15 +1166,17 @@ int main(int argc, char *argv[])
- 	set_counter_defaults();
- 
- 	if (test_args.test_virtual) {
--		test_vm_create(&vm, &vcpu, VIRTUAL);
-+		test_vm_create(&vm, &vcpu, VIRTUAL, guest_code);
- 		test_run(vm, vcpu);
- 		test_vm_cleanup(vm);
-+		test_zero_offset(VIRTUAL);
- 	}
- 
- 	if (test_args.test_physical) {
--		test_vm_create(&vm, &vcpu, PHYSICAL);
-+		test_vm_create(&vm, &vcpu, PHYSICAL, guest_code);
- 		test_run(vm, vcpu);
- 		test_vm_cleanup(vm);
-+		test_zero_offset(PHYSICAL);
- 	}
- 
- 	return 0;
--- 
-2.43.0
+--
+pw-bot: defer
 
