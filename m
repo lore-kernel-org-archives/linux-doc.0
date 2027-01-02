@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798871477;
-	b=b2crdhpzOqc5qir8P64EPZHyENLIXbMTXz1Bjw6yKdt0/wMi3BWbtoLsCV+dfIrWyzaE
-	 uHbfI/kBVVFuEpYEGJQKJMTEqJuBlNRJNGjWAIpE9/BqON6LJcjLlkI60hZpNo0sTHy2i
-	 0k1aFyWE8ybE4N61j4UQoxTXbmtkzy4ZCbFqGgxMBJL+0J73CduR/Ktm22B5337NYigx2
-	 Q6BIM/03u+lMMmMAOUlfAtIDEps5ya0qsiZQ4bMYVkirOOnwUBZrUk1cKCu1L5WYlB2hx
-	 heOwg7xH4wM34hy7zA/gXKI9eubrPr27nGuvQT8bPzObUvbee1vGWPQZU8th4nOStTQ==
+	t=1798871501;
+	b=H97O0QiT+KI5iC4ysAPUFEB54FN08QKVl8Nx3p+EXBphB1ezk+Gi8LWae5PZqiVqx43J
+	 ZX3lNTMXF4Ge31E3+k/+cujD2tenBA71TJgmwXUR1oMLCeMcz+zXrJXokq1zC4f5R4A/5
+	 UuTowdRhxa4x+7wI+bi/bIZrxwfCfJ3Cw3AbR+vpVURn/Pl0WbCScrIqC2YFo5OGo4xgv
+	 vz7kx2HrxopvwECW3zsGwc7sV6e8omcVasNWtYxFK4bzoSDedFLPTHKEYRcM3zXnuYRPC
+	 jnSH09gsUfTx1aCDBlm0714b4UnbOoqSpRy1zw2BqMXjN36uRIWCZ9dFpTShzFq6U3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798871477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798871501;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5dOBjNXCPVMJHQhLJ353a1FVh127C8pt+wpUcRMvt4s=;
-	b=mFRgVSJxUNLtkrg0IHahRuxLjk+zVjhksz/C798xPBjODZ5CxJjsGrRjJsidVQTtZwpw
-	 cq87ZprXUhf02QJInVdSn6dK5FPFPGeccvQ+0bHQBperJlb8yftr12xuDMIxJZJFx//Po
-	 qtOPPdy/K0r+44Bvbdt63TGimvgPndSuwEonSZ5afNPIwC8g+MYG0RfpddDRrcjz8RJaO
-	 lQcfVyhTgik8cG/xatyIgtuxg+xjQvIiGkKlcWySLQUpflccRiXacjEL/s1RSm/hSe7lN
-	 kOMQ+HHlOJMHdj5BhkL8oodjAWXQlzSESCI/wkdkhOZg8rLHTkcHpxQer4rxTh57K8w==
+	bh=DeJqV25DDy/+yJd/N2ivsL/EjItVZ6zSPTxtP7msWY8=;
+	b=U4eBt1NHCMfF6xc5jPRhwVBh07CytiL/XVU9a0fJ2LqaPfzEK8gcA5aDfHSOXMD5vl8Y
+	 ZHT8CW0CI2RmbklvippwhSdb4N4sN1pB0iAULefIXwfVcI0NtkE34s1f9mRNfBsLujqB1
+	 o+efTx88ZBOHs/HWcxbhpOlhdibmmcB4Fhqfmolv3QcwzVWBgDEgwDGWIZH2ICo33SDHM
+	 FA9VLVZOnxIVlblR56lCDlkYNXwJvQbmgeFpkFMRjoR+Ytz5A4OWWznLWl43q0wTxcRxx
+	 f+5lYkC4KcLWWHhB3qrvd7N6XPwY+6kZrW/57+7jlPjTyR8GomCzTwHtZ/1xV1ZWpyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iREd7rCP;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uqR/ljrB";
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89FC606A684
-	for <linux-doc@vger.kernel.org>; Sat,  2 Jan 2027 06:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A89FC606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F85606A31F
+	for <linux-doc@vger.kernel.org>; Sat,  2 Jan 2027 06:31:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F85606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iREd7rCP
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso37141275e9.0
-        for <linux-doc@vger.kernel.org>; Fri, 01 Jan 2027 22:31:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uqR/ljrB
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f16b07fb09so3013976f8f.3
+        for <linux-doc@vger.kernel.org>; Fri, 01 Jan 2027 22:31:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798871475; x=1799476275; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798871500; x=1799476300; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5dOBjNXCPVMJHQhLJ353a1FVh127C8pt+wpUcRMvt4s=;
-        b=iREd7rCPjJcQx4zS8b39KZp5kOF90JB0OpDJ42R8qwQQtqWoz5Q9l+SDuOD0LPYypS
-         vtJpNnJ/s4FEwTQugOPnuIyDfcsDWs9Ta52B0ZHaX2AjqHRRdKlDZlt0Xh88wKOR857J
-         C+wHQWSaKJeLKnI0G9JbaO+t0pQO2OaZsK7O0pdfw1or8bLkHXS5oXtNadBY/L1sWzMB
-         Rlk1zf7DYs/pDqThiPPSJE4NU0dGkZOnaQz2jWs99kPcvU7ZLN5Tz/sDMirRuf+arAQR
-         mMbbtfOw7aqbO5cqVoDZJngl6CorjpRHtzcCCTpdSktaHfR/MfRfInqchhDRSPHDiCeP
-         wLmQ==
+        bh=DeJqV25DDy/+yJd/N2ivsL/EjItVZ6zSPTxtP7msWY8=;
+        b=uqR/ljrBZcrse/rSvNZqpPNhORsNhFhGIRKJ5hJ/q7YcKzchvb1bcjV0rklat++sQ/
+         5sPXyt6fUVYlw+mGslE93rSeDV7seYKO7Xfnrs8yzM93d9n54NMoKGYGxV1H+DpKtoKE
+         EoDseJnfyP5naFgynd73N5KxAG/3Flm8JYS4414dfQCWHO3sbhsd59AndQZIGwMIbnO1
+         UcyT5D8p5tItyQg1yaYWhyrIUGoPsy09BWnXLfu7GewfIadGZi84oud0wWdCxjhm3udI
+         D6HdKnlEnt+QJIKzpiSPileLRn5wryjo7mARwwFxQRZnYVqskohfP8+jBdAiTfBwAiIa
+         +P8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798871475; x=1799476275;
+        d=1e100.net; s=20260707; t=1798871500; x=1799476300;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5dOBjNXCPVMJHQhLJ353a1FVh127C8pt+wpUcRMvt4s=;
-        b=Yaarx53hITkTJqG5tyxteOCkP79X+LpmtALM+EFfEXnQIM6PORhaTsI+o4ilUiGN+9
-         33NRMLLJSN/Px8T2Uhd/Nx+lwhBSU253QEb+h9O/eYgN39w1E6XQq4ASyqtJ5mEogisU
-         FUyKg0dqKR158H7/jJ+mAO8xzRYVmC2CWUXqyP+S4Dhl4Uqxu1Lp/LnIuHBy75yJqRrY
-         vRepwMmA3N2Cs77M6pOHa+mJEd65HtHGgZxuahPpH5p3KOAOSS487g/WQoFe15n8jzXW
-         veA6Y+DSF0acIj6UBny7q3Y4fZdhCAtvaImcTiYNT5IGHhOXBjp78JS+UeThy7YSV9jj
-         9/KQ==
-X-Forwarded-Encrypted: i=1; AL+hErHXdJx+3b8UE+td2oTD7nmxRib/tcsK5/Sqd8xDJiXFSYb7K+/KmnHoClQTP2KQUfBmksLsGCvOGuQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFzYZkll1bDJ6vFBANy2ptvtJwt8C6exlsunH6ghmMj4WcEZf2
-	zW3DWQQvxubTPj2jhPV84VbvZXAJPzQiwjGtPuEf5DQs2gk4kjNBjqnw
-X-Gm-Gg: AZFdTZcCqwBD/om3uQcAv2QXNjqwqLF5rwvFqpbI8ZC8lrdg27hlrt0T0ql6m9l6B5X
-	vXEypnFPzfarWQU7PVGwhfXdrcug1Jux1HGMW5cWW7pfclakWeOxpf5sV38YVmtSRx9LzPPq9hA
-	OtDvZriRoSCqiZxaIHLHRuklTQ+qtZEMVvyl0MNcq3Jeeoxn1IvBVEg5skHj6BHEJeduMprYwor
-	cB4G/jZ+8mhYSLqpDMViUrwPHQLx/9WRTXlrJXcQB+vHqjNkto0lsz0wkd0QvR8Zr5BIdf7FzNv
-	hCXwLk3F+Th+SXfSOr6/f1d3/Tlh6ErXHmMD19rLb2HdNW0grIuFgkB1h1K/V2dPdHkElZ9C4os
-	Rz877I/7T3UCDhWot0uyjOT4UXTc0p17OMUS3vToUCh3MtpN78+0Y/IoJWx2lmdJ9HXMQltfArV
-	6iL8d9F2IPekbvsVrk8FTmI0FkPVLX7h7kk6KmlTJosil5Db+ZRZ7i2SY9QG+93x4nU6OeYoVem
-	Sas8b5EXz2Dv7GPWefQKhlVZCC8Ty18jiK7A74cmwvnnri8n0dJq8eFmpz9cHz1rdRSUZL9WgFX
-	/fBTWqGWymWkqiWt6ENSnakzbBUYn94OElhAThx9N8mpgSao1SqwWaEASgZTLUTFXIsVFRKTC1a
-	CZL1t7gPwtKjuOg==
-X-Received: by 2002:a05:600c:8b85:b0:4bf:320e:f87 with SMTP id 5b1f17b1804b1-4bf320e1018mr320424285e9.11.1798871474823;
-        Fri, 01 Jan 2027 22:31:14 -0800 (PST)
+        bh=DeJqV25DDy/+yJd/N2ivsL/EjItVZ6zSPTxtP7msWY8=;
+        b=mZ0/XA67yz+Pe+0n+DcrTu80vJ8cCuXc/9Dr6j1UqjDczjiPbLxcOvXktdAgw+mK2G
+         F1L4XPRuPhvIn2gY+FcXjwEKORoZfdqOK85hZN0oU/61F40xyDWWTedfKPqUy2mRfoWF
+         Bgo+VjdCTbSsfDN/2rH5+H6zG5k4qnBW9SjdtGWotBLKW015o6qOM6Qgb4jYtSyppfbM
+         Gsq8v0kt1opjEZpNKpjd8aqBq9BUfKL76bWaRIAGnppu/BPgfSfGPiNUI3/b4HHO8QJG
+         Sp4zQe8AHGD6JuvwOD8FDD5dAwXjtpPid1S6qlBKWis6icqDat4kPkw1kxjqIRNS5LM8
+         RBsA==
+X-Forwarded-Encrypted: i=1; AL+hErEFBfee95sl8M/puZAUooUzncgOGEQ0JQQ3EDNcEp8tH7BD1i6srX010gOV/S2ZTvqhpPns34TnmoI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhaNuo4zsQ+sRFuQtYJVU16tGl4bxce+Y7ohm3uH9LGw/eIRhr
+	dEWGB+e7+XZhmYNBn9gYiwwSRCExd6o/tOcSBhHIKRuVhxaAZ3+A4HOh
+X-Gm-Gg: AZFdTZdvH4uwvKGFX6Z/+bAikYHLceU4O9FckoupY+8jGyXpNGQzNJfy4DuqwjGOzTd
+	CnBE4y3PMgl72UDkjht3WheS+0v1sXvP/LNBzqNcvYC9cWPAIxsKz0bRchuabje7lMNQBMYNNfe
+	NS0p8q8m6uFFYtP7J4AqF+FLR366gCyv1+SwDR57xfjLHV5tTWxqS4iToRY4VwDFMu45DSMxYeC
+	6fSszt05MDOilhvlf4Q79s8ZIhjiazrKzs9oMeOQeNp8lYyXTvw1VpNZVk+0fNWv2Xlyegw5rvi
+	vFFJUipS0VloJoz53d1jkLkdEsRdZFMw9BRF28rTDt1quUPDqkvcJG7qJrqvffjmF1Ud3CeYjuQ
+	UiNODCKS8eTSbNXrT4wEs1ygequD9+rSjEAR/e/mT0rPlzdE4c3+K9sWWbkAIRWZLcBoKy+mSWe
+	pBlEPo4sNaC7aNNoQwwwx/7AIS8ONESExvdNanDFVNrz95nsoc6bh3qKCsf3C+LWhP0mDpkkigY
+	m16teLuQYDmSg+yTug0MYqwNU3KsxpDS5EbwPq59lCNyTyE84mPnJjg+9z8vMiWKUpLRYyaZckW
+	cFIArqHPf3cT53PhzQk4NhOcU4juqDr2qcMU8aUdbw1BYWYyhEz34nDDT0i3FeMhRHQUwVe9EG4
+	AfUIynQmrCrWYwg==
+X-Received: by 2002:a5d:64c9:0:b0:4f0:42fa:8b5a with SMTP id ffacd0b85a97d-4f042fa8e31mr49081147f8f.3.1798871499844;
+        Fri, 01 Jan 2027 22:31:39 -0800 (PST)
 Received: from PKL-HASEEBA-LT.. ([39.36.16.242])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm772090545e9.5.2027.01.01.22.31.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm68992526f8f.48.2027.01.01.22.31.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 22:31:14 -0800 (PST)
+        Fri, 01 Jan 2027 22:31:38 -0800 (PST)
 From: Haseeb Ashraf <haseebashraf091@gmail.com>
 To: sashiko-bot@kernel.org,
 	Marc Zyngier <maz@kernel.org>,
@@ -107,12 +107,12 @@ Cc: Haseeb Ashraf <haseebashraf091@gmail.com>,
 	linux-doc@vger.kernel.org,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 2/4] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
-Date: Sat,  2 Jan 2027 11:31:05 +0500
-Message-ID: <20270102063105.319632-1-haseebashraf091@gmail.com>
+Subject: Re: [PATCH v3 3/4] KVM: arm64: pkvm: Let the host emulate the vtimer registers
+Date: Sat,  2 Jan 2027 11:31:28 +0500
+Message-ID: <20270102063128.319905-1-haseebashraf091@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-292613@kernel.org>
-References: <sashiko-outbox-292613@kernel.org>
+In-Reply-To: <sashiko-outbox-292595@kernel.org>
+References: <sashiko-outbox-292595@kernel.org>
 X-Mailing-List: linux-doc@vger.kernel.org
 List-Id: <linux-doc.vger.kernel.org>
 List-Post: <mailto:linux-doc@vger.kernel.org>
@@ -124,49 +124,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The repeated offset read, the trap comment and Kconfig wording and the
-addition wrap will be fixed in v4. On the other three:
+In the pKVM guest configuration HCR_EL2.TGE is 0, and then an EL0 access
+that CNTKCTL_EL1.EL0VTEN denies traps to EL1, not to EL2, so the host is
+never asked to emulate it. Arm ARM DDI 0487 N.a, CNTV_CTL_EL0 (D24.10.25),
+MRS access, PDF page 11692: for an access from EL0 the EL0VTEN == '0'
+check comes first and calls AArch64_SystemAccessTraptoEL1orEL2(0x18). That
+helper takes the trap to EL1, or to EL2 only if HCR_EL2.TGE is 1
+(page 16414), which is not the case for these guests. The
+CNTHCTL_EL2.EL1TVT check is the following "elsif". CNTV_CVAL_EL0
+(page 11696) and CNTV_TVAL_EL0 (page 11700) have the same order, and the
+EL1TVT description says the trap to EL2 applies "unless they are trapped
+by CNTKCTL_EL1.EL0VTEN" (D24.10.2, pages 11584 and 11592).
 
-> Does CNTHCTL_EL2.EL1TVT trap an EL0 vtimer access ahead of EL1?
-
-No, with HCR_EL2.TGE == 0, as for KVM guests. Arm ARM DDI 0487 N.a,
-CNTV_CTL_EL0 (D24.10.25), MRS access, PDF page 11692:
-
-  elsif EffectivelyAtEL0NotInHost() then
-      if CNTKCTL_EL1().EL0VTEN == '0' then
-          AArch64_SystemAccessTraptoEL1orEL2(0x18);
-      elsif EL2Enabled() && IsFeatureImplemented(FEAT_ECV) &&
-            CNTHCTL_EL2().EL1TVT == '1' then      (wrapped here)
-          AArch64_SystemAccessTrap(EL2, 0x18);
-
-CNTV_CVAL_EL0 (page 11696) and CNTV_TVAL_EL0 (page 11700) check them in
-the same order, and the EL1TVT description says the registers are
-trapped to EL2 "unless they are trapped by CNTKCTL_EL1.EL0VTEN"
-(CNTHCTL_EL2, D24.10.2, pages 11584 and 11592). The trap helper sends
-the EL0 trap to EL1, or to EL2 only if HCR_EL2.TGE is 1 (page 16414).
-The exception priorities agree (D1.4.5.6, rule RZFGJP): a configurable
-trap routed to EL1 (or to EL2 when HCR_EL2.TGE is 1) is priority 22
-(page 7400), and a CNTHCTL_EL2 trap to EL2 is priority 26 (page 7401,
-"CNTHCTL_EL2: Any setting").
-
-> Does CNTHCTL_EL2.EL1TVT trap unhandled AArch32 CNTV_* on AC04?
-
-The architecture does trap them (D24.10.2, page 11584): "In AArch32
-state, MRC and MCR accesses to the following registers are trapped to
-EL2 ...: CNTV_CTL, CNTV_CVAL, CNTV_TVAL". But the capability only
-matches AmpereOne (MIDR_AMPERE1A r0p0). On that CPU (MIDR_EL1
-0xc00fac40) ID_AA64PFR0_EL1 reads 0x0001000000110011, so EL0 and EL1
-are both 0b0001: "EL0 can be executed in AArch64 state only" (D24.2.94,
-page 9536). There are no AArch32 guests or compat tasks on these CPUs
-whose accesses could be trapped.
-
-> Are EL1TVT/EL1TVCT RES0 or inactive with HCR_EL2.E2H == 0 or
-> ID_AA64MMFR0_EL1.ECV == 0?
-
-Both fields are defined in both layouts of CNTHCTL_EL2, the E2H1
-variant (page 11581) and the E2H0 variant (page 11589): "EL1TVT, bit
-[13] When FEAT_ECV is implemented: ..." and "EL1TVCT, bit [14] When
-FEAT_ECV is implemented: ..." (pages 11583 to 11584 and 11591 to
-11592). So nVHE (E2H == 0) is covered. They do need FEAT_ECV, which
-AmpereOne implements, and the control "applies regardless of the value
-of the CNTHCTL_EL2.ECV bit" (page 11584).
+D1.4.5.6 (rule RZFGJP) is consistent: a configurable trap routed to EL1
+(or to EL2 when HCR_EL2.TGE is 1) is priority 22 (page 7400), ahead of
+a CNTHCTL_EL2 trap to EL2 at priority 26 (page 7401).
